@@ -1173,6 +1173,7 @@ class _Translations$bibleStudy$af extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Bybelwoordeboek: “${word}”';
 	@override String get noEntries => 'Die woordeboek het geen artikel oor hierdie verse nie.';
 	@override String get inEnglish => 'Die artikels is vir eers in Engels.';
+	@override String get translatedByAi => 'Artikels deur kunsmatige intelligensie uit Engels vertaal.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, publieke domein), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebreeus';
 	@override String get greek => 'Grieks';
@@ -2612,6 +2613,7 @@ class _Translations$games$af extends Translations$games$fr {
 		one: '${n} hart',
 		other: '${n} harte',
 	);
+	@override late final _Translations$games$exodus$af exodus = _Translations$games$exodus$af._(_root);
 }
 
 // Path: sheetImport
@@ -4128,6 +4130,7 @@ class _Translations$bible$listen$af extends Translations$bible$listen$fr {
 	@override String get play => 'Speel';
 	@override String get pause => 'Onderbreek';
 	@override String get creditHint => 'Maak die Trésorsonore-webwerf oop';
+	@override String get creditHintBsb => 'Maak die OpenBible.com-webwerf oop';
 	@override String get progress => 'Vordering van die hoofstuk';
 	@override String progressValue({required Object position, required Object duration}) => '${position} van ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4136,7 +4139,7 @@ class _Translations$bible$listen$af extends Translations$bible$listen$fr {
 	@override String get collapse => 'Vou toe';
 	@override String get more => 'Meer opsies';
 	@override String get share => 'Deel';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Kies die boek en hoofstuk';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Slegs stem';
@@ -4144,8 +4147,8 @@ class _Translations$bible$listen$af extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Hoofweergawe';
 	@override String get variantVoice => 'Slegs stem';
 	@override String get read => 'Lees';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Die Trésorsonore-stem lees die Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays lees die Berean Standard Bible (BSB).';
 	@override String get music => 'Agtergrondmusiek';
 	@override String get noMusic => 'Geen musiek';
 	@override String get musicLow => 'Sag';
@@ -4169,7 +4172,7 @@ class _Translations$bible$listen$af extends Translations$bible$listen$fr {
 	@override String get offline => 'Geen netwerk nie';
 	@override String get offlineText => 'Hierdie hoofstuk is nog nie op jou foon nie.';
 	@override String get phoneVoice => 'Luister met die foon se stem';
-	@override String get fromStart => 'Trésorsonore lees die hoofstuk van die begin af.';
+	@override String fromStart({required Object voice}) => '${voice} lees die hoofstuk van die begin af.';
 	@override String get fromChapter => 'Luister na die hoofstuk';
 	@override String get stopMusic => 'Stop die musiek';
 	@override String get open => 'Maak die speler oop';
@@ -4221,6 +4224,8 @@ class _Translations$bible$studyHome$af extends Translations$bible$studyHome$fr {
 	@override String get searchText => '\'n Gedeelte of woorde';
 	@override String get concordance => 'Konkordansie';
 	@override String get concordanceText => '\'n Woord deur die hele Bybel';
+	@override String get dictionary => 'Woordeboek';
+	@override String get dictionaryText => 'Mense, plekke en woorde van die Bybel';
 	@override String get meditation => 'Meditasie';
 	@override String get meditationText => 'Vandag se vers, oordink';
 	@override String get versions => 'Vertalings';
@@ -5037,7 +5042,7 @@ class _Translations$invite$screen$af extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Jou toekomstige dissipel teken aan met hierdie skakel: hulle stuur vir jou \'n dissipelmaker-versoek, wat jy met een tik aanvaar. Ná hul eerste week, \'n maand Premium vir elkeen van julle.';
 	@override String get toDisciple => 'Loop jy saam met iemand? Stuur jou dissipelmaker-skakel';
 	@override String get shareButton => 'Deel my skakel';
-	@override String share({required Object link}) => 'Ek nooi jou na CMFI Connect, die gemeenskap se toep om elke dag jou wandel met God aan te teken. Teken aan met my skakel: ${link}';
+	@override String share({required Object link}) => 'Ek nooi jou na CMFI Connect, die CMFI-app om elke dag saam met God te groei: die Bybel om te lees, na te luister en te bestudeer, gesange, gebed en afsonderingstye, preke, Bybelspeletjies, geleenthede, en selfs jou daaglikse verslag en jou finansies. Registreer met my skakel: ${link}';
 	@override String discipleShare({required Object link}) => 'Ek nooi jou na CMFI Connect sodat ek saam met jou in jou wandel met God kan loop. Teken aan met hierdie skakel en kies my as jou dissipelmaker: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
 		one: '${n} persoon genooi',
@@ -5118,6 +5123,206 @@ class _Translations$games$journey$af extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, stadium om te speel';
 	@override String done({required Object place}) => '${place}, stadium voltooi';
 	@override String kept({required Object n, required Object total}) => '${n} van ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$af extends Translations$games$exodus$fr {
+	_Translations$games$exodus$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Geloof';
+	@override String get supplies => 'Voorraad';
+	@override String get unity => 'Eenheid';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} van ${total}';
+	@override String get promiseTitle => 'Die belofte van die stadium';
+	@override String get promiseKeep => 'Hou dit vas: jy gaan dit nodig hê.';
+	@override String get next => 'Gaan voort';
+	@override String get skipStory => 'Slaan die verhaal oor';
+	@override String get trialStart => 'Begin die beproewing';
+	@override String get trialPassed => 'Beproewing geslaag!';
+	@override String get trialFair => 'Beproewing deurgekom';
+	@override String get trialFailed => 'Beproewing misluk';
+	@override String get trialSkipped => 'Die beproewing is vir jou oorgeslaan.';
+	@override String get falterTitle => 'Die volk wankel';
+	@override String get falterText => 'Sê die belofte op om die volk weer op te rig.';
+	@override late final _Translations$games$exodus$fallen$af fallen = _Translations$games$exodus$fallen$af._(_root);
+	@override String get invoke => 'Sê die belofte op';
+	@override String get invokeDone => 'Die belofte rig die volk op!';
+	@override String get lostTitle => 'Die volk het moed verloor';
+	@override String get lostText => 'Begin die stadium van voor af: die belofte wag vir jou.';
+	@override String get retry => 'Begin die stadium oor';
+	@override String get engraveTitle => 'Graveer die belofte';
+	@override String get engraveHint => 'Tik die woorde wat ontbreek, in die regte volgorde.';
+	@override String get engraveFlawless => 'Sonder \'n fout gegraveer!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} fout',
+		other: '${n} foute',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} ster uit 3',
+		other: '${n} sterre uit 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} sekonde',
+		other: '${n} sekondes',
+	);
+	@override String get promises => 'My beloftes';
+	@override String get promisesEmpty => 'Voltooi \'n stadium om jou eerste belofte te graveer.';
+	@override String get bricksHint => 'Tik op die skerm om die baksteen reg bo die stapel te laat val.';
+	@override String get marchHint => 'Tik bo of onder jou om van ry te verander. Vermy die rotse, maak die gesinne bymekaar.';
+	@override String get springsHint => 'Tik op die kanale om hulle te draai, en lei die water van die fonteine tot by die palmbome.';
+	@override List<String> get trials => [
+		'Die bakstene',
+		'Die vuurkolom',
+		'Tussen die waters',
+		'Die twaalf fonteine',
+	];
+	@override List<List<String>> get story => [
+		[
+			'In Egipte het Farao van jou volk slawe gemaak: bakstene, klei en houe.',
+			'Moses en Aäron vra hom om Israel te laat gaan. Farao weier.',
+			'Nog erger: hy neem die strooi weg, maar eis net soveel bakstene as voorheen.',
+		],
+		[
+			'Tien plae het Egipte getref. Vannag is die laaste.',
+			'Elke gesin eet die Pasgalam, reg om te vertrek, met die staf in die hand.',
+			'Die oggend gee Farao toe: Israel trek uit Egipte.',
+		],
+		[
+			'Farao is spyt dat hy Israel laat gaan het: sy strydwaens agtervolg julle.',
+			'Voor julle die see. Agter julle die leër van Egipte.',
+			'Moses steek sy hand uit, en \'n oostewind waai die hele nag.',
+		],
+		[
+			'Drie dae in die woestyn Sur, sonder om water te kry.',
+			'By Mara is die water bitter: niemand kan dit drink nie.',
+			'Die volk murmureer teen Moses: “Wat moet ons drink?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Die drywer skreeu: daar kort bakstene. Wat doen jy?',
+			'Jou buurman het nie sy getal bakstene klaar nie. Hy gaan geslaan word.',
+		],
+		[
+			'Moses het gesê julle moet die Pasga haastig eet, aangetrek om te vertrek. Jou broer dink dis onnodig.',
+			'Langs die pad vra vreemdelinge om saam met Israel te trek.',
+		],
+		[
+			'Die volk raak paniekerig: “Was daar dan geen grafte in Egipte nie?” En jy?',
+			'Julle is aan die oorkant. Die water het oor die strydwaens teruggekeer.',
+		],
+		[
+			'Die dors brand in jou keel. Wat doen jy?',
+			'By Elim is daar twaalf fonteine en sewentig palmbome. Die laer slaan kamp op.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Saam met jou mense tot God roep',
+				'Stilletjies stoppels bymekaarmaak',
+				'Moses en Aäron beskuldig',
+			],
+			[
+				'Hom van jou bakstene gee',
+				'Vir jouself sê God het julle vergeet',
+				'Hom herinner aan die belofte aan Abraham',
+			],
+		],
+		[
+			[
+				'Presies doen wat God gesê het',
+				'Eers julle sakke volmaak',
+				'Met dié voorskrifte spot',
+			],
+			[
+				'Hulle in die laer verwelkom',
+				'Hulle jou padkos gee',
+				'Vir hulle bid en hulle na Moses bring',
+			],
+		],
+		[
+			[
+				'Saam met hulle teen Moses skreeu',
+				'Stilbly en op die HERE wag',
+				'Jou gesin kalmeer en naby jou hou',
+			],
+			[
+				'Saam met Moses en Mirjam sing',
+				'Optel wat Egipte op die oewer gelos het',
+				'Nou al bang wees vir die res van die reis',
+			],
+		],
+		[
+			[
+				'Saam met die ander murmureer',
+				'Tot die HERE roep, soos Moses',
+				'Jou watersak vir jouself hou',
+			],
+			[
+				'Die swakstes eerste laat drink',
+				'Die HERE dank wat genees',
+				'Die water mors: daar is genoeg',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Julle bid tot laat in die nag. Minder rus, maar God hoor.',
+				'Jy haal jou getal, maar elkeen dink net nog aan homself.',
+				'Soos die opsigters van Israel val jy Moses aan. Die volk raak verdeeld.',
+			],
+			[
+				'Jy put jouself uit, maar jou buurman word gespaar. Die volk staan saam.',
+				'Moedeloosheid kry jou beet. Tog onthou God sy verbond.',
+				'Julle lig julle koppe op: God het julle vaders \'n land beloof.',
+			],
+		],
+		[
+			[
+				'Jou gesin is gereed, met die staf in die hand, soos God beveel het.',
+				'Die sakke is vol, maar jou besittings het voor God se woord gekom.',
+				'Jou spot saai twyfel in die gesin.',
+			],
+			[
+				'\'n Gemengde menigte trek saam met Israel op. Die laer groei.',
+				'Hulle eet hulle versadig, maar die pad is lank en jou voorraad krimp.',
+				'Moses ontvang hulle. Jy deel \'n bietjie, en jou geloof groei.',
+			],
+		],
+		[
+			[
+				'Die vrees kry die oorhand. Jy vergeet alles wat God al gedoen het.',
+				'Jy bly kalm, maar rondom jou dink sommige jy is naïef.',
+				'Jou mense druk teen jou aan. Julle wag saam.',
+			],
+			[
+				'Die lied styg op: “Die HERE is my sterkte en psalm.”',
+				'Jou sakke word vol terwyl die ander God loof. Hulle verwyt jou.',
+				'Jy het pas gesien hoe die see oopgaan, en reeds twyfel jy.',
+			],
+		],
+		[
+			[
+				'Die murmurering swel aan en die laer kom in opstand teen Moses.',
+				'Die HERE wys Moses \'n stuk hout: in die water gegooi, maak dit die water soet.',
+				'Jou watersak is nog vol, maar jou vertroue het toegegaan.',
+			],
+			[
+				'Die oues en die kinders drink eerste. Die laer vind weer vrede.',
+				'Jy onthou sy woord: “Ek is die HERE wat jou gesond maak.”',
+				'Daar is vandag genoeg water, maar die watersakke vir die pad is leeg.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} ster',
+		other: '${n} sterre',
+	);
 }
 
 // Path: tour.spaces
@@ -5810,6 +6015,18 @@ class _Translations$journey$steps$firstEncouragement$af extends Translations$jou
 	// Translations
 	@override String get title => 'Aanmoediger';
 	@override String get text => 'Stuur \'n woord van aanmoediging aan \'n dissipel.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$af extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Die volk se geloof is amper op.';
+	@override String get supplies => 'Die voorraad is op.';
+	@override String get unity => 'Die volk val uitmekaar.';
 }
 
 // Path: tour.steps.homeDay
@@ -7774,6 +7991,7 @@ extension on TranslationsAf {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bybelwoordeboek: “${word}”',
 			'bibleStudy.noEntries' => 'Die woordeboek het geen artikel oor hierdie verse nie.',
 			'bibleStudy.inEnglish' => 'Die artikels is vir eers in Engels.',
+			'bibleStudy.translatedByAi' => 'Artikels deur kunsmatige intelligensie uit Engels vertaal.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, publieke domein), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebreeus',
 			'bibleStudy.greek' => 'Grieks',
@@ -7821,9 +8039,9 @@ extension on TranslationsAf {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Verwyder ${version} van jou foon?',
 			'bible.removeDownloadText' => 'Die hoofstukke wat jy reeds gelees het, bly sonder internet beskikbaar.',
 			'bible.offline' => 'Hierdie hoofstuk is nog nie op jou foon nie. Gaan weer aanlyn, of laai hierdie Bybel af om dit sonder netwerk te lees.',
-			'bible.notInVersion' => 'Hierdie gedeelte is nie in hierdie vertaling nie.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Hierdie gedeelte is nie in hierdie vertaling nie.',
 			'bible.marks' => 'My verse',
 			'bible.favorites' => 'Gestoor',
 			'bible.highlights' => 'Gemerk',
@@ -7892,6 +8110,7 @@ extension on TranslationsAf {
 			'bible.listen.play' => 'Speel',
 			'bible.listen.pause' => 'Onderbreek',
 			'bible.listen.creditHint' => 'Maak die Trésorsonore-webwerf oop',
+			'bible.listen.creditHintBsb' => 'Maak die OpenBible.com-webwerf oop',
 			'bible.listen.progress' => 'Vordering van die hoofstuk',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} van ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7900,7 +8119,7 @@ extension on TranslationsAf {
 			'bible.listen.collapse' => 'Vou toe',
 			'bible.listen.more' => 'Meer opsies',
 			'bible.listen.share' => 'Deel',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Kies die boek en hoofstuk',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Slegs stem',
@@ -7908,8 +8127,8 @@ extension on TranslationsAf {
 			'bible.listen.variantMain' => 'Hoofweergawe',
 			'bible.listen.variantVoice' => 'Slegs stem',
 			'bible.listen.read' => 'Lees',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Die Trésorsonore-stem lees die Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays lees die Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Agtergrondmusiek',
 			'bible.listen.noMusic' => 'Geen musiek',
 			'bible.listen.musicLow' => 'Sag',
@@ -7930,7 +8149,7 @@ extension on TranslationsAf {
 			'bible.listen.offline' => 'Geen netwerk nie',
 			'bible.listen.offlineText' => 'Hierdie hoofstuk is nog nie op jou foon nie.',
 			'bible.listen.phoneVoice' => 'Luister met die foon se stem',
-			'bible.listen.fromStart' => 'Trésorsonore lees die hoofstuk van die begin af.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} lees die hoofstuk van die begin af.',
 			'bible.listen.fromChapter' => 'Luister na die hoofstuk',
 			'bible.listen.stopMusic' => 'Stop die musiek',
 			'bible.listen.open' => 'Maak die speler oop',
@@ -7987,6 +8206,8 @@ extension on TranslationsAf {
 			'bible.studyHome.searchText' => '\'n Gedeelte of woorde',
 			'bible.studyHome.concordance' => 'Konkordansie',
 			'bible.studyHome.concordanceText' => '\'n Woord deur die hele Bybel',
+			'bible.studyHome.dictionary' => 'Woordeboek',
+			'bible.studyHome.dictionaryText' => 'Mense, plekke en woorde van die Bybel',
 			'bible.studyHome.meditation' => 'Meditasie',
 			'bible.studyHome.meditationText' => 'Vandag se vers, oordink',
 			'bible.studyHome.versions' => 'Vertalings',
@@ -8332,12 +8553,12 @@ extension on TranslationsAf {
 			'biblePlan.order' => 'Volgorde',
 			'biblePlan.orders.canonical' => 'Boek vir boek',
 			'biblePlan.orders.parallel' => 'OT + NT elke dag',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Daaglikse herinnering',
 			'biblePlan.reminderAt' => 'Herinneringstyd',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} hoofstukke in ${days} dae, ongeveer ${perDay} per dag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} hoofstuk', other: '${n} hoofstukke', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'in ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'ongeveer ${perDay} per dag',
 			'biblePlan.customDays' => 'Aantal dae',
@@ -8846,12 +9067,12 @@ extension on TranslationsAf {
 			'finances.categories.other' => 'Ander',
 			'finances.plan.title' => 'My plan vir die maand',
 			'finances.plan.noIncome' => 'Teken jou inkomste aan: jou plan vul homself in.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'vas',
 			'finances.plan.toGive' => ({required Object amount}) => 'Om te gee: ${amount}',
 			'finances.plan.given' => 'Gegee',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} daarvan oorgedra',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Om opsy te sit: ${amount}',
 			'finances.plan.saved' => 'Opsy gesit',
 			'finances.plan.choosePercent' => 'Kies \'n persentasie',
@@ -9220,7 +9441,7 @@ extension on TranslationsAf {
 			'invite.screen.discipleText' => 'Jou toekomstige dissipel teken aan met hierdie skakel: hulle stuur vir jou \'n dissipelmaker-versoek, wat jy met een tik aanvaar. Ná hul eerste week, \'n maand Premium vir elkeen van julle.',
 			'invite.screen.toDisciple' => 'Loop jy saam met iemand? Stuur jou dissipelmaker-skakel',
 			'invite.screen.shareButton' => 'Deel my skakel',
-			'invite.screen.share' => ({required Object link}) => 'Ek nooi jou na CMFI Connect, die gemeenskap se toep om elke dag jou wandel met God aan te teken. Teken aan met my skakel: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Ek nooi jou na CMFI Connect, die CMFI-app om elke dag saam met God te groei: die Bybel om te lees, na te luister en te bestudeer, gesange, gebed en afsonderingstye, preke, Bybelspeletjies, geleenthede, en selfs jou daaglikse verslag en jou finansies. Registreer met my skakel: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Ek nooi jou na CMFI Connect sodat ek saam met jou in jou wandel met God kan loop. Teken aan met hierdie skakel en kies my as jou dissipelmaker: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} persoon genooi', other: '${n} mense genooi', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} het hul eerste week voltooi', other: '${n} het hul eerste week voltooi', ), 
@@ -9360,12 +9581,12 @@ extension on TranslationsAf {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'Laai die les van hierdie kursus af', other: 'Laai die ${n} lesse van hierdie kursus af', ), 
 			'games.offlineKept' => 'Kursus op jou foon bewaar',
 			'games.offlineLoading' => 'Laai tans af…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => 'Werk by',
 			'games.offlineRemove' => 'Verwyder van die foon',
 			'games.offlineDone' => 'Kursus bewaar: jy kan sonder netwerk speel.',
 			'games.offlineBanner' => 'Aflyn: jou lesse sal gestuur word sodra die netwerk terug is.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Bewaar',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} les', other: '${n} lesse', ), 
@@ -9418,6 +9639,113 @@ extension on TranslationsAf {
 			'games.journey.done' => ({required Object place}) => '${place}, stadium voltooi',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} van ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} hart', other: '${n} harte', ), 
+			'games.exodus.faith' => 'Geloof',
+			'games.exodus.supplies' => 'Voorraad',
+			'games.exodus.unity' => 'Eenheid',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} van ${total}',
+			'games.exodus.promiseTitle' => 'Die belofte van die stadium',
+			'games.exodus.promiseKeep' => 'Hou dit vas: jy gaan dit nodig hê.',
+			'games.exodus.next' => 'Gaan voort',
+			'games.exodus.skipStory' => 'Slaan die verhaal oor',
+			'games.exodus.trialStart' => 'Begin die beproewing',
+			'games.exodus.trialPassed' => 'Beproewing geslaag!',
+			'games.exodus.trialFair' => 'Beproewing deurgekom',
+			'games.exodus.trialFailed' => 'Beproewing misluk',
+			'games.exodus.trialSkipped' => 'Die beproewing is vir jou oorgeslaan.',
+			'games.exodus.falterTitle' => 'Die volk wankel',
+			'games.exodus.falterText' => 'Sê die belofte op om die volk weer op te rig.',
+			'games.exodus.fallen.faith' => 'Die volk se geloof is amper op.',
+			'games.exodus.fallen.supplies' => 'Die voorraad is op.',
+			'games.exodus.fallen.unity' => 'Die volk val uitmekaar.',
+			'games.exodus.invoke' => 'Sê die belofte op',
+			'games.exodus.invokeDone' => 'Die belofte rig die volk op!',
+			'games.exodus.lostTitle' => 'Die volk het moed verloor',
+			'games.exodus.lostText' => 'Begin die stadium van voor af: die belofte wag vir jou.',
+			'games.exodus.retry' => 'Begin die stadium oor',
+			'games.exodus.engraveTitle' => 'Graveer die belofte',
+			'games.exodus.engraveHint' => 'Tik die woorde wat ontbreek, in die regte volgorde.',
+			'games.exodus.engraveFlawless' => 'Sonder \'n fout gegraveer!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} fout', other: '${n} foute', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} ster uit 3', other: '${n} sterre uit 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} sekonde', other: '${n} sekondes', ), 
+			'games.exodus.promises' => 'My beloftes',
+			'games.exodus.promisesEmpty' => 'Voltooi \'n stadium om jou eerste belofte te graveer.',
+			'games.exodus.bricksHint' => 'Tik op die skerm om die baksteen reg bo die stapel te laat val.',
+			'games.exodus.marchHint' => 'Tik bo of onder jou om van ry te verander. Vermy die rotse, maak die gesinne bymekaar.',
+			'games.exodus.springsHint' => 'Tik op die kanale om hulle te draai, en lei die water van die fonteine tot by die palmbome.',
+			'games.exodus.trials.0' => 'Die bakstene',
+			'games.exodus.trials.1' => 'Die vuurkolom',
+			'games.exodus.trials.2' => 'Tussen die waters',
+			'games.exodus.trials.3' => 'Die twaalf fonteine',
+			'games.exodus.story.0.0' => 'In Egipte het Farao van jou volk slawe gemaak: bakstene, klei en houe.',
+			'games.exodus.story.0.1' => 'Moses en Aäron vra hom om Israel te laat gaan. Farao weier.',
+			'games.exodus.story.0.2' => 'Nog erger: hy neem die strooi weg, maar eis net soveel bakstene as voorheen.',
+			'games.exodus.story.1.0' => 'Tien plae het Egipte getref. Vannag is die laaste.',
+			'games.exodus.story.1.1' => 'Elke gesin eet die Pasgalam, reg om te vertrek, met die staf in die hand.',
+			'games.exodus.story.1.2' => 'Die oggend gee Farao toe: Israel trek uit Egipte.',
+			'games.exodus.story.2.0' => 'Farao is spyt dat hy Israel laat gaan het: sy strydwaens agtervolg julle.',
+			'games.exodus.story.2.1' => 'Voor julle die see. Agter julle die leër van Egipte.',
+			'games.exodus.story.2.2' => 'Moses steek sy hand uit, en \'n oostewind waai die hele nag.',
+			'games.exodus.story.3.0' => 'Drie dae in die woestyn Sur, sonder om water te kry.',
+			'games.exodus.story.3.1' => 'By Mara is die water bitter: niemand kan dit drink nie.',
+			'games.exodus.story.3.2' => 'Die volk murmureer teen Moses: “Wat moet ons drink?”',
+			'games.exodus.questions.0.0' => 'Die drywer skreeu: daar kort bakstene. Wat doen jy?',
+			'games.exodus.questions.0.1' => 'Jou buurman het nie sy getal bakstene klaar nie. Hy gaan geslaan word.',
+			'games.exodus.questions.1.0' => 'Moses het gesê julle moet die Pasga haastig eet, aangetrek om te vertrek. Jou broer dink dis onnodig.',
+			'games.exodus.questions.1.1' => 'Langs die pad vra vreemdelinge om saam met Israel te trek.',
+			'games.exodus.questions.2.0' => 'Die volk raak paniekerig: “Was daar dan geen grafte in Egipte nie?” En jy?',
+			'games.exodus.questions.2.1' => 'Julle is aan die oorkant. Die water het oor die strydwaens teruggekeer.',
+			'games.exodus.questions.3.0' => 'Die dors brand in jou keel. Wat doen jy?',
+			'games.exodus.questions.3.1' => 'By Elim is daar twaalf fonteine en sewentig palmbome. Die laer slaan kamp op.',
+			'games.exodus.choices.0.0.0' => 'Saam met jou mense tot God roep',
+			'games.exodus.choices.0.0.1' => 'Stilletjies stoppels bymekaarmaak',
+			'games.exodus.choices.0.0.2' => 'Moses en Aäron beskuldig',
+			'games.exodus.choices.0.1.0' => 'Hom van jou bakstene gee',
+			'games.exodus.choices.0.1.1' => 'Vir jouself sê God het julle vergeet',
+			'games.exodus.choices.0.1.2' => 'Hom herinner aan die belofte aan Abraham',
+			'games.exodus.choices.1.0.0' => 'Presies doen wat God gesê het',
+			'games.exodus.choices.1.0.1' => 'Eers julle sakke volmaak',
+			'games.exodus.choices.1.0.2' => 'Met dié voorskrifte spot',
+			'games.exodus.choices.1.1.0' => 'Hulle in die laer verwelkom',
+			'games.exodus.choices.1.1.1' => 'Hulle jou padkos gee',
+			'games.exodus.choices.1.1.2' => 'Vir hulle bid en hulle na Moses bring',
+			'games.exodus.choices.2.0.0' => 'Saam met hulle teen Moses skreeu',
+			'games.exodus.choices.2.0.1' => 'Stilbly en op die HERE wag',
+			'games.exodus.choices.2.0.2' => 'Jou gesin kalmeer en naby jou hou',
+			'games.exodus.choices.2.1.0' => 'Saam met Moses en Mirjam sing',
+			'games.exodus.choices.2.1.1' => 'Optel wat Egipte op die oewer gelos het',
+			'games.exodus.choices.2.1.2' => 'Nou al bang wees vir die res van die reis',
+			'games.exodus.choices.3.0.0' => 'Saam met die ander murmureer',
+			'games.exodus.choices.3.0.1' => 'Tot die HERE roep, soos Moses',
+			'games.exodus.choices.3.0.2' => 'Jou watersak vir jouself hou',
+			'games.exodus.choices.3.1.0' => 'Die swakstes eerste laat drink',
+			'games.exodus.choices.3.1.1' => 'Die HERE dank wat genees',
+			'games.exodus.choices.3.1.2' => 'Die water mors: daar is genoeg',
+			'games.exodus.outcomes.0.0.0' => 'Julle bid tot laat in die nag. Minder rus, maar God hoor.',
+			'games.exodus.outcomes.0.0.1' => 'Jy haal jou getal, maar elkeen dink net nog aan homself.',
+			'games.exodus.outcomes.0.0.2' => 'Soos die opsigters van Israel val jy Moses aan. Die volk raak verdeeld.',
+			'games.exodus.outcomes.0.1.0' => 'Jy put jouself uit, maar jou buurman word gespaar. Die volk staan saam.',
+			'games.exodus.outcomes.0.1.1' => 'Moedeloosheid kry jou beet. Tog onthou God sy verbond.',
+			'games.exodus.outcomes.0.1.2' => 'Julle lig julle koppe op: God het julle vaders \'n land beloof.',
+			'games.exodus.outcomes.1.0.0' => 'Jou gesin is gereed, met die staf in die hand, soos God beveel het.',
+			'games.exodus.outcomes.1.0.1' => 'Die sakke is vol, maar jou besittings het voor God se woord gekom.',
+			'games.exodus.outcomes.1.0.2' => 'Jou spot saai twyfel in die gesin.',
+			'games.exodus.outcomes.1.1.0' => '\'n Gemengde menigte trek saam met Israel op. Die laer groei.',
+			'games.exodus.outcomes.1.1.1' => 'Hulle eet hulle versadig, maar die pad is lank en jou voorraad krimp.',
+			'games.exodus.outcomes.1.1.2' => 'Moses ontvang hulle. Jy deel \'n bietjie, en jou geloof groei.',
+			'games.exodus.outcomes.2.0.0' => 'Die vrees kry die oorhand. Jy vergeet alles wat God al gedoen het.',
+			'games.exodus.outcomes.2.0.1' => 'Jy bly kalm, maar rondom jou dink sommige jy is naïef.',
+			'games.exodus.outcomes.2.0.2' => 'Jou mense druk teen jou aan. Julle wag saam.',
+			'games.exodus.outcomes.2.1.0' => 'Die lied styg op: “Die HERE is my sterkte en psalm.”',
+			'games.exodus.outcomes.2.1.1' => 'Jou sakke word vol terwyl die ander God loof. Hulle verwyt jou.',
+			'games.exodus.outcomes.2.1.2' => 'Jy het pas gesien hoe die see oopgaan, en reeds twyfel jy.',
+			'games.exodus.outcomes.3.0.0' => 'Die murmurering swel aan en die laer kom in opstand teen Moses.',
+			'games.exodus.outcomes.3.0.1' => 'Die HERE wys Moses \'n stuk hout: in die water gegooi, maak dit die water soet.',
+			'games.exodus.outcomes.3.0.2' => 'Jou watersak is nog vol, maar jou vertroue het toegegaan.',
+			'games.exodus.outcomes.3.1.0' => 'Die oues en die kinders drink eerste. Die laer vind weer vrede.',
+			'games.exodus.outcomes.3.1.1' => 'Jy onthou sy woord: “Ek is die HERE wat jou gesond maak.”',
+			'games.exodus.outcomes.3.1.2' => 'Daar is vandag genoeg water, maar die watersakke vir die pad is leeg.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} ster', other: '${n} sterre', ), 
 			'sheetImport.title' => 'Voer in vanaf Excel',
 			'sheetImport.intro' => 'Vul jou vorige dae in een slag in: \'n Excel-lêer, een ry per dag. \'n Dag wat reeds \'n verslag het, word nooit vervang nie.',
 			'sheetImport.dateColumn' => 'Datum',

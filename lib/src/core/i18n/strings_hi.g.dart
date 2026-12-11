@@ -1172,6 +1172,7 @@ class _Translations$bibleStudy$hi extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'बाइबल शब्दकोश: “${word}”';
 	@override String get noEntries => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।';
 	@override String get inEnglish => 'लेख अभी अंग्रेज़ी में हैं।';
+	@override String get translatedByAi => 'लेख कृत्रिम बुद्धिमत्ता द्वारा अंग्रेज़ी से अनूदित।';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)';
 	@override String get hebrew => 'इब्रानी';
 	@override String get greek => 'यूनानी';
@@ -2608,6 +2609,7 @@ class _Translations$games$hi extends Translations$games$fr {
 		one: '${n} दिल',
 		other: '${n} दिल',
 	);
+	@override late final _Translations$games$exodus$hi exodus = _Translations$games$exodus$hi._(_root);
 }
 
 // Path: sheetImport
@@ -4124,6 +4126,7 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get play => 'सुनें';
 	@override String get pause => 'रोकें';
 	@override String get creditHint => 'Trésorsonore की वेबसाइट खोलें';
+	@override String get creditHintBsb => 'OpenBible.com वेबसाइट खोलें';
 	@override String get progress => 'अध्याय की प्रगति';
 	@override String progressValue({required Object duration, required Object position}) => '${duration} में से ${position}';
 	@override String minutes({required Object m, required Object s}) => '${m} मि. ${s} से.';
@@ -4132,7 +4135,7 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get collapse => 'छोटा करो';
 	@override String get more => 'और विकल्प';
 	@override String get share => 'साझा करो';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'पुस्तक और अध्याय चुनो';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · केवल आवाज़';
@@ -4140,8 +4143,8 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get variantMain => 'मुख्य संस्करण';
 	@override String get variantVoice => 'केवल आवाज़';
 	@override String get read => 'पढ़ो';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।';
+	@override String get voiceInfoBsb => 'बैरी हेज़ Berean Standard Bible (BSB) पढ़ते हैं।';
 	@override String get music => 'पृष्ठभूमि संगीत';
 	@override String get noMusic => 'बिना संगीत';
 	@override String get musicLow => 'धीमा';
@@ -4165,7 +4168,7 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get offline => 'नेटवर्क नहीं है';
 	@override String get offlineText => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।';
 	@override String get phoneVoice => 'फ़ोन की आवाज़ में सुनो';
-	@override String get fromStart => 'Trésorsonore अध्याय को शुरू से पढ़ता है।';
+	@override String fromStart({required Object voice}) => '${voice} अध्याय को शुरू से पढ़ता है।';
 	@override String get fromChapter => 'अध्याय सुनो';
 	@override String get stopMusic => 'संगीत बंद करो';
 	@override String get open => 'प्लेयर खोलो';
@@ -4217,6 +4220,8 @@ class _Translations$bible$studyHome$hi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'कोई अंश या शब्द';
 	@override String get concordance => 'शब्द-अनुक्रमणिका';
 	@override String get concordanceText => 'पूरी बाइबल में एक शब्द';
+	@override String get dictionary => 'शब्दकोश';
+	@override String get dictionaryText => 'बाइबल के लोग, स्थान और शब्द';
 	@override String get meditation => 'मनन';
 	@override String get meditationText => 'आज का वचन, मनन के लिए';
 	@override String get versions => 'संस्करण';
@@ -5023,7 +5028,7 @@ class _Translations$invite$screen$hi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।';
 	@override String get toDisciple => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो';
 	@override String get shareButton => 'मेरा लिंक साझा करो';
-	@override String share({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}';
+	@override String share({required Object link}) => 'तुम्हें CMFI Connect पर मेरा निमंत्रण है, CMFI का ऐप जिससे हर दिन परमेश्वर के साथ बढ़ते जाओ: बाइबल पढ़ने, सुनने और अध्ययन करने के लिए, भजन, प्रार्थना और एकांत समय, शिक्षाएँ, बाइबल के खेल, कार्यक्रम, और तुम्हारी दैनिक रिपोर्ट और तुम्हारा हिसाब-किताब भी। मेरे लिंक से रजिस्टर करो: ${link}';
 	@override String discipleShare({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} व्यक्ति आमंत्रित',
@@ -5104,6 +5109,206 @@ class _Translations$games$journey$hi extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, खेलने के लिए पड़ाव';
 	@override String done({required Object place}) => '${place}, पड़ाव पार';
 	@override String kept({required Object total, required Object n}) => '${total} में से ${n}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$hi extends Translations$games$exodus$fr {
+	_Translations$games$exodus$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'विश्वास';
+	@override String get supplies => 'रसद';
+	@override String get unity => 'एकता';
+	@override String gauge({required Object name, required Object total, required Object n}) => '${name}, ${total} में से ${n}';
+	@override String get promiseTitle => 'इस पड़ाव की प्रतिज्ञा';
+	@override String get promiseKeep => 'इसे संभालकर रखो: तुम्हें इसकी ज़रूरत पड़ेगी।';
+	@override String get next => 'आगे बढ़ो';
+	@override String get skipStory => 'कहानी छोड़ो';
+	@override String get trialStart => 'परीक्षा शुरू करो';
+	@override String get trialPassed => 'परीक्षा में सफल!';
+	@override String get trialFair => 'परीक्षा पार हुई';
+	@override String get trialFailed => 'परीक्षा में असफल';
+	@override String get trialSkipped => 'यह परीक्षा तुम्हारे लिए छोड़ दी गई।';
+	@override String get falterTitle => 'लोग डगमगा रहे हैं';
+	@override String get falterText => 'लोगों को फिर से खड़ा करने के लिए प्रतिज्ञा दोहराओ।';
+	@override late final _Translations$games$exodus$fallen$hi fallen = _Translations$games$exodus$fallen$hi._(_root);
+	@override String get invoke => 'प्रतिज्ञा दोहराओ';
+	@override String get invokeDone => 'प्रतिज्ञा ने लोगों को फिर खड़ा किया!';
+	@override String get lostTitle => 'लोगों का हौसला टूट गया';
+	@override String get lostText => 'पड़ाव फिर से शुरू से खेलो: प्रतिज्ञा तुम्हारी राह देख रही है।';
+	@override String get retry => 'पड़ाव फिर से शुरू करो';
+	@override String get engraveTitle => 'प्रतिज्ञा खोदकर लिखो';
+	@override String get engraveHint => 'छूटे हुए शब्दों को क्रम से छुओ।';
+	@override String get engraveFlawless => 'बिना किसी गलती के खुद गई!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} गलती',
+		other: '${n} गलतियाँ',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '3 में से ${n} तारा',
+		other: '3 में से ${n} तारे',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} सेकंड',
+		other: '${n} सेकंड',
+	);
+	@override String get promises => 'मेरी प्रतिज्ञाएँ';
+	@override String get promisesEmpty => 'अपनी पहली प्रतिज्ञा खोदने के लिए एक पड़ाव पार करो।';
+	@override String get bricksHint => 'ईंट को ढेर के ठीक ऊपर गिराने के लिए स्क्रीन छुओ।';
+	@override String get marchHint => 'कतार बदलने के लिए अपने ऊपर या नीचे छुओ। चट्टानों से बचो, परिवारों को इकट्ठा करो।';
+	@override String get springsHint => 'नालियों को घुमाने के लिए उन्हें छुओ और सोतों का पानी खजूर के पेड़ों तक पहुँचाओ।';
+	@override List<String> get trials => [
+		'ईंटें',
+		'आग का खंभा',
+		'जल के बीच',
+		'बारह सोते',
+	];
+	@override List<List<String>> get story => [
+		[
+			'मिस्र में फ़िरौन ने तुम्हारे लोगों को दास बना दिया है: ईंटें, गारा और मार।',
+			'मूसा और हारून उससे इस्राएल को जाने देने को कहते हैं। फ़िरौन मना कर देता है।',
+			'इससे भी बुरा: वह भूसा देना बंद कर देता है, पर ईंटें उतनी ही माँगता है।',
+		],
+		[
+			'दस विपत्तियों ने मिस्र को मारा है। यह आख़िरी रात है।',
+			'हर परिवार फसह का मेमना खाता है, जाने को तैयार, हाथ में लाठी लिए।',
+			'सुबह फ़िरौन हार मान लेता है: इस्राएल मिस्र से निकल पड़ता है।',
+		],
+		[
+			'फ़िरौन पछताता है कि उसने इस्राएल को जाने दिया: उसके रथ तुम्हारा पीछा कर रहे हैं।',
+			'आगे समुद्र है। पीछे मिस्र की सेना।',
+			'मूसा अपना हाथ बढ़ाता है, और रात भर पुरवाई चलती है।',
+		],
+		[
+			'शूर के जंगल में तीन दिन, और कहीं पानी नहीं।',
+			'मारा में पानी कड़वा है: कोई उसे पी नहीं सकता।',
+			'लोग मूसा पर बुड़बुड़ाते हैं: “हम क्या पीएं?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'बेगार करानेवाला चिल्लाता है: ईंटें कम हैं। तुम क्या करोगे?',
+			'तुम्हारे पड़ोसी की ईंटों की गिनती पूरी नहीं हुई। उसे पीटा जाएगा।',
+		],
+		[
+			'मूसा ने कहा है कि फसह जल्दी-जल्दी खाओ, जाने के कपड़े पहने हुए। तुम्हारा भाई इसे बेकार समझता है।',
+			'रास्ते में कुछ परदेशी इस्राएल के साथ चलना चाहते हैं।',
+		],
+		[
+			'लोग घबरा गए हैं: “क्या मिस्र में कबरें न थीं?” और तुम?',
+			'तुम दूसरे किनारे पर हो। पानी लौटकर रथों पर आ गया है।',
+		],
+		[
+			'प्यास से तुम्हारा गला जल रहा है। तुम क्या करोगे?',
+			'एलीम में पानी के बारह सोते और सत्तर खजूर के पेड़ हैं। छावनी वहीं डेरा डालती है।',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'अपने लोगों के साथ परमेश्वर की दोहाई देना',
+				'चुपके से ठूँठ बटोरना',
+				'मूसा और हारून पर दोष लगाना',
+			],
+			[
+				'उसे अपनी कुछ ईंटें देना',
+				'मान लेना कि परमेश्वर तुम्हें भूल गया है',
+				'उसे इब्राहीम से की गई प्रतिज्ञा याद दिलाना',
+			],
+		],
+		[
+			[
+				'ठीक वैसा ही करना जैसा परमेश्वर ने कहा',
+				'पहले अपने बोरे भरना',
+				'इन निर्देशों का मज़ाक उड़ाना',
+			],
+			[
+				'उन्हें छावनी में अपनाना',
+				'उन्हें अपना रास्ते का भोजन देना',
+				'उनके लिए प्रार्थना करना और उन्हें मूसा के पास ले जाना',
+			],
+		],
+		[
+			[
+				'उनके साथ मूसा के विरुद्ध चिल्लाना',
+				'चुप रहकर यहोवा की बाट जोहना',
+				'अपने परिवार को शांत करना और पास रखना',
+			],
+			[
+				'मूसा और मरियम के साथ गाना',
+				'मिस्र ने किनारे पर जो छोड़ा उसे बटोरना',
+				'अभी से आगे की यात्रा से डरना',
+			],
+		],
+		[
+			[
+				'दूसरों के साथ बुड़बुड़ाना',
+				'मूसा की तरह यहोवा की दोहाई देना',
+				'अपनी मशक अपने पास रखना',
+			],
+			[
+				'पहले सबसे कमज़ोरों को पानी पिलाना',
+				'चंगा करनेवाले यहोवा का धन्यवाद करना',
+				'पानी बर्बाद करना: बहुत है',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'तुम देर रात तक प्रार्थना करते हो। आराम कम, पर परमेश्वर सुनता है।',
+				'तुम्हारी गिनती पूरी है, पर अब हर कोई सिर्फ़ अपने बारे में सोचता है।',
+				'इस्राएल के सरदारों की तरह तुम मूसा पर दोष लगाते हो। लोग बँट जाते हैं।',
+			],
+			[
+				'तुम थककर चूर हो, पर तुम्हारा पड़ोसी बच गया। लोग एक-दूसरे का साथ देते हैं।',
+				'निराशा तुम्हें घेर लेती है। फिर भी परमेश्वर अपनी वाचा को याद रखता है।',
+				'तुम सिर उठाते हो: परमेश्वर ने तुम्हारे पूर्वजों से एक देश की प्रतिज्ञा की है।',
+			],
+		],
+		[
+			[
+				'तुम्हारा परिवार तैयार है, हाथ में लाठी लिए, जैसा परमेश्वर ने आज्ञा दी।',
+				'बोरे भरे हैं, पर तुम्हारा सामान परमेश्वर के वचन से पहले आ गया।',
+				'तुम्हारा मज़ाक परिवार में शक के बीज बोता है।',
+			],
+			[
+				'हर तरह के लोगों की एक मिली-जुली भीड़ इस्राएल के साथ चलती है। छावनी बढ़ती है।',
+				'वे भरपेट खाते हैं, पर रास्ता लंबा है और तुम्हारा भंडार घट रहा है।',
+				'मूसा उन्हें अपनाता है। तुम थोड़ा बाँटते हो, और तुम्हारा विश्वास बढ़ता है।',
+			],
+		],
+		[
+			[
+				'डर हावी हो जाता है। परमेश्वर ने जो कुछ किया, तुम सब भूल जाते हो।',
+				'तुम शांत रहते हो, पर आसपास कुछ लोग तुम्हें भोला समझते हैं।',
+				'तुम्हारे अपने तुमसे सटकर रहते हैं। तुम साथ मिलकर प्रतीक्षा करते हो।',
+			],
+			[
+				'गीत ऊँचा उठता है: “यहोवा मेरा बल और भजन का विषय है।”',
+				'दूसरे परमेश्वर की स्तुति कर रहे हैं और तुम्हारे बोरे भर रहे हैं। लोग तुम्हें टोकते हैं।',
+				'तुमने अभी-अभी समुद्र को फटते देखा, और अभी से शक करने लगे।',
+			],
+		],
+		[
+			[
+				'कुड़कुड़ाहट बढ़ती है और छावनी मूसा के विरुद्ध खड़ी हो जाती है।',
+				'यहोवा मूसा को एक पेड़ दिखाता है: पानी में डालते ही पानी मीठा हो जाता है।',
+				'तुम्हारी मशक अब भी भरी है, पर तुम्हारा भरोसा बंद हो गया है।',
+			],
+			[
+				'बूढ़े और बच्चे पहले पीते हैं। छावनी में फिर से शांति है।',
+				'तुम्हें उसका वचन याद आता है: “मैं तुम्हारा चंगा करनेवाला यहोवा हूँ।”',
+				'आज पानी की कमी नहीं, पर रास्ते की मशकें खाली हैं।',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} तारा',
+		other: '${n} तारे',
+	);
 }
 
 // Path: tour.spaces
@@ -5796,6 +6001,18 @@ class _Translations$journey$steps$firstEncouragement$hi extends Translations$jou
 	// Translations
 	@override String get title => 'प्रोत्साहक';
 	@override String get text => 'किसी चेले को प्रोत्साहन का संदेश भेजो।';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$hi extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'लोगों का विश्वास ख़त्म होने को है।';
+	@override String get supplies => 'रसद ख़त्म हो गई है।';
+	@override String get unity => 'लोग बँट रहे हैं।';
 }
 
 // Path: tour.steps.homeDay
@@ -7760,6 +7977,7 @@ extension on TranslationsHi {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'बाइबल शब्दकोश: “${word}”',
 			'bibleStudy.noEntries' => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।',
 			'bibleStudy.inEnglish' => 'लेख अभी अंग्रेज़ी में हैं।',
+			'bibleStudy.translatedByAi' => 'लेख कृत्रिम बुद्धिमत्ता द्वारा अंग्रेज़ी से अनूदित।',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'इब्रानी',
 			'bibleStudy.greek' => 'यूनानी',
@@ -7807,9 +8025,9 @@ extension on TranslationsHi {
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
 			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
 			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
-			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			'bible.marks' => 'मेरे पद',
 			'bible.favorites' => 'सहेजे गए',
 			'bible.highlights' => 'हाइलाइट किए गए',
@@ -7878,6 +8096,7 @@ extension on TranslationsHi {
 			'bible.listen.play' => 'सुनें',
 			'bible.listen.pause' => 'रोकें',
 			'bible.listen.creditHint' => 'Trésorsonore की वेबसाइट खोलें',
+			'bible.listen.creditHintBsb' => 'OpenBible.com वेबसाइट खोलें',
 			'bible.listen.progress' => 'अध्याय की प्रगति',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} में से ${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} मि. ${s} से.',
@@ -7886,7 +8105,7 @@ extension on TranslationsHi {
 			'bible.listen.collapse' => 'छोटा करो',
 			'bible.listen.more' => 'और विकल्प',
 			'bible.listen.share' => 'साझा करो',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'पुस्तक और अध्याय चुनो',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · केवल आवाज़',
@@ -7894,8 +8113,8 @@ extension on TranslationsHi {
 			'bible.listen.variantMain' => 'मुख्य संस्करण',
 			'bible.listen.variantVoice' => 'केवल आवाज़',
 			'bible.listen.read' => 'पढ़ो',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।',
+			'bible.listen.voiceInfoBsb' => 'बैरी हेज़ Berean Standard Bible (BSB) पढ़ते हैं।',
 			'bible.listen.music' => 'पृष्ठभूमि संगीत',
 			'bible.listen.noMusic' => 'बिना संगीत',
 			'bible.listen.musicLow' => 'धीमा',
@@ -7916,7 +8135,7 @@ extension on TranslationsHi {
 			'bible.listen.offline' => 'नेटवर्क नहीं है',
 			'bible.listen.offlineText' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।',
 			'bible.listen.phoneVoice' => 'फ़ोन की आवाज़ में सुनो',
-			'bible.listen.fromStart' => 'Trésorsonore अध्याय को शुरू से पढ़ता है।',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} अध्याय को शुरू से पढ़ता है।',
 			'bible.listen.fromChapter' => 'अध्याय सुनो',
 			'bible.listen.stopMusic' => 'संगीत बंद करो',
 			'bible.listen.open' => 'प्लेयर खोलो',
@@ -7973,6 +8192,8 @@ extension on TranslationsHi {
 			'bible.studyHome.searchText' => 'कोई अंश या शब्द',
 			'bible.studyHome.concordance' => 'शब्द-अनुक्रमणिका',
 			'bible.studyHome.concordanceText' => 'पूरी बाइबल में एक शब्द',
+			'bible.studyHome.dictionary' => 'शब्दकोश',
+			'bible.studyHome.dictionaryText' => 'बाइबल के लोग, स्थान और शब्द',
 			'bible.studyHome.meditation' => 'मनन',
 			'bible.studyHome.meditationText' => 'आज का वचन, मनन के लिए',
 			'bible.studyHome.versions' => 'संस्करण',
@@ -8318,12 +8539,12 @@ extension on TranslationsHi {
 			'biblePlan.order' => 'क्रम',
 			'biblePlan.orders.canonical' => 'पुस्तक दर पुस्तक',
 			'biblePlan.orders.parallel' => 'पुराना + नया हर दिन',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'रोज़ का रिमाइंडर',
 			'biblePlan.reminderAt' => 'रिमाइंडर का समय',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} दिनों में ${chapters} अध्याय, रोज़ लगभग ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} में',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'रोज़ लगभग ${perDay}',
 			'biblePlan.customDays' => 'दिनों की संख्या',
@@ -8832,12 +9053,12 @@ extension on TranslationsHi {
 			'finances.categories.other' => 'अन्य',
 			'finances.plan.title' => 'इस महीने की मेरी योजना',
 			'finances.plan.noIncome' => 'अपनी आय लिखो: तुम्हारी योजना अपने आप भर जाती है।',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'तय',
 			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
 			'finances.plan.given' => 'दे दिया',
 			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'बचाना है: ${amount}',
 			'finances.plan.saved' => 'बचा लिया',
 			'finances.plan.choosePercent' => 'प्रतिशत चुनो',
@@ -9196,7 +9417,7 @@ extension on TranslationsHi {
 			'invite.screen.discipleText' => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।',
 			'invite.screen.toDisciple' => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो',
 			'invite.screen.shareButton' => 'मेरा लिंक साझा करो',
-			'invite.screen.share' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'तुम्हें CMFI Connect पर मेरा निमंत्रण है, CMFI का ऐप जिससे हर दिन परमेश्वर के साथ बढ़ते जाओ: बाइबल पढ़ने, सुनने और अध्ययन करने के लिए, भजन, प्रार्थना और एकांत समय, शिक्षाएँ, बाइबल के खेल, कार्यक्रम, और तुम्हारी दैनिक रिपोर्ट और तुम्हारा हिसाब-किताब भी। मेरे लिंक से रजिस्टर करो: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति आमंत्रित', other: '${n} लोग आमंत्रित', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} ने अपना पहला हफ़्ता पूरा किया', other: '${n} ने अपना पहला हफ़्ता पूरा किया', ), 
@@ -9346,12 +9567,12 @@ extension on TranslationsHi {
 			'games.flightTitle' => 'उड़ता वचन',
 			'games.flightText' => 'बोनस: वचन के शब्दों को क्रम से पकड़ो',
 			'games.flightHint' => 'ज़ोए को उड़ाने के लिए उसके ऊपर या नीचे छुओ, और शब्दों को क्रम से पकड़ो।',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightWon' => 'वचन याद हो गया!',
 			'games.flightLost' => 'ज़ोए के दिल ख़त्म हो गए',
 			'games.flightLostText' => 'कोई बात नहीं: वचन तुम्हारा इंतज़ार कर रहा है। फिर से कोशिश करो!',
 			'games.flightAgain' => 'फिर से',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightNext' => 'दूसरा वचन',
 			'games.flightDone' => 'पूरा',
 			'games.journey.title' => 'कनान की विजय',
@@ -9394,6 +9615,113 @@ extension on TranslationsHi {
 			'games.journey.done' => ({required Object place}) => '${place}, पड़ाव पार',
 			'games.journey.kept' => ({required Object total, required Object n}) => '${total} में से ${n}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिल', other: '${n} दिल', ), 
+			'games.exodus.faith' => 'विश्वास',
+			'games.exodus.supplies' => 'रसद',
+			'games.exodus.unity' => 'एकता',
+			'games.exodus.gauge' => ({required Object name, required Object total, required Object n}) => '${name}, ${total} में से ${n}',
+			'games.exodus.promiseTitle' => 'इस पड़ाव की प्रतिज्ञा',
+			'games.exodus.promiseKeep' => 'इसे संभालकर रखो: तुम्हें इसकी ज़रूरत पड़ेगी।',
+			'games.exodus.next' => 'आगे बढ़ो',
+			'games.exodus.skipStory' => 'कहानी छोड़ो',
+			'games.exodus.trialStart' => 'परीक्षा शुरू करो',
+			'games.exodus.trialPassed' => 'परीक्षा में सफल!',
+			'games.exodus.trialFair' => 'परीक्षा पार हुई',
+			'games.exodus.trialFailed' => 'परीक्षा में असफल',
+			'games.exodus.trialSkipped' => 'यह परीक्षा तुम्हारे लिए छोड़ दी गई।',
+			'games.exodus.falterTitle' => 'लोग डगमगा रहे हैं',
+			'games.exodus.falterText' => 'लोगों को फिर से खड़ा करने के लिए प्रतिज्ञा दोहराओ।',
+			'games.exodus.fallen.faith' => 'लोगों का विश्वास ख़त्म होने को है।',
+			'games.exodus.fallen.supplies' => 'रसद ख़त्म हो गई है।',
+			'games.exodus.fallen.unity' => 'लोग बँट रहे हैं।',
+			'games.exodus.invoke' => 'प्रतिज्ञा दोहराओ',
+			'games.exodus.invokeDone' => 'प्रतिज्ञा ने लोगों को फिर खड़ा किया!',
+			'games.exodus.lostTitle' => 'लोगों का हौसला टूट गया',
+			'games.exodus.lostText' => 'पड़ाव फिर से शुरू से खेलो: प्रतिज्ञा तुम्हारी राह देख रही है।',
+			'games.exodus.retry' => 'पड़ाव फिर से शुरू करो',
+			'games.exodus.engraveTitle' => 'प्रतिज्ञा खोदकर लिखो',
+			'games.exodus.engraveHint' => 'छूटे हुए शब्दों को क्रम से छुओ।',
+			'games.exodus.engraveFlawless' => 'बिना किसी गलती के खुद गई!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} गलती', other: '${n} गलतियाँ', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '3 में से ${n} तारा', other: '3 में से ${n} तारे', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} सेकंड', other: '${n} सेकंड', ), 
+			'games.exodus.promises' => 'मेरी प्रतिज्ञाएँ',
+			'games.exodus.promisesEmpty' => 'अपनी पहली प्रतिज्ञा खोदने के लिए एक पड़ाव पार करो।',
+			'games.exodus.bricksHint' => 'ईंट को ढेर के ठीक ऊपर गिराने के लिए स्क्रीन छुओ।',
+			'games.exodus.marchHint' => 'कतार बदलने के लिए अपने ऊपर या नीचे छुओ। चट्टानों से बचो, परिवारों को इकट्ठा करो।',
+			'games.exodus.springsHint' => 'नालियों को घुमाने के लिए उन्हें छुओ और सोतों का पानी खजूर के पेड़ों तक पहुँचाओ।',
+			'games.exodus.trials.0' => 'ईंटें',
+			'games.exodus.trials.1' => 'आग का खंभा',
+			'games.exodus.trials.2' => 'जल के बीच',
+			'games.exodus.trials.3' => 'बारह सोते',
+			'games.exodus.story.0.0' => 'मिस्र में फ़िरौन ने तुम्हारे लोगों को दास बना दिया है: ईंटें, गारा और मार।',
+			'games.exodus.story.0.1' => 'मूसा और हारून उससे इस्राएल को जाने देने को कहते हैं। फ़िरौन मना कर देता है।',
+			'games.exodus.story.0.2' => 'इससे भी बुरा: वह भूसा देना बंद कर देता है, पर ईंटें उतनी ही माँगता है।',
+			'games.exodus.story.1.0' => 'दस विपत्तियों ने मिस्र को मारा है। यह आख़िरी रात है।',
+			'games.exodus.story.1.1' => 'हर परिवार फसह का मेमना खाता है, जाने को तैयार, हाथ में लाठी लिए।',
+			'games.exodus.story.1.2' => 'सुबह फ़िरौन हार मान लेता है: इस्राएल मिस्र से निकल पड़ता है।',
+			'games.exodus.story.2.0' => 'फ़िरौन पछताता है कि उसने इस्राएल को जाने दिया: उसके रथ तुम्हारा पीछा कर रहे हैं।',
+			'games.exodus.story.2.1' => 'आगे समुद्र है। पीछे मिस्र की सेना।',
+			'games.exodus.story.2.2' => 'मूसा अपना हाथ बढ़ाता है, और रात भर पुरवाई चलती है।',
+			'games.exodus.story.3.0' => 'शूर के जंगल में तीन दिन, और कहीं पानी नहीं।',
+			'games.exodus.story.3.1' => 'मारा में पानी कड़वा है: कोई उसे पी नहीं सकता।',
+			'games.exodus.story.3.2' => 'लोग मूसा पर बुड़बुड़ाते हैं: “हम क्या पीएं?”',
+			'games.exodus.questions.0.0' => 'बेगार करानेवाला चिल्लाता है: ईंटें कम हैं। तुम क्या करोगे?',
+			'games.exodus.questions.0.1' => 'तुम्हारे पड़ोसी की ईंटों की गिनती पूरी नहीं हुई। उसे पीटा जाएगा।',
+			'games.exodus.questions.1.0' => 'मूसा ने कहा है कि फसह जल्दी-जल्दी खाओ, जाने के कपड़े पहने हुए। तुम्हारा भाई इसे बेकार समझता है।',
+			'games.exodus.questions.1.1' => 'रास्ते में कुछ परदेशी इस्राएल के साथ चलना चाहते हैं।',
+			'games.exodus.questions.2.0' => 'लोग घबरा गए हैं: “क्या मिस्र में कबरें न थीं?” और तुम?',
+			'games.exodus.questions.2.1' => 'तुम दूसरे किनारे पर हो। पानी लौटकर रथों पर आ गया है।',
+			'games.exodus.questions.3.0' => 'प्यास से तुम्हारा गला जल रहा है। तुम क्या करोगे?',
+			'games.exodus.questions.3.1' => 'एलीम में पानी के बारह सोते और सत्तर खजूर के पेड़ हैं। छावनी वहीं डेरा डालती है।',
+			'games.exodus.choices.0.0.0' => 'अपने लोगों के साथ परमेश्वर की दोहाई देना',
+			'games.exodus.choices.0.0.1' => 'चुपके से ठूँठ बटोरना',
+			'games.exodus.choices.0.0.2' => 'मूसा और हारून पर दोष लगाना',
+			'games.exodus.choices.0.1.0' => 'उसे अपनी कुछ ईंटें देना',
+			'games.exodus.choices.0.1.1' => 'मान लेना कि परमेश्वर तुम्हें भूल गया है',
+			'games.exodus.choices.0.1.2' => 'उसे इब्राहीम से की गई प्रतिज्ञा याद दिलाना',
+			'games.exodus.choices.1.0.0' => 'ठीक वैसा ही करना जैसा परमेश्वर ने कहा',
+			'games.exodus.choices.1.0.1' => 'पहले अपने बोरे भरना',
+			'games.exodus.choices.1.0.2' => 'इन निर्देशों का मज़ाक उड़ाना',
+			'games.exodus.choices.1.1.0' => 'उन्हें छावनी में अपनाना',
+			'games.exodus.choices.1.1.1' => 'उन्हें अपना रास्ते का भोजन देना',
+			'games.exodus.choices.1.1.2' => 'उनके लिए प्रार्थना करना और उन्हें मूसा के पास ले जाना',
+			'games.exodus.choices.2.0.0' => 'उनके साथ मूसा के विरुद्ध चिल्लाना',
+			'games.exodus.choices.2.0.1' => 'चुप रहकर यहोवा की बाट जोहना',
+			'games.exodus.choices.2.0.2' => 'अपने परिवार को शांत करना और पास रखना',
+			'games.exodus.choices.2.1.0' => 'मूसा और मरियम के साथ गाना',
+			'games.exodus.choices.2.1.1' => 'मिस्र ने किनारे पर जो छोड़ा उसे बटोरना',
+			'games.exodus.choices.2.1.2' => 'अभी से आगे की यात्रा से डरना',
+			'games.exodus.choices.3.0.0' => 'दूसरों के साथ बुड़बुड़ाना',
+			'games.exodus.choices.3.0.1' => 'मूसा की तरह यहोवा की दोहाई देना',
+			'games.exodus.choices.3.0.2' => 'अपनी मशक अपने पास रखना',
+			'games.exodus.choices.3.1.0' => 'पहले सबसे कमज़ोरों को पानी पिलाना',
+			'games.exodus.choices.3.1.1' => 'चंगा करनेवाले यहोवा का धन्यवाद करना',
+			'games.exodus.choices.3.1.2' => 'पानी बर्बाद करना: बहुत है',
+			'games.exodus.outcomes.0.0.0' => 'तुम देर रात तक प्रार्थना करते हो। आराम कम, पर परमेश्वर सुनता है।',
+			'games.exodus.outcomes.0.0.1' => 'तुम्हारी गिनती पूरी है, पर अब हर कोई सिर्फ़ अपने बारे में सोचता है।',
+			'games.exodus.outcomes.0.0.2' => 'इस्राएल के सरदारों की तरह तुम मूसा पर दोष लगाते हो। लोग बँट जाते हैं।',
+			'games.exodus.outcomes.0.1.0' => 'तुम थककर चूर हो, पर तुम्हारा पड़ोसी बच गया। लोग एक-दूसरे का साथ देते हैं।',
+			'games.exodus.outcomes.0.1.1' => 'निराशा तुम्हें घेर लेती है। फिर भी परमेश्वर अपनी वाचा को याद रखता है।',
+			'games.exodus.outcomes.0.1.2' => 'तुम सिर उठाते हो: परमेश्वर ने तुम्हारे पूर्वजों से एक देश की प्रतिज्ञा की है।',
+			'games.exodus.outcomes.1.0.0' => 'तुम्हारा परिवार तैयार है, हाथ में लाठी लिए, जैसा परमेश्वर ने आज्ञा दी।',
+			'games.exodus.outcomes.1.0.1' => 'बोरे भरे हैं, पर तुम्हारा सामान परमेश्वर के वचन से पहले आ गया।',
+			'games.exodus.outcomes.1.0.2' => 'तुम्हारा मज़ाक परिवार में शक के बीज बोता है।',
+			'games.exodus.outcomes.1.1.0' => 'हर तरह के लोगों की एक मिली-जुली भीड़ इस्राएल के साथ चलती है। छावनी बढ़ती है।',
+			'games.exodus.outcomes.1.1.1' => 'वे भरपेट खाते हैं, पर रास्ता लंबा है और तुम्हारा भंडार घट रहा है।',
+			'games.exodus.outcomes.1.1.2' => 'मूसा उन्हें अपनाता है। तुम थोड़ा बाँटते हो, और तुम्हारा विश्वास बढ़ता है।',
+			'games.exodus.outcomes.2.0.0' => 'डर हावी हो जाता है। परमेश्वर ने जो कुछ किया, तुम सब भूल जाते हो।',
+			'games.exodus.outcomes.2.0.1' => 'तुम शांत रहते हो, पर आसपास कुछ लोग तुम्हें भोला समझते हैं।',
+			'games.exodus.outcomes.2.0.2' => 'तुम्हारे अपने तुमसे सटकर रहते हैं। तुम साथ मिलकर प्रतीक्षा करते हो।',
+			'games.exodus.outcomes.2.1.0' => 'गीत ऊँचा उठता है: “यहोवा मेरा बल और भजन का विषय है।”',
+			'games.exodus.outcomes.2.1.1' => 'दूसरे परमेश्वर की स्तुति कर रहे हैं और तुम्हारे बोरे भर रहे हैं। लोग तुम्हें टोकते हैं।',
+			'games.exodus.outcomes.2.1.2' => 'तुमने अभी-अभी समुद्र को फटते देखा, और अभी से शक करने लगे।',
+			'games.exodus.outcomes.3.0.0' => 'कुड़कुड़ाहट बढ़ती है और छावनी मूसा के विरुद्ध खड़ी हो जाती है।',
+			'games.exodus.outcomes.3.0.1' => 'यहोवा मूसा को एक पेड़ दिखाता है: पानी में डालते ही पानी मीठा हो जाता है।',
+			'games.exodus.outcomes.3.0.2' => 'तुम्हारी मशक अब भी भरी है, पर तुम्हारा भरोसा बंद हो गया है।',
+			'games.exodus.outcomes.3.1.0' => 'बूढ़े और बच्चे पहले पीते हैं। छावनी में फिर से शांति है।',
+			'games.exodus.outcomes.3.1.1' => 'तुम्हें उसका वचन याद आता है: “मैं तुम्हारा चंगा करनेवाला यहोवा हूँ।”',
+			'games.exodus.outcomes.3.1.2' => 'आज पानी की कमी नहीं, पर रास्ते की मशकें खाली हैं।',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} तारा', other: '${n} तारे', ), 
 			'sheetImport.title' => 'Excel से आयात करो',
 			'sheetImport.intro' => 'पिछले दिन एक साथ भरो: एक Excel फ़ाइल, हर दिन की एक पंक्ति। जिस दिन की रिपोर्ट पहले से है, वह कभी नहीं बदली जाती।',
 			'sheetImport.dateColumn' => 'तारीख',

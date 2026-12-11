@@ -1173,6 +1173,7 @@ class _Translations$bibleStudy$hu extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Bibliai szótár: „${word}”';
 	@override String get noEntries => 'A szótárban nincs szócikk ezekről az igékről.';
 	@override String get inEnglish => 'A szócikkek egyelőre angolul vannak.';
+	@override String get translatedByAi => 'A szócikkeket mesterséges intelligencia fordította angolból.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, közkincs), a Theographic Bible Metadata révén (CC BY-SA 4.0)';
 	@override String get hebrew => 'Héber';
 	@override String get greek => 'Görög';
@@ -2612,6 +2613,7 @@ class _Translations$games$hu extends Translations$games$fr {
 		one: '${n} szív',
 		other: '${n} szív',
 	);
+	@override late final _Translations$games$exodus$hu exodus = _Translations$games$exodus$hu._(_root);
 }
 
 // Path: sheetImport
@@ -4128,6 +4130,7 @@ class _Translations$bible$listen$hu extends Translations$bible$listen$fr {
 	@override String get play => 'Lejátszás';
 	@override String get pause => 'Szünet';
 	@override String get creditHint => 'A Trésorsonore weboldalának megnyitása';
+	@override String get creditHintBsb => 'Az OpenBible.com webhely megnyitása';
 	@override String get progress => 'A fejezet előrehaladása';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} p ${s} mp';
@@ -4136,7 +4139,7 @@ class _Translations$bible$listen$hu extends Translations$bible$listen$fr {
 	@override String get collapse => 'Összecsukás';
 	@override String get more => 'További lehetőségek';
 	@override String get share => 'Megosztás';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Válaszd ki a könyvet és a fejezetet';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Csak hang';
@@ -4144,8 +4147,8 @@ class _Translations$bible$listen$hu extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Fő változat';
 	@override String get variantVoice => 'Csak hang';
 	@override String get read => 'Olvasás';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'A Trésorsonore hangja a Louis Segond 1910 fordítást olvassa.';
+	@override String get voiceInfoBsb => 'Barry Hays a Berean Standard Bible-t (BSB) olvassa.';
 	@override String get music => 'Háttérzene';
 	@override String get noMusic => 'Nincs zene';
 	@override String get musicLow => 'Halk';
@@ -4169,7 +4172,7 @@ class _Translations$bible$listen$hu extends Translations$bible$listen$fr {
 	@override String get offline => 'Nincs hálózat';
 	@override String get offlineText => 'Ez a fejezet még nincs a telefonodon.';
 	@override String get phoneVoice => 'Hallgatás a telefon hangjával';
-	@override String get fromStart => 'A Trésorsonore az elejétől olvassa a fejezetet.';
+	@override String fromStart({required Object voice}) => 'A ${voice} az elejétől olvassa a fejezetet.';
 	@override String get fromChapter => 'Fejezet meghallgatása';
 	@override String get stopMusic => 'Zene leállítása';
 	@override String get open => 'Lejátszó megnyitása';
@@ -4221,6 +4224,8 @@ class _Translations$bible$studyHome$hu extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Igehely vagy szavak';
 	@override String get concordance => 'Konkordancia';
 	@override String get concordanceText => 'Egy szó az egész Bibliában';
+	@override String get dictionary => 'Szótár';
+	@override String get dictionaryText => 'A Biblia személyei, helyei és szavai';
 	@override String get meditation => 'Elmélkedés';
 	@override String get meditationText => 'A mai ige, átelmélkedve';
 	@override String get versions => 'Fordítások';
@@ -5039,7 +5044,7 @@ class _Translations$invite$screen$hu extends Translations$invite$screen$fr {
 	@override String get discipleText => 'A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.';
 	@override String get toDisciple => 'Valakivel együtt jársz? Küldd el a tanítványozói linkedet';
 	@override String get shareButton => 'Linkem megosztása';
-	@override String share({required Object link}) => 'Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: ${link}';
+	@override String share({required Object link}) => 'Meghívlak a CMFI Connectbe, a CMFI alkalmazásába, hogy minden nap növekedj Istennel: a Biblia olvasásra, hallgatásra és tanulmányozásra, énekek, ima és elcsendesedések, tanítások, bibliai játékok, események, sőt még a napi beszámolód és a pénzügyeid is. Regisztrálj a linkemmel: ${link}';
 	@override String discipleShare({required Object link}) => 'Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: '${n} meghívott személy',
@@ -5120,6 +5125,206 @@ class _Translations$games$journey$hu extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, játszható szakasz';
 	@override String done({required Object place}) => '${place}, teljesített szakasz';
 	@override String kept({required Object n, required Object total}) => '${n} / ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$hu extends Translations$games$exodus$fr {
+	_Translations$games$exodus$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Hit';
+	@override String get supplies => 'Élelem';
+	@override String get unity => 'Egység';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}: ${n} / ${total}';
+	@override String get promiseTitle => 'A szakasz ígérete';
+	@override String get promiseKeep => 'Őrizd meg: szükséged lesz rá.';
+	@override String get next => 'Tovább';
+	@override String get skipStory => 'Történet átugrása';
+	@override String get trialStart => 'Próba indítása';
+	@override String get trialPassed => 'Sikeres próba!';
+	@override String get trialFair => 'Teljesített próba';
+	@override String get trialFailed => 'Sikertelen próba';
+	@override String get trialSkipped => 'A próbát átugrottuk helyetted.';
+	@override String get falterTitle => 'A nép inog';
+	@override String get falterText => 'Mondd el az ígéretet, hogy talpra állítsd a népet.';
+	@override late final _Translations$games$exodus$fallen$hu fallen = _Translations$games$exodus$fallen$hu._(_root);
+	@override String get invoke => 'Ígéret elmondása';
+	@override String get invokeDone => 'Az ígéret talpra állítja a népet!';
+	@override String get lostTitle => 'A nép elcsüggedt';
+	@override String get lostText => 'Kezdd újra a szakaszt az elejéről: az ígéret vár rád.';
+	@override String get retry => 'Szakasz újrakezdése';
+	@override String get engraveTitle => 'Vésd be az ígéretet';
+	@override String get engraveHint => 'Érintsd meg a hiányzó szavakat sorrendben.';
+	@override String get engraveFlawless => 'Hibátlanul bevésve!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} hiba',
+		other: '${n} hiba',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} csillag a 3-ból',
+		other: '${n} csillag a 3-ból',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} másodperc',
+		other: '${n} másodperc',
+	);
+	@override String get promises => 'Ígéreteim';
+	@override String get promisesEmpty => 'Teljesíts egy szakaszt, hogy bevéshesd az első ígéretedet.';
+	@override String get bricksHint => 'Érintsd meg a képernyőt, hogy a téglát pontosan a halom fölött ejtsd le.';
+	@override String get marchHint => 'Érints magad fölé vagy alá, hogy sort válts. Kerüld ki a sziklákat, gyűjtsd össze a családokat.';
+	@override String get springsHint => 'Érintsd meg a csatornákat, hogy elforgasd őket, és vezesd a források vizét a pálmafákig.';
+	@override List<String> get trials => [
+		'A téglák',
+		'A tűzoszlop',
+		'A vizek között',
+		'A tizenkét forrás',
+	];
+	@override List<List<String>> get story => [
+		[
+			'Egyiptomban a fáraó rabszolgává tette népedet: tégla, habarcs és ütlegek.',
+			'Mózes és Áron azt kéri tőle, hogy engedje el Izráelt. A fáraó nem engedi.',
+			'Sőt: elveszi a szalmát, de ugyanannyi téglát követel, mint korábban.',
+		],
+		[
+			'Tíz csapás sújtotta Egyiptomot. Ez az éjszaka az utolsó.',
+			'Minden család megeszi a páskabárányt, indulásra készen, bottal a kezében.',
+			'Reggel a fáraó enged: Izráel elhagyja Egyiptomot.',
+		],
+		[
+			'A fáraó megbánta, hogy elengedte Izráelt: harci szekerei üldöznek benneteket.',
+			'Előttetek a tenger. Mögöttetek Egyiptom serege.',
+			'Mózes kinyújtja a kezét, és keleti szél fúj egész éjjel.',
+		],
+		[
+			'Három nap Súr pusztájában, víz nélkül.',
+			'Márában keserű a víz: senki sem tudja meginni.',
+			'A nép zúgolódik Mózes ellen: „Mit igyunk?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'A munkafelügyelő kiabál: hiányzik a tégla. Mit teszel?',
+			'A szomszédod nem teljesítette a téglaszámát. Meg fogják verni.',
+		],
+		[
+			'Mózes azt mondta, sietve egyétek meg a páskát, útra készen. A testvéred szerint ez fölösleges.',
+			'Az úton idegenek kérik, hogy Izráellel tarthassanak.',
+		],
+		[
+			'A nép pánikba esik: „Hát nem volt-é sír Egyiptomban?” És te?',
+			'A túlsó parton vagytok. A víz visszatért a harci szekerekre.',
+		],
+		[
+			'A szomjúság égeti a torkodat. Mit teszel?',
+			'Élimben tizenkét forrás és hetven pálmafa van. A tábor letelepszik.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Istenhez kiáltani a tieiddel',
+				'Titokban tarlót gyűjteni',
+				'Vádolni Mózest és Áront',
+			],
+			[
+				'Neki adni a tégláid egy részét',
+				'Azt gondolni, hogy Isten elfeledett titeket',
+				'Emlékeztetni őt az Ábrahámnak tett ígéretre',
+			],
+		],
+		[
+			[
+				'Pontosan azt tenni, amit Isten mondott',
+				'Előbb megtölteni a zsákjaitokat',
+				'Kigúnyolni ezeket az utasításokat',
+			],
+			[
+				'Befogadni őket a táborba',
+				'Nekik adni az útravalódat',
+				'Imádkozni értük, és Mózeshez vezetni őket',
+			],
+		],
+		[
+			[
+				'Velük együtt kiáltani Mózes ellen',
+				'Hallgatni és várni az Úrra',
+				'Megnyugtatni a családodat, és magad mellett tartani',
+			],
+			[
+				'Énekelni Mózessel és Mirjámmal',
+				'Összeszedni, amit Egyiptom a parton hagyott',
+				'Már most félni az út folytatásától',
+			],
+		],
+		[
+			[
+				'Zúgolódni a többiekkel',
+				'Az Úrhoz kiáltani, mint Mózes',
+				'Megtartani a tömlődet magadnak',
+			],
+			[
+				'Előbb a leggyengébbeket megitatni',
+				'Hálát adni az Úrnak, aki gyógyít',
+				'Pazarolni a vizet: van elég',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Késő éjjelig imádkoztok. Kevesebb pihenés, de Isten meghallgat.',
+				'Megvan a téglaszámod, de mindenki már csak magára gondol.',
+				'Izráel elöljáróihoz hasonlóan Mózesnek támadsz. A nép megoszlik.',
+			],
+			[
+				'Kimerülsz, de a szomszédodat megkímélik. A nép összetart.',
+				'Elfog a csüggedés. Isten mégis megemlékezik szövetségéről.',
+				'Felemelitek a fejeteket: Isten földet ígért atyáitoknak.',
+			],
+		],
+		[
+			[
+				'Családod készen áll, bottal a kezében, ahogy Isten megparancsolta.',
+				'A zsákok tele vannak, de holmijaid Isten szava elé kerültek.',
+				'Gúnyolódásod kételyt vet a családba.',
+			],
+			[
+				'Mindenféle népből álló nagy sokaság vonul fel Izráellel. A tábor nő.',
+				'Jóllaknak, de hosszú az út, és fogynak a készleteid.',
+				'Mózes fogadja őket. Megosztasz egy keveset, és nő a hited.',
+			],
+		],
+		[
+			[
+				'Úrrá lesz rajtad a félelem. Elfelejtesz mindent, amit Isten már tett.',
+				'Nyugodt maradsz, de körülötted néhányan naivnak tartanak.',
+				'A tieid hozzád bújnak. Együtt vártok.',
+			],
+			[
+				'Szárnyal az ének: „Erősségem és énekem az Úr.”',
+				'A zsákjaid megtelnek, míg a többiek Istent dicsérik. Szemrehányást tesznek neked.',
+				'Most láttad a tengert kettéválni, és máris kételkedsz.',
+			],
+		],
+		[
+			[
+				'Felerősödik a zúgolódás, és a tábor Mózes ellen fordul.',
+				'Az Úr egy fát mutat Mózesnek: a vízbe vetve édessé teszi a vizet.',
+				'A tömlőd még tele van, de a bizalmad bezárult.',
+			],
+			[
+				'Az öregek és a gyermekek isznak először. A táborba visszatér a béke.',
+				'Eszedbe jut a szava: „Én vagyok az Úr, a te gyógyítód.”',
+				'Ma nem fogy ki a víz, de az úti tömlők üresek.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} csillag',
+		other: '${n} csillag',
+	);
 }
 
 // Path: tour.spaces
@@ -5812,6 +6017,18 @@ class _Translations$journey$steps$firstEncouragement$hu extends Translations$jou
 	// Translations
 	@override String get title => 'Buzdító';
 	@override String get text => 'Küldj egy buzdító szót egy tanítványnak.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$hu extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'A nép hite elfogyóban.';
+	@override String get supplies => 'Elfogyott az élelem.';
+	@override String get unity => 'A nép széthúz.';
 }
 
 // Path: tour.steps.homeDay
@@ -7776,6 +7993,7 @@ extension on TranslationsHu {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bibliai szótár: „${word}”',
 			'bibleStudy.noEntries' => 'A szótárban nincs szócikk ezekről az igékről.',
 			'bibleStudy.inEnglish' => 'A szócikkek egyelőre angolul vannak.',
+			'bibleStudy.translatedByAi' => 'A szócikkeket mesterséges intelligencia fordította angolból.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, közkincs), a Theographic Bible Metadata révén (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Héber',
 			'bibleStudy.greek' => 'Görög',
@@ -7823,9 +8041,9 @@ extension on TranslationsHu {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Eltávolítod a(z) ${version} fordítást a telefonodról?',
 			'bible.removeDownloadText' => 'A már elolvasott fejezetek offline is elérhetők maradnak.',
 			'bible.offline' => 'Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.',
-			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
 			'bible.marks' => 'Verseim',
 			'bible.favorites' => 'Mentett',
 			'bible.highlights' => 'Kiemelt',
@@ -7894,6 +8112,7 @@ extension on TranslationsHu {
 			'bible.listen.play' => 'Lejátszás',
 			'bible.listen.pause' => 'Szünet',
 			'bible.listen.creditHint' => 'A Trésorsonore weboldalának megnyitása',
+			'bible.listen.creditHintBsb' => 'Az OpenBible.com webhely megnyitása',
 			'bible.listen.progress' => 'A fejezet előrehaladása',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} p ${s} mp',
@@ -7902,7 +8121,7 @@ extension on TranslationsHu {
 			'bible.listen.collapse' => 'Összecsukás',
 			'bible.listen.more' => 'További lehetőségek',
 			'bible.listen.share' => 'Megosztás',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Válaszd ki a könyvet és a fejezetet',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Csak hang',
@@ -7910,8 +8129,8 @@ extension on TranslationsHu {
 			'bible.listen.variantMain' => 'Fő változat',
 			'bible.listen.variantVoice' => 'Csak hang',
 			'bible.listen.read' => 'Olvasás',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'A Trésorsonore hangja a Louis Segond 1910 fordítást olvassa.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays a Berean Standard Bible-t (BSB) olvassa.',
 			'bible.listen.music' => 'Háttérzene',
 			'bible.listen.noMusic' => 'Nincs zene',
 			'bible.listen.musicLow' => 'Halk',
@@ -7932,7 +8151,7 @@ extension on TranslationsHu {
 			'bible.listen.offline' => 'Nincs hálózat',
 			'bible.listen.offlineText' => 'Ez a fejezet még nincs a telefonodon.',
 			'bible.listen.phoneVoice' => 'Hallgatás a telefon hangjával',
-			'bible.listen.fromStart' => 'A Trésorsonore az elejétől olvassa a fejezetet.',
+			'bible.listen.fromStart' => ({required Object voice}) => 'A ${voice} az elejétől olvassa a fejezetet.',
 			'bible.listen.fromChapter' => 'Fejezet meghallgatása',
 			'bible.listen.stopMusic' => 'Zene leállítása',
 			'bible.listen.open' => 'Lejátszó megnyitása',
@@ -7989,6 +8208,8 @@ extension on TranslationsHu {
 			'bible.studyHome.searchText' => 'Igehely vagy szavak',
 			'bible.studyHome.concordance' => 'Konkordancia',
 			'bible.studyHome.concordanceText' => 'Egy szó az egész Bibliában',
+			'bible.studyHome.dictionary' => 'Szótár',
+			'bible.studyHome.dictionaryText' => 'A Biblia személyei, helyei és szavai',
 			'bible.studyHome.meditation' => 'Elmélkedés',
 			'bible.studyHome.meditationText' => 'A mai ige, átelmélkedve',
 			'bible.studyHome.versions' => 'Fordítások',
@@ -8334,12 +8555,12 @@ extension on TranslationsHu {
 			'biblePlan.order' => 'Sorrend',
 			'biblePlan.orders.canonical' => 'Könyvről könyvre',
 			'biblePlan.orders.parallel' => 'Ó- + Újszövetség naponta',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Napi emlékeztető',
 			'biblePlan.reminderAt' => 'Emlékeztető ideje',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} fejezet ${days} nap alatt, naponta kb. ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} fejezet', other: '${n} fejezet', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} alatt',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'naponta kb. ${perDay}',
 			'biblePlan.customDays' => 'Napok száma',
@@ -8848,12 +9069,12 @@ extension on TranslationsHu {
 			'finances.categories.other' => 'Egyéb',
 			'finances.plan.title' => 'Havi tervem',
 			'finances.plan.noIncome' => 'Rögzítsd a jövedelmedet: a terved magától kitöltődik.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'Adandó: ${amount}',
 			'finances.plan.given' => 'Megadva',
 			'finances.plan.carried' => ({required Object amount}) => 'ebből ${amount} áthozva',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Félreteendő: ${amount}',
 			'finances.plan.saved' => 'Félretéve',
 			'finances.plan.choosePercent' => 'Válassz százalékot',
@@ -9224,7 +9445,7 @@ extension on TranslationsHu {
 			'invite.screen.discipleText' => 'A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.',
 			'invite.screen.toDisciple' => 'Valakivel együtt jársz? Küldd el a tanítványozói linkedet',
 			'invite.screen.shareButton' => 'Linkem megosztása',
-			'invite.screen.share' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, a CMFI alkalmazásába, hogy minden nap növekedj Istennel: a Biblia olvasásra, hallgatásra és tanulmányozásra, énekek, ima és elcsendesedések, tanítások, bibliai játékok, események, sőt még a napi beszámolód és a pénzügyeid is. Regisztrálj a linkemmel: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} meghívott személy', other: '${n} meghívott személy', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} teljesítette az első hetét', other: '${n} teljesítette az első hetét', ), 
@@ -9362,12 +9583,12 @@ extension on TranslationsHu {
 			'games.matchHint' => 'Koppints egy elemre a bal oldalon, majd a hozzá illőre a jobb oldalon.',
 			'games.offlineTitle' => 'Játék offline',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'A kurzus leckéjének letöltése', other: 'A kurzus ${n} leckéjének letöltése', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineKept' => 'A kurzus a telefonodon van',
 			'games.offlineLoading' => 'Letöltés…',
 			'games.offlineUpdate' => 'Frissítés',
 			'games.offlineRemove' => 'Eltávolítás a telefonról',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'A kurzus letöltve: hálózat nélkül is játszhatsz.',
 			'games.offlineBanner' => 'Offline: a leckéid elküldődnek, amint visszatér a hálózat.',
 			'games.flightShort' => 'Bónusz',
@@ -9422,6 +9643,113 @@ extension on TranslationsHu {
 			'games.journey.done' => ({required Object place}) => '${place}, teljesített szakasz',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} / ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} szív', other: '${n} szív', ), 
+			'games.exodus.faith' => 'Hit',
+			'games.exodus.supplies' => 'Élelem',
+			'games.exodus.unity' => 'Egység',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}: ${n} / ${total}',
+			'games.exodus.promiseTitle' => 'A szakasz ígérete',
+			'games.exodus.promiseKeep' => 'Őrizd meg: szükséged lesz rá.',
+			'games.exodus.next' => 'Tovább',
+			'games.exodus.skipStory' => 'Történet átugrása',
+			'games.exodus.trialStart' => 'Próba indítása',
+			'games.exodus.trialPassed' => 'Sikeres próba!',
+			'games.exodus.trialFair' => 'Teljesített próba',
+			'games.exodus.trialFailed' => 'Sikertelen próba',
+			'games.exodus.trialSkipped' => 'A próbát átugrottuk helyetted.',
+			'games.exodus.falterTitle' => 'A nép inog',
+			'games.exodus.falterText' => 'Mondd el az ígéretet, hogy talpra állítsd a népet.',
+			'games.exodus.fallen.faith' => 'A nép hite elfogyóban.',
+			'games.exodus.fallen.supplies' => 'Elfogyott az élelem.',
+			'games.exodus.fallen.unity' => 'A nép széthúz.',
+			'games.exodus.invoke' => 'Ígéret elmondása',
+			'games.exodus.invokeDone' => 'Az ígéret talpra állítja a népet!',
+			'games.exodus.lostTitle' => 'A nép elcsüggedt',
+			'games.exodus.lostText' => 'Kezdd újra a szakaszt az elejéről: az ígéret vár rád.',
+			'games.exodus.retry' => 'Szakasz újrakezdése',
+			'games.exodus.engraveTitle' => 'Vésd be az ígéretet',
+			'games.exodus.engraveHint' => 'Érintsd meg a hiányzó szavakat sorrendben.',
+			'games.exodus.engraveFlawless' => 'Hibátlanul bevésve!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} hiba', other: '${n} hiba', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} csillag a 3-ból', other: '${n} csillag a 3-ból', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} másodperc', other: '${n} másodperc', ), 
+			'games.exodus.promises' => 'Ígéreteim',
+			'games.exodus.promisesEmpty' => 'Teljesíts egy szakaszt, hogy bevéshesd az első ígéretedet.',
+			'games.exodus.bricksHint' => 'Érintsd meg a képernyőt, hogy a téglát pontosan a halom fölött ejtsd le.',
+			'games.exodus.marchHint' => 'Érints magad fölé vagy alá, hogy sort válts. Kerüld ki a sziklákat, gyűjtsd össze a családokat.',
+			'games.exodus.springsHint' => 'Érintsd meg a csatornákat, hogy elforgasd őket, és vezesd a források vizét a pálmafákig.',
+			'games.exodus.trials.0' => 'A téglák',
+			'games.exodus.trials.1' => 'A tűzoszlop',
+			'games.exodus.trials.2' => 'A vizek között',
+			'games.exodus.trials.3' => 'A tizenkét forrás',
+			'games.exodus.story.0.0' => 'Egyiptomban a fáraó rabszolgává tette népedet: tégla, habarcs és ütlegek.',
+			'games.exodus.story.0.1' => 'Mózes és Áron azt kéri tőle, hogy engedje el Izráelt. A fáraó nem engedi.',
+			'games.exodus.story.0.2' => 'Sőt: elveszi a szalmát, de ugyanannyi téglát követel, mint korábban.',
+			'games.exodus.story.1.0' => 'Tíz csapás sújtotta Egyiptomot. Ez az éjszaka az utolsó.',
+			'games.exodus.story.1.1' => 'Minden család megeszi a páskabárányt, indulásra készen, bottal a kezében.',
+			'games.exodus.story.1.2' => 'Reggel a fáraó enged: Izráel elhagyja Egyiptomot.',
+			'games.exodus.story.2.0' => 'A fáraó megbánta, hogy elengedte Izráelt: harci szekerei üldöznek benneteket.',
+			'games.exodus.story.2.1' => 'Előttetek a tenger. Mögöttetek Egyiptom serege.',
+			'games.exodus.story.2.2' => 'Mózes kinyújtja a kezét, és keleti szél fúj egész éjjel.',
+			'games.exodus.story.3.0' => 'Három nap Súr pusztájában, víz nélkül.',
+			'games.exodus.story.3.1' => 'Márában keserű a víz: senki sem tudja meginni.',
+			'games.exodus.story.3.2' => 'A nép zúgolódik Mózes ellen: „Mit igyunk?”',
+			'games.exodus.questions.0.0' => 'A munkafelügyelő kiabál: hiányzik a tégla. Mit teszel?',
+			'games.exodus.questions.0.1' => 'A szomszédod nem teljesítette a téglaszámát. Meg fogják verni.',
+			'games.exodus.questions.1.0' => 'Mózes azt mondta, sietve egyétek meg a páskát, útra készen. A testvéred szerint ez fölösleges.',
+			'games.exodus.questions.1.1' => 'Az úton idegenek kérik, hogy Izráellel tarthassanak.',
+			'games.exodus.questions.2.0' => 'A nép pánikba esik: „Hát nem volt-é sír Egyiptomban?” És te?',
+			'games.exodus.questions.2.1' => 'A túlsó parton vagytok. A víz visszatért a harci szekerekre.',
+			'games.exodus.questions.3.0' => 'A szomjúság égeti a torkodat. Mit teszel?',
+			'games.exodus.questions.3.1' => 'Élimben tizenkét forrás és hetven pálmafa van. A tábor letelepszik.',
+			'games.exodus.choices.0.0.0' => 'Istenhez kiáltani a tieiddel',
+			'games.exodus.choices.0.0.1' => 'Titokban tarlót gyűjteni',
+			'games.exodus.choices.0.0.2' => 'Vádolni Mózest és Áront',
+			'games.exodus.choices.0.1.0' => 'Neki adni a tégláid egy részét',
+			'games.exodus.choices.0.1.1' => 'Azt gondolni, hogy Isten elfeledett titeket',
+			'games.exodus.choices.0.1.2' => 'Emlékeztetni őt az Ábrahámnak tett ígéretre',
+			'games.exodus.choices.1.0.0' => 'Pontosan azt tenni, amit Isten mondott',
+			'games.exodus.choices.1.0.1' => 'Előbb megtölteni a zsákjaitokat',
+			'games.exodus.choices.1.0.2' => 'Kigúnyolni ezeket az utasításokat',
+			'games.exodus.choices.1.1.0' => 'Befogadni őket a táborba',
+			'games.exodus.choices.1.1.1' => 'Nekik adni az útravalódat',
+			'games.exodus.choices.1.1.2' => 'Imádkozni értük, és Mózeshez vezetni őket',
+			'games.exodus.choices.2.0.0' => 'Velük együtt kiáltani Mózes ellen',
+			'games.exodus.choices.2.0.1' => 'Hallgatni és várni az Úrra',
+			'games.exodus.choices.2.0.2' => 'Megnyugtatni a családodat, és magad mellett tartani',
+			'games.exodus.choices.2.1.0' => 'Énekelni Mózessel és Mirjámmal',
+			'games.exodus.choices.2.1.1' => 'Összeszedni, amit Egyiptom a parton hagyott',
+			'games.exodus.choices.2.1.2' => 'Már most félni az út folytatásától',
+			'games.exodus.choices.3.0.0' => 'Zúgolódni a többiekkel',
+			'games.exodus.choices.3.0.1' => 'Az Úrhoz kiáltani, mint Mózes',
+			'games.exodus.choices.3.0.2' => 'Megtartani a tömlődet magadnak',
+			'games.exodus.choices.3.1.0' => 'Előbb a leggyengébbeket megitatni',
+			'games.exodus.choices.3.1.1' => 'Hálát adni az Úrnak, aki gyógyít',
+			'games.exodus.choices.3.1.2' => 'Pazarolni a vizet: van elég',
+			'games.exodus.outcomes.0.0.0' => 'Késő éjjelig imádkoztok. Kevesebb pihenés, de Isten meghallgat.',
+			'games.exodus.outcomes.0.0.1' => 'Megvan a téglaszámod, de mindenki már csak magára gondol.',
+			'games.exodus.outcomes.0.0.2' => 'Izráel elöljáróihoz hasonlóan Mózesnek támadsz. A nép megoszlik.',
+			'games.exodus.outcomes.0.1.0' => 'Kimerülsz, de a szomszédodat megkímélik. A nép összetart.',
+			'games.exodus.outcomes.0.1.1' => 'Elfog a csüggedés. Isten mégis megemlékezik szövetségéről.',
+			'games.exodus.outcomes.0.1.2' => 'Felemelitek a fejeteket: Isten földet ígért atyáitoknak.',
+			'games.exodus.outcomes.1.0.0' => 'Családod készen áll, bottal a kezében, ahogy Isten megparancsolta.',
+			'games.exodus.outcomes.1.0.1' => 'A zsákok tele vannak, de holmijaid Isten szava elé kerültek.',
+			'games.exodus.outcomes.1.0.2' => 'Gúnyolódásod kételyt vet a családba.',
+			'games.exodus.outcomes.1.1.0' => 'Mindenféle népből álló nagy sokaság vonul fel Izráellel. A tábor nő.',
+			'games.exodus.outcomes.1.1.1' => 'Jóllaknak, de hosszú az út, és fogynak a készleteid.',
+			'games.exodus.outcomes.1.1.2' => 'Mózes fogadja őket. Megosztasz egy keveset, és nő a hited.',
+			'games.exodus.outcomes.2.0.0' => 'Úrrá lesz rajtad a félelem. Elfelejtesz mindent, amit Isten már tett.',
+			'games.exodus.outcomes.2.0.1' => 'Nyugodt maradsz, de körülötted néhányan naivnak tartanak.',
+			'games.exodus.outcomes.2.0.2' => 'A tieid hozzád bújnak. Együtt vártok.',
+			'games.exodus.outcomes.2.1.0' => 'Szárnyal az ének: „Erősségem és énekem az Úr.”',
+			'games.exodus.outcomes.2.1.1' => 'A zsákjaid megtelnek, míg a többiek Istent dicsérik. Szemrehányást tesznek neked.',
+			'games.exodus.outcomes.2.1.2' => 'Most láttad a tengert kettéválni, és máris kételkedsz.',
+			'games.exodus.outcomes.3.0.0' => 'Felerősödik a zúgolódás, és a tábor Mózes ellen fordul.',
+			'games.exodus.outcomes.3.0.1' => 'Az Úr egy fát mutat Mózesnek: a vízbe vetve édessé teszi a vizet.',
+			'games.exodus.outcomes.3.0.2' => 'A tömlőd még tele van, de a bizalmad bezárult.',
+			'games.exodus.outcomes.3.1.0' => 'Az öregek és a gyermekek isznak először. A táborba visszatér a béke.',
+			'games.exodus.outcomes.3.1.1' => 'Eszedbe jut a szava: „Én vagyok az Úr, a te gyógyítód.”',
+			'games.exodus.outcomes.3.1.2' => 'Ma nem fogy ki a víz, de az úti tömlők üresek.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} csillag', other: '${n} csillag', ), 
 			'sheetImport.title' => 'Importálás Excelből',
 			'sheetImport.intro' => 'Töltsd ki egyszerre a korábbi napjaidat: egy Excel-fájlból, naponta egy sor. A már jelentéssel rendelkező napot sosem írja felül.',
 			'sheetImport.dateColumn' => 'Dátum',

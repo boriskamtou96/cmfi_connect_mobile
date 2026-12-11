@@ -134,8 +134,10 @@ class _VoiceBar extends HookConsumerWidget {
         player.snapshot;
     final notifier = ref.read(bibleAudioProvider.notifier);
     final chapter = audio.chapter;
+    final recording = audio.variant.recording;
     final books =
-        ref.watch(bibleBooksProvider('fra_lsg')).value ?? const <BibleBook>[];
+        ref.watch(bibleBooksProvider(recording.version)).value ??
+        const <BibleBook>[];
     final bookName = books.nameOf(chapter.book);
     final payload = snapshot.item?.payload;
     final duration =
@@ -189,6 +191,7 @@ class _VoiceBar extends HookConsumerWidget {
                         book: bookName,
                         chapter: chapter.chapter,
                       ),
+                      voice: recording.voice,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

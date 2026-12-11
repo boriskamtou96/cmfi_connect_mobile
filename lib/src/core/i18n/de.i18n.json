@@ -1910,6 +1910,7 @@
     "dictionaryOf": "Bibellexikon: „{word}“",
     "noEntries": "Das Lexikon hat keinen Artikel zu diesen Versen.",
     "inEnglish": "Die Artikel sind vorerst auf Englisch.",
+    "translatedByAi": "Artikel mit künstlicher Intelligenz aus dem Englischen übersetzt.",
     "dictionarySource": "Easton's Bible Dictionary (1897, gemeinfrei), über Theographic Bible Metadata (CC BY-SA 4.0)",
     "hebrew": "Hebräisch",
     "greek": "Griechisch",
@@ -2048,6 +2049,7 @@
       "play": "Abspielen",
       "pause": "Pause",
       "creditHint": "Website von Trésorsonore öffnen",
+      "creditHintBsb": "Website OpenBible.com öffnen",
       "progress": "Fortschritt im Kapitel",
       "progressValue": "{position} von {duration}",
       "minutes": "{m} Min. {s} Sek.",
@@ -2056,7 +2058,7 @@
       "collapse": "Einklappen",
       "more": "Weitere Optionen",
       "share": "Teilen",
-      "shared": "{reference} · Trésorsonore",
+      "shared": "{reference} · {voice}",
       "choose": "Buch und Kapitel wählen",
       "source": "LSG · Trésorsonore",
       "sourceVoice": "LSG · Nur Stimme",
@@ -2064,8 +2066,8 @@
       "variantMain": "Hauptversion",
       "variantVoice": "Nur Stimme",
       "read": "Lesen",
-      "voiceChip": "Trésorsonore",
       "voiceInfo": "Die Stimme von Trésorsonore liest die Louis Segond 1910.",
+      "voiceInfoBsb": "Barry Hays liest die Berean Standard Bible (BSB).",
       "music": "Hintergrundmusik",
       "noMusic": "Ohne Musik",
       "musicLow": "Leise",
@@ -2089,7 +2091,7 @@
       "offline": "Kein Netz",
       "offlineText": "Dieses Kapitel ist noch nicht auf deinem Handy.",
       "phoneVoice": "Mit der Stimme des Handys anhören",
-      "fromStart": "Trésorsonore liest das Kapitel von Anfang an.",
+      "fromStart": "{voice} liest das Kapitel von Anfang an.",
       "fromChapter": "Kapitel anhören",
       "stopMusic": "Musik beenden",
       "open": "Player öffnen",
@@ -2150,6 +2152,8 @@
       "searchText": "Eine Stelle oder Wörter",
       "concordance": "Konkordanz",
       "concordanceText": "Ein Wort in der ganzen Bibel",
+      "dictionary": "Wörterbuch",
+      "dictionaryText": "Personen, Orte und Begriffe der Bibel",
       "meditation": "Meditation",
       "meditationText": "Der Vers des Tages, meditiert",
       "versions": "Übersetzungen",
@@ -3820,7 +3824,7 @@
       "discipleText": "Dein künftiger Jünger meldet sich mit diesem Link an: Er schickt dir eine Anfrage als Jüngermacher, die du mit einem Tippen annimmst. Nach seiner ersten Woche bekommt jeder einen Monat Premium.",
       "toDisciple": "Begleitest du jemanden? Schick deinen Jüngermacher-Link",
       "shareButton": "Meinen Link teilen",
-      "share": "Ich lade dich zu CMFI Connect ein, der App der Gemeinschaft, um jeden Tag deinen Weg mit Gott festzuhalten. Melde dich mit meinem Link an: {link}",
+      "share": "Ich lade dich zu CMFI Connect ein, der App der CMFI, um jeden Tag mit Gott zu wachsen: die Bibel zum Lesen, Hören und Studieren, Lieder, Gebet und Gebetszeiten, Predigten, Bibelspiele, Veranstaltungen und sogar dein Tagesbericht und deine Finanzen. Melde dich mit meinem Link an: {link}",
       "discipleShare": "Ich lade dich zu CMFI Connect ein, um dich auf deinem Weg mit Gott zu begleiten. Melde dich mit diesem Link an und wähle mich als Jüngermacher: {link}",
       "invited(plural, param=n)": {
         "one": "{n} Person eingeladen",
@@ -4073,6 +4077,203 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} Herz",
       "other": "{n} Herzen"
+    },
+    "exodus": {
+      "faith": "Glaube",
+      "supplies": "Vorrat",
+      "unity": "Einheit",
+      "gauge": "{name}, {n} von {total}",
+      "promiseTitle": "Die Verheißung der Etappe",
+      "promiseKeep": "Bewahre sie: Du wirst sie brauchen.",
+      "next": "Weiter",
+      "skipStory": "Geschichte überspringen",
+      "trialStart": "Prüfung beginnen",
+      "trialPassed": "Prüfung gemeistert!",
+      "trialFair": "Prüfung bestanden",
+      "trialFailed": "Prüfung nicht bestanden",
+      "trialSkipped": "Die Prüfung wurde für dich übersprungen.",
+      "falterTitle": "Das Volk wankt",
+      "falterText": "Sprich die Verheißung, um das Volk aufzurichten.",
+      "fallen": {
+        "faith": "Der Glaube des Volkes ist erschöpft.",
+        "supplies": "Die Vorräte sind aufgebraucht.",
+        "unity": "Das Volk ist zerstritten."
+      },
+      "invoke": "Verheißung sprechen",
+      "invokeDone": "Die Verheißung richtet das Volk auf!",
+      "lostTitle": "Das Volk hat den Mut verloren",
+      "lostText": "Fang die Etappe von vorn an: Die Verheißung wartet auf dich.",
+      "retry": "Etappe neu beginnen",
+      "engraveTitle": "Präge dir die Verheißung ein",
+      "engraveHint": "Tippe die fehlenden Wörter der Reihe nach an.",
+      "engraveFlawless": "Fehlerfrei eingeprägt!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} Fehler",
+        "other": "{n} Fehler"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} Stern von 3",
+        "other": "{n} Sterne von 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} Sekunde",
+        "other": "{n} Sekunden"
+      },
+      "promises": "Meine Verheißungen",
+      "promisesEmpty": "Schaffe eine Etappe, um deine erste Verheißung einzuprägen.",
+      "bricksHint": "Tippe auf den Bildschirm, um den Ziegel genau über dem Stapel fallen zu lassen.",
+      "marchHint": "Tippe über oder unter dich, um die Reihe zu wechseln. Weiche den Felsen aus, sammle die Familien.",
+      "springsHint": "Tippe auf die Kanäle, um sie zu drehen, und leite das Wasser der Quellen zu den Palmen.",
+      "trials": [
+        "Die Ziegel",
+        "Die Feuersäule",
+        "Mitten durchs Meer",
+        "Die zwölf Quellen"
+      ],
+      "story": [
+        [
+          "In Ägypten hat der Pharao dein Volk zu Sklaven gemacht: Ziegel, Lehm und Schläge.",
+          "Mose und Aaron bitten ihn, Israel ziehen zu lassen. Der Pharao weigert sich.",
+          "Schlimmer noch: Er nimmt euch das Stroh, verlangt aber so viele Ziegel wie vorher."
+        ],
+        [
+          "Zehn Plagen haben Ägypten getroffen. Heute Nacht ist die letzte.",
+          "Jede Familie isst das Passahlamm, bereit zum Aufbruch, den Stab in der Hand.",
+          "Am Morgen gibt der Pharao nach: Israel zieht aus Ägypten."
+        ],
+        [
+          "Der Pharao bereut, Israel ziehen gelassen zu haben: Seine Wagen jagen euch nach.",
+          "Vor euch das Meer. Hinter euch das Heer Ägyptens.",
+          "Mose reckt seine Hand aus, und ein Ostwind weht die ganze Nacht."
+        ],
+        [
+          "Drei Tage in der Wüste Sur, ohne Wasser zu finden.",
+          "In Mara ist das Wasser bitter: Niemand kann es trinken.",
+          "Das Volk murrt gegen Mose: „Was sollen wir trinken?“"
+        ]
+      ],
+      "questions": [
+        [
+          "Der Vogt schreit: Es fehlen Ziegel. Was tust du?",
+          "Dein Nachbar hat seine Ziegel nicht geschafft. Er wird geschlagen werden."
+        ],
+        [
+          "Mose hat gesagt, das Passah in Eile zu essen, zum Aufbruch gekleidet. Dein Bruder findet das unnötig.",
+          "Unterwegs wollen Fremde mit Israel ziehen."
+        ],
+        [
+          "Das Volk gerät in Panik: „Waren nicht Gräber in Ägypten?“ Und du?",
+          "Ihr seid am anderen Ufer. Das Wasser ist über die Wagen zurückgekommen."
+        ],
+        [
+          "Der Durst brennt dir in der Kehle. Was tust du?",
+          "In Elim gibt es zwölf Wasserquellen und siebzig Palmen. Das Lager lässt sich nieder."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Mit deiner Familie zu Gott schreien",
+            "Heimlich Stoppeln sammeln",
+            "Mose und Aaron beschuldigen"
+          ],
+          [
+            "Ihm einen Teil deiner Ziegel geben",
+            "Denken, dass Gott euch vergessen hat",
+            "Ihn an die Verheißung an Abraham erinnern"
+          ]
+        ],
+        [
+          [
+            "Genau tun, was Gott gesagt hat",
+            "Erst eure Säcke füllen",
+            "Dich über diese Anweisungen lustig machen"
+          ],
+          [
+            "Sie im Lager aufnehmen",
+            "Ihnen deine Wegzehrung geben",
+            "Für sie beten und sie zu Mose bringen"
+          ]
+        ],
+        [
+          [
+            "Mit ihnen gegen Mose schreien",
+            "Still sein und auf den HERRN warten",
+            "Deine Familie beruhigen und bei dir behalten"
+          ],
+          [
+            "Mit Mose und Mirjam singen",
+            "Aufsammeln, was Ägypten am Ufer zurückließ",
+            "Dich schon vor dem weiteren Weg fürchten"
+          ]
+        ],
+        [
+          [
+            "Mit den anderen murren",
+            "Zum HERRN schreien, wie Mose",
+            "Deinen Schlauch für dich behalten"
+          ],
+          [
+            "Zuerst die Schwächsten trinken lassen",
+            "Dem HERRN danken, der heilt",
+            "Wasser verschwenden: Es ist genug da"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Ihr betet bis spät in die Nacht. Weniger Ruhe, aber Gott hört.",
+            "Du schaffst deine Ziegel, aber jeder denkt nur noch an sich.",
+            "Wie die Amtleute Israels gehst du auf Mose los. Das Volk spaltet sich."
+          ],
+          [
+            "Du erschöpfst dich, aber dein Nachbar wird verschont. Das Volk hält zusammen.",
+            "Die Entmutigung packt dich. Doch Gott gedenkt an seinen Bund.",
+            "Ihr hebt den Kopf: Gott hat euren Vätern ein Land verheißen."
+          ]
+        ],
+        [
+          [
+            "Deine Familie ist bereit, den Stab in der Hand, wie Gott es geboten hat.",
+            "Die Säcke sind voll, aber deine Sachen gingen dem Wort Gottes vor.",
+            "Dein Spott sät Zweifel in der Familie."
+          ],
+          [
+            "Viel fremdes Volk zieht mit Israel. Das Lager wächst.",
+            "Sie werden satt, aber der Weg ist lang und deine Vorräte schwinden.",
+            "Mose nimmt sie auf. Du teilst ein wenig, und dein Glaube wächst."
+          ]
+        ],
+        [
+          [
+            "Die Angst gewinnt. Du vergisst alles, was Gott schon getan hat.",
+            "Du bleibst ruhig, aber manche um dich halten dich für naiv.",
+            "Deine Familie drängt sich an dich. Ihr wartet zusammen."
+          ],
+          [
+            "Das Lied steigt auf: „Der HERR ist meine Stärke und mein Lobgesang.“",
+            "Deine Säcke füllen sich, während die anderen Gott loben. Man wirft es dir vor.",
+            "Du hast gerade das Meer sich teilen sehen, und schon zweifelst du."
+          ]
+        ],
+        [
+          [
+            "Das Murren schwillt an, und das Lager stellt sich gegen Mose.",
+            "Der HERR zeigt Mose ein Holz: Ins Wasser geworfen, macht es das Wasser süß.",
+            "Dein Schlauch ist noch voll, aber dein Vertrauen hat sich verschlossen."
+          ],
+          [
+            "Die Alten und die Kinder trinken zuerst. Im Lager kehrt Frieden ein.",
+            "Du erinnerst dich an sein Wort: „Ich bin der HERR, dein Arzt.“",
+            "Heute fehlt es nicht an Wasser, aber die Schläuche für den Weg sind leer."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} Stern",
+        "other": "{n} Sterne"
+      }
     }
   },
   "sheetImport": {

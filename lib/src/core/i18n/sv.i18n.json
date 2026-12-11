@@ -1911,6 +1911,7 @@
     "dictionaryOf": "Bibelordbok: ”{word}”",
     "noEntries": "Ordboken har ingen artikel om de här verserna.",
     "inEnglish": "Artiklarna är på engelska tills vidare.",
+    "translatedByAi": "Artiklar översatta från engelska med artificiell intelligens.",
     "dictionarySource": "Easton's Bible Dictionary (1897, allmän egendom), via Theographic Bible Metadata (CC BY-SA 4.0)",
     "hebrew": "Hebreiska",
     "greek": "Grekiska",
@@ -2049,6 +2050,7 @@
       "play": "Spela",
       "pause": "Pausa",
       "creditHint": "Öppna webbplatsen Trésorsonore",
+      "creditHintBsb": "Öppna webbplatsen OpenBible.com",
       "progress": "Kapitlets förlopp",
       "progressValue": "{position} av {duration}",
       "minutes": "{m} min {s} s",
@@ -2057,7 +2059,7 @@
       "collapse": "Fäll ihop",
       "more": "Fler alternativ",
       "share": "Dela",
-      "shared": "{reference} · Trésorsonore",
+      "shared": "{reference} · {voice}",
       "choose": "Välj bok och kapitel",
       "source": "LSG · Trésorsonore",
       "sourceVoice": "LSG · Enbart röst",
@@ -2065,8 +2067,8 @@
       "variantMain": "Huvudversion",
       "variantVoice": "Enbart röst",
       "read": "Läs",
-      "voiceChip": "Trésorsonore",
       "voiceInfo": "Rösten från Trésorsonore läser Louis Segond 1910.",
+      "voiceInfoBsb": "Barry Hays läser Berean Standard Bible (BSB).",
       "music": "Bakgrundsmusik",
       "noMusic": "Ingen musik",
       "musicLow": "Låg",
@@ -2090,7 +2092,7 @@
       "offline": "Inget nätverk",
       "offlineText": "Det här kapitlet finns inte på din telefon ännu.",
       "phoneVoice": "Lyssna med telefonens röst",
-      "fromStart": "Trésorsonore läser kapitlet från början.",
+      "fromStart": "{voice} läser kapitlet från början.",
       "fromChapter": "Lyssna på kapitlet",
       "stopMusic": "Stoppa musiken",
       "open": "Öppna spelaren",
@@ -2151,6 +2153,8 @@
       "searchText": "Ett textställe eller ord",
       "concordance": "Konkordans",
       "concordanceText": "Ett ord i hela Bibeln",
+      "dictionary": "Ordbok",
+      "dictionaryText": "Personer, platser och ord i Bibeln",
       "meditation": "Meditation",
       "meditationText": "Dagens vers, begrundad",
       "versions": "Översättningar",
@@ -3829,7 +3833,7 @@
       "discipleText": "Din blivande lärjunge registrerar sig med den här länken: hen skickar dig en förfrågan om lärjungaledare, som du accepterar med ett tryck. Efter hens första vecka får ni båda en månad Premium.",
       "toDisciple": "Vandrar du med någon? Skicka din länk som lärjungaledare",
       "shareButton": "Dela min länk",
-      "share": "Jag bjuder in dig till CMFI Connect, gemenskapens app för att varje dag anteckna din vandring med Gud. Registrera dig med min länk: {link}",
+      "share": "Jag bjuder in dig till CMFI Connect, CMFI:s app för att växa med Gud varje dag: Bibeln att läsa, lyssna på och studera, sånger, bön och stilla stunder, undervisning, bibelspel, evenemang och till och med din dagliga rapport och din ekonomi. Registrera dig med min länk: {link}",
       "discipleShare": "Jag bjuder in dig till CMFI Connect så att jag kan vandra med dig med Gud. Registrera dig med den här länken och välj mig som din lärjungaledare: {link}",
       "invited(plural, param=n)": {
         "one": "{n} person inbjuden",
@@ -4082,6 +4086,203 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} hjärta",
       "other": "{n} hjärtan"
+    },
+    "exodus": {
+      "faith": "Tro",
+      "supplies": "Förråd",
+      "unity": "Enighet",
+      "gauge": "{name}, {n} av {total}",
+      "promiseTitle": "Etappens löfte",
+      "promiseKeep": "Bevara det: du kommer att behöva det.",
+      "next": "Fortsätt",
+      "skipStory": "Hoppa över berättelsen",
+      "trialStart": "Börja prövningen",
+      "trialPassed": "Prövningen lyckades!",
+      "trialFair": "Prövningen klarad",
+      "trialFailed": "Prövningen misslyckades",
+      "trialSkipped": "Prövningen har hoppats över åt dig.",
+      "falterTitle": "Folket vacklar",
+      "falterText": "Läs upp löftet för att resa upp folket.",
+      "fallen": {
+        "faith": "Folkets tro håller på att ta slut.",
+        "supplies": "Förråden är slut.",
+        "unity": "Folket är splittrat."
+      },
+      "invoke": "Läs upp löftet",
+      "invokeDone": "Löftet reser upp folket!",
+      "lostTitle": "Folket har tappat modet",
+      "lostText": "Börja om etappen från början: löftet väntar på dig.",
+      "retry": "Börja om etappen",
+      "engraveTitle": "Rista in löftet",
+      "engraveHint": "Tryck på orden som saknas, i rätt ordning.",
+      "engraveFlawless": "Inristat utan fel!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} fel",
+        "other": "{n} fel"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} stjärna av 3",
+        "other": "{n} stjärnor av 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} sekund",
+        "other": "{n} sekunder"
+      },
+      "promises": "Mina löften",
+      "promisesEmpty": "Klara en etapp för att rista in ditt första löfte.",
+      "bricksHint": "Tryck på skärmen för att släppa tegelstenen precis ovanför högen.",
+      "marchHint": "Tryck ovanför eller nedanför dig för att byta led. Undvik stenarna, samla familjerna.",
+      "springsHint": "Tryck på kanalerna för att vrida dem och led vattnet från källorna fram till palmerna.",
+      "trials": [
+        "Tegelstenarna",
+        "Eldstoden",
+        "Mellan vattnen",
+        "De tolv källorna"
+      ],
+      "story": [
+        [
+          "I Egypten har Farao gjort ditt folk till slavar: tegel, murbruk och slag.",
+          "Mose och Aron ber honom att låta Israel gå. Farao vägrar.",
+          "Värre än så: han tar bort halmen men kräver lika mycket tegel som förut."
+        ],
+        [
+          "Tio plågor har drabbat Egypten. Den här natten är den sista.",
+          "Varje familj äter påskalammet, redo att gå, med staven i handen.",
+          "På morgonen ger Farao med sig: Israel lämnar Egypten."
+        ],
+        [
+          "Farao ångrar att han lät Israel gå: hans vagnar förföljer er.",
+          "Framför er havet. Bakom er Egyptens här.",
+          "Mose räcker ut sin hand, och en östanvind blåser hela natten."
+        ],
+        [
+          "Tre dagar i öknen Sur utan att hitta vatten.",
+          "I Mara är vattnet bittert: ingen kan dricka det.",
+          "Folket knorrar mot Mose: ”Vad skola vi dricka?”"
+        ]
+      ],
+      "questions": [
+        [
+          "Arbetsfogden skriker: det fattas tegel. Vad gör du?",
+          "Din granne har inte fått ihop sitt antal tegelstenar. Han kommer att bli slagen."
+        ],
+        [
+          "Mose har sagt att ni ska äta påskalammet i hast, klädda för att gå. Din bror tycker att det är onödigt.",
+          "På vägen ber främlingar om att få gå med Israel."
+        ],
+        [
+          "Folket får panik: ”Fanns det då inga gravar i Egypten?” Och du?",
+          "Ni är på andra stranden. Vattnet har vänt tillbaka över vagnarna."
+        ],
+        [
+          "Törsten bränner i halsen. Vad gör du?",
+          "I Elim finns tolv källor och sjuttio palmer. Lägret slår sig ner."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Ropa till Gud med de dina",
+            "Samla strå i smyg",
+            "Anklaga Mose och Aron"
+          ],
+          [
+            "Ge honom en del av ditt tegel",
+            "Tänka att Gud har glömt er",
+            "Påminna honom om löftet till Abraham"
+          ]
+        ],
+        [
+          [
+            "Göra exakt som Gud har sagt",
+            "Fylla era säckar först",
+            "Göra narr av föreskrifterna"
+          ],
+          [
+            "Välkomna dem i lägret",
+            "Ge dem din vägkost",
+            "Be för dem och föra dem till Mose"
+          ]
+        ],
+        [
+          [
+            "Ropa med dem mot Mose",
+            "Tiga och vänta på HERREN",
+            "Lugna din familj och hålla den nära dig"
+          ],
+          [
+            "Sjunga med Mose och Mirjam",
+            "Plocka upp det Egypten lämnat på stranden",
+            "Redan oroa dig för resten av resan"
+          ]
+        ],
+        [
+          [
+            "Knorra med de andra",
+            "Ropa till HERREN, som Mose",
+            "Behålla din vattensäck för dig själv"
+          ],
+          [
+            "Låta de svagaste dricka först",
+            "Tacka HERREN som helar",
+            "Slösa med vattnet: det finns nog"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Ni ber långt in på natten. Mindre vila, men Gud hör.",
+            "Du klarar ditt antal, men alla tänker bara på sig själva.",
+            "Som Israels förmän går du till angrepp mot Mose. Folket splittras."
+          ],
+          [
+            "Du sliter ut dig, men din granne skonas. Folket håller ihop.",
+            "Modlösheten tar tag i dig. Ändå kommer Gud ihåg sitt förbund.",
+            "Ni lyfter huvudet: Gud har lovat era fäder ett land."
+          ]
+        ],
+        [
+          [
+            "Din familj är redo, med staven i handen, som Gud har befallt.",
+            "Säckarna är fulla, men dina saker gick före Guds ord.",
+            "Ditt hån sår tvivel i familjen."
+          ],
+          [
+            "En stor hop av allehanda folk drar upp med Israel. Lägret växer.",
+            "De äter sig mätta, men vägen är lång och ditt förråd krymper.",
+            "Mose tar emot dem. Du delar lite, och din tro växer."
+          ]
+        ],
+        [
+          [
+            "Rädslan tar över. Du glömmer allt som Gud redan har gjort.",
+            "Du förblir lugn, men omkring dig tycker vissa att du är naiv.",
+            "De dina trycker sig intill dig. Ni väntar tillsammans."
+          ],
+          [
+            "Sången stiger: ”HERREN är min starkhet och min lovsång.”",
+            "Dina säckar fylls medan de andra lovar Gud. Du får höra det.",
+            "Du har just sett havet öppna sig, och redan tvivlar du."
+          ]
+        ],
+        [
+          [
+            "Knorret växer och lägret reser sig mot Mose.",
+            "HERREN visar Mose ett trästycke: kastat i vattnet gör det vattnet sött.",
+            "Din vattensäck är fortfarande full, men ditt förtroende har slutit sig."
+          ],
+          [
+            "De gamla och barnen dricker först. Lägret får frid igen.",
+            "Du minns hans ord: ”Jag är HERREN, din läkare.”",
+            "Vattnet räcker i dag, men vattensäckarna för resan är tomma."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} stjärna",
+        "other": "{n} stjärnor"
+      }
     }
   },
   "sheetImport": {

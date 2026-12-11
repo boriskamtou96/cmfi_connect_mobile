@@ -1173,6 +1173,7 @@ class _Translations$bibleStudy$fi extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Raamatun sanakirja: ”${word}”';
 	@override String get noEntries => 'Sanakirjassa ei ole artikkelia näistä jakeista.';
 	@override String get inEnglish => 'Artikkelit ovat toistaiseksi englanniksi.';
+	@override String get translatedByAi => 'Artikkelit käännetty englannista tekoälyllä.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Heprea';
 	@override String get greek => 'Kreikka';
@@ -2612,6 +2613,7 @@ class _Translations$games$fi extends Translations$games$fr {
 		one: '${n} sydän',
 		other: '${n} sydäntä',
 	);
+	@override late final _Translations$games$exodus$fi exodus = _Translations$games$exodus$fi._(_root);
 }
 
 // Path: sheetImport
@@ -4128,6 +4130,7 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get play => 'Toista';
 	@override String get pause => 'Tauko';
 	@override String get creditHint => 'Avaa Trésorsonoren verkkosivusto';
+	@override String get creditHintBsb => 'Avaa OpenBible.com-sivusto';
 	@override String get progress => 'Luvun edistyminen';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4136,7 +4139,7 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get collapse => 'Pienennä';
 	@override String get more => 'Lisää vaihtoehtoja';
 	@override String get share => 'Jaa';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Valitse kirja ja luku';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Vain ääni';
@@ -4144,8 +4147,8 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Pääversio';
 	@override String get variantVoice => 'Vain ääni';
 	@override String get read => 'Lue';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonoren ääni lukee Louis Segondin vuoden 1910 käännöstä.';
+	@override String get voiceInfoBsb => 'Barry Hays lukee Berean Standard Biblen (BSB).';
 	@override String get music => 'Taustamusiikki';
 	@override String get noMusic => 'Ei musiikkia';
 	@override String get musicLow => 'Hiljainen';
@@ -4169,7 +4172,7 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get offline => 'Ei verkkoyhteyttä';
 	@override String get offlineText => 'Tämä luku ei ole vielä puhelimessasi.';
 	@override String get phoneVoice => 'Kuuntele puhelimen äänellä';
-	@override String get fromStart => 'Trésorsonore lukee luvun alusta.';
+	@override String fromStart({required Object voice}) => '${voice} lukee luvun alusta.';
 	@override String get fromChapter => 'Kuuntele luku';
 	@override String get stopMusic => 'Pysäytä musiikki';
 	@override String get open => 'Avaa soitin';
@@ -4221,6 +4224,8 @@ class _Translations$bible$studyHome$fi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Kohta tai sanoja';
 	@override String get concordance => 'Konkordanssi';
 	@override String get concordanceText => 'Sana koko Raamatussa';
+	@override String get dictionary => 'Sanakirja';
+	@override String get dictionaryText => 'Raamatun henkilöt, paikat ja sanat';
 	@override String get meditation => 'Mietiskely';
 	@override String get meditationText => 'Päivän jae, mietiskelty';
 	@override String get versions => 'Käännökset';
@@ -5037,7 +5042,7 @@ class _Translations$invite$screen$fi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Tuleva opetuslapsesi rekisteröityy tällä linkillä: hän lähettää sinulle opetuslapseuttajapyynnön, jonka hyväksyt yhdellä napautuksella. Hänen ensimmäisen viikkonsa jälkeen kuukausi Premiumia kummallekin.';
 	@override String get toDisciple => 'Kuljetko jonkun rinnalla? Lähetä opetuslapseuttajalinkkisi';
 	@override String get shareButton => 'Jaa linkkini';
-	@override String share({required Object link}) => 'Kutsun sinut CMFI Connectiin, yhteisön sovellukseen, jolla voit kirjata vaelluksesi Jumalan kanssa joka päivä. Rekisteröidy linkilläni: ${link}';
+	@override String share({required Object link}) => 'Kutsun sinut CMFI Connectiin, CMFI:n sovellukseen, jonka avulla kasvat Jumalan yhteydessä joka päivä: Raamattu luettavaksi, kuunneltavaksi ja tutkittavaksi, laulut, rukous ja hiljentymiset, opetukset, raamattupelit, tapahtumat ja jopa päiväraporttisi ja raha-asiasi. Rekisteröidy linkilläni: ${link}';
 	@override String discipleShare({required Object link}) => 'Kutsun sinut CMFI Connectiin, jotta voin kulkea rinnallasi Jumalan kanssa. Rekisteröidy tällä linkillä ja valitse minut opetuslapseuttajaksesi: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
 		one: '${n} henkilö kutsuttu',
@@ -5118,6 +5123,206 @@ class _Translations$games$journey$fi extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, pelattava etappi';
 	@override String done({required Object place}) => '${place}, etappi suoritettu';
 	@override String kept({required Object n, required Object total}) => '${n}/${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$fi extends Translations$games$exodus$fr {
+	_Translations$games$exodus$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Usko';
+	@override String get supplies => 'Muona';
+	@override String get unity => 'Yhteys';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n}/${total}';
+	@override String get promiseTitle => 'Etapin lupaus';
+	@override String get promiseKeep => 'Pidä se mielessä: tarvitset sitä.';
+	@override String get next => 'Jatka';
+	@override String get skipStory => 'Ohita kertomus';
+	@override String get trialStart => 'Aloita koetus';
+	@override String get trialPassed => 'Koetus onnistui!';
+	@override String get trialFair => 'Koetus läpäisty';
+	@override String get trialFailed => 'Koetus epäonnistui';
+	@override String get trialSkipped => 'Koetus ohitettiin puolestasi.';
+	@override String get falterTitle => 'Kansa horjuu';
+	@override String get falterText => 'Lausu lupaus nostaaksesi kansan.';
+	@override late final _Translations$games$exodus$fallen$fi fallen = _Translations$games$exodus$fallen$fi._(_root);
+	@override String get invoke => 'Lausu lupaus';
+	@override String get invokeDone => 'Lupaus nostaa kansan!';
+	@override String get lostTitle => 'Kansa on lannistunut';
+	@override String get lostText => 'Aloita etappi alusta: lupaus odottaa sinua.';
+	@override String get retry => 'Aloita etappi alusta';
+	@override String get engraveTitle => 'Kaiverra lupaus';
+	@override String get engraveHint => 'Napauta puuttuvia sanoja oikeassa järjestyksessä.';
+	@override String get engraveFlawless => 'Kaiverrettu virheettä!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: '${n} virhe',
+		other: '${n} virhettä',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: '${n} tähti 3:sta',
+		other: '${n} tähteä 3:sta',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: '${n} sekunti',
+		other: '${n} sekuntia',
+	);
+	@override String get promises => 'Lupaukseni';
+	@override String get promisesEmpty => 'Suorita etappi kaivertaaksesi ensimmäisen lupauksesi.';
+	@override String get bricksHint => 'Napauta näyttöä pudottaaksesi tiilen juuri pinon yläpuolelle.';
+	@override String get marchHint => 'Napauta yläpuoleltasi tai alapuoleltasi vaihtaaksesi riviä. Väistä kiviä, kokoa perheet.';
+	@override String get springsHint => 'Napauta kanavia kääntääksesi niitä ja johda lähteiden vesi palmuille asti.';
+	@override List<String> get trials => [
+		'Tiilet',
+		'Tulipatsas',
+		'Vesien välissä',
+		'Kaksitoista lähdettä',
+	];
+	@override List<List<String>> get story => [
+		[
+			'Egyptissä farao on tehnyt kansastasi orjia: tiiliä, laastia ja lyöntejä.',
+			'Mooses ja Aaron pyytävät häntä päästämään Israelin lähtemään. Farao kieltäytyy.',
+			'Vielä pahempaa: hän ottaa oljet pois mutta vaatii yhtä paljon tiiliä kuin ennen.',
+		],
+		[
+			'Kymmenen vitsausta on kohdannut Egyptiä. Tämä yö on viimeinen.',
+			'Jokainen perhe syö pääsiäislampaan lähtövalmiina, sauva kädessä.',
+			'Aamulla farao antaa periksi: Israel lähtee Egyptistä.',
+		],
+		[
+			'Farao katuu päästäneensä Israelin: hänen sotavaununsa ajavat teitä takaa.',
+			'Edessänne meri. Takananne Egyptin sotajoukko.',
+			'Mooses ojentaa kätensä, ja itätuuli puhaltaa koko yön.',
+		],
+		[
+			'Kolme päivää Šurin autiomaassa löytämättä vettä.',
+			'Marassa vesi on karvasta: kukaan ei voi juoda sitä.',
+			'Kansa nurisee Moosesta vastaan: ”Mitä me juomme?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Työnjohtaja huutaa: tiiliä puuttuu. Mitä teet?',
+			'Naapurisi ei ole saanut tiilimääräänsä täyteen. Häntä tullaan lyömään.',
+		],
+		[
+			'Mooses on käskenyt syödä pääsiäisaterian kiireesti, lähtövalmiina. Veljesi pitää sitä turhana.',
+			'Tiellä muukalaiset pyytävät päästä lähtemään Israelin mukana.',
+		],
+		[
+			'Kansa panikoi: ”Eikö Egyptissä ollut hautoja?” Entä sinä?',
+			'Olette toisella rannalla. Vedet ovat palanneet sotavaunujen päälle.',
+		],
+		[
+			'Jano polttaa kurkkuasi. Mitä teet?',
+			'Elimissä on kaksitoista lähdettä ja seitsemänkymmentä palmua. Leiri asettuu.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Huutaa Jumalan puoleen omiesi kanssa',
+				'Kerätä olkia salaa',
+				'Syyttää Moosesta ja Aaronia',
+			],
+			[
+				'Antaa hänelle osa tiilistäsi',
+				'Ajatella, että Jumala on unohtanut teidät',
+				'Muistuttaa häntä Abrahamille annetusta lupauksesta',
+			],
+		],
+		[
+			[
+				'Tehdä juuri niin kuin Jumala on sanonut',
+				'Täyttää ensin säkkinne',
+				'Pilkata noita ohjeita',
+			],
+			[
+				'Ottaa heidät vastaan leiriin',
+				'Antaa heille matkaevääsi',
+				'Rukoilla heidän puolestaan ja viedä heidät Mooseksen luo',
+			],
+		],
+		[
+			[
+				'Huutaa heidän kanssaan Moosesta vastaan',
+				'Vaieta ja odottaa Herraa',
+				'Rauhoittaa perheesi ja pitää se lähelläsi',
+			],
+			[
+				'Laulaa Mooseksen ja Mirjamin kanssa',
+				'Kerätä, mitä Egypti jätti rannalle',
+				'Pelätä jo matkan jatkoa',
+			],
+		],
+		[
+			[
+				'Nurista muiden kanssa',
+				'Huutaa Herraa avuksi niin kuin Mooses',
+				'Pitää vesileilisi itselläsi',
+			],
+			[
+				'Antaa heikoimpien juoda ensin',
+				'Kiittää Herraa, joka parantaa',
+				'Tuhlata vettä: sitä riittää',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Rukoilette myöhään yöhön. Vähemmän lepoa, mutta Jumala kuulee.',
+				'Saat määräsi täyteen, mutta jokainen ajattelee enää vain itseään.',
+				'Kuten Israelin päällysmiehet, käyt sinäkin Mooseksen kimppuun. Kansa jakautuu.',
+			],
+			[
+				'Uuvutat itsesi, mutta naapurisi säästyy. Kansa pitää yhtä.',
+				'Lannistus valtaa sinut. Silti Jumala muistaa liittonsa.',
+				'Nostatte päänne: Jumala on luvannut isillenne maan.',
+			],
+		],
+		[
+			[
+				'Perheesi on valmiina, sauva kädessä, niin kuin Jumala käski.',
+				'Säkit ovat täynnä, mutta tavarasi menivät Jumalan sanan edelle.',
+				'Pilkkasi kylvää epäilystä perheeseen.',
+			],
+			[
+				'Suuri joukko kaikenlaista väkeä lähtee Israelin mukana. Leiri kasvaa.',
+				'He syövät kylläkseen, mutta matka on pitkä ja varastosi huvenevat.',
+				'Mooses ottaa heidät vastaan. Jaat vähän, ja uskosi kasvaa.',
+			],
+		],
+		[
+			[
+				'Pelko ottaa vallan. Unohdat kaiken, mitä Jumala on jo tehnyt.',
+				'Pysyt rauhallisena, mutta jotkut ympärilläsi pitävät sinua naiivina.',
+				'Omasi painautuvat viereesi. Odotatte yhdessä.',
+			],
+			[
+				'Laulu nousee: ”Herra on minun voimani ja ylistysvirteni.”',
+				'Säkkisi täyttyvät, kun muut ylistävät Jumalaa. Sinua moititaan siitä.',
+				'Näit juuri meren aukeavan, ja jo epäilet.',
+			],
+		],
+		[
+			[
+				'Nurina paisuu, ja leiri nousee Moosesta vastaan.',
+				'Herra näyttää Moosekselle puun: veteen heitettynä se tekee veden makeaksi.',
+				'Leilisi on yhä täynnä, mutta luottamuksesi on sulkeutunut.',
+			],
+			[
+				'Vanhukset ja lapset juovat ensin. Leiriin palaa rauha.',
+				'Muistat hänen sanansa: ”Minä olen Herra, sinun parantajasi.”',
+				'Vettä ei puutu tänään, mutta matkaleilit ovat tyhjiä.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: '${n} tähti',
+		other: '${n} tähteä',
+	);
 }
 
 // Path: tour.spaces
@@ -5810,6 +6015,18 @@ class _Translations$journey$steps$firstEncouragement$fi extends Translations$jou
 	// Translations
 	@override String get title => 'Rohkaisija';
 	@override String get text => 'Lähetä rohkaiseva sana opetuslapselle.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$fi extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Kansan usko on loppumassa.';
+	@override String get supplies => 'Ruokavarat ovat lopussa.';
+	@override String get unity => 'Kansa hajaantuu.';
 }
 
 // Path: tour.steps.homeDay
@@ -7774,6 +7991,7 @@ extension on TranslationsFi {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Raamatun sanakirja: ”${word}”',
 			'bibleStudy.noEntries' => 'Sanakirjassa ei ole artikkelia näistä jakeista.',
 			'bibleStudy.inEnglish' => 'Artikkelit ovat toistaiseksi englanniksi.',
+			'bibleStudy.translatedByAi' => 'Artikkelit käännetty englannista tekoälyllä.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Heprea',
 			'bibleStudy.greek' => 'Kreikka',
@@ -7821,9 +8039,9 @@ extension on TranslationsFi {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Poistetaanko ${version} puhelimestasi?',
 			'bible.removeDownloadText' => 'Jo lukemasi luvut pysyvät käytettävissä offline-tilassa.',
 			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
-			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
 			'bible.marks' => 'Jakeeni',
 			'bible.favorites' => 'Tallennetut',
 			'bible.highlights' => 'Korostetut',
@@ -7892,6 +8110,7 @@ extension on TranslationsFi {
 			'bible.listen.play' => 'Toista',
 			'bible.listen.pause' => 'Tauko',
 			'bible.listen.creditHint' => 'Avaa Trésorsonoren verkkosivusto',
+			'bible.listen.creditHintBsb' => 'Avaa OpenBible.com-sivusto',
 			'bible.listen.progress' => 'Luvun edistyminen',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7900,7 +8119,7 @@ extension on TranslationsFi {
 			'bible.listen.collapse' => 'Pienennä',
 			'bible.listen.more' => 'Lisää vaihtoehtoja',
 			'bible.listen.share' => 'Jaa',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Valitse kirja ja luku',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Vain ääni',
@@ -7908,8 +8127,8 @@ extension on TranslationsFi {
 			'bible.listen.variantMain' => 'Pääversio',
 			'bible.listen.variantVoice' => 'Vain ääni',
 			'bible.listen.read' => 'Lue',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonoren ääni lukee Louis Segondin vuoden 1910 käännöstä.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays lukee Berean Standard Biblen (BSB).',
 			'bible.listen.music' => 'Taustamusiikki',
 			'bible.listen.noMusic' => 'Ei musiikkia',
 			'bible.listen.musicLow' => 'Hiljainen',
@@ -7930,7 +8149,7 @@ extension on TranslationsFi {
 			'bible.listen.offline' => 'Ei verkkoyhteyttä',
 			'bible.listen.offlineText' => 'Tämä luku ei ole vielä puhelimessasi.',
 			'bible.listen.phoneVoice' => 'Kuuntele puhelimen äänellä',
-			'bible.listen.fromStart' => 'Trésorsonore lukee luvun alusta.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} lukee luvun alusta.',
 			'bible.listen.fromChapter' => 'Kuuntele luku',
 			'bible.listen.stopMusic' => 'Pysäytä musiikki',
 			'bible.listen.open' => 'Avaa soitin',
@@ -7987,6 +8206,8 @@ extension on TranslationsFi {
 			'bible.studyHome.searchText' => 'Kohta tai sanoja',
 			'bible.studyHome.concordance' => 'Konkordanssi',
 			'bible.studyHome.concordanceText' => 'Sana koko Raamatussa',
+			'bible.studyHome.dictionary' => 'Sanakirja',
+			'bible.studyHome.dictionaryText' => 'Raamatun henkilöt, paikat ja sanat',
 			'bible.studyHome.meditation' => 'Mietiskely',
 			'bible.studyHome.meditationText' => 'Päivän jae, mietiskelty',
 			'bible.studyHome.versions' => 'Käännökset',
@@ -8332,12 +8553,12 @@ extension on TranslationsFi {
 			'biblePlan.order' => 'Järjestys',
 			'biblePlan.orders.canonical' => 'Kirja kirjalta',
 			'biblePlan.orders.parallel' => 'VT + UT joka päivä',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Päivittäinen muistutus',
 			'biblePlan.reminderAt' => 'Muistutuksen aika',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} lukua ${days} päivässä, noin ${perDay} päivässä',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} aikana',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'noin ${perDay} päivässä',
 			'biblePlan.customDays' => 'Päivien määrä',
@@ -8846,12 +9067,12 @@ extension on TranslationsFi {
 			'finances.categories.other' => 'Muut',
 			'finances.plan.title' => 'Kuukauden suunnitelmani',
 			'finances.plan.noIncome' => 'Kirjaa tulosi: suunnitelmasi täyttyy itsestään.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'kiinteä',
 			'finances.plan.toGive' => ({required Object amount}) => 'Annettavaa: ${amount}',
 			'finances.plan.given' => 'Annettu',
 			'finances.plan.carried' => ({required Object amount}) => 'josta ${amount} siirretty',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Säästettävää: ${amount}',
 			'finances.plan.saved' => 'Pantu sivuun',
 			'finances.plan.choosePercent' => 'Valitse prosentti',
@@ -9220,7 +9441,7 @@ extension on TranslationsFi {
 			'invite.screen.discipleText' => 'Tuleva opetuslapsesi rekisteröityy tällä linkillä: hän lähettää sinulle opetuslapseuttajapyynnön, jonka hyväksyt yhdellä napautuksella. Hänen ensimmäisen viikkonsa jälkeen kuukausi Premiumia kummallekin.',
 			'invite.screen.toDisciple' => 'Kuljetko jonkun rinnalla? Lähetä opetuslapseuttajalinkkisi',
 			'invite.screen.shareButton' => 'Jaa linkkini',
-			'invite.screen.share' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, yhteisön sovellukseen, jolla voit kirjata vaelluksesi Jumalan kanssa joka päivä. Rekisteröidy linkilläni: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, CMFI:n sovellukseen, jonka avulla kasvat Jumalan yhteydessä joka päivä: Raamattu luettavaksi, kuunneltavaksi ja tutkittavaksi, laulut, rukous ja hiljentymiset, opetukset, raamattupelit, tapahtumat ja jopa päiväraporttisi ja raha-asiasi. Rekisteröidy linkilläni: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, jotta voin kulkea rinnallasi Jumalan kanssa. Rekisteröidy tällä linkillä ja valitse minut opetuslapseuttajaksesi: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} henkilö kutsuttu', other: '${n} henkilöä kutsuttu', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} on tehnyt ensimmäisen viikkonsa', other: '${n} on tehnyt ensimmäisen viikkonsa', ), 
@@ -9360,12 +9581,12 @@ extension on TranslationsFi {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'Lataa tämän kurssin oppitunti', other: 'Lataa tämän kurssin ${n} oppituntia', ), 
 			'games.offlineKept' => 'Kurssi tallennettu puhelimeesi',
 			'games.offlineLoading' => 'Ladataan…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => 'Päivitä',
 			'games.offlineRemove' => 'Poista puhelimesta',
 			'games.offlineDone' => 'Kurssi tallennettu: voit pelata ilman verkkoyhteyttä.',
 			'games.offlineBanner' => 'Offline: oppituntisi lähetetään heti kun verkkoyhteys palaa.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Tallennettu',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} oppitunti', other: '${n} oppituntia', ), 
@@ -9418,6 +9639,113 @@ extension on TranslationsFi {
 			'games.journey.done' => ({required Object place}) => '${place}, etappi suoritettu',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n}/${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} sydän', other: '${n} sydäntä', ), 
+			'games.exodus.faith' => 'Usko',
+			'games.exodus.supplies' => 'Muona',
+			'games.exodus.unity' => 'Yhteys',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n}/${total}',
+			'games.exodus.promiseTitle' => 'Etapin lupaus',
+			'games.exodus.promiseKeep' => 'Pidä se mielessä: tarvitset sitä.',
+			'games.exodus.next' => 'Jatka',
+			'games.exodus.skipStory' => 'Ohita kertomus',
+			'games.exodus.trialStart' => 'Aloita koetus',
+			'games.exodus.trialPassed' => 'Koetus onnistui!',
+			'games.exodus.trialFair' => 'Koetus läpäisty',
+			'games.exodus.trialFailed' => 'Koetus epäonnistui',
+			'games.exodus.trialSkipped' => 'Koetus ohitettiin puolestasi.',
+			'games.exodus.falterTitle' => 'Kansa horjuu',
+			'games.exodus.falterText' => 'Lausu lupaus nostaaksesi kansan.',
+			'games.exodus.fallen.faith' => 'Kansan usko on loppumassa.',
+			'games.exodus.fallen.supplies' => 'Ruokavarat ovat lopussa.',
+			'games.exodus.fallen.unity' => 'Kansa hajaantuu.',
+			'games.exodus.invoke' => 'Lausu lupaus',
+			'games.exodus.invokeDone' => 'Lupaus nostaa kansan!',
+			'games.exodus.lostTitle' => 'Kansa on lannistunut',
+			'games.exodus.lostText' => 'Aloita etappi alusta: lupaus odottaa sinua.',
+			'games.exodus.retry' => 'Aloita etappi alusta',
+			'games.exodus.engraveTitle' => 'Kaiverra lupaus',
+			'games.exodus.engraveHint' => 'Napauta puuttuvia sanoja oikeassa järjestyksessä.',
+			'games.exodus.engraveFlawless' => 'Kaiverrettu virheettä!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} virhe', other: '${n} virhettä', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} tähti 3:sta', other: '${n} tähteä 3:sta', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} sekunti', other: '${n} sekuntia', ), 
+			'games.exodus.promises' => 'Lupaukseni',
+			'games.exodus.promisesEmpty' => 'Suorita etappi kaivertaaksesi ensimmäisen lupauksesi.',
+			'games.exodus.bricksHint' => 'Napauta näyttöä pudottaaksesi tiilen juuri pinon yläpuolelle.',
+			'games.exodus.marchHint' => 'Napauta yläpuoleltasi tai alapuoleltasi vaihtaaksesi riviä. Väistä kiviä, kokoa perheet.',
+			'games.exodus.springsHint' => 'Napauta kanavia kääntääksesi niitä ja johda lähteiden vesi palmuille asti.',
+			'games.exodus.trials.0' => 'Tiilet',
+			'games.exodus.trials.1' => 'Tulipatsas',
+			'games.exodus.trials.2' => 'Vesien välissä',
+			'games.exodus.trials.3' => 'Kaksitoista lähdettä',
+			'games.exodus.story.0.0' => 'Egyptissä farao on tehnyt kansastasi orjia: tiiliä, laastia ja lyöntejä.',
+			'games.exodus.story.0.1' => 'Mooses ja Aaron pyytävät häntä päästämään Israelin lähtemään. Farao kieltäytyy.',
+			'games.exodus.story.0.2' => 'Vielä pahempaa: hän ottaa oljet pois mutta vaatii yhtä paljon tiiliä kuin ennen.',
+			'games.exodus.story.1.0' => 'Kymmenen vitsausta on kohdannut Egyptiä. Tämä yö on viimeinen.',
+			'games.exodus.story.1.1' => 'Jokainen perhe syö pääsiäislampaan lähtövalmiina, sauva kädessä.',
+			'games.exodus.story.1.2' => 'Aamulla farao antaa periksi: Israel lähtee Egyptistä.',
+			'games.exodus.story.2.0' => 'Farao katuu päästäneensä Israelin: hänen sotavaununsa ajavat teitä takaa.',
+			'games.exodus.story.2.1' => 'Edessänne meri. Takananne Egyptin sotajoukko.',
+			'games.exodus.story.2.2' => 'Mooses ojentaa kätensä, ja itätuuli puhaltaa koko yön.',
+			'games.exodus.story.3.0' => 'Kolme päivää Šurin autiomaassa löytämättä vettä.',
+			'games.exodus.story.3.1' => 'Marassa vesi on karvasta: kukaan ei voi juoda sitä.',
+			'games.exodus.story.3.2' => 'Kansa nurisee Moosesta vastaan: ”Mitä me juomme?”',
+			'games.exodus.questions.0.0' => 'Työnjohtaja huutaa: tiiliä puuttuu. Mitä teet?',
+			'games.exodus.questions.0.1' => 'Naapurisi ei ole saanut tiilimääräänsä täyteen. Häntä tullaan lyömään.',
+			'games.exodus.questions.1.0' => 'Mooses on käskenyt syödä pääsiäisaterian kiireesti, lähtövalmiina. Veljesi pitää sitä turhana.',
+			'games.exodus.questions.1.1' => 'Tiellä muukalaiset pyytävät päästä lähtemään Israelin mukana.',
+			'games.exodus.questions.2.0' => 'Kansa panikoi: ”Eikö Egyptissä ollut hautoja?” Entä sinä?',
+			'games.exodus.questions.2.1' => 'Olette toisella rannalla. Vedet ovat palanneet sotavaunujen päälle.',
+			'games.exodus.questions.3.0' => 'Jano polttaa kurkkuasi. Mitä teet?',
+			'games.exodus.questions.3.1' => 'Elimissä on kaksitoista lähdettä ja seitsemänkymmentä palmua. Leiri asettuu.',
+			'games.exodus.choices.0.0.0' => 'Huutaa Jumalan puoleen omiesi kanssa',
+			'games.exodus.choices.0.0.1' => 'Kerätä olkia salaa',
+			'games.exodus.choices.0.0.2' => 'Syyttää Moosesta ja Aaronia',
+			'games.exodus.choices.0.1.0' => 'Antaa hänelle osa tiilistäsi',
+			'games.exodus.choices.0.1.1' => 'Ajatella, että Jumala on unohtanut teidät',
+			'games.exodus.choices.0.1.2' => 'Muistuttaa häntä Abrahamille annetusta lupauksesta',
+			'games.exodus.choices.1.0.0' => 'Tehdä juuri niin kuin Jumala on sanonut',
+			'games.exodus.choices.1.0.1' => 'Täyttää ensin säkkinne',
+			'games.exodus.choices.1.0.2' => 'Pilkata noita ohjeita',
+			'games.exodus.choices.1.1.0' => 'Ottaa heidät vastaan leiriin',
+			'games.exodus.choices.1.1.1' => 'Antaa heille matkaevääsi',
+			'games.exodus.choices.1.1.2' => 'Rukoilla heidän puolestaan ja viedä heidät Mooseksen luo',
+			'games.exodus.choices.2.0.0' => 'Huutaa heidän kanssaan Moosesta vastaan',
+			'games.exodus.choices.2.0.1' => 'Vaieta ja odottaa Herraa',
+			'games.exodus.choices.2.0.2' => 'Rauhoittaa perheesi ja pitää se lähelläsi',
+			'games.exodus.choices.2.1.0' => 'Laulaa Mooseksen ja Mirjamin kanssa',
+			'games.exodus.choices.2.1.1' => 'Kerätä, mitä Egypti jätti rannalle',
+			'games.exodus.choices.2.1.2' => 'Pelätä jo matkan jatkoa',
+			'games.exodus.choices.3.0.0' => 'Nurista muiden kanssa',
+			'games.exodus.choices.3.0.1' => 'Huutaa Herraa avuksi niin kuin Mooses',
+			'games.exodus.choices.3.0.2' => 'Pitää vesileilisi itselläsi',
+			'games.exodus.choices.3.1.0' => 'Antaa heikoimpien juoda ensin',
+			'games.exodus.choices.3.1.1' => 'Kiittää Herraa, joka parantaa',
+			'games.exodus.choices.3.1.2' => 'Tuhlata vettä: sitä riittää',
+			'games.exodus.outcomes.0.0.0' => 'Rukoilette myöhään yöhön. Vähemmän lepoa, mutta Jumala kuulee.',
+			'games.exodus.outcomes.0.0.1' => 'Saat määräsi täyteen, mutta jokainen ajattelee enää vain itseään.',
+			'games.exodus.outcomes.0.0.2' => 'Kuten Israelin päällysmiehet, käyt sinäkin Mooseksen kimppuun. Kansa jakautuu.',
+			'games.exodus.outcomes.0.1.0' => 'Uuvutat itsesi, mutta naapurisi säästyy. Kansa pitää yhtä.',
+			'games.exodus.outcomes.0.1.1' => 'Lannistus valtaa sinut. Silti Jumala muistaa liittonsa.',
+			'games.exodus.outcomes.0.1.2' => 'Nostatte päänne: Jumala on luvannut isillenne maan.',
+			'games.exodus.outcomes.1.0.0' => 'Perheesi on valmiina, sauva kädessä, niin kuin Jumala käski.',
+			'games.exodus.outcomes.1.0.1' => 'Säkit ovat täynnä, mutta tavarasi menivät Jumalan sanan edelle.',
+			'games.exodus.outcomes.1.0.2' => 'Pilkkasi kylvää epäilystä perheeseen.',
+			'games.exodus.outcomes.1.1.0' => 'Suuri joukko kaikenlaista väkeä lähtee Israelin mukana. Leiri kasvaa.',
+			'games.exodus.outcomes.1.1.1' => 'He syövät kylläkseen, mutta matka on pitkä ja varastosi huvenevat.',
+			'games.exodus.outcomes.1.1.2' => 'Mooses ottaa heidät vastaan. Jaat vähän, ja uskosi kasvaa.',
+			'games.exodus.outcomes.2.0.0' => 'Pelko ottaa vallan. Unohdat kaiken, mitä Jumala on jo tehnyt.',
+			'games.exodus.outcomes.2.0.1' => 'Pysyt rauhallisena, mutta jotkut ympärilläsi pitävät sinua naiivina.',
+			'games.exodus.outcomes.2.0.2' => 'Omasi painautuvat viereesi. Odotatte yhdessä.',
+			'games.exodus.outcomes.2.1.0' => 'Laulu nousee: ”Herra on minun voimani ja ylistysvirteni.”',
+			'games.exodus.outcomes.2.1.1' => 'Säkkisi täyttyvät, kun muut ylistävät Jumalaa. Sinua moititaan siitä.',
+			'games.exodus.outcomes.2.1.2' => 'Näit juuri meren aukeavan, ja jo epäilet.',
+			'games.exodus.outcomes.3.0.0' => 'Nurina paisuu, ja leiri nousee Moosesta vastaan.',
+			'games.exodus.outcomes.3.0.1' => 'Herra näyttää Moosekselle puun: veteen heitettynä se tekee veden makeaksi.',
+			'games.exodus.outcomes.3.0.2' => 'Leilisi on yhä täynnä, mutta luottamuksesi on sulkeutunut.',
+			'games.exodus.outcomes.3.1.0' => 'Vanhukset ja lapset juovat ensin. Leiriin palaa rauha.',
+			'games.exodus.outcomes.3.1.1' => 'Muistat hänen sanansa: ”Minä olen Herra, sinun parantajasi.”',
+			'games.exodus.outcomes.3.1.2' => 'Vettä ei puutu tänään, mutta matkaleilit ovat tyhjiä.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} tähti', other: '${n} tähteä', ), 
 			'sheetImport.title' => 'Tuo Excelistä',
 			'sheetImport.intro' => 'Täytä menneet päiväsi kerralla: Excel-tiedosto, yksi rivi päivää kohden. Päivää, jolla on jo raportti, ei koskaan korvata.',
 			'sheetImport.dateColumn' => 'Päivämäärä',

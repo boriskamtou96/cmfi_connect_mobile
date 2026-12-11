@@ -2412,6 +2412,9 @@ class Translations$bibleStudy$fr {
 	/// fr: 'Les articles sont en anglais pour l'instant.'
 	String get inEnglish => 'Les articles sont en anglais pour l\'instant.';
 
+	/// fr: 'Articles traduits de l’anglais par intelligence artificielle.'
+	String get translatedByAi => 'Articles traduits de l’anglais par intelligence artificielle.';
+
 	/// fr: 'Easton's Bible Dictionary (1897, domaine public), via Theographic Bible Metadata (CC BY-SA 4.0)'
 	String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domaine public), via Theographic Bible Metadata (CC BY-SA 4.0)';
 
@@ -5640,6 +5643,8 @@ class Translations$games$fr {
 		one: '${n} cœur',
 		other: '${n} cœurs',
 	);
+
+	late final Translations$games$exodus$fr exodus = Translations$games$exodus$fr.internal(_root);
 }
 
 // Path: sheetImport
@@ -8711,6 +8716,9 @@ class Translations$bible$listen$fr {
 	/// fr: 'Ouvrir le site de Trésorsonore'
 	String get creditHint => 'Ouvrir le site de Trésorsonore';
 
+	/// fr: 'Ouvrir le site OpenBible.com'
+	String get creditHintBsb => 'Ouvrir le site OpenBible.com';
+
 	/// fr: 'Progression du chapitre'
 	String get progress => 'Progression du chapitre';
 
@@ -8735,8 +8743,8 @@ class Translations$bible$listen$fr {
 	/// fr: 'Partager'
 	String get share => 'Partager';
 
-	/// fr: '{reference} · Trésorsonore'
-	String shared({required Object reference}) => '${reference} · Trésorsonore';
+	/// fr: '{reference} · {voice}'
+	String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 
 	/// fr: 'Choisir le livre et le chapitre'
 	String get choose => 'Choisir le livre et le chapitre';
@@ -8759,11 +8767,11 @@ class Translations$bible$listen$fr {
 	/// fr: 'Lire'
 	String get read => 'Lire';
 
-	/// fr: 'Trésorsonore'
-	String get voiceChip => 'Trésorsonore';
-
 	/// fr: 'La voix de Trésorsonore lit la Louis Segond 1910.'
 	String get voiceInfo => 'La voix de Trésorsonore lit la Louis Segond 1910.';
+
+	/// fr: 'Barry Hays lit la Berean Standard Bible (BSB).'
+	String get voiceInfoBsb => 'Barry Hays lit la Berean Standard Bible (BSB).';
 
 	/// fr: 'Musique de fond'
 	String get music => 'Musique de fond';
@@ -8828,8 +8836,8 @@ class Translations$bible$listen$fr {
 	/// fr: 'Écouter avec la voix du téléphone'
 	String get phoneVoice => 'Écouter avec la voix du téléphone';
 
-	/// fr: 'Trésorsonore lit le chapitre depuis le début.'
-	String get fromStart => 'Trésorsonore lit le chapitre depuis le début.';
+	/// fr: '{voice} lit le chapitre depuis le début.'
+	String fromStart({required Object voice}) => '${voice} lit le chapitre depuis le début.';
 
 	/// fr: 'Écouter le chapitre'
 	String get fromChapter => 'Écouter le chapitre';
@@ -8964,6 +8972,12 @@ class Translations$bible$studyHome$fr {
 
 	/// fr: 'Un mot dans toute la Bible'
 	String get concordanceText => 'Un mot dans toute la Bible';
+
+	/// fr: 'Dictionnaire'
+	String get dictionary => 'Dictionnaire';
+
+	/// fr: 'Personnes, lieux et mots de la Bible'
+	String get dictionaryText => 'Personnes, lieux et mots de la Bible';
 
 	/// fr: 'Méditation'
 	String get meditation => 'Méditation';
@@ -10463,8 +10477,8 @@ class Translations$invite$screen$fr {
 	/// fr: 'Partager mon lien'
 	String get shareButton => 'Partager mon lien';
 
-	/// fr: 'Je t'invite sur CMFI Connect, l'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : {link}'
-	String share({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : ${link}';
+	/// fr: 'Je t'invite sur CMFI Connect, l'app de la CMCI pour grandir avec Dieu chaque jour : la Bible à lire, écouter et étudier, les cantiques, la prière et les retraites, les enseignements, des jeux bibliques, les évènements, et même ton compte rendu et tes finances. Inscris-toi avec mon lien : {link}'
+	String share({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la CMCI pour grandir avec Dieu chaque jour : la Bible à lire, écouter et étudier, les cantiques, la prière et les retraites, les enseignements, des jeux bibliques, les évènements, et même ton compte rendu et tes finances. Inscris-toi avec mon lien : ${link}';
 
 	/// fr: 'Je t'invite sur CMFI Connect pour t'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : {link}'
 	String discipleShare({required Object link}) => 'Je t\'invite sur CMFI Connect pour t\'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : ${link}';
@@ -10596,6 +10610,272 @@ class Translations$games$journey$fr {
 
 	/// fr: '{n} sur {total}'
 	String kept({required Object n, required Object total}) => '${n} sur ${total}';
+}
+
+// Path: games.exodus
+class Translations$games$exodus$fr {
+	Translations$games$exodus$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Foi'
+	String get faith => 'Foi';
+
+	/// fr: 'Vivres'
+	String get supplies => 'Vivres';
+
+	/// fr: 'Unité'
+	String get unity => 'Unité';
+
+	/// fr: '{name}, {n} sur {total}'
+	String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} sur ${total}';
+
+	/// fr: 'La promesse de l’étape'
+	String get promiseTitle => 'La promesse de l’étape';
+
+	/// fr: 'Garde-la : tu en auras besoin.'
+	String get promiseKeep => 'Garde-la : tu en auras besoin.';
+
+	/// fr: 'Continuer'
+	String get next => 'Continuer';
+
+	/// fr: 'Passer le récit'
+	String get skipStory => 'Passer le récit';
+
+	/// fr: 'Commencer l’épreuve'
+	String get trialStart => 'Commencer l’épreuve';
+
+	/// fr: 'Épreuve réussie !'
+	String get trialPassed => 'Épreuve réussie !';
+
+	/// fr: 'Épreuve passée'
+	String get trialFair => 'Épreuve passée';
+
+	/// fr: 'Épreuve ratée'
+	String get trialFailed => 'Épreuve ratée';
+
+	/// fr: 'L’épreuve est passée pour toi.'
+	String get trialSkipped => 'L’épreuve est passée pour toi.';
+
+	/// fr: 'Le peuple vacille'
+	String get falterTitle => 'Le peuple vacille';
+
+	/// fr: 'Récite la promesse pour relever le peuple.'
+	String get falterText => 'Récite la promesse pour relever le peuple.';
+
+	late final Translations$games$exodus$fallen$fr fallen = Translations$games$exodus$fallen$fr.internal(_root);
+
+	/// fr: 'Réciter la promesse'
+	String get invoke => 'Réciter la promesse';
+
+	/// fr: 'La promesse relève le peuple !'
+	String get invokeDone => 'La promesse relève le peuple !';
+
+	/// fr: 'Le peuple s’est découragé'
+	String get lostTitle => 'Le peuple s’est découragé';
+
+	/// fr: 'Reprends l’étape depuis le début : la promesse t’attend.'
+	String get lostText => 'Reprends l’étape depuis le début : la promesse t’attend.';
+
+	/// fr: 'Recommencer l’étape'
+	String get retry => 'Recommencer l’étape';
+
+	/// fr: 'Grave la promesse'
+	String get engraveTitle => 'Grave la promesse';
+
+	/// fr: 'Touche les mots qui manquent, dans l’ordre.'
+	String get engraveHint => 'Touche les mots qui manquent, dans l’ordre.';
+
+	/// fr: 'Gravée sans faute !'
+	String get engraveFlawless => 'Gravée sans faute !';
+
+	/// fr: '(one) {{n} erreur} (other) {{n} erreurs}'
+	String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} erreur',
+		other: '${n} erreurs',
+	);
+
+	/// fr: '(one) {{n} étoile sur 3} (other) {{n} étoiles sur 3}'
+	String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} étoile sur 3',
+		other: '${n} étoiles sur 3',
+	);
+
+	/// fr: '(one) {{n} seconde} (other) {{n} secondes}'
+	String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} seconde',
+		other: '${n} secondes',
+	);
+
+	/// fr: 'Mes promesses'
+	String get promises => 'Mes promesses';
+
+	/// fr: 'Franchis une étape pour graver ta première promesse.'
+	String get promisesEmpty => 'Franchis une étape pour graver ta première promesse.';
+
+	/// fr: 'Touche l’écran pour lâcher la brique juste au-dessus de la pile.'
+	String get bricksHint => 'Touche l’écran pour lâcher la brique juste au-dessus de la pile.';
+
+	/// fr: 'Touche au-dessus ou au-dessous de toi pour changer de file. Évite les rochers, rassemble les familles.'
+	String get marchHint => 'Touche au-dessus ou au-dessous de toi pour changer de file. Évite les rochers, rassemble les familles.';
+
+	/// fr: 'Touche les canaux pour les tourner et amène l’eau des sources jusqu’aux palmiers.'
+	String get springsHint => 'Touche les canaux pour les tourner et amène l’eau des sources jusqu’aux palmiers.';
+
+	List<String> get trials => [
+		'Les briques',
+		'La colonne de feu',
+		'Entre les eaux',
+		'Les douze sources',
+	];
+	List<List<String>> get story => [
+		[
+			'En Égypte, Pharaon a fait de ton peuple des esclaves : briques, mortier et coups.',
+			'Moïse et Aaron lui demandent de laisser partir Israël. Pharaon refuse.',
+			'Pire : il retire la paille, mais exige autant de briques qu’avant.',
+		],
+		[
+			'Dix plaies ont frappé l’Égypte. Cette nuit est la dernière.',
+			'Chaque famille mange l’agneau de la Pâque, prête à partir, le bâton à la main.',
+			'Au matin, Pharaon cède : Israël quitte l’Égypte.',
+		],
+		[
+			'Pharaon regrette d’avoir laissé partir Israël : ses chars vous poursuivent.',
+			'Devant vous, la mer. Derrière vous, l’armée d’Égypte.',
+			'Moïse étend la main, et un vent d’est souffle toute la nuit.',
+		],
+		[
+			'Trois jours dans le désert de Schur, sans trouver d’eau.',
+			'À Mara, l’eau est amère : personne ne peut la boire.',
+			'Le peuple murmure contre Moïse : « Que boirons-nous ? »',
+		],
+	];
+	List<List<String>> get questions => [
+		[
+			'Le chef de corvée crie : il manque des briques. Que fais-tu ?',
+			'Ton voisin n’a pas fini son compte de briques. Il va être battu.',
+		],
+		[
+			'Moïse a dit de manger la Pâque à la hâte, habillés pour partir. Ton frère trouve ça inutile.',
+			'Sur la route, des étrangers demandent à partir avec Israël.',
+		],
+		[
+			'Le peuple panique : « N’y avait-il pas de sépulcres en Égypte ? » Et toi ?',
+			'Vous êtes sur l’autre rive. Les eaux sont revenues sur les chars.',
+		],
+		[
+			'La soif te brûle la gorge. Que fais-tu ?',
+			'À Élim, il y a douze sources et soixante-dix palmiers. Le camp s’installe.',
+		],
+	];
+	List<List<List<String>>> get choices => [
+		[
+			[
+				'Crier à Dieu avec les tiens',
+				'Ramasser du chaume en cachette',
+				'Accuser Moïse et Aaron',
+			],
+			[
+				'Lui donner une part de tes briques',
+				'Te dire que Dieu vous a oubliés',
+				'Lui rappeler la promesse faite à Abraham',
+			],
+		],
+		[
+			[
+				'Faire exactement ce que Dieu a dit',
+				'Remplir d’abord vos sacs',
+				'Te moquer de ces consignes',
+			],
+			[
+				'Les accueillir dans le camp',
+				'Leur donner tes provisions de route',
+				'Prier pour eux et les conduire à Moïse',
+			],
+		],
+		[
+			[
+				'Crier avec eux contre Moïse',
+				'Te taire et attendre l’Éternel',
+				'Calmer ta famille et la garder près de toi',
+			],
+			[
+				'Chanter avec Moïse et Miriam',
+				'Ramasser ce que l’Égypte a laissé sur la rive',
+				'Craindre déjà la suite du voyage',
+			],
+		],
+		[
+			[
+				'Murmurer avec les autres',
+				'Crier à l’Éternel, comme Moïse',
+				'Garder ton outre pour toi',
+			],
+			[
+				'Faire boire d’abord les plus faibles',
+				'Remercier l’Éternel qui guérit',
+				'Gaspiller l’eau : il y en a assez',
+			],
+		],
+	];
+	List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Vous priez tard dans la nuit. Moins de repos, mais Dieu entend.',
+				'Tu tiens ton compte, mais chacun ne pense plus qu’à soi.',
+				'Comme les chefs d’Israël, tu t’en prends à Moïse. Le peuple se divise.',
+			],
+			[
+				'Tu t’épuises, mais ton voisin est épargné. Le peuple se serre les coudes.',
+				'Le découragement te gagne. Pourtant, Dieu se souvient de son alliance.',
+				'Vous relevez la tête : Dieu a promis un pays à vos pères.',
+			],
+		],
+		[
+			[
+				'Ta famille est prête, le bâton à la main, comme Dieu l’a ordonné.',
+				'Les sacs sont pleins, mais tes affaires sont passées avant la parole de Dieu.',
+				'Ta moquerie sème le doute dans la famille.',
+			],
+			[
+				'Une foule de gens de toute sorte monte avec Israël. Le camp grandit.',
+				'Ils mangent à leur faim, mais la route est longue et tes réserves fondent.',
+				'Moïse les reçoit. Tu partages un peu, et ta foi grandit.',
+			],
+		],
+		[
+			[
+				'La peur prend le dessus. Tu oublies tout ce que Dieu a déjà fait.',
+				'Tu restes calme, mais autour de toi certains te trouvent naïf.',
+				'Les tiens se serrent contre toi. Vous attendez ensemble.',
+			],
+			[
+				'Le chant monte : « L’Éternel est ma force et le sujet de mes louanges. »',
+				'Tes sacs se remplissent pendant que les autres louent Dieu. On te le reproche.',
+				'Tu viens de voir la mer s’ouvrir, et déjà tu doutes.',
+			],
+		],
+		[
+			[
+				'Les murmures enflent et le camp se dresse contre Moïse.',
+				'L’Éternel montre un bois à Moïse : jeté dans l’eau, il la rend douce.',
+				'Ton outre est encore pleine, mais ta confiance s’est refermée.',
+			],
+			[
+				'Les anciens et les enfants boivent les premiers. Le camp retrouve la paix.',
+				'Tu te souviens de sa parole : « Je suis l’Éternel, qui te guérit. »',
+				'L’eau ne manque pas aujourd’hui, mais les outres de route sont vides.',
+			],
+		],
+	];
+
+	/// fr: '(one) {{n} étoile} (other) {{n} étoiles}'
+	String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} étoile',
+		other: '${n} étoiles',
+	);
 }
 
 // Path: tour.spaces
@@ -11730,6 +12010,24 @@ class Translations$journey$steps$firstEncouragement$fr {
 
 	/// fr: 'Envoyer un mot d'encouragement à un disciple.'
 	String get text => 'Envoyer un mot d\'encouragement à un disciple.';
+}
+
+// Path: games.exodus.fallen
+class Translations$games$exodus$fallen$fr {
+	Translations$games$exodus$fallen$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'La foi du peuple est à bout.'
+	String get faith => 'La foi du peuple est à bout.';
+
+	/// fr: 'Les vivres sont épuisés.'
+	String get supplies => 'Les vivres sont épuisés.';
+
+	/// fr: 'Le peuple se divise.'
+	String get unity => 'Le peuple se divise.';
 }
 
 // Path: tour.steps.homeDay
@@ -13862,6 +14160,7 @@ extension on Translations {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Dictionnaire biblique : « ${word} »',
 			'bibleStudy.noEntries' => 'Le dictionnaire n\'a pas d\'article sur ces versets.',
 			'bibleStudy.inEnglish' => 'Les articles sont en anglais pour l\'instant.',
+			'bibleStudy.translatedByAi' => 'Articles traduits de l’anglais par intelligence artificielle.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domaine public), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hébreu',
 			'bibleStudy.greek' => 'Grec',
@@ -13909,9 +14208,9 @@ extension on Translations {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Retirer ${version} du téléphone ?',
 			'bible.removeDownloadText' => 'Les chapitres que tu as déjà lus restent disponibles sans réseau.',
 			'bible.offline' => 'Ce chapitre n\'est pas encore sur ton téléphone. Reconnecte-toi, ou télécharge cette Bible pour la lire sans réseau.',
-			'bible.notInVersion' => 'Ce passage n\'est pas dans cette version.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Ce passage n\'est pas dans cette version.',
 			'bible.marks' => 'Mes versets',
 			'bible.favorites' => 'Favoris',
 			'bible.highlights' => 'Surlignés',
@@ -13980,6 +14279,7 @@ extension on Translations {
 			'bible.listen.play' => 'Écouter',
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Ouvrir le site de Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Ouvrir le site OpenBible.com',
 			'bible.listen.progress' => 'Progression du chapitre',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} sur ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -13988,7 +14288,7 @@ extension on Translations {
 			'bible.listen.collapse' => 'Réduire',
 			'bible.listen.more' => 'Plus d\'options',
 			'bible.listen.share' => 'Partager',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Choisir le livre et le chapitre',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Voix seule',
@@ -13996,8 +14296,8 @@ extension on Translations {
 			'bible.listen.variantMain' => 'Version principale',
 			'bible.listen.variantVoice' => 'Voix seule',
 			'bible.listen.read' => 'Lire',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'La voix de Trésorsonore lit la Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays lit la Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Musique de fond',
 			'bible.listen.noMusic' => 'Sans musique',
 			'bible.listen.musicLow' => 'Faible',
@@ -14018,7 +14318,7 @@ extension on Translations {
 			'bible.listen.offline' => 'Pas de réseau',
 			'bible.listen.offlineText' => 'Ce chapitre n\'est pas encore sur ton téléphone.',
 			'bible.listen.phoneVoice' => 'Écouter avec la voix du téléphone',
-			'bible.listen.fromStart' => 'Trésorsonore lit le chapitre depuis le début.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} lit le chapitre depuis le début.',
 			'bible.listen.fromChapter' => 'Écouter le chapitre',
 			'bible.listen.stopMusic' => 'Arrêter la musique',
 			'bible.listen.open' => 'Ouvrir l\'écoute',
@@ -14075,6 +14375,8 @@ extension on Translations {
 			'bible.studyHome.searchText' => 'Un passage ou des mots',
 			'bible.studyHome.concordance' => 'Concordance',
 			'bible.studyHome.concordanceText' => 'Un mot dans toute la Bible',
+			'bible.studyHome.dictionary' => 'Dictionnaire',
+			'bible.studyHome.dictionaryText' => 'Personnes, lieux et mots de la Bible',
 			'bible.studyHome.meditation' => 'Méditation',
 			'bible.studyHome.meditationText' => 'Le verset du jour, médité',
 			'bible.studyHome.versions' => 'Versions',
@@ -14420,12 +14722,12 @@ extension on Translations {
 			'biblePlan.order' => 'Ordre',
 			'biblePlan.orders.canonical' => 'Livre après livre',
 			'biblePlan.orders.parallel' => 'AT + NT chaque jour',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Rappel chaque jour',
 			'biblePlan.reminderAt' => 'Heure du rappel',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapitres en ${days} jours, environ ${perDay} par jour',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} chapitre', other: '${n} chapitres', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'environ ${perDay} par jour',
 			'biblePlan.customDays' => 'Nombre de jours',
@@ -14934,12 +15236,12 @@ extension on Translations {
 			'finances.categories.other' => 'Autre',
 			'finances.plan.title' => 'Mon plan du mois',
 			'finances.plan.noIncome' => 'Note ton revenu : ton plan se remplit tout seul.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'fixe',
 			'finances.plan.toGive' => ({required Object amount}) => 'À donner : ${amount}',
 			'finances.plan.given' => 'Donné',
 			'finances.plan.carried' => ({required Object amount}) => 'dont ${amount} reportés',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'À mettre de côté : ${amount}',
 			'finances.plan.saved' => 'Mis de côté',
 			'finances.plan.choosePercent' => 'Choisir un pourcentage',
@@ -15308,7 +15610,7 @@ extension on Translations {
 			'invite.screen.discipleText' => 'Ton futur disciple s\'inscrit avec ce lien : il t\'envoie une demande de faiseur de disciples, que tu acceptes d\'un toucher. Après sa première semaine, un mois de Premium pour chacun.',
 			'invite.screen.toDisciple' => 'Tu accompagnes quelqu\'un ? Envoie ton lien de faiseur de disciples',
 			'invite.screen.shareButton' => 'Partager mon lien',
-			'invite.screen.share' => ({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la CMCI pour grandir avec Dieu chaque jour : la Bible à lire, écouter et étudier, les cantiques, la prière et les retraites, les enseignements, des jeux bibliques, les évènements, et même ton compte rendu et tes finances. Inscris-toi avec mon lien : ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Je t\'invite sur CMFI Connect pour t\'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} personne invitée', other: '${n} personnes invitées', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} a fait sa première semaine', other: '${n} ont fait leur première semaine', ), 
@@ -15448,12 +15750,12 @@ extension on Translations {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Télécharge la leçon de ce parcours', other: 'Télécharge les ${n} leçons de ce parcours', ), 
 			'games.offlineKept' => 'Parcours gardé sur ton téléphone',
 			'games.offlineLoading' => 'Téléchargement…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => 'Mettre à jour',
 			'games.offlineRemove' => 'Retirer du téléphone',
 			'games.offlineDone' => 'Parcours gardé : tu peux jouer sans réseau.',
 			'games.offlineBanner' => 'Hors ligne : tes leçons partiront dès le retour du réseau.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Gardé',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} leçon', other: '${n} leçons', ), 
@@ -15506,6 +15808,113 @@ extension on Translations {
 			'games.journey.done' => ({required Object place}) => '${place}, étape franchie',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} sur ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} cœur', other: '${n} cœurs', ), 
+			'games.exodus.faith' => 'Foi',
+			'games.exodus.supplies' => 'Vivres',
+			'games.exodus.unity' => 'Unité',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} sur ${total}',
+			'games.exodus.promiseTitle' => 'La promesse de l’étape',
+			'games.exodus.promiseKeep' => 'Garde-la : tu en auras besoin.',
+			'games.exodus.next' => 'Continuer',
+			'games.exodus.skipStory' => 'Passer le récit',
+			'games.exodus.trialStart' => 'Commencer l’épreuve',
+			'games.exodus.trialPassed' => 'Épreuve réussie !',
+			'games.exodus.trialFair' => 'Épreuve passée',
+			'games.exodus.trialFailed' => 'Épreuve ratée',
+			'games.exodus.trialSkipped' => 'L’épreuve est passée pour toi.',
+			'games.exodus.falterTitle' => 'Le peuple vacille',
+			'games.exodus.falterText' => 'Récite la promesse pour relever le peuple.',
+			'games.exodus.fallen.faith' => 'La foi du peuple est à bout.',
+			'games.exodus.fallen.supplies' => 'Les vivres sont épuisés.',
+			'games.exodus.fallen.unity' => 'Le peuple se divise.',
+			'games.exodus.invoke' => 'Réciter la promesse',
+			'games.exodus.invokeDone' => 'La promesse relève le peuple !',
+			'games.exodus.lostTitle' => 'Le peuple s’est découragé',
+			'games.exodus.lostText' => 'Reprends l’étape depuis le début : la promesse t’attend.',
+			'games.exodus.retry' => 'Recommencer l’étape',
+			'games.exodus.engraveTitle' => 'Grave la promesse',
+			'games.exodus.engraveHint' => 'Touche les mots qui manquent, dans l’ordre.',
+			'games.exodus.engraveFlawless' => 'Gravée sans faute !',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} erreur', other: '${n} erreurs', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} étoile sur 3', other: '${n} étoiles sur 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} seconde', other: '${n} secondes', ), 
+			'games.exodus.promises' => 'Mes promesses',
+			'games.exodus.promisesEmpty' => 'Franchis une étape pour graver ta première promesse.',
+			'games.exodus.bricksHint' => 'Touche l’écran pour lâcher la brique juste au-dessus de la pile.',
+			'games.exodus.marchHint' => 'Touche au-dessus ou au-dessous de toi pour changer de file. Évite les rochers, rassemble les familles.',
+			'games.exodus.springsHint' => 'Touche les canaux pour les tourner et amène l’eau des sources jusqu’aux palmiers.',
+			'games.exodus.trials.0' => 'Les briques',
+			'games.exodus.trials.1' => 'La colonne de feu',
+			'games.exodus.trials.2' => 'Entre les eaux',
+			'games.exodus.trials.3' => 'Les douze sources',
+			'games.exodus.story.0.0' => 'En Égypte, Pharaon a fait de ton peuple des esclaves : briques, mortier et coups.',
+			'games.exodus.story.0.1' => 'Moïse et Aaron lui demandent de laisser partir Israël. Pharaon refuse.',
+			'games.exodus.story.0.2' => 'Pire : il retire la paille, mais exige autant de briques qu’avant.',
+			'games.exodus.story.1.0' => 'Dix plaies ont frappé l’Égypte. Cette nuit est la dernière.',
+			'games.exodus.story.1.1' => 'Chaque famille mange l’agneau de la Pâque, prête à partir, le bâton à la main.',
+			'games.exodus.story.1.2' => 'Au matin, Pharaon cède : Israël quitte l’Égypte.',
+			'games.exodus.story.2.0' => 'Pharaon regrette d’avoir laissé partir Israël : ses chars vous poursuivent.',
+			'games.exodus.story.2.1' => 'Devant vous, la mer. Derrière vous, l’armée d’Égypte.',
+			'games.exodus.story.2.2' => 'Moïse étend la main, et un vent d’est souffle toute la nuit.',
+			'games.exodus.story.3.0' => 'Trois jours dans le désert de Schur, sans trouver d’eau.',
+			'games.exodus.story.3.1' => 'À Mara, l’eau est amère : personne ne peut la boire.',
+			'games.exodus.story.3.2' => 'Le peuple murmure contre Moïse : « Que boirons-nous ? »',
+			'games.exodus.questions.0.0' => 'Le chef de corvée crie : il manque des briques. Que fais-tu ?',
+			'games.exodus.questions.0.1' => 'Ton voisin n’a pas fini son compte de briques. Il va être battu.',
+			'games.exodus.questions.1.0' => 'Moïse a dit de manger la Pâque à la hâte, habillés pour partir. Ton frère trouve ça inutile.',
+			'games.exodus.questions.1.1' => 'Sur la route, des étrangers demandent à partir avec Israël.',
+			'games.exodus.questions.2.0' => 'Le peuple panique : « N’y avait-il pas de sépulcres en Égypte ? » Et toi ?',
+			'games.exodus.questions.2.1' => 'Vous êtes sur l’autre rive. Les eaux sont revenues sur les chars.',
+			'games.exodus.questions.3.0' => 'La soif te brûle la gorge. Que fais-tu ?',
+			'games.exodus.questions.3.1' => 'À Élim, il y a douze sources et soixante-dix palmiers. Le camp s’installe.',
+			'games.exodus.choices.0.0.0' => 'Crier à Dieu avec les tiens',
+			'games.exodus.choices.0.0.1' => 'Ramasser du chaume en cachette',
+			'games.exodus.choices.0.0.2' => 'Accuser Moïse et Aaron',
+			'games.exodus.choices.0.1.0' => 'Lui donner une part de tes briques',
+			'games.exodus.choices.0.1.1' => 'Te dire que Dieu vous a oubliés',
+			'games.exodus.choices.0.1.2' => 'Lui rappeler la promesse faite à Abraham',
+			'games.exodus.choices.1.0.0' => 'Faire exactement ce que Dieu a dit',
+			'games.exodus.choices.1.0.1' => 'Remplir d’abord vos sacs',
+			'games.exodus.choices.1.0.2' => 'Te moquer de ces consignes',
+			'games.exodus.choices.1.1.0' => 'Les accueillir dans le camp',
+			'games.exodus.choices.1.1.1' => 'Leur donner tes provisions de route',
+			'games.exodus.choices.1.1.2' => 'Prier pour eux et les conduire à Moïse',
+			'games.exodus.choices.2.0.0' => 'Crier avec eux contre Moïse',
+			'games.exodus.choices.2.0.1' => 'Te taire et attendre l’Éternel',
+			'games.exodus.choices.2.0.2' => 'Calmer ta famille et la garder près de toi',
+			'games.exodus.choices.2.1.0' => 'Chanter avec Moïse et Miriam',
+			'games.exodus.choices.2.1.1' => 'Ramasser ce que l’Égypte a laissé sur la rive',
+			'games.exodus.choices.2.1.2' => 'Craindre déjà la suite du voyage',
+			'games.exodus.choices.3.0.0' => 'Murmurer avec les autres',
+			'games.exodus.choices.3.0.1' => 'Crier à l’Éternel, comme Moïse',
+			'games.exodus.choices.3.0.2' => 'Garder ton outre pour toi',
+			'games.exodus.choices.3.1.0' => 'Faire boire d’abord les plus faibles',
+			'games.exodus.choices.3.1.1' => 'Remercier l’Éternel qui guérit',
+			'games.exodus.choices.3.1.2' => 'Gaspiller l’eau : il y en a assez',
+			'games.exodus.outcomes.0.0.0' => 'Vous priez tard dans la nuit. Moins de repos, mais Dieu entend.',
+			'games.exodus.outcomes.0.0.1' => 'Tu tiens ton compte, mais chacun ne pense plus qu’à soi.',
+			'games.exodus.outcomes.0.0.2' => 'Comme les chefs d’Israël, tu t’en prends à Moïse. Le peuple se divise.',
+			'games.exodus.outcomes.0.1.0' => 'Tu t’épuises, mais ton voisin est épargné. Le peuple se serre les coudes.',
+			'games.exodus.outcomes.0.1.1' => 'Le découragement te gagne. Pourtant, Dieu se souvient de son alliance.',
+			'games.exodus.outcomes.0.1.2' => 'Vous relevez la tête : Dieu a promis un pays à vos pères.',
+			'games.exodus.outcomes.1.0.0' => 'Ta famille est prête, le bâton à la main, comme Dieu l’a ordonné.',
+			'games.exodus.outcomes.1.0.1' => 'Les sacs sont pleins, mais tes affaires sont passées avant la parole de Dieu.',
+			'games.exodus.outcomes.1.0.2' => 'Ta moquerie sème le doute dans la famille.',
+			'games.exodus.outcomes.1.1.0' => 'Une foule de gens de toute sorte monte avec Israël. Le camp grandit.',
+			'games.exodus.outcomes.1.1.1' => 'Ils mangent à leur faim, mais la route est longue et tes réserves fondent.',
+			'games.exodus.outcomes.1.1.2' => 'Moïse les reçoit. Tu partages un peu, et ta foi grandit.',
+			'games.exodus.outcomes.2.0.0' => 'La peur prend le dessus. Tu oublies tout ce que Dieu a déjà fait.',
+			'games.exodus.outcomes.2.0.1' => 'Tu restes calme, mais autour de toi certains te trouvent naïf.',
+			'games.exodus.outcomes.2.0.2' => 'Les tiens se serrent contre toi. Vous attendez ensemble.',
+			'games.exodus.outcomes.2.1.0' => 'Le chant monte : « L’Éternel est ma force et le sujet de mes louanges. »',
+			'games.exodus.outcomes.2.1.1' => 'Tes sacs se remplissent pendant que les autres louent Dieu. On te le reproche.',
+			'games.exodus.outcomes.2.1.2' => 'Tu viens de voir la mer s’ouvrir, et déjà tu doutes.',
+			'games.exodus.outcomes.3.0.0' => 'Les murmures enflent et le camp se dresse contre Moïse.',
+			'games.exodus.outcomes.3.0.1' => 'L’Éternel montre un bois à Moïse : jeté dans l’eau, il la rend douce.',
+			'games.exodus.outcomes.3.0.2' => 'Ton outre est encore pleine, mais ta confiance s’est refermée.',
+			'games.exodus.outcomes.3.1.0' => 'Les anciens et les enfants boivent les premiers. Le camp retrouve la paix.',
+			'games.exodus.outcomes.3.1.1' => 'Tu te souviens de sa parole : « Je suis l’Éternel, qui te guérit. »',
+			'games.exodus.outcomes.3.1.2' => 'L’eau ne manque pas aujourd’hui, mais les outres de route sont vides.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} étoile', other: '${n} étoiles', ), 
 			'sheetImport.title' => 'Importer depuis Excel',
 			'sheetImport.intro' => 'Remplis d’un coup tes jours passés : un fichier Excel, une ligne par jour. Un jour qui a déjà un compte rendu n’est jamais remplacé.',
 			'sheetImport.dateColumn' => 'Date',

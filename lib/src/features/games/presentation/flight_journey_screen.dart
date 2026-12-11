@@ -17,6 +17,7 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../routing/app_router.dart';
 import '../application/flight_journey.dart';
+import '../domain/exodus.dart';
 import '../domain/flight_journey.dart';
 import '../domain/verse_flight.dart';
 import 'widgets/game_widgets.dart';
@@ -25,8 +26,10 @@ import 'widgets/game_widgets.dart';
 /// « Verset en vol », from Egypt to Canaan. A road goes down through the
 /// twelve stages: gold where the player has been, dotted ahead, Zoé standing
 /// on the stage to play. A stage opens once the one before is won; the
-/// hearts kept at each one stay under its name. The free flight (a verse at
-/// random) is one touch away.
+/// stars kept at each one stay under its name. The first four stages are
+/// lived as episodes of « L'Exode » (`ExodusRoute`), the others are still
+/// flown. « Mes promesses » lists the verses of the stages won. The free
+/// flight (a verse at random) is one touch away.
 @RoutePage()
 class FlightJourneyScreen extends HookConsumerWidget {
   const FlightJourneyScreen({super.key});
@@ -84,7 +87,11 @@ class _Map extends HookWidget {
       return null;
     }, [current]);
 
-    void play(int stage) => context.router.push(VerseFlightRoute(stage: stage));
+    void play(int stage) => context.router.push(
+      exodusEpisodeOf(stage) != null
+          ? ExodusRoute(stage: stage)
+          : VerseFlightRoute(stage: stage),
+    );
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
@@ -102,7 +109,7 @@ class _Map extends HookWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Header(progress: progress),
+                _Header(progress: progress, verses: verses),
                 Expanded(
                   child: LayoutBuilder(
                     builder: (context, constraints) => SingleChildScrollView(
@@ -164,11 +171,12 @@ class _Map extends HookWidget {
 }
 
 /// The way out, the name of the journey, and how far the player is: the
-/// stage, the hearts kept, a golden bar.
+/// stage, the stars kept, a golden bar, and « Mes promesses ».
 class _Header extends StatelessWidget {
-  const _Header({required this.progress});
+  const _Header({required this.progress, required this.verses});
 
   final JourneyProgress progress;
+  final List<FlightVerse> verses;
 
   @override
   Widget build(BuildContext context) {
@@ -198,6 +206,11 @@ class _Header extends StatelessWidget {
                     color: AppColors.gold.withValues(alpha: 0.9),
                   ),
                 ),
+              ),
+              IconButton(
+                tooltip: t.games.exodus.promises,
+                onPressed: () => _showPromises(context, progress, verses),
+                icon: const Icon(AppIcons.promises, color: Colors.white),
               ),
             ],
           ),
@@ -241,13 +254,13 @@ class _Header extends StatelessWidget {
                       ),
                     ),
                     Semantics(
-                      label: t.games.flightHearts(n: progress.total),
+                      label: t.games.exodus.starCount(n: progress.total),
                       excludeSemantics: true,
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const Icon(
-                            AppIcons.heartFilled,
+                            AppIcons.starFilled,
                             size: 16,
                             color: AppColors.gold,
                           ),
@@ -504,7 +517,7 @@ class _Stop extends StatelessWidget {
   }
 }
 
-/// Beside a stop: the place, the verse flown there and the hearts kept.
+/// Beside a stop: the place, the verse of the stage and the stars kept.
 class _StageLabel extends StatelessWidget {
   const _StageLabel({
     required this.place,
@@ -562,7 +575,7 @@ class _StageLabel extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsetsDirectional.only(end: 2),
                   child: Icon(
-                    AppIcons.heartFilled,
+                    AppIcons.starFilled,
                     size: 14,
                     color: i < kept
                         ? AppColors.gold
@@ -576,6 +589,89 @@ class _StageLabel extends StatelessWidget {
     );
   }
 }
+
+/// « Mes promesses »: the verse of every stage won, in the order of the
+/// journey; before the first, a word to go and win it.
+Future<void> _showPromises(
+  BuildContext context,
+  JourneyProgress progress,
+  List<FlightVerse> verses,
+) => showModalBottomSheet<void>(
+  context: context,
+  useSafeArea: true,
+  isScrollControlled: true,
+  backgroundColor: AppColors.night,
+  builder: (context) {
+    final t = context.t;
+    final won = [
+      for (var stage = 0; stage < verses.length; stage++)
+        if (progress.isWon(stage)) stage,
+    ];
+    return DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.7,
+      maxChildSize: 0.95,
+      builder: (context, controller) => ListView(
+        controller: controller,
+        padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              t.games.exodus.promises,
+              style: const TextStyle(
+                fontFamily: 'Lora',
+                fontSize: 24,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          if (won.isEmpty)
+            Text(
+              t.games.exodus.promisesEmpty,
+              style: TextStyle(
+                fontSize: 15,
+                height: 1.4,
+                color: Colors.white.withValues(alpha: 0.8),
+              ),
+            ),
+          for (final stage in won) ...[
+            Text(
+              t.games.journey.places[stage],
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: AppColors.gold,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '« ${verses[stage].text} »',
+              style: const TextStyle(
+                fontFamily: 'Lora',
+                fontSize: 17,
+                height: 1.4,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              verses[stage].reference,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: Colors.white.withValues(alpha: 0.7),
+              ),
+            ),
+            const SizedBox(height: 20),
+          ],
+        ],
+      ),
+    );
+  },
+);
 
 /// The road from stop to stop: gold and full as far as the player has been,
 /// dotted and pale ahead.

@@ -378,4 +378,11 @@ abstract final class AppIcons {
 
   // Ton année avec Dieu
   static const yearStoryTile = PhosphorIconsDuotone.calendarStar;
+
+  // « L'Exode »: the three gauges of the people
+  static const gaugeFaith = PhosphorIconsFill.handsPraying;
+  static const gaugeSupplies = PhosphorIconsFill.bread;
+  static const gaugeUnity = PhosphorIconsFill.usersThree;
+  // the promises engraved on the journey
+  static const promises = PhosphorIconsRegular.scroll;
 }

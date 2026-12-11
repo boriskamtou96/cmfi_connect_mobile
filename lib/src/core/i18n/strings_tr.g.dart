@@ -1173,6 +1173,7 @@ class _Translations$bibleStudy$tr extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Kutsal Kitap sözlüğü: “${word}”';
 	@override String get noEntries => 'Sözlükte bu ayetlerle ilgili bir madde yok.';
 	@override String get inEnglish => 'Maddeler şimdilik İngilizce.';
+	@override String get translatedByAi => 'Maddeler yapay zekâ ile İngilizceden çevrildi.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, kamu malı), Theographic Bible Metadata aracılığıyla (CC BY-SA 4.0)';
 	@override String get hebrew => 'İbranice';
 	@override String get greek => 'Grekçe';
@@ -2612,6 +2613,7 @@ class _Translations$games$tr extends Translations$games$fr {
 		one: '${n} kalp',
 		other: '${n} kalp',
 	);
+	@override late final _Translations$games$exodus$tr exodus = _Translations$games$exodus$tr._(_root);
 }
 
 // Path: sheetImport
@@ -4128,6 +4130,7 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get play => 'Oynat';
 	@override String get pause => 'Duraklat';
 	@override String get creditHint => 'Trésorsonore sitesini aç';
+	@override String get creditHintBsb => 'OpenBible.com sitesini aç';
 	@override String get progress => 'Bölüm ilerlemesi';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} dk ${s} sn';
@@ -4136,7 +4139,7 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get collapse => 'Daralt';
 	@override String get more => 'Diğer seçenekler';
 	@override String get share => 'Paylaş';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Kitabı ve bölümü seç';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Yalnız ses';
@@ -4144,8 +4147,8 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Ana sürüm';
 	@override String get variantVoice => 'Yalnız ses';
 	@override String get read => 'Oku';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonore sesi Louis Segond 1910 çevirisini okur.';
+	@override String get voiceInfoBsb => 'Barry Hays, Berean Standard Bible’ı (BSB) okuyor.';
 	@override String get music => 'Fon müziği';
 	@override String get noMusic => 'Müzik yok';
 	@override String get musicLow => 'Düşük';
@@ -4169,7 +4172,7 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get offline => 'Ağ yok';
 	@override String get offlineText => 'Bu bölüm henüz telefonunda değil.';
 	@override String get phoneVoice => 'Telefonun sesiyle dinle';
-	@override String get fromStart => 'Trésorsonore bölümü baştan okur.';
+	@override String fromStart({required Object voice}) => '${voice} bölümü baştan okur.';
 	@override String get fromChapter => 'Bölümü dinle';
 	@override String get stopMusic => 'Müziği durdur';
 	@override String get open => 'Oynatıcıyı aç';
@@ -4221,6 +4224,8 @@ class _Translations$bible$studyHome$tr extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Bir bölüm ya da sözcükler';
 	@override String get concordance => 'Konkordans';
 	@override String get concordanceText => 'Tüm Kutsal Kitap\'ta bir sözcük';
+	@override String get dictionary => 'Sözlük';
+	@override String get dictionaryText => 'Kutsal Kitap\'taki kişiler, yerler ve sözcükler';
 	@override String get meditation => 'Tefekkür';
 	@override String get meditationText => 'Günün ayeti üzerine tefekkür';
 	@override String get versions => 'Çeviriler';
@@ -5038,7 +5043,7 @@ class _Translations$invite$screen$tr extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.';
 	@override String get toDisciple => 'Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder';
 	@override String get shareButton => 'Bağlantımı paylaş';
-	@override String share({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: ${link}';
+	@override String share({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; her gün Tanrı\'yla birlikte büyümen için CMFI\'nin uygulaması: okumak, dinlemek ve incelemek için Kutsal Kitap, ilahiler, dua ve inziva zamanları, vaazlar, Kutsal Kitap oyunları, etkinlikler, hatta günlük raporun ve bütçen. Bağlantımla kaydol: ${link}';
 	@override String discipleShare({required Object link}) => 'Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect\'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
 		one: '${n} kişi davet edildi',
@@ -5119,6 +5124,206 @@ class _Translations$games$journey$tr extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, oynanacak aşama';
 	@override String done({required Object place}) => '${place}, aşama geçildi';
 	@override String kept({required Object total, required Object n}) => '${total} içinden ${n}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$tr extends Translations$games$exodus$fr {
+	_Translations$games$exodus$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'İman';
+	@override String get supplies => 'Erzak';
+	@override String get unity => 'Birlik';
+	@override String gauge({required Object name, required Object total, required Object n}) => '${name}, ${total} üzerinden ${n}';
+	@override String get promiseTitle => 'Bu aşamanın vaadi';
+	@override String get promiseKeep => 'Onu sakla: ona ihtiyacın olacak.';
+	@override String get next => 'Devam';
+	@override String get skipStory => 'Öyküyü geç';
+	@override String get trialStart => 'Sınavı başlat';
+	@override String get trialPassed => 'Sınav başarılı!';
+	@override String get trialFair => 'Sınav geçildi';
+	@override String get trialFailed => 'Sınav başarısız';
+	@override String get trialSkipped => 'Bu sınav senin için geçildi.';
+	@override String get falterTitle => 'Halk sarsılıyor';
+	@override String get falterText => 'Halkı ayağa kaldırmak için vaadi söyle.';
+	@override late final _Translations$games$exodus$fallen$tr fallen = _Translations$games$exodus$fallen$tr._(_root);
+	@override String get invoke => 'Vaadi söyle';
+	@override String get invokeDone => 'Vaat halkı ayağa kaldırıyor!';
+	@override String get lostTitle => 'Halk cesaretini yitirdi';
+	@override String get lostText => 'Aşamayı baştan oyna: vaat seni bekliyor.';
+	@override String get retry => 'Aşamayı yeniden başlat';
+	@override String get engraveTitle => 'Vaadi kazı';
+	@override String get engraveHint => 'Eksik sözcüklere sırayla dokun.';
+	@override String get engraveFlawless => 'Hatasız kazındı!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} hata',
+		other: '${n} hata',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '3 üzerinden ${n} yıldız',
+		other: '3 üzerinden ${n} yıldız',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} saniye',
+		other: '${n} saniye',
+	);
+	@override String get promises => 'Vaatlerim';
+	@override String get promisesEmpty => 'İlk vaadini kazımak için bir aşamayı geç.';
+	@override String get bricksHint => 'Tuğlayı yığının tam üstüne bırakmak için ekrana dokun.';
+	@override String get marchHint => 'Sıra değiştirmek için üstüne ya da altına dokun. Kayalardan kaçın, aileleri topla.';
+	@override String get springsHint => 'Kanalları çevirmek için onlara dokun ve pınarların suyunu hurma ağaçlarına ulaştır.';
+	@override List<String> get trials => [
+		'Tuğlalar',
+		'Ateş sütunu',
+		'Suların arasında',
+		'On iki pınar',
+	];
+	@override List<List<String>> get story => [
+		[
+			'Mısır\'da firavun halkını köle yaptı: tuğla, harç ve dayak.',
+			'Musa ile Harun, İsrail\'i salıvermesini istiyor. Firavun reddediyor.',
+			'Daha kötüsü: samanı kesiyor ama eskisi kadar tuğla istiyor.',
+		],
+		[
+			'On bela Mısır\'ı vurdu. Bu gece sonuncusu.',
+			'Her aile Fısıh kuzusunu yiyor; yola hazır, değnek elde.',
+			'Sabah firavun boyun eğiyor: İsrail Mısır\'dan çıkıyor.',
+		],
+		[
+			'Firavun İsrail\'i salıverdiğine pişman: savaş arabaları peşinizde.',
+			'Önünüzde deniz. Arkanızda Mısır ordusu.',
+			'Musa elini uzatıyor ve bütün gece doğu rüzgârı esiyor.',
+		],
+		[
+			'Şur Çölü\'nde üç gün geçiyor, su yok.',
+			'Mara\'da su acı: kimse içemiyor.',
+			'Halk Musa\'ya söyleniyor: “Ne içeceğiz?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Angarya başı bağırıyor: tuğla eksik. Ne yaparsın?',
+			'Komşun tuğla sayısını tamamlayamadı. Dövülecek.',
+		],
+		[
+			'Musa, yola çıkacak gibi giyinip Fısıh\'ı aceleyle yemenizi söyledi. Kardeşin bunu gereksiz buluyor.',
+			'Yolda bazı yabancılar İsrail\'le birlikte gitmek istiyor.',
+		],
+		[
+			'Halk panik içinde: “Mısır\'da mezar yok muydu da bizi çölde ölelim diye buraya getirdin?” Ya sen?',
+			'Karşı kıyıdasınız. Sular geri dönüp savaş arabalarını kapladı.',
+		],
+		[
+			'Susuzluk boğazını yakıyor. Ne yaparsın?',
+			'Elim\'de on iki pınar ve yetmiş hurma ağacı var. Ordugâh kuruluyor.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Ailenle birlikte Tanrı\'ya yakarmak',
+				'Gizlice anız toplamak',
+				'Musa ile Harun\'u suçlamak',
+			],
+			[
+				'Tuğlalarından bir kısmını ona vermek',
+				'Tanrı\'nın sizi unuttuğunu düşünmek',
+				'Ona İbrahim\'e verilen vaadi hatırlatmak',
+			],
+		],
+		[
+			[
+				'Tanrı ne dediyse tam olarak onu yapmak',
+				'Önce çuvallarınızı doldurmak',
+				'Bu talimatlarla alay etmek',
+			],
+			[
+				'Onları ordugâha kabul etmek',
+				'Yol erzakını onlara vermek',
+				'Onlar için dua edip Musa\'ya götürmek',
+			],
+		],
+		[
+			[
+				'Onlarla birlikte Musa\'ya bağırmak',
+				'Susup RAB\'bi beklemek',
+				'Aileni yatıştırıp yanında tutmak',
+			],
+			[
+				'Musa ve Miryam\'la birlikte ezgi söylemek',
+				'Mısır\'ın kıyıda bıraktıklarını toplamak',
+				'Yolun devamından şimdiden korkmak',
+			],
+		],
+		[
+			[
+				'Ötekilerle birlikte söylenmek',
+				'Musa gibi RAB\'be yakarmak',
+				'Tulumunu kendine saklamak',
+			],
+			[
+				'Önce en zayıflara su içirmek',
+				'Şifa veren RAB\'be şükretmek',
+				'Suyu israf etmek: nasılsa yeterince var',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Gece geç saatlere kadar dua ediyorsunuz. Daha az dinlendiniz ama Tanrı duyuyor.',
+				'Sayını tutturdun ama artık herkes yalnızca kendini düşünüyor.',
+				'İsrailli yöneticiler gibi sen de Musa\'ya çatıyorsun. Halk bölünüyor.',
+			],
+			[
+				'Tükendin ama komşun dayaktan kurtuldu. Halk birbirine kenetleniyor.',
+				'Umutsuzluk seni sarıyor. Yine de Tanrı antlaşmasını anımsıyor.',
+				'Başınızı kaldırıyorsunuz: Tanrı atalarınıza bir ülke vaat etti.',
+			],
+		],
+		[
+			[
+				'Ailen hazır, değnek elde, tıpkı Tanrı\'nın buyurduğu gibi.',
+				'Çuvallar dolu ama eşyaların Tanrı\'nın sözünün önüne geçti.',
+				'Alayın ailede kuşku tohumları ekiyor.',
+			],
+			[
+				'Her türden kalabalık bir topluluk İsrail\'le birlikte yola çıkıyor. Ordugâh büyüyor.',
+				'Karınları doyuyor ama yol uzun ve erzakın eriyor.',
+				'Musa onları kabul ediyor. Biraz paylaşıyorsun ve imanın büyüyor.',
+			],
+		],
+		[
+			[
+				'Korku ağır basıyor. Tanrı\'nın şimdiye dek yaptığı her şeyi unutuyorsun.',
+				'Sakin kalıyorsun ama çevrendekilerden bazıları seni saf buluyor.',
+				'Ailen sana sokuluyor. Birlikte bekliyorsunuz.',
+			],
+			[
+				'Ezgi yükseliyor: “RAB gücüm ve ezgimdir.”',
+				'Başkaları Tanrı\'yı överken sen çuvallarını dolduruyorsun. Seni kınıyorlar.',
+				'Denizin yarıldığını az önce gördün, ama şimdiden kuşkudasın.',
+			],
+		],
+		[
+			[
+				'Söylenmeler büyüyor ve ordugâh Musa\'ya karşı ayaklanıyor.',
+				'RAB Musa\'ya bir ağaç parçası gösteriyor: suya atılınca su tatlanıyor.',
+				'Tulumun hâlâ dolu ama güvenin kapandı.',
+			],
+			[
+				'Yaşlılar ve çocuklar önce içiyor. Ordugâh huzura kavuşuyor.',
+				'O\'nun sözünü hatırlıyorsun: “Size şifa veren RAB benim.”',
+				'Bugün su eksik değil ama yol tulumları boş.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} yıldız',
+		other: '${n} yıldız',
+	);
 }
 
 // Path: tour.spaces
@@ -5811,6 +6016,18 @@ class _Translations$journey$steps$firstEncouragement$tr extends Translations$jou
 	// Translations
 	@override String get title => 'Cesaretlendiren';
 	@override String get text => 'Bir müride cesaretlendirme sözü gönder.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$tr extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Halkın imanı tükenmek üzere.';
+	@override String get supplies => 'Erzak tükendi.';
+	@override String get unity => 'Halk bölünüyor.';
 }
 
 // Path: tour.steps.homeDay
@@ -7775,6 +7992,7 @@ extension on TranslationsTr {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Kutsal Kitap sözlüğü: “${word}”',
 			'bibleStudy.noEntries' => 'Sözlükte bu ayetlerle ilgili bir madde yok.',
 			'bibleStudy.inEnglish' => 'Maddeler şimdilik İngilizce.',
+			'bibleStudy.translatedByAi' => 'Maddeler yapay zekâ ile İngilizceden çevrildi.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, kamu malı), Theographic Bible Metadata aracılığıyla (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'İbranice',
 			'bibleStudy.greek' => 'Grekçe',
@@ -7822,9 +8040,9 @@ extension on TranslationsTr {
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} telefonundan kaldırılsın mı?',
 			'bible.removeDownloadText' => 'Daha önce okuduğun bölümler çevrimdışı erişilebilir kalır.',
 			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
-			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
 			'bible.marks' => 'Ayetlerim',
 			'bible.favorites' => 'Kaydedilenler',
 			'bible.highlights' => 'Vurgulananlar',
@@ -7893,6 +8111,7 @@ extension on TranslationsTr {
 			'bible.listen.play' => 'Oynat',
 			'bible.listen.pause' => 'Duraklat',
 			'bible.listen.creditHint' => 'Trésorsonore sitesini aç',
+			'bible.listen.creditHintBsb' => 'OpenBible.com sitesini aç',
 			'bible.listen.progress' => 'Bölüm ilerlemesi',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} dk ${s} sn',
@@ -7901,7 +8120,7 @@ extension on TranslationsTr {
 			'bible.listen.collapse' => 'Daralt',
 			'bible.listen.more' => 'Diğer seçenekler',
 			'bible.listen.share' => 'Paylaş',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Kitabı ve bölümü seç',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Yalnız ses',
@@ -7909,8 +8128,8 @@ extension on TranslationsTr {
 			'bible.listen.variantMain' => 'Ana sürüm',
 			'bible.listen.variantVoice' => 'Yalnız ses',
 			'bible.listen.read' => 'Oku',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore sesi Louis Segond 1910 çevirisini okur.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays, Berean Standard Bible’ı (BSB) okuyor.',
 			'bible.listen.music' => 'Fon müziği',
 			'bible.listen.noMusic' => 'Müzik yok',
 			'bible.listen.musicLow' => 'Düşük',
@@ -7931,7 +8150,7 @@ extension on TranslationsTr {
 			'bible.listen.offline' => 'Ağ yok',
 			'bible.listen.offlineText' => 'Bu bölüm henüz telefonunda değil.',
 			'bible.listen.phoneVoice' => 'Telefonun sesiyle dinle',
-			'bible.listen.fromStart' => 'Trésorsonore bölümü baştan okur.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} bölümü baştan okur.',
 			'bible.listen.fromChapter' => 'Bölümü dinle',
 			'bible.listen.stopMusic' => 'Müziği durdur',
 			'bible.listen.open' => 'Oynatıcıyı aç',
@@ -7988,6 +8207,8 @@ extension on TranslationsTr {
 			'bible.studyHome.searchText' => 'Bir bölüm ya da sözcükler',
 			'bible.studyHome.concordance' => 'Konkordans',
 			'bible.studyHome.concordanceText' => 'Tüm Kutsal Kitap\'ta bir sözcük',
+			'bible.studyHome.dictionary' => 'Sözlük',
+			'bible.studyHome.dictionaryText' => 'Kutsal Kitap\'taki kişiler, yerler ve sözcükler',
 			'bible.studyHome.meditation' => 'Tefekkür',
 			'bible.studyHome.meditationText' => 'Günün ayeti üzerine tefekkür',
 			'bible.studyHome.versions' => 'Çeviriler',
@@ -8333,12 +8554,12 @@ extension on TranslationsTr {
 			'biblePlan.order' => 'Sıra',
 			'biblePlan.orders.canonical' => 'Kitap kitap',
 			'biblePlan.orders.parallel' => 'Her gün EA + YA',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Günlük hatırlatma',
 			'biblePlan.reminderAt' => 'Hatırlatma saati',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} günde ${chapters} bölüm, günde yaklaşık ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm', other: '${n} bölüm', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} içinde',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'günde yaklaşık ${perDay}',
 			'biblePlan.customDays' => 'Gün sayısı',
@@ -8847,12 +9068,12 @@ extension on TranslationsTr {
 			'finances.categories.other' => 'Diğer',
 			'finances.plan.title' => 'Ayın planım',
 			'finances.plan.noIncome' => 'Gelirini kaydet: planın kendiliğinden dolar.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'sabit',
 			'finances.plan.toGive' => ({required Object amount}) => 'Verilecek: ${amount}',
 			'finances.plan.given' => 'Verildi',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} kadarı devredildi',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Kenara ayrılacak: ${amount}',
 			'finances.plan.saved' => 'Kenara ayrıldı',
 			'finances.plan.choosePercent' => 'Bir yüzde seç',
@@ -9222,7 +9443,7 @@ extension on TranslationsTr {
 			'invite.screen.discipleText' => 'Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.',
 			'invite.screen.toDisciple' => 'Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder',
 			'invite.screen.shareButton' => 'Bağlantımı paylaş',
-			'invite.screen.share' => ({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; her gün Tanrı\'yla birlikte büyümen için CMFI\'nin uygulaması: okumak, dinlemek ve incelemek için Kutsal Kitap, ilahiler, dua ve inziva zamanları, vaazlar, Kutsal Kitap oyunları, etkinlikler, hatta günlük raporun ve bütçen. Bağlantımla kaydol: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect\'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi davet edildi', other: '${n} kişi davet edildi', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi ilk haftasını tamamladı', other: '${n} kişi ilk haftasını tamamladı', ), 
@@ -9361,12 +9582,12 @@ extension on TranslationsTr {
 			'games.offlineTitle' => 'Çevrimdışı oyna',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bu kursun dersini indir', other: 'Bu kursun ${n} dersini indir', ), 
 			'games.offlineKept' => 'Kurs telefonunda saklanıyor',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineLoading' => 'İndiriliyor…',
 			'games.offlineUpdate' => 'Güncelle',
 			'games.offlineRemove' => 'Telefondan kaldır',
 			'games.offlineDone' => 'Kurs saklandı: ağ olmadan oynayabilirsin.',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineBanner' => 'Çevrimdışı: derslerin ağ gelir gelmez gönderilecek.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Saklandı',
@@ -9420,6 +9641,113 @@ extension on TranslationsTr {
 			'games.journey.done' => ({required Object place}) => '${place}, aşama geçildi',
 			'games.journey.kept' => ({required Object total, required Object n}) => '${total} içinden ${n}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kalp', other: '${n} kalp', ), 
+			'games.exodus.faith' => 'İman',
+			'games.exodus.supplies' => 'Erzak',
+			'games.exodus.unity' => 'Birlik',
+			'games.exodus.gauge' => ({required Object name, required Object total, required Object n}) => '${name}, ${total} üzerinden ${n}',
+			'games.exodus.promiseTitle' => 'Bu aşamanın vaadi',
+			'games.exodus.promiseKeep' => 'Onu sakla: ona ihtiyacın olacak.',
+			'games.exodus.next' => 'Devam',
+			'games.exodus.skipStory' => 'Öyküyü geç',
+			'games.exodus.trialStart' => 'Sınavı başlat',
+			'games.exodus.trialPassed' => 'Sınav başarılı!',
+			'games.exodus.trialFair' => 'Sınav geçildi',
+			'games.exodus.trialFailed' => 'Sınav başarısız',
+			'games.exodus.trialSkipped' => 'Bu sınav senin için geçildi.',
+			'games.exodus.falterTitle' => 'Halk sarsılıyor',
+			'games.exodus.falterText' => 'Halkı ayağa kaldırmak için vaadi söyle.',
+			'games.exodus.fallen.faith' => 'Halkın imanı tükenmek üzere.',
+			'games.exodus.fallen.supplies' => 'Erzak tükendi.',
+			'games.exodus.fallen.unity' => 'Halk bölünüyor.',
+			'games.exodus.invoke' => 'Vaadi söyle',
+			'games.exodus.invokeDone' => 'Vaat halkı ayağa kaldırıyor!',
+			'games.exodus.lostTitle' => 'Halk cesaretini yitirdi',
+			'games.exodus.lostText' => 'Aşamayı baştan oyna: vaat seni bekliyor.',
+			'games.exodus.retry' => 'Aşamayı yeniden başlat',
+			'games.exodus.engraveTitle' => 'Vaadi kazı',
+			'games.exodus.engraveHint' => 'Eksik sözcüklere sırayla dokun.',
+			'games.exodus.engraveFlawless' => 'Hatasız kazındı!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} hata', other: '${n} hata', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '3 üzerinden ${n} yıldız', other: '3 üzerinden ${n} yıldız', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} saniye', other: '${n} saniye', ), 
+			'games.exodus.promises' => 'Vaatlerim',
+			'games.exodus.promisesEmpty' => 'İlk vaadini kazımak için bir aşamayı geç.',
+			'games.exodus.bricksHint' => 'Tuğlayı yığının tam üstüne bırakmak için ekrana dokun.',
+			'games.exodus.marchHint' => 'Sıra değiştirmek için üstüne ya da altına dokun. Kayalardan kaçın, aileleri topla.',
+			'games.exodus.springsHint' => 'Kanalları çevirmek için onlara dokun ve pınarların suyunu hurma ağaçlarına ulaştır.',
+			'games.exodus.trials.0' => 'Tuğlalar',
+			'games.exodus.trials.1' => 'Ateş sütunu',
+			'games.exodus.trials.2' => 'Suların arasında',
+			'games.exodus.trials.3' => 'On iki pınar',
+			'games.exodus.story.0.0' => 'Mısır\'da firavun halkını köle yaptı: tuğla, harç ve dayak.',
+			'games.exodus.story.0.1' => 'Musa ile Harun, İsrail\'i salıvermesini istiyor. Firavun reddediyor.',
+			'games.exodus.story.0.2' => 'Daha kötüsü: samanı kesiyor ama eskisi kadar tuğla istiyor.',
+			'games.exodus.story.1.0' => 'On bela Mısır\'ı vurdu. Bu gece sonuncusu.',
+			'games.exodus.story.1.1' => 'Her aile Fısıh kuzusunu yiyor; yola hazır, değnek elde.',
+			'games.exodus.story.1.2' => 'Sabah firavun boyun eğiyor: İsrail Mısır\'dan çıkıyor.',
+			'games.exodus.story.2.0' => 'Firavun İsrail\'i salıverdiğine pişman: savaş arabaları peşinizde.',
+			'games.exodus.story.2.1' => 'Önünüzde deniz. Arkanızda Mısır ordusu.',
+			'games.exodus.story.2.2' => 'Musa elini uzatıyor ve bütün gece doğu rüzgârı esiyor.',
+			'games.exodus.story.3.0' => 'Şur Çölü\'nde üç gün geçiyor, su yok.',
+			'games.exodus.story.3.1' => 'Mara\'da su acı: kimse içemiyor.',
+			'games.exodus.story.3.2' => 'Halk Musa\'ya söyleniyor: “Ne içeceğiz?”',
+			'games.exodus.questions.0.0' => 'Angarya başı bağırıyor: tuğla eksik. Ne yaparsın?',
+			'games.exodus.questions.0.1' => 'Komşun tuğla sayısını tamamlayamadı. Dövülecek.',
+			'games.exodus.questions.1.0' => 'Musa, yola çıkacak gibi giyinip Fısıh\'ı aceleyle yemenizi söyledi. Kardeşin bunu gereksiz buluyor.',
+			'games.exodus.questions.1.1' => 'Yolda bazı yabancılar İsrail\'le birlikte gitmek istiyor.',
+			'games.exodus.questions.2.0' => 'Halk panik içinde: “Mısır\'da mezar yok muydu da bizi çölde ölelim diye buraya getirdin?” Ya sen?',
+			'games.exodus.questions.2.1' => 'Karşı kıyıdasınız. Sular geri dönüp savaş arabalarını kapladı.',
+			'games.exodus.questions.3.0' => 'Susuzluk boğazını yakıyor. Ne yaparsın?',
+			'games.exodus.questions.3.1' => 'Elim\'de on iki pınar ve yetmiş hurma ağacı var. Ordugâh kuruluyor.',
+			'games.exodus.choices.0.0.0' => 'Ailenle birlikte Tanrı\'ya yakarmak',
+			'games.exodus.choices.0.0.1' => 'Gizlice anız toplamak',
+			'games.exodus.choices.0.0.2' => 'Musa ile Harun\'u suçlamak',
+			'games.exodus.choices.0.1.0' => 'Tuğlalarından bir kısmını ona vermek',
+			'games.exodus.choices.0.1.1' => 'Tanrı\'nın sizi unuttuğunu düşünmek',
+			'games.exodus.choices.0.1.2' => 'Ona İbrahim\'e verilen vaadi hatırlatmak',
+			'games.exodus.choices.1.0.0' => 'Tanrı ne dediyse tam olarak onu yapmak',
+			'games.exodus.choices.1.0.1' => 'Önce çuvallarınızı doldurmak',
+			'games.exodus.choices.1.0.2' => 'Bu talimatlarla alay etmek',
+			'games.exodus.choices.1.1.0' => 'Onları ordugâha kabul etmek',
+			'games.exodus.choices.1.1.1' => 'Yol erzakını onlara vermek',
+			'games.exodus.choices.1.1.2' => 'Onlar için dua edip Musa\'ya götürmek',
+			'games.exodus.choices.2.0.0' => 'Onlarla birlikte Musa\'ya bağırmak',
+			'games.exodus.choices.2.0.1' => 'Susup RAB\'bi beklemek',
+			'games.exodus.choices.2.0.2' => 'Aileni yatıştırıp yanında tutmak',
+			'games.exodus.choices.2.1.0' => 'Musa ve Miryam\'la birlikte ezgi söylemek',
+			'games.exodus.choices.2.1.1' => 'Mısır\'ın kıyıda bıraktıklarını toplamak',
+			'games.exodus.choices.2.1.2' => 'Yolun devamından şimdiden korkmak',
+			'games.exodus.choices.3.0.0' => 'Ötekilerle birlikte söylenmek',
+			'games.exodus.choices.3.0.1' => 'Musa gibi RAB\'be yakarmak',
+			'games.exodus.choices.3.0.2' => 'Tulumunu kendine saklamak',
+			'games.exodus.choices.3.1.0' => 'Önce en zayıflara su içirmek',
+			'games.exodus.choices.3.1.1' => 'Şifa veren RAB\'be şükretmek',
+			'games.exodus.choices.3.1.2' => 'Suyu israf etmek: nasılsa yeterince var',
+			'games.exodus.outcomes.0.0.0' => 'Gece geç saatlere kadar dua ediyorsunuz. Daha az dinlendiniz ama Tanrı duyuyor.',
+			'games.exodus.outcomes.0.0.1' => 'Sayını tutturdun ama artık herkes yalnızca kendini düşünüyor.',
+			'games.exodus.outcomes.0.0.2' => 'İsrailli yöneticiler gibi sen de Musa\'ya çatıyorsun. Halk bölünüyor.',
+			'games.exodus.outcomes.0.1.0' => 'Tükendin ama komşun dayaktan kurtuldu. Halk birbirine kenetleniyor.',
+			'games.exodus.outcomes.0.1.1' => 'Umutsuzluk seni sarıyor. Yine de Tanrı antlaşmasını anımsıyor.',
+			'games.exodus.outcomes.0.1.2' => 'Başınızı kaldırıyorsunuz: Tanrı atalarınıza bir ülke vaat etti.',
+			'games.exodus.outcomes.1.0.0' => 'Ailen hazır, değnek elde, tıpkı Tanrı\'nın buyurduğu gibi.',
+			'games.exodus.outcomes.1.0.1' => 'Çuvallar dolu ama eşyaların Tanrı\'nın sözünün önüne geçti.',
+			'games.exodus.outcomes.1.0.2' => 'Alayın ailede kuşku tohumları ekiyor.',
+			'games.exodus.outcomes.1.1.0' => 'Her türden kalabalık bir topluluk İsrail\'le birlikte yola çıkıyor. Ordugâh büyüyor.',
+			'games.exodus.outcomes.1.1.1' => 'Karınları doyuyor ama yol uzun ve erzakın eriyor.',
+			'games.exodus.outcomes.1.1.2' => 'Musa onları kabul ediyor. Biraz paylaşıyorsun ve imanın büyüyor.',
+			'games.exodus.outcomes.2.0.0' => 'Korku ağır basıyor. Tanrı\'nın şimdiye dek yaptığı her şeyi unutuyorsun.',
+			'games.exodus.outcomes.2.0.1' => 'Sakin kalıyorsun ama çevrendekilerden bazıları seni saf buluyor.',
+			'games.exodus.outcomes.2.0.2' => 'Ailen sana sokuluyor. Birlikte bekliyorsunuz.',
+			'games.exodus.outcomes.2.1.0' => 'Ezgi yükseliyor: “RAB gücüm ve ezgimdir.”',
+			'games.exodus.outcomes.2.1.1' => 'Başkaları Tanrı\'yı överken sen çuvallarını dolduruyorsun. Seni kınıyorlar.',
+			'games.exodus.outcomes.2.1.2' => 'Denizin yarıldığını az önce gördün, ama şimdiden kuşkudasın.',
+			'games.exodus.outcomes.3.0.0' => 'Söylenmeler büyüyor ve ordugâh Musa\'ya karşı ayaklanıyor.',
+			'games.exodus.outcomes.3.0.1' => 'RAB Musa\'ya bir ağaç parçası gösteriyor: suya atılınca su tatlanıyor.',
+			'games.exodus.outcomes.3.0.2' => 'Tulumun hâlâ dolu ama güvenin kapandı.',
+			'games.exodus.outcomes.3.1.0' => 'Yaşlılar ve çocuklar önce içiyor. Ordugâh huzura kavuşuyor.',
+			'games.exodus.outcomes.3.1.1' => 'O\'nun sözünü hatırlıyorsun: “Size şifa veren RAB benim.”',
+			'games.exodus.outcomes.3.1.2' => 'Bugün su eksik değil ama yol tulumları boş.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} yıldız', other: '${n} yıldız', ), 
 			'sheetImport.title' => 'Excel\'den içe aktar',
 			'sheetImport.intro' => 'Geçmiş günlerini bir seferde doldur: bir Excel dosyası, her gün için bir satır. Raporu zaten olan bir günün üzerine asla yazılmaz.',
 			'sheetImport.dateColumn' => 'Tarih',

@@ -1911,6 +1911,7 @@
     "dictionaryOf": "Diccionari bíblic: «{word}»",
     "noEntries": "El diccionari no té cap article sobre aquests versos.",
     "inEnglish": "De moment, els articles són en anglès.",
+    "translatedByAi": "Articles traduïts de l’anglès per intel·ligència artificial.",
     "dictionarySource": "Easton's Bible Dictionary (1897, domini públic), via Theographic Bible Metadata (CC BY-SA 4.0)",
     "hebrew": "Hebreu",
     "greek": "Grec",
@@ -2049,6 +2050,7 @@
       "play": "Reprodueix",
       "pause": "Pausa",
       "creditHint": "Obre el web de Trésorsonore",
+      "creditHintBsb": "Obre el lloc OpenBible.com",
       "progress": "Progrés del capítol",
       "progressValue": "{position} de {duration}",
       "minutes": "{m} min {s} s",
@@ -2057,7 +2059,7 @@
       "collapse": "Replega",
       "more": "Més opcions",
       "share": "Comparteix",
-      "shared": "{reference} · Trésorsonore",
+      "shared": "{reference} · {voice}",
       "choose": "Tria el llibre i el capítol",
       "source": "LSG · Trésorsonore",
       "sourceVoice": "LSG · Només veu",
@@ -2065,8 +2067,8 @@
       "variantMain": "Versió principal",
       "variantVoice": "Només veu",
       "read": "Llegeix",
-      "voiceChip": "Trésorsonore",
       "voiceInfo": "La veu de Trésorsonore llegeix la Louis Segond 1910.",
+      "voiceInfoBsb": "Barry Hays llegeix la Berean Standard Bible (BSB).",
       "music": "Música de fons",
       "noMusic": "Sense música",
       "musicLow": "Baix",
@@ -2090,7 +2092,7 @@
       "offline": "Sense xarxa",
       "offlineText": "Aquest capítol encara no és al teu telèfon.",
       "phoneVoice": "Escolta amb la veu del telèfon",
-      "fromStart": "Trésorsonore llegeix el capítol des del principi.",
+      "fromStart": "{voice} llegeix el capítol des del principi.",
       "fromChapter": "Escolta el capítol",
       "stopMusic": "Atura la música",
       "open": "Obre el reproductor",
@@ -2151,6 +2153,8 @@
       "searchText": "Un passatge o paraules",
       "concordance": "Concordança",
       "concordanceText": "Una paraula en tota la Bíblia",
+      "dictionary": "Diccionari",
+      "dictionaryText": "Persones, llocs i paraules de la Bíblia",
       "meditation": "Meditació",
       "meditationText": "El vers d'avui, meditat",
       "versions": "Versions",
@@ -3829,7 +3833,7 @@
       "discipleText": "El teu futur deixeble es registra amb aquest enllaç: t'envia una sol·licitud de mentor de discipulat, que acceptes amb un toc. Després de la seva primera setmana, un mes de Premium per a cadascun de vosaltres.",
       "toDisciple": "Acompanyes algú? Envia el teu enllaç de mentor de discipulat",
       "shareButton": "Comparteix el meu enllaç",
-      "share": "Et convido a CMFI Connect, l'app de la comunitat per anotar cada dia el teu camí amb Déu. Registra't amb el meu enllaç: {link}",
+      "share": "Et convido a CMFI Connect, l'app de la CMFI per créixer amb Déu cada dia: la Bíblia per llegir, escoltar i estudiar, himnes, pregària i recessos, ensenyaments, jocs bíblics, esdeveniments, i fins i tot el teu informe diari i les teves finances. Registra't amb el meu enllaç: {link}",
       "discipleShare": "Et convido a CMFI Connect per acompanyar-te en el teu camí amb Déu. Registra't amb aquest enllaç i tria'm com a mentor de discipulat: {link}",
       "invited(plural, param=n)": {
         "one": "{n} persona convidada",
@@ -4082,6 +4086,203 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} cor",
       "other": "{n} cors"
+    },
+    "exodus": {
+      "faith": "Fe",
+      "supplies": "Queviures",
+      "unity": "Unitat",
+      "gauge": "{name}, {n} de {total}",
+      "promiseTitle": "La promesa de l’etapa",
+      "promiseKeep": "Guarda-la: la necessitaràs.",
+      "next": "Continua",
+      "skipStory": "Salta el relat",
+      "trialStart": "Comença la prova",
+      "trialPassed": "Prova superada!",
+      "trialFair": "Prova passada",
+      "trialFailed": "Prova fallida",
+      "trialSkipped": "La prova s’ha saltat per tu.",
+      "falterTitle": "El poble vacil·la",
+      "falterText": "Recita la promesa per aixecar el poble.",
+      "fallen": {
+        "faith": "La fe del poble és al límit.",
+        "supplies": "Els queviures s'han acabat.",
+        "unity": "El poble es divideix."
+      },
+      "invoke": "Recita la promesa",
+      "invokeDone": "La promesa aixeca el poble!",
+      "lostTitle": "El poble s’ha desanimat",
+      "lostText": "Torna a començar l’etapa: la promesa t’espera.",
+      "retry": "Torna a començar l’etapa",
+      "engraveTitle": "Grava la promesa",
+      "engraveHint": "Toca les paraules que falten, en ordre.",
+      "engraveFlawless": "Gravada sense cap error!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} error",
+        "other": "{n} errors"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} estrella de 3",
+        "other": "{n} estrelles de 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} segon",
+        "other": "{n} segons"
+      },
+      "promises": "Les meves promeses",
+      "promisesEmpty": "Supera una etapa per gravar la teva primera promesa.",
+      "bricksHint": "Toca la pantalla per deixar caure el maó just a sobre de la pila.",
+      "marchHint": "Toca per sobre o per sota teu per canviar de fila. Esquiva les roques, aplega les famílies.",
+      "springsHint": "Toca els canals per girar-los i porta l’aigua de les fonts fins a les palmeres.",
+      "trials": [
+        "Els maons",
+        "La columna de foc",
+        "Entre les aigües",
+        "Les dotze fonts"
+      ],
+      "story": [
+        [
+          "A Egipte, el faraó ha fet esclau el teu poble: maons, morter i cops.",
+          "Moisès i Aaron li demanen que deixi marxar Israel. El faraó s’hi nega.",
+          "Encara pitjor: els treu la palla, però exigeix tants maons com abans."
+        ],
+        [
+          "Deu plagues han colpit Egipte. Aquesta nit és l’última.",
+          "Cada família menja l’anyell de la Pasqua, a punt per marxar, amb el bastó a la mà.",
+          "Al matí, el faraó cedeix: Israel surt d’Egipte."
+        ],
+        [
+          "El faraó es penedeix d’haver deixat marxar Israel: els seus carros us persegueixen.",
+          "Davant vostre, el mar. Darrere vostre, l’exèrcit d’Egipte.",
+          "Moisès estén la mà, i un vent de llevant bufa tota la nit."
+        ],
+        [
+          "Tres dies pel desert de Sur, sense trobar aigua.",
+          "A Marà l’aigua és amarga: ningú no la pot beure.",
+          "El poble murmura contra Moisès: «Què beurem?»"
+        ]
+      ],
+      "questions": [
+        [
+          "El capatàs crida: falten maons. Què fas?",
+          "Al teu veí li falten maons per arribar al compte. L’apallissaran."
+        ],
+        [
+          "Moisès ha dit que mengeu la Pasqua de pressa, vestits per marxar. El teu germà ho troba inútil.",
+          "Pel camí, uns estrangers demanen de marxar amb Israel."
+        ],
+        [
+          "El poble s’espanta: «Que no hi havia tombes a Egipte?» I tu?",
+          "Sou a l’altra riba. Les aigües han tornat sobre els carros."
+        ],
+        [
+          "La set et crema la gola. Què fas?",
+          "A Elim hi ha dotze fonts i setanta palmeres. El campament s’hi instal·la."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Clamar a Déu amb els teus",
+            "Collir rostoll d’amagat",
+            "Acusar Moisès i Aaron"
+          ],
+          [
+            "Donar-li una part dels teus maons",
+            "Pensar que Déu us ha oblidat",
+            "Recordar-li la promesa feta a Abraham"
+          ]
+        ],
+        [
+          [
+            "Fer exactament el que Déu ha dit",
+            "Omplir primer els vostres sacs",
+            "Riure’t d’aquestes instruccions"
+          ],
+          [
+            "Acollir-los al campament",
+            "Donar-los les teves provisions del camí",
+            "Pregar per ells i portar-los a Moisès"
+          ]
+        ],
+        [
+          [
+            "Cridar amb ells contra Moisès",
+            "Callar i esperar el SENYOR",
+            "Calmar la teva família i tenir-la a prop"
+          ],
+          [
+            "Cantar amb Moisès i Míriam",
+            "Recollir el que Egipte ha deixat a la riba",
+            "Témer ja la resta del viatge"
+          ]
+        ],
+        [
+          [
+            "Murmurar amb els altres",
+            "Clamar al SENYOR, com Moisès",
+            "Guardar-te el bot per a tu"
+          ],
+          [
+            "Fer beure primer els més febles",
+            "Donar gràcies al SENYOR que guareix",
+            "Malbaratar l’aigua: n’hi ha prou"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Pregueu fins ben entrada la nit. Menys descans, però Déu escolta.",
+            "Arribes al teu compte, però cadascú ja només pensa en ell mateix.",
+            "Com els caps d’Israel, te la prens amb Moisès. El poble es divideix."
+          ],
+          [
+            "T’esgotes, però el teu veí se salva. El poble es manté unit.",
+            "El desànim s’apodera de tu. Però Déu es recorda de la seva aliança.",
+            "Aixequeu el cap: Déu va prometre un país als vostres pares."
+          ]
+        ],
+        [
+          [
+            "La teva família és a punt, amb el bastó a la mà, com Déu ha manat.",
+            "Els sacs són plens, però les teves coses han passat davant la paraula de Déu.",
+            "La teva burla sembra el dubte a la família."
+          ],
+          [
+            "Una gentada de tota mena puja amb Israel. El campament creix.",
+            "Mengen fins que s’atipen, però el camí és llarg i les teves reserves s’esgoten.",
+            "Moisès els rep. Comparteixes una mica, i la teva fe creix."
+          ]
+        ],
+        [
+          [
+            "La por guanya. Oblides tot el que Déu ja ha fet.",
+            "Et mantens tranquil, però alguns del teu voltant et troben ingenu.",
+            "Els teus s’arrauleixen al teu costat. Espereu junts."
+          ],
+          [
+            "El cant s’alça: «El SENYOR és la meva força i el meu cant.»",
+            "Els teus sacs s’omplen mentre els altres lloen Déu. T’ho retreuen.",
+            "Acabes de veure el mar obrir-se, i ja dubtes."
+          ]
+        ],
+        [
+          [
+            "Les murmuracions creixen i el campament s’alça contra Moisès.",
+            "El SENYOR mostra a Moisès un tros de fusta: llançat a l’aigua, la torna dolça.",
+            "El teu bot encara és ple, però la teva confiança s’ha tancat."
+          ],
+          [
+            "Els ancians i els infants beuen primer. El campament recobra la pau.",
+            "Recordes la seva paraula: «Jo soc el SENYOR, que et guareix.»",
+            "Avui no falta aigua, però els bots del camí són buits."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} estel",
+        "other": "{n} estels"
+      }
     }
   },
   "sheetImport": {

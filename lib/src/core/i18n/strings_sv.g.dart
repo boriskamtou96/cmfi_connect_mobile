@@ -1173,6 +1173,7 @@ class _Translations$bibleStudy$sv extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Bibelordbok: ”${word}”';
 	@override String get noEntries => 'Ordboken har ingen artikel om de här verserna.';
 	@override String get inEnglish => 'Artiklarna är på engelska tills vidare.';
+	@override String get translatedByAi => 'Artiklar översatta från engelska med artificiell intelligens.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, allmän egendom), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebreiska';
 	@override String get greek => 'Grekiska';
@@ -2612,6 +2613,7 @@ class _Translations$games$sv extends Translations$games$fr {
 		one: '${n} hjärta',
 		other: '${n} hjärtan',
 	);
+	@override late final _Translations$games$exodus$sv exodus = _Translations$games$exodus$sv._(_root);
 }
 
 // Path: sheetImport
@@ -4128,6 +4130,7 @@ class _Translations$bible$listen$sv extends Translations$bible$listen$fr {
 	@override String get play => 'Spela';
 	@override String get pause => 'Pausa';
 	@override String get creditHint => 'Öppna webbplatsen Trésorsonore';
+	@override String get creditHintBsb => 'Öppna webbplatsen OpenBible.com';
 	@override String get progress => 'Kapitlets förlopp';
 	@override String progressValue({required Object position, required Object duration}) => '${position} av ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4136,7 +4139,7 @@ class _Translations$bible$listen$sv extends Translations$bible$listen$fr {
 	@override String get collapse => 'Fäll ihop';
 	@override String get more => 'Fler alternativ';
 	@override String get share => 'Dela';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Välj bok och kapitel';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Enbart röst';
@@ -4144,8 +4147,8 @@ class _Translations$bible$listen$sv extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Huvudversion';
 	@override String get variantVoice => 'Enbart röst';
 	@override String get read => 'Läs';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Rösten från Trésorsonore läser Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays läser Berean Standard Bible (BSB).';
 	@override String get music => 'Bakgrundsmusik';
 	@override String get noMusic => 'Ingen musik';
 	@override String get musicLow => 'Låg';
@@ -4169,7 +4172,7 @@ class _Translations$bible$listen$sv extends Translations$bible$listen$fr {
 	@override String get offline => 'Inget nätverk';
 	@override String get offlineText => 'Det här kapitlet finns inte på din telefon ännu.';
 	@override String get phoneVoice => 'Lyssna med telefonens röst';
-	@override String get fromStart => 'Trésorsonore läser kapitlet från början.';
+	@override String fromStart({required Object voice}) => '${voice} läser kapitlet från början.';
 	@override String get fromChapter => 'Lyssna på kapitlet';
 	@override String get stopMusic => 'Stoppa musiken';
 	@override String get open => 'Öppna spelaren';
@@ -4221,6 +4224,8 @@ class _Translations$bible$studyHome$sv extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Ett textställe eller ord';
 	@override String get concordance => 'Konkordans';
 	@override String get concordanceText => 'Ett ord i hela Bibeln';
+	@override String get dictionary => 'Ordbok';
+	@override String get dictionaryText => 'Personer, platser och ord i Bibeln';
 	@override String get meditation => 'Meditation';
 	@override String get meditationText => 'Dagens vers, begrundad';
 	@override String get versions => 'Översättningar';
@@ -5037,7 +5042,7 @@ class _Translations$invite$screen$sv extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Din blivande lärjunge registrerar sig med den här länken: hen skickar dig en förfrågan om lärjungaledare, som du accepterar med ett tryck. Efter hens första vecka får ni båda en månad Premium.';
 	@override String get toDisciple => 'Vandrar du med någon? Skicka din länk som lärjungaledare';
 	@override String get shareButton => 'Dela min länk';
-	@override String share({required Object link}) => 'Jag bjuder in dig till CMFI Connect, gemenskapens app för att varje dag anteckna din vandring med Gud. Registrera dig med min länk: ${link}';
+	@override String share({required Object link}) => 'Jag bjuder in dig till CMFI Connect, CMFI:s app för att växa med Gud varje dag: Bibeln att läsa, lyssna på och studera, sånger, bön och stilla stunder, undervisning, bibelspel, evenemang och till och med din dagliga rapport och din ekonomi. Registrera dig med min länk: ${link}';
 	@override String discipleShare({required Object link}) => 'Jag bjuder in dig till CMFI Connect så att jag kan vandra med dig med Gud. Registrera dig med den här länken och välj mig som din lärjungaledare: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
 		one: '${n} person inbjuden',
@@ -5118,6 +5123,206 @@ class _Translations$games$journey$sv extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, etapp att spela';
 	@override String done({required Object place}) => '${place}, etapp avklarad';
 	@override String kept({required Object n, required Object total}) => '${n} av ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$sv extends Translations$games$exodus$fr {
+	_Translations$games$exodus$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Tro';
+	@override String get supplies => 'Förråd';
+	@override String get unity => 'Enighet';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} av ${total}';
+	@override String get promiseTitle => 'Etappens löfte';
+	@override String get promiseKeep => 'Bevara det: du kommer att behöva det.';
+	@override String get next => 'Fortsätt';
+	@override String get skipStory => 'Hoppa över berättelsen';
+	@override String get trialStart => 'Börja prövningen';
+	@override String get trialPassed => 'Prövningen lyckades!';
+	@override String get trialFair => 'Prövningen klarad';
+	@override String get trialFailed => 'Prövningen misslyckades';
+	@override String get trialSkipped => 'Prövningen har hoppats över åt dig.';
+	@override String get falterTitle => 'Folket vacklar';
+	@override String get falterText => 'Läs upp löftet för att resa upp folket.';
+	@override late final _Translations$games$exodus$fallen$sv fallen = _Translations$games$exodus$fallen$sv._(_root);
+	@override String get invoke => 'Läs upp löftet';
+	@override String get invokeDone => 'Löftet reser upp folket!';
+	@override String get lostTitle => 'Folket har tappat modet';
+	@override String get lostText => 'Börja om etappen från början: löftet väntar på dig.';
+	@override String get retry => 'Börja om etappen';
+	@override String get engraveTitle => 'Rista in löftet';
+	@override String get engraveHint => 'Tryck på orden som saknas, i rätt ordning.';
+	@override String get engraveFlawless => 'Inristat utan fel!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
+		one: '${n} fel',
+		other: '${n} fel',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
+		one: '${n} stjärna av 3',
+		other: '${n} stjärnor av 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
+		one: '${n} sekund',
+		other: '${n} sekunder',
+	);
+	@override String get promises => 'Mina löften';
+	@override String get promisesEmpty => 'Klara en etapp för att rista in ditt första löfte.';
+	@override String get bricksHint => 'Tryck på skärmen för att släppa tegelstenen precis ovanför högen.';
+	@override String get marchHint => 'Tryck ovanför eller nedanför dig för att byta led. Undvik stenarna, samla familjerna.';
+	@override String get springsHint => 'Tryck på kanalerna för att vrida dem och led vattnet från källorna fram till palmerna.';
+	@override List<String> get trials => [
+		'Tegelstenarna',
+		'Eldstoden',
+		'Mellan vattnen',
+		'De tolv källorna',
+	];
+	@override List<List<String>> get story => [
+		[
+			'I Egypten har Farao gjort ditt folk till slavar: tegel, murbruk och slag.',
+			'Mose och Aron ber honom att låta Israel gå. Farao vägrar.',
+			'Värre än så: han tar bort halmen men kräver lika mycket tegel som förut.',
+		],
+		[
+			'Tio plågor har drabbat Egypten. Den här natten är den sista.',
+			'Varje familj äter påskalammet, redo att gå, med staven i handen.',
+			'På morgonen ger Farao med sig: Israel lämnar Egypten.',
+		],
+		[
+			'Farao ångrar att han lät Israel gå: hans vagnar förföljer er.',
+			'Framför er havet. Bakom er Egyptens här.',
+			'Mose räcker ut sin hand, och en östanvind blåser hela natten.',
+		],
+		[
+			'Tre dagar i öknen Sur utan att hitta vatten.',
+			'I Mara är vattnet bittert: ingen kan dricka det.',
+			'Folket knorrar mot Mose: ”Vad skola vi dricka?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Arbetsfogden skriker: det fattas tegel. Vad gör du?',
+			'Din granne har inte fått ihop sitt antal tegelstenar. Han kommer att bli slagen.',
+		],
+		[
+			'Mose har sagt att ni ska äta påskalammet i hast, klädda för att gå. Din bror tycker att det är onödigt.',
+			'På vägen ber främlingar om att få gå med Israel.',
+		],
+		[
+			'Folket får panik: ”Fanns det då inga gravar i Egypten?” Och du?',
+			'Ni är på andra stranden. Vattnet har vänt tillbaka över vagnarna.',
+		],
+		[
+			'Törsten bränner i halsen. Vad gör du?',
+			'I Elim finns tolv källor och sjuttio palmer. Lägret slår sig ner.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Ropa till Gud med de dina',
+				'Samla strå i smyg',
+				'Anklaga Mose och Aron',
+			],
+			[
+				'Ge honom en del av ditt tegel',
+				'Tänka att Gud har glömt er',
+				'Påminna honom om löftet till Abraham',
+			],
+		],
+		[
+			[
+				'Göra exakt som Gud har sagt',
+				'Fylla era säckar först',
+				'Göra narr av föreskrifterna',
+			],
+			[
+				'Välkomna dem i lägret',
+				'Ge dem din vägkost',
+				'Be för dem och föra dem till Mose',
+			],
+		],
+		[
+			[
+				'Ropa med dem mot Mose',
+				'Tiga och vänta på HERREN',
+				'Lugna din familj och hålla den nära dig',
+			],
+			[
+				'Sjunga med Mose och Mirjam',
+				'Plocka upp det Egypten lämnat på stranden',
+				'Redan oroa dig för resten av resan',
+			],
+		],
+		[
+			[
+				'Knorra med de andra',
+				'Ropa till HERREN, som Mose',
+				'Behålla din vattensäck för dig själv',
+			],
+			[
+				'Låta de svagaste dricka först',
+				'Tacka HERREN som helar',
+				'Slösa med vattnet: det finns nog',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Ni ber långt in på natten. Mindre vila, men Gud hör.',
+				'Du klarar ditt antal, men alla tänker bara på sig själva.',
+				'Som Israels förmän går du till angrepp mot Mose. Folket splittras.',
+			],
+			[
+				'Du sliter ut dig, men din granne skonas. Folket håller ihop.',
+				'Modlösheten tar tag i dig. Ändå kommer Gud ihåg sitt förbund.',
+				'Ni lyfter huvudet: Gud har lovat era fäder ett land.',
+			],
+		],
+		[
+			[
+				'Din familj är redo, med staven i handen, som Gud har befallt.',
+				'Säckarna är fulla, men dina saker gick före Guds ord.',
+				'Ditt hån sår tvivel i familjen.',
+			],
+			[
+				'En stor hop av allehanda folk drar upp med Israel. Lägret växer.',
+				'De äter sig mätta, men vägen är lång och ditt förråd krymper.',
+				'Mose tar emot dem. Du delar lite, och din tro växer.',
+			],
+		],
+		[
+			[
+				'Rädslan tar över. Du glömmer allt som Gud redan har gjort.',
+				'Du förblir lugn, men omkring dig tycker vissa att du är naiv.',
+				'De dina trycker sig intill dig. Ni väntar tillsammans.',
+			],
+			[
+				'Sången stiger: ”HERREN är min starkhet och min lovsång.”',
+				'Dina säckar fylls medan de andra lovar Gud. Du får höra det.',
+				'Du har just sett havet öppna sig, och redan tvivlar du.',
+			],
+		],
+		[
+			[
+				'Knorret växer och lägret reser sig mot Mose.',
+				'HERREN visar Mose ett trästycke: kastat i vattnet gör det vattnet sött.',
+				'Din vattensäck är fortfarande full, men ditt förtroende har slutit sig.',
+			],
+			[
+				'De gamla och barnen dricker först. Lägret får frid igen.',
+				'Du minns hans ord: ”Jag är HERREN, din läkare.”',
+				'Vattnet räcker i dag, men vattensäckarna för resan är tomma.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
+		one: '${n} stjärna',
+		other: '${n} stjärnor',
+	);
 }
 
 // Path: tour.spaces
@@ -5810,6 +6015,18 @@ class _Translations$journey$steps$firstEncouragement$sv extends Translations$jou
 	// Translations
 	@override String get title => 'Uppmuntrare';
 	@override String get text => 'Skicka ett uppmuntrande ord till en lärjunge.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$sv extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Folkets tro håller på att ta slut.';
+	@override String get supplies => 'Förråden är slut.';
+	@override String get unity => 'Folket är splittrat.';
 }
 
 // Path: tour.steps.homeDay
@@ -7774,6 +7991,7 @@ extension on TranslationsSv {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bibelordbok: ”${word}”',
 			'bibleStudy.noEntries' => 'Ordboken har ingen artikel om de här verserna.',
 			'bibleStudy.inEnglish' => 'Artiklarna är på engelska tills vidare.',
+			'bibleStudy.translatedByAi' => 'Artiklar översatta från engelska med artificiell intelligens.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, allmän egendom), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebreiska',
 			'bibleStudy.greek' => 'Grekiska',
@@ -7821,9 +8039,9 @@ extension on TranslationsSv {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Ta bort ${version} från din telefon?',
 			'bible.removeDownloadText' => 'De kapitel du redan har läst finns kvar offline.',
 			'bible.offline' => 'Det här kapitlet finns inte på din telefon ännu. Gå online igen, eller ladda ner den här Bibeln för att läsa den utan nätverk.',
-			'bible.notInVersion' => 'Det här textstället finns inte i den här översättningen.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Det här textstället finns inte i den här översättningen.',
 			'bible.marks' => 'Mina verser',
 			'bible.favorites' => 'Sparade',
 			'bible.highlights' => 'Markerade',
@@ -7892,6 +8110,7 @@ extension on TranslationsSv {
 			'bible.listen.play' => 'Spela',
 			'bible.listen.pause' => 'Pausa',
 			'bible.listen.creditHint' => 'Öppna webbplatsen Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Öppna webbplatsen OpenBible.com',
 			'bible.listen.progress' => 'Kapitlets förlopp',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} av ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7900,7 +8119,7 @@ extension on TranslationsSv {
 			'bible.listen.collapse' => 'Fäll ihop',
 			'bible.listen.more' => 'Fler alternativ',
 			'bible.listen.share' => 'Dela',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Välj bok och kapitel',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Enbart röst',
@@ -7908,8 +8127,8 @@ extension on TranslationsSv {
 			'bible.listen.variantMain' => 'Huvudversion',
 			'bible.listen.variantVoice' => 'Enbart röst',
 			'bible.listen.read' => 'Läs',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Rösten från Trésorsonore läser Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays läser Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Bakgrundsmusik',
 			'bible.listen.noMusic' => 'Ingen musik',
 			'bible.listen.musicLow' => 'Låg',
@@ -7930,7 +8149,7 @@ extension on TranslationsSv {
 			'bible.listen.offline' => 'Inget nätverk',
 			'bible.listen.offlineText' => 'Det här kapitlet finns inte på din telefon ännu.',
 			'bible.listen.phoneVoice' => 'Lyssna med telefonens röst',
-			'bible.listen.fromStart' => 'Trésorsonore läser kapitlet från början.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} läser kapitlet från början.',
 			'bible.listen.fromChapter' => 'Lyssna på kapitlet',
 			'bible.listen.stopMusic' => 'Stoppa musiken',
 			'bible.listen.open' => 'Öppna spelaren',
@@ -7987,6 +8206,8 @@ extension on TranslationsSv {
 			'bible.studyHome.searchText' => 'Ett textställe eller ord',
 			'bible.studyHome.concordance' => 'Konkordans',
 			'bible.studyHome.concordanceText' => 'Ett ord i hela Bibeln',
+			'bible.studyHome.dictionary' => 'Ordbok',
+			'bible.studyHome.dictionaryText' => 'Personer, platser och ord i Bibeln',
 			'bible.studyHome.meditation' => 'Meditation',
 			'bible.studyHome.meditationText' => 'Dagens vers, begrundad',
 			'bible.studyHome.versions' => 'Översättningar',
@@ -8332,12 +8553,12 @@ extension on TranslationsSv {
 			'biblePlan.order' => 'Ordning',
 			'biblePlan.orders.canonical' => 'Bok för bok',
 			'biblePlan.orders.parallel' => 'GT + NT varje dag',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Daglig påminnelse',
 			'biblePlan.reminderAt' => 'Tid för påminnelsen',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitel på ${days} dagar, ungefär ${perDay} per dag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} kapitel', other: '${n} kapitel', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'på ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'ungefär ${perDay} per dag',
 			'biblePlan.customDays' => 'Antal dagar',
@@ -8846,12 +9067,12 @@ extension on TranslationsSv {
 			'finances.categories.other' => 'Övrigt',
 			'finances.plan.title' => 'Min plan för månaden',
 			'finances.plan.noIncome' => 'Anteckna dina inkomster: din plan fylls i av sig själv.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'fast',
 			'finances.plan.toGive' => ({required Object amount}) => 'Att ge: ${amount}',
 			'finances.plan.given' => 'Givet',
 			'finances.plan.carried' => ({required Object amount}) => 'varav ${amount} överfört',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Att lägga undan: ${amount}',
 			'finances.plan.saved' => 'Undanlagt',
 			'finances.plan.choosePercent' => 'Välj en procentsats',
@@ -9220,7 +9441,7 @@ extension on TranslationsSv {
 			'invite.screen.discipleText' => 'Din blivande lärjunge registrerar sig med den här länken: hen skickar dig en förfrågan om lärjungaledare, som du accepterar med ett tryck. Efter hens första vecka får ni båda en månad Premium.',
 			'invite.screen.toDisciple' => 'Vandrar du med någon? Skicka din länk som lärjungaledare',
 			'invite.screen.shareButton' => 'Dela min länk',
-			'invite.screen.share' => ({required Object link}) => 'Jag bjuder in dig till CMFI Connect, gemenskapens app för att varje dag anteckna din vandring med Gud. Registrera dig med min länk: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Jag bjuder in dig till CMFI Connect, CMFI:s app för att växa med Gud varje dag: Bibeln att läsa, lyssna på och studera, sånger, bön och stilla stunder, undervisning, bibelspel, evenemang och till och med din dagliga rapport och din ekonomi. Registrera dig med min länk: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Jag bjuder in dig till CMFI Connect så att jag kan vandra med dig med Gud. Registrera dig med den här länken och välj mig som din lärjungaledare: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} person inbjuden', other: '${n} personer inbjudna', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} har klarat sin första vecka', other: '${n} har klarat sin första vecka', ), 
@@ -9360,12 +9581,12 @@ extension on TranslationsSv {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: 'Ladda ner lektionen i den här kursen', other: 'Ladda ner de ${n} lektionerna i den här kursen', ), 
 			'games.offlineKept' => 'Kursen finns på din telefon',
 			'games.offlineLoading' => 'Laddar ner…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => 'Uppdatera',
 			'games.offlineRemove' => 'Ta bort från telefonen',
 			'games.offlineDone' => 'Kursen är sparad: du kan spela utan nätverk.',
 			'games.offlineBanner' => 'Offline: dina lektioner skickas så snart nätverket är tillbaka.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Sparad',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} lektion', other: '${n} lektioner', ), 
@@ -9418,6 +9639,113 @@ extension on TranslationsSv {
 			'games.journey.done' => ({required Object place}) => '${place}, etapp avklarad',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} av ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} hjärta', other: '${n} hjärtan', ), 
+			'games.exodus.faith' => 'Tro',
+			'games.exodus.supplies' => 'Förråd',
+			'games.exodus.unity' => 'Enighet',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} av ${total}',
+			'games.exodus.promiseTitle' => 'Etappens löfte',
+			'games.exodus.promiseKeep' => 'Bevara det: du kommer att behöva det.',
+			'games.exodus.next' => 'Fortsätt',
+			'games.exodus.skipStory' => 'Hoppa över berättelsen',
+			'games.exodus.trialStart' => 'Börja prövningen',
+			'games.exodus.trialPassed' => 'Prövningen lyckades!',
+			'games.exodus.trialFair' => 'Prövningen klarad',
+			'games.exodus.trialFailed' => 'Prövningen misslyckades',
+			'games.exodus.trialSkipped' => 'Prövningen har hoppats över åt dig.',
+			'games.exodus.falterTitle' => 'Folket vacklar',
+			'games.exodus.falterText' => 'Läs upp löftet för att resa upp folket.',
+			'games.exodus.fallen.faith' => 'Folkets tro håller på att ta slut.',
+			'games.exodus.fallen.supplies' => 'Förråden är slut.',
+			'games.exodus.fallen.unity' => 'Folket är splittrat.',
+			'games.exodus.invoke' => 'Läs upp löftet',
+			'games.exodus.invokeDone' => 'Löftet reser upp folket!',
+			'games.exodus.lostTitle' => 'Folket har tappat modet',
+			'games.exodus.lostText' => 'Börja om etappen från början: löftet väntar på dig.',
+			'games.exodus.retry' => 'Börja om etappen',
+			'games.exodus.engraveTitle' => 'Rista in löftet',
+			'games.exodus.engraveHint' => 'Tryck på orden som saknas, i rätt ordning.',
+			'games.exodus.engraveFlawless' => 'Inristat utan fel!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} fel', other: '${n} fel', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} stjärna av 3', other: '${n} stjärnor av 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} sekund', other: '${n} sekunder', ), 
+			'games.exodus.promises' => 'Mina löften',
+			'games.exodus.promisesEmpty' => 'Klara en etapp för att rista in ditt första löfte.',
+			'games.exodus.bricksHint' => 'Tryck på skärmen för att släppa tegelstenen precis ovanför högen.',
+			'games.exodus.marchHint' => 'Tryck ovanför eller nedanför dig för att byta led. Undvik stenarna, samla familjerna.',
+			'games.exodus.springsHint' => 'Tryck på kanalerna för att vrida dem och led vattnet från källorna fram till palmerna.',
+			'games.exodus.trials.0' => 'Tegelstenarna',
+			'games.exodus.trials.1' => 'Eldstoden',
+			'games.exodus.trials.2' => 'Mellan vattnen',
+			'games.exodus.trials.3' => 'De tolv källorna',
+			'games.exodus.story.0.0' => 'I Egypten har Farao gjort ditt folk till slavar: tegel, murbruk och slag.',
+			'games.exodus.story.0.1' => 'Mose och Aron ber honom att låta Israel gå. Farao vägrar.',
+			'games.exodus.story.0.2' => 'Värre än så: han tar bort halmen men kräver lika mycket tegel som förut.',
+			'games.exodus.story.1.0' => 'Tio plågor har drabbat Egypten. Den här natten är den sista.',
+			'games.exodus.story.1.1' => 'Varje familj äter påskalammet, redo att gå, med staven i handen.',
+			'games.exodus.story.1.2' => 'På morgonen ger Farao med sig: Israel lämnar Egypten.',
+			'games.exodus.story.2.0' => 'Farao ångrar att han lät Israel gå: hans vagnar förföljer er.',
+			'games.exodus.story.2.1' => 'Framför er havet. Bakom er Egyptens här.',
+			'games.exodus.story.2.2' => 'Mose räcker ut sin hand, och en östanvind blåser hela natten.',
+			'games.exodus.story.3.0' => 'Tre dagar i öknen Sur utan att hitta vatten.',
+			'games.exodus.story.3.1' => 'I Mara är vattnet bittert: ingen kan dricka det.',
+			'games.exodus.story.3.2' => 'Folket knorrar mot Mose: ”Vad skola vi dricka?”',
+			'games.exodus.questions.0.0' => 'Arbetsfogden skriker: det fattas tegel. Vad gör du?',
+			'games.exodus.questions.0.1' => 'Din granne har inte fått ihop sitt antal tegelstenar. Han kommer att bli slagen.',
+			'games.exodus.questions.1.0' => 'Mose har sagt att ni ska äta påskalammet i hast, klädda för att gå. Din bror tycker att det är onödigt.',
+			'games.exodus.questions.1.1' => 'På vägen ber främlingar om att få gå med Israel.',
+			'games.exodus.questions.2.0' => 'Folket får panik: ”Fanns det då inga gravar i Egypten?” Och du?',
+			'games.exodus.questions.2.1' => 'Ni är på andra stranden. Vattnet har vänt tillbaka över vagnarna.',
+			'games.exodus.questions.3.0' => 'Törsten bränner i halsen. Vad gör du?',
+			'games.exodus.questions.3.1' => 'I Elim finns tolv källor och sjuttio palmer. Lägret slår sig ner.',
+			'games.exodus.choices.0.0.0' => 'Ropa till Gud med de dina',
+			'games.exodus.choices.0.0.1' => 'Samla strå i smyg',
+			'games.exodus.choices.0.0.2' => 'Anklaga Mose och Aron',
+			'games.exodus.choices.0.1.0' => 'Ge honom en del av ditt tegel',
+			'games.exodus.choices.0.1.1' => 'Tänka att Gud har glömt er',
+			'games.exodus.choices.0.1.2' => 'Påminna honom om löftet till Abraham',
+			'games.exodus.choices.1.0.0' => 'Göra exakt som Gud har sagt',
+			'games.exodus.choices.1.0.1' => 'Fylla era säckar först',
+			'games.exodus.choices.1.0.2' => 'Göra narr av föreskrifterna',
+			'games.exodus.choices.1.1.0' => 'Välkomna dem i lägret',
+			'games.exodus.choices.1.1.1' => 'Ge dem din vägkost',
+			'games.exodus.choices.1.1.2' => 'Be för dem och föra dem till Mose',
+			'games.exodus.choices.2.0.0' => 'Ropa med dem mot Mose',
+			'games.exodus.choices.2.0.1' => 'Tiga och vänta på HERREN',
+			'games.exodus.choices.2.0.2' => 'Lugna din familj och hålla den nära dig',
+			'games.exodus.choices.2.1.0' => 'Sjunga med Mose och Mirjam',
+			'games.exodus.choices.2.1.1' => 'Plocka upp det Egypten lämnat på stranden',
+			'games.exodus.choices.2.1.2' => 'Redan oroa dig för resten av resan',
+			'games.exodus.choices.3.0.0' => 'Knorra med de andra',
+			'games.exodus.choices.3.0.1' => 'Ropa till HERREN, som Mose',
+			'games.exodus.choices.3.0.2' => 'Behålla din vattensäck för dig själv',
+			'games.exodus.choices.3.1.0' => 'Låta de svagaste dricka först',
+			'games.exodus.choices.3.1.1' => 'Tacka HERREN som helar',
+			'games.exodus.choices.3.1.2' => 'Slösa med vattnet: det finns nog',
+			'games.exodus.outcomes.0.0.0' => 'Ni ber långt in på natten. Mindre vila, men Gud hör.',
+			'games.exodus.outcomes.0.0.1' => 'Du klarar ditt antal, men alla tänker bara på sig själva.',
+			'games.exodus.outcomes.0.0.2' => 'Som Israels förmän går du till angrepp mot Mose. Folket splittras.',
+			'games.exodus.outcomes.0.1.0' => 'Du sliter ut dig, men din granne skonas. Folket håller ihop.',
+			'games.exodus.outcomes.0.1.1' => 'Modlösheten tar tag i dig. Ändå kommer Gud ihåg sitt förbund.',
+			'games.exodus.outcomes.0.1.2' => 'Ni lyfter huvudet: Gud har lovat era fäder ett land.',
+			'games.exodus.outcomes.1.0.0' => 'Din familj är redo, med staven i handen, som Gud har befallt.',
+			'games.exodus.outcomes.1.0.1' => 'Säckarna är fulla, men dina saker gick före Guds ord.',
+			'games.exodus.outcomes.1.0.2' => 'Ditt hån sår tvivel i familjen.',
+			'games.exodus.outcomes.1.1.0' => 'En stor hop av allehanda folk drar upp med Israel. Lägret växer.',
+			'games.exodus.outcomes.1.1.1' => 'De äter sig mätta, men vägen är lång och ditt förråd krymper.',
+			'games.exodus.outcomes.1.1.2' => 'Mose tar emot dem. Du delar lite, och din tro växer.',
+			'games.exodus.outcomes.2.0.0' => 'Rädslan tar över. Du glömmer allt som Gud redan har gjort.',
+			'games.exodus.outcomes.2.0.1' => 'Du förblir lugn, men omkring dig tycker vissa att du är naiv.',
+			'games.exodus.outcomes.2.0.2' => 'De dina trycker sig intill dig. Ni väntar tillsammans.',
+			'games.exodus.outcomes.2.1.0' => 'Sången stiger: ”HERREN är min starkhet och min lovsång.”',
+			'games.exodus.outcomes.2.1.1' => 'Dina säckar fylls medan de andra lovar Gud. Du får höra det.',
+			'games.exodus.outcomes.2.1.2' => 'Du har just sett havet öppna sig, och redan tvivlar du.',
+			'games.exodus.outcomes.3.0.0' => 'Knorret växer och lägret reser sig mot Mose.',
+			'games.exodus.outcomes.3.0.1' => 'HERREN visar Mose ett trästycke: kastat i vattnet gör det vattnet sött.',
+			'games.exodus.outcomes.3.0.2' => 'Din vattensäck är fortfarande full, men ditt förtroende har slutit sig.',
+			'games.exodus.outcomes.3.1.0' => 'De gamla och barnen dricker först. Lägret får frid igen.',
+			'games.exodus.outcomes.3.1.1' => 'Du minns hans ord: ”Jag är HERREN, din läkare.”',
+			'games.exodus.outcomes.3.1.2' => 'Vattnet räcker i dag, men vattensäckarna för resan är tomma.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} stjärna', other: '${n} stjärnor', ), 
 			'sheetImport.title' => 'Importera från Excel',
 			'sheetImport.intro' => 'Fyll i dina tidigare dagar på en gång: en Excel-fil, en rad per dag. En dag som redan har en rapport ersätts aldrig.',
 			'sheetImport.dateColumn' => 'Datum',

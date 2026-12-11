@@ -1911,6 +1911,7 @@
     "dictionaryOf": "Raamatun sanakirja: ”{word}”",
     "noEntries": "Sanakirjassa ei ole artikkelia näistä jakeista.",
     "inEnglish": "Artikkelit ovat toistaiseksi englanniksi.",
+    "translatedByAi": "Artikkelit käännetty englannista tekoälyllä.",
     "dictionarySource": "Easton's Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)",
     "hebrew": "Heprea",
     "greek": "Kreikka",
@@ -2049,6 +2050,7 @@
       "play": "Toista",
       "pause": "Tauko",
       "creditHint": "Avaa Trésorsonoren verkkosivusto",
+      "creditHintBsb": "Avaa OpenBible.com-sivusto",
       "progress": "Luvun edistyminen",
       "progressValue": "{position} / {duration}",
       "minutes": "{m} min {s} s",
@@ -2057,7 +2059,7 @@
       "collapse": "Pienennä",
       "more": "Lisää vaihtoehtoja",
       "share": "Jaa",
-      "shared": "{reference} · Trésorsonore",
+      "shared": "{reference} · {voice}",
       "choose": "Valitse kirja ja luku",
       "source": "LSG · Trésorsonore",
       "sourceVoice": "LSG · Vain ääni",
@@ -2065,8 +2067,8 @@
       "variantMain": "Pääversio",
       "variantVoice": "Vain ääni",
       "read": "Lue",
-      "voiceChip": "Trésorsonore",
       "voiceInfo": "Trésorsonoren ääni lukee Louis Segondin vuoden 1910 käännöstä.",
+      "voiceInfoBsb": "Barry Hays lukee Berean Standard Biblen (BSB).",
       "music": "Taustamusiikki",
       "noMusic": "Ei musiikkia",
       "musicLow": "Hiljainen",
@@ -2090,7 +2092,7 @@
       "offline": "Ei verkkoyhteyttä",
       "offlineText": "Tämä luku ei ole vielä puhelimessasi.",
       "phoneVoice": "Kuuntele puhelimen äänellä",
-      "fromStart": "Trésorsonore lukee luvun alusta.",
+      "fromStart": "{voice} lukee luvun alusta.",
       "fromChapter": "Kuuntele luku",
       "stopMusic": "Pysäytä musiikki",
       "open": "Avaa soitin",
@@ -2151,6 +2153,8 @@
       "searchText": "Kohta tai sanoja",
       "concordance": "Konkordanssi",
       "concordanceText": "Sana koko Raamatussa",
+      "dictionary": "Sanakirja",
+      "dictionaryText": "Raamatun henkilöt, paikat ja sanat",
       "meditation": "Mietiskely",
       "meditationText": "Päivän jae, mietiskelty",
       "versions": "Käännökset",
@@ -3829,7 +3833,7 @@
       "discipleText": "Tuleva opetuslapsesi rekisteröityy tällä linkillä: hän lähettää sinulle opetuslapseuttajapyynnön, jonka hyväksyt yhdellä napautuksella. Hänen ensimmäisen viikkonsa jälkeen kuukausi Premiumia kummallekin.",
       "toDisciple": "Kuljetko jonkun rinnalla? Lähetä opetuslapseuttajalinkkisi",
       "shareButton": "Jaa linkkini",
-      "share": "Kutsun sinut CMFI Connectiin, yhteisön sovellukseen, jolla voit kirjata vaelluksesi Jumalan kanssa joka päivä. Rekisteröidy linkilläni: {link}",
+      "share": "Kutsun sinut CMFI Connectiin, CMFI:n sovellukseen, jonka avulla kasvat Jumalan yhteydessä joka päivä: Raamattu luettavaksi, kuunneltavaksi ja tutkittavaksi, laulut, rukous ja hiljentymiset, opetukset, raamattupelit, tapahtumat ja jopa päiväraporttisi ja raha-asiasi. Rekisteröidy linkilläni: {link}",
       "discipleShare": "Kutsun sinut CMFI Connectiin, jotta voin kulkea rinnallasi Jumalan kanssa. Rekisteröidy tällä linkillä ja valitse minut opetuslapseuttajaksesi: {link}",
       "invited(plural, param=n)": {
         "one": "{n} henkilö kutsuttu",
@@ -4082,6 +4086,203 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} sydän",
       "other": "{n} sydäntä"
+    },
+    "exodus": {
+      "faith": "Usko",
+      "supplies": "Muona",
+      "unity": "Yhteys",
+      "gauge": "{name}, {n}/{total}",
+      "promiseTitle": "Etapin lupaus",
+      "promiseKeep": "Pidä se mielessä: tarvitset sitä.",
+      "next": "Jatka",
+      "skipStory": "Ohita kertomus",
+      "trialStart": "Aloita koetus",
+      "trialPassed": "Koetus onnistui!",
+      "trialFair": "Koetus läpäisty",
+      "trialFailed": "Koetus epäonnistui",
+      "trialSkipped": "Koetus ohitettiin puolestasi.",
+      "falterTitle": "Kansa horjuu",
+      "falterText": "Lausu lupaus nostaaksesi kansan.",
+      "fallen": {
+        "faith": "Kansan usko on loppumassa.",
+        "supplies": "Ruokavarat ovat lopussa.",
+        "unity": "Kansa hajaantuu."
+      },
+      "invoke": "Lausu lupaus",
+      "invokeDone": "Lupaus nostaa kansan!",
+      "lostTitle": "Kansa on lannistunut",
+      "lostText": "Aloita etappi alusta: lupaus odottaa sinua.",
+      "retry": "Aloita etappi alusta",
+      "engraveTitle": "Kaiverra lupaus",
+      "engraveHint": "Napauta puuttuvia sanoja oikeassa järjestyksessä.",
+      "engraveFlawless": "Kaiverrettu virheettä!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} virhe",
+        "other": "{n} virhettä"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} tähti 3:sta",
+        "other": "{n} tähteä 3:sta"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} sekunti",
+        "other": "{n} sekuntia"
+      },
+      "promises": "Lupaukseni",
+      "promisesEmpty": "Suorita etappi kaivertaaksesi ensimmäisen lupauksesi.",
+      "bricksHint": "Napauta näyttöä pudottaaksesi tiilen juuri pinon yläpuolelle.",
+      "marchHint": "Napauta yläpuoleltasi tai alapuoleltasi vaihtaaksesi riviä. Väistä kiviä, kokoa perheet.",
+      "springsHint": "Napauta kanavia kääntääksesi niitä ja johda lähteiden vesi palmuille asti.",
+      "trials": [
+        "Tiilet",
+        "Tulipatsas",
+        "Vesien välissä",
+        "Kaksitoista lähdettä"
+      ],
+      "story": [
+        [
+          "Egyptissä farao on tehnyt kansastasi orjia: tiiliä, laastia ja lyöntejä.",
+          "Mooses ja Aaron pyytävät häntä päästämään Israelin lähtemään. Farao kieltäytyy.",
+          "Vielä pahempaa: hän ottaa oljet pois mutta vaatii yhtä paljon tiiliä kuin ennen."
+        ],
+        [
+          "Kymmenen vitsausta on kohdannut Egyptiä. Tämä yö on viimeinen.",
+          "Jokainen perhe syö pääsiäislampaan lähtövalmiina, sauva kädessä.",
+          "Aamulla farao antaa periksi: Israel lähtee Egyptistä."
+        ],
+        [
+          "Farao katuu päästäneensä Israelin: hänen sotavaununsa ajavat teitä takaa.",
+          "Edessänne meri. Takananne Egyptin sotajoukko.",
+          "Mooses ojentaa kätensä, ja itätuuli puhaltaa koko yön."
+        ],
+        [
+          "Kolme päivää Šurin autiomaassa löytämättä vettä.",
+          "Marassa vesi on karvasta: kukaan ei voi juoda sitä.",
+          "Kansa nurisee Moosesta vastaan: ”Mitä me juomme?”"
+        ]
+      ],
+      "questions": [
+        [
+          "Työnjohtaja huutaa: tiiliä puuttuu. Mitä teet?",
+          "Naapurisi ei ole saanut tiilimääräänsä täyteen. Häntä tullaan lyömään."
+        ],
+        [
+          "Mooses on käskenyt syödä pääsiäisaterian kiireesti, lähtövalmiina. Veljesi pitää sitä turhana.",
+          "Tiellä muukalaiset pyytävät päästä lähtemään Israelin mukana."
+        ],
+        [
+          "Kansa panikoi: ”Eikö Egyptissä ollut hautoja?” Entä sinä?",
+          "Olette toisella rannalla. Vedet ovat palanneet sotavaunujen päälle."
+        ],
+        [
+          "Jano polttaa kurkkuasi. Mitä teet?",
+          "Elimissä on kaksitoista lähdettä ja seitsemänkymmentä palmua. Leiri asettuu."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Huutaa Jumalan puoleen omiesi kanssa",
+            "Kerätä olkia salaa",
+            "Syyttää Moosesta ja Aaronia"
+          ],
+          [
+            "Antaa hänelle osa tiilistäsi",
+            "Ajatella, että Jumala on unohtanut teidät",
+            "Muistuttaa häntä Abrahamille annetusta lupauksesta"
+          ]
+        ],
+        [
+          [
+            "Tehdä juuri niin kuin Jumala on sanonut",
+            "Täyttää ensin säkkinne",
+            "Pilkata noita ohjeita"
+          ],
+          [
+            "Ottaa heidät vastaan leiriin",
+            "Antaa heille matkaevääsi",
+            "Rukoilla heidän puolestaan ja viedä heidät Mooseksen luo"
+          ]
+        ],
+        [
+          [
+            "Huutaa heidän kanssaan Moosesta vastaan",
+            "Vaieta ja odottaa Herraa",
+            "Rauhoittaa perheesi ja pitää se lähelläsi"
+          ],
+          [
+            "Laulaa Mooseksen ja Mirjamin kanssa",
+            "Kerätä, mitä Egypti jätti rannalle",
+            "Pelätä jo matkan jatkoa"
+          ]
+        ],
+        [
+          [
+            "Nurista muiden kanssa",
+            "Huutaa Herraa avuksi niin kuin Mooses",
+            "Pitää vesileilisi itselläsi"
+          ],
+          [
+            "Antaa heikoimpien juoda ensin",
+            "Kiittää Herraa, joka parantaa",
+            "Tuhlata vettä: sitä riittää"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Rukoilette myöhään yöhön. Vähemmän lepoa, mutta Jumala kuulee.",
+            "Saat määräsi täyteen, mutta jokainen ajattelee enää vain itseään.",
+            "Kuten Israelin päällysmiehet, käyt sinäkin Mooseksen kimppuun. Kansa jakautuu."
+          ],
+          [
+            "Uuvutat itsesi, mutta naapurisi säästyy. Kansa pitää yhtä.",
+            "Lannistus valtaa sinut. Silti Jumala muistaa liittonsa.",
+            "Nostatte päänne: Jumala on luvannut isillenne maan."
+          ]
+        ],
+        [
+          [
+            "Perheesi on valmiina, sauva kädessä, niin kuin Jumala käski.",
+            "Säkit ovat täynnä, mutta tavarasi menivät Jumalan sanan edelle.",
+            "Pilkkasi kylvää epäilystä perheeseen."
+          ],
+          [
+            "Suuri joukko kaikenlaista väkeä lähtee Israelin mukana. Leiri kasvaa.",
+            "He syövät kylläkseen, mutta matka on pitkä ja varastosi huvenevat.",
+            "Mooses ottaa heidät vastaan. Jaat vähän, ja uskosi kasvaa."
+          ]
+        ],
+        [
+          [
+            "Pelko ottaa vallan. Unohdat kaiken, mitä Jumala on jo tehnyt.",
+            "Pysyt rauhallisena, mutta jotkut ympärilläsi pitävät sinua naiivina.",
+            "Omasi painautuvat viereesi. Odotatte yhdessä."
+          ],
+          [
+            "Laulu nousee: ”Herra on minun voimani ja ylistysvirteni.”",
+            "Säkkisi täyttyvät, kun muut ylistävät Jumalaa. Sinua moititaan siitä.",
+            "Näit juuri meren aukeavan, ja jo epäilet."
+          ]
+        ],
+        [
+          [
+            "Nurina paisuu, ja leiri nousee Moosesta vastaan.",
+            "Herra näyttää Moosekselle puun: veteen heitettynä se tekee veden makeaksi.",
+            "Leilisi on yhä täynnä, mutta luottamuksesi on sulkeutunut."
+          ],
+          [
+            "Vanhukset ja lapset juovat ensin. Leiriin palaa rauha.",
+            "Muistat hänen sanansa: ”Minä olen Herra, sinun parantajasi.”",
+            "Vettä ei puutu tänään, mutta matkaleilit ovat tyhjiä."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} tähti",
+        "other": "{n} tähteä"
+      }
     }
   },
   "sheetImport": {

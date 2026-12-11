@@ -2021,6 +2021,7 @@
     "dictionaryOf": "Słownik biblijny: „{word}”",
     "noEntries": "Słownik nie ma hasła do tych wersetów.",
     "inEnglish": "Na razie hasła są po angielsku.",
+    "translatedByAi": "Hasła przetłumaczone z angielskiego przez sztuczną inteligencję.",
     "dictionarySource": "Easton's Bible Dictionary (1897, domena publiczna), za pośrednictwem Theographic Bible Metadata (CC BY-SA 4.0)",
     "hebrew": "Hebrajski",
     "greek": "Grecki",
@@ -2169,6 +2170,7 @@
       "play": "Odtwórz",
       "pause": "Pauza",
       "creditHint": "Otwórz stronę Trésorsonore",
+      "creditHintBsb": "Otwórz stronę OpenBible.com",
       "progress": "Postęp rozdziału",
       "progressValue": "{position} z {duration}",
       "minutes": "{m} min {s} s",
@@ -2177,7 +2179,7 @@
       "collapse": "Zwiń",
       "more": "Więcej opcji",
       "share": "Udostępnij",
-      "shared": "{reference} · Trésorsonore",
+      "shared": "{reference} · {voice}",
       "choose": "Wybierz księgę i rozdział",
       "source": "LSG · Trésorsonore",
       "sourceVoice": "LSG · Sam głos",
@@ -2185,8 +2187,8 @@
       "variantMain": "Wersja główna",
       "variantVoice": "Sam głos",
       "read": "Czytaj",
-      "voiceChip": "Trésorsonore",
       "voiceInfo": "Głos Trésorsonore czyta Louis Segond 1910.",
+      "voiceInfoBsb": "Barry Hays czyta Berean Standard Bible (BSB).",
       "music": "Muzyka w tle",
       "noMusic": "Bez muzyki",
       "musicLow": "Cicho",
@@ -2212,7 +2214,7 @@
       "offline": "Brak sieci",
       "offlineText": "Tego rozdziału nie ma jeszcze w twoim telefonie.",
       "phoneVoice": "Słuchaj głosem telefonu",
-      "fromStart": "Trésorsonore czyta rozdział od początku.",
+      "fromStart": "{voice} czyta rozdział od początku.",
       "fromChapter": "Słuchaj rozdziału",
       "stopMusic": "Zatrzymaj muzykę",
       "open": "Otwórz odtwarzacz",
@@ -2273,6 +2275,8 @@
       "searchText": "Fragment lub słowa",
       "concordance": "Konkordancja",
       "concordanceText": "Słowo w całej Biblii",
+      "dictionary": "Słownik",
+      "dictionaryText": "Postacie, miejsca i słowa Biblii",
       "meditation": "Rozmyślanie",
       "meditationText": "Dzisiejszy werset do rozmyślania",
       "versions": "Wersje",
@@ -4124,7 +4128,7 @@
       "discipleText": "Twój przyszły uczeń rejestruje się przez ten link: wysyła ci prośbę o opiekę duchową, którą akceptujesz jednym dotknięciem. Po jego pierwszym tygodniu każde z was dostaje miesiąc Premium.",
       "toDisciple": "Prowadzisz kogoś? Wyślij swój link opiekuna duchowego",
       "shareButton": "Udostępnij mój link",
-      "share": "Zapraszam cię do CMFI Connect, aplikacji wspólnoty, w której codziennie zapisujesz swoje chodzenie z Bogiem. Zarejestruj się przez mój link: {link}",
+      "share": "Zapraszam cię do CMFI Connect, aplikacji CMFI, by każdego dnia wzrastać z Bogiem: Biblia do czytania, słuchania i studiowania, pieśni, modlitwa i skupienia, nauczania, gry biblijne, wydarzenia, a nawet twój dzienny raport i twoje finanse. Zarejestruj się przez mój link: {link}",
       "discipleShare": "Zapraszam cię do CMFI Connect, abym mógł towarzyszyć ci w chodzeniu z Bogiem. Zarejestruj się przez ten link i wybierz mnie jako opiekuna duchowego: {link}",
       "invited(plural, param=n)": {
         "one": "{n} zaproszona osoba",
@@ -4405,6 +4409,211 @@
       "few": "{n} serca",
       "many": "{n} serc",
       "other": "{n} serca"
+    },
+    "exodus": {
+      "faith": "Wiara",
+      "supplies": "Zapasy",
+      "unity": "Jedność",
+      "gauge": "{name}: {n} z {total}",
+      "promiseTitle": "Obietnica etapu",
+      "promiseKeep": "Zachowaj ją: będzie ci potrzebna.",
+      "next": "Dalej",
+      "skipStory": "Pomiń opowieść",
+      "trialStart": "Rozpocznij próbę",
+      "trialPassed": "Próba zaliczona!",
+      "trialFair": "Próba za tobą",
+      "trialFailed": "Próba nieudana",
+      "trialSkipped": "Pominęliśmy za ciebie tę próbę.",
+      "falterTitle": "Lud się chwieje",
+      "falterText": "Wyrecytuj obietnicę, aby podnieść lud.",
+      "fallen": {
+        "faith": "Wiara ludu jest na wyczerpaniu.",
+        "supplies": "Zapasy się skończyły.",
+        "unity": "Lud się dzieli."
+      },
+      "invoke": "Wyrecytuj obietnicę",
+      "invokeDone": "Obietnica podnosi lud!",
+      "lostTitle": "Lud stracił ducha",
+      "lostText": "Zacznij etap od początku: obietnica na ciebie czeka.",
+      "retry": "Zacznij etap od nowa",
+      "engraveTitle": "Wyryj obietnicę",
+      "engraveHint": "Dotykaj brakujących słów po kolei.",
+      "engraveFlawless": "Wyryta bez błędu!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} błąd",
+        "few": "{n} błędy",
+        "many": "{n} błędów",
+        "other": "{n} błędu"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} gwiazdka z 3",
+        "few": "{n} gwiazdki z 3",
+        "many": "{n} gwiazdek z 3",
+        "other": "{n} gwiazdki z 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} sekunda",
+        "few": "{n} sekundy",
+        "many": "{n} sekund",
+        "other": "{n} sekundy"
+      },
+      "promises": "Moje obietnice",
+      "promisesEmpty": "Ukończ etap, aby wyryć swoją pierwszą obietnicę.",
+      "bricksHint": "Dotknij ekranu, aby upuścić cegłę tuż nad stosem.",
+      "marchHint": "Dotknij nad sobą lub pod sobą, aby zmienić rząd. Omijaj skały, zbieraj rodziny.",
+      "springsHint": "Dotykaj kanałów, aby je obracać, i doprowadź wodę ze źródeł do palm.",
+      "trials": [
+        "Cegły",
+        "Słup ognia",
+        "Pośród wód",
+        "Dwanaście źródeł"
+      ],
+      "story": [
+        [
+          "W Egipcie faraon uczynił twój lud niewolnikami: cegły, glina i razy.",
+          "Mojżesz i Aaron proszą go, by wypuścił Izraela. Faraon odmawia.",
+          "Co gorsza: odbiera wam słomę, ale żąda tyle samo cegieł co przedtem."
+        ],
+        [
+          "Dziesięć plag spadło na Egipt. Ta noc jest ostatnia.",
+          "Każda rodzina je baranka paschalnego, gotowa do drogi, z laską w ręku.",
+          "Rano faraon ustępuje: Izrael wychodzi z Egiptu."
+        ],
+        [
+          "Faraon żałuje, że wypuścił Izraela: jego rydwany was ścigają.",
+          "Przed wami morze. Za wami wojsko Egiptu.",
+          "Mojżesz wyciąga rękę i przez całą noc wieje wiatr wschodni."
+        ],
+        [
+          "Trzy dni na pustyni Szur, i nigdzie wody.",
+          "W Marze woda jest gorzka: nikt nie może jej pić.",
+          "Lud szemrze przeciw Mojżeszowi: „Co będziemy pić?”"
+        ]
+      ],
+      "questions": [
+        [
+          "Nadzorca krzyczy: brakuje cegieł. Co robisz?",
+          "Twój sąsiad nie wyrobił swojej liczby cegieł. Zostanie pobity."
+        ],
+        [
+          "Mojżesz kazał jeść Paschę w pośpiechu, w stroju do drogi. Twój brat uważa, że to zbędne.",
+          "Po drodze obcy proszą, by mogli iść z Izraelem."
+        ],
+        [
+          "Lud wpada w panikę: „Czy nie było grobów w Egipcie?” A ty?",
+          "Jesteście na drugim brzegu. Wody wróciły i zakryły rydwany."
+        ],
+        [
+          "Pragnienie pali ci gardło. Co robisz?",
+          "W Elim jest dwanaście źródeł i siedemdziesiąt palm. Obóz się tam rozbija."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Wołać do Boga razem ze swoimi",
+            "Zbierać ściernisko po kryjomu",
+            "Oskarżyć Mojżesza i Aarona"
+          ],
+          [
+            "Dać mu część swoich cegieł",
+            "Uznać, że Bóg o was zapomniał",
+            "Przypomnieć mu obietnicę daną Abrahamowi"
+          ]
+        ],
+        [
+          [
+            "Zrobić dokładnie to, co powiedział Bóg",
+            "Najpierw napełnić worki",
+            "Wyśmiać te polecenia"
+          ],
+          [
+            "Przyjąć ich do obozu",
+            "Dać im swój prowiant na drogę",
+            "Pomodlić się za nich i zaprowadzić ich do Mojżesza"
+          ]
+        ],
+        [
+          [
+            "Krzyczeć z nimi przeciw Mojżeszowi",
+            "Milczeć i czekać na Pana",
+            "Uspokoić rodzinę i trzymać ją przy sobie"
+          ],
+          [
+            "Śpiewać z Mojżeszem i Miriam",
+            "Zbierać to, co Egipt zostawił na brzegu",
+            "Już bać się dalszej drogi"
+          ]
+        ],
+        [
+          [
+            "Szemrać razem z innymi",
+            "Wołać do Pana jak Mojżesz",
+            "Zatrzymać bukłak dla siebie"
+          ],
+          [
+            "Najpierw napoić najsłabszych",
+            "Dziękować Panu, który uzdrawia",
+            "Marnować wodę: jest jej dość"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Modlicie się do późnej nocy. Mniej odpoczynku, ale Bóg słyszy.",
+            "Wyrabiasz swoją liczbę, ale każdy myśli już tylko o sobie.",
+            "Jak nadzorcy Izraela obwiniasz Mojżesza. Lud się dzieli."
+          ],
+          [
+            "Opadasz z sił, ale twój sąsiad uniknął razów. Lud trzyma się razem.",
+            "Ogarnia cię zniechęcenie. A jednak Bóg pamięta o swoim przymierzu.",
+            "Podnosicie głowy: Bóg obiecał ziemię waszym ojcom."
+          ]
+        ],
+        [
+          [
+            "Twoja rodzina jest gotowa, z laską w ręku, jak nakazał Bóg.",
+            "Worki są pełne, ale twoje rzeczy stały się ważniejsze niż słowo Boże.",
+            "Twoja kpina sieje zwątpienie w rodzinie."
+          ],
+          [
+            "Mnóstwo ludzi różnego pochodzenia idzie z Izraelem. Obóz rośnie.",
+            "Najadają się do syta, ale droga jest długa, a twoje zapasy topnieją.",
+            "Mojżesz ich przyjmuje. Dzielisz się trochę i twoja wiara rośnie."
+          ]
+        ],
+        [
+          [
+            "Strach bierze górę. Zapominasz o wszystkim, co Bóg już uczynił.",
+            "Zachowujesz spokój, ale niektórzy wokół uważają cię za naiwnego.",
+            "Twoi bliscy tulą się do ciebie. Czekacie razem."
+          ],
+          [
+            "Wznosi się pieśń: „Mocą moją i pieśnią moją jest Pan”.",
+            "Twoje worki się zapełniają, gdy inni wielbią Boga. Wytykają ci to.",
+            "Dopiero co widziałeś, jak morze się rozstąpiło, a już wątpisz."
+          ]
+        ],
+        [
+          [
+            "Szemranie narasta i obóz powstaje przeciw Mojżeszowi.",
+            "Pan wskazuje Mojżeszowi drzewo: wrzucone do wody czyni ją słodką.",
+            "Twój bukłak jest jeszcze pełny, ale twoja ufność zgasła."
+          ],
+          [
+            "Starsi i dzieci piją pierwsi. W obozie znów panuje pokój.",
+            "Wspominasz Jego słowo: „Ja, Pan, jestem lekarzem twoim”.",
+            "Dziś wody nie brakuje, ale bukłaki na drogę są puste."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} gwiazdka",
+        "few": "{n} gwiazdki",
+        "many": "{n} gwiazdek",
+        "other": "{n} gwiazdki"
+      }
     }
   },
   "sheetImport": {

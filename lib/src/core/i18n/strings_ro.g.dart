@@ -1199,6 +1199,7 @@ class _Translations$bibleStudy$ro extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Dicționar biblic: „${word}”';
 	@override String get noEntries => 'Dicționarul nu are niciun articol despre aceste versete.';
 	@override String get inEnglish => 'Deocamdată articolele sunt în engleză.';
+	@override String get translatedByAi => 'Articole traduse din engleză cu inteligență artificială.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domeniu public), prin Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Ebraică';
 	@override String get greek => 'Greacă';
@@ -2720,6 +2721,7 @@ class _Translations$games$ro extends Translations$games$fr {
 		few: '${n} inimi',
 		other: '${n} de inimi',
 	);
+	@override late final _Translations$games$exodus$ro exodus = _Translations$games$exodus$ro._(_root);
 }
 
 // Path: sheetImport
@@ -4267,6 +4269,7 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get play => 'Redă';
 	@override String get pause => 'Pauză';
 	@override String get creditHint => 'Deschide site-ul Trésorsonore';
+	@override String get creditHintBsb => 'Deschide site-ul OpenBible.com';
 	@override String get progress => 'Progresul capitolului';
 	@override String progressValue({required Object position, required Object duration}) => '${position} din ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4275,7 +4278,7 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get collapse => 'Restrânge';
 	@override String get more => 'Mai multe opțiuni';
 	@override String get share => 'Distribuie';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Alege cartea și capitolul';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Doar voce';
@@ -4283,8 +4286,8 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Versiunea principală';
 	@override String get variantVoice => 'Doar voce';
 	@override String get read => 'Citește';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Vocea Trésorsonore citește Biblia Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays citește Berean Standard Bible (BSB).';
 	@override String get music => 'Muzică de fundal';
 	@override String get noMusic => 'Fără muzică';
 	@override String get musicLow => 'Încet';
@@ -4309,7 +4312,7 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get offline => 'Fără rețea';
 	@override String get offlineText => 'Acest capitol nu este încă pe telefonul tău.';
 	@override String get phoneVoice => 'Ascultă cu vocea telefonului';
-	@override String get fromStart => 'Trésorsonore citește capitolul de la început.';
+	@override String fromStart({required Object voice}) => '${voice} citește capitolul de la început.';
 	@override String get fromChapter => 'Ascultă capitolul';
 	@override String get stopMusic => 'Oprește muzica';
 	@override String get open => 'Deschide playerul';
@@ -4361,6 +4364,8 @@ class _Translations$bible$studyHome$ro extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Un pasaj sau cuvinte';
 	@override String get concordance => 'Concordanță';
 	@override String get concordanceText => 'Un cuvânt în toată Biblia';
+	@override String get dictionary => 'Dicționar';
+	@override String get dictionaryText => 'Persoane, locuri și cuvinte din Biblie';
 	@override String get meditation => 'Meditație';
 	@override String get meditationText => 'Versetul de azi, meditat';
 	@override String get versions => 'Versiuni';
@@ -5198,7 +5203,7 @@ class _Translations$invite$screen$ro extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Viitorul tău ucenic se înscrie cu acest link: îți trimite o cerere de ucenicizator, pe care o accepți dintr-o atingere. După prima lui săptămână, o lună de Premium pentru fiecare dintre voi.';
 	@override String get toDisciple => 'Însoțești pe cineva? Trimite-i linkul tău de ucenicizator';
 	@override String get shareButton => 'Împărtășește linkul meu';
-	@override String share({required Object link}) => 'Te invit pe CMFI Connect, aplicația comunității ca să-ți notezi zilnic umblarea cu Dumnezeu. Înscrie-te cu linkul meu: ${link}';
+	@override String share({required Object link}) => 'Te invit pe CMFI Connect, aplicația CMFI ca să crești cu Dumnezeu în fiecare zi: Biblia de citit, ascultat și studiat, cântări, rugăciune și retrageri, învățături, jocuri biblice, evenimente, și chiar raportul tău zilnic și finanțele tale. Înscrie-te cu linkul meu: ${link}';
 	@override String discipleShare({required Object link}) => 'Te invit pe CMFI Connect ca să te însoțesc în umblarea cu Dumnezeu. Înscrie-te cu acest link și alege-mă ca ucenicizator: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
 		one: '${n} persoană invitată',
@@ -5282,6 +5287,210 @@ class _Translations$games$journey$ro extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, etapă de jucat';
 	@override String done({required Object place}) => '${place}, etapă încheiată';
 	@override String kept({required Object n, required Object total}) => '${n} din ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$ro extends Translations$games$exodus$fr {
+	_Translations$games$exodus$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Credință';
+	@override String get supplies => 'Provizii';
+	@override String get unity => 'Unitate';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} din ${total}';
+	@override String get promiseTitle => 'Promisiunea etapei';
+	@override String get promiseKeep => 'Păstreaz-o: vei avea nevoie de ea.';
+	@override String get next => 'Continuă';
+	@override String get skipStory => 'Sari peste poveste';
+	@override String get trialStart => 'Începe încercarea';
+	@override String get trialPassed => 'Încercare reușită!';
+	@override String get trialFair => 'Încercare trecută';
+	@override String get trialFailed => 'Încercare ratată';
+	@override String get trialSkipped => 'Încercarea a fost sărită pentru tine.';
+	@override String get falterTitle => 'Poporul se clatină';
+	@override String get falterText => 'Rostește promisiunea ca să ridici poporul.';
+	@override late final _Translations$games$exodus$fallen$ro fallen = _Translations$games$exodus$fallen$ro._(_root);
+	@override String get invoke => 'Rostește promisiunea';
+	@override String get invokeDone => 'Promisiunea ridică poporul!';
+	@override String get lostTitle => 'Poporul s-a descurajat';
+	@override String get lostText => 'Reia etapa de la început: promisiunea te așteaptă.';
+	@override String get retry => 'Reia etapa';
+	@override String get engraveTitle => 'Gravează promisiunea';
+	@override String get engraveHint => 'Atinge cuvintele care lipsesc, în ordine.';
+	@override String get engraveFlawless => 'Gravată fără greșeală!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} greșeală',
+		few: '${n} greșeli',
+		other: '${n} de greșeli',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} stea din 3',
+		few: '${n} stele din 3',
+		other: '${n} de stele din 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} secundă',
+		few: '${n} secunde',
+		other: '${n} de secunde',
+	);
+	@override String get promises => 'Promisiunile mele';
+	@override String get promisesEmpty => 'Treci o etapă ca să-ți gravezi prima promisiune.';
+	@override String get bricksHint => 'Atinge ecranul ca să lași cărămida exact deasupra stivei.';
+	@override String get marchHint => 'Atinge deasupra sau dedesubtul tău ca să schimbi șirul. Ocolește stâncile, adună familiile.';
+	@override String get springsHint => 'Atinge canalele ca să le rotești și du apa izvoarelor până la finici.';
+	@override List<String> get trials => [
+		'Cărămizile',
+		'Stâlpul de foc',
+		'Printre ape',
+		'Cele douăsprezece izvoare',
+	];
+	@override List<List<String>> get story => [
+		[
+			'În Egipt, Faraon a făcut din poporul tău robi: cărămizi, lut și lovituri.',
+			'Moise și Aaron îi cer să lase pe Israel să plece. Faraon refuză.',
+			'Mai rău: nu le mai dă paie, dar cere tot atâtea cărămizi ca înainte.',
+		],
+		[
+			'Zece urgii au lovit Egiptul. Noaptea aceasta e ultima.',
+			'Fiecare familie mănâncă mielul de Paște, gata de drum, cu toiagul în mână.',
+			'Dimineața, Faraon cedează: Israel iese din Egipt.',
+		],
+		[
+			'Faraon regretă că a lăsat pe Israel să plece: carele lui vă urmăresc.',
+			'Înaintea voastră, marea. În urma voastră, oastea Egiptului.',
+			'Moise își întinde mâna, și un vânt de răsărit suflă toată noaptea.',
+		],
+		[
+			'Trei zile în pustia Șur, fără să găsiți apă.',
+			'La Mara, apa e amară: nimeni nu o poate bea.',
+			'Poporul cârtește împotriva lui Moise: „Ce vom bea?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Vătaful strigă: lipsesc cărămizi. Ce faci?',
+			'Vecinul tău nu și-a terminat numărul de cărămizi. Va fi bătut.',
+		],
+		[
+			'Moise a spus să mâncați Paștele în grabă, îmbrăcați de drum. Fratele tău crede că nu are rost.',
+			'Pe drum, niște străini cer să plece împreună cu Israel.',
+		],
+		[
+			'Poporul intră în panică: „Nu erau oare morminte în Egipt, de ne-ai adus să murim în pustiu?” Dar tu?',
+			'Sunteți pe celălalt mal. Apele s-au întors peste care.',
+		],
+		[
+			'Setea îți arde gâtul. Ce faci?',
+			'La Elim sunt douăsprezece izvoare și șaptezeci de finici. Tabăra se așază.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Să strigi la Dumnezeu cu ai tăi',
+				'Să aduni pe ascuns miriște',
+				'Să dai vina pe Moise și Aaron',
+			],
+			[
+				'Să-i dai o parte din cărămizile tale',
+				'Să-ți spui că Dumnezeu v-a uitat',
+				'Să-i amintești promisiunea făcută lui Avraam',
+			],
+		],
+		[
+			[
+				'Să faci exact ce a spus Dumnezeu',
+				'Să vă umpleți întâi sacii',
+				'Să-ți bați joc de aceste porunci',
+			],
+			[
+				'Să-i primești în tabără',
+				'Să le dai proviziile tale de drum',
+				'Să te rogi pentru ei și să-i duci la Moise',
+			],
+		],
+		[
+			[
+				'Să strigi cu ei împotriva lui Moise',
+				'Să taci și să aștepți pe Domnul',
+				'Să-ți liniștești familia și s-o ții lângă tine',
+			],
+			[
+				'Să cânți cu Moise și Maria',
+				'Să aduni ce a lăsat Egiptul pe țărm',
+				'Să te temi deja de restul drumului',
+			],
+		],
+		[
+			[
+				'Să cârtești cu ceilalți',
+				'Să strigi către Domnul, ca Moise',
+				'Să-ți păstrezi burduful pentru tine',
+			],
+			[
+				'Să dai întâi de băut celor mai slabi',
+				'Să mulțumești Domnului care vindecă',
+				'Să risipești apa: e destulă',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Vă rugați până târziu în noapte. Mai puțină odihnă, dar Dumnezeu aude.',
+				'Îți faci numărul, dar fiecare se gândește doar la sine.',
+				'Ca logofeții lui Israel, te legi de Moise. Poporul se dezbină.',
+			],
+			[
+				'Te istovești, dar vecinul tău scapă. Poporul ține unul cu altul.',
+				'Descurajarea te cuprinde. Totuși, Dumnezeu Își aduce aminte de legământul Său.',
+				'Vă ridicați capul: Dumnezeu a făgăduit o țară părinților voștri.',
+			],
+		],
+		[
+			[
+				'Familia ta e gata, cu toiagul în mână, cum a poruncit Dumnezeu.',
+				'Sacii sunt plini, dar ai pus lucrurile tale înaintea cuvântului lui Dumnezeu.',
+				'Batjocura ta seamănă îndoială în familie.',
+			],
+			[
+				'O mulțime de oameni de tot felul se suie împreună cu Israel. Tabăra crește.',
+				'Mănâncă pe săturate, dar drumul e lung și proviziile tale se topesc.',
+				'Moise îi primește. Împarți puțin, și credința ta crește.',
+			],
+		],
+		[
+			[
+				'Frica pune stăpânire pe tine. Uiți tot ce a făcut deja Dumnezeu.',
+				'Rămâi calm, dar unii din jur te cred naiv.',
+				'Ai tăi se strâng lângă tine. Așteptați împreună.',
+			],
+			[
+				'Cântarea se înalță: „Domnul este tăria mea și pricina laudelor mele.”',
+				'Îți umpli sacii în timp ce ceilalți Îl laudă pe Dumnezeu. Ți se reproșează.',
+				'Abia ai văzut marea despărțindu-se, și deja te îndoiești.',
+			],
+		],
+		[
+			[
+				'Cârtirile cresc și tabăra se ridică împotriva lui Moise.',
+				'Domnul îi arată lui Moise un lemn: aruncat în apă, o face dulce.',
+				'Burduful tău e încă plin, dar încrederea ta s-a închis.',
+			],
+			[
+				'Bătrânii și copiii beau primii. Tabăra își regăsește pacea.',
+				'Îți amintești cuvântul Lui: „Eu sunt Domnul, care te vindecă.”',
+				'Azi nu lipsește apa, dar burdufurile de drum sunt goale.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} stea',
+		few: '${n} stele',
+		other: '${n} de stele',
+	);
 }
 
 // Path: tour.spaces
@@ -5980,6 +6189,18 @@ class _Translations$journey$steps$firstEncouragement$ro extends Translations$jou
 	// Translations
 	@override String get title => 'Încurajator';
 	@override String get text => 'Trimite un cuvânt de încurajare unui ucenic.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ro extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Credința poporului e pe sfârșite.';
+	@override String get supplies => 'Proviziile s-au terminat.';
+	@override String get unity => 'Poporul se dezbină.';
 }
 
 // Path: tour.steps.homeDay
@@ -7944,6 +8165,7 @@ extension on TranslationsRo {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Dicționar biblic: „${word}”',
 			'bibleStudy.noEntries' => 'Dicționarul nu are niciun articol despre aceste versete.',
 			'bibleStudy.inEnglish' => 'Deocamdată articolele sunt în engleză.',
+			'bibleStudy.translatedByAi' => 'Articole traduse din engleză cu inteligență artificială.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domeniu public), prin Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Ebraică',
 			'bibleStudy.greek' => 'Greacă',
@@ -7991,9 +8213,9 @@ extension on TranslationsRo {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Elimini ${version} de pe telefon?',
 			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
 			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
-			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
 			'bible.marks' => 'Versetele mele',
 			'bible.favorites' => 'Salvate',
 			'bible.highlights' => 'Evidențiate',
@@ -8062,6 +8284,7 @@ extension on TranslationsRo {
 			'bible.listen.play' => 'Redă',
 			'bible.listen.pause' => 'Pauză',
 			'bible.listen.creditHint' => 'Deschide site-ul Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Deschide site-ul OpenBible.com',
 			'bible.listen.progress' => 'Progresul capitolului',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} din ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8070,7 +8293,7 @@ extension on TranslationsRo {
 			'bible.listen.collapse' => 'Restrânge',
 			'bible.listen.more' => 'Mai multe opțiuni',
 			'bible.listen.share' => 'Distribuie',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Alege cartea și capitolul',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Doar voce',
@@ -8078,8 +8301,8 @@ extension on TranslationsRo {
 			'bible.listen.variantMain' => 'Versiunea principală',
 			'bible.listen.variantVoice' => 'Doar voce',
 			'bible.listen.read' => 'Citește',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Vocea Trésorsonore citește Biblia Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays citește Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Muzică de fundal',
 			'bible.listen.noMusic' => 'Fără muzică',
 			'bible.listen.musicLow' => 'Încet',
@@ -8100,7 +8323,7 @@ extension on TranslationsRo {
 			'bible.listen.offline' => 'Fără rețea',
 			'bible.listen.offlineText' => 'Acest capitol nu este încă pe telefonul tău.',
 			'bible.listen.phoneVoice' => 'Ascultă cu vocea telefonului',
-			'bible.listen.fromStart' => 'Trésorsonore citește capitolul de la început.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} citește capitolul de la început.',
 			'bible.listen.fromChapter' => 'Ascultă capitolul',
 			'bible.listen.stopMusic' => 'Oprește muzica',
 			'bible.listen.open' => 'Deschide playerul',
@@ -8157,6 +8380,8 @@ extension on TranslationsRo {
 			'bible.studyHome.searchText' => 'Un pasaj sau cuvinte',
 			'bible.studyHome.concordance' => 'Concordanță',
 			'bible.studyHome.concordanceText' => 'Un cuvânt în toată Biblia',
+			'bible.studyHome.dictionary' => 'Dicționar',
+			'bible.studyHome.dictionaryText' => 'Persoane, locuri și cuvinte din Biblie',
 			'bible.studyHome.meditation' => 'Meditație',
 			'bible.studyHome.meditationText' => 'Versetul de azi, meditat',
 			'bible.studyHome.versions' => 'Versiuni',
@@ -8502,12 +8727,12 @@ extension on TranslationsRo {
 			'biblePlan.order' => 'Ordine',
 			'biblePlan.orders.canonical' => 'Carte după carte',
 			'biblePlan.orders.parallel' => 'VT + NT în fiecare zi',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Memento zilnic',
 			'biblePlan.reminderAt' => 'Ora mementoului',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capitole în ${days} zile, aproximativ ${perDay} pe zi',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} capitol', few: '${n} capitole', other: '${n} de capitole', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'în ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'aproximativ ${perDay} pe zi',
 			'biblePlan.customDays' => 'Număr de zile',
@@ -9016,12 +9241,12 @@ extension on TranslationsRo {
 			'finances.categories.other' => 'Altele',
 			'finances.plan.title' => 'Planul meu pentru lună',
 			'finances.plan.noIncome' => 'Notează-ți veniturile: planul tău se completează singur.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'De dat: ${amount}',
 			'finances.plan.given' => 'Dat',
 			'finances.plan.carried' => ({required Object amount}) => 'din care ${amount} reportați',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'De pus deoparte: ${amount}',
 			'finances.plan.saved' => 'Pus deoparte',
 			'finances.plan.choosePercent' => 'Alege un procent',
@@ -9392,7 +9617,7 @@ extension on TranslationsRo {
 			'invite.screen.discipleText' => 'Viitorul tău ucenic se înscrie cu acest link: îți trimite o cerere de ucenicizator, pe care o accepți dintr-o atingere. După prima lui săptămână, o lună de Premium pentru fiecare dintre voi.',
 			'invite.screen.toDisciple' => 'Însoțești pe cineva? Trimite-i linkul tău de ucenicizator',
 			'invite.screen.shareButton' => 'Împărtășește linkul meu',
-			'invite.screen.share' => ({required Object link}) => 'Te invit pe CMFI Connect, aplicația comunității ca să-ți notezi zilnic umblarea cu Dumnezeu. Înscrie-te cu linkul meu: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Te invit pe CMFI Connect, aplicația CMFI ca să crești cu Dumnezeu în fiecare zi: Biblia de citit, ascultat și studiat, cântări, rugăciune și retrageri, învățături, jocuri biblice, evenimente, și chiar raportul tău zilnic și finanțele tale. Înscrie-te cu linkul meu: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Te invit pe CMFI Connect ca să te însoțesc în umblarea cu Dumnezeu. Înscrie-te cu acest link și alege-mă ca ucenicizator: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} persoană invitată', few: '${n} persoane invitate', other: '${n} de persoane invitate', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} și-a făcut prima săptămână', few: '${n} și-au făcut prima săptămână', other: '${n} și-au făcut prima săptămână', ), 
@@ -9530,12 +9755,12 @@ extension on TranslationsRo {
 			'games.matchHint' => 'Atinge un element din stânga, apoi pe cel care i se potrivește din dreapta.',
 			'games.offlineTitle' => 'Joacă offline',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Descarcă lecția acestui curs', few: 'Descarcă cele ${n} lecții ale acestui curs', other: 'Descarcă cele ${n} de lecții ale acestui curs', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineKept' => 'Curs păstrat pe telefonul tău',
 			'games.offlineLoading' => 'Se descarcă…',
 			'games.offlineUpdate' => 'Actualizează',
 			'games.offlineRemove' => 'Elimină de pe telefon',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'Curs păstrat: poți juca fără rețea.',
 			'games.offlineBanner' => 'Offline: lecțiile tale vor fi trimise de îndată ce revine rețeaua.',
 			'games.flightShort' => 'Bonus',
@@ -9590,6 +9815,113 @@ extension on TranslationsRo {
 			'games.journey.done' => ({required Object place}) => '${place}, etapă încheiată',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} din ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} inimă', few: '${n} inimi', other: '${n} de inimi', ), 
+			'games.exodus.faith' => 'Credință',
+			'games.exodus.supplies' => 'Provizii',
+			'games.exodus.unity' => 'Unitate',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} din ${total}',
+			'games.exodus.promiseTitle' => 'Promisiunea etapei',
+			'games.exodus.promiseKeep' => 'Păstreaz-o: vei avea nevoie de ea.',
+			'games.exodus.next' => 'Continuă',
+			'games.exodus.skipStory' => 'Sari peste poveste',
+			'games.exodus.trialStart' => 'Începe încercarea',
+			'games.exodus.trialPassed' => 'Încercare reușită!',
+			'games.exodus.trialFair' => 'Încercare trecută',
+			'games.exodus.trialFailed' => 'Încercare ratată',
+			'games.exodus.trialSkipped' => 'Încercarea a fost sărită pentru tine.',
+			'games.exodus.falterTitle' => 'Poporul se clatină',
+			'games.exodus.falterText' => 'Rostește promisiunea ca să ridici poporul.',
+			'games.exodus.fallen.faith' => 'Credința poporului e pe sfârșite.',
+			'games.exodus.fallen.supplies' => 'Proviziile s-au terminat.',
+			'games.exodus.fallen.unity' => 'Poporul se dezbină.',
+			'games.exodus.invoke' => 'Rostește promisiunea',
+			'games.exodus.invokeDone' => 'Promisiunea ridică poporul!',
+			'games.exodus.lostTitle' => 'Poporul s-a descurajat',
+			'games.exodus.lostText' => 'Reia etapa de la început: promisiunea te așteaptă.',
+			'games.exodus.retry' => 'Reia etapa',
+			'games.exodus.engraveTitle' => 'Gravează promisiunea',
+			'games.exodus.engraveHint' => 'Atinge cuvintele care lipsesc, în ordine.',
+			'games.exodus.engraveFlawless' => 'Gravată fără greșeală!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} greșeală', few: '${n} greșeli', other: '${n} de greșeli', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} stea din 3', few: '${n} stele din 3', other: '${n} de stele din 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} secundă', few: '${n} secunde', other: '${n} de secunde', ), 
+			'games.exodus.promises' => 'Promisiunile mele',
+			'games.exodus.promisesEmpty' => 'Treci o etapă ca să-ți gravezi prima promisiune.',
+			'games.exodus.bricksHint' => 'Atinge ecranul ca să lași cărămida exact deasupra stivei.',
+			'games.exodus.marchHint' => 'Atinge deasupra sau dedesubtul tău ca să schimbi șirul. Ocolește stâncile, adună familiile.',
+			'games.exodus.springsHint' => 'Atinge canalele ca să le rotești și du apa izvoarelor până la finici.',
+			'games.exodus.trials.0' => 'Cărămizile',
+			'games.exodus.trials.1' => 'Stâlpul de foc',
+			'games.exodus.trials.2' => 'Printre ape',
+			'games.exodus.trials.3' => 'Cele douăsprezece izvoare',
+			'games.exodus.story.0.0' => 'În Egipt, Faraon a făcut din poporul tău robi: cărămizi, lut și lovituri.',
+			'games.exodus.story.0.1' => 'Moise și Aaron îi cer să lase pe Israel să plece. Faraon refuză.',
+			'games.exodus.story.0.2' => 'Mai rău: nu le mai dă paie, dar cere tot atâtea cărămizi ca înainte.',
+			'games.exodus.story.1.0' => 'Zece urgii au lovit Egiptul. Noaptea aceasta e ultima.',
+			'games.exodus.story.1.1' => 'Fiecare familie mănâncă mielul de Paște, gata de drum, cu toiagul în mână.',
+			'games.exodus.story.1.2' => 'Dimineața, Faraon cedează: Israel iese din Egipt.',
+			'games.exodus.story.2.0' => 'Faraon regretă că a lăsat pe Israel să plece: carele lui vă urmăresc.',
+			'games.exodus.story.2.1' => 'Înaintea voastră, marea. În urma voastră, oastea Egiptului.',
+			'games.exodus.story.2.2' => 'Moise își întinde mâna, și un vânt de răsărit suflă toată noaptea.',
+			'games.exodus.story.3.0' => 'Trei zile în pustia Șur, fără să găsiți apă.',
+			'games.exodus.story.3.1' => 'La Mara, apa e amară: nimeni nu o poate bea.',
+			'games.exodus.story.3.2' => 'Poporul cârtește împotriva lui Moise: „Ce vom bea?”',
+			'games.exodus.questions.0.0' => 'Vătaful strigă: lipsesc cărămizi. Ce faci?',
+			'games.exodus.questions.0.1' => 'Vecinul tău nu și-a terminat numărul de cărămizi. Va fi bătut.',
+			'games.exodus.questions.1.0' => 'Moise a spus să mâncați Paștele în grabă, îmbrăcați de drum. Fratele tău crede că nu are rost.',
+			'games.exodus.questions.1.1' => 'Pe drum, niște străini cer să plece împreună cu Israel.',
+			'games.exodus.questions.2.0' => 'Poporul intră în panică: „Nu erau oare morminte în Egipt, de ne-ai adus să murim în pustiu?” Dar tu?',
+			'games.exodus.questions.2.1' => 'Sunteți pe celălalt mal. Apele s-au întors peste care.',
+			'games.exodus.questions.3.0' => 'Setea îți arde gâtul. Ce faci?',
+			'games.exodus.questions.3.1' => 'La Elim sunt douăsprezece izvoare și șaptezeci de finici. Tabăra se așază.',
+			'games.exodus.choices.0.0.0' => 'Să strigi la Dumnezeu cu ai tăi',
+			'games.exodus.choices.0.0.1' => 'Să aduni pe ascuns miriște',
+			'games.exodus.choices.0.0.2' => 'Să dai vina pe Moise și Aaron',
+			'games.exodus.choices.0.1.0' => 'Să-i dai o parte din cărămizile tale',
+			'games.exodus.choices.0.1.1' => 'Să-ți spui că Dumnezeu v-a uitat',
+			'games.exodus.choices.0.1.2' => 'Să-i amintești promisiunea făcută lui Avraam',
+			'games.exodus.choices.1.0.0' => 'Să faci exact ce a spus Dumnezeu',
+			'games.exodus.choices.1.0.1' => 'Să vă umpleți întâi sacii',
+			'games.exodus.choices.1.0.2' => 'Să-ți bați joc de aceste porunci',
+			'games.exodus.choices.1.1.0' => 'Să-i primești în tabără',
+			'games.exodus.choices.1.1.1' => 'Să le dai proviziile tale de drum',
+			'games.exodus.choices.1.1.2' => 'Să te rogi pentru ei și să-i duci la Moise',
+			'games.exodus.choices.2.0.0' => 'Să strigi cu ei împotriva lui Moise',
+			'games.exodus.choices.2.0.1' => 'Să taci și să aștepți pe Domnul',
+			'games.exodus.choices.2.0.2' => 'Să-ți liniștești familia și s-o ții lângă tine',
+			'games.exodus.choices.2.1.0' => 'Să cânți cu Moise și Maria',
+			'games.exodus.choices.2.1.1' => 'Să aduni ce a lăsat Egiptul pe țărm',
+			'games.exodus.choices.2.1.2' => 'Să te temi deja de restul drumului',
+			'games.exodus.choices.3.0.0' => 'Să cârtești cu ceilalți',
+			'games.exodus.choices.3.0.1' => 'Să strigi către Domnul, ca Moise',
+			'games.exodus.choices.3.0.2' => 'Să-ți păstrezi burduful pentru tine',
+			'games.exodus.choices.3.1.0' => 'Să dai întâi de băut celor mai slabi',
+			'games.exodus.choices.3.1.1' => 'Să mulțumești Domnului care vindecă',
+			'games.exodus.choices.3.1.2' => 'Să risipești apa: e destulă',
+			'games.exodus.outcomes.0.0.0' => 'Vă rugați până târziu în noapte. Mai puțină odihnă, dar Dumnezeu aude.',
+			'games.exodus.outcomes.0.0.1' => 'Îți faci numărul, dar fiecare se gândește doar la sine.',
+			'games.exodus.outcomes.0.0.2' => 'Ca logofeții lui Israel, te legi de Moise. Poporul se dezbină.',
+			'games.exodus.outcomes.0.1.0' => 'Te istovești, dar vecinul tău scapă. Poporul ține unul cu altul.',
+			'games.exodus.outcomes.0.1.1' => 'Descurajarea te cuprinde. Totuși, Dumnezeu Își aduce aminte de legământul Său.',
+			'games.exodus.outcomes.0.1.2' => 'Vă ridicați capul: Dumnezeu a făgăduit o țară părinților voștri.',
+			'games.exodus.outcomes.1.0.0' => 'Familia ta e gata, cu toiagul în mână, cum a poruncit Dumnezeu.',
+			'games.exodus.outcomes.1.0.1' => 'Sacii sunt plini, dar ai pus lucrurile tale înaintea cuvântului lui Dumnezeu.',
+			'games.exodus.outcomes.1.0.2' => 'Batjocura ta seamănă îndoială în familie.',
+			'games.exodus.outcomes.1.1.0' => 'O mulțime de oameni de tot felul se suie împreună cu Israel. Tabăra crește.',
+			'games.exodus.outcomes.1.1.1' => 'Mănâncă pe săturate, dar drumul e lung și proviziile tale se topesc.',
+			'games.exodus.outcomes.1.1.2' => 'Moise îi primește. Împarți puțin, și credința ta crește.',
+			'games.exodus.outcomes.2.0.0' => 'Frica pune stăpânire pe tine. Uiți tot ce a făcut deja Dumnezeu.',
+			'games.exodus.outcomes.2.0.1' => 'Rămâi calm, dar unii din jur te cred naiv.',
+			'games.exodus.outcomes.2.0.2' => 'Ai tăi se strâng lângă tine. Așteptați împreună.',
+			'games.exodus.outcomes.2.1.0' => 'Cântarea se înalță: „Domnul este tăria mea și pricina laudelor mele.”',
+			'games.exodus.outcomes.2.1.1' => 'Îți umpli sacii în timp ce ceilalți Îl laudă pe Dumnezeu. Ți se reproșează.',
+			'games.exodus.outcomes.2.1.2' => 'Abia ai văzut marea despărțindu-se, și deja te îndoiești.',
+			'games.exodus.outcomes.3.0.0' => 'Cârtirile cresc și tabăra se ridică împotriva lui Moise.',
+			'games.exodus.outcomes.3.0.1' => 'Domnul îi arată lui Moise un lemn: aruncat în apă, o face dulce.',
+			'games.exodus.outcomes.3.0.2' => 'Burduful tău e încă plin, dar încrederea ta s-a închis.',
+			'games.exodus.outcomes.3.1.0' => 'Bătrânii și copiii beau primii. Tabăra își regăsește pacea.',
+			'games.exodus.outcomes.3.1.1' => 'Îți amintești cuvântul Lui: „Eu sunt Domnul, care te vindecă.”',
+			'games.exodus.outcomes.3.1.2' => 'Azi nu lipsește apa, dar burdufurile de drum sunt goale.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} stea', few: '${n} stele', other: '${n} de stele', ), 
 			'sheetImport.title' => 'Importă din Excel',
 			'sheetImport.intro' => 'Completează dintr-odată zilele tale trecute: un fișier Excel, un rând pe zi. O zi care are deja un raport nu este niciodată înlocuită.',
 			'sheetImport.dateColumn' => 'Data',

@@ -1173,6 +1173,7 @@ class _Translations$bibleStudy$en extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Bible dictionary: “${word}”';
 	@override String get noEntries => 'The dictionary has no article on these verses.';
 	@override String get inEnglish => 'The articles are in English for now.';
+	@override String get translatedByAi => 'Articles translated from English by artificial intelligence.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebrew';
 	@override String get greek => 'Greek';
@@ -2612,6 +2613,7 @@ class _Translations$games$en extends Translations$games$fr {
 		one: '${n} heart',
 		other: '${n} hearts',
 	);
+	@override late final _Translations$games$exodus$en exodus = _Translations$games$exodus$en._(_root);
 }
 
 // Path: sheetImport
@@ -4128,6 +4130,7 @@ class _Translations$bible$listen$en extends Translations$bible$listen$fr {
 	@override String get play => 'Play';
 	@override String get pause => 'Pause';
 	@override String get creditHint => 'Open the Trésorsonore website';
+	@override String get creditHintBsb => 'Open the OpenBible.com website';
 	@override String get progress => 'Chapter progress';
 	@override String progressValue({required Object position, required Object duration}) => '${position} of ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4136,7 +4139,7 @@ class _Translations$bible$listen$en extends Translations$bible$listen$fr {
 	@override String get collapse => 'Collapse';
 	@override String get more => 'More options';
 	@override String get share => 'Share';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Choose the book and chapter';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Voice only';
@@ -4144,8 +4147,8 @@ class _Translations$bible$listen$en extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Main version';
 	@override String get variantVoice => 'Voice only';
 	@override String get read => 'Read';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'The Trésorsonore voice reads the Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays reads the Berean Standard Bible (BSB).';
 	@override String get music => 'Background music';
 	@override String get noMusic => 'No music';
 	@override String get musicLow => 'Low';
@@ -4169,7 +4172,7 @@ class _Translations$bible$listen$en extends Translations$bible$listen$fr {
 	@override String get offline => 'No network';
 	@override String get offlineText => 'This chapter is not on your phone yet.';
 	@override String get phoneVoice => 'Listen with the phone\'s voice';
-	@override String get fromStart => 'Trésorsonore reads the chapter from the start.';
+	@override String fromStart({required Object voice}) => '${voice} reads the chapter from the start.';
 	@override String get fromChapter => 'Listen to the chapter';
 	@override String get stopMusic => 'Stop the music';
 	@override String get open => 'Open the player';
@@ -4221,6 +4224,8 @@ class _Translations$bible$studyHome$en extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'A passage or words';
 	@override String get concordance => 'Concordance';
 	@override String get concordanceText => 'A word across the whole Bible';
+	@override String get dictionary => 'Dictionary';
+	@override String get dictionaryText => 'People, places and words of the Bible';
 	@override String get meditation => 'Meditation';
 	@override String get meditationText => 'Today\'s verse, meditated';
 	@override String get versions => 'Versions';
@@ -5037,7 +5042,7 @@ class _Translations$invite$screen$en extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.';
 	@override String get toDisciple => 'Walking with someone? Send your disciple maker link';
 	@override String get shareButton => 'Share my link';
-	@override String share({required Object link}) => 'I invite you to CMFI Connect, the community\'s app to note your walk with God every day. Sign up with my link: ${link}';
+	@override String share({required Object link}) => 'I invite you to CMFI Connect, the CMFI app to grow with God every day: the Bible to read, listen to and study, hymns, prayer and retreats, teachings, Bible games, events, and even your daily report and your finances. Sign up with my link: ${link}';
 	@override String discipleShare({required Object link}) => 'I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '${n} person invited',
@@ -5118,6 +5123,206 @@ class _Translations$games$journey$en extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, stage to play';
 	@override String done({required Object place}) => '${place}, stage cleared';
 	@override String kept({required Object n, required Object total}) => '${n} of ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$en extends Translations$games$exodus$fr {
+	_Translations$games$exodus$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Faith';
+	@override String get supplies => 'Food';
+	@override String get unity => 'Unity';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} of ${total}';
+	@override String get promiseTitle => 'This stage’s promise';
+	@override String get promiseKeep => 'Keep it: you’ll need it.';
+	@override String get next => 'Continue';
+	@override String get skipStory => 'Skip the story';
+	@override String get trialStart => 'Start the trial';
+	@override String get trialPassed => 'Trial won!';
+	@override String get trialFair => 'Trial passed';
+	@override String get trialFailed => 'Trial failed';
+	@override String get trialSkipped => 'The trial was skipped for you.';
+	@override String get falterTitle => 'The people falter';
+	@override String get falterText => 'Recite the promise to lift the people up.';
+	@override late final _Translations$games$exodus$fallen$en fallen = _Translations$games$exodus$fallen$en._(_root);
+	@override String get invoke => 'Recite the promise';
+	@override String get invokeDone => 'The promise lifts the people up!';
+	@override String get lostTitle => 'The people lost heart';
+	@override String get lostText => 'Start the stage over: the promise is waiting for you.';
+	@override String get retry => 'Restart the stage';
+	@override String get engraveTitle => 'Engrave the promise';
+	@override String get engraveHint => 'Tap the missing words, in order.';
+	@override String get engraveFlawless => 'Engraved without a mistake!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} mistake',
+		other: '${n} mistakes',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} star out of 3',
+		other: '${n} stars out of 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} second',
+		other: '${n} seconds',
+	);
+	@override String get promises => 'My promises';
+	@override String get promisesEmpty => 'Clear a stage to engrave your first promise.';
+	@override String get bricksHint => 'Tap the screen to drop the brick right above the stack.';
+	@override String get marchHint => 'Tap above or below you to change lanes. Avoid the rocks, gather the families.';
+	@override String get springsHint => 'Tap the channels to turn them and bring the water from the springs to the palm trees.';
+	@override List<String> get trials => [
+		'The bricks',
+		'The pillar of fire',
+		'Between the waters',
+		'The twelve springs',
+	];
+	@override List<List<String>> get story => [
+		[
+			'In Egypt, Pharaoh has made your people slaves: bricks, mortar and beatings.',
+			'Moses and Aaron ask him to let Israel go. Pharaoh refuses.',
+			'Worse: he takes away the straw, yet demands as many bricks as before.',
+		],
+		[
+			'Ten plagues have struck Egypt. Tonight is the last.',
+			'Each family eats the Passover lamb, ready to leave, staff in hand.',
+			'In the morning, Pharaoh gives in: Israel leaves Egypt.',
+		],
+		[
+			'Pharaoh regrets letting Israel go: his chariots are chasing you.',
+			'Ahead of you, the sea. Behind you, Egypt’s army.',
+			'Moses stretches out his hand, and an east wind blows all night.',
+		],
+		[
+			'Three days in the wilderness of Shur, and no water to be found.',
+			'At Marah, the water is bitter: no one can drink it.',
+			'The people grumble against Moses: “What are we to drink?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'The taskmaster shouts: bricks are missing. What do you do?',
+			'Your neighbor hasn’t made his count of bricks. He’s going to be beaten.',
+		],
+		[
+			'Moses said to eat the Passover in haste, dressed to leave. Your brother thinks it’s pointless.',
+			'On the road, foreigners ask to leave with Israel.',
+		],
+		[
+			'The people panic: “Was it because there were no graves in Egypt that you brought us into the wilderness to die?” And you?',
+			'You’re on the other shore. The waters have come back over the chariots.',
+		],
+		[
+			'Thirst burns your throat. What do you do?',
+			'At Elim, there are twelve springs and seventy palm trees. The camp settles in.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Cry out to God with your family',
+				'Gather stubble in secret',
+				'Blame Moses and Aaron',
+			],
+			[
+				'Give him some of your bricks',
+				'Tell yourself God has forgotten you',
+				'Remind him of the promise made to Abraham',
+			],
+		],
+		[
+			[
+				'Do exactly what God said',
+				'Fill your bags first',
+				'Mock these instructions',
+			],
+			[
+				'Welcome them into the camp',
+				'Give them your food for the road',
+				'Pray for them and lead them to Moses',
+			],
+		],
+		[
+			[
+				'Cry out with them against Moses',
+				'Keep quiet and wait for the LORD',
+				'Calm your family and keep them close',
+			],
+			[
+				'Sing with Moses and Miriam',
+				'Pick up what Egypt left on the shore',
+				'Already fear the rest of the journey',
+			],
+		],
+		[
+			[
+				'Grumble with the others',
+				'Cry out to the LORD, like Moses',
+				'Keep your waterskin to yourself',
+			],
+			[
+				'Let the weakest drink first',
+				'Thank the LORD who heals',
+				'Waste the water: there’s plenty',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'You pray late into the night. Less rest, but God hears.',
+				'You make your count, but everyone thinks only of themselves now.',
+				'Like the leaders of Israel, you turn on Moses. The people are divided.',
+			],
+			[
+				'You wear yourself out, but your neighbor is spared. The people stick together.',
+				'Discouragement creeps in. Yet God remembers his covenant.',
+				'You lift your heads: God promised your fathers a land.',
+			],
+		],
+		[
+			[
+				'Your family is ready, staff in hand, as God commanded.',
+				'The bags are full, but your things came before God’s word.',
+				'Your mockery sows doubt in the family.',
+			],
+			[
+				'A mixed crowd goes up with Israel. The camp grows.',
+				'They eat their fill, but the road is long and your supplies are melting away.',
+				'Moses receives them. You share a little, and your faith grows.',
+			],
+		],
+		[
+			[
+				'Fear takes over. You forget everything God has already done.',
+				'You stay calm, but some around you think you’re naive.',
+				'Your family huddles close to you. You wait together.',
+			],
+			[
+				'The song rises: “The LORD is my strength and my song.”',
+				'Your bags fill up while the others praise God. People hold it against you.',
+				'You just saw the sea open, and already you doubt.',
+			],
+		],
+		[
+			[
+				'The grumbling swells and the camp rises up against Moses.',
+				'The LORD shows Moses a piece of wood: thrown into the water, it makes it sweet.',
+				'Your waterskin is still full, but your trust has closed up.',
+			],
+			[
+				'The elders and the children drink first. Peace returns to the camp.',
+				'You remember his word: “I am the LORD who heals you.”',
+				'There’s no lack of water today, but the waterskins for the road are empty.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} star',
+		other: '${n} stars',
+	);
 }
 
 // Path: tour.spaces
@@ -5810,6 +6015,18 @@ class _Translations$journey$steps$firstEncouragement$en extends Translations$jou
 	// Translations
 	@override String get title => 'Encourager';
 	@override String get text => 'Send a word of encouragement to a disciple.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$en extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'The people\'s faith has run out.';
+	@override String get supplies => 'The supplies have run out.';
+	@override String get unity => 'The people are falling apart.';
 }
 
 // Path: tour.steps.homeDay
@@ -7774,6 +7991,7 @@ extension on TranslationsEn {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bible dictionary: “${word}”',
 			'bibleStudy.noEntries' => 'The dictionary has no article on these verses.',
 			'bibleStudy.inEnglish' => 'The articles are in English for now.',
+			'bibleStudy.translatedByAi' => 'Articles translated from English by artificial intelligence.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebrew',
 			'bibleStudy.greek' => 'Greek',
@@ -7821,9 +8039,9 @@ extension on TranslationsEn {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Remove ${version} from your phone?',
 			'bible.removeDownloadText' => 'The chapters you have already read stay available offline.',
 			'bible.offline' => 'This chapter is not on your phone yet. Get back online, or download this Bible to read it without network.',
-			'bible.notInVersion' => 'This passage is not in this version.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'This passage is not in this version.',
 			'bible.marks' => 'My verses',
 			'bible.favorites' => 'Saved',
 			'bible.highlights' => 'Highlighted',
@@ -7892,6 +8110,7 @@ extension on TranslationsEn {
 			'bible.listen.play' => 'Play',
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Open the Trésorsonore website',
+			'bible.listen.creditHintBsb' => 'Open the OpenBible.com website',
 			'bible.listen.progress' => 'Chapter progress',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} of ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7900,7 +8119,7 @@ extension on TranslationsEn {
 			'bible.listen.collapse' => 'Collapse',
 			'bible.listen.more' => 'More options',
 			'bible.listen.share' => 'Share',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Choose the book and chapter',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Voice only',
@@ -7908,8 +8127,8 @@ extension on TranslationsEn {
 			'bible.listen.variantMain' => 'Main version',
 			'bible.listen.variantVoice' => 'Voice only',
 			'bible.listen.read' => 'Read',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'The Trésorsonore voice reads the Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays reads the Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Background music',
 			'bible.listen.noMusic' => 'No music',
 			'bible.listen.musicLow' => 'Low',
@@ -7930,7 +8149,7 @@ extension on TranslationsEn {
 			'bible.listen.offline' => 'No network',
 			'bible.listen.offlineText' => 'This chapter is not on your phone yet.',
 			'bible.listen.phoneVoice' => 'Listen with the phone\'s voice',
-			'bible.listen.fromStart' => 'Trésorsonore reads the chapter from the start.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} reads the chapter from the start.',
 			'bible.listen.fromChapter' => 'Listen to the chapter',
 			'bible.listen.stopMusic' => 'Stop the music',
 			'bible.listen.open' => 'Open the player',
@@ -7987,6 +8206,8 @@ extension on TranslationsEn {
 			'bible.studyHome.searchText' => 'A passage or words',
 			'bible.studyHome.concordance' => 'Concordance',
 			'bible.studyHome.concordanceText' => 'A word across the whole Bible',
+			'bible.studyHome.dictionary' => 'Dictionary',
+			'bible.studyHome.dictionaryText' => 'People, places and words of the Bible',
 			'bible.studyHome.meditation' => 'Meditation',
 			'bible.studyHome.meditationText' => 'Today\'s verse, meditated',
 			'bible.studyHome.versions' => 'Versions',
@@ -8332,12 +8553,12 @@ extension on TranslationsEn {
 			'biblePlan.order' => 'Order',
 			'biblePlan.orders.canonical' => 'Book by book',
 			'biblePlan.orders.parallel' => 'OT + NT each day',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Daily reminder',
 			'biblePlan.reminderAt' => 'Reminder time',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapters in ${days} days, about ${perDay} a day',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} chapter', other: '${n} chapters', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'in ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'about ${perDay} a day',
 			'biblePlan.customDays' => 'Number of days',
@@ -8846,12 +9067,12 @@ extension on TranslationsEn {
 			'finances.categories.other' => 'Other',
 			'finances.plan.title' => 'My plan for the month',
 			'finances.plan.noIncome' => 'Note your income: your plan fills in by itself.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'fixed',
 			'finances.plan.toGive' => ({required Object amount}) => 'To give: ${amount}',
 			'finances.plan.given' => 'Given',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} of it carried over',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'To set aside: ${amount}',
 			'finances.plan.saved' => 'Set aside',
 			'finances.plan.choosePercent' => 'Choose a percentage',
@@ -9220,7 +9441,7 @@ extension on TranslationsEn {
 			'invite.screen.discipleText' => 'Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.',
 			'invite.screen.toDisciple' => 'Walking with someone? Send your disciple maker link',
 			'invite.screen.shareButton' => 'Share my link',
-			'invite.screen.share' => ({required Object link}) => 'I invite you to CMFI Connect, the community\'s app to note your walk with God every day. Sign up with my link: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'I invite you to CMFI Connect, the CMFI app to grow with God every day: the Bible to read, listen to and study, hymns, prayer and retreats, teachings, Bible games, events, and even your daily report and your finances. Sign up with my link: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} person invited', other: '${n} people invited', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} made their first week', other: '${n} made their first week', ), 
@@ -9360,12 +9581,12 @@ extension on TranslationsEn {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Download the lesson of this course', other: 'Download the ${n} lessons of this course', ), 
 			'games.offlineKept' => 'Course kept on your phone',
 			'games.offlineLoading' => 'Downloading…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => 'Update',
 			'games.offlineRemove' => 'Remove from the phone',
 			'games.offlineDone' => 'Course kept: you can play without network.',
 			'games.offlineBanner' => 'Offline: your lessons will be sent as soon as the network is back.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Kept',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} lesson', other: '${n} lessons', ), 
@@ -9418,6 +9639,113 @@ extension on TranslationsEn {
 			'games.journey.done' => ({required Object place}) => '${place}, stage cleared',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} of ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} heart', other: '${n} hearts', ), 
+			'games.exodus.faith' => 'Faith',
+			'games.exodus.supplies' => 'Food',
+			'games.exodus.unity' => 'Unity',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} of ${total}',
+			'games.exodus.promiseTitle' => 'This stage’s promise',
+			'games.exodus.promiseKeep' => 'Keep it: you’ll need it.',
+			'games.exodus.next' => 'Continue',
+			'games.exodus.skipStory' => 'Skip the story',
+			'games.exodus.trialStart' => 'Start the trial',
+			'games.exodus.trialPassed' => 'Trial won!',
+			'games.exodus.trialFair' => 'Trial passed',
+			'games.exodus.trialFailed' => 'Trial failed',
+			'games.exodus.trialSkipped' => 'The trial was skipped for you.',
+			'games.exodus.falterTitle' => 'The people falter',
+			'games.exodus.falterText' => 'Recite the promise to lift the people up.',
+			'games.exodus.fallen.faith' => 'The people\'s faith has run out.',
+			'games.exodus.fallen.supplies' => 'The supplies have run out.',
+			'games.exodus.fallen.unity' => 'The people are falling apart.',
+			'games.exodus.invoke' => 'Recite the promise',
+			'games.exodus.invokeDone' => 'The promise lifts the people up!',
+			'games.exodus.lostTitle' => 'The people lost heart',
+			'games.exodus.lostText' => 'Start the stage over: the promise is waiting for you.',
+			'games.exodus.retry' => 'Restart the stage',
+			'games.exodus.engraveTitle' => 'Engrave the promise',
+			'games.exodus.engraveHint' => 'Tap the missing words, in order.',
+			'games.exodus.engraveFlawless' => 'Engraved without a mistake!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} mistake', other: '${n} mistakes', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} star out of 3', other: '${n} stars out of 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} second', other: '${n} seconds', ), 
+			'games.exodus.promises' => 'My promises',
+			'games.exodus.promisesEmpty' => 'Clear a stage to engrave your first promise.',
+			'games.exodus.bricksHint' => 'Tap the screen to drop the brick right above the stack.',
+			'games.exodus.marchHint' => 'Tap above or below you to change lanes. Avoid the rocks, gather the families.',
+			'games.exodus.springsHint' => 'Tap the channels to turn them and bring the water from the springs to the palm trees.',
+			'games.exodus.trials.0' => 'The bricks',
+			'games.exodus.trials.1' => 'The pillar of fire',
+			'games.exodus.trials.2' => 'Between the waters',
+			'games.exodus.trials.3' => 'The twelve springs',
+			'games.exodus.story.0.0' => 'In Egypt, Pharaoh has made your people slaves: bricks, mortar and beatings.',
+			'games.exodus.story.0.1' => 'Moses and Aaron ask him to let Israel go. Pharaoh refuses.',
+			'games.exodus.story.0.2' => 'Worse: he takes away the straw, yet demands as many bricks as before.',
+			'games.exodus.story.1.0' => 'Ten plagues have struck Egypt. Tonight is the last.',
+			'games.exodus.story.1.1' => 'Each family eats the Passover lamb, ready to leave, staff in hand.',
+			'games.exodus.story.1.2' => 'In the morning, Pharaoh gives in: Israel leaves Egypt.',
+			'games.exodus.story.2.0' => 'Pharaoh regrets letting Israel go: his chariots are chasing you.',
+			'games.exodus.story.2.1' => 'Ahead of you, the sea. Behind you, Egypt’s army.',
+			'games.exodus.story.2.2' => 'Moses stretches out his hand, and an east wind blows all night.',
+			'games.exodus.story.3.0' => 'Three days in the wilderness of Shur, and no water to be found.',
+			'games.exodus.story.3.1' => 'At Marah, the water is bitter: no one can drink it.',
+			'games.exodus.story.3.2' => 'The people grumble against Moses: “What are we to drink?”',
+			'games.exodus.questions.0.0' => 'The taskmaster shouts: bricks are missing. What do you do?',
+			'games.exodus.questions.0.1' => 'Your neighbor hasn’t made his count of bricks. He’s going to be beaten.',
+			'games.exodus.questions.1.0' => 'Moses said to eat the Passover in haste, dressed to leave. Your brother thinks it’s pointless.',
+			'games.exodus.questions.1.1' => 'On the road, foreigners ask to leave with Israel.',
+			'games.exodus.questions.2.0' => 'The people panic: “Was it because there were no graves in Egypt that you brought us into the wilderness to die?” And you?',
+			'games.exodus.questions.2.1' => 'You’re on the other shore. The waters have come back over the chariots.',
+			'games.exodus.questions.3.0' => 'Thirst burns your throat. What do you do?',
+			'games.exodus.questions.3.1' => 'At Elim, there are twelve springs and seventy palm trees. The camp settles in.',
+			'games.exodus.choices.0.0.0' => 'Cry out to God with your family',
+			'games.exodus.choices.0.0.1' => 'Gather stubble in secret',
+			'games.exodus.choices.0.0.2' => 'Blame Moses and Aaron',
+			'games.exodus.choices.0.1.0' => 'Give him some of your bricks',
+			'games.exodus.choices.0.1.1' => 'Tell yourself God has forgotten you',
+			'games.exodus.choices.0.1.2' => 'Remind him of the promise made to Abraham',
+			'games.exodus.choices.1.0.0' => 'Do exactly what God said',
+			'games.exodus.choices.1.0.1' => 'Fill your bags first',
+			'games.exodus.choices.1.0.2' => 'Mock these instructions',
+			'games.exodus.choices.1.1.0' => 'Welcome them into the camp',
+			'games.exodus.choices.1.1.1' => 'Give them your food for the road',
+			'games.exodus.choices.1.1.2' => 'Pray for them and lead them to Moses',
+			'games.exodus.choices.2.0.0' => 'Cry out with them against Moses',
+			'games.exodus.choices.2.0.1' => 'Keep quiet and wait for the LORD',
+			'games.exodus.choices.2.0.2' => 'Calm your family and keep them close',
+			'games.exodus.choices.2.1.0' => 'Sing with Moses and Miriam',
+			'games.exodus.choices.2.1.1' => 'Pick up what Egypt left on the shore',
+			'games.exodus.choices.2.1.2' => 'Already fear the rest of the journey',
+			'games.exodus.choices.3.0.0' => 'Grumble with the others',
+			'games.exodus.choices.3.0.1' => 'Cry out to the LORD, like Moses',
+			'games.exodus.choices.3.0.2' => 'Keep your waterskin to yourself',
+			'games.exodus.choices.3.1.0' => 'Let the weakest drink first',
+			'games.exodus.choices.3.1.1' => 'Thank the LORD who heals',
+			'games.exodus.choices.3.1.2' => 'Waste the water: there’s plenty',
+			'games.exodus.outcomes.0.0.0' => 'You pray late into the night. Less rest, but God hears.',
+			'games.exodus.outcomes.0.0.1' => 'You make your count, but everyone thinks only of themselves now.',
+			'games.exodus.outcomes.0.0.2' => 'Like the leaders of Israel, you turn on Moses. The people are divided.',
+			'games.exodus.outcomes.0.1.0' => 'You wear yourself out, but your neighbor is spared. The people stick together.',
+			'games.exodus.outcomes.0.1.1' => 'Discouragement creeps in. Yet God remembers his covenant.',
+			'games.exodus.outcomes.0.1.2' => 'You lift your heads: God promised your fathers a land.',
+			'games.exodus.outcomes.1.0.0' => 'Your family is ready, staff in hand, as God commanded.',
+			'games.exodus.outcomes.1.0.1' => 'The bags are full, but your things came before God’s word.',
+			'games.exodus.outcomes.1.0.2' => 'Your mockery sows doubt in the family.',
+			'games.exodus.outcomes.1.1.0' => 'A mixed crowd goes up with Israel. The camp grows.',
+			'games.exodus.outcomes.1.1.1' => 'They eat their fill, but the road is long and your supplies are melting away.',
+			'games.exodus.outcomes.1.1.2' => 'Moses receives them. You share a little, and your faith grows.',
+			'games.exodus.outcomes.2.0.0' => 'Fear takes over. You forget everything God has already done.',
+			'games.exodus.outcomes.2.0.1' => 'You stay calm, but some around you think you’re naive.',
+			'games.exodus.outcomes.2.0.2' => 'Your family huddles close to you. You wait together.',
+			'games.exodus.outcomes.2.1.0' => 'The song rises: “The LORD is my strength and my song.”',
+			'games.exodus.outcomes.2.1.1' => 'Your bags fill up while the others praise God. People hold it against you.',
+			'games.exodus.outcomes.2.1.2' => 'You just saw the sea open, and already you doubt.',
+			'games.exodus.outcomes.3.0.0' => 'The grumbling swells and the camp rises up against Moses.',
+			'games.exodus.outcomes.3.0.1' => 'The LORD shows Moses a piece of wood: thrown into the water, it makes it sweet.',
+			'games.exodus.outcomes.3.0.2' => 'Your waterskin is still full, but your trust has closed up.',
+			'games.exodus.outcomes.3.1.0' => 'The elders and the children drink first. Peace returns to the camp.',
+			'games.exodus.outcomes.3.1.1' => 'You remember his word: “I am the LORD who heals you.”',
+			'games.exodus.outcomes.3.1.2' => 'There’s no lack of water today, but the waterskins for the road are empty.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} star', other: '${n} stars', ), 
 			'sheetImport.title' => 'Import from Excel',
 			'sheetImport.intro' => 'Fill your past days at once: an Excel file, one row per day. A day that already has a report is never replaced.',
 			'sheetImport.dateColumn' => 'Date',

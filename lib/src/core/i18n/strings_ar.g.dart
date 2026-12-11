@@ -1274,6 +1274,7 @@ class _Translations$bibleStudy$ar extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'القاموس الكتابي: «${word}»';
 	@override String get noEntries => 'لا يحتوي القاموس على مقالات عن هذه الآيات.';
 	@override String get inEnglish => 'المقالات باللغة الإنجليزية حاليًا.';
+	@override String get translatedByAi => 'مقالات مترجمة من الإنجليزية بالذكاء الاصطناعي.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897، ملكية عامة)، عبر Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'العبرية';
 	@override String get greek => 'اليونانية';
@@ -2949,6 +2950,7 @@ class _Translations$games$ar extends Translations$games$fr {
 		many: '${n} قلبًا',
 		other: '${n} قلب',
 	);
+	@override late final _Translations$games$exodus$ar exodus = _Translations$games$exodus$ar._(_root);
 }
 
 // Path: sheetImport
@@ -4583,6 +4585,7 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get play => 'استمع';
 	@override String get pause => 'إيقاف مؤقت';
 	@override String get creditHint => 'فتح موقع Trésorsonore';
+	@override String get creditHintBsb => 'فتح موقع OpenBible.com';
 	@override String get progress => 'التقدّم في الأصحاح';
 	@override String progressValue({required Object position, required Object duration}) => '${position} من ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} د ${s} ث';
@@ -4591,7 +4594,7 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get collapse => 'تصغير';
 	@override String get more => 'خيارات أخرى';
 	@override String get share => 'مشاركة';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'اختر السفر والأصحاح';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · الصوت فقط';
@@ -4599,8 +4602,8 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get variantMain => 'النسخة الرئيسية';
 	@override String get variantVoice => 'الصوت فقط';
 	@override String get read => 'اقرأ';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.';
+	@override String get voiceInfoBsb => 'باري هايز يقرأ ترجمة Berean Standard Bible (BSB).';
 	@override String get music => 'موسيقى خلفية';
 	@override String get noMusic => 'بدون موسيقى';
 	@override String get musicLow => 'منخفض';
@@ -4628,7 +4631,7 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get offline => 'لا توجد شبكة';
 	@override String get offlineText => 'هذا الأصحاح ليس على هاتفك بعد.';
 	@override String get phoneVoice => 'استمع بصوت الهاتف';
-	@override String get fromStart => 'يقرأ Trésorsonore الأصحاح من بدايته.';
+	@override String fromStart({required Object voice}) => 'يقرأ ${voice} الأصحاح من بدايته.';
 	@override String get fromChapter => 'استمع إلى الأصحاح';
 	@override String get stopMusic => 'أوقف الموسيقى';
 	@override String get open => 'افتح المشغّل';
@@ -4680,6 +4683,8 @@ class _Translations$bible$studyHome$ar extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'مقطع أو كلمات';
 	@override String get concordance => 'فهرس الكلمات';
 	@override String get concordanceText => 'كلمة في الكتاب المقدس كله';
+	@override String get dictionary => 'القاموس';
+	@override String get dictionaryText => 'أشخاص الكتاب المقدس وأماكنه وكلماته';
 	@override String get meditation => 'تأمل';
 	@override String get meditationText => 'آية اليوم، للتأمل';
 	@override String get versions => 'الترجمات';
@@ -5568,7 +5573,7 @@ class _Translations$invite$screen$ar extends Translations$invite$screen$fr {
 	@override String get discipleText => 'يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.';
 	@override String get toDisciple => 'ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ';
 	@override String get shareButton => 'شارك رابطي';
-	@override String share({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: ${link}';
+	@override String share({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق CMFI لتنمو مع الله كل يوم: الكتاب المقدس لتقرأه وتسمعه وتدرسه، والترانيم، والصلاة والخلوات، والتعاليم، وألعاب من الكتاب المقدس، والفعاليات، وحتى تقريرك اليومي وأموالك. سجّل برابطي: ${link}';
 	@override String discipleShare({required Object link}) => 'أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: '${n} من المدعوين',
@@ -5661,6 +5666,222 @@ class _Translations$games$journey$ar extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}، مرحلة للعب';
 	@override String done({required Object place}) => '${place}، مرحلة مُجتازة';
 	@override String kept({required Object n, required Object total}) => '${n} من ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$ar extends Translations$games$exodus$fr {
+	_Translations$games$exodus$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'الإيمان';
+	@override String get supplies => 'المؤن';
+	@override String get unity => 'الوحدة';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}، ${n} من ${total}';
+	@override String get promiseTitle => 'وعد المرحلة';
+	@override String get promiseKeep => 'احفظه: ستحتاج إليه.';
+	@override String get next => 'متابعة';
+	@override String get skipStory => 'تخطَّ القصة';
+	@override String get trialStart => 'ابدأ الاختبار';
+	@override String get trialPassed => 'نجحت في الاختبار!';
+	@override String get trialFair => 'اجتزت الاختبار';
+	@override String get trialFailed => 'لم تنجح في الاختبار';
+	@override String get trialSkipped => 'تخطّينا الاختبار من أجلك.';
+	@override String get falterTitle => 'الشعب يترنّح';
+	@override String get falterText => 'ردِّد الوعد لتُنهض الشعب.';
+	@override late final _Translations$games$exodus$fallen$ar fallen = _Translations$games$exodus$fallen$ar._(_root);
+	@override String get invoke => 'ردِّد الوعد';
+	@override String get invokeDone => 'الوعد يُنهض الشعب!';
+	@override String get lostTitle => 'خارت عزيمة الشعب';
+	@override String get lostText => 'أعد المرحلة من بدايتها: الوعد ينتظرك.';
+	@override String get retry => 'أعد المرحلة';
+	@override String get engraveTitle => 'انقش الوعد';
+	@override String get engraveHint => 'المس الكلمات الناقصة بالترتيب.';
+	@override String get engraveFlawless => 'نُقش بلا خطأ!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا أخطاء',
+		one: 'خطأ واحد',
+		two: 'خطآن',
+		few: '${n} أخطاء',
+		many: '${n} خطأً',
+		other: '${n} خطأ',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا نجوم من 3',
+		one: 'نجمة واحدة من 3',
+		two: 'نجمتان من 3',
+		few: '${n} نجوم من 3',
+		many: '${n} نجمة من 3',
+		other: '${n} نجمة من 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} ثانية',
+		one: 'ثانية واحدة',
+		two: 'ثانيتان',
+		few: '${n} ثوانٍ',
+		many: '${n} ثانية',
+		other: '${n} ثانية',
+	);
+	@override String get promises => 'وعودي';
+	@override String get promisesEmpty => 'اجتز مرحلة لتنقش وعدك الأول.';
+	@override String get bricksHint => 'المس الشاشة لتُسقط اللَّبِنة فوق الكومة تمامًا.';
+	@override String get marchHint => 'المس فوقك أو تحتك لتغيّر الصف. تجنّب الصخور واجمع العائلات.';
+	@override String get springsHint => 'المس القنوات لتديرها، وأوصل ماء الينابيع إلى النخيل.';
+	@override List<String> get trials => [
+		'اللِّبن',
+		'عمود النار',
+		'بين المياه',
+		'الاثنتا عشرة عين ماء',
+	];
+	@override List<List<String>> get story => [
+		[
+			'في مصر، جعل فرعون شعبك عبيدًا: لِبنٌ وطين وضرب.',
+			'موسى وهارون يطلبان منه أن يطلق إسرائيل. فرعون يرفض.',
+			'والأسوأ: يمنع عنكم التبن، ويطلب عدد اللِّبن نفسه كما من قبل.',
+		],
+		[
+			'ضربت عشر ضربات مصر. هذه الليلة هي الأخيرة.',
+			'كل عائلة تأكل خروف الفصح، مستعدة للرحيل، والعصا في اليد.',
+			'في الصباح، يرضخ فرعون: إسرائيل يخرج من مصر.',
+		],
+		[
+			'ندم فرعون لأنه أطلق إسرائيل: مركباته تطاردكم.',
+			'أمامكم البحر. ووراءكم جيش مصر.',
+			'يمدّ موسى يده، فتهبّ ريح شرقية الليل كله.',
+		],
+		[
+			'ثلاثة أيام في برية شور، بلا ماء.',
+			'في مارة، الماء مُرّ: لا أحد يقدر أن يشربه.',
+			'يتذمّر الشعب على موسى: «ماذا نشرب؟»',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'مسخِّر العمل يصرخ: اللِّبن ناقص. ماذا تفعل؟',
+			'جارك لم يُكمل عدد لِبنه. سيُضرب.',
+		],
+		[
+			'قال موسى أن تأكلوا الفصح بعجلة، لابسين للرحيل. أخوك يرى ذلك بلا فائدة.',
+			'في الطريق، غرباء يطلبون أن يرحلوا مع إسرائيل.',
+		],
+		[
+			'الشعب في ذعر: «هل لأنه ليست قبور في مصر؟» وأنت؟',
+			'أنتم على الشاطئ الآخر. رجعت المياه وغطّت المركبات.',
+		],
+		[
+			'العطش يحرق حلقك. ماذا تفعل؟',
+			'في إيليم اثنتا عشرة عين ماء وسبعون نخلة. ينزل المخيّم هناك.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'اصرخ إلى الله مع أهلك',
+				'اجمع القشّ سرًّا',
+				'اتّهم موسى وهارون',
+			],
+			[
+				'أعطه جزءًا من لِبنك',
+				'قل لنفسك إن الله نسيكم',
+				'ذكّره بالوعد المعطى لإبراهيم',
+			],
+		],
+		[
+			[
+				'افعل تمامًا ما قاله الله',
+				'املأ أكياسكم أولًا',
+				'اسخر من هذه التعليمات',
+			],
+			[
+				'استقبلهم في المخيّم',
+				'أعطهم زاد طريقك',
+				'صلِّ لأجلهم وخذهم إلى موسى',
+			],
+		],
+		[
+			[
+				'اصرخ معهم على موسى',
+				'اصمت وانتظر الرب',
+				'هدّئ عائلتك وأبقها قربك',
+			],
+			[
+				'رنّم مع موسى ومريم',
+				'اجمع ما تركته مصر على الشاطئ',
+				'اخشَ منذ الآن بقية الرحلة',
+			],
+		],
+		[
+			[
+				'تذمّر مع الآخرين',
+				'اصرخ إلى الرب مثل موسى',
+				'احتفظ بقربتك لنفسك',
+			],
+			[
+				'اسقِ الأضعف أولًا',
+				'اشكر الرب الذي يشفي',
+				'بذّر الماء: هناك ما يكفي',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'تصلّون حتى وقت متأخر من الليل. راحة أقل، لكن الله يسمع.',
+				'تُكمل عددك، لكن كل واحد صار لا يفكّر إلا في نفسه.',
+				'مثل مدبّري بني إسرائيل، تلوم موسى. ينقسم الشعب.',
+			],
+			[
+				'تُنهك نفسك، لكن جارك ينجو. الشعب يتكاتف.',
+				'يتسلّل إليك اليأس. ومع ذلك، الله يذكر عهده.',
+				'ترفعون رؤوسكم: الله وعد آباءكم بأرض.',
+			],
+		],
+		[
+			[
+				'عائلتك مستعدة، والعصا في اليد، كما أمر الله.',
+				'الأكياس ممتلئة، لكن أغراضك سبقت كلمة الله.',
+				'سخريتك تزرع الشك في العائلة.',
+			],
+			[
+				'لفيف كثير من كل نوع يصعد مع إسرائيل. المخيّم يكبر.',
+				'يأكلون حتى يشبعوا، لكن الطريق طويل وزادك ينفد.',
+				'يستقبلهم موسى. تشاركهم قليلًا، فينمو إيمانك.',
+			],
+		],
+		[
+			[
+				'يغلبك الخوف. تنسى كل ما صنعه الله من قبل.',
+				'تبقى هادئًا، لكن بعض من حولك يرونك ساذجًا.',
+				'يلتصق أهلك بك. تنتظرون معًا.',
+			],
+			[
+				'يرتفع الترنيم: «الرب قوتي ونشيدي.»',
+				'تمتلئ أكياسك بينما يسبّح الآخرون الله. يلومونك على ذلك.',
+				'رأيت للتو البحر ينشقّ، وها أنت تشكّ من جديد.',
+			],
+		],
+		[
+			[
+				'يتعاظم التذمّر ويقوم المخيّم على موسى.',
+				'يُري الرب موسى شجرة: طُرحت في الماء فصار عذبًا.',
+				'قربتك ما زالت ملأى، لكن ثقتك انغلقت.',
+			],
+			[
+				'يشرب الشيوخ والأطفال أولًا. يعود السلام إلى المخيّم.',
+				'تتذكّر كلمته: «أنا الرب شافيك.»',
+				'الماء لا ينقص اليوم، لكن قِرَب الطريق فارغة.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} نجمة',
+		one: 'نجمة واحدة',
+		two: 'نجمتان',
+		few: '${n} نجوم',
+		many: '${n} نجمة',
+		other: '${n} نجمة',
+	);
 }
 
 // Path: tour.spaces
@@ -6372,6 +6593,18 @@ class _Translations$journey$steps$firstEncouragement$ar extends Translations$jou
 	// Translations
 	@override String get title => 'المشجِّع';
 	@override String get text => 'أرسل كلمة تشجيع إلى تلميذ.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ar extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'إيمان الشعب على وشك النفاد.';
+	@override String get supplies => 'نفدت المؤونة.';
+	@override String get unity => 'الشعب ينقسم.';
 }
 
 // Path: tour.steps.homeDay
@@ -8336,6 +8569,7 @@ extension on TranslationsAr {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'القاموس الكتابي: «${word}»',
 			'bibleStudy.noEntries' => 'لا يحتوي القاموس على مقالات عن هذه الآيات.',
 			'bibleStudy.inEnglish' => 'المقالات باللغة الإنجليزية حاليًا.',
+			'bibleStudy.translatedByAi' => 'مقالات مترجمة من الإنجليزية بالذكاء الاصطناعي.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897، ملكية عامة)، عبر Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'العبرية',
 			'bibleStudy.greek' => 'اليونانية',
@@ -8383,9 +8617,9 @@ extension on TranslationsAr {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'إزالة ${version} من الهاتف؟',
 			'bible.removeDownloadText' => 'الأصحاحات التي قرأتها تبقى متاحة دون اتصال.',
 			'bible.offline' => 'هذا الأصحاح ليس على هاتفك بعد. أعد الاتصال، أو نزّل هذا الكتاب المقدس لقراءته دون اتصال.',
-			'bible.notInVersion' => 'هذا المقطع غير موجود في هذه الترجمة.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'هذا المقطع غير موجود في هذه الترجمة.',
 			'bible.marks' => 'آياتي',
 			'bible.favorites' => 'المحفوظة',
 			'bible.highlights' => 'المظللة',
@@ -8454,6 +8688,7 @@ extension on TranslationsAr {
 			'bible.listen.play' => 'استمع',
 			'bible.listen.pause' => 'إيقاف مؤقت',
 			'bible.listen.creditHint' => 'فتح موقع Trésorsonore',
+			'bible.listen.creditHintBsb' => 'فتح موقع OpenBible.com',
 			'bible.listen.progress' => 'التقدّم في الأصحاح',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} من ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} د ${s} ث',
@@ -8462,7 +8697,7 @@ extension on TranslationsAr {
 			'bible.listen.collapse' => 'تصغير',
 			'bible.listen.more' => 'خيارات أخرى',
 			'bible.listen.share' => 'مشاركة',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'اختر السفر والأصحاح',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · الصوت فقط',
@@ -8470,8 +8705,8 @@ extension on TranslationsAr {
 			'bible.listen.variantMain' => 'النسخة الرئيسية',
 			'bible.listen.variantVoice' => 'الصوت فقط',
 			'bible.listen.read' => 'اقرأ',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'صوت Trésorsonore يقرأ ترجمة لوي سيغون 1910.',
+			'bible.listen.voiceInfoBsb' => 'باري هايز يقرأ ترجمة Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'موسيقى خلفية',
 			'bible.listen.noMusic' => 'بدون موسيقى',
 			'bible.listen.musicLow' => 'منخفض',
@@ -8492,7 +8727,7 @@ extension on TranslationsAr {
 			'bible.listen.offline' => 'لا توجد شبكة',
 			'bible.listen.offlineText' => 'هذا الأصحاح ليس على هاتفك بعد.',
 			'bible.listen.phoneVoice' => 'استمع بصوت الهاتف',
-			'bible.listen.fromStart' => 'يقرأ Trésorsonore الأصحاح من بدايته.',
+			'bible.listen.fromStart' => ({required Object voice}) => 'يقرأ ${voice} الأصحاح من بدايته.',
 			'bible.listen.fromChapter' => 'استمع إلى الأصحاح',
 			'bible.listen.stopMusic' => 'أوقف الموسيقى',
 			'bible.listen.open' => 'افتح المشغّل',
@@ -8549,6 +8784,8 @@ extension on TranslationsAr {
 			'bible.studyHome.searchText' => 'مقطع أو كلمات',
 			'bible.studyHome.concordance' => 'فهرس الكلمات',
 			'bible.studyHome.concordanceText' => 'كلمة في الكتاب المقدس كله',
+			'bible.studyHome.dictionary' => 'القاموس',
+			'bible.studyHome.dictionaryText' => 'أشخاص الكتاب المقدس وأماكنه وكلماته',
 			'bible.studyHome.meditation' => 'تأمل',
 			'bible.studyHome.meditationText' => 'آية اليوم، للتأمل',
 			'bible.studyHome.versions' => 'الترجمات',
@@ -8894,12 +9131,12 @@ extension on TranslationsAr {
 			'biblePlan.order' => 'الترتيب',
 			'biblePlan.orders.canonical' => 'سفرًا بعد سفر',
 			'biblePlan.orders.parallel' => 'العهدان كل يوم',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'تذكير يومي',
 			'biblePlan.reminderAt' => 'وقت التذكير',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} أصحاحًا في ${days} يومًا، نحو ${perDay} في اليوم',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أصحاح', one: 'أصحاح واحد', two: 'أصحاحان', few: '${n} أصحاحات', many: '${n} أصحاحًا', other: '${n} أصحاح', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'في ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'نحو ${perDay} في اليوم',
 			'biblePlan.customDays' => 'عدد الأيام',
@@ -9408,12 +9645,12 @@ extension on TranslationsAr {
 			'finances.categories.other' => 'أخرى',
 			'finances.plan.title' => 'خطتي لهذا الشهر',
 			'finances.plan.noIncome' => 'سجِّل دخلك: خطتك تمتلئ وحدها.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'ثابت',
 			'finances.plan.toGive' => ({required Object amount}) => 'للعطاء: ${amount}',
 			'finances.plan.given' => 'أُعطي',
 			'finances.plan.carried' => ({required Object amount}) => 'منها ${amount} مُرحَّلة',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'للادخار: ${amount}',
 			'finances.plan.saved' => 'ادُّخر',
 			'finances.plan.choosePercent' => 'اختر نسبة مئوية',
@@ -9778,7 +10015,7 @@ extension on TranslationsAr {
 			'invite.screen.discipleText' => 'يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.',
 			'invite.screen.toDisciple' => 'ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ',
 			'invite.screen.shareButton' => 'شارك رابطي',
-			'invite.screen.share' => ({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق CMFI لتنمو مع الله كل يوم: الكتاب المقدس لتقرأه وتسمعه وتدرسه، والترانيم، والصلاة والخلوات، والتعاليم، وألعاب من الكتاب المقدس، والفعاليات، وحتى تقريرك اليومي وأموالك. سجّل برابطي: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من المدعوين', one: '${n} من المدعوين', two: '${n} من المدعوين', few: '${n} من المدعوين', many: '${n} من المدعوين', other: '${n} من المدعوين', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أتمّوا أسبوعهم الأول', one: '${n} أتمّوا أسبوعهم الأول', two: '${n} أتمّوا أسبوعهم الأول', few: '${n} أتمّوا أسبوعهم الأول', many: '${n} أتمّوا أسبوعهم الأول', other: '${n} أتمّوا أسبوعهم الأول', ), 
@@ -9922,12 +10159,12 @@ extension on TranslationsAr {
 			'games.offlineRemove' => 'إزالة من الهاتف',
 			'games.offlineDone' => 'تم حفظ المسار: يمكنك اللعب دون اتصال.',
 			'games.offlineBanner' => 'دون اتصال: ستُرسل دروسك فور عودة الشبكة.',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'مكافأة',
 			'games.offlineKeptShort' => 'محفوظ',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دروس', one: 'درس واحد', two: 'درسان', few: '${n} دروس', many: '${n} درسًا', other: '${n} درس', ), 
 			'games.flightTitle' => 'آية في الطيران',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightText' => 'مكافأة: التقط كلمات الآية بالترتيب',
 			'games.flightHint' => 'المس فوق زوي أو تحتها لتطير، والتقط الكلمات بالترتيب.',
 			'games.flightWon' => 'حُفظت الآية!',
@@ -9976,6 +10213,113 @@ extension on TranslationsAr {
 			'games.journey.done' => ({required Object place}) => '${place}، مرحلة مُجتازة',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} من ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا قلوب', one: 'قلب واحد', two: 'قلبان', few: '${n} قلوب', many: '${n} قلبًا', other: '${n} قلب', ), 
+			'games.exodus.faith' => 'الإيمان',
+			'games.exodus.supplies' => 'المؤن',
+			'games.exodus.unity' => 'الوحدة',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}، ${n} من ${total}',
+			'games.exodus.promiseTitle' => 'وعد المرحلة',
+			'games.exodus.promiseKeep' => 'احفظه: ستحتاج إليه.',
+			'games.exodus.next' => 'متابعة',
+			'games.exodus.skipStory' => 'تخطَّ القصة',
+			'games.exodus.trialStart' => 'ابدأ الاختبار',
+			'games.exodus.trialPassed' => 'نجحت في الاختبار!',
+			'games.exodus.trialFair' => 'اجتزت الاختبار',
+			'games.exodus.trialFailed' => 'لم تنجح في الاختبار',
+			'games.exodus.trialSkipped' => 'تخطّينا الاختبار من أجلك.',
+			'games.exodus.falterTitle' => 'الشعب يترنّح',
+			'games.exodus.falterText' => 'ردِّد الوعد لتُنهض الشعب.',
+			'games.exodus.fallen.faith' => 'إيمان الشعب على وشك النفاد.',
+			'games.exodus.fallen.supplies' => 'نفدت المؤونة.',
+			'games.exodus.fallen.unity' => 'الشعب ينقسم.',
+			'games.exodus.invoke' => 'ردِّد الوعد',
+			'games.exodus.invokeDone' => 'الوعد يُنهض الشعب!',
+			'games.exodus.lostTitle' => 'خارت عزيمة الشعب',
+			'games.exodus.lostText' => 'أعد المرحلة من بدايتها: الوعد ينتظرك.',
+			'games.exodus.retry' => 'أعد المرحلة',
+			'games.exodus.engraveTitle' => 'انقش الوعد',
+			'games.exodus.engraveHint' => 'المس الكلمات الناقصة بالترتيب.',
+			'games.exodus.engraveFlawless' => 'نُقش بلا خطأ!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أخطاء', one: 'خطأ واحد', two: 'خطآن', few: '${n} أخطاء', many: '${n} خطأً', other: '${n} خطأ', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا نجوم من 3', one: 'نجمة واحدة من 3', two: 'نجمتان من 3', few: '${n} نجوم من 3', many: '${n} نجمة من 3', other: '${n} نجمة من 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} ثانية', one: 'ثانية واحدة', two: 'ثانيتان', few: '${n} ثوانٍ', many: '${n} ثانية', other: '${n} ثانية', ), 
+			'games.exodus.promises' => 'وعودي',
+			'games.exodus.promisesEmpty' => 'اجتز مرحلة لتنقش وعدك الأول.',
+			'games.exodus.bricksHint' => 'المس الشاشة لتُسقط اللَّبِنة فوق الكومة تمامًا.',
+			'games.exodus.marchHint' => 'المس فوقك أو تحتك لتغيّر الصف. تجنّب الصخور واجمع العائلات.',
+			'games.exodus.springsHint' => 'المس القنوات لتديرها، وأوصل ماء الينابيع إلى النخيل.',
+			'games.exodus.trials.0' => 'اللِّبن',
+			'games.exodus.trials.1' => 'عمود النار',
+			'games.exodus.trials.2' => 'بين المياه',
+			'games.exodus.trials.3' => 'الاثنتا عشرة عين ماء',
+			'games.exodus.story.0.0' => 'في مصر، جعل فرعون شعبك عبيدًا: لِبنٌ وطين وضرب.',
+			'games.exodus.story.0.1' => 'موسى وهارون يطلبان منه أن يطلق إسرائيل. فرعون يرفض.',
+			'games.exodus.story.0.2' => 'والأسوأ: يمنع عنكم التبن، ويطلب عدد اللِّبن نفسه كما من قبل.',
+			'games.exodus.story.1.0' => 'ضربت عشر ضربات مصر. هذه الليلة هي الأخيرة.',
+			'games.exodus.story.1.1' => 'كل عائلة تأكل خروف الفصح، مستعدة للرحيل، والعصا في اليد.',
+			'games.exodus.story.1.2' => 'في الصباح، يرضخ فرعون: إسرائيل يخرج من مصر.',
+			'games.exodus.story.2.0' => 'ندم فرعون لأنه أطلق إسرائيل: مركباته تطاردكم.',
+			'games.exodus.story.2.1' => 'أمامكم البحر. ووراءكم جيش مصر.',
+			'games.exodus.story.2.2' => 'يمدّ موسى يده، فتهبّ ريح شرقية الليل كله.',
+			'games.exodus.story.3.0' => 'ثلاثة أيام في برية شور، بلا ماء.',
+			'games.exodus.story.3.1' => 'في مارة، الماء مُرّ: لا أحد يقدر أن يشربه.',
+			'games.exodus.story.3.2' => 'يتذمّر الشعب على موسى: «ماذا نشرب؟»',
+			'games.exodus.questions.0.0' => 'مسخِّر العمل يصرخ: اللِّبن ناقص. ماذا تفعل؟',
+			'games.exodus.questions.0.1' => 'جارك لم يُكمل عدد لِبنه. سيُضرب.',
+			'games.exodus.questions.1.0' => 'قال موسى أن تأكلوا الفصح بعجلة، لابسين للرحيل. أخوك يرى ذلك بلا فائدة.',
+			'games.exodus.questions.1.1' => 'في الطريق، غرباء يطلبون أن يرحلوا مع إسرائيل.',
+			'games.exodus.questions.2.0' => 'الشعب في ذعر: «هل لأنه ليست قبور في مصر؟» وأنت؟',
+			'games.exodus.questions.2.1' => 'أنتم على الشاطئ الآخر. رجعت المياه وغطّت المركبات.',
+			'games.exodus.questions.3.0' => 'العطش يحرق حلقك. ماذا تفعل؟',
+			'games.exodus.questions.3.1' => 'في إيليم اثنتا عشرة عين ماء وسبعون نخلة. ينزل المخيّم هناك.',
+			'games.exodus.choices.0.0.0' => 'اصرخ إلى الله مع أهلك',
+			'games.exodus.choices.0.0.1' => 'اجمع القشّ سرًّا',
+			'games.exodus.choices.0.0.2' => 'اتّهم موسى وهارون',
+			'games.exodus.choices.0.1.0' => 'أعطه جزءًا من لِبنك',
+			'games.exodus.choices.0.1.1' => 'قل لنفسك إن الله نسيكم',
+			'games.exodus.choices.0.1.2' => 'ذكّره بالوعد المعطى لإبراهيم',
+			'games.exodus.choices.1.0.0' => 'افعل تمامًا ما قاله الله',
+			'games.exodus.choices.1.0.1' => 'املأ أكياسكم أولًا',
+			'games.exodus.choices.1.0.2' => 'اسخر من هذه التعليمات',
+			'games.exodus.choices.1.1.0' => 'استقبلهم في المخيّم',
+			'games.exodus.choices.1.1.1' => 'أعطهم زاد طريقك',
+			'games.exodus.choices.1.1.2' => 'صلِّ لأجلهم وخذهم إلى موسى',
+			'games.exodus.choices.2.0.0' => 'اصرخ معهم على موسى',
+			'games.exodus.choices.2.0.1' => 'اصمت وانتظر الرب',
+			'games.exodus.choices.2.0.2' => 'هدّئ عائلتك وأبقها قربك',
+			'games.exodus.choices.2.1.0' => 'رنّم مع موسى ومريم',
+			'games.exodus.choices.2.1.1' => 'اجمع ما تركته مصر على الشاطئ',
+			'games.exodus.choices.2.1.2' => 'اخشَ منذ الآن بقية الرحلة',
+			'games.exodus.choices.3.0.0' => 'تذمّر مع الآخرين',
+			'games.exodus.choices.3.0.1' => 'اصرخ إلى الرب مثل موسى',
+			'games.exodus.choices.3.0.2' => 'احتفظ بقربتك لنفسك',
+			'games.exodus.choices.3.1.0' => 'اسقِ الأضعف أولًا',
+			'games.exodus.choices.3.1.1' => 'اشكر الرب الذي يشفي',
+			'games.exodus.choices.3.1.2' => 'بذّر الماء: هناك ما يكفي',
+			'games.exodus.outcomes.0.0.0' => 'تصلّون حتى وقت متأخر من الليل. راحة أقل، لكن الله يسمع.',
+			'games.exodus.outcomes.0.0.1' => 'تُكمل عددك، لكن كل واحد صار لا يفكّر إلا في نفسه.',
+			'games.exodus.outcomes.0.0.2' => 'مثل مدبّري بني إسرائيل، تلوم موسى. ينقسم الشعب.',
+			'games.exodus.outcomes.0.1.0' => 'تُنهك نفسك، لكن جارك ينجو. الشعب يتكاتف.',
+			'games.exodus.outcomes.0.1.1' => 'يتسلّل إليك اليأس. ومع ذلك، الله يذكر عهده.',
+			'games.exodus.outcomes.0.1.2' => 'ترفعون رؤوسكم: الله وعد آباءكم بأرض.',
+			'games.exodus.outcomes.1.0.0' => 'عائلتك مستعدة، والعصا في اليد، كما أمر الله.',
+			'games.exodus.outcomes.1.0.1' => 'الأكياس ممتلئة، لكن أغراضك سبقت كلمة الله.',
+			'games.exodus.outcomes.1.0.2' => 'سخريتك تزرع الشك في العائلة.',
+			'games.exodus.outcomes.1.1.0' => 'لفيف كثير من كل نوع يصعد مع إسرائيل. المخيّم يكبر.',
+			'games.exodus.outcomes.1.1.1' => 'يأكلون حتى يشبعوا، لكن الطريق طويل وزادك ينفد.',
+			'games.exodus.outcomes.1.1.2' => 'يستقبلهم موسى. تشاركهم قليلًا، فينمو إيمانك.',
+			'games.exodus.outcomes.2.0.0' => 'يغلبك الخوف. تنسى كل ما صنعه الله من قبل.',
+			'games.exodus.outcomes.2.0.1' => 'تبقى هادئًا، لكن بعض من حولك يرونك ساذجًا.',
+			'games.exodus.outcomes.2.0.2' => 'يلتصق أهلك بك. تنتظرون معًا.',
+			'games.exodus.outcomes.2.1.0' => 'يرتفع الترنيم: «الرب قوتي ونشيدي.»',
+			'games.exodus.outcomes.2.1.1' => 'تمتلئ أكياسك بينما يسبّح الآخرون الله. يلومونك على ذلك.',
+			'games.exodus.outcomes.2.1.2' => 'رأيت للتو البحر ينشقّ، وها أنت تشكّ من جديد.',
+			'games.exodus.outcomes.3.0.0' => 'يتعاظم التذمّر ويقوم المخيّم على موسى.',
+			'games.exodus.outcomes.3.0.1' => 'يُري الرب موسى شجرة: طُرحت في الماء فصار عذبًا.',
+			'games.exodus.outcomes.3.0.2' => 'قربتك ما زالت ملأى، لكن ثقتك انغلقت.',
+			'games.exodus.outcomes.3.1.0' => 'يشرب الشيوخ والأطفال أولًا. يعود السلام إلى المخيّم.',
+			'games.exodus.outcomes.3.1.1' => 'تتذكّر كلمته: «أنا الرب شافيك.»',
+			'games.exodus.outcomes.3.1.2' => 'الماء لا ينقص اليوم، لكن قِرَب الطريق فارغة.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} نجمة', one: 'نجمة واحدة', two: 'نجمتان', few: '${n} نجوم', many: '${n} نجمة', other: '${n} نجمة', ), 
 			'sheetImport.title' => 'استيراد من Excel',
 			'sheetImport.intro' => 'املأ أيامك الماضية دفعة واحدة: ملف Excel، سطر لكل يوم. اليوم الذي له تقرير لا يُستبدل أبدًا.',
 			'sheetImport.dateColumn' => 'التاريخ',

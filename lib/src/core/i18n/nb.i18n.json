@@ -1911,6 +1911,7 @@
     "dictionaryOf": "Bibelordbok: «{word}»",
     "noEntries": "Ordboken har ingen artikkel om disse versene.",
     "inEnglish": "Artiklene er på engelsk foreløpig.",
+    "translatedByAi": "Artikler oversatt fra engelsk med kunstig intelligens.",
     "dictionarySource": "Easton's Bible Dictionary (1897, fritt materiale), via Theographic Bible Metadata (CC BY-SA 4.0)",
     "hebrew": "Hebraisk",
     "greek": "Gresk",
@@ -2049,6 +2050,7 @@
       "play": "Spill av",
       "pause": "Pause",
       "creditHint": "Åpne nettstedet til Trésorsonore",
+      "creditHintBsb": "Åpne nettstedet OpenBible.com",
       "progress": "Framdrift i kapitlet",
       "progressValue": "{position} av {duration}",
       "minutes": "{m} min {s} s",
@@ -2057,7 +2059,7 @@
       "collapse": "Skjul",
       "more": "Flere valg",
       "share": "Del",
-      "shared": "{reference} · Trésorsonore",
+      "shared": "{reference} · {voice}",
       "choose": "Velg bok og kapittel",
       "source": "LSG · Trésorsonore",
       "sourceVoice": "LSG · Bare stemme",
@@ -2065,8 +2067,8 @@
       "variantMain": "Hovedversjon",
       "variantVoice": "Bare stemme",
       "read": "Les",
-      "voiceChip": "Trésorsonore",
       "voiceInfo": "Stemmen til Trésorsonore leser Louis Segond 1910.",
+      "voiceInfoBsb": "Barry Hays leser Berean Standard Bible (BSB).",
       "music": "Bakgrunnsmusikk",
       "noMusic": "Ingen musikk",
       "musicLow": "Lav",
@@ -2090,7 +2092,7 @@
       "offline": "Ingen nettverk",
       "offlineText": "Dette kapitlet ligger ikke på telefonen din ennå.",
       "phoneVoice": "Lytt med telefonens stemme",
-      "fromStart": "Trésorsonore leser kapitlet fra begynnelsen.",
+      "fromStart": "{voice} leser kapitlet fra begynnelsen.",
       "fromChapter": "Lytt til kapitlet",
       "stopMusic": "Stopp musikken",
       "open": "Åpne spilleren",
@@ -2151,6 +2153,8 @@
       "searchText": "En tekst eller ord",
       "concordance": "Konkordans",
       "concordanceText": "Et ord gjennom hele Bibelen",
+      "dictionary": "Ordbok",
+      "dictionaryText": "Personer, steder og ord i Bibelen",
       "meditation": "Meditasjon",
       "meditationText": "Dagens vers, meditert over",
       "versions": "Oversettelser",
@@ -3826,7 +3830,7 @@
       "discipleText": "Den fremtidige disippelen din registrerer seg med denne lenken: de sender deg en forespørsel om å bli disippelgiver, som du godtar med ett trykk. Etter deres første uke får dere begge en måned Premium.",
       "toDisciple": "Følger du opp noen? Send lenken din som disippelgiver",
       "shareButton": "Del lenken min",
-      "share": "Jeg inviterer deg til CMFI Connect, fellesskapets app for å skrive ned vandringen din med Gud hver dag. Registrer deg med lenken min: {link}",
+      "share": "Jeg inviterer deg til CMFI Connect, CMFIs app for å vokse med Gud hver dag: Bibelen til å lese, lytte til og studere, sanger, bønn og stille stunder, undervisning, bibelspill, arrangementer og til og med den daglige rapporten din og økonomien din. Registrer deg med lenken min: {link}",
       "discipleShare": "Jeg inviterer deg til CMFI Connect, så jeg kan gå sammen med deg i vandringen med Gud. Registrer deg med denne lenken og velg meg som disippelgiver: {link}",
       "invited(plural, param=n)": {
         "one": "{n} person invitert",
@@ -4079,6 +4083,203 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} hjerte",
       "other": "{n} hjerter"
+    },
+    "exodus": {
+      "faith": "Tro",
+      "supplies": "Forråd",
+      "unity": "Enhet",
+      "gauge": "{name}, {n} av {total}",
+      "promiseTitle": "Etappens løfte",
+      "promiseKeep": "Ta vare på det: du kommer til å trenge det.",
+      "next": "Fortsett",
+      "skipStory": "Hopp over fortellingen",
+      "trialStart": "Start prøvelsen",
+      "trialPassed": "Prøvelsen lyktes!",
+      "trialFair": "Prøvelsen klart",
+      "trialFailed": "Prøvelsen mislyktes",
+      "trialSkipped": "Prøvelsen er hoppet over for deg.",
+      "falterTitle": "Folket vakler",
+      "falterText": "Si fram løftet for å reise opp folket.",
+      "fallen": {
+        "faith": "Folkets tro holder på å ta slutt.",
+        "supplies": "Forsyningene er brukt opp.",
+        "unity": "Folket er splittet."
+      },
+      "invoke": "Si fram løftet",
+      "invokeDone": "Løftet reiser opp folket!",
+      "lostTitle": "Folket har mistet motet",
+      "lostText": "Ta etappen fra begynnelsen: løftet venter på deg.",
+      "retry": "Start etappen på nytt",
+      "engraveTitle": "Gravér inn løftet",
+      "engraveHint": "Trykk på ordene som mangler, i riktig rekkefølge.",
+      "engraveFlawless": "Gravert inn uten feil!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} feil",
+        "other": "{n} feil"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} stjerne av 3",
+        "other": "{n} stjerner av 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} sekund",
+        "other": "{n} sekunder"
+      },
+      "promises": "Mine løfter",
+      "promisesEmpty": "Fullfør en etappe for å gravere inn ditt første løfte.",
+      "bricksHint": "Trykk på skjermen for å slippe mursteinen rett over stabelen.",
+      "marchHint": "Trykk over eller under deg for å bytte rekke. Unngå steinene, samle familiene.",
+      "springsHint": "Trykk på kanalene for å snu dem, og led vannet fra kildene fram til palmene.",
+      "trials": [
+        "Mursteinene",
+        "Ildstøtten",
+        "Mellom vannene",
+        "De tolv kildene"
+      ],
+      "story": [
+        [
+          "I Egypt har farao gjort folket ditt til slaver: murstein, mørtel og slag.",
+          "Moses og Aron ber ham la Israel dra. Farao nekter.",
+          "Verre: han tar fra dem halmen, men krever like mange murstein som før."
+        ],
+        [
+          "Ti plager har rammet Egypt. Denne natten er den siste.",
+          "Hver familie spiser påskelammet, klar til å dra, med staven i hånden.",
+          "Om morgenen gir farao etter: Israel forlater Egypt."
+        ],
+        [
+          "Farao angrer på at han lot Israel dra: vognene hans forfølger dere.",
+          "Foran dere havet. Bak dere Egypts hær.",
+          "Moses rekker ut hånden, og en østavind blåser hele natten."
+        ],
+        [
+          "Tre dager i Sjur-ørkenen uten å finne vann.",
+          "I Mara er vannet bittert: ingen kan drikke det.",
+          "Folket murrer mot Moses: «Hva skal vi drikke?»"
+        ]
+      ],
+      "questions": [
+        [
+          "Slavefogden roper: det mangler murstein. Hva gjør du?",
+          "Naboen din har ikke nådd antallet sitt. Han kommer til å bli slått."
+        ],
+        [
+          "Moses har sagt at dere skal spise påskemåltidet i hast, kledd for å dra. Broren din synes det er unødvendig.",
+          "På veien spør noen fremmede om å få dra sammen med Israel."
+        ],
+        [
+          "Folket får panikk: «Var det ikke graver nok i Egypt?» Og du?",
+          "Dere er på den andre bredden. Vannet har vendt tilbake over vognene."
+        ],
+        [
+          "Tørsten brenner i halsen din. Hva gjør du?",
+          "I Elim er det tolv kilder og sytti palmer. Leiren slår seg ned."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Rope til Gud sammen med dine",
+            "Sanke strå i all hemmelighet",
+            "Anklage Moses og Aron"
+          ],
+          [
+            "Gi ham noen av mursteinene dine",
+            "Tenke at Gud har glemt dere",
+            "Minne ham om løftet til Abraham"
+          ]
+        ],
+        [
+          [
+            "Gjøre akkurat som Gud har sagt",
+            "Fylle sekkene deres først",
+            "Gjøre narr av påbudene"
+          ],
+          [
+            "Ta imot dem i leiren",
+            "Gi dem nisten din",
+            "Be for dem og føre dem til Moses"
+          ]
+        ],
+        [
+          [
+            "Rope med dem mot Moses",
+            "Tie og vente på Herren",
+            "Roe ned familien din og holde den nær deg"
+          ],
+          [
+            "Synge med Moses og Mirjam",
+            "Sanke det Egypt har etterlatt på bredden",
+            "Allerede frykte resten av reisen"
+          ]
+        ],
+        [
+          [
+            "Murre med de andre",
+            "Rope til Herren, slik Moses gjør",
+            "Beholde vannsekken din for deg selv"
+          ],
+          [
+            "La de svakeste drikke først",
+            "Takke Herren som leger",
+            "Sløse med vannet: det er nok"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Dere ber til langt på natt. Mindre hvile, men Gud hører.",
+            "Du når antallet ditt, men alle tenker bare på seg selv.",
+            "Som Israels oppsynsmenn går du løs på Moses. Folket splittes."
+          ],
+          [
+            "Du sliter deg ut, men naboen din blir spart. Folket holder sammen.",
+            "Motløsheten tar tak i deg. Likevel husker Gud sin pakt.",
+            "Dere løfter hodet: Gud har lovet fedrene deres et land."
+          ]
+        ],
+        [
+          [
+            "Familien din er klar, med staven i hånden, slik Gud har befalt.",
+            "Sekkene er fulle, men tingene dine kom foran Guds ord.",
+            "Spotten din sår tvil i familien."
+          ],
+          [
+            "En stor flokk av alle slags folk drar opp med Israel. Leiren vokser.",
+            "De spiser seg mette, men veien er lang og forrådet ditt minker.",
+            "Moses tar imot dem. Du deler litt, og troen din vokser."
+          ]
+        ],
+        [
+          [
+            "Frykten tar overhånd. Du glemmer alt Gud allerede har gjort.",
+            "Du holder deg rolig, men rundt deg synes noen at du er naiv.",
+            "De dine trykker seg inntil deg. Dere venter sammen."
+          ],
+          [
+            "Sangen stiger: «Herren er min styrke og min lovsang.»",
+            "Sekkene dine fylles mens de andre lovpriser Gud. Du får høre det.",
+            "Du har nettopp sett havet åpne seg, og allerede tviler du."
+          ]
+        ],
+        [
+          [
+            "Murringen vokser, og leiren reiser seg mot Moses.",
+            "Herren viser Moses et trestykke: kastet i vannet gjør det vannet søtt.",
+            "Vannsekken din er fortsatt full, men tilliten din har lukket seg."
+          ],
+          [
+            "De gamle og barna drikker først. Leiren finner fred igjen.",
+            "Du husker ordet hans: «Jeg er Herren som leger deg.»",
+            "Vannet mangler ikke i dag, men vannsekkene til reisen er tomme."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} stjerne",
+        "other": "{n} stjerner"
+      }
     }
   },
   "sheetImport": {

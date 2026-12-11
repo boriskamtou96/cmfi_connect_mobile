@@ -1199,6 +1199,7 @@ class _Translations$bibleStudy$he extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'מילון מקראי: ״${word}״';
 	@override String get noEntries => 'אין במילון ערך על הפסוקים האלה.';
 	@override String get inEnglish => 'הערכים באנגלית בינתיים.';
+	@override String get translatedByAi => 'ערכים שתורגמו מאנגלית בבינה מלאכותית.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, נחלת הכלל), דרך Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'עברית';
 	@override String get greek => 'יוונית';
@@ -2720,6 +2721,7 @@ class _Translations$games$he extends Translations$games$fr {
 		two: 'שני לבבות',
 		other: '${n} לבבות',
 	);
+	@override late final _Translations$games$exodus$he exodus = _Translations$games$exodus$he._(_root);
 }
 
 // Path: sheetImport
@@ -4267,6 +4269,7 @@ class _Translations$bible$listen$he extends Translations$bible$listen$fr {
 	@override String get play => 'נגן';
 	@override String get pause => 'השהה';
 	@override String get creditHint => 'פתח את אתר Trésorsonore';
+	@override String get creditHintBsb => 'פתיחת האתר OpenBible.com';
 	@override String get progress => 'התקדמות הפרק';
 	@override String progressValue({required Object position, required Object duration}) => '${position} מתוך ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} דק׳ ${s} שנ׳';
@@ -4275,7 +4278,7 @@ class _Translations$bible$listen$he extends Translations$bible$listen$fr {
 	@override String get collapse => 'כווץ';
 	@override String get more => 'אפשרויות נוספות';
 	@override String get share => 'שתף';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'בחר את הספר והפרק';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · קול בלבד';
@@ -4283,8 +4286,8 @@ class _Translations$bible$listen$he extends Translations$bible$listen$fr {
 	@override String get variantMain => 'הגרסה הראשית';
 	@override String get variantVoice => 'קול בלבד';
 	@override String get read => 'קרא';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'הקול של Trésorsonore מקריא את תרגום לואי סגון 1910.';
+	@override String get voiceInfoBsb => 'בארי הייז קורא את Berean Standard Bible ‏(BSB).';
 	@override String get music => 'מוזיקת רקע';
 	@override String get noMusic => 'בלי מוזיקה';
 	@override String get musicLow => 'נמוכה';
@@ -4309,7 +4312,7 @@ class _Translations$bible$listen$he extends Translations$bible$listen$fr {
 	@override String get offline => 'אין רשת';
 	@override String get offlineText => 'הפרק הזה עדיין לא בטלפון שלך.';
 	@override String get phoneVoice => 'האזן בקול של הטלפון';
-	@override String get fromStart => 'Trésorsonore מקריא את הפרק מההתחלה.';
+	@override String fromStart({required Object voice}) => '${voice} מקריא את הפרק מההתחלה.';
 	@override String get fromChapter => 'האזן לפרק';
 	@override String get stopMusic => 'עצור את המוזיקה';
 	@override String get open => 'פתח את הנגן';
@@ -4361,6 +4364,8 @@ class _Translations$bible$studyHome$he extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'קטע או מילים';
 	@override String get concordance => 'מפתח מילים';
 	@override String get concordanceText => 'מילה בכל המקרא';
+	@override String get dictionary => 'מילון';
+	@override String get dictionaryText => 'אנשים, מקומות ומילים בכתבי הקודש';
 	@override String get meditation => 'הגות';
 	@override String get meditationText => 'פסוק היום, בהגות';
 	@override String get versions => 'תרגומים';
@@ -5198,7 +5203,7 @@ class _Translations$invite$screen$he extends Translations$invite$screen$fr {
 	@override String get discipleText => 'התלמיד העתידי שלך נרשם עם הקישור הזה: הוא שולח לך בקשת עושה תלמידים, שאתה מאשר בהקשה אחת. אחרי השבוע הראשון שלו, חודש Premium לכל אחד מכם.';
 	@override String get toDisciple => 'הולך עם מישהו? שלח את קישור עושה התלמידים שלך';
 	@override String get shareButton => 'שתף את הקישור שלי';
-	@override String share({required Object link}) => 'אני מזמין אותך ל-CMFI Connect, האפליקציה של הקהילה לרשום כל יום את ההליכה שלך עם אלוהים. הירשם עם הקישור שלי: ${link}';
+	@override String share({required Object link}) => 'הזמנה ממני ל-CMFI Connect, האפליקציה של CMFI לצמוח עם אלוהים בכל יום: כתבי הקודש לקריאה, להאזנה וללימוד, מזמורים, תפילה וזמני התבודדות, דרשות, משחקי תנ"ך, אירועים, ואפילו הדוח היומי והכספים שלך. הירשם/י עם הקישור שלי: ${link}';
 	@override String discipleShare({required Object link}) => 'אני מזמין אותך ל-CMFI Connect כדי ללכת איתך עם אלוהים. הירשם עם הקישור הזה ובחר בי כעושה התלמידים שלך: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
 		one: 'אדם אחד הוזמן',
@@ -5282,6 +5287,210 @@ class _Translations$games$journey$he extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, שלב למשחק';
 	@override String done({required Object place}) => '${place}, שלב שהושלם';
 	@override String kept({required Object n, required Object total}) => '${n} מתוך ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$he extends Translations$games$exodus$fr {
+	_Translations$games$exodus$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'אמונה';
+	@override String get supplies => 'מזון';
+	@override String get unity => 'אחדות';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} מתוך ${total}';
+	@override String get promiseTitle => 'ההבטחה של השלב';
+	@override String get promiseKeep => 'שמור אותה: תזדקק לה.';
+	@override String get next => 'המשך';
+	@override String get skipStory => 'דלג על הסיפור';
+	@override String get trialStart => 'התחל את המבחן';
+	@override String get trialPassed => 'עברת את המבחן בהצלחה!';
+	@override String get trialFair => 'עברת את המבחן';
+	@override String get trialFailed => 'המבחן נכשל';
+	@override String get trialSkipped => 'דילגנו בשבילך על המבחן.';
+	@override String get falterTitle => 'העם מתנודד';
+	@override String get falterText => 'אמור את ההבטחה כדי להקים את העם.';
+	@override late final _Translations$games$exodus$fallen$he fallen = _Translations$games$exodus$fallen$he._(_root);
+	@override String get invoke => 'אמור את ההבטחה';
+	@override String get invokeDone => 'ההבטחה מקימה את העם!';
+	@override String get lostTitle => 'רוח העם נשברה';
+	@override String get lostText => 'התחל את השלב מההתחלה: ההבטחה מחכה לך.';
+	@override String get retry => 'התחל את השלב מחדש';
+	@override String get engraveTitle => 'חקוק את ההבטחה';
+	@override String get engraveHint => 'גע במילים החסרות, לפי הסדר.';
+	@override String get engraveFlawless => 'נחקקה בלי טעות!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'טעות אחת',
+		two: 'שתי טעויות',
+		other: '${n} טעויות',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'כוכב אחד מתוך 3',
+		two: 'שני כוכבים מתוך 3',
+		other: '${n} כוכבים מתוך 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'שנייה אחת',
+		two: 'שתי שניות',
+		other: '${n} שניות',
+	);
+	@override String get promises => 'ההבטחות שלי';
+	@override String get promisesEmpty => 'עבור שלב כדי לחקוק את ההבטחה הראשונה שלך.';
+	@override String get bricksHint => 'גע במסך כדי לשחרר את הלבנה בדיוק מעל הערימה.';
+	@override String get marchHint => 'גע מעליך או מתחתיך כדי להחליף שורה. התחמק מהסלעים, אסוף את המשפחות.';
+	@override String get springsHint => 'גע בתעלות כדי לסובב אותן, והבא את מי המעיינות עד לתמרים.';
+	@override List<String> get trials => [
+		'הלבנים',
+		'עמוד האש',
+		'בין המים',
+		'שתים עשרה עינות המים',
+	];
+	@override List<List<String>> get story => [
+		[
+			'במצרים פרעה הפך את עמך לעבדים: לבנים, חומר ומכות.',
+			'משה ואהרן מבקשים ממנו לשלח את ישראל. פרעה מסרב.',
+			'וגרוע מזה: הוא מונע את התבן, אבל דורש אותה כמות לבנים כמו קודם.',
+		],
+		[
+			'עשר מכות היכו את מצרים. הלילה הזה הוא האחרון.',
+			'כל משפחה אוכלת את קרבן הפסח, מוכנה לצאת, המקל ביד.',
+			'בבוקר פרעה נכנע: ישראל יוצא ממצרים.',
+		],
+		[
+			'פרעה מתחרט ששילח את ישראל: מרכבותיו רודפות אחריכם.',
+			'לפניכם הים. מאחוריכם צבא מצרים.',
+			'משה נוטה את ידו, ורוח קדים נושבת כל הלילה.',
+		],
+		[
+			'שלושה ימים במדבר שור, בלי למצוא מים.',
+			'במרה המים מרים: איש אינו יכול לשתות אותם.',
+			'העם מתלונן על משה: „מה נשתה?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'הנוגש צועק: חסרות לבנים. מה אתה עושה?',
+			'השכן שלך לא השלים את מכסת הלבנים. הוא עומד להיות מוכה.',
+		],
+		[
+			'משה אמר לאכול את הפסח בחיפזון, לבושים ליציאה. אחיך חושב שזה מיותר.',
+			'בדרך, זרים מבקשים לצאת עם ישראל.',
+		],
+		[
+			'העם בבהלה: „המבלי אין קברים במצרים?” ואתה?',
+			'אתם על הגדה השנייה. המים שבו על המרכבות.',
+		],
+		[
+			'הצמא שורף לך את הגרון. מה אתה עושה?',
+			'באילים יש שתים עשרה עינות מים ושבעים תמרים. המחנה חונה שם.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'לזעוק אל אלוהים עם בני ביתך',
+				'לאסוף קש בסתר',
+				'להאשים את משה ואהרן',
+			],
+			[
+				'לתת לו חלק מהלבנים שלך',
+				'לומר לעצמך שאלוהים שכח אתכם',
+				'להזכיר לו את ההבטחה לאברהם',
+			],
+		],
+		[
+			[
+				'לעשות בדיוק מה שאלוהים אמר',
+				'למלא קודם את השקים',
+				'ללעוג להוראות האלה',
+			],
+			[
+				'לקבל אותם במחנה',
+				'לתת להם את צידת הדרך שלך',
+				'להתפלל בשבילם ולהביא אותם אל משה',
+			],
+		],
+		[
+			[
+				'לצעוק איתם נגד משה',
+				'לשתוק ולחכות לה׳',
+				'להרגיע את משפחתך ולשמור אותה קרוב אליך',
+			],
+			[
+				'לשיר עם משה ומרים',
+				'לאסוף את מה שמצרים השאירה על החוף',
+				'לפחד כבר מהמשך הדרך',
+			],
+		],
+		[
+			[
+				'להתלונן עם האחרים',
+				'לזעוק אל ה׳, כמו משה',
+				'לשמור את הנאד שלך לעצמך',
+			],
+			[
+				'להשקות קודם את החלשים',
+				'להודות לה׳ הרופא',
+				'לבזבז את המים: יש מספיק',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'אתם מתפללים עד מאוחר בלילה. פחות מנוחה, אבל אלוהים שומע.',
+				'אתה עומד במכסה, אבל כל אחד חושב רק על עצמו.',
+				'כמו שוטרי בני ישראל, אתה מאשים את משה. העם מתפלג.',
+			],
+			[
+				'אתה מותש, אבל השכן שלך ניצל. העם מתלכד.',
+				'הייאוש משתלט עליך. ובכל זאת, אלוהים זוכר את בריתו.',
+				'אתם מרימים את הראש: אלוהים הבטיח ארץ לאבותיכם.',
+			],
+		],
+		[
+			[
+				'המשפחה שלך מוכנה, המקל ביד, כמו שאלוהים ציווה.',
+				'השקים מלאים, אבל החפצים שלך באו לפני דבר אלוהים.',
+				'הלעג שלך זורע ספק במשפחה.',
+			],
+			[
+				'ערב רב עולה עם ישראל. המחנה גדל.',
+				'הם אוכלים לשובע, אבל הדרך ארוכה והצידה שלך הולכת ונגמרת.',
+				'משה מקבל אותם. אתה חולק מעט, והאמונה שלך גדלה.',
+			],
+		],
+		[
+			[
+				'הפחד משתלט. אתה שוכח את כל מה שאלוהים כבר עשה.',
+				'אתה נשאר רגוע, אבל סביבך יש שחושבים שאתה תמים.',
+				'בני ביתך נצמדים אליך. אתם מחכים יחד.',
+			],
+			[
+				'השירה עולה: „עזי וזמרת יה.”',
+				'השקים שלך מתמלאים בזמן שהאחרים מהללים את אלוהים. נוזפים בך על כך.',
+				'רק עכשיו ראית את הים נבקע, וכבר אתה מפקפק.',
+			],
+		],
+		[
+			[
+				'התלונות גוברות והמחנה קם נגד משה.',
+				'ה׳ מראה למשה עץ: הוא מושלך למים, והם נעשים מתוקים.',
+				'הנאד שלך עדיין מלא, אבל הביטחון שלך נסגר.',
+			],
+			[
+				'הזקנים והילדים שותים ראשונים. השלום חוזר למחנה.',
+				'אתה זוכר את דברו: „אני ה׳ רופאך.”',
+				'המים לא חסרים היום, אבל נאדות הדרך ריקים.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'כוכב אחד',
+		two: '${n} כוכבים',
+		other: '${n} כוכבים',
+	);
 }
 
 // Path: tour.spaces
@@ -5980,6 +6189,18 @@ class _Translations$journey$steps$firstEncouragement$he extends Translations$jou
 	// Translations
 	@override String get title => 'מעודד';
 	@override String get text => 'שלח דברי עידוד לתלמיד.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$he extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'אמונת העם אוזלת.';
+	@override String get supplies => 'הצידה אזלה.';
+	@override String get unity => 'העם מתפלג.';
 }
 
 // Path: tour.steps.homeDay
@@ -7944,6 +8165,7 @@ extension on TranslationsHe {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'מילון מקראי: ״${word}״',
 			'bibleStudy.noEntries' => 'אין במילון ערך על הפסוקים האלה.',
 			'bibleStudy.inEnglish' => 'הערכים באנגלית בינתיים.',
+			'bibleStudy.translatedByAi' => 'ערכים שתורגמו מאנגלית בבינה מלאכותית.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, נחלת הכלל), דרך Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'עברית',
 			'bibleStudy.greek' => 'יוונית',
@@ -7991,9 +8213,9 @@ extension on TranslationsHe {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'להסיר את ${version} מהטלפון שלך?',
 			'bible.removeDownloadText' => 'הפרקים שכבר קראת נשארים זמינים במצב לא מקוון.',
 			'bible.offline' => 'הפרק הזה עדיין לא בטלפון שלך. התחבר שוב לרשת, או הורד את המקרא הזה כדי לקרוא אותו בלי רשת.',
-			'bible.notInVersion' => 'הקטע הזה אינו בתרגום הזה.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'הקטע הזה אינו בתרגום הזה.',
 			'bible.marks' => 'הפסוקים שלי',
 			'bible.favorites' => 'שמורים',
 			'bible.highlights' => 'מסומנים',
@@ -8062,6 +8284,7 @@ extension on TranslationsHe {
 			'bible.listen.play' => 'נגן',
 			'bible.listen.pause' => 'השהה',
 			'bible.listen.creditHint' => 'פתח את אתר Trésorsonore',
+			'bible.listen.creditHintBsb' => 'פתיחת האתר OpenBible.com',
 			'bible.listen.progress' => 'התקדמות הפרק',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} מתוך ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} דק׳ ${s} שנ׳',
@@ -8070,7 +8293,7 @@ extension on TranslationsHe {
 			'bible.listen.collapse' => 'כווץ',
 			'bible.listen.more' => 'אפשרויות נוספות',
 			'bible.listen.share' => 'שתף',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'בחר את הספר והפרק',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · קול בלבד',
@@ -8078,8 +8301,8 @@ extension on TranslationsHe {
 			'bible.listen.variantMain' => 'הגרסה הראשית',
 			'bible.listen.variantVoice' => 'קול בלבד',
 			'bible.listen.read' => 'קרא',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'הקול של Trésorsonore מקריא את תרגום לואי סגון 1910.',
+			'bible.listen.voiceInfoBsb' => 'בארי הייז קורא את Berean Standard Bible ‏(BSB).',
 			'bible.listen.music' => 'מוזיקת רקע',
 			'bible.listen.noMusic' => 'בלי מוזיקה',
 			'bible.listen.musicLow' => 'נמוכה',
@@ -8100,7 +8323,7 @@ extension on TranslationsHe {
 			'bible.listen.offline' => 'אין רשת',
 			'bible.listen.offlineText' => 'הפרק הזה עדיין לא בטלפון שלך.',
 			'bible.listen.phoneVoice' => 'האזן בקול של הטלפון',
-			'bible.listen.fromStart' => 'Trésorsonore מקריא את הפרק מההתחלה.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} מקריא את הפרק מההתחלה.',
 			'bible.listen.fromChapter' => 'האזן לפרק',
 			'bible.listen.stopMusic' => 'עצור את המוזיקה',
 			'bible.listen.open' => 'פתח את הנגן',
@@ -8157,6 +8380,8 @@ extension on TranslationsHe {
 			'bible.studyHome.searchText' => 'קטע או מילים',
 			'bible.studyHome.concordance' => 'מפתח מילים',
 			'bible.studyHome.concordanceText' => 'מילה בכל המקרא',
+			'bible.studyHome.dictionary' => 'מילון',
+			'bible.studyHome.dictionaryText' => 'אנשים, מקומות ומילים בכתבי הקודש',
 			'bible.studyHome.meditation' => 'הגות',
 			'bible.studyHome.meditationText' => 'פסוק היום, בהגות',
 			'bible.studyHome.versions' => 'תרגומים',
@@ -8502,12 +8727,12 @@ extension on TranslationsHe {
 			'biblePlan.order' => 'סדר',
 			'biblePlan.orders.canonical' => 'ספר אחר ספר',
 			'biblePlan.orders.parallel' => 'ישנה + חדשה בכל יום',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'תזכורת יומית',
 			'biblePlan.reminderAt' => 'שעת התזכורת',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} פרקים ב-${days} ימים, בערך ${perDay} ביום',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'פרק אחד', two: 'שני פרקים', other: '${n} פרקים', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'ב-${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'בערך ${perDay} ביום',
 			'biblePlan.customDays' => 'מספר ימים',
@@ -9016,12 +9241,12 @@ extension on TranslationsHe {
 			'finances.categories.other' => 'אחר',
 			'finances.plan.title' => 'התוכנית שלי לחודש',
 			'finances.plan.noIncome' => 'רשום את ההכנסות שלך: התוכנית תתמלא מעצמה.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'קבוע',
 			'finances.plan.toGive' => ({required Object amount}) => 'לתת: ${amount}',
 			'finances.plan.given' => 'ניתן',
 			'finances.plan.carried' => ({required Object amount}) => 'מתוכם ${amount} הועברו',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'להפריש: ${amount}',
 			'finances.plan.saved' => 'הופרש',
 			'finances.plan.choosePercent' => 'בחר אחוז',
@@ -9392,7 +9617,7 @@ extension on TranslationsHe {
 			'invite.screen.discipleText' => 'התלמיד העתידי שלך נרשם עם הקישור הזה: הוא שולח לך בקשת עושה תלמידים, שאתה מאשר בהקשה אחת. אחרי השבוע הראשון שלו, חודש Premium לכל אחד מכם.',
 			'invite.screen.toDisciple' => 'הולך עם מישהו? שלח את קישור עושה התלמידים שלך',
 			'invite.screen.shareButton' => 'שתף את הקישור שלי',
-			'invite.screen.share' => ({required Object link}) => 'אני מזמין אותך ל-CMFI Connect, האפליקציה של הקהילה לרשום כל יום את ההליכה שלך עם אלוהים. הירשם עם הקישור שלי: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'הזמנה ממני ל-CMFI Connect, האפליקציה של CMFI לצמוח עם אלוהים בכל יום: כתבי הקודש לקריאה, להאזנה וללימוד, מזמורים, תפילה וזמני התבודדות, דרשות, משחקי תנ"ך, אירועים, ואפילו הדוח היומי והכספים שלך. הירשם/י עם הקישור שלי: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'אני מזמין אותך ל-CMFI Connect כדי ללכת איתך עם אלוהים. הירשם עם הקישור הזה ובחר בי כעושה התלמידים שלך: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'אדם אחד הוזמן', two: '${n} אנשים הוזמנו', other: '${n} אנשים הוזמנו', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: '${n} השלים את השבוע הראשון', two: '${n} השלימו את השבוע הראשון', other: '${n} השלימו את השבוע הראשון', ), 
@@ -9530,12 +9755,12 @@ extension on TranslationsHe {
 			'games.matchHint' => 'הקש על פריט בצד אחד, ואז על הפריט שמתאים לו בצד השני.',
 			'games.offlineTitle' => 'שחק במצב לא מקוון',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'הורד את השיעור של הקורס הזה', two: 'הורד את שני השיעורים של הקורס הזה', other: 'הורד את ${n} השיעורים של הקורס הזה', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineKept' => 'הקורס שמור בטלפון שלך',
 			'games.offlineLoading' => 'מוריד…',
 			'games.offlineUpdate' => 'עדכן',
 			'games.offlineRemove' => 'הסר מהטלפון',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'הקורס נשמר: אפשר לשחק בלי רשת.',
 			'games.offlineBanner' => 'לא מקוון: השיעורים שלך יישלחו ברגע שהרשת תחזור.',
 			'games.flightShort' => 'בונוס',
@@ -9590,6 +9815,113 @@ extension on TranslationsHe {
 			'games.journey.done' => ({required Object place}) => '${place}, שלב שהושלם',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} מתוך ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'לב אחד', two: 'שני לבבות', other: '${n} לבבות', ), 
+			'games.exodus.faith' => 'אמונה',
+			'games.exodus.supplies' => 'מזון',
+			'games.exodus.unity' => 'אחדות',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} מתוך ${total}',
+			'games.exodus.promiseTitle' => 'ההבטחה של השלב',
+			'games.exodus.promiseKeep' => 'שמור אותה: תזדקק לה.',
+			'games.exodus.next' => 'המשך',
+			'games.exodus.skipStory' => 'דלג על הסיפור',
+			'games.exodus.trialStart' => 'התחל את המבחן',
+			'games.exodus.trialPassed' => 'עברת את המבחן בהצלחה!',
+			'games.exodus.trialFair' => 'עברת את המבחן',
+			'games.exodus.trialFailed' => 'המבחן נכשל',
+			'games.exodus.trialSkipped' => 'דילגנו בשבילך על המבחן.',
+			'games.exodus.falterTitle' => 'העם מתנודד',
+			'games.exodus.falterText' => 'אמור את ההבטחה כדי להקים את העם.',
+			'games.exodus.fallen.faith' => 'אמונת העם אוזלת.',
+			'games.exodus.fallen.supplies' => 'הצידה אזלה.',
+			'games.exodus.fallen.unity' => 'העם מתפלג.',
+			'games.exodus.invoke' => 'אמור את ההבטחה',
+			'games.exodus.invokeDone' => 'ההבטחה מקימה את העם!',
+			'games.exodus.lostTitle' => 'רוח העם נשברה',
+			'games.exodus.lostText' => 'התחל את השלב מההתחלה: ההבטחה מחכה לך.',
+			'games.exodus.retry' => 'התחל את השלב מחדש',
+			'games.exodus.engraveTitle' => 'חקוק את ההבטחה',
+			'games.exodus.engraveHint' => 'גע במילים החסרות, לפי הסדר.',
+			'games.exodus.engraveFlawless' => 'נחקקה בלי טעות!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'טעות אחת', two: 'שתי טעויות', other: '${n} טעויות', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'כוכב אחד מתוך 3', two: 'שני כוכבים מתוך 3', other: '${n} כוכבים מתוך 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'שנייה אחת', two: 'שתי שניות', other: '${n} שניות', ), 
+			'games.exodus.promises' => 'ההבטחות שלי',
+			'games.exodus.promisesEmpty' => 'עבור שלב כדי לחקוק את ההבטחה הראשונה שלך.',
+			'games.exodus.bricksHint' => 'גע במסך כדי לשחרר את הלבנה בדיוק מעל הערימה.',
+			'games.exodus.marchHint' => 'גע מעליך או מתחתיך כדי להחליף שורה. התחמק מהסלעים, אסוף את המשפחות.',
+			'games.exodus.springsHint' => 'גע בתעלות כדי לסובב אותן, והבא את מי המעיינות עד לתמרים.',
+			'games.exodus.trials.0' => 'הלבנים',
+			'games.exodus.trials.1' => 'עמוד האש',
+			'games.exodus.trials.2' => 'בין המים',
+			'games.exodus.trials.3' => 'שתים עשרה עינות המים',
+			'games.exodus.story.0.0' => 'במצרים פרעה הפך את עמך לעבדים: לבנים, חומר ומכות.',
+			'games.exodus.story.0.1' => 'משה ואהרן מבקשים ממנו לשלח את ישראל. פרעה מסרב.',
+			'games.exodus.story.0.2' => 'וגרוע מזה: הוא מונע את התבן, אבל דורש אותה כמות לבנים כמו קודם.',
+			'games.exodus.story.1.0' => 'עשר מכות היכו את מצרים. הלילה הזה הוא האחרון.',
+			'games.exodus.story.1.1' => 'כל משפחה אוכלת את קרבן הפסח, מוכנה לצאת, המקל ביד.',
+			'games.exodus.story.1.2' => 'בבוקר פרעה נכנע: ישראל יוצא ממצרים.',
+			'games.exodus.story.2.0' => 'פרעה מתחרט ששילח את ישראל: מרכבותיו רודפות אחריכם.',
+			'games.exodus.story.2.1' => 'לפניכם הים. מאחוריכם צבא מצרים.',
+			'games.exodus.story.2.2' => 'משה נוטה את ידו, ורוח קדים נושבת כל הלילה.',
+			'games.exodus.story.3.0' => 'שלושה ימים במדבר שור, בלי למצוא מים.',
+			'games.exodus.story.3.1' => 'במרה המים מרים: איש אינו יכול לשתות אותם.',
+			'games.exodus.story.3.2' => 'העם מתלונן על משה: „מה נשתה?”',
+			'games.exodus.questions.0.0' => 'הנוגש צועק: חסרות לבנים. מה אתה עושה?',
+			'games.exodus.questions.0.1' => 'השכן שלך לא השלים את מכסת הלבנים. הוא עומד להיות מוכה.',
+			'games.exodus.questions.1.0' => 'משה אמר לאכול את הפסח בחיפזון, לבושים ליציאה. אחיך חושב שזה מיותר.',
+			'games.exodus.questions.1.1' => 'בדרך, זרים מבקשים לצאת עם ישראל.',
+			'games.exodus.questions.2.0' => 'העם בבהלה: „המבלי אין קברים במצרים?” ואתה?',
+			'games.exodus.questions.2.1' => 'אתם על הגדה השנייה. המים שבו על המרכבות.',
+			'games.exodus.questions.3.0' => 'הצמא שורף לך את הגרון. מה אתה עושה?',
+			'games.exodus.questions.3.1' => 'באילים יש שתים עשרה עינות מים ושבעים תמרים. המחנה חונה שם.',
+			'games.exodus.choices.0.0.0' => 'לזעוק אל אלוהים עם בני ביתך',
+			'games.exodus.choices.0.0.1' => 'לאסוף קש בסתר',
+			'games.exodus.choices.0.0.2' => 'להאשים את משה ואהרן',
+			'games.exodus.choices.0.1.0' => 'לתת לו חלק מהלבנים שלך',
+			'games.exodus.choices.0.1.1' => 'לומר לעצמך שאלוהים שכח אתכם',
+			'games.exodus.choices.0.1.2' => 'להזכיר לו את ההבטחה לאברהם',
+			'games.exodus.choices.1.0.0' => 'לעשות בדיוק מה שאלוהים אמר',
+			'games.exodus.choices.1.0.1' => 'למלא קודם את השקים',
+			'games.exodus.choices.1.0.2' => 'ללעוג להוראות האלה',
+			'games.exodus.choices.1.1.0' => 'לקבל אותם במחנה',
+			'games.exodus.choices.1.1.1' => 'לתת להם את צידת הדרך שלך',
+			'games.exodus.choices.1.1.2' => 'להתפלל בשבילם ולהביא אותם אל משה',
+			'games.exodus.choices.2.0.0' => 'לצעוק איתם נגד משה',
+			'games.exodus.choices.2.0.1' => 'לשתוק ולחכות לה׳',
+			'games.exodus.choices.2.0.2' => 'להרגיע את משפחתך ולשמור אותה קרוב אליך',
+			'games.exodus.choices.2.1.0' => 'לשיר עם משה ומרים',
+			'games.exodus.choices.2.1.1' => 'לאסוף את מה שמצרים השאירה על החוף',
+			'games.exodus.choices.2.1.2' => 'לפחד כבר מהמשך הדרך',
+			'games.exodus.choices.3.0.0' => 'להתלונן עם האחרים',
+			'games.exodus.choices.3.0.1' => 'לזעוק אל ה׳, כמו משה',
+			'games.exodus.choices.3.0.2' => 'לשמור את הנאד שלך לעצמך',
+			'games.exodus.choices.3.1.0' => 'להשקות קודם את החלשים',
+			'games.exodus.choices.3.1.1' => 'להודות לה׳ הרופא',
+			'games.exodus.choices.3.1.2' => 'לבזבז את המים: יש מספיק',
+			'games.exodus.outcomes.0.0.0' => 'אתם מתפללים עד מאוחר בלילה. פחות מנוחה, אבל אלוהים שומע.',
+			'games.exodus.outcomes.0.0.1' => 'אתה עומד במכסה, אבל כל אחד חושב רק על עצמו.',
+			'games.exodus.outcomes.0.0.2' => 'כמו שוטרי בני ישראל, אתה מאשים את משה. העם מתפלג.',
+			'games.exodus.outcomes.0.1.0' => 'אתה מותש, אבל השכן שלך ניצל. העם מתלכד.',
+			'games.exodus.outcomes.0.1.1' => 'הייאוש משתלט עליך. ובכל זאת, אלוהים זוכר את בריתו.',
+			'games.exodus.outcomes.0.1.2' => 'אתם מרימים את הראש: אלוהים הבטיח ארץ לאבותיכם.',
+			'games.exodus.outcomes.1.0.0' => 'המשפחה שלך מוכנה, המקל ביד, כמו שאלוהים ציווה.',
+			'games.exodus.outcomes.1.0.1' => 'השקים מלאים, אבל החפצים שלך באו לפני דבר אלוהים.',
+			'games.exodus.outcomes.1.0.2' => 'הלעג שלך זורע ספק במשפחה.',
+			'games.exodus.outcomes.1.1.0' => 'ערב רב עולה עם ישראל. המחנה גדל.',
+			'games.exodus.outcomes.1.1.1' => 'הם אוכלים לשובע, אבל הדרך ארוכה והצידה שלך הולכת ונגמרת.',
+			'games.exodus.outcomes.1.1.2' => 'משה מקבל אותם. אתה חולק מעט, והאמונה שלך גדלה.',
+			'games.exodus.outcomes.2.0.0' => 'הפחד משתלט. אתה שוכח את כל מה שאלוהים כבר עשה.',
+			'games.exodus.outcomes.2.0.1' => 'אתה נשאר רגוע, אבל סביבך יש שחושבים שאתה תמים.',
+			'games.exodus.outcomes.2.0.2' => 'בני ביתך נצמדים אליך. אתם מחכים יחד.',
+			'games.exodus.outcomes.2.1.0' => 'השירה עולה: „עזי וזמרת יה.”',
+			'games.exodus.outcomes.2.1.1' => 'השקים שלך מתמלאים בזמן שהאחרים מהללים את אלוהים. נוזפים בך על כך.',
+			'games.exodus.outcomes.2.1.2' => 'רק עכשיו ראית את הים נבקע, וכבר אתה מפקפק.',
+			'games.exodus.outcomes.3.0.0' => 'התלונות גוברות והמחנה קם נגד משה.',
+			'games.exodus.outcomes.3.0.1' => 'ה׳ מראה למשה עץ: הוא מושלך למים, והם נעשים מתוקים.',
+			'games.exodus.outcomes.3.0.2' => 'הנאד שלך עדיין מלא, אבל הביטחון שלך נסגר.',
+			'games.exodus.outcomes.3.1.0' => 'הזקנים והילדים שותים ראשונים. השלום חוזר למחנה.',
+			'games.exodus.outcomes.3.1.1' => 'אתה זוכר את דברו: „אני ה׳ רופאך.”',
+			'games.exodus.outcomes.3.1.2' => 'המים לא חסרים היום, אבל נאדות הדרך ריקים.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'כוכב אחד', two: '${n} כוכבים', other: '${n} כוכבים', ), 
 			'sheetImport.title' => 'ייבוא מ-Excel',
 			'sheetImport.intro' => 'מלא את הימים הקודמים שלך בבת אחת: קובץ Excel, שורה אחת לכל יום. יום שכבר יש לו דוח לא יוחלף לעולם.',
 			'sheetImport.dateColumn' => 'תאריך',

@@ -1911,6 +1911,7 @@
     "dictionaryOf": "Kamusi ya Biblia: “{word}”",
     "noEntries": "Kamusi haina makala kuhusu mistari hii.",
     "inEnglish": "Makala kwa sasa ziko kwa Kiingereza.",
+    "translatedByAi": "Makala yametafsiriwa kutoka Kiingereza kwa akili bandia.",
     "dictionarySource": "Easton's Bible Dictionary (1897, mali ya umma), kupitia Theographic Bible Metadata (CC BY-SA 4.0)",
     "hebrew": "Kiebrania",
     "greek": "Kigiriki",
@@ -2049,6 +2050,7 @@
       "play": "Sikiliza",
       "pause": "Sitisha",
       "creditHint": "Fungua tovuti ya Trésorsonore",
+      "creditHintBsb": "Fungua tovuti ya OpenBible.com",
       "progress": "Maendeleo ya sura",
       "progressValue": "{position} kati ya {duration}",
       "minutes": "dak {m} sek {s}",
@@ -2057,7 +2059,7 @@
       "collapse": "Punguza",
       "more": "Chaguo zaidi",
       "share": "Shiriki",
-      "shared": "{reference} · Trésorsonore",
+      "shared": "{reference} · {voice}",
       "choose": "Chagua kitabu na sura",
       "source": "LSG · Trésorsonore",
       "sourceVoice": "LSG · Sauti pekee",
@@ -2065,8 +2067,8 @@
       "variantMain": "Toleo kuu",
       "variantVoice": "Sauti pekee",
       "read": "Soma",
-      "voiceChip": "Trésorsonore",
       "voiceInfo": "Sauti ya Trésorsonore inasoma Louis Segond 1910.",
+      "voiceInfoBsb": "Barry Hays anasoma Berean Standard Bible (BSB).",
       "music": "Muziki wa nyuma",
       "noMusic": "Bila muziki",
       "musicLow": "Chini",
@@ -2090,7 +2092,7 @@
       "offline": "Hakuna mtandao",
       "offlineText": "Sura hii bado haiko kwenye simu yako.",
       "phoneVoice": "Sikiliza kwa sauti ya simu",
-      "fromStart": "Trésorsonore inasoma sura tangu mwanzo.",
+      "fromStart": "{voice} inasoma sura tangu mwanzo.",
       "fromChapter": "Sikiliza sura",
       "stopMusic": "Simamisha muziki",
       "open": "Fungua usikilizaji",
@@ -2151,6 +2153,8 @@
       "searchText": "Kifungu au maneno",
       "concordance": "Itifaki",
       "concordanceText": "Neno katika Biblia nzima",
+      "dictionary": "Kamusi",
+      "dictionaryText": "Watu, mahali na maneno ya Biblia",
       "meditation": "Tafakari",
       "meditationText": "Mstari wa siku, uliotafakariwa",
       "versions": "Matoleo",
@@ -3829,7 +3833,7 @@
       "discipleText": "Mwanafunzi wako wa baadaye anajisajili kwa kiungo hiki: anakutumia ombi la mfanya wanafunzi, unalikubali kwa mguso mmoja. Baada ya wiki yao ya kwanza, mwezi wa Premium kwa kila mmoja wenu.",
       "toDisciple": "Unatembea na mtu? Tuma kiungo chako cha mfanya wanafunzi",
       "shareButton": "Shiriki kiungo changu",
-      "share": "Nakualika kwenye CMFI Connect, programu ya jumuiya ya kuandika safari yako na Mungu kila siku. Jisajili kwa kiungo changu: {link}",
+      "share": "Nakualika kwenye CMFI Connect, programu ya CMFI ya kukua na Mungu kila siku: Biblia ya kusoma, kusikiliza na kujifunza, nyimbo, maombi na mafungo, mafundisho, michezo ya Biblia, matukio, na hata ripoti yako ya kila siku na fedha zako. Jisajili kwa kiungo changu: {link}",
       "discipleShare": "Nakualika kwenye CMFI Connect ili nitembee nawe pamoja na Mungu. Jisajili kwa kiungo hiki na unichague kama mfanya wanafunzi wako: {link}",
       "invited(plural, param=n)": {
         "one": "Mtu {n} amealikwa",
@@ -4082,6 +4086,203 @@
     "flightHearts(plural, param=n)": {
       "one": "Moyo {n}",
       "other": "Mioyo {n}"
+    },
+    "exodus": {
+      "faith": "Imani",
+      "supplies": "Chakula",
+      "unity": "Umoja",
+      "gauge": "{name}, {n} kati ya {total}",
+      "promiseTitle": "Ahadi ya hatua hii",
+      "promiseKeep": "Ishike: utaihitaji.",
+      "next": "Endelea",
+      "skipStory": "Ruka simulizi",
+      "trialStart": "Anza jaribu",
+      "trialPassed": "Umeshinda jaribu!",
+      "trialFair": "Umepita jaribu",
+      "trialFailed": "Jaribu limeshindikana",
+      "trialSkipped": "Jaribu limerukwa kwa ajili yako.",
+      "falterTitle": "Watu wanayumba",
+      "falterText": "Kariri ahadi ili kuwainua watu.",
+      "fallen": {
+        "faith": "Imani ya watu imekaribia kwisha.",
+        "supplies": "Chakula kimekwisha.",
+        "unity": "Watu wanagawanyika."
+      },
+      "invoke": "Kariri ahadi",
+      "invokeDone": "Ahadi inawainua watu!",
+      "lostTitle": "Watu wamevunjika moyo",
+      "lostText": "Anza hatua upya tangu mwanzo: ahadi inakusubiri.",
+      "retry": "Anza hatua upya",
+      "engraveTitle": "Chonga ahadi",
+      "engraveHint": "Gusa maneno yanayokosekana, kwa mpangilio.",
+      "engraveFlawless": "Imechongwa bila kosa!",
+      "mistakes(plural, param=n)": {
+        "one": "Kosa {n}",
+        "other": "Makosa {n}"
+      },
+      "stars(plural, param=n)": {
+        "one": "Nyota {n} kati ya 3",
+        "other": "Nyota {n} kati ya 3"
+      },
+      "seconds(plural, param=n)": {
+        "one": "Sekunde {n}",
+        "other": "Sekunde {n}"
+      },
+      "promises": "Ahadi zangu",
+      "promisesEmpty": "Vuka hatua moja ili kuchonga ahadi yako ya kwanza.",
+      "bricksHint": "Gusa skrini ili kuachia tofali juu kabisa ya rundo.",
+      "marchHint": "Gusa juu au chini yako ili kubadilisha mstari. Epuka miamba, kusanya familia.",
+      "springsHint": "Gusa mifereji ili kuigeuza, na ulete maji ya chemchemi hadi kwenye mitende.",
+      "trials": [
+        "Matofali",
+        "Nguzo ya moto",
+        "Katikati ya maji",
+        "Chemchemi kumi na mbili"
+      ],
+      "story": [
+        [
+          "Huko Misri, Farao amewafanya watu wako watumwa: matofali, chokaa na mapigo.",
+          "Musa na Haruni wanamwomba awape Israeli ruhusa waende. Farao anakataa.",
+          "Zaidi ya hayo: anaondoa majani, lakini anataka matofali mengi kama zamani."
+        ],
+        [
+          "Mapigo kumi yameipiga Misri. Usiku huu ni wa mwisho.",
+          "Kila familia inakula mwana-kondoo wa Pasaka, tayari kuondoka, fimbo mkononi.",
+          "Asubuhi, Farao anakubali: Israeli wanatoka Misri."
+        ],
+        [
+          "Farao anajuta kuwaachia Israeli: magari yake ya vita yanawafuatia.",
+          "Mbele yenu, bahari. Nyuma yenu, jeshi la Misri.",
+          "Musa ananyosha mkono wake, na upepo wa mashariki unavuma usiku kucha."
+        ],
+        [
+          "Siku tatu katika jangwa la Shuri, bila kupata maji.",
+          "Huko Mara, maji ni machungu: hakuna anayeweza kuyanywa.",
+          "Watu wanamnung’unikia Musa: “Tunywe nini?”"
+        ]
+      ],
+      "questions": [
+        [
+          "Msimamizi wa kazi anapiga kelele: matofali yamepungua. Unafanya nini?",
+          "Jirani yako hajamaliza hesabu yake ya matofali. Atapigwa."
+        ],
+        [
+          "Musa amesema mle Pasaka kwa haraka, mkiwa mmevaa tayari kuondoka. Ndugu yako anaona haina maana.",
+          "Njiani, wageni wanaomba kuondoka pamoja na Israeli."
+        ],
+        [
+          "Watu wanaogopa: “Je! Hapakuwa na makaburi katika Misri?” Na wewe?",
+          "Mko ng’ambo ya pili. Maji yamerudi juu ya magari ya vita."
+        ],
+        [
+          "Kiu inakuunguza koo. Unafanya nini?",
+          "Huko Elimu kuna chemchemi kumi na mbili na mitende sabini. Kambi inatua hapo."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Kumlilia Mungu pamoja na watu wako",
+            "Kukusanya mabua kwa siri",
+            "Kuwalaumu Musa na Haruni"
+          ],
+          [
+            "Kumpa sehemu ya matofali yako",
+            "Kujiambia kwamba Mungu amewasahau",
+            "Kumkumbusha ahadi aliyopewa Ibrahimu"
+          ]
+        ],
+        [
+          [
+            "Kufanya sawasawa na alivyosema Mungu",
+            "Kujaza mifuko yenu kwanza",
+            "Kudhihaki maagizo haya"
+          ],
+          [
+            "Kuwakaribisha kambini",
+            "Kuwapa chakula chako cha safari",
+            "Kuwaombea na kuwapeleka kwa Musa"
+          ]
+        ],
+        [
+          [
+            "Kupiga kelele pamoja nao dhidi ya Musa",
+            "Kunyamaza na kumngoja BWANA",
+            "Kuituliza familia yako na kuiweka karibu nawe"
+          ],
+          [
+            "Kuimba pamoja na Musa na Miriamu",
+            "Kuokota kile Misri ilichoacha ufuoni",
+            "Kuanza kuiogopa safari iliyo mbele"
+          ]
+        ],
+        [
+          [
+            "Kunung’unika pamoja na wengine",
+            "Kumlilia BWANA, kama Musa",
+            "Kujiwekea kiriba chako"
+          ],
+          [
+            "Kuwanywesha kwanza walio dhaifu",
+            "Kumshukuru BWANA anayeponya",
+            "Kupoteza maji: yapo ya kutosha"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Mnaomba hadi usiku wa manane. Mapumziko machache, lakini Mungu anasikia.",
+            "Unatimiza hesabu yako, lakini sasa kila mtu anajifikiria mwenyewe tu.",
+            "Kama wasimamizi wa Israeli, unamlaumu Musa. Watu wanagawanyika."
+          ],
+          [
+            "Unachoka sana, lakini jirani yako ameepushwa. Watu wanashikamana.",
+            "Kukata tamaa kunakuvamia. Hata hivyo, Mungu analikumbuka agano lake.",
+            "Mnainua vichwa: Mungu aliwaahidi baba zenu nchi."
+          ]
+        ],
+        [
+          [
+            "Familia yako iko tayari, fimbo mkononi, kama Mungu alivyoamuru.",
+            "Mifuko imejaa, lakini mali zako zimetangulia neno la Mungu.",
+            "Dhihaka yako inapanda shaka katika familia."
+          ],
+          [
+            "Kundi kubwa la watu wa kila aina linapanda pamoja na Israeli. Kambi inakua.",
+            "Wanakula na kushiba, lakini njia ni ndefu na akiba yako inapungua.",
+            "Musa anawapokea. Unagawa kidogo, na imani yako inakua."
+          ]
+        ],
+        [
+          [
+            "Hofu inakushinda. Unasahau yote ambayo Mungu ameshafanya.",
+            "Unabaki mtulivu, lakini baadhi ya walio karibu nawe wanakuona mjinga.",
+            "Watu wako wanakushikilia karibu. Mnasubiri pamoja."
+          ],
+          [
+            "Wimbo unapanda: “BWANA ni nguvu zangu, na wimbo wangu.”",
+            "Mifuko yako inajaa wakati wengine wanamsifu Mungu. Wanakulaumu kwa hilo.",
+            "Umetoka tu kuona bahari ikigawanyika, na tayari unatia shaka."
+          ]
+        ],
+        [
+          [
+            "Manung’uniko yanaongezeka na kambi inainuka dhidi ya Musa.",
+            "BWANA anamwonyesha Musa mti: ukitupwa majini, maji yanakuwa matamu.",
+            "Kiriba chako bado kimejaa, lakini tumaini lako limefungika."
+          ],
+          [
+            "Wazee na watoto wanakunywa kwanza. Kambi inapata amani tena.",
+            "Unakumbuka neno lake: “Mimi ni BWANA nikuponyaye.”",
+            "Maji hayakosekani leo, lakini viriba vya safari ni vitupu."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "nyota {n}",
+        "other": "nyota {n}"
+      }
     }
   },
   "sheetImport": {

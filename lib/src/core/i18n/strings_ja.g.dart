@@ -1147,6 +1147,7 @@ class _Translations$bibleStudy$ja extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => '聖書辞典: 「${word}」';
 	@override String get noEntries => 'これらの聖句についての項目は辞典にありません。';
 	@override String get inEnglish => '項目は今のところ英語です。';
+	@override String get translatedByAi => '項目は人工知能によって英語から翻訳されています。';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary(1897年、パブリックドメイン)、Theographic Bible Metadata経由(CC BY-SA 4.0)';
 	@override String get hebrew => 'ヘブライ語';
 	@override String get greek => 'ギリシャ語';
@@ -2504,6 +2505,7 @@ class _Translations$games$ja extends Translations$games$fr {
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: 'ハート${n}個',
 	);
+	@override late final _Translations$games$exodus$ja exodus = _Translations$games$exodus$ja._(_root);
 }
 
 // Path: sheetImport
@@ -3989,6 +3991,7 @@ class _Translations$bible$listen$ja extends Translations$bible$listen$fr {
 	@override String get play => '再生';
 	@override String get pause => '一時停止';
 	@override String get creditHint => 'Trésorsonoreのウェブサイトを開く';
+	@override String get creditHintBsb => 'OpenBible.com のサイトを開く';
 	@override String get progress => '章の進み具合';
 	@override String progressValue({required Object duration, required Object position}) => '${duration}中${position}';
 	@override String minutes({required Object m, required Object s}) => '${m}分${s}秒';
@@ -3997,7 +4000,7 @@ class _Translations$bible$listen$ja extends Translations$bible$listen$fr {
 	@override String get collapse => '閉じる';
 	@override String get more => 'その他のオプション';
 	@override String get share => '共有';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => '書と章を選ぶ';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · 声のみ';
@@ -4005,8 +4008,8 @@ class _Translations$bible$listen$ja extends Translations$bible$listen$fr {
 	@override String get variantMain => '標準版';
 	@override String get variantVoice => '声のみ';
 	@override String get read => '読む';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonoreの声が、ルイ・セゴン訳1910年版を朗読します。';
+	@override String get voiceInfoBsb => 'Barry Hays が Berean Standard Bible（BSB）を朗読します。';
 	@override String get music => 'BGM';
 	@override String get noMusic => '音楽なし';
 	@override String get musicLow => '小';
@@ -4029,7 +4032,7 @@ class _Translations$bible$listen$ja extends Translations$bible$listen$fr {
 	@override String get offline => 'ネットワークなし';
 	@override String get offlineText => 'この章はまだスマホにありません。';
 	@override String get phoneVoice => 'スマホの音声で聴く';
-	@override String get fromStart => 'Trésorsonoreが章を最初から朗読します。';
+	@override String fromStart({required Object voice}) => '${voice}が章を最初から朗読します。';
 	@override String get fromChapter => '章を聴く';
 	@override String get stopMusic => '音楽を止める';
 	@override String get open => 'プレーヤーを開く';
@@ -4081,6 +4084,8 @@ class _Translations$bible$studyHome$ja extends Translations$bible$studyHome$fr {
 	@override String get searchText => '箇所や言葉で';
 	@override String get concordance => 'コンコーダンス';
 	@override String get concordanceText => '聖書全体で言葉を探す';
+	@override String get dictionary => '辞典';
+	@override String get dictionaryText => '聖書の人物・地名・ことば';
 	@override String get meditation => '黙想';
 	@override String get meditationText => '今日の御言葉を黙想する';
 	@override String get versions => '訳';
@@ -4883,7 +4888,7 @@ class _Translations$invite$screen$ja extends Translations$invite$screen$fr {
 	@override String get discipleText => '未来の弟子がこのリンクで登録すると、あなたに弟子づくりの師のリクエストが届きます。ワンタップで承認できます。相手の最初の1週間のあと、お二人それぞれにPremium 1か月。';
 	@override String get toDisciple => 'だれかとともに歩んでいる? 弟子づくりの師のリンクを送ろう';
 	@override String get shareButton => 'リンクを共有';
-	@override String share({required Object link}) => 'CMFI Connectに招待します。神との歩みを毎日記録できる、共同体のアプリです。わたしのリンクから登録してね: ${link}';
+	@override String share({required Object link}) => 'CMFI Connect に招待します。CMFI のアプリで、毎日神さまとともに成長できます。聖書を読む・聴く・学ぶ、賛美歌、祈りとリトリート、メッセージ、聖書ゲーム、イベント、そして毎日の記録や家計の管理まで。私のリンクから登録してね：${link}';
 	@override String discipleShare({required Object link}) => 'CMFI Connectに招待します。神とともに、あなたと一緒に歩むためです。このリンクから登録して、わたしを弟子づくりの師に選んでね: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n}人を招待',
@@ -4961,6 +4966,202 @@ class _Translations$games$journey$ja extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}、遊べるステージ';
 	@override String done({required Object place}) => '${place}、クリア済みのステージ';
 	@override String kept({required Object total, required Object n}) => '${total}中${n}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$ja extends Translations$games$exodus$fr {
+	_Translations$games$exodus$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => '信仰';
+	@override String get supplies => '食糧';
+	@override String get unity => '団結';
+	@override String gauge({required Object name, required Object total, required Object n}) => '${name}、${total}中${n}';
+	@override String get promiseTitle => 'このステージの約束';
+	@override String get promiseKeep => '覚えておこう。きっと必要になる。';
+	@override String get next => '続ける';
+	@override String get skipStory => '物語をスキップ';
+	@override String get trialStart => '試練を始める';
+	@override String get trialPassed => '試練に成功！';
+	@override String get trialFair => '試練をクリア';
+	@override String get trialFailed => '試練に失敗';
+	@override String get trialSkipped => 'この試練はスキップされた。';
+	@override String get falterTitle => '民がくじけそうだ';
+	@override String get falterText => '約束を唱えて民を立ち上がらせよう。';
+	@override late final _Translations$games$exodus$fallen$ja fallen = _Translations$games$exodus$fallen$ja._(_root);
+	@override String get invoke => '約束を唱える';
+	@override String get invokeDone => '約束が民を立ち上がらせた！';
+	@override String get lostTitle => '民は気落ちしてしまった';
+	@override String get lostText => 'このステージを最初からやり直そう。約束が待っている。';
+	@override String get retry => 'ステージをやり直す';
+	@override String get engraveTitle => '約束を刻もう';
+	@override String get engraveHint => '足りない言葉を順番にタップしよう。';
+	@override String get engraveFlawless => 'ノーミスで刻めた！';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: 'ミス${n}回',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '星${n}/3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n}秒',
+	);
+	@override String get promises => 'わたしの約束';
+	@override String get promisesEmpty => 'ステージをクリアして、最初の約束を刻もう。';
+	@override String get bricksHint => '画面をタップして、積んだれんがの真上にれんがを落とそう。';
+	@override String get marchHint => '自分の上か下をタップして列を変えよう。岩をよけて、家族を集めよう。';
+	@override String get springsHint => '水路をタップして回し、泉の水をなつめやしの木まで引こう。';
+	@override List<String> get trials => [
+		'れんが',
+		'火の柱',
+		'水の間を',
+		'十二の泉',
+	];
+	@override List<List<String>> get story => [
+		[
+			'エジプトで、ファラオはあなたの民を奴隷にした。れんが、しっくい、そしてむち。',
+			'モーセとアロンは、イスラエルを去らせるよう求める。ファラオは拒む。',
+			'さらに悪いことに、わらを与えず、れんがの数はこれまでどおりだと命じる。',
+		],
+		[
+			'十の災いがエジプトを打った。今夜が最後の夜だ。',
+			'どの家族も過越の小羊を食べる。杖を手に、旅立つ用意をして。',
+			'朝、ファラオは折れ、イスラエルはエジプトを出る。',
+		],
+		[
+			'ファラオはイスラエルを去らせたことを悔やみ、戦車で追ってくる。',
+			'前には海。後ろにはエジプトの軍勢。',
+			'モーセが手を差し伸べると、東風が一晩中吹いた。',
+		],
+		[
+			'シュルの荒野を三日進んでも、水が見つからない。',
+			'マラの水は苦くて、だれも飲めない。',
+			'民はモーセにつぶやく。「わたしたちは何を飲むのですか」',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'監督が怒鳴る。れんがが足りない。どうする？',
+			'隣の人がれんがのノルマを終えていない。このままでは打たれてしまう。',
+		],
+		[
+			'モーセは、旅支度をして急いで過越を食べるように言った。兄弟はそんなことは無駄だと思っている。',
+			'道で、外国の人たちがイスラエルと一緒に行きたいと願い出る。',
+		],
+		[
+			'民はうろたえる。「エジプトに墓がないので、荒野で死なせるために、わたしたちを連れ出したのですか」あなたは？',
+			'向こう岸に着いた。水が戻って戦車をおおった。',
+		],
+		[
+			'のどが焼けつくように渇いている。どうする？',
+			'エリムには十二の泉と七十本のなつめやしがある。宿営が張られる。',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'家族と一緒に神に叫ぶ',
+				'こっそり刈り株を集める',
+				'モーセとアロンを責める',
+			],
+			[
+				'自分のれんがを分けてあげる',
+				'神に忘れられたと思う',
+				'アブラハムへの約束を思い出させる',
+			],
+		],
+		[
+			[
+				'神の言われたとおりにする',
+				'まず袋をいっぱいにする',
+				'こんな指示をばかにする',
+			],
+			[
+				'宿営に迎え入れる',
+				'旅の食糧を分けてあげる',
+				'彼らのために祈り、モーセのもとへ連れて行く',
+			],
+		],
+		[
+			[
+				'一緒にモーセに向かって叫ぶ',
+				'黙って主を待つ',
+				'家族を落ち着かせ、そばにいさせる',
+			],
+			[
+				'モーセやミリアムと一緒に歌う',
+				'エジプト軍が岸に残した物を拾う',
+				'もうこの先の旅を恐れる',
+			],
+		],
+		[
+			[
+				'みんなと一緒につぶやく',
+				'モーセのように主に叫ぶ',
+				'自分の皮袋をひとり占めする',
+			],
+			[
+				'まず弱い人たちに飲ませる',
+				'いやしてくださる主に感謝する',
+				'水をむだにする。たくさんあるから',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'夜遅くまで祈った。休みは減ったが、神は聞いておられる。',
+				'ノルマは果たしたが、みんな自分のことしか考えなくなった。',
+				'イスラエルの人々の組頭のように、モーセを責めた。民は分裂する。',
+			],
+			[
+				'へとへとだが、隣の人は打たれずにすんだ。民は助け合う。',
+				'落胆に負けそうだ。それでも神はご自分の契約を覚えておられる。',
+				'みんな顔を上げる。神は先祖たちに土地を約束されたのだ。',
+			],
+		],
+		[
+			[
+				'家族は神の命じられたとおり、杖を手に準備ができた。',
+				'袋はいっぱいだが、自分の物を神の言葉より先にしてしまった。',
+				'あなたのあざけりが、家族の中に疑いをまいた。',
+			],
+			[
+				'多くの入り混じった群衆がイスラエルと共に上って行く。宿営は大きくなる。',
+				'彼らはおなかいっぱい食べたが、道のりは長く、あなたの蓄えは減っていく。',
+				'モーセは彼らを迎えた。少し分け合ったことで、あなたの信仰は強くなる。',
+			],
+		],
+		[
+			[
+				'恐れに負けた。神がこれまでしてくださったことを、すべて忘れてしまう。',
+				'落ち着いているが、まわりにはあなたを甘いと思う人もいる。',
+				'家族があなたに寄り添う。一緒に待つ。',
+			],
+			[
+				'歌がわき上がる。「主はわたしの力、またわたしの歌」',
+				'みんなが神をほめたたえている間、袋を満たしていた。非難される。',
+				'海が分かれるのを見たばかりなのに、もう疑っている。',
+			],
+		],
+		[
+			[
+				'つぶやきは大きくなり、宿営はモーセに逆らう。',
+				'主はモーセに一本の木を示された。水に投げ込むと、水は甘くなった。',
+				'皮袋はまだいっぱいだが、信頼の心は閉ざされてしまった。',
+			],
+			[
+				'お年寄りと子どもが先に飲む。宿営に平和が戻る。',
+				'主の言葉を思い出す。「わたしは主であって、あなたをいやすものである」',
+				'今日は水があるが、旅用の皮袋は空っぽだ。',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '星${n}個',
+	);
 }
 
 // Path: tour.spaces
@@ -5647,6 +5848,18 @@ class _Translations$journey$steps$firstEncouragement$ja extends Translations$jou
 	// Translations
 	@override String get title => '励ます人';
 	@override String get text => '弟子に励ましの言葉を送る。';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ja extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => '民の信仰が尽きかけている。';
+	@override String get supplies => '食料が尽きた。';
+	@override String get unity => '民がばらばらになっている。';
 }
 
 // Path: tour.steps.homeDay
@@ -7611,6 +7824,7 @@ extension on TranslationsJa {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => '聖書辞典: 「${word}」',
 			'bibleStudy.noEntries' => 'これらの聖句についての項目は辞典にありません。',
 			'bibleStudy.inEnglish' => '項目は今のところ英語です。',
+			'bibleStudy.translatedByAi' => '項目は人工知能によって英語から翻訳されています。',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary(1897年、パブリックドメイン)、Theographic Bible Metadata経由(CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'ヘブライ語',
 			'bibleStudy.greek' => 'ギリシャ語',
@@ -7658,9 +7872,9 @@ extension on TranslationsJa {
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version}をスマホから削除しますか?',
 			'bible.removeDownloadText' => 'すでに読んだ章は、オフラインでも読めます。',
 			'bible.offline' => 'この章はまだスマホにありません。オンラインに戻るか、この聖書をダウンロードしてネットワークなしで読んでね。',
-			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
 			'bible.marks' => '私の御言葉',
 			'bible.favorites' => '保存した節',
 			'bible.highlights' => 'ハイライト',
@@ -7729,6 +7943,7 @@ extension on TranslationsJa {
 			'bible.listen.play' => '再生',
 			'bible.listen.pause' => '一時停止',
 			'bible.listen.creditHint' => 'Trésorsonoreのウェブサイトを開く',
+			'bible.listen.creditHintBsb' => 'OpenBible.com のサイトを開く',
 			'bible.listen.progress' => '章の進み具合',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration}中${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m}分${s}秒',
@@ -7737,7 +7952,7 @@ extension on TranslationsJa {
 			'bible.listen.collapse' => '閉じる',
 			'bible.listen.more' => 'その他のオプション',
 			'bible.listen.share' => '共有',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => '書と章を選ぶ',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · 声のみ',
@@ -7745,8 +7960,8 @@ extension on TranslationsJa {
 			'bible.listen.variantMain' => '標準版',
 			'bible.listen.variantVoice' => '声のみ',
 			'bible.listen.read' => '読む',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonoreの声が、ルイ・セゴン訳1910年版を朗読します。',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays が Berean Standard Bible（BSB）を朗読します。',
 			'bible.listen.music' => 'BGM',
 			'bible.listen.noMusic' => '音楽なし',
 			'bible.listen.musicLow' => '小',
@@ -7767,7 +7982,7 @@ extension on TranslationsJa {
 			'bible.listen.offline' => 'ネットワークなし',
 			'bible.listen.offlineText' => 'この章はまだスマホにありません。',
 			'bible.listen.phoneVoice' => 'スマホの音声で聴く',
-			'bible.listen.fromStart' => 'Trésorsonoreが章を最初から朗読します。',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice}が章を最初から朗読します。',
 			'bible.listen.fromChapter' => '章を聴く',
 			'bible.listen.stopMusic' => '音楽を止める',
 			'bible.listen.open' => 'プレーヤーを開く',
@@ -7824,6 +8039,8 @@ extension on TranslationsJa {
 			'bible.studyHome.searchText' => '箇所や言葉で',
 			'bible.studyHome.concordance' => 'コンコーダンス',
 			'bible.studyHome.concordanceText' => '聖書全体で言葉を探す',
+			'bible.studyHome.dictionary' => '辞典',
+			'bible.studyHome.dictionaryText' => '聖書の人物・地名・ことば',
 			'bible.studyHome.meditation' => '黙想',
 			'bible.studyHome.meditationText' => '今日の御言葉を黙想する',
 			'bible.studyHome.versions' => '訳',
@@ -8169,12 +8386,12 @@ extension on TranslationsJa {
 			'biblePlan.order' => '順番',
 			'biblePlan.orders.canonical' => '書の順に',
 			'biblePlan.orders.parallel' => '毎日 旧約+新約',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => '毎日のリマインダー',
 			'biblePlan.reminderAt' => 'リマインダーの時刻',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}日で${chapters}章、1日あたり約${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}章', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days}で',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '1日あたり約${perDay}',
 			'biblePlan.customDays' => '日数',
@@ -8683,12 +8900,12 @@ extension on TranslationsJa {
 			'finances.categories.other' => 'その他',
 			'finances.plan.title' => '今月のわたしの計画',
 			'finances.plan.noIncome' => '収入を記録しよう。計画が自動で埋まります。',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => 'ささげる額: ${amount}',
 			'finances.plan.given' => 'ささげた',
 			'finances.plan.carried' => ({required Object amount}) => 'うち ${amount} は繰り越し',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => '取り分ける額: ${amount}',
 			'finances.plan.saved' => '取り分けた',
 			'finances.plan.choosePercent' => '割合を選ぶ',
@@ -9062,7 +9279,7 @@ extension on TranslationsJa {
 			'invite.screen.discipleText' => '未来の弟子がこのリンクで登録すると、あなたに弟子づくりの師のリクエストが届きます。ワンタップで承認できます。相手の最初の1週間のあと、お二人それぞれにPremium 1か月。',
 			'invite.screen.toDisciple' => 'だれかとともに歩んでいる? 弟子づくりの師のリンクを送ろう',
 			'invite.screen.shareButton' => 'リンクを共有',
-			'invite.screen.share' => ({required Object link}) => 'CMFI Connectに招待します。神との歩みを毎日記録できる、共同体のアプリです。わたしのリンクから登録してね: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'CMFI Connect に招待します。CMFI のアプリで、毎日神さまとともに成長できます。聖書を読む・聴く・学ぶ、賛美歌、祈りとリトリート、メッセージ、聖書ゲーム、イベント、そして毎日の記録や家計の管理まで。私のリンクから登録してね：${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'CMFI Connectに招待します。神とともに、あなたと一緒に歩むためです。このリンクから登録して、わたしを弟子づくりの師に選んでね: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}人を招待', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}人が最初の1週間を達成', ), 
@@ -9197,12 +9414,12 @@ extension on TranslationsJa {
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}連続!', ), 
 			'games.letters' => 'ABCD',
 			'games.orderHint' => '正しい順にタップしてね。場所をタップすると空になります。',
+			_ => null,
+		} ?? switch (path) {
 			'games.matchHint' => '左の項目をタップして、対応する右の項目をタップしてね。',
 			'games.offlineTitle' => 'オフラインで遊ぶ',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'このコースの${n}つのレッスンをダウンロード', ), 
 			'games.offlineKept' => 'コースをスマホに保存済み',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'ダウンロード中…',
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => 'スマホから削除',
@@ -9260,6 +9477,113 @@ extension on TranslationsJa {
 			'games.journey.done' => ({required Object place}) => '${place}、クリア済みのステージ',
 			'games.journey.kept' => ({required Object total, required Object n}) => '${total}中${n}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'ハート${n}個', ), 
+			'games.exodus.faith' => '信仰',
+			'games.exodus.supplies' => '食糧',
+			'games.exodus.unity' => '団結',
+			'games.exodus.gauge' => ({required Object name, required Object total, required Object n}) => '${name}、${total}中${n}',
+			'games.exodus.promiseTitle' => 'このステージの約束',
+			'games.exodus.promiseKeep' => '覚えておこう。きっと必要になる。',
+			'games.exodus.next' => '続ける',
+			'games.exodus.skipStory' => '物語をスキップ',
+			'games.exodus.trialStart' => '試練を始める',
+			'games.exodus.trialPassed' => '試練に成功！',
+			'games.exodus.trialFair' => '試練をクリア',
+			'games.exodus.trialFailed' => '試練に失敗',
+			'games.exodus.trialSkipped' => 'この試練はスキップされた。',
+			'games.exodus.falterTitle' => '民がくじけそうだ',
+			'games.exodus.falterText' => '約束を唱えて民を立ち上がらせよう。',
+			'games.exodus.fallen.faith' => '民の信仰が尽きかけている。',
+			'games.exodus.fallen.supplies' => '食料が尽きた。',
+			'games.exodus.fallen.unity' => '民がばらばらになっている。',
+			'games.exodus.invoke' => '約束を唱える',
+			'games.exodus.invokeDone' => '約束が民を立ち上がらせた！',
+			'games.exodus.lostTitle' => '民は気落ちしてしまった',
+			'games.exodus.lostText' => 'このステージを最初からやり直そう。約束が待っている。',
+			'games.exodus.retry' => 'ステージをやり直す',
+			'games.exodus.engraveTitle' => '約束を刻もう',
+			'games.exodus.engraveHint' => '足りない言葉を順番にタップしよう。',
+			'games.exodus.engraveFlawless' => 'ノーミスで刻めた！',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'ミス${n}回', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '星${n}/3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}秒', ), 
+			'games.exodus.promises' => 'わたしの約束',
+			'games.exodus.promisesEmpty' => 'ステージをクリアして、最初の約束を刻もう。',
+			'games.exodus.bricksHint' => '画面をタップして、積んだれんがの真上にれんがを落とそう。',
+			'games.exodus.marchHint' => '自分の上か下をタップして列を変えよう。岩をよけて、家族を集めよう。',
+			'games.exodus.springsHint' => '水路をタップして回し、泉の水をなつめやしの木まで引こう。',
+			'games.exodus.trials.0' => 'れんが',
+			'games.exodus.trials.1' => '火の柱',
+			'games.exodus.trials.2' => '水の間を',
+			'games.exodus.trials.3' => '十二の泉',
+			'games.exodus.story.0.0' => 'エジプトで、ファラオはあなたの民を奴隷にした。れんが、しっくい、そしてむち。',
+			'games.exodus.story.0.1' => 'モーセとアロンは、イスラエルを去らせるよう求める。ファラオは拒む。',
+			'games.exodus.story.0.2' => 'さらに悪いことに、わらを与えず、れんがの数はこれまでどおりだと命じる。',
+			'games.exodus.story.1.0' => '十の災いがエジプトを打った。今夜が最後の夜だ。',
+			'games.exodus.story.1.1' => 'どの家族も過越の小羊を食べる。杖を手に、旅立つ用意をして。',
+			'games.exodus.story.1.2' => '朝、ファラオは折れ、イスラエルはエジプトを出る。',
+			'games.exodus.story.2.0' => 'ファラオはイスラエルを去らせたことを悔やみ、戦車で追ってくる。',
+			'games.exodus.story.2.1' => '前には海。後ろにはエジプトの軍勢。',
+			'games.exodus.story.2.2' => 'モーセが手を差し伸べると、東風が一晩中吹いた。',
+			'games.exodus.story.3.0' => 'シュルの荒野を三日進んでも、水が見つからない。',
+			'games.exodus.story.3.1' => 'マラの水は苦くて、だれも飲めない。',
+			'games.exodus.story.3.2' => '民はモーセにつぶやく。「わたしたちは何を飲むのですか」',
+			'games.exodus.questions.0.0' => '監督が怒鳴る。れんがが足りない。どうする？',
+			'games.exodus.questions.0.1' => '隣の人がれんがのノルマを終えていない。このままでは打たれてしまう。',
+			'games.exodus.questions.1.0' => 'モーセは、旅支度をして急いで過越を食べるように言った。兄弟はそんなことは無駄だと思っている。',
+			'games.exodus.questions.1.1' => '道で、外国の人たちがイスラエルと一緒に行きたいと願い出る。',
+			'games.exodus.questions.2.0' => '民はうろたえる。「エジプトに墓がないので、荒野で死なせるために、わたしたちを連れ出したのですか」あなたは？',
+			'games.exodus.questions.2.1' => '向こう岸に着いた。水が戻って戦車をおおった。',
+			'games.exodus.questions.3.0' => 'のどが焼けつくように渇いている。どうする？',
+			'games.exodus.questions.3.1' => 'エリムには十二の泉と七十本のなつめやしがある。宿営が張られる。',
+			'games.exodus.choices.0.0.0' => '家族と一緒に神に叫ぶ',
+			'games.exodus.choices.0.0.1' => 'こっそり刈り株を集める',
+			'games.exodus.choices.0.0.2' => 'モーセとアロンを責める',
+			'games.exodus.choices.0.1.0' => '自分のれんがを分けてあげる',
+			'games.exodus.choices.0.1.1' => '神に忘れられたと思う',
+			'games.exodus.choices.0.1.2' => 'アブラハムへの約束を思い出させる',
+			'games.exodus.choices.1.0.0' => '神の言われたとおりにする',
+			'games.exodus.choices.1.0.1' => 'まず袋をいっぱいにする',
+			'games.exodus.choices.1.0.2' => 'こんな指示をばかにする',
+			'games.exodus.choices.1.1.0' => '宿営に迎え入れる',
+			'games.exodus.choices.1.1.1' => '旅の食糧を分けてあげる',
+			'games.exodus.choices.1.1.2' => '彼らのために祈り、モーセのもとへ連れて行く',
+			'games.exodus.choices.2.0.0' => '一緒にモーセに向かって叫ぶ',
+			'games.exodus.choices.2.0.1' => '黙って主を待つ',
+			'games.exodus.choices.2.0.2' => '家族を落ち着かせ、そばにいさせる',
+			'games.exodus.choices.2.1.0' => 'モーセやミリアムと一緒に歌う',
+			'games.exodus.choices.2.1.1' => 'エジプト軍が岸に残した物を拾う',
+			'games.exodus.choices.2.1.2' => 'もうこの先の旅を恐れる',
+			'games.exodus.choices.3.0.0' => 'みんなと一緒につぶやく',
+			'games.exodus.choices.3.0.1' => 'モーセのように主に叫ぶ',
+			'games.exodus.choices.3.0.2' => '自分の皮袋をひとり占めする',
+			'games.exodus.choices.3.1.0' => 'まず弱い人たちに飲ませる',
+			'games.exodus.choices.3.1.1' => 'いやしてくださる主に感謝する',
+			'games.exodus.choices.3.1.2' => '水をむだにする。たくさんあるから',
+			'games.exodus.outcomes.0.0.0' => '夜遅くまで祈った。休みは減ったが、神は聞いておられる。',
+			'games.exodus.outcomes.0.0.1' => 'ノルマは果たしたが、みんな自分のことしか考えなくなった。',
+			'games.exodus.outcomes.0.0.2' => 'イスラエルの人々の組頭のように、モーセを責めた。民は分裂する。',
+			'games.exodus.outcomes.0.1.0' => 'へとへとだが、隣の人は打たれずにすんだ。民は助け合う。',
+			'games.exodus.outcomes.0.1.1' => '落胆に負けそうだ。それでも神はご自分の契約を覚えておられる。',
+			'games.exodus.outcomes.0.1.2' => 'みんな顔を上げる。神は先祖たちに土地を約束されたのだ。',
+			'games.exodus.outcomes.1.0.0' => '家族は神の命じられたとおり、杖を手に準備ができた。',
+			'games.exodus.outcomes.1.0.1' => '袋はいっぱいだが、自分の物を神の言葉より先にしてしまった。',
+			'games.exodus.outcomes.1.0.2' => 'あなたのあざけりが、家族の中に疑いをまいた。',
+			'games.exodus.outcomes.1.1.0' => '多くの入り混じった群衆がイスラエルと共に上って行く。宿営は大きくなる。',
+			'games.exodus.outcomes.1.1.1' => '彼らはおなかいっぱい食べたが、道のりは長く、あなたの蓄えは減っていく。',
+			'games.exodus.outcomes.1.1.2' => 'モーセは彼らを迎えた。少し分け合ったことで、あなたの信仰は強くなる。',
+			'games.exodus.outcomes.2.0.0' => '恐れに負けた。神がこれまでしてくださったことを、すべて忘れてしまう。',
+			'games.exodus.outcomes.2.0.1' => '落ち着いているが、まわりにはあなたを甘いと思う人もいる。',
+			'games.exodus.outcomes.2.0.2' => '家族があなたに寄り添う。一緒に待つ。',
+			'games.exodus.outcomes.2.1.0' => '歌がわき上がる。「主はわたしの力、またわたしの歌」',
+			'games.exodus.outcomes.2.1.1' => 'みんなが神をほめたたえている間、袋を満たしていた。非難される。',
+			'games.exodus.outcomes.2.1.2' => '海が分かれるのを見たばかりなのに、もう疑っている。',
+			'games.exodus.outcomes.3.0.0' => 'つぶやきは大きくなり、宿営はモーセに逆らう。',
+			'games.exodus.outcomes.3.0.1' => '主はモーセに一本の木を示された。水に投げ込むと、水は甘くなった。',
+			'games.exodus.outcomes.3.0.2' => '皮袋はまだいっぱいだが、信頼の心は閉ざされてしまった。',
+			'games.exodus.outcomes.3.1.0' => 'お年寄りと子どもが先に飲む。宿営に平和が戻る。',
+			'games.exodus.outcomes.3.1.1' => '主の言葉を思い出す。「わたしは主であって、あなたをいやすものである」',
+			'games.exodus.outcomes.3.1.2' => '今日は水があるが、旅用の皮袋は空っぽだ。',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '星${n}個', ), 
 			'sheetImport.title' => 'Excelから取り込む',
 			'sheetImport.intro' => '過去の日をまとめて記入しよう。Excelファイルで、1日1行。すでに報告がある日は、上書きされません。',
 			'sheetImport.dateColumn' => '日付',

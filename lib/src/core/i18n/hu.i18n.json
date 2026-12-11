@@ -1911,6 +1911,7 @@
     "dictionaryOf": "Bibliai szótár: „{word}”",
     "noEntries": "A szótárban nincs szócikk ezekről az igékről.",
     "inEnglish": "A szócikkek egyelőre angolul vannak.",
+    "translatedByAi": "A szócikkeket mesterséges intelligencia fordította angolból.",
     "dictionarySource": "Easton's Bible Dictionary (1897, közkincs), a Theographic Bible Metadata révén (CC BY-SA 4.0)",
     "hebrew": "Héber",
     "greek": "Görög",
@@ -2049,6 +2050,7 @@
       "play": "Lejátszás",
       "pause": "Szünet",
       "creditHint": "A Trésorsonore weboldalának megnyitása",
+      "creditHintBsb": "Az OpenBible.com webhely megnyitása",
       "progress": "A fejezet előrehaladása",
       "progressValue": "{position} / {duration}",
       "minutes": "{m} p {s} mp",
@@ -2057,7 +2059,7 @@
       "collapse": "Összecsukás",
       "more": "További lehetőségek",
       "share": "Megosztás",
-      "shared": "{reference} · Trésorsonore",
+      "shared": "{reference} · {voice}",
       "choose": "Válaszd ki a könyvet és a fejezetet",
       "source": "LSG · Trésorsonore",
       "sourceVoice": "LSG · Csak hang",
@@ -2065,8 +2067,8 @@
       "variantMain": "Fő változat",
       "variantVoice": "Csak hang",
       "read": "Olvasás",
-      "voiceChip": "Trésorsonore",
       "voiceInfo": "A Trésorsonore hangja a Louis Segond 1910 fordítást olvassa.",
+      "voiceInfoBsb": "Barry Hays a Berean Standard Bible-t (BSB) olvassa.",
       "music": "Háttérzene",
       "noMusic": "Nincs zene",
       "musicLow": "Halk",
@@ -2090,7 +2092,7 @@
       "offline": "Nincs hálózat",
       "offlineText": "Ez a fejezet még nincs a telefonodon.",
       "phoneVoice": "Hallgatás a telefon hangjával",
-      "fromStart": "A Trésorsonore az elejétől olvassa a fejezetet.",
+      "fromStart": "A {voice} az elejétől olvassa a fejezetet.",
       "fromChapter": "Fejezet meghallgatása",
       "stopMusic": "Zene leállítása",
       "open": "Lejátszó megnyitása",
@@ -2151,6 +2153,8 @@
       "searchText": "Igehely vagy szavak",
       "concordance": "Konkordancia",
       "concordanceText": "Egy szó az egész Bibliában",
+      "dictionary": "Szótár",
+      "dictionaryText": "A Biblia személyei, helyei és szavai",
       "meditation": "Elmélkedés",
       "meditationText": "A mai ige, átelmélkedve",
       "versions": "Fordítások",
@@ -3831,7 +3835,7 @@
       "discipleText": "A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.",
       "toDisciple": "Valakivel együtt jársz? Küldd el a tanítványozói linkedet",
       "shareButton": "Linkem megosztása",
-      "share": "Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: {link}",
+      "share": "Meghívlak a CMFI Connectbe, a CMFI alkalmazásába, hogy minden nap növekedj Istennel: a Biblia olvasásra, hallgatásra és tanulmányozásra, énekek, ima és elcsendesedések, tanítások, bibliai játékok, események, sőt még a napi beszámolód és a pénzügyeid is. Regisztrálj a linkemmel: {link}",
       "discipleShare": "Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: {link}",
       "invited(plural, param=n)": {
         "one": "{n} meghívott személy",
@@ -4084,6 +4088,203 @@
     "flightHearts(plural, param=n)": {
       "one": "{n} szív",
       "other": "{n} szív"
+    },
+    "exodus": {
+      "faith": "Hit",
+      "supplies": "Élelem",
+      "unity": "Egység",
+      "gauge": "{name}: {n} / {total}",
+      "promiseTitle": "A szakasz ígérete",
+      "promiseKeep": "Őrizd meg: szükséged lesz rá.",
+      "next": "Tovább",
+      "skipStory": "Történet átugrása",
+      "trialStart": "Próba indítása",
+      "trialPassed": "Sikeres próba!",
+      "trialFair": "Teljesített próba",
+      "trialFailed": "Sikertelen próba",
+      "trialSkipped": "A próbát átugrottuk helyetted.",
+      "falterTitle": "A nép inog",
+      "falterText": "Mondd el az ígéretet, hogy talpra állítsd a népet.",
+      "fallen": {
+        "faith": "A nép hite elfogyóban.",
+        "supplies": "Elfogyott az élelem.",
+        "unity": "A nép széthúz."
+      },
+      "invoke": "Ígéret elmondása",
+      "invokeDone": "Az ígéret talpra állítja a népet!",
+      "lostTitle": "A nép elcsüggedt",
+      "lostText": "Kezdd újra a szakaszt az elejéről: az ígéret vár rád.",
+      "retry": "Szakasz újrakezdése",
+      "engraveTitle": "Vésd be az ígéretet",
+      "engraveHint": "Érintsd meg a hiányzó szavakat sorrendben.",
+      "engraveFlawless": "Hibátlanul bevésve!",
+      "mistakes(plural, param=n)": {
+        "one": "{n} hiba",
+        "other": "{n} hiba"
+      },
+      "stars(plural, param=n)": {
+        "one": "{n} csillag a 3-ból",
+        "other": "{n} csillag a 3-ból"
+      },
+      "seconds(plural, param=n)": {
+        "one": "{n} másodperc",
+        "other": "{n} másodperc"
+      },
+      "promises": "Ígéreteim",
+      "promisesEmpty": "Teljesíts egy szakaszt, hogy bevéshesd az első ígéretedet.",
+      "bricksHint": "Érintsd meg a képernyőt, hogy a téglát pontosan a halom fölött ejtsd le.",
+      "marchHint": "Érints magad fölé vagy alá, hogy sort válts. Kerüld ki a sziklákat, gyűjtsd össze a családokat.",
+      "springsHint": "Érintsd meg a csatornákat, hogy elforgasd őket, és vezesd a források vizét a pálmafákig.",
+      "trials": [
+        "A téglák",
+        "A tűzoszlop",
+        "A vizek között",
+        "A tizenkét forrás"
+      ],
+      "story": [
+        [
+          "Egyiptomban a fáraó rabszolgává tette népedet: tégla, habarcs és ütlegek.",
+          "Mózes és Áron azt kéri tőle, hogy engedje el Izráelt. A fáraó nem engedi.",
+          "Sőt: elveszi a szalmát, de ugyanannyi téglát követel, mint korábban."
+        ],
+        [
+          "Tíz csapás sújtotta Egyiptomot. Ez az éjszaka az utolsó.",
+          "Minden család megeszi a páskabárányt, indulásra készen, bottal a kezében.",
+          "Reggel a fáraó enged: Izráel elhagyja Egyiptomot."
+        ],
+        [
+          "A fáraó megbánta, hogy elengedte Izráelt: harci szekerei üldöznek benneteket.",
+          "Előttetek a tenger. Mögöttetek Egyiptom serege.",
+          "Mózes kinyújtja a kezét, és keleti szél fúj egész éjjel."
+        ],
+        [
+          "Három nap Súr pusztájában, víz nélkül.",
+          "Márában keserű a víz: senki sem tudja meginni.",
+          "A nép zúgolódik Mózes ellen: „Mit igyunk?”"
+        ]
+      ],
+      "questions": [
+        [
+          "A munkafelügyelő kiabál: hiányzik a tégla. Mit teszel?",
+          "A szomszédod nem teljesítette a téglaszámát. Meg fogják verni."
+        ],
+        [
+          "Mózes azt mondta, sietve egyétek meg a páskát, útra készen. A testvéred szerint ez fölösleges.",
+          "Az úton idegenek kérik, hogy Izráellel tarthassanak."
+        ],
+        [
+          "A nép pánikba esik: „Hát nem volt-é sír Egyiptomban?” És te?",
+          "A túlsó parton vagytok. A víz visszatért a harci szekerekre."
+        ],
+        [
+          "A szomjúság égeti a torkodat. Mit teszel?",
+          "Élimben tizenkét forrás és hetven pálmafa van. A tábor letelepszik."
+        ]
+      ],
+      "choices": [
+        [
+          [
+            "Istenhez kiáltani a tieiddel",
+            "Titokban tarlót gyűjteni",
+            "Vádolni Mózest és Áront"
+          ],
+          [
+            "Neki adni a tégláid egy részét",
+            "Azt gondolni, hogy Isten elfeledett titeket",
+            "Emlékeztetni őt az Ábrahámnak tett ígéretre"
+          ]
+        ],
+        [
+          [
+            "Pontosan azt tenni, amit Isten mondott",
+            "Előbb megtölteni a zsákjaitokat",
+            "Kigúnyolni ezeket az utasításokat"
+          ],
+          [
+            "Befogadni őket a táborba",
+            "Nekik adni az útravalódat",
+            "Imádkozni értük, és Mózeshez vezetni őket"
+          ]
+        ],
+        [
+          [
+            "Velük együtt kiáltani Mózes ellen",
+            "Hallgatni és várni az Úrra",
+            "Megnyugtatni a családodat, és magad mellett tartani"
+          ],
+          [
+            "Énekelni Mózessel és Mirjámmal",
+            "Összeszedni, amit Egyiptom a parton hagyott",
+            "Már most félni az út folytatásától"
+          ]
+        ],
+        [
+          [
+            "Zúgolódni a többiekkel",
+            "Az Úrhoz kiáltani, mint Mózes",
+            "Megtartani a tömlődet magadnak"
+          ],
+          [
+            "Előbb a leggyengébbeket megitatni",
+            "Hálát adni az Úrnak, aki gyógyít",
+            "Pazarolni a vizet: van elég"
+          ]
+        ]
+      ],
+      "outcomes": [
+        [
+          [
+            "Késő éjjelig imádkoztok. Kevesebb pihenés, de Isten meghallgat.",
+            "Megvan a téglaszámod, de mindenki már csak magára gondol.",
+            "Izráel elöljáróihoz hasonlóan Mózesnek támadsz. A nép megoszlik."
+          ],
+          [
+            "Kimerülsz, de a szomszédodat megkímélik. A nép összetart.",
+            "Elfog a csüggedés. Isten mégis megemlékezik szövetségéről.",
+            "Felemelitek a fejeteket: Isten földet ígért atyáitoknak."
+          ]
+        ],
+        [
+          [
+            "Családod készen áll, bottal a kezében, ahogy Isten megparancsolta.",
+            "A zsákok tele vannak, de holmijaid Isten szava elé kerültek.",
+            "Gúnyolódásod kételyt vet a családba."
+          ],
+          [
+            "Mindenféle népből álló nagy sokaság vonul fel Izráellel. A tábor nő.",
+            "Jóllaknak, de hosszú az út, és fogynak a készleteid.",
+            "Mózes fogadja őket. Megosztasz egy keveset, és nő a hited."
+          ]
+        ],
+        [
+          [
+            "Úrrá lesz rajtad a félelem. Elfelejtesz mindent, amit Isten már tett.",
+            "Nyugodt maradsz, de körülötted néhányan naivnak tartanak.",
+            "A tieid hozzád bújnak. Együtt vártok."
+          ],
+          [
+            "Szárnyal az ének: „Erősségem és énekem az Úr.”",
+            "A zsákjaid megtelnek, míg a többiek Istent dicsérik. Szemrehányást tesznek neked.",
+            "Most láttad a tengert kettéválni, és máris kételkedsz."
+          ]
+        ],
+        [
+          [
+            "Felerősödik a zúgolódás, és a tábor Mózes ellen fordul.",
+            "Az Úr egy fát mutat Mózesnek: a vízbe vetve édessé teszi a vizet.",
+            "A tömlőd még tele van, de a bizalmad bezárult."
+          ],
+          [
+            "Az öregek és a gyermekek isznak először. A táborba visszatér a béke.",
+            "Eszedbe jut a szava: „Én vagyok az Úr, a te gyógyítód.”",
+            "Ma nem fogy ki a víz, de az úti tömlők üresek."
+          ]
+        ]
+      ],
+      "starCount(plural, param=n)": {
+        "one": "{n} csillag",
+        "other": "{n} csillag"
+      }
     }
   },
   "sheetImport": {

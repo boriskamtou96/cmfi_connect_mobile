@@ -1199,6 +1199,7 @@ class _Translations$bibleStudy$cs extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Biblický slovník: „${word}“';
 	@override String get noEntries => 'Slovník nemá k těmto veršům žádné heslo.';
 	@override String get inEnglish => 'Hesla jsou zatím v angličtině.';
+	@override String get translatedByAi => 'Články přeložené z angličtiny umělou inteligencí.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, volné dílo), prostřednictvím Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebrejština';
 	@override String get greek => 'Řečtina';
@@ -2720,6 +2721,7 @@ class _Translations$games$cs extends Translations$games$fr {
 		few: '${n} srdce',
 		other: '${n} srdcí',
 	);
+	@override late final _Translations$games$exodus$cs exodus = _Translations$games$exodus$cs._(_root);
 }
 
 // Path: sheetImport
@@ -4267,6 +4269,7 @@ class _Translations$bible$listen$cs extends Translations$bible$listen$fr {
 	@override String get play => 'Přehrát';
 	@override String get pause => 'Pozastavit';
 	@override String get creditHint => 'Otevřít web Trésorsonore';
+	@override String get creditHintBsb => 'Otevřít web OpenBible.com';
 	@override String get progress => 'Průběh kapitoly';
 	@override String progressValue({required Object position, required Object duration}) => '${position} z ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4275,7 +4278,7 @@ class _Translations$bible$listen$cs extends Translations$bible$listen$fr {
 	@override String get collapse => 'Sbalit';
 	@override String get more => 'Další možnosti';
 	@override String get share => 'Sdílet';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Vyber knihu a kapitolu';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Jen hlas';
@@ -4283,8 +4286,8 @@ class _Translations$bible$listen$cs extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Hlavní verze';
 	@override String get variantVoice => 'Jen hlas';
 	@override String get read => 'Číst';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Hlas Trésorsonore čte překlad Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays čte Berean Standard Bible (BSB).';
 	@override String get music => 'Hudba na pozadí';
 	@override String get noMusic => 'Bez hudby';
 	@override String get musicLow => 'Tichá';
@@ -4309,7 +4312,7 @@ class _Translations$bible$listen$cs extends Translations$bible$listen$fr {
 	@override String get offline => 'Bez připojení';
 	@override String get offlineText => 'Tato kapitola ještě není v tvém telefonu.';
 	@override String get phoneVoice => 'Poslouchat hlasem telefonu';
-	@override String get fromStart => 'Trésorsonore čte kapitolu od začátku.';
+	@override String fromStart({required Object voice}) => '${voice} čte kapitolu od začátku.';
 	@override String get fromChapter => 'Poslechnout si kapitolu';
 	@override String get stopMusic => 'Zastavit hudbu';
 	@override String get open => 'Otevřít přehrávač';
@@ -4361,6 +4364,8 @@ class _Translations$bible$studyHome$cs extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Místo nebo slova';
 	@override String get concordance => 'Konkordance';
 	@override String get concordanceText => 'Slovo napříč celou Biblí';
+	@override String get dictionary => 'Slovník';
+	@override String get dictionaryText => 'Osoby, místa a slova Bible';
 	@override String get meditation => 'Rozjímání';
 	@override String get meditationText => 'Dnešní verš, rozjímaný';
 	@override String get versions => 'Překlady';
@@ -5196,7 +5201,7 @@ class _Translations$invite$screen$cs extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Tvůj budoucí učedník se zaregistruje přes tento odkaz: pošle ti žádost, abys byl jeho mentorem, a ty ji přijmeš jedním klepnutím. Po jeho prvním týdnu měsíc Premium pro každého z vás.';
 	@override String get toDisciple => 'Doprovázíš někoho? Pošli svůj odkaz mentora';
 	@override String get shareButton => 'Sdílet můj odkaz';
-	@override String share({required Object link}) => 'Zvu tě do CMFI Connect, aplikace společenství, kde si každý den zapisuješ svou cestu s Bohem. Zaregistruj se přes můj odkaz: ${link}';
+	@override String share({required Object link}) => 'Zvu tě do CMFI Connect, aplikace CMFI, abys každý den rostl s Bohem: Bible ke čtení, poslechu i studiu, písně, modlitba a ztišení, vyučování, biblické hry, akce, a dokonce i tvůj denní záznam a tvoje finance. Zaregistruj se přes můj odkaz: ${link}';
 	@override String discipleShare({required Object link}) => 'Zvu tě do CMFI Connect, abych tě mohl doprovázet na tvé cestě s Bohem. Zaregistruj se přes tento odkaz a vyber si mě jako svého mentora: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
 		one: '${n} pozvaná osoba',
@@ -5280,6 +5285,210 @@ class _Translations$games$journey$cs extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, etapa k odehrání';
 	@override String done({required Object place}) => '${place}, etapa zdolána';
 	@override String kept({required Object n, required Object total}) => '${n} z ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$cs extends Translations$games$exodus$fr {
+	_Translations$games$exodus$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Víra';
+	@override String get supplies => 'Zásoby';
+	@override String get unity => 'Jednota';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}: ${n} z ${total}';
+	@override String get promiseTitle => 'Zaslíbení etapy';
+	@override String get promiseKeep => 'Uchovej si ho: budeš ho potřebovat.';
+	@override String get next => 'Pokračovat';
+	@override String get skipStory => 'Přeskočit příběh';
+	@override String get trialStart => 'Začít zkoušku';
+	@override String get trialPassed => 'Zkouška zvládnuta!';
+	@override String get trialFair => 'Zkouška splněna';
+	@override String get trialFailed => 'Zkouška nevyšla';
+	@override String get trialSkipped => 'Zkoušku jsme za tebe přeskočili.';
+	@override String get falterTitle => 'Lid kolísá';
+	@override String get falterText => 'Odříkej zaslíbení a pozvedni lid.';
+	@override late final _Translations$games$exodus$fallen$cs fallen = _Translations$games$exodus$fallen$cs._(_root);
+	@override String get invoke => 'Odříkat zaslíbení';
+	@override String get invokeDone => 'Zaslíbení pozvedá lid!';
+	@override String get lostTitle => 'Lid ztratil odvahu';
+	@override String get lostText => 'Začni etapu znovu od začátku: zaslíbení na tebe čeká.';
+	@override String get retry => 'Začít etapu znovu';
+	@override String get engraveTitle => 'Vyryj zaslíbení';
+	@override String get engraveHint => 'Ťukej na chybějící slova, v pořadí.';
+	@override String get engraveFlawless => 'Vyryto bez chyby!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: '${n} chyba',
+		few: '${n} chyby',
+		other: '${n} chyb',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: '${n} hvězda ze 3',
+		few: '${n} hvězdy ze 3',
+		other: '${n} hvězd ze 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: '${n} sekunda',
+		few: '${n} sekundy',
+		other: '${n} sekund',
+	);
+	@override String get promises => 'Moje zaslíbení';
+	@override String get promisesEmpty => 'Projdi etapu a vyryj své první zaslíbení.';
+	@override String get bricksHint => 'Ťukni na obrazovku a pusť cihlu přesně nad hromadu.';
+	@override String get marchHint => 'Ťukni nad sebe nebo pod sebe a změň řadu. Vyhýbej se skalám, sbírej rodiny.';
+	@override String get springsHint => 'Ťukej na kanály, otáčej je a doveď vodu z pramenů až k palmám.';
+	@override List<String> get trials => [
+		'Cihly',
+		'Ohnivý sloup',
+		'Mezi vodami',
+		'Dvanáct pramenů',
+	];
+	@override List<List<String>> get story => [
+		[
+			'V Egyptě udělal farao z tvého lidu otroky: cihly, malta a rány.',
+			'Mojžíš a Áron ho žádají, aby propustil Izraele. Farao odmítá.',
+			'Ještě hůř: bere vám slámu, ale žádá stejně cihel jako dřív.',
+		],
+		[
+			'Deset ran postihlo Egypt. Tato noc je poslední.',
+			'Každá rodina jí velikonočního beránka, připravená k odchodu, s holí v ruce.',
+			'Ráno farao povolí: Izrael odchází z Egypta.',
+		],
+		[
+			'Farao lituje, že Izraele propustil: jeho vozy vás pronásledují.',
+			'Před vámi moře. Za vámi egyptské vojsko.',
+			'Mojžíš vztáhne ruku a celou noc vane východní vítr.',
+		],
+		[
+			'Tři dny v poušti Šúr, a voda nikde.',
+			'V Maře je voda hořká: nikdo ji nemůže pít.',
+			'Lid reptá proti Mojžíšovi: „Co budeme pít?“',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Poháněč křičí: chybí cihly. Co uděláš?',
+			'Tvůj soused nesplnil svůj počet cihel. Bude bit.',
+		],
+		[
+			'Mojžíš řekl, ať jíte hod beránka ve spěchu, oblečení na cestu. Tvůj bratr to považuje za zbytečné.',
+			'Na cestě žádají cizinci, aby mohli odejít s Izraelem.',
+		],
+		[
+			'Lid propadá panice: „Což nebylo hrobů v Egyptě?“ A ty?',
+			'Jste na druhém břehu. Vody se vrátily a zakryly vozy.',
+		],
+		[
+			'Žízeň ti pálí hrdlo. Co uděláš?',
+			'V Élimu je dvanáct pramenů a sedmdesát palem. Tábor se tam usazuje.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Volat k Bohu se svými',
+				'Potajmu sbírat strniště',
+				'Obvinit Mojžíše a Árona',
+			],
+			[
+				'Dát mu část svých cihel',
+				'Říct si, že Bůh na vás zapomněl',
+				'Připomenout mu zaslíbení dané Abrahamovi',
+			],
+		],
+		[
+			[
+				'Udělat přesně, co řekl Bůh',
+				'Nejdřív naplnit pytle',
+				'Vysmívat se těm pokynům',
+			],
+			[
+				'Přijmout je do tábora',
+				'Dát jim své zásoby na cestu',
+				'Modlit se za ně a přivést je k Mojžíšovi',
+			],
+		],
+		[
+			[
+				'Křičet s nimi proti Mojžíšovi',
+				'Mlčet a čekat na Hospodina',
+				'Uklidnit rodinu a držet ji u sebe',
+			],
+			[
+				'Zpívat s Mojžíšem a Mirjam',
+				'Sbírat, co Egypt nechal na břehu',
+				'Už se bát další cesty',
+			],
+		],
+		[
+			[
+				'Reptat s ostatními',
+				'Volat k Hospodinu jako Mojžíš',
+				'Nechat si měch pro sebe',
+			],
+			[
+				'Napojit nejdřív ty nejslabší',
+				'Děkovat Hospodinu, který uzdravuje',
+				'Plýtvat vodou: je jí dost',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Modlíte se dlouho do noci. Méně odpočinku, ale Bůh slyší.',
+				'Svůj počet splníš, ale každý teď myslí jen na sebe.',
+				'Jako dozorci Izraele obviňuješ Mojžíše. Lid se rozděluje.',
+			],
+			[
+				'Jsi vyčerpaný, ale soused unikl ranám. Lid drží při sobě.',
+				'Zmocňuje se tě sklíčenost. Bůh si však na svou smlouvu pamatuje.',
+				'Zvedáte hlavu: Bůh zaslíbil vašim otcům zemi.',
+			],
+		],
+		[
+			[
+				'Tvoje rodina je připravená, s holí v ruce, jak Bůh přikázal.',
+				'Pytle jsou plné, ale tvé věci dostaly přednost před Božím slovem.',
+				'Tvůj posměch zasévá v rodině pochybnost.',
+			],
+			[
+				'S Izraelem táhne velká směsice lidí všeho druhu. Tábor roste.',
+				'Najedí se dosyta, ale cesta je dlouhá a tvé zásoby mizí.',
+				'Mojžíš je přijímá. Trochu se rozdělíš a tvá víra roste.',
+			],
+		],
+		[
+			[
+				'Strach vítězí. Zapomínáš na všechno, co už Bůh udělal.',
+				'Zůstáváš klidný, ale někteří kolem tě mají za naivního.',
+				'Tvoji blízcí se k tobě tisknou. Čekáte spolu.',
+			],
+			[
+				'Zní píseň: „Hospodin je má síla a má píseň.“',
+				'Tvé pytle se plní, zatímco ostatní chválí Boha. Vyčítají ti to.',
+				'Právě jsi viděl, jak se moře rozestoupilo, a už pochybuješ.',
+			],
+		],
+		[
+			[
+				'Reptání sílí a tábor se staví proti Mojžíšovi.',
+				'Hospodin ukáže Mojžíšovi dřevo: hozené do vody ji udělá sladkou.',
+				'Tvůj měch je ještě plný, ale tvá důvěra vyhasla.',
+			],
+			[
+				'Starci a děti pijí první. Do tábora se vrací pokoj.',
+				'Vzpomínáš na jeho slovo: „Já jsem Hospodin, já tě uzdravuji.“',
+				'Dnes voda nechybí, ale měchy na cestu jsou prázdné.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: '${n} hvězda',
+		few: '${n} hvězdy',
+		other: '${n} hvězd',
+	);
 }
 
 // Path: tour.spaces
@@ -5978,6 +6187,18 @@ class _Translations$journey$steps$firstEncouragement$cs extends Translations$jou
 	// Translations
 	@override String get title => 'Povzbuzovatel';
 	@override String get text => 'Pošli povzbuzující slovo učedníkovi.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$cs extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Víra lidu dochází.';
+	@override String get supplies => 'Zásoby došly.';
+	@override String get unity => 'Lid se rozděluje.';
 }
 
 // Path: tour.steps.homeDay
@@ -7942,6 +8163,7 @@ extension on TranslationsCs {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Biblický slovník: „${word}“',
 			'bibleStudy.noEntries' => 'Slovník nemá k těmto veršům žádné heslo.',
 			'bibleStudy.inEnglish' => 'Hesla jsou zatím v angličtině.',
+			'bibleStudy.translatedByAi' => 'Články přeložené z angličtiny umělou inteligencí.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, volné dílo), prostřednictvím Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebrejština',
 			'bibleStudy.greek' => 'Řečtina',
@@ -7989,9 +8211,9 @@ extension on TranslationsCs {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Odebrat ${version} z telefonu?',
 			'bible.removeDownloadText' => 'Kapitoly, které jsi už četl, zůstanou k dispozici offline.',
 			'bible.offline' => 'Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.',
-			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
 			'bible.marks' => 'Mé verše',
 			'bible.favorites' => 'Uložené',
 			'bible.highlights' => 'Zvýrazněné',
@@ -8060,6 +8282,7 @@ extension on TranslationsCs {
 			'bible.listen.play' => 'Přehrát',
 			'bible.listen.pause' => 'Pozastavit',
 			'bible.listen.creditHint' => 'Otevřít web Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Otevřít web OpenBible.com',
 			'bible.listen.progress' => 'Průběh kapitoly',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} z ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8068,7 +8291,7 @@ extension on TranslationsCs {
 			'bible.listen.collapse' => 'Sbalit',
 			'bible.listen.more' => 'Další možnosti',
 			'bible.listen.share' => 'Sdílet',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Vyber knihu a kapitolu',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Jen hlas',
@@ -8076,8 +8299,8 @@ extension on TranslationsCs {
 			'bible.listen.variantMain' => 'Hlavní verze',
 			'bible.listen.variantVoice' => 'Jen hlas',
 			'bible.listen.read' => 'Číst',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Hlas Trésorsonore čte překlad Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays čte Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Hudba na pozadí',
 			'bible.listen.noMusic' => 'Bez hudby',
 			'bible.listen.musicLow' => 'Tichá',
@@ -8098,7 +8321,7 @@ extension on TranslationsCs {
 			'bible.listen.offline' => 'Bez připojení',
 			'bible.listen.offlineText' => 'Tato kapitola ještě není v tvém telefonu.',
 			'bible.listen.phoneVoice' => 'Poslouchat hlasem telefonu',
-			'bible.listen.fromStart' => 'Trésorsonore čte kapitolu od začátku.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} čte kapitolu od začátku.',
 			'bible.listen.fromChapter' => 'Poslechnout si kapitolu',
 			'bible.listen.stopMusic' => 'Zastavit hudbu',
 			'bible.listen.open' => 'Otevřít přehrávač',
@@ -8155,6 +8378,8 @@ extension on TranslationsCs {
 			'bible.studyHome.searchText' => 'Místo nebo slova',
 			'bible.studyHome.concordance' => 'Konkordance',
 			'bible.studyHome.concordanceText' => 'Slovo napříč celou Biblí',
+			'bible.studyHome.dictionary' => 'Slovník',
+			'bible.studyHome.dictionaryText' => 'Osoby, místa a slova Bible',
 			'bible.studyHome.meditation' => 'Rozjímání',
 			'bible.studyHome.meditationText' => 'Dnešní verš, rozjímaný',
 			'bible.studyHome.versions' => 'Překlady',
@@ -8500,12 +8725,12 @@ extension on TranslationsCs {
 			'biblePlan.order' => 'Pořadí',
 			'biblePlan.orders.canonical' => 'Kniha po knize',
 			'biblePlan.orders.parallel' => 'SZ + NZ každý den',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Denní připomínka',
 			'biblePlan.reminderAt' => 'Čas připomínky',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitol za ${days} dní, asi ${perDay} denně',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kapitola', few: '${n} kapitoly', other: '${n} kapitol', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'za ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'asi ${perDay} denně',
 			'biblePlan.customDays' => 'Počet dnů',
@@ -9014,12 +9239,12 @@ extension on TranslationsCs {
 			'finances.categories.other' => 'Ostatní',
 			'finances.plan.title' => 'Můj plán na měsíc',
 			'finances.plan.noIncome' => 'Zapiš své příjmy: plán se vyplní sám.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'pevná',
 			'finances.plan.toGive' => ({required Object amount}) => 'K dání: ${amount}',
 			'finances.plan.given' => 'Dáno',
 			'finances.plan.carried' => ({required Object amount}) => 'z toho ${amount} převedeno',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'K odložení: ${amount}',
 			'finances.plan.saved' => 'Odloženo',
 			'finances.plan.choosePercent' => 'Vyber procento',
@@ -9388,7 +9613,7 @@ extension on TranslationsCs {
 			'invite.screen.discipleText' => 'Tvůj budoucí učedník se zaregistruje přes tento odkaz: pošle ti žádost, abys byl jeho mentorem, a ty ji přijmeš jedním klepnutím. Po jeho prvním týdnu měsíc Premium pro každého z vás.',
 			'invite.screen.toDisciple' => 'Doprovázíš někoho? Pošli svůj odkaz mentora',
 			'invite.screen.shareButton' => 'Sdílet můj odkaz',
-			'invite.screen.share' => ({required Object link}) => 'Zvu tě do CMFI Connect, aplikace společenství, kde si každý den zapisuješ svou cestu s Bohem. Zaregistruj se přes můj odkaz: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Zvu tě do CMFI Connect, aplikace CMFI, abys každý den rostl s Bohem: Bible ke čtení, poslechu i studiu, písně, modlitba a ztišení, vyučování, biblické hry, akce, a dokonce i tvůj denní záznam a tvoje finance. Zaregistruj se přes můj odkaz: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Zvu tě do CMFI Connect, abych tě mohl doprovázet na tvé cestě s Bohem. Zaregistruj se přes tento odkaz a vyber si mě jako svého mentora: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} pozvaná osoba', few: '${n} pozvané osoby', other: '${n} pozvaných osob', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} má za sebou první týden', few: '${n} mají za sebou první týden', other: '${n} má za sebou první týden', ), 
@@ -9528,12 +9753,12 @@ extension on TranslationsCs {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Stáhnout lekci tohoto kurzu', few: 'Stáhnout ${n} lekce tohoto kurzu', other: 'Stáhnout ${n} lekcí tohoto kurzu', ), 
 			'games.offlineKept' => 'Kurz uložen v tvém telefonu',
 			'games.offlineLoading' => 'Stahování…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => 'Aktualizovat',
 			'games.offlineRemove' => 'Odebrat z telefonu',
 			'games.offlineDone' => 'Kurz uložen: můžeš hrát bez připojení.',
 			'games.offlineBanner' => 'Offline: tvé lekce se odešlou, jakmile se vrátí připojení.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Uloženo',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} lekce', few: '${n} lekce', other: '${n} lekcí', ), 
@@ -9586,6 +9811,113 @@ extension on TranslationsCs {
 			'games.journey.done' => ({required Object place}) => '${place}, etapa zdolána',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} z ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} srdce', few: '${n} srdce', other: '${n} srdcí', ), 
+			'games.exodus.faith' => 'Víra',
+			'games.exodus.supplies' => 'Zásoby',
+			'games.exodus.unity' => 'Jednota',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}: ${n} z ${total}',
+			'games.exodus.promiseTitle' => 'Zaslíbení etapy',
+			'games.exodus.promiseKeep' => 'Uchovej si ho: budeš ho potřebovat.',
+			'games.exodus.next' => 'Pokračovat',
+			'games.exodus.skipStory' => 'Přeskočit příběh',
+			'games.exodus.trialStart' => 'Začít zkoušku',
+			'games.exodus.trialPassed' => 'Zkouška zvládnuta!',
+			'games.exodus.trialFair' => 'Zkouška splněna',
+			'games.exodus.trialFailed' => 'Zkouška nevyšla',
+			'games.exodus.trialSkipped' => 'Zkoušku jsme za tebe přeskočili.',
+			'games.exodus.falterTitle' => 'Lid kolísá',
+			'games.exodus.falterText' => 'Odříkej zaslíbení a pozvedni lid.',
+			'games.exodus.fallen.faith' => 'Víra lidu dochází.',
+			'games.exodus.fallen.supplies' => 'Zásoby došly.',
+			'games.exodus.fallen.unity' => 'Lid se rozděluje.',
+			'games.exodus.invoke' => 'Odříkat zaslíbení',
+			'games.exodus.invokeDone' => 'Zaslíbení pozvedá lid!',
+			'games.exodus.lostTitle' => 'Lid ztratil odvahu',
+			'games.exodus.lostText' => 'Začni etapu znovu od začátku: zaslíbení na tebe čeká.',
+			'games.exodus.retry' => 'Začít etapu znovu',
+			'games.exodus.engraveTitle' => 'Vyryj zaslíbení',
+			'games.exodus.engraveHint' => 'Ťukej na chybějící slova, v pořadí.',
+			'games.exodus.engraveFlawless' => 'Vyryto bez chyby!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} chyba', few: '${n} chyby', other: '${n} chyb', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} hvězda ze 3', few: '${n} hvězdy ze 3', other: '${n} hvězd ze 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} sekunda', few: '${n} sekundy', other: '${n} sekund', ), 
+			'games.exodus.promises' => 'Moje zaslíbení',
+			'games.exodus.promisesEmpty' => 'Projdi etapu a vyryj své první zaslíbení.',
+			'games.exodus.bricksHint' => 'Ťukni na obrazovku a pusť cihlu přesně nad hromadu.',
+			'games.exodus.marchHint' => 'Ťukni nad sebe nebo pod sebe a změň řadu. Vyhýbej se skalám, sbírej rodiny.',
+			'games.exodus.springsHint' => 'Ťukej na kanály, otáčej je a doveď vodu z pramenů až k palmám.',
+			'games.exodus.trials.0' => 'Cihly',
+			'games.exodus.trials.1' => 'Ohnivý sloup',
+			'games.exodus.trials.2' => 'Mezi vodami',
+			'games.exodus.trials.3' => 'Dvanáct pramenů',
+			'games.exodus.story.0.0' => 'V Egyptě udělal farao z tvého lidu otroky: cihly, malta a rány.',
+			'games.exodus.story.0.1' => 'Mojžíš a Áron ho žádají, aby propustil Izraele. Farao odmítá.',
+			'games.exodus.story.0.2' => 'Ještě hůř: bere vám slámu, ale žádá stejně cihel jako dřív.',
+			'games.exodus.story.1.0' => 'Deset ran postihlo Egypt. Tato noc je poslední.',
+			'games.exodus.story.1.1' => 'Každá rodina jí velikonočního beránka, připravená k odchodu, s holí v ruce.',
+			'games.exodus.story.1.2' => 'Ráno farao povolí: Izrael odchází z Egypta.',
+			'games.exodus.story.2.0' => 'Farao lituje, že Izraele propustil: jeho vozy vás pronásledují.',
+			'games.exodus.story.2.1' => 'Před vámi moře. Za vámi egyptské vojsko.',
+			'games.exodus.story.2.2' => 'Mojžíš vztáhne ruku a celou noc vane východní vítr.',
+			'games.exodus.story.3.0' => 'Tři dny v poušti Šúr, a voda nikde.',
+			'games.exodus.story.3.1' => 'V Maře je voda hořká: nikdo ji nemůže pít.',
+			'games.exodus.story.3.2' => 'Lid reptá proti Mojžíšovi: „Co budeme pít?“',
+			'games.exodus.questions.0.0' => 'Poháněč křičí: chybí cihly. Co uděláš?',
+			'games.exodus.questions.0.1' => 'Tvůj soused nesplnil svůj počet cihel. Bude bit.',
+			'games.exodus.questions.1.0' => 'Mojžíš řekl, ať jíte hod beránka ve spěchu, oblečení na cestu. Tvůj bratr to považuje za zbytečné.',
+			'games.exodus.questions.1.1' => 'Na cestě žádají cizinci, aby mohli odejít s Izraelem.',
+			'games.exodus.questions.2.0' => 'Lid propadá panice: „Což nebylo hrobů v Egyptě?“ A ty?',
+			'games.exodus.questions.2.1' => 'Jste na druhém břehu. Vody se vrátily a zakryly vozy.',
+			'games.exodus.questions.3.0' => 'Žízeň ti pálí hrdlo. Co uděláš?',
+			'games.exodus.questions.3.1' => 'V Élimu je dvanáct pramenů a sedmdesát palem. Tábor se tam usazuje.',
+			'games.exodus.choices.0.0.0' => 'Volat k Bohu se svými',
+			'games.exodus.choices.0.0.1' => 'Potajmu sbírat strniště',
+			'games.exodus.choices.0.0.2' => 'Obvinit Mojžíše a Árona',
+			'games.exodus.choices.0.1.0' => 'Dát mu část svých cihel',
+			'games.exodus.choices.0.1.1' => 'Říct si, že Bůh na vás zapomněl',
+			'games.exodus.choices.0.1.2' => 'Připomenout mu zaslíbení dané Abrahamovi',
+			'games.exodus.choices.1.0.0' => 'Udělat přesně, co řekl Bůh',
+			'games.exodus.choices.1.0.1' => 'Nejdřív naplnit pytle',
+			'games.exodus.choices.1.0.2' => 'Vysmívat se těm pokynům',
+			'games.exodus.choices.1.1.0' => 'Přijmout je do tábora',
+			'games.exodus.choices.1.1.1' => 'Dát jim své zásoby na cestu',
+			'games.exodus.choices.1.1.2' => 'Modlit se za ně a přivést je k Mojžíšovi',
+			'games.exodus.choices.2.0.0' => 'Křičet s nimi proti Mojžíšovi',
+			'games.exodus.choices.2.0.1' => 'Mlčet a čekat na Hospodina',
+			'games.exodus.choices.2.0.2' => 'Uklidnit rodinu a držet ji u sebe',
+			'games.exodus.choices.2.1.0' => 'Zpívat s Mojžíšem a Mirjam',
+			'games.exodus.choices.2.1.1' => 'Sbírat, co Egypt nechal na břehu',
+			'games.exodus.choices.2.1.2' => 'Už se bát další cesty',
+			'games.exodus.choices.3.0.0' => 'Reptat s ostatními',
+			'games.exodus.choices.3.0.1' => 'Volat k Hospodinu jako Mojžíš',
+			'games.exodus.choices.3.0.2' => 'Nechat si měch pro sebe',
+			'games.exodus.choices.3.1.0' => 'Napojit nejdřív ty nejslabší',
+			'games.exodus.choices.3.1.1' => 'Děkovat Hospodinu, který uzdravuje',
+			'games.exodus.choices.3.1.2' => 'Plýtvat vodou: je jí dost',
+			'games.exodus.outcomes.0.0.0' => 'Modlíte se dlouho do noci. Méně odpočinku, ale Bůh slyší.',
+			'games.exodus.outcomes.0.0.1' => 'Svůj počet splníš, ale každý teď myslí jen na sebe.',
+			'games.exodus.outcomes.0.0.2' => 'Jako dozorci Izraele obviňuješ Mojžíše. Lid se rozděluje.',
+			'games.exodus.outcomes.0.1.0' => 'Jsi vyčerpaný, ale soused unikl ranám. Lid drží při sobě.',
+			'games.exodus.outcomes.0.1.1' => 'Zmocňuje se tě sklíčenost. Bůh si však na svou smlouvu pamatuje.',
+			'games.exodus.outcomes.0.1.2' => 'Zvedáte hlavu: Bůh zaslíbil vašim otcům zemi.',
+			'games.exodus.outcomes.1.0.0' => 'Tvoje rodina je připravená, s holí v ruce, jak Bůh přikázal.',
+			'games.exodus.outcomes.1.0.1' => 'Pytle jsou plné, ale tvé věci dostaly přednost před Božím slovem.',
+			'games.exodus.outcomes.1.0.2' => 'Tvůj posměch zasévá v rodině pochybnost.',
+			'games.exodus.outcomes.1.1.0' => 'S Izraelem táhne velká směsice lidí všeho druhu. Tábor roste.',
+			'games.exodus.outcomes.1.1.1' => 'Najedí se dosyta, ale cesta je dlouhá a tvé zásoby mizí.',
+			'games.exodus.outcomes.1.1.2' => 'Mojžíš je přijímá. Trochu se rozdělíš a tvá víra roste.',
+			'games.exodus.outcomes.2.0.0' => 'Strach vítězí. Zapomínáš na všechno, co už Bůh udělal.',
+			'games.exodus.outcomes.2.0.1' => 'Zůstáváš klidný, ale někteří kolem tě mají za naivního.',
+			'games.exodus.outcomes.2.0.2' => 'Tvoji blízcí se k tobě tisknou. Čekáte spolu.',
+			'games.exodus.outcomes.2.1.0' => 'Zní píseň: „Hospodin je má síla a má píseň.“',
+			'games.exodus.outcomes.2.1.1' => 'Tvé pytle se plní, zatímco ostatní chválí Boha. Vyčítají ti to.',
+			'games.exodus.outcomes.2.1.2' => 'Právě jsi viděl, jak se moře rozestoupilo, a už pochybuješ.',
+			'games.exodus.outcomes.3.0.0' => 'Reptání sílí a tábor se staví proti Mojžíšovi.',
+			'games.exodus.outcomes.3.0.1' => 'Hospodin ukáže Mojžíšovi dřevo: hozené do vody ji udělá sladkou.',
+			'games.exodus.outcomes.3.0.2' => 'Tvůj měch je ještě plný, ale tvá důvěra vyhasla.',
+			'games.exodus.outcomes.3.1.0' => 'Starci a děti pijí první. Do tábora se vrací pokoj.',
+			'games.exodus.outcomes.3.1.1' => 'Vzpomínáš na jeho slovo: „Já jsem Hospodin, já tě uzdravuji.“',
+			'games.exodus.outcomes.3.1.2' => 'Dnes voda nechybí, ale měchy na cestu jsou prázdné.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} hvězda', few: '${n} hvězdy', other: '${n} hvězd', ), 
 			'sheetImport.title' => 'Import z Excelu',
 			'sheetImport.intro' => 'Vyplň své minulé dny najednou: soubor Excel, jeden řádek na den. Den, který už má hlášení, se nikdy nepřepíše.',
 			'sheetImport.dateColumn' => 'Datum',

@@ -4,7 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/services/app_log.dart';
 import '../domain/bible_audio.dart';
 import '../infrastructure/bible_audio_files.dart';
-import 'tresorsonore.dart';
+import 'bible_recordings.dart';
 
 part 'bible_audio_downloads.g.dart';
 
@@ -53,7 +53,7 @@ class BibleAudioDownloads extends _$BibleAudioDownloads {
   ) async {
     final files = ref.read(bibleAudioFilesProvider);
     try {
-      final manifest = await ref.read(tresorsonoreProvider.future);
+      final manifest = await ref.read(bibleRecordingsProvider.future);
       final chapters = manifest.chaptersOf(book, variant);
       final total = manifest.bookBytes(book, variant);
       final missing = <ChapterAudio>[];
@@ -161,7 +161,7 @@ Future<bool> audioBookComplete(
   String book,
   AudioVariant variant,
 ) async {
-  final manifest = await ref.watch(tresorsonoreProvider.future);
+  final manifest = await ref.watch(bibleRecordingsProvider.future);
   final files = ref.watch(bibleAudioFilesProvider);
   final chapters = manifest.chaptersOf(book, variant);
   if (chapters.isEmpty) {
@@ -178,7 +178,7 @@ Future<bool> audioBookComplete(
 /// The books partly on the phone → the recording to resume.
 @riverpod
 Future<Map<String, AudioVariant>> unfinishedAudioBooks(Ref ref) async {
-  final manifest = await ref.watch(tresorsonoreProvider.future);
+  final manifest = await ref.watch(bibleRecordingsProvider.future);
   final files = ref.watch(bibleAudioFilesProvider);
   final unfinished = <String, AudioVariant>{};
   for (final variant in AudioVariant.values) {

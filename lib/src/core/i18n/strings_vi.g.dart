@@ -1147,6 +1147,7 @@ class _Translations$bibleStudy$vi extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Từ điển Kinh Thánh: “${word}”';
 	@override String get noEntries => 'Từ điển không có bài viết nào về các câu này.';
 	@override String get inEnglish => 'Hiện các bài viết đều bằng tiếng Anh.';
+	@override String get translatedByAi => 'Các mục được trí tuệ nhân tạo dịch từ tiếng Anh.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, phạm vi công cộng), qua Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hê-bơ-rơ';
 	@override String get greek => 'Hy Lạp';
@@ -2504,6 +2505,7 @@ class _Translations$games$vi extends Translations$games$fr {
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} tim',
 	);
+	@override late final _Translations$games$exodus$vi exodus = _Translations$games$exodus$vi._(_root);
 }
 
 // Path: sheetImport
@@ -3989,6 +3991,7 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get play => 'Phát';
 	@override String get pause => 'Tạm dừng';
 	@override String get creditHint => 'Mở trang web Trésorsonore';
+	@override String get creditHintBsb => 'Mở trang OpenBible.com';
 	@override String get progress => 'Tiến độ chương';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} phút ${s} giây';
@@ -3997,7 +4000,7 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get collapse => 'Thu gọn';
 	@override String get more => 'Thêm tùy chọn';
 	@override String get share => 'Chia sẻ';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Chọn sách và chương';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Chỉ giọng đọc';
@@ -4005,8 +4008,8 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Bản chính';
 	@override String get variantVoice => 'Chỉ giọng đọc';
 	@override String get read => 'Đọc';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Giọng đọc của Trésorsonore đọc bản Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays đọc bản Berean Standard Bible (BSB).';
 	@override String get music => 'Nhạc nền';
 	@override String get noMusic => 'Không nhạc';
 	@override String get musicLow => 'Nhỏ';
@@ -4029,7 +4032,7 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get offline => 'Không có mạng';
 	@override String get offlineText => 'Chương này chưa có trên điện thoại của bạn.';
 	@override String get phoneVoice => 'Nghe bằng giọng của điện thoại';
-	@override String get fromStart => 'Trésorsonore đọc chương từ đầu.';
+	@override String fromStart({required Object voice}) => '${voice} đọc chương từ đầu.';
 	@override String get fromChapter => 'Nghe chương này';
 	@override String get stopMusic => 'Tắt nhạc';
 	@override String get open => 'Mở trình phát';
@@ -4081,6 +4084,8 @@ class _Translations$bible$studyHome$vi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Một đoạn hoặc các từ';
 	@override String get concordance => 'Bảng tra cứu từ';
 	@override String get concordanceText => 'Một từ trong cả Kinh Thánh';
+	@override String get dictionary => 'Từ điển';
+	@override String get dictionaryText => 'Nhân vật, địa danh và từ ngữ trong Kinh Thánh';
 	@override String get meditation => 'Suy ngẫm';
 	@override String get meditationText => 'Câu Kinh Thánh hôm nay, để suy ngẫm';
 	@override String get versions => 'Bản dịch';
@@ -4879,7 +4884,7 @@ class _Translations$invite$screen$vi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Môn đồ tương lai của bạn đăng ký bằng liên kết này: họ gửi cho bạn một yêu cầu người đào tạo môn đồ, bạn chấp nhận chỉ với một chạm. Sau tuần đầu tiên của họ, mỗi người được một tháng Premium.';
 	@override String get toDisciple => 'Bạn đang đồng hành với ai đó? Gửi liên kết người đào tạo môn đồ của bạn';
 	@override String get shareButton => 'Chia sẻ liên kết của tôi';
-	@override String share({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của cộng đồng để ghi lại bước đi với Đức Chúa Trời mỗi ngày. Hãy đăng ký bằng liên kết của mình: ${link}';
+	@override String share({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của CMFI để lớn lên cùng Đức Chúa Trời mỗi ngày: Kinh Thánh để đọc, nghe và học, thánh ca, cầu nguyện và tĩnh tâm, bài giảng, trò chơi Kinh Thánh, sự kiện, và cả báo cáo hằng ngày lẫn tài chính của bạn. Đăng ký bằng liên kết của mình: ${link}';
 	@override String discipleShare({required Object link}) => 'Mình mời bạn dùng CMFI Connect để mình có thể đồng hành với bạn trong bước đi với Đức Chúa Trời. Hãy đăng ký bằng liên kết này và chọn mình làm người đào tạo môn đồ của bạn: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: 'Đã mời ${n} người',
@@ -4957,6 +4962,202 @@ class _Translations$games$journey$vi extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, chặng có thể chơi';
 	@override String done({required Object place}) => '${place}, chặng đã vượt qua';
 	@override String kept({required Object n, required Object total}) => '${n}/${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$vi extends Translations$games$exodus$fr {
+	_Translations$games$exodus$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Đức tin';
+	@override String get supplies => 'Lương thực';
+	@override String get unity => 'Đoàn kết';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} trên ${total}';
+	@override String get promiseTitle => 'Lời hứa của chặng';
+	@override String get promiseKeep => 'Hãy giữ lấy: bạn sẽ cần đến.';
+	@override String get next => 'Tiếp tục';
+	@override String get skipStory => 'Bỏ qua câu chuyện';
+	@override String get trialStart => 'Bắt đầu thử thách';
+	@override String get trialPassed => 'Vượt qua thử thách!';
+	@override String get trialFair => 'Đã qua thử thách';
+	@override String get trialFailed => 'Thử thách thất bại';
+	@override String get trialSkipped => 'Thử thách này đã được bỏ qua cho bạn.';
+	@override String get falterTitle => 'Dân sự chao đảo';
+	@override String get falterText => 'Hãy đọc lời hứa để vực dân sự dậy.';
+	@override late final _Translations$games$exodus$fallen$vi fallen = _Translations$games$exodus$fallen$vi._(_root);
+	@override String get invoke => 'Đọc lời hứa';
+	@override String get invokeDone => 'Lời hứa vực dân sự dậy!';
+	@override String get lostTitle => 'Dân sự đã ngã lòng';
+	@override String get lostText => 'Hãy chơi lại chặng từ đầu: lời hứa đang chờ bạn.';
+	@override String get retry => 'Chơi lại chặng';
+	@override String get engraveTitle => 'Khắc ghi lời hứa';
+	@override String get engraveHint => 'Chạm vào các từ còn thiếu, theo đúng thứ tự.';
+	@override String get engraveFlawless => 'Khắc không sai chữ nào!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} lỗi',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n}/3 sao',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} giây',
+	);
+	@override String get promises => 'Lời hứa của tôi';
+	@override String get promisesEmpty => 'Vượt qua một chặng để khắc lời hứa đầu tiên.';
+	@override String get bricksHint => 'Chạm màn hình để thả viên gạch ngay trên chồng gạch.';
+	@override String get marchHint => 'Chạm phía trên hoặc phía dưới bạn để đổi hàng. Tránh đá, tập hợp các gia đình.';
+	@override String get springsHint => 'Chạm vào các con kênh để xoay, dẫn nước từ các suối đến những cây chà là.';
+	@override List<String> get trials => [
+		'Những viên gạch',
+		'Trụ lửa',
+		'Giữa lòng biển',
+		'Mười hai suối nước',
+	];
+	@override List<List<String>> get story => [
+		[
+			'Tại Ai Cập, Pha-ra-ôn bắt dân tộc bạn làm nô lệ: gạch, hồ vữa và đòn roi.',
+			'Môi-se và A-rôn xin vua để Y-sơ-ra-ên ra đi. Pha-ra-ôn từ chối.',
+			'Tệ hơn: vua không phát rơm nữa, mà vẫn đòi đủ số gạch như trước.',
+		],
+		[
+			'Mười tai vạ đã giáng trên Ai Cập. Đêm nay là đêm cuối.',
+			'Mỗi gia đình ăn chiên con Lễ Vượt Qua, sẵn sàng lên đường, gậy cầm nơi tay.',
+			'Sáng ra, Pha-ra-ôn nhượng bộ: Y-sơ-ra-ên rời Ai Cập.',
+		],
+		[
+			'Pha-ra-ôn hối tiếc vì đã để Y-sơ-ra-ên đi: xe binh của vua đuổi theo các bạn.',
+			'Trước mặt là biển. Sau lưng là quân Ai Cập.',
+			'Môi-se giơ tay ra, và gió đông thổi suốt đêm.',
+		],
+		[
+			'Ba ngày trong đồng vắng Su-rơ mà không tìm được nước.',
+			'Tại Ma-ra, nước đắng: không ai uống được.',
+			'Dân sự lằm bằm cùng Môi-se: “Chúng tôi lấy chi uống?”',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'Viên đốc công quát: thiếu gạch rồi. Bạn làm gì?',
+			'Người hàng xóm chưa làm đủ số gạch. Anh ấy sắp bị đánh.',
+		],
+		[
+			'Môi-se dặn phải ăn Lễ Vượt Qua cách vội vàng, mặc sẵn đồ đi đường. Anh em bạn thấy điều đó vô ích.',
+			'Trên đường, có những người ngoại xin đi theo Y-sơ-ra-ên.',
+		],
+		[
+			'Dân sự hoảng loạn: “Xứ Ê-díp-tô há chẳng có nơi mồ mả, nên nỗi người mới dẫn chúng tôi vào đồng vắng đặng chết sao?” Còn bạn?',
+			'Các bạn đã sang bờ bên kia. Nước đã trở lại phủ lấp xe binh.',
+		],
+		[
+			'Cơn khát đốt cháy cổ họng bạn. Bạn làm gì?',
+			'Tại Ê-lim có mười hai suối nước và bảy mươi cây chà là. Dân sự đóng trại.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Cùng gia đình kêu cầu Đức Chúa Trời',
+				'Lén đi gom gốc rạ',
+				'Đổ lỗi cho Môi-se và A-rôn',
+			],
+			[
+				'Chia cho anh ấy một phần gạch của bạn',
+				'Nghĩ rằng Đức Chúa Trời đã quên các bạn',
+				'Nhắc anh ấy lời hứa với Áp-ra-ham',
+			],
+		],
+		[
+			[
+				'Làm đúng như lời Đức Chúa Trời phán',
+				'Lo chất đầy bao trước đã',
+				'Chế giễu những lời dặn ấy',
+			],
+			[
+				'Đón họ vào trại',
+				'Cho họ lương thực đi đường của bạn',
+				'Cầu nguyện cho họ và dẫn họ đến Môi-se',
+			],
+		],
+		[
+			[
+				'Cùng họ la lối với Môi-se',
+				'Im lặng chờ đợi Đức Giê-hô-va',
+				'Trấn an gia đình và giữ họ bên mình',
+			],
+			[
+				'Hát cùng Môi-se và Mi-ri-am',
+				'Nhặt những gì quân Ai Cập bỏ lại trên bờ',
+				'Đã lo sợ chặng đường phía trước',
+			],
+		],
+		[
+			[
+				'Lằm bằm cùng những người khác',
+				'Kêu cầu Đức Giê-hô-va như Môi-se',
+				'Giữ bầu nước cho riêng mình',
+			],
+			[
+				'Cho người yếu nhất uống trước',
+				'Cảm tạ Đức Giê-hô-va, Đấng chữa lành',
+				'Phung phí nước: còn nhiều mà',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Các bạn cầu nguyện đến khuya. Ít nghỉ ngơi hơn, nhưng Đức Chúa Trời nghe.',
+				'Bạn đủ số gạch, nhưng ai cũng chỉ nghĩ đến mình.',
+				'Như các viên chức Y-sơ-ra-ên, bạn trách Môi-se. Dân sự chia rẽ.',
+			],
+			[
+				'Bạn kiệt sức, nhưng người hàng xóm thoát đòn. Dân sự đùm bọc nhau.',
+				'Bạn dần ngã lòng. Thế nhưng Đức Chúa Trời nhớ lại giao ước Ngài.',
+				'Các bạn ngẩng đầu lên: Đức Chúa Trời đã hứa ban xứ cho tổ phụ.',
+			],
+		],
+		[
+			[
+				'Gia đình bạn đã sẵn sàng, gậy cầm nơi tay, như Đức Chúa Trời đã truyền.',
+				'Bao đã đầy, nhưng bạn đặt đồ đạc mình trước lời Đức Chúa Trời.',
+				'Lời chế giễu của bạn gieo nghi ngờ trong gia đình.',
+			],
+			[
+				'Một đám đông đủ hạng người cùng đi lên với Y-sơ-ra-ên. Trại lớn thêm.',
+				'Họ được ăn no, nhưng đường còn dài và lương thực của bạn vơi dần.',
+				'Môi-se tiếp nhận họ. Bạn chia sẻ một chút, và đức tin bạn lớn lên.',
+			],
+		],
+		[
+			[
+				'Nỗi sợ lấn át. Bạn quên hết những gì Đức Chúa Trời đã làm.',
+				'Bạn vẫn bình tĩnh, nhưng vài người xung quanh cho rằng bạn ngây thơ.',
+				'Người nhà nép sát bên bạn. Mọi người cùng nhau chờ đợi.',
+			],
+			[
+				'Bài ca vang lên: “Đức Giê-hô-va là sức mạnh và sự ca tụng của tôi.”',
+				'Bạn chất đầy bao trong khi người khác ngợi khen Đức Chúa Trời. Người ta trách bạn.',
+				'Bạn vừa thấy biển rẽ ra, vậy mà đã nghi ngờ.',
+			],
+		],
+		[
+			[
+				'Tiếng lằm bằm lớn dần và cả trại nổi lên chống Môi-se.',
+				'Đức Giê-hô-va chỉ cho Môi-se một khúc cây: ném xuống nước, nước liền ngọt.',
+				'Bầu nước của bạn vẫn đầy, nhưng lòng tin cậy đã khép lại.',
+			],
+			[
+				'Người già và trẻ em uống trước. Trại tìm lại bình an.',
+				'Bạn nhớ lời Ngài: “Ta là Đức Giê-hô-va, Đấng chữa bịnh cho ngươi.”',
+				'Hôm nay không thiếu nước, nhưng các bầu nước đi đường đều trống rỗng.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} sao',
+	);
 }
 
 // Path: tour.spaces
@@ -5643,6 +5844,18 @@ class _Translations$journey$steps$firstEncouragement$vi extends Translations$jou
 	// Translations
 	@override String get title => 'Người khích lệ';
 	@override String get text => 'Gửi một lời khích lệ cho một môn đồ.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$vi extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Đức tin của dân sự đã cạn.';
+	@override String get supplies => 'Lương thực đã hết.';
+	@override String get unity => 'Dân sự đang chia rẽ.';
 }
 
 // Path: tour.steps.homeDay
@@ -7607,6 +7820,7 @@ extension on TranslationsVi {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Từ điển Kinh Thánh: “${word}”',
 			'bibleStudy.noEntries' => 'Từ điển không có bài viết nào về các câu này.',
 			'bibleStudy.inEnglish' => 'Hiện các bài viết đều bằng tiếng Anh.',
+			'bibleStudy.translatedByAi' => 'Các mục được trí tuệ nhân tạo dịch từ tiếng Anh.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, phạm vi công cộng), qua Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hê-bơ-rơ',
 			'bibleStudy.greek' => 'Hy Lạp',
@@ -7654,9 +7868,9 @@ extension on TranslationsVi {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Xóa ${version} khỏi điện thoại?',
 			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
 			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
-			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
 			'bible.marks' => 'Các câu của tôi',
 			'bible.favorites' => 'Đã lưu',
 			'bible.highlights' => 'Đã tô màu',
@@ -7725,6 +7939,7 @@ extension on TranslationsVi {
 			'bible.listen.play' => 'Phát',
 			'bible.listen.pause' => 'Tạm dừng',
 			'bible.listen.creditHint' => 'Mở trang web Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Mở trang OpenBible.com',
 			'bible.listen.progress' => 'Tiến độ chương',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} phút ${s} giây',
@@ -7733,7 +7948,7 @@ extension on TranslationsVi {
 			'bible.listen.collapse' => 'Thu gọn',
 			'bible.listen.more' => 'Thêm tùy chọn',
 			'bible.listen.share' => 'Chia sẻ',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Chọn sách và chương',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Chỉ giọng đọc',
@@ -7741,8 +7956,8 @@ extension on TranslationsVi {
 			'bible.listen.variantMain' => 'Bản chính',
 			'bible.listen.variantVoice' => 'Chỉ giọng đọc',
 			'bible.listen.read' => 'Đọc',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Giọng đọc của Trésorsonore đọc bản Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays đọc bản Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Nhạc nền',
 			'bible.listen.noMusic' => 'Không nhạc',
 			'bible.listen.musicLow' => 'Nhỏ',
@@ -7763,7 +7978,7 @@ extension on TranslationsVi {
 			'bible.listen.offline' => 'Không có mạng',
 			'bible.listen.offlineText' => 'Chương này chưa có trên điện thoại của bạn.',
 			'bible.listen.phoneVoice' => 'Nghe bằng giọng của điện thoại',
-			'bible.listen.fromStart' => 'Trésorsonore đọc chương từ đầu.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} đọc chương từ đầu.',
 			'bible.listen.fromChapter' => 'Nghe chương này',
 			'bible.listen.stopMusic' => 'Tắt nhạc',
 			'bible.listen.open' => 'Mở trình phát',
@@ -7820,6 +8035,8 @@ extension on TranslationsVi {
 			'bible.studyHome.searchText' => 'Một đoạn hoặc các từ',
 			'bible.studyHome.concordance' => 'Bảng tra cứu từ',
 			'bible.studyHome.concordanceText' => 'Một từ trong cả Kinh Thánh',
+			'bible.studyHome.dictionary' => 'Từ điển',
+			'bible.studyHome.dictionaryText' => 'Nhân vật, địa danh và từ ngữ trong Kinh Thánh',
 			'bible.studyHome.meditation' => 'Suy ngẫm',
 			'bible.studyHome.meditationText' => 'Câu Kinh Thánh hôm nay, để suy ngẫm',
 			'bible.studyHome.versions' => 'Bản dịch',
@@ -8165,12 +8382,12 @@ extension on TranslationsVi {
 			'biblePlan.order' => 'Thứ tự',
 			'biblePlan.orders.canonical' => 'Từng sách một',
 			'biblePlan.orders.parallel' => 'Cựu Ước + Tân Ước mỗi ngày',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Nhắc nhở hằng ngày',
 			'biblePlan.reminderAt' => 'Giờ nhắc',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chương trong ${days} ngày, khoảng ${perDay} mỗi ngày',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} chương', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'trong ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'khoảng ${perDay} mỗi ngày',
 			'biblePlan.customDays' => 'Số ngày',
@@ -8679,12 +8896,12 @@ extension on TranslationsVi {
 			'finances.categories.other' => 'Khác',
 			'finances.plan.title' => 'Kế hoạch tháng của tôi',
 			'finances.plan.noIncome' => 'Hãy ghi thu nhập của bạn: kế hoạch sẽ tự điền.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'cố định',
 			'finances.plan.toGive' => ({required Object amount}) => 'Cần dâng: ${amount}',
 			'finances.plan.given' => 'Đã dâng',
 			'finances.plan.carried' => ({required Object amount}) => 'trong đó ${amount} chuyển từ tháng trước',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Cần để dành: ${amount}',
 			'finances.plan.saved' => 'Đã để dành',
 			'finances.plan.choosePercent' => 'Chọn một tỷ lệ phần trăm',
@@ -9054,7 +9271,7 @@ extension on TranslationsVi {
 			'invite.screen.discipleText' => 'Môn đồ tương lai của bạn đăng ký bằng liên kết này: họ gửi cho bạn một yêu cầu người đào tạo môn đồ, bạn chấp nhận chỉ với một chạm. Sau tuần đầu tiên của họ, mỗi người được một tháng Premium.',
 			'invite.screen.toDisciple' => 'Bạn đang đồng hành với ai đó? Gửi liên kết người đào tạo môn đồ của bạn',
 			'invite.screen.shareButton' => 'Chia sẻ liên kết của tôi',
-			'invite.screen.share' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của cộng đồng để ghi lại bước đi với Đức Chúa Trời mỗi ngày. Hãy đăng ký bằng liên kết của mình: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của CMFI để lớn lên cùng Đức Chúa Trời mỗi ngày: Kinh Thánh để đọc, nghe và học, thánh ca, cầu nguyện và tĩnh tâm, bài giảng, trò chơi Kinh Thánh, sự kiện, và cả báo cáo hằng ngày lẫn tài chính của bạn. Đăng ký bằng liên kết của mình: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect để mình có thể đồng hành với bạn trong bước đi với Đức Chúa Trời. Hãy đăng ký bằng liên kết này và chọn mình làm người đào tạo môn đồ của bạn: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Đã mời ${n} người', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} người đã hoàn thành tuần đầu tiên', ), 
@@ -9193,12 +9410,12 @@ extension on TranslationsVi {
 			'games.offlineTitle' => 'Chơi ngoại tuyến',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Tải ${n} bài học của khóa này', ), 
 			'games.offlineKept' => 'Khóa học đã được lưu trên điện thoại của bạn',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineLoading' => 'Đang tải…',
 			'games.offlineUpdate' => 'Cập nhật',
 			'games.offlineRemove' => 'Xóa khỏi điện thoại',
 			'games.offlineDone' => 'Đã lưu khóa học: bạn có thể chơi khi không có mạng.',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineBanner' => 'Ngoại tuyến: các bài học của bạn sẽ được gửi ngay khi có mạng trở lại.',
 			'games.flightShort' => 'Thưởng',
 			'games.offlineKeptShort' => 'Đã lưu',
@@ -9252,6 +9469,113 @@ extension on TranslationsVi {
 			'games.journey.done' => ({required Object place}) => '${place}, chặng đã vượt qua',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n}/${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} tim', ), 
+			'games.exodus.faith' => 'Đức tin',
+			'games.exodus.supplies' => 'Lương thực',
+			'games.exodus.unity' => 'Đoàn kết',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} trên ${total}',
+			'games.exodus.promiseTitle' => 'Lời hứa của chặng',
+			'games.exodus.promiseKeep' => 'Hãy giữ lấy: bạn sẽ cần đến.',
+			'games.exodus.next' => 'Tiếp tục',
+			'games.exodus.skipStory' => 'Bỏ qua câu chuyện',
+			'games.exodus.trialStart' => 'Bắt đầu thử thách',
+			'games.exodus.trialPassed' => 'Vượt qua thử thách!',
+			'games.exodus.trialFair' => 'Đã qua thử thách',
+			'games.exodus.trialFailed' => 'Thử thách thất bại',
+			'games.exodus.trialSkipped' => 'Thử thách này đã được bỏ qua cho bạn.',
+			'games.exodus.falterTitle' => 'Dân sự chao đảo',
+			'games.exodus.falterText' => 'Hãy đọc lời hứa để vực dân sự dậy.',
+			'games.exodus.fallen.faith' => 'Đức tin của dân sự đã cạn.',
+			'games.exodus.fallen.supplies' => 'Lương thực đã hết.',
+			'games.exodus.fallen.unity' => 'Dân sự đang chia rẽ.',
+			'games.exodus.invoke' => 'Đọc lời hứa',
+			'games.exodus.invokeDone' => 'Lời hứa vực dân sự dậy!',
+			'games.exodus.lostTitle' => 'Dân sự đã ngã lòng',
+			'games.exodus.lostText' => 'Hãy chơi lại chặng từ đầu: lời hứa đang chờ bạn.',
+			'games.exodus.retry' => 'Chơi lại chặng',
+			'games.exodus.engraveTitle' => 'Khắc ghi lời hứa',
+			'games.exodus.engraveHint' => 'Chạm vào các từ còn thiếu, theo đúng thứ tự.',
+			'games.exodus.engraveFlawless' => 'Khắc không sai chữ nào!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} lỗi', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n}/3 sao', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} giây', ), 
+			'games.exodus.promises' => 'Lời hứa của tôi',
+			'games.exodus.promisesEmpty' => 'Vượt qua một chặng để khắc lời hứa đầu tiên.',
+			'games.exodus.bricksHint' => 'Chạm màn hình để thả viên gạch ngay trên chồng gạch.',
+			'games.exodus.marchHint' => 'Chạm phía trên hoặc phía dưới bạn để đổi hàng. Tránh đá, tập hợp các gia đình.',
+			'games.exodus.springsHint' => 'Chạm vào các con kênh để xoay, dẫn nước từ các suối đến những cây chà là.',
+			'games.exodus.trials.0' => 'Những viên gạch',
+			'games.exodus.trials.1' => 'Trụ lửa',
+			'games.exodus.trials.2' => 'Giữa lòng biển',
+			'games.exodus.trials.3' => 'Mười hai suối nước',
+			'games.exodus.story.0.0' => 'Tại Ai Cập, Pha-ra-ôn bắt dân tộc bạn làm nô lệ: gạch, hồ vữa và đòn roi.',
+			'games.exodus.story.0.1' => 'Môi-se và A-rôn xin vua để Y-sơ-ra-ên ra đi. Pha-ra-ôn từ chối.',
+			'games.exodus.story.0.2' => 'Tệ hơn: vua không phát rơm nữa, mà vẫn đòi đủ số gạch như trước.',
+			'games.exodus.story.1.0' => 'Mười tai vạ đã giáng trên Ai Cập. Đêm nay là đêm cuối.',
+			'games.exodus.story.1.1' => 'Mỗi gia đình ăn chiên con Lễ Vượt Qua, sẵn sàng lên đường, gậy cầm nơi tay.',
+			'games.exodus.story.1.2' => 'Sáng ra, Pha-ra-ôn nhượng bộ: Y-sơ-ra-ên rời Ai Cập.',
+			'games.exodus.story.2.0' => 'Pha-ra-ôn hối tiếc vì đã để Y-sơ-ra-ên đi: xe binh của vua đuổi theo các bạn.',
+			'games.exodus.story.2.1' => 'Trước mặt là biển. Sau lưng là quân Ai Cập.',
+			'games.exodus.story.2.2' => 'Môi-se giơ tay ra, và gió đông thổi suốt đêm.',
+			'games.exodus.story.3.0' => 'Ba ngày trong đồng vắng Su-rơ mà không tìm được nước.',
+			'games.exodus.story.3.1' => 'Tại Ma-ra, nước đắng: không ai uống được.',
+			'games.exodus.story.3.2' => 'Dân sự lằm bằm cùng Môi-se: “Chúng tôi lấy chi uống?”',
+			'games.exodus.questions.0.0' => 'Viên đốc công quát: thiếu gạch rồi. Bạn làm gì?',
+			'games.exodus.questions.0.1' => 'Người hàng xóm chưa làm đủ số gạch. Anh ấy sắp bị đánh.',
+			'games.exodus.questions.1.0' => 'Môi-se dặn phải ăn Lễ Vượt Qua cách vội vàng, mặc sẵn đồ đi đường. Anh em bạn thấy điều đó vô ích.',
+			'games.exodus.questions.1.1' => 'Trên đường, có những người ngoại xin đi theo Y-sơ-ra-ên.',
+			'games.exodus.questions.2.0' => 'Dân sự hoảng loạn: “Xứ Ê-díp-tô há chẳng có nơi mồ mả, nên nỗi người mới dẫn chúng tôi vào đồng vắng đặng chết sao?” Còn bạn?',
+			'games.exodus.questions.2.1' => 'Các bạn đã sang bờ bên kia. Nước đã trở lại phủ lấp xe binh.',
+			'games.exodus.questions.3.0' => 'Cơn khát đốt cháy cổ họng bạn. Bạn làm gì?',
+			'games.exodus.questions.3.1' => 'Tại Ê-lim có mười hai suối nước và bảy mươi cây chà là. Dân sự đóng trại.',
+			'games.exodus.choices.0.0.0' => 'Cùng gia đình kêu cầu Đức Chúa Trời',
+			'games.exodus.choices.0.0.1' => 'Lén đi gom gốc rạ',
+			'games.exodus.choices.0.0.2' => 'Đổ lỗi cho Môi-se và A-rôn',
+			'games.exodus.choices.0.1.0' => 'Chia cho anh ấy một phần gạch của bạn',
+			'games.exodus.choices.0.1.1' => 'Nghĩ rằng Đức Chúa Trời đã quên các bạn',
+			'games.exodus.choices.0.1.2' => 'Nhắc anh ấy lời hứa với Áp-ra-ham',
+			'games.exodus.choices.1.0.0' => 'Làm đúng như lời Đức Chúa Trời phán',
+			'games.exodus.choices.1.0.1' => 'Lo chất đầy bao trước đã',
+			'games.exodus.choices.1.0.2' => 'Chế giễu những lời dặn ấy',
+			'games.exodus.choices.1.1.0' => 'Đón họ vào trại',
+			'games.exodus.choices.1.1.1' => 'Cho họ lương thực đi đường của bạn',
+			'games.exodus.choices.1.1.2' => 'Cầu nguyện cho họ và dẫn họ đến Môi-se',
+			'games.exodus.choices.2.0.0' => 'Cùng họ la lối với Môi-se',
+			'games.exodus.choices.2.0.1' => 'Im lặng chờ đợi Đức Giê-hô-va',
+			'games.exodus.choices.2.0.2' => 'Trấn an gia đình và giữ họ bên mình',
+			'games.exodus.choices.2.1.0' => 'Hát cùng Môi-se và Mi-ri-am',
+			'games.exodus.choices.2.1.1' => 'Nhặt những gì quân Ai Cập bỏ lại trên bờ',
+			'games.exodus.choices.2.1.2' => 'Đã lo sợ chặng đường phía trước',
+			'games.exodus.choices.3.0.0' => 'Lằm bằm cùng những người khác',
+			'games.exodus.choices.3.0.1' => 'Kêu cầu Đức Giê-hô-va như Môi-se',
+			'games.exodus.choices.3.0.2' => 'Giữ bầu nước cho riêng mình',
+			'games.exodus.choices.3.1.0' => 'Cho người yếu nhất uống trước',
+			'games.exodus.choices.3.1.1' => 'Cảm tạ Đức Giê-hô-va, Đấng chữa lành',
+			'games.exodus.choices.3.1.2' => 'Phung phí nước: còn nhiều mà',
+			'games.exodus.outcomes.0.0.0' => 'Các bạn cầu nguyện đến khuya. Ít nghỉ ngơi hơn, nhưng Đức Chúa Trời nghe.',
+			'games.exodus.outcomes.0.0.1' => 'Bạn đủ số gạch, nhưng ai cũng chỉ nghĩ đến mình.',
+			'games.exodus.outcomes.0.0.2' => 'Như các viên chức Y-sơ-ra-ên, bạn trách Môi-se. Dân sự chia rẽ.',
+			'games.exodus.outcomes.0.1.0' => 'Bạn kiệt sức, nhưng người hàng xóm thoát đòn. Dân sự đùm bọc nhau.',
+			'games.exodus.outcomes.0.1.1' => 'Bạn dần ngã lòng. Thế nhưng Đức Chúa Trời nhớ lại giao ước Ngài.',
+			'games.exodus.outcomes.0.1.2' => 'Các bạn ngẩng đầu lên: Đức Chúa Trời đã hứa ban xứ cho tổ phụ.',
+			'games.exodus.outcomes.1.0.0' => 'Gia đình bạn đã sẵn sàng, gậy cầm nơi tay, như Đức Chúa Trời đã truyền.',
+			'games.exodus.outcomes.1.0.1' => 'Bao đã đầy, nhưng bạn đặt đồ đạc mình trước lời Đức Chúa Trời.',
+			'games.exodus.outcomes.1.0.2' => 'Lời chế giễu của bạn gieo nghi ngờ trong gia đình.',
+			'games.exodus.outcomes.1.1.0' => 'Một đám đông đủ hạng người cùng đi lên với Y-sơ-ra-ên. Trại lớn thêm.',
+			'games.exodus.outcomes.1.1.1' => 'Họ được ăn no, nhưng đường còn dài và lương thực của bạn vơi dần.',
+			'games.exodus.outcomes.1.1.2' => 'Môi-se tiếp nhận họ. Bạn chia sẻ một chút, và đức tin bạn lớn lên.',
+			'games.exodus.outcomes.2.0.0' => 'Nỗi sợ lấn át. Bạn quên hết những gì Đức Chúa Trời đã làm.',
+			'games.exodus.outcomes.2.0.1' => 'Bạn vẫn bình tĩnh, nhưng vài người xung quanh cho rằng bạn ngây thơ.',
+			'games.exodus.outcomes.2.0.2' => 'Người nhà nép sát bên bạn. Mọi người cùng nhau chờ đợi.',
+			'games.exodus.outcomes.2.1.0' => 'Bài ca vang lên: “Đức Giê-hô-va là sức mạnh và sự ca tụng của tôi.”',
+			'games.exodus.outcomes.2.1.1' => 'Bạn chất đầy bao trong khi người khác ngợi khen Đức Chúa Trời. Người ta trách bạn.',
+			'games.exodus.outcomes.2.1.2' => 'Bạn vừa thấy biển rẽ ra, vậy mà đã nghi ngờ.',
+			'games.exodus.outcomes.3.0.0' => 'Tiếng lằm bằm lớn dần và cả trại nổi lên chống Môi-se.',
+			'games.exodus.outcomes.3.0.1' => 'Đức Giê-hô-va chỉ cho Môi-se một khúc cây: ném xuống nước, nước liền ngọt.',
+			'games.exodus.outcomes.3.0.2' => 'Bầu nước của bạn vẫn đầy, nhưng lòng tin cậy đã khép lại.',
+			'games.exodus.outcomes.3.1.0' => 'Người già và trẻ em uống trước. Trại tìm lại bình an.',
+			'games.exodus.outcomes.3.1.1' => 'Bạn nhớ lời Ngài: “Ta là Đức Giê-hô-va, Đấng chữa bịnh cho ngươi.”',
+			'games.exodus.outcomes.3.1.2' => 'Hôm nay không thiếu nước, nhưng các bầu nước đi đường đều trống rỗng.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} sao', ), 
 			'sheetImport.title' => 'Nhập từ Excel',
 			'sheetImport.intro' => 'Điền các ngày đã qua cùng một lúc: một tệp Excel, mỗi ngày một dòng. Ngày nào đã có báo cáo thì không bao giờ bị thay thế.',
 			'sheetImport.dateColumn' => 'Ngày',

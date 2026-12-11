@@ -1173,6 +1173,7 @@ class _Translations$bibleStudy$ca extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Diccionari bíblic: «${word}»';
 	@override String get noEntries => 'El diccionari no té cap article sobre aquests versos.';
 	@override String get inEnglish => 'De moment, els articles són en anglès.';
+	@override String get translatedByAi => 'Articles traduïts de l’anglès per intel·ligència artificial.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domini públic), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebreu';
 	@override String get greek => 'Grec';
@@ -2612,6 +2613,7 @@ class _Translations$games$ca extends Translations$games$fr {
 		one: '${n} cor',
 		other: '${n} cors',
 	);
+	@override late final _Translations$games$exodus$ca exodus = _Translations$games$exodus$ca._(_root);
 }
 
 // Path: sheetImport
@@ -4128,6 +4130,7 @@ class _Translations$bible$listen$ca extends Translations$bible$listen$fr {
 	@override String get play => 'Reprodueix';
 	@override String get pause => 'Pausa';
 	@override String get creditHint => 'Obre el web de Trésorsonore';
+	@override String get creditHintBsb => 'Obre el lloc OpenBible.com';
 	@override String get progress => 'Progrés del capítol';
 	@override String progressValue({required Object position, required Object duration}) => '${position} de ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4136,7 +4139,7 @@ class _Translations$bible$listen$ca extends Translations$bible$listen$fr {
 	@override String get collapse => 'Replega';
 	@override String get more => 'Més opcions';
 	@override String get share => 'Comparteix';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Tria el llibre i el capítol';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Només veu';
@@ -4144,8 +4147,8 @@ class _Translations$bible$listen$ca extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Versió principal';
 	@override String get variantVoice => 'Només veu';
 	@override String get read => 'Llegeix';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'La veu de Trésorsonore llegeix la Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays llegeix la Berean Standard Bible (BSB).';
 	@override String get music => 'Música de fons';
 	@override String get noMusic => 'Sense música';
 	@override String get musicLow => 'Baix';
@@ -4169,7 +4172,7 @@ class _Translations$bible$listen$ca extends Translations$bible$listen$fr {
 	@override String get offline => 'Sense xarxa';
 	@override String get offlineText => 'Aquest capítol encara no és al teu telèfon.';
 	@override String get phoneVoice => 'Escolta amb la veu del telèfon';
-	@override String get fromStart => 'Trésorsonore llegeix el capítol des del principi.';
+	@override String fromStart({required Object voice}) => '${voice} llegeix el capítol des del principi.';
 	@override String get fromChapter => 'Escolta el capítol';
 	@override String get stopMusic => 'Atura la música';
 	@override String get open => 'Obre el reproductor';
@@ -4221,6 +4224,8 @@ class _Translations$bible$studyHome$ca extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Un passatge o paraules';
 	@override String get concordance => 'Concordança';
 	@override String get concordanceText => 'Una paraula en tota la Bíblia';
+	@override String get dictionary => 'Diccionari';
+	@override String get dictionaryText => 'Persones, llocs i paraules de la Bíblia';
 	@override String get meditation => 'Meditació';
 	@override String get meditationText => 'El vers d\'avui, meditat';
 	@override String get versions => 'Versions';
@@ -5037,7 +5042,7 @@ class _Translations$invite$screen$ca extends Translations$invite$screen$fr {
 	@override String get discipleText => 'El teu futur deixeble es registra amb aquest enllaç: t\'envia una sol·licitud de mentor de discipulat, que acceptes amb un toc. Després de la seva primera setmana, un mes de Premium per a cadascun de vosaltres.';
 	@override String get toDisciple => 'Acompanyes algú? Envia el teu enllaç de mentor de discipulat';
 	@override String get shareButton => 'Comparteix el meu enllaç';
-	@override String share({required Object link}) => 'Et convido a CMFI Connect, l\'app de la comunitat per anotar cada dia el teu camí amb Déu. Registra\'t amb el meu enllaç: ${link}';
+	@override String share({required Object link}) => 'Et convido a CMFI Connect, l\'app de la CMFI per créixer amb Déu cada dia: la Bíblia per llegir, escoltar i estudiar, himnes, pregària i recessos, ensenyaments, jocs bíblics, esdeveniments, i fins i tot el teu informe diari i les teves finances. Registra\'t amb el meu enllaç: ${link}';
 	@override String discipleShare({required Object link}) => 'Et convido a CMFI Connect per acompanyar-te en el teu camí amb Déu. Registra\'t amb aquest enllaç i tria\'m com a mentor de discipulat: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
 		one: '${n} persona convidada',
@@ -5118,6 +5123,206 @@ class _Translations$games$journey$ca extends Translations$games$journey$fr {
 	@override String open({required Object place}) => '${place}, etapa per jugar';
 	@override String done({required Object place}) => '${place}, etapa superada';
 	@override String kept({required Object n, required Object total}) => '${n} de ${total}';
+}
+
+// Path: games.exodus
+class _Translations$games$exodus$ca extends Translations$games$exodus$fr {
+	_Translations$games$exodus$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'Fe';
+	@override String get supplies => 'Queviures';
+	@override String get unity => 'Unitat';
+	@override String gauge({required Object name, required Object n, required Object total}) => '${name}, ${n} de ${total}';
+	@override String get promiseTitle => 'La promesa de l’etapa';
+	@override String get promiseKeep => 'Guarda-la: la necessitaràs.';
+	@override String get next => 'Continua';
+	@override String get skipStory => 'Salta el relat';
+	@override String get trialStart => 'Comença la prova';
+	@override String get trialPassed => 'Prova superada!';
+	@override String get trialFair => 'Prova passada';
+	@override String get trialFailed => 'Prova fallida';
+	@override String get trialSkipped => 'La prova s’ha saltat per tu.';
+	@override String get falterTitle => 'El poble vacil·la';
+	@override String get falterText => 'Recita la promesa per aixecar el poble.';
+	@override late final _Translations$games$exodus$fallen$ca fallen = _Translations$games$exodus$fallen$ca._(_root);
+	@override String get invoke => 'Recita la promesa';
+	@override String get invokeDone => 'La promesa aixeca el poble!';
+	@override String get lostTitle => 'El poble s’ha desanimat';
+	@override String get lostText => 'Torna a començar l’etapa: la promesa t’espera.';
+	@override String get retry => 'Torna a començar l’etapa';
+	@override String get engraveTitle => 'Grava la promesa';
+	@override String get engraveHint => 'Toca les paraules que falten, en ordre.';
+	@override String get engraveFlawless => 'Gravada sense cap error!';
+	@override String mistakes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} error',
+		other: '${n} errors',
+	);
+	@override String stars({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} estrella de 3',
+		other: '${n} estrelles de 3',
+	);
+	@override String seconds({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} segon',
+		other: '${n} segons',
+	);
+	@override String get promises => 'Les meves promeses';
+	@override String get promisesEmpty => 'Supera una etapa per gravar la teva primera promesa.';
+	@override String get bricksHint => 'Toca la pantalla per deixar caure el maó just a sobre de la pila.';
+	@override String get marchHint => 'Toca per sobre o per sota teu per canviar de fila. Esquiva les roques, aplega les famílies.';
+	@override String get springsHint => 'Toca els canals per girar-los i porta l’aigua de les fonts fins a les palmeres.';
+	@override List<String> get trials => [
+		'Els maons',
+		'La columna de foc',
+		'Entre les aigües',
+		'Les dotze fonts',
+	];
+	@override List<List<String>> get story => [
+		[
+			'A Egipte, el faraó ha fet esclau el teu poble: maons, morter i cops.',
+			'Moisès i Aaron li demanen que deixi marxar Israel. El faraó s’hi nega.',
+			'Encara pitjor: els treu la palla, però exigeix tants maons com abans.',
+		],
+		[
+			'Deu plagues han colpit Egipte. Aquesta nit és l’última.',
+			'Cada família menja l’anyell de la Pasqua, a punt per marxar, amb el bastó a la mà.',
+			'Al matí, el faraó cedeix: Israel surt d’Egipte.',
+		],
+		[
+			'El faraó es penedeix d’haver deixat marxar Israel: els seus carros us persegueixen.',
+			'Davant vostre, el mar. Darrere vostre, l’exèrcit d’Egipte.',
+			'Moisès estén la mà, i un vent de llevant bufa tota la nit.',
+		],
+		[
+			'Tres dies pel desert de Sur, sense trobar aigua.',
+			'A Marà l’aigua és amarga: ningú no la pot beure.',
+			'El poble murmura contra Moisès: «Què beurem?»',
+		],
+	];
+	@override List<List<String>> get questions => [
+		[
+			'El capatàs crida: falten maons. Què fas?',
+			'Al teu veí li falten maons per arribar al compte. L’apallissaran.',
+		],
+		[
+			'Moisès ha dit que mengeu la Pasqua de pressa, vestits per marxar. El teu germà ho troba inútil.',
+			'Pel camí, uns estrangers demanen de marxar amb Israel.',
+		],
+		[
+			'El poble s’espanta: «Que no hi havia tombes a Egipte?» I tu?',
+			'Sou a l’altra riba. Les aigües han tornat sobre els carros.',
+		],
+		[
+			'La set et crema la gola. Què fas?',
+			'A Elim hi ha dotze fonts i setanta palmeres. El campament s’hi instal·la.',
+		],
+	];
+	@override List<List<List<String>>> get choices => [
+		[
+			[
+				'Clamar a Déu amb els teus',
+				'Collir rostoll d’amagat',
+				'Acusar Moisès i Aaron',
+			],
+			[
+				'Donar-li una part dels teus maons',
+				'Pensar que Déu us ha oblidat',
+				'Recordar-li la promesa feta a Abraham',
+			],
+		],
+		[
+			[
+				'Fer exactament el que Déu ha dit',
+				'Omplir primer els vostres sacs',
+				'Riure’t d’aquestes instruccions',
+			],
+			[
+				'Acollir-los al campament',
+				'Donar-los les teves provisions del camí',
+				'Pregar per ells i portar-los a Moisès',
+			],
+		],
+		[
+			[
+				'Cridar amb ells contra Moisès',
+				'Callar i esperar el SENYOR',
+				'Calmar la teva família i tenir-la a prop',
+			],
+			[
+				'Cantar amb Moisès i Míriam',
+				'Recollir el que Egipte ha deixat a la riba',
+				'Témer ja la resta del viatge',
+			],
+		],
+		[
+			[
+				'Murmurar amb els altres',
+				'Clamar al SENYOR, com Moisès',
+				'Guardar-te el bot per a tu',
+			],
+			[
+				'Fer beure primer els més febles',
+				'Donar gràcies al SENYOR que guareix',
+				'Malbaratar l’aigua: n’hi ha prou',
+			],
+		],
+	];
+	@override List<List<List<String>>> get outcomes => [
+		[
+			[
+				'Pregueu fins ben entrada la nit. Menys descans, però Déu escolta.',
+				'Arribes al teu compte, però cadascú ja només pensa en ell mateix.',
+				'Com els caps d’Israel, te la prens amb Moisès. El poble es divideix.',
+			],
+			[
+				'T’esgotes, però el teu veí se salva. El poble es manté unit.',
+				'El desànim s’apodera de tu. Però Déu es recorda de la seva aliança.',
+				'Aixequeu el cap: Déu va prometre un país als vostres pares.',
+			],
+		],
+		[
+			[
+				'La teva família és a punt, amb el bastó a la mà, com Déu ha manat.',
+				'Els sacs són plens, però les teves coses han passat davant la paraula de Déu.',
+				'La teva burla sembra el dubte a la família.',
+			],
+			[
+				'Una gentada de tota mena puja amb Israel. El campament creix.',
+				'Mengen fins que s’atipen, però el camí és llarg i les teves reserves s’esgoten.',
+				'Moisès els rep. Comparteixes una mica, i la teva fe creix.',
+			],
+		],
+		[
+			[
+				'La por guanya. Oblides tot el que Déu ja ha fet.',
+				'Et mantens tranquil, però alguns del teu voltant et troben ingenu.',
+				'Els teus s’arrauleixen al teu costat. Espereu junts.',
+			],
+			[
+				'El cant s’alça: «El SENYOR és la meva força i el meu cant.»',
+				'Els teus sacs s’omplen mentre els altres lloen Déu. T’ho retreuen.',
+				'Acabes de veure el mar obrir-se, i ja dubtes.',
+			],
+		],
+		[
+			[
+				'Les murmuracions creixen i el campament s’alça contra Moisès.',
+				'El SENYOR mostra a Moisès un tros de fusta: llançat a l’aigua, la torna dolça.',
+				'El teu bot encara és ple, però la teva confiança s’ha tancat.',
+			],
+			[
+				'Els ancians i els infants beuen primer. El campament recobra la pau.',
+				'Recordes la seva paraula: «Jo soc el SENYOR, que et guareix.»',
+				'Avui no falta aigua, però els bots del camí són buits.',
+			],
+		],
+	];
+	@override String starCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} estel',
+		other: '${n} estels',
+	);
 }
 
 // Path: tour.spaces
@@ -5810,6 +6015,18 @@ class _Translations$journey$steps$firstEncouragement$ca extends Translations$jou
 	// Translations
 	@override String get title => 'Animador';
 	@override String get text => 'Envia unes paraules d\'ànim a un deixeble.';
+}
+
+// Path: games.exodus.fallen
+class _Translations$games$exodus$fallen$ca extends Translations$games$exodus$fallen$fr {
+	_Translations$games$exodus$fallen$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get faith => 'La fe del poble és al límit.';
+	@override String get supplies => 'Els queviures s\'han acabat.';
+	@override String get unity => 'El poble es divideix.';
 }
 
 // Path: tour.steps.homeDay
@@ -7774,6 +7991,7 @@ extension on TranslationsCa {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Diccionari bíblic: «${word}»',
 			'bibleStudy.noEntries' => 'El diccionari no té cap article sobre aquests versos.',
 			'bibleStudy.inEnglish' => 'De moment, els articles són en anglès.',
+			'bibleStudy.translatedByAi' => 'Articles traduïts de l’anglès per intel·ligència artificial.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domini públic), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebreu',
 			'bibleStudy.greek' => 'Grec',
@@ -7821,9 +8039,9 @@ extension on TranslationsCa {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Vols treure ${version} del teu telèfon?',
 			'bible.removeDownloadText' => 'Els capítols que ja has llegit continuaran disponibles sense connexió.',
 			'bible.offline' => 'Aquest capítol encara no és al teu telèfon. Torna a connectar-te o descarrega aquesta Bíblia per llegir-la sense xarxa.',
-			'bible.notInVersion' => 'Aquest passatge no és en aquesta versió.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Aquest passatge no és en aquesta versió.',
 			'bible.marks' => 'Els meus versos',
 			'bible.favorites' => 'Desats',
 			'bible.highlights' => 'Ressaltats',
@@ -7892,6 +8110,7 @@ extension on TranslationsCa {
 			'bible.listen.play' => 'Reprodueix',
 			'bible.listen.pause' => 'Pausa',
 			'bible.listen.creditHint' => 'Obre el web de Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Obre el lloc OpenBible.com',
 			'bible.listen.progress' => 'Progrés del capítol',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} de ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7900,7 +8119,7 @@ extension on TranslationsCa {
 			'bible.listen.collapse' => 'Replega',
 			'bible.listen.more' => 'Més opcions',
 			'bible.listen.share' => 'Comparteix',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Tria el llibre i el capítol',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Només veu',
@@ -7908,8 +8127,8 @@ extension on TranslationsCa {
 			'bible.listen.variantMain' => 'Versió principal',
 			'bible.listen.variantVoice' => 'Només veu',
 			'bible.listen.read' => 'Llegeix',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'La veu de Trésorsonore llegeix la Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays llegeix la Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Música de fons',
 			'bible.listen.noMusic' => 'Sense música',
 			'bible.listen.musicLow' => 'Baix',
@@ -7930,7 +8149,7 @@ extension on TranslationsCa {
 			'bible.listen.offline' => 'Sense xarxa',
 			'bible.listen.offlineText' => 'Aquest capítol encara no és al teu telèfon.',
 			'bible.listen.phoneVoice' => 'Escolta amb la veu del telèfon',
-			'bible.listen.fromStart' => 'Trésorsonore llegeix el capítol des del principi.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} llegeix el capítol des del principi.',
 			'bible.listen.fromChapter' => 'Escolta el capítol',
 			'bible.listen.stopMusic' => 'Atura la música',
 			'bible.listen.open' => 'Obre el reproductor',
@@ -7987,6 +8206,8 @@ extension on TranslationsCa {
 			'bible.studyHome.searchText' => 'Un passatge o paraules',
 			'bible.studyHome.concordance' => 'Concordança',
 			'bible.studyHome.concordanceText' => 'Una paraula en tota la Bíblia',
+			'bible.studyHome.dictionary' => 'Diccionari',
+			'bible.studyHome.dictionaryText' => 'Persones, llocs i paraules de la Bíblia',
 			'bible.studyHome.meditation' => 'Meditació',
 			'bible.studyHome.meditationText' => 'El vers d\'avui, meditat',
 			'bible.studyHome.versions' => 'Versions',
@@ -8332,12 +8553,12 @@ extension on TranslationsCa {
 			'biblePlan.order' => 'Ordre',
 			'biblePlan.orders.canonical' => 'Llibre per llibre',
 			'biblePlan.orders.parallel' => 'AT + NT cada dia',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminder' => 'Recordatori diari',
 			'biblePlan.reminderAt' => 'Hora del recordatori',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítols en ${days} dies, uns ${perDay} al dia',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} capítol', other: '${n} capítols', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'uns ${perDay} al dia',
 			'biblePlan.customDays' => 'Nombre de dies',
@@ -8846,12 +9067,12 @@ extension on TranslationsCa {
 			'finances.categories.other' => 'Altres',
 			'finances.plan.title' => 'El meu pla del mes',
 			'finances.plan.noIncome' => 'Anota els teus ingressos: el pla s\'omple sol.',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'A donar: ${amount}',
 			'finances.plan.given' => 'Donat',
 			'finances.plan.carried' => ({required Object amount}) => 'dels quals ${amount} traspassats',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'A apartar: ${amount}',
 			'finances.plan.saved' => 'Apartat',
 			'finances.plan.choosePercent' => 'Tria un percentatge',
@@ -9220,7 +9441,7 @@ extension on TranslationsCa {
 			'invite.screen.discipleText' => 'El teu futur deixeble es registra amb aquest enllaç: t\'envia una sol·licitud de mentor de discipulat, que acceptes amb un toc. Després de la seva primera setmana, un mes de Premium per a cadascun de vosaltres.',
 			'invite.screen.toDisciple' => 'Acompanyes algú? Envia el teu enllaç de mentor de discipulat',
 			'invite.screen.shareButton' => 'Comparteix el meu enllaç',
-			'invite.screen.share' => ({required Object link}) => 'Et convido a CMFI Connect, l\'app de la comunitat per anotar cada dia el teu camí amb Déu. Registra\'t amb el meu enllaç: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Et convido a CMFI Connect, l\'app de la CMFI per créixer amb Déu cada dia: la Bíblia per llegir, escoltar i estudiar, himnes, pregària i recessos, ensenyaments, jocs bíblics, esdeveniments, i fins i tot el teu informe diari i les teves finances. Registra\'t amb el meu enllaç: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Et convido a CMFI Connect per acompanyar-te en el teu camí amb Déu. Registra\'t amb aquest enllaç i tria\'m com a mentor de discipulat: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} persona convidada', other: '${n} persones convidades', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} ha fet la seva primera setmana', other: '${n} han fet la seva primera setmana', ), 
@@ -9360,12 +9581,12 @@ extension on TranslationsCa {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Descarrega la lliçó d\'aquest curs', other: 'Descarrega les ${n} lliçons d\'aquest curs', ), 
 			'games.offlineKept' => 'Curs guardat al teu telèfon',
 			'games.offlineLoading' => 'Descarregant…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => 'Actualitza',
 			'games.offlineRemove' => 'Treu del telèfon',
 			'games.offlineDone' => 'Curs guardat: pots jugar sense xarxa.',
 			'games.offlineBanner' => 'Sense connexió: les teves lliçons s\'enviaran tan bon punt torni la xarxa.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Guardat',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} lliçó', other: '${n} lliçons', ), 
@@ -9418,6 +9639,113 @@ extension on TranslationsCa {
 			'games.journey.done' => ({required Object place}) => '${place}, etapa superada',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} de ${total}',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} cor', other: '${n} cors', ), 
+			'games.exodus.faith' => 'Fe',
+			'games.exodus.supplies' => 'Queviures',
+			'games.exodus.unity' => 'Unitat',
+			'games.exodus.gauge' => ({required Object name, required Object n, required Object total}) => '${name}, ${n} de ${total}',
+			'games.exodus.promiseTitle' => 'La promesa de l’etapa',
+			'games.exodus.promiseKeep' => 'Guarda-la: la necessitaràs.',
+			'games.exodus.next' => 'Continua',
+			'games.exodus.skipStory' => 'Salta el relat',
+			'games.exodus.trialStart' => 'Comença la prova',
+			'games.exodus.trialPassed' => 'Prova superada!',
+			'games.exodus.trialFair' => 'Prova passada',
+			'games.exodus.trialFailed' => 'Prova fallida',
+			'games.exodus.trialSkipped' => 'La prova s’ha saltat per tu.',
+			'games.exodus.falterTitle' => 'El poble vacil·la',
+			'games.exodus.falterText' => 'Recita la promesa per aixecar el poble.',
+			'games.exodus.fallen.faith' => 'La fe del poble és al límit.',
+			'games.exodus.fallen.supplies' => 'Els queviures s\'han acabat.',
+			'games.exodus.fallen.unity' => 'El poble es divideix.',
+			'games.exodus.invoke' => 'Recita la promesa',
+			'games.exodus.invokeDone' => 'La promesa aixeca el poble!',
+			'games.exodus.lostTitle' => 'El poble s’ha desanimat',
+			'games.exodus.lostText' => 'Torna a començar l’etapa: la promesa t’espera.',
+			'games.exodus.retry' => 'Torna a començar l’etapa',
+			'games.exodus.engraveTitle' => 'Grava la promesa',
+			'games.exodus.engraveHint' => 'Toca les paraules que falten, en ordre.',
+			'games.exodus.engraveFlawless' => 'Gravada sense cap error!',
+			'games.exodus.mistakes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} error', other: '${n} errors', ), 
+			'games.exodus.stars' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} estrella de 3', other: '${n} estrelles de 3', ), 
+			'games.exodus.seconds' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} segon', other: '${n} segons', ), 
+			'games.exodus.promises' => 'Les meves promeses',
+			'games.exodus.promisesEmpty' => 'Supera una etapa per gravar la teva primera promesa.',
+			'games.exodus.bricksHint' => 'Toca la pantalla per deixar caure el maó just a sobre de la pila.',
+			'games.exodus.marchHint' => 'Toca per sobre o per sota teu per canviar de fila. Esquiva les roques, aplega les famílies.',
+			'games.exodus.springsHint' => 'Toca els canals per girar-los i porta l’aigua de les fonts fins a les palmeres.',
+			'games.exodus.trials.0' => 'Els maons',
+			'games.exodus.trials.1' => 'La columna de foc',
+			'games.exodus.trials.2' => 'Entre les aigües',
+			'games.exodus.trials.3' => 'Les dotze fonts',
+			'games.exodus.story.0.0' => 'A Egipte, el faraó ha fet esclau el teu poble: maons, morter i cops.',
+			'games.exodus.story.0.1' => 'Moisès i Aaron li demanen que deixi marxar Israel. El faraó s’hi nega.',
+			'games.exodus.story.0.2' => 'Encara pitjor: els treu la palla, però exigeix tants maons com abans.',
+			'games.exodus.story.1.0' => 'Deu plagues han colpit Egipte. Aquesta nit és l’última.',
+			'games.exodus.story.1.1' => 'Cada família menja l’anyell de la Pasqua, a punt per marxar, amb el bastó a la mà.',
+			'games.exodus.story.1.2' => 'Al matí, el faraó cedeix: Israel surt d’Egipte.',
+			'games.exodus.story.2.0' => 'El faraó es penedeix d’haver deixat marxar Israel: els seus carros us persegueixen.',
+			'games.exodus.story.2.1' => 'Davant vostre, el mar. Darrere vostre, l’exèrcit d’Egipte.',
+			'games.exodus.story.2.2' => 'Moisès estén la mà, i un vent de llevant bufa tota la nit.',
+			'games.exodus.story.3.0' => 'Tres dies pel desert de Sur, sense trobar aigua.',
+			'games.exodus.story.3.1' => 'A Marà l’aigua és amarga: ningú no la pot beure.',
+			'games.exodus.story.3.2' => 'El poble murmura contra Moisès: «Què beurem?»',
+			'games.exodus.questions.0.0' => 'El capatàs crida: falten maons. Què fas?',
+			'games.exodus.questions.0.1' => 'Al teu veí li falten maons per arribar al compte. L’apallissaran.',
+			'games.exodus.questions.1.0' => 'Moisès ha dit que mengeu la Pasqua de pressa, vestits per marxar. El teu germà ho troba inútil.',
+			'games.exodus.questions.1.1' => 'Pel camí, uns estrangers demanen de marxar amb Israel.',
+			'games.exodus.questions.2.0' => 'El poble s’espanta: «Que no hi havia tombes a Egipte?» I tu?',
+			'games.exodus.questions.2.1' => 'Sou a l’altra riba. Les aigües han tornat sobre els carros.',
+			'games.exodus.questions.3.0' => 'La set et crema la gola. Què fas?',
+			'games.exodus.questions.3.1' => 'A Elim hi ha dotze fonts i setanta palmeres. El campament s’hi instal·la.',
+			'games.exodus.choices.0.0.0' => 'Clamar a Déu amb els teus',
+			'games.exodus.choices.0.0.1' => 'Collir rostoll d’amagat',
+			'games.exodus.choices.0.0.2' => 'Acusar Moisès i Aaron',
+			'games.exodus.choices.0.1.0' => 'Donar-li una part dels teus maons',
+			'games.exodus.choices.0.1.1' => 'Pensar que Déu us ha oblidat',
+			'games.exodus.choices.0.1.2' => 'Recordar-li la promesa feta a Abraham',
+			'games.exodus.choices.1.0.0' => 'Fer exactament el que Déu ha dit',
+			'games.exodus.choices.1.0.1' => 'Omplir primer els vostres sacs',
+			'games.exodus.choices.1.0.2' => 'Riure’t d’aquestes instruccions',
+			'games.exodus.choices.1.1.0' => 'Acollir-los al campament',
+			'games.exodus.choices.1.1.1' => 'Donar-los les teves provisions del camí',
+			'games.exodus.choices.1.1.2' => 'Pregar per ells i portar-los a Moisès',
+			'games.exodus.choices.2.0.0' => 'Cridar amb ells contra Moisès',
+			'games.exodus.choices.2.0.1' => 'Callar i esperar el SENYOR',
+			'games.exodus.choices.2.0.2' => 'Calmar la teva família i tenir-la a prop',
+			'games.exodus.choices.2.1.0' => 'Cantar amb Moisès i Míriam',
+			'games.exodus.choices.2.1.1' => 'Recollir el que Egipte ha deixat a la riba',
+			'games.exodus.choices.2.1.2' => 'Témer ja la resta del viatge',
+			'games.exodus.choices.3.0.0' => 'Murmurar amb els altres',
+			'games.exodus.choices.3.0.1' => 'Clamar al SENYOR, com Moisès',
+			'games.exodus.choices.3.0.2' => 'Guardar-te el bot per a tu',
+			'games.exodus.choices.3.1.0' => 'Fer beure primer els més febles',
+			'games.exodus.choices.3.1.1' => 'Donar gràcies al SENYOR que guareix',
+			'games.exodus.choices.3.1.2' => 'Malbaratar l’aigua: n’hi ha prou',
+			'games.exodus.outcomes.0.0.0' => 'Pregueu fins ben entrada la nit. Menys descans, però Déu escolta.',
+			'games.exodus.outcomes.0.0.1' => 'Arribes al teu compte, però cadascú ja només pensa en ell mateix.',
+			'games.exodus.outcomes.0.0.2' => 'Com els caps d’Israel, te la prens amb Moisès. El poble es divideix.',
+			'games.exodus.outcomes.0.1.0' => 'T’esgotes, però el teu veí se salva. El poble es manté unit.',
+			'games.exodus.outcomes.0.1.1' => 'El desànim s’apodera de tu. Però Déu es recorda de la seva aliança.',
+			'games.exodus.outcomes.0.1.2' => 'Aixequeu el cap: Déu va prometre un país als vostres pares.',
+			'games.exodus.outcomes.1.0.0' => 'La teva família és a punt, amb el bastó a la mà, com Déu ha manat.',
+			'games.exodus.outcomes.1.0.1' => 'Els sacs són plens, però les teves coses han passat davant la paraula de Déu.',
+			'games.exodus.outcomes.1.0.2' => 'La teva burla sembra el dubte a la família.',
+			'games.exodus.outcomes.1.1.0' => 'Una gentada de tota mena puja amb Israel. El campament creix.',
+			'games.exodus.outcomes.1.1.1' => 'Mengen fins que s’atipen, però el camí és llarg i les teves reserves s’esgoten.',
+			'games.exodus.outcomes.1.1.2' => 'Moisès els rep. Comparteixes una mica, i la teva fe creix.',
+			'games.exodus.outcomes.2.0.0' => 'La por guanya. Oblides tot el que Déu ja ha fet.',
+			'games.exodus.outcomes.2.0.1' => 'Et mantens tranquil, però alguns del teu voltant et troben ingenu.',
+			'games.exodus.outcomes.2.0.2' => 'Els teus s’arrauleixen al teu costat. Espereu junts.',
+			'games.exodus.outcomes.2.1.0' => 'El cant s’alça: «El SENYOR és la meva força i el meu cant.»',
+			'games.exodus.outcomes.2.1.1' => 'Els teus sacs s’omplen mentre els altres lloen Déu. T’ho retreuen.',
+			'games.exodus.outcomes.2.1.2' => 'Acabes de veure el mar obrir-se, i ja dubtes.',
+			'games.exodus.outcomes.3.0.0' => 'Les murmuracions creixen i el campament s’alça contra Moisès.',
+			'games.exodus.outcomes.3.0.1' => 'El SENYOR mostra a Moisès un tros de fusta: llançat a l’aigua, la torna dolça.',
+			'games.exodus.outcomes.3.0.2' => 'El teu bot encara és ple, però la teva confiança s’ha tancat.',
+			'games.exodus.outcomes.3.1.0' => 'Els ancians i els infants beuen primer. El campament recobra la pau.',
+			'games.exodus.outcomes.3.1.1' => 'Recordes la seva paraula: «Jo soc el SENYOR, que et guareix.»',
+			'games.exodus.outcomes.3.1.2' => 'Avui no falta aigua, però els bots del camí són buits.',
+			'games.exodus.starCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} estel', other: '${n} estels', ), 
 			'sheetImport.title' => 'Importa des d\'Excel',
 			'sheetImport.intro' => 'Omple els teus dies passats d\'un cop: un fitxer Excel, una fila per dia. Un dia que ja té informe no se substitueix mai.',
 			'sheetImport.dateColumn' => 'Data',

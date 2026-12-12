@@ -790,6 +790,7 @@
   "hymns": {
     "searchHint": "Số, tựa đề hoặc lời bài hát",
     "openNumber": "Đến một số",
+    "backToTop": "Lên đầu trang",
     "tabs": {
       "all": "Tất cả",
       "favorites": "Yêu thích",

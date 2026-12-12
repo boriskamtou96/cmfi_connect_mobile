@@ -828,6 +828,7 @@
   "hymns": {
     "searchHint": "Číslo, název nebo slova",
     "openNumber": "Přejít na číslo",
+    "backToTop": "Zpět nahoru",
     "tabs": {
       "all": "Všechny",
       "favorites": "Oblíbené",

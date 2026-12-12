@@ -663,6 +663,7 @@ class _Translations$hymns$de extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Nummer, Titel oder Text';
 	@override String get openNumber => 'Zu Nummer springen';
+	@override String get backToTop => 'Nach oben';
 	@override late final _Translations$hymns$tabs$de tabs = _Translations$hymns$tabs$de._(_root);
 	@override String get chooseBook => 'Liederbuch wählen';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
@@ -6922,6 +6923,7 @@ extension on TranslationsDe {
 			'admin.empty' => 'Noch keine Admins.',
 			'hymns.searchHint' => 'Nummer, Titel oder Text',
 			'hymns.openNumber' => 'Zu Nummer springen',
+			'hymns.backToTop' => 'Nach oben',
 			'hymns.tabs.all' => 'Alle',
 			'hymns.tabs.favorites' => 'Favoriten',
 			'hymns.tabs.recent' => 'Zuletzt',
@@ -7300,9 +7302,9 @@ extension on TranslationsDe {
 			'premium.yearText' => 'Die Geschichte deines Jahres: deine Treue, deine Gebetszeit, deine Höhepunkte – zum Behalten und Teilen.',
 			'premium.freeForAll' => 'Die Bibel, das Gebet, die Rückzüge, der Bericht und die Lieder bleiben für alle kostenlos.',
 			'premium.includes' => 'Mit Premium',
-			'premium.end.channel' => 'Ende von Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Ende von Premium',
 			'premium.end.weekTitle' => 'Dein Premium endet bald',
 			'premium.end.weekBody' => ({required Object date}) => 'Noch 7 Tage, bis zum ${date}. Verlängere es, um dein Jahr und dein Widget zu behalten.',
 			'premium.end.dayTitle' => 'Dein Premium endet morgen',
@@ -7814,9 +7816,9 @@ extension on TranslationsDe {
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} vom Handy entfernen?',
 			'bible.removeDownloadText' => 'Die Kapitel, die du schon gelesen hast, bleiben ohne Netz verfügbar.',
 			'bible.offline' => 'Dieses Kapitel ist noch nicht auf deinem Handy. Geh wieder online oder lade diese Bibel herunter, um sie ohne Netz zu lesen.',
-			'bible.notInVersion' => 'Diese Stelle gibt es in dieser Übersetzung nicht.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Diese Stelle gibt es in dieser Übersetzung nicht.',
 			'bible.marks' => 'Meine Verse',
 			'bible.favorites' => 'Gemerkt',
 			'bible.highlights' => 'Markiert',
@@ -8328,9 +8330,9 @@ extension on TranslationsDe {
 			'biblePlan.orders.canonical' => 'Buch für Buch',
 			'biblePlan.orders.parallel' => 'AT + NT jeden Tag',
 			'biblePlan.reminder' => 'Tägliche Erinnerung',
-			'biblePlan.reminderAt' => 'Uhrzeit der Erinnerung',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Uhrzeit der Erinnerung',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} Kapitel in ${days} Tagen, etwa ${perDay} pro Tag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Kapitel', other: '${n} Kapitel', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'über ${days}',
@@ -8842,9 +8844,9 @@ extension on TranslationsDe {
 			'finances.plan.title' => 'Mein Plan für den Monat',
 			'finances.plan.noIncome' => 'Trag dein Einkommen ein: Dein Plan füllt sich von selbst.',
 			'finances.plan.fixed' => 'fest',
-			'finances.plan.toGive' => ({required Object amount}) => 'Zu geben: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Zu geben: ${amount}',
 			'finances.plan.given' => 'Gegeben',
 			'finances.plan.carried' => ({required Object amount}) => 'davon ${amount} übertragen',
 			'finances.plan.toSave' => ({required Object amount}) => 'Zurückzulegen: ${amount}',
@@ -9356,9 +9358,9 @@ extension on TranslationsDe {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Lektion', other: '${n} Lektionen', ), 
 			'games.flightTitle' => 'Vers im Flug',
 			'games.flightText' => 'Bonus: Fange die Wörter eines Verses der Reihe nach',
-			'games.flightHint' => 'Tippe über oder unter Zoé, um sie fliegen zu lassen, und fange die Wörter der Reihe nach.',
 			_ => null,
 		} ?? switch (path) {
+			'games.flightHint' => 'Tippe über oder unter Zoé, um sie fliegen zu lassen, und fange die Wörter der Reihe nach.',
 			'games.flightWon' => 'Vers eingeprägt!',
 			'games.flightLost' => 'Zoé hat ihre Herzen verloren',
 			'games.flightLostText' => 'Macht nichts: Der Vers wartet auf dich. Versuch es noch einmal!',

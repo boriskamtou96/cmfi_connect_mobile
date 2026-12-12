@@ -663,6 +663,7 @@ class _Translations$hymns$nb extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Nummer, tittel eller ord';
 	@override String get openNumber => 'Gå til et nummer';
+	@override String get backToTop => 'Til toppen';
 	@override late final _Translations$hymns$tabs$nb tabs = _Translations$hymns$tabs$nb._(_root);
 	@override String get chooseBook => 'Velg salmeboken';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
@@ -6928,6 +6929,7 @@ extension on TranslationsNb {
 			'admin.empty' => 'Ingen administratorer ennå.',
 			'hymns.searchHint' => 'Nummer, tittel eller ord',
 			'hymns.openNumber' => 'Gå til et nummer',
+			'hymns.backToTop' => 'Til toppen',
 			'hymns.tabs.all' => 'Alle',
 			'hymns.tabs.favorites' => 'Favoritter',
 			'hymns.tabs.recent' => 'Nylige',
@@ -7306,9 +7308,9 @@ extension on TranslationsNb {
 			'premium.yearText' => 'Historien om året ditt: trofastheten din, bønnetiden din, høydepunktene dine, til å ta vare på og dele.',
 			'premium.freeForAll' => 'Bibelen, bønn, retretter, rapporten og salmene forblir gratis for alle.',
 			'premium.includes' => 'Med Premium',
-			'premium.end.channel' => 'Slutten på Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Slutten på Premium',
 			'premium.end.weekTitle' => 'Premium utløper snart',
 			'premium.end.weekBody' => ({required Object date}) => '7 dager igjen, til ${date}. Forleng det for å beholde året ditt og widgeten din.',
 			'premium.end.dayTitle' => 'Premium utløper i morgen',
@@ -7820,9 +7822,9 @@ extension on TranslationsNb {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Fjerne ${version} fra telefonen din?',
 			'bible.removeDownloadText' => 'Kapitlene du allerede har lest, forblir tilgjengelige uten nett.',
 			'bible.offline' => 'Dette kapitlet ligger ikke på telefonen din ennå. Gå på nett igjen, eller last ned denne Bibelen for å lese den uten nett.',
-			'bible.notInVersion' => 'Denne teksten finnes ikke i denne oversettelsen.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Denne teksten finnes ikke i denne oversettelsen.',
 			'bible.marks' => 'Mine vers',
 			'bible.favorites' => 'Lagret',
 			'bible.highlights' => 'Markert',
@@ -8334,9 +8336,9 @@ extension on TranslationsNb {
 			'biblePlan.orders.canonical' => 'Bok for bok',
 			'biblePlan.orders.parallel' => 'GT + NT hver dag',
 			'biblePlan.reminder' => 'Daglig påminnelse',
-			'biblePlan.reminderAt' => 'Tidspunkt for påminnelsen',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Tidspunkt for påminnelsen',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitler på ${days} dager, omtrent ${perDay} om dagen',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} kapittel', other: '${n} kapitler', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'på ${days}',
@@ -8848,9 +8850,9 @@ extension on TranslationsNb {
 			'finances.plan.title' => 'Min plan for måneden',
 			'finances.plan.noIncome' => 'Før inntekten din: planen fyller seg ut av seg selv.',
 			'finances.plan.fixed' => 'fast',
-			'finances.plan.toGive' => ({required Object amount}) => 'Å gi: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Å gi: ${amount}',
 			'finances.plan.given' => 'Gitt',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} av det overført',
 			'finances.plan.toSave' => ({required Object amount}) => 'Å sette av: ${amount}',
@@ -9362,9 +9364,9 @@ extension on TranslationsNb {
 			'games.offlineRemove' => 'Fjern fra telefonen',
 			'games.offlineDone' => 'Kurset er lagret: du kan spille uten nett.',
 			'games.offlineBanner' => 'Uten nett: leksjonene dine sendes så snart nettverket er tilbake.',
-			'games.flightShort' => 'Bonus',
 			_ => null,
 		} ?? switch (path) {
+			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Lagret',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} leksjon', other: '${n} leksjoner', ), 
 			'games.flightTitle' => 'Vers på flukt',

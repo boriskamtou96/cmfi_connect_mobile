@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "नंबर, शीर्षक या बोल",
     "openNumber": "नंबर पर जाओ",
+    "backToTop": "ऊपर जाएँ",
     "tabs": {
       "all": "सभी",
       "favorites": "पसंदीदा",

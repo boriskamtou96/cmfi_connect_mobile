@@ -828,6 +828,7 @@
   "hymns": {
     "searchHint": "Număr, titlu sau cuvinte",
     "openNumber": "Mergi la un număr",
+    "backToTop": "Înapoi sus",
     "tabs": {
       "all": "Toate",
       "favorites": "Favorite",

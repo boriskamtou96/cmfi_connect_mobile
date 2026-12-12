@@ -57,6 +57,16 @@ class HymnsScreen extends HookConsumerWidget {
     final searching = useState(false);
     final view = useState(_HymnsView.all);
     final random = useMemoized(Random.new);
+    // the list scrolls with the page's own controller: a tap on the iPhone's
+    // status bar still brings it back up
+    final scroll = PrimaryScrollController.of(context);
+    // past one screen of hymns, a button brings back to the top
+    final farDown = useListenableSelector(
+      scroll,
+      () =>
+          scroll.positions.length == 1 &&
+          scroll.offset > scroll.position.viewportDimension,
+    );
 
     void open(String bookCode, int number) {
       FocusScope.of(context).unfocus();
@@ -96,6 +106,21 @@ class HymnsScreen extends HookConsumerWidget {
       searching.value = false;
     }
 
+    void backToTop() {
+      if (scroll.positions.length != 1) {
+        return;
+      }
+      if (AppMotion.reduced(context)) {
+        scroll.jumpTo(0);
+      } else {
+        scroll.animateTo(
+          0,
+          duration: AppMotion.slow,
+          curve: AppMotion.standard,
+        );
+      }
+    }
+
     return SpaceTour(
       space: TourSpace.hymns,
       child: switch (library) {
@@ -107,6 +132,10 @@ class HymnsScreen extends HookConsumerWidget {
             }
           },
           child: Scaffold(
+            floatingActionButton: _BackToTop(
+              visible: farDown && !searching.value,
+              onPressed: backToTop,
+            ),
             // the search comes in place of the album, without a spatial link
             body: FadeThroughSwitcher(
               id: searching.value,
@@ -144,8 +173,11 @@ class HymnsScreen extends HookConsumerWidget {
                               books: books,
                               onOpen: open,
                             ),
+                            // room for the button over the last hymn
                             const SliverPadding(
-                              padding: EdgeInsets.only(bottom: AppSpacing.xl),
+                              padding: EdgeInsets.only(
+                                bottom: AppSpacing.xl + _BackToTop.height,
+                              ),
                             ),
                           ],
                         ),
@@ -173,6 +205,49 @@ class HymnsScreen extends HookConsumerWidget {
           ),
         ),
       },
+    );
+  }
+}
+
+/// A small round button at the bottom of the list: it comes once the list is
+/// a screen down, and brings it back to the top. Hidden, it can't be touched
+/// nor heard.
+class _BackToTop extends StatelessWidget {
+  const _BackToTop({required this.visible, required this.onPressed});
+
+  /// The small floating button and its margin above the bottom.
+  static const height = 56.0;
+
+  final bool visible;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = AppModule.hymns.tone(context);
+    final duration = AppMotion.of(context, AppMotion.fast);
+    return IgnorePointer(
+      ignoring: !visible,
+      child: ExcludeSemantics(
+        excluding: !visible,
+        child: AnimatedScale(
+          scale: visible ? 1 : 0.6,
+          duration: duration,
+          curve: visible ? AppMotion.pop : AppMotion.standard,
+          child: AnimatedOpacity(
+            opacity: visible ? 1 : 0,
+            duration: duration,
+            curve: AppMotion.standard,
+            child: FloatingActionButton.small(
+              heroTag: null,
+              tooltip: context.t.hymns.backToTop,
+              backgroundColor: tone.color,
+              foregroundColor: Colors.white,
+              onPressed: onPressed,
+              child: const Icon(AppIcons.backToTop),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

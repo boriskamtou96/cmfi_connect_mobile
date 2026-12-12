@@ -683,6 +683,7 @@ class _Translations$hymns$pl extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Numer, tytuł lub słowa';
 	@override String get openNumber => 'Przejdź do numeru';
+	@override String get backToTop => 'Wróć na górę';
 	@override late final _Translations$hymns$tabs$pl tabs = _Translations$hymns$tabs$pl._(_root);
 	@override String get chooseBook => 'Wybierz śpiewnik';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
@@ -7268,6 +7269,7 @@ extension on TranslationsPl {
 			'admin.empty' => 'Jeszcze nie ma administratora.',
 			'hymns.searchHint' => 'Numer, tytuł lub słowa',
 			'hymns.openNumber' => 'Przejdź do numeru',
+			'hymns.backToTop' => 'Wróć na górę',
 			'hymns.tabs.all' => 'Wszystkie',
 			'hymns.tabs.favorites' => 'Ulubione',
 			'hymns.tabs.recent' => 'Ostatnie',
@@ -7646,9 +7648,9 @@ extension on TranslationsPl {
 			'premium.yearText' => 'Historia twojego roku: twoja wierność, czas modlitwy, najważniejsze chwile, do zachowania i udostępnienia.',
 			'premium.freeForAll' => 'Biblia, modlitwa, rekolekcje, raport i pieśni pozostają bezpłatne dla wszystkich.',
 			'premium.includes' => 'Z Premium',
-			'premium.end.channel' => 'Koniec Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Koniec Premium',
 			'premium.end.weekTitle' => 'Twoje Premium wkrótce się kończy',
 			'premium.end.weekBody' => ({required Object date}) => 'Zostało 7 dni, do ${date}. Przedłuż je, aby zachować swój rok i widżet.',
 			'premium.end.dayTitle' => 'Twoje Premium kończy się jutro',
@@ -8160,9 +8162,9 @@ extension on TranslationsPl {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Usunąć ${version} z telefonu?',
 			'bible.removeDownloadText' => 'Rozdziały, które już przeczytałeś, pozostaną dostępne offline.',
 			'bible.offline' => 'Tego rozdziału nie ma jeszcze w twoim telefonie. Połącz się z internetem lub pobierz tę Biblię, aby czytać ją bez sieci.',
-			'bible.notInVersion' => 'Tego fragmentu nie ma w tej wersji.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Tego fragmentu nie ma w tej wersji.',
 			'bible.marks' => 'Moje wersety',
 			'bible.favorites' => 'Zapisane',
 			'bible.highlights' => 'Zakreślone',
@@ -8674,9 +8676,9 @@ extension on TranslationsPl {
 			'biblePlan.orders.canonical' => 'Księga po księdze',
 			'biblePlan.orders.parallel' => 'ST + NT każdego dnia',
 			'biblePlan.reminder' => 'Codzienne przypomnienie',
-			'biblePlan.reminderAt' => 'Godzina przypomnienia',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Godzina przypomnienia',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} rozdz. na ${days} dni, około ${perDay} dziennie',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} rozdział', few: '${n} rozdziały', many: '${n} rozdziałów', other: '${n} rozdziału', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'w ${days}',
@@ -9188,9 +9190,9 @@ extension on TranslationsPl {
 			'finances.plan.title' => 'Mój plan na miesiąc',
 			'finances.plan.noIncome' => 'Zapisz swój dochód: plan wypełni się sam.',
 			'finances.plan.fixed' => 'stała',
-			'finances.plan.toGive' => ({required Object amount}) => 'Do oddania: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Do oddania: ${amount}',
 			'finances.plan.given' => 'Oddane',
 			'finances.plan.carried' => ({required Object amount}) => 'w tym ${amount} przeniesione',
 			'finances.plan.toSave' => ({required Object amount}) => 'Do odłożenia: ${amount}',
@@ -9702,9 +9704,9 @@ extension on TranslationsPl {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: 'Pobierz lekcję tego kursu', few: 'Pobierz ${n} lekcje tego kursu', many: 'Pobierz ${n} lekcji tego kursu', other: 'Pobierz ${n} lekcji tego kursu', ), 
 			'games.offlineKept' => 'Kurs zachowany w telefonie',
 			'games.offlineLoading' => 'Pobieranie…',
-			'games.offlineUpdate' => 'Aktualizuj',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineUpdate' => 'Aktualizuj',
 			'games.offlineRemove' => 'Usuń z telefonu',
 			'games.offlineDone' => 'Kurs zachowany: możesz grać bez sieci.',
 			'games.offlineBanner' => 'Offline: twoje lekcje zostaną wysłane, gdy tylko wróci sieć.',

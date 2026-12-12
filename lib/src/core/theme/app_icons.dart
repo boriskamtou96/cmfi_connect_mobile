@@ -95,6 +95,9 @@ abstract final class AppIcons {
   static const chevronRight = PhosphorIconsRegular.caretRight;
   static const chevronDown = PhosphorIconsRegular.caretDown;
   static const expand = PhosphorIconsRegular.caretUpDown;
+
+  /// Brings a long list back to its top.
+  static const backToTop = PhosphorIconsBold.arrowUp;
   static const close = PhosphorIconsRegular.x;
   static const external = PhosphorIconsRegular.arrowSquareOut;
   static const listen = PhosphorIconsRegular.headphones;

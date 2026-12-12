@@ -663,6 +663,7 @@ class _Translations$hymns$af extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Nommer, titel of woorde';
 	@override String get openNumber => 'Gaan na \'n nommer';
+	@override String get backToTop => 'Terug na bo';
 	@override late final _Translations$hymns$tabs$af tabs = _Translations$hymns$tabs$af._(_root);
 	@override String get chooseBook => 'Kies die liedereboek';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
@@ -6931,6 +6932,7 @@ extension on TranslationsAf {
 			'admin.empty' => 'Nog geen admin nie.',
 			'hymns.searchHint' => 'Nommer, titel of woorde',
 			'hymns.openNumber' => 'Gaan na \'n nommer',
+			'hymns.backToTop' => 'Terug na bo',
 			'hymns.tabs.all' => 'Almal',
 			'hymns.tabs.favorites' => 'Gunstelinge',
 			'hymns.tabs.recent' => 'Onlangs',
@@ -7309,9 +7311,9 @@ extension on TranslationsAf {
 			'premium.yearText' => 'Die storie van jou jaar: jou getrouheid, jou gebedstyd, jou hoogtepunte, om te bewaar en te deel.',
 			'premium.freeForAll' => 'Die Bybel, gebed, retraites, die verslag en die liedere bly gratis vir almal.',
 			'premium.includes' => 'Met Premium',
-			'premium.end.channel' => 'Einde van Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Einde van Premium',
 			'premium.end.weekTitle' => 'Jou Premium eindig binnekort',
 			'premium.end.weekBody' => ({required Object date}) => 'Nog 7 dae, tot ${date}. Verleng dit om jou jaar en jou legstuk te behou.',
 			'premium.end.dayTitle' => 'Jou Premium eindig môre',
@@ -7823,9 +7825,9 @@ extension on TranslationsAf {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Verwyder ${version} van jou foon?',
 			'bible.removeDownloadText' => 'Die hoofstukke wat jy reeds gelees het, bly sonder internet beskikbaar.',
 			'bible.offline' => 'Hierdie hoofstuk is nog nie op jou foon nie. Gaan weer aanlyn, of laai hierdie Bybel af om dit sonder netwerk te lees.',
-			'bible.notInVersion' => 'Hierdie gedeelte is nie in hierdie vertaling nie.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Hierdie gedeelte is nie in hierdie vertaling nie.',
 			'bible.marks' => 'My verse',
 			'bible.favorites' => 'Gestoor',
 			'bible.highlights' => 'Gemerk',
@@ -8337,9 +8339,9 @@ extension on TranslationsAf {
 			'biblePlan.orders.canonical' => 'Boek vir boek',
 			'biblePlan.orders.parallel' => 'OT + NT elke dag',
 			'biblePlan.reminder' => 'Daaglikse herinnering',
-			'biblePlan.reminderAt' => 'Herinneringstyd',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Herinneringstyd',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} hoofstukke in ${days} dae, ongeveer ${perDay} per dag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} hoofstuk', other: '${n} hoofstukke', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'in ${days}',
@@ -8851,9 +8853,9 @@ extension on TranslationsAf {
 			'finances.plan.title' => 'My plan vir die maand',
 			'finances.plan.noIncome' => 'Teken jou inkomste aan: jou plan vul homself in.',
 			'finances.plan.fixed' => 'vas',
-			'finances.plan.toGive' => ({required Object amount}) => 'Om te gee: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Om te gee: ${amount}',
 			'finances.plan.given' => 'Gegee',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} daarvan oorgedra',
 			'finances.plan.toSave' => ({required Object amount}) => 'Om opsy te sit: ${amount}',
@@ -9365,9 +9367,9 @@ extension on TranslationsAf {
 			'games.offlineKept' => 'Kursus op jou foon bewaar',
 			'games.offlineLoading' => 'Laai tans af…',
 			'games.offlineUpdate' => 'Werk by',
-			'games.offlineRemove' => 'Verwyder van die foon',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Verwyder van die foon',
 			'games.offlineDone' => 'Kursus bewaar: jy kan sonder netwerk speel.',
 			'games.offlineBanner' => 'Aflyn: jou lesse sal gestuur word sodra die netwerk terug is.',
 			'games.flightShort' => 'Bonus',

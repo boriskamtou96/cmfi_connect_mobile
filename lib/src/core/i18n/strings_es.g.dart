@@ -663,6 +663,7 @@ class _Translations$hymns$es extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Número, título o letra';
 	@override String get openNumber => 'Ir a un número';
+	@override String get backToTop => 'Volver arriba';
 	@override late final _Translations$hymns$tabs$es tabs = _Translations$hymns$tabs$es._(_root);
 	@override String get chooseBook => 'Elegir el himnario';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
@@ -6926,6 +6927,7 @@ extension on TranslationsEs {
 			'admin.empty' => 'Aún no hay ningún admin.',
 			'hymns.searchHint' => 'Número, título o letra',
 			'hymns.openNumber' => 'Ir a un número',
+			'hymns.backToTop' => 'Volver arriba',
 			'hymns.tabs.all' => 'Todos',
 			'hymns.tabs.favorites' => 'Favoritos',
 			'hymns.tabs.recent' => 'Recientes',
@@ -7304,9 +7306,9 @@ extension on TranslationsEs {
 			'premium.yearText' => 'El relato de tu año: tu fidelidad, tu tiempo de oración, tus momentos fuertes, para guardar y compartir.',
 			'premium.freeForAll' => 'La Biblia, la oración, los retiros, el informe y los cantos siguen siendo gratis para todos.',
 			'premium.includes' => 'Con Premium',
-			'premium.end.channel' => 'Fin de Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Fin de Premium',
 			'premium.end.weekTitle' => 'Tu Premium termina pronto',
 			'premium.end.weekBody' => ({required Object date}) => 'Quedan 7 días, hasta el ${date}. Prolóngalo para conservar tu año y tu widget.',
 			'premium.end.dayTitle' => 'Tu Premium termina mañana',
@@ -7818,9 +7820,9 @@ extension on TranslationsEs {
 			'bible.removeDownloadTitle' => ({required Object version}) => '¿Quitar ${version} del teléfono?',
 			'bible.removeDownloadText' => 'Los capítulos que ya leíste siguen disponibles sin conexión.',
 			'bible.offline' => 'Este capítulo aún no está en tu teléfono. Vuelve a conectarte, o descarga esta Biblia para leerla sin conexión.',
-			'bible.notInVersion' => 'Este pasaje no está en esta versión.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Este pasaje no está en esta versión.',
 			'bible.marks' => 'Mis versículos',
 			'bible.favorites' => 'Guardados',
 			'bible.highlights' => 'Resaltados',
@@ -8332,9 +8334,9 @@ extension on TranslationsEs {
 			'biblePlan.orders.canonical' => 'Libro por libro',
 			'biblePlan.orders.parallel' => 'AT + NT cada día',
 			'biblePlan.reminder' => 'Recordatorio diario',
-			'biblePlan.reminderAt' => 'Hora del recordatorio',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Hora del recordatorio',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítulos en ${days} días, unos ${perDay} al día',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} capítulo', other: '${n} capítulos', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
@@ -8846,9 +8848,9 @@ extension on TranslationsEs {
 			'finances.plan.title' => 'Mi plan del mes',
 			'finances.plan.noIncome' => 'Anota tu ingreso: tu plan se rellena solo.',
 			'finances.plan.fixed' => 'fijo',
-			'finances.plan.toGive' => ({required Object amount}) => 'Por dar: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Por dar: ${amount}',
 			'finances.plan.given' => 'Dado',
 			'finances.plan.carried' => ({required Object amount}) => 'de ello ${amount} pendientes',
 			'finances.plan.toSave' => ({required Object amount}) => 'Por apartar: ${amount}',
@@ -9360,9 +9362,9 @@ extension on TranslationsEs {
 			'games.offlineDone' => 'Curso guardado: puedes jugar sin conexión.',
 			'games.offlineBanner' => 'Sin conexión: tus lecciones se enviarán en cuanto vuelva la red.',
 			'games.flightShort' => 'Extra',
-			'games.offlineKeptShort' => 'Guardado',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineKeptShort' => 'Guardado',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} lección', other: '${n} lecciones', ), 
 			'games.flightTitle' => 'Versículo en vuelo',
 			'games.flightText' => 'Extra: atrapa las palabras de un versículo en orden',

@@ -673,6 +673,7 @@ class _Translations$hymns$cs extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Číslo, název nebo slova';
 	@override String get openNumber => 'Přejít na číslo';
+	@override String get backToTop => 'Zpět nahoru';
 	@override late final _Translations$hymns$tabs$cs tabs = _Translations$hymns$tabs$cs._(_root);
 	@override String get chooseBook => 'Vyber zpěvník';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
@@ -7099,6 +7100,7 @@ extension on TranslationsCs {
 			'admin.empty' => 'Zatím žádný admin.',
 			'hymns.searchHint' => 'Číslo, název nebo slova',
 			'hymns.openNumber' => 'Přejít na číslo',
+			'hymns.backToTop' => 'Zpět nahoru',
 			'hymns.tabs.all' => 'Všechny',
 			'hymns.tabs.favorites' => 'Oblíbené',
 			'hymns.tabs.recent' => 'Nedávné',
@@ -7477,9 +7479,9 @@ extension on TranslationsCs {
 			'premium.yearText' => 'Příběh tvého roku: tvá věrnost, tvůj čas modlitby, tvé nejlepší okamžiky, které si uchováš a podělíš se o ně.',
 			'premium.freeForAll' => 'Bible, modlitba, chvíle modlitby, hlášení a písně zůstávají zdarma pro všechny.',
 			'premium.includes' => 'S Premium',
-			'premium.end.channel' => 'Konec Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Konec Premium',
 			'premium.end.weekTitle' => 'Tvé Premium brzy skončí',
 			'premium.end.weekBody' => ({required Object date}) => 'Zbývá 7 dní, do ${date}. Prodluž ho, abys zachoval svůj rok a widget.',
 			'premium.end.dayTitle' => 'Tvé Premium zítra končí',
@@ -7991,9 +7993,9 @@ extension on TranslationsCs {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Odebrat ${version} z telefonu?',
 			'bible.removeDownloadText' => 'Kapitoly, které jsi už četl, zůstanou k dispozici offline.',
 			'bible.offline' => 'Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.',
-			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
 			'bible.marks' => 'Mé verše',
 			'bible.favorites' => 'Uložené',
 			'bible.highlights' => 'Zvýrazněné',
@@ -8505,9 +8507,9 @@ extension on TranslationsCs {
 			'biblePlan.orders.canonical' => 'Kniha po knize',
 			'biblePlan.orders.parallel' => 'SZ + NZ každý den',
 			'biblePlan.reminder' => 'Denní připomínka',
-			'biblePlan.reminderAt' => 'Čas připomínky',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Čas připomínky',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitol za ${days} dní, asi ${perDay} denně',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kapitola', few: '${n} kapitoly', other: '${n} kapitol', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'za ${days}',
@@ -9019,9 +9021,9 @@ extension on TranslationsCs {
 			'finances.plan.title' => 'Můj plán na měsíc',
 			'finances.plan.noIncome' => 'Zapiš své příjmy: plán se vyplní sám.',
 			'finances.plan.fixed' => 'pevná',
-			'finances.plan.toGive' => ({required Object amount}) => 'K dání: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'K dání: ${amount}',
 			'finances.plan.given' => 'Dáno',
 			'finances.plan.carried' => ({required Object amount}) => 'z toho ${amount} převedeno',
 			'finances.plan.toSave' => ({required Object amount}) => 'K odložení: ${amount}',
@@ -9533,9 +9535,9 @@ extension on TranslationsCs {
 			'games.offlineKept' => 'Kurz uložen v tvém telefonu',
 			'games.offlineLoading' => 'Stahování…',
 			'games.offlineUpdate' => 'Aktualizovat',
-			'games.offlineRemove' => 'Odebrat z telefonu',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Odebrat z telefonu',
 			'games.offlineDone' => 'Kurz uložen: můžeš hrát bez připojení.',
 			'games.offlineBanner' => 'Offline: tvé lekce se odešlou, jakmile se vrátí připojení.',
 			'games.flightShort' => 'Bonus',

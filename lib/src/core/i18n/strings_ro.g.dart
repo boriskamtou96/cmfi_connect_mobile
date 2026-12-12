@@ -673,6 +673,7 @@ class _Translations$hymns$ro extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Număr, titlu sau cuvinte';
 	@override String get openNumber => 'Mergi la un număr';
+	@override String get backToTop => 'Înapoi sus';
 	@override late final _Translations$hymns$tabs$ro tabs = _Translations$hymns$tabs$ro._(_root);
 	@override String get chooseBook => 'Alege cărticica de cântări';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
@@ -7101,6 +7102,7 @@ extension on TranslationsRo {
 			'admin.empty' => 'Încă niciun administrator.',
 			'hymns.searchHint' => 'Număr, titlu sau cuvinte',
 			'hymns.openNumber' => 'Mergi la un număr',
+			'hymns.backToTop' => 'Înapoi sus',
 			'hymns.tabs.all' => 'Toate',
 			'hymns.tabs.favorites' => 'Favorite',
 			'hymns.tabs.recent' => 'Recente',
@@ -7479,9 +7481,9 @@ extension on TranslationsRo {
 			'premium.yearText' => 'Povestea anului tău: credincioșia ta, timpul tău de rugăciune, momentele tale de vârf, de păstrat și de împărtășit.',
 			'premium.freeForAll' => 'Biblia, rugăciunea, retragerile, raportul și cântările rămân gratuite pentru toți.',
 			'premium.includes' => 'Cu Premium',
-			'premium.end.channel' => 'Sfârșitul Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Sfârșitul Premium',
 			'premium.end.weekTitle' => 'Premium se termină în curând',
 			'premium.end.weekBody' => ({required Object date}) => 'Au mai rămas 7 zile, până pe ${date}. Prelungește-l ca să-ți păstrezi anul și widgetul.',
 			'premium.end.dayTitle' => 'Premium se termină mâine',
@@ -7993,9 +7995,9 @@ extension on TranslationsRo {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Elimini ${version} de pe telefon?',
 			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
 			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
-			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
 			'bible.marks' => 'Versetele mele',
 			'bible.favorites' => 'Salvate',
 			'bible.highlights' => 'Evidențiate',
@@ -8507,9 +8509,9 @@ extension on TranslationsRo {
 			'biblePlan.orders.canonical' => 'Carte după carte',
 			'biblePlan.orders.parallel' => 'VT + NT în fiecare zi',
 			'biblePlan.reminder' => 'Memento zilnic',
-			'biblePlan.reminderAt' => 'Ora mementoului',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Ora mementoului',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capitole în ${days} zile, aproximativ ${perDay} pe zi',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} capitol', few: '${n} capitole', other: '${n} de capitole', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'în ${days}',
@@ -9021,9 +9023,9 @@ extension on TranslationsRo {
 			'finances.plan.title' => 'Planul meu pentru lună',
 			'finances.plan.noIncome' => 'Notează-ți veniturile: planul tău se completează singur.',
 			'finances.plan.fixed' => 'fix',
-			'finances.plan.toGive' => ({required Object amount}) => 'De dat: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'De dat: ${amount}',
 			'finances.plan.given' => 'Dat',
 			'finances.plan.carried' => ({required Object amount}) => 'din care ${amount} reportați',
 			'finances.plan.toSave' => ({required Object amount}) => 'De pus deoparte: ${amount}',
@@ -9535,9 +9537,9 @@ extension on TranslationsRo {
 			'games.offlineTitle' => 'Joacă offline',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Descarcă lecția acestui curs', few: 'Descarcă cele ${n} lecții ale acestui curs', other: 'Descarcă cele ${n} de lecții ale acestui curs', ), 
 			'games.offlineKept' => 'Curs păstrat pe telefonul tău',
-			'games.offlineLoading' => 'Se descarcă…',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineLoading' => 'Se descarcă…',
 			'games.offlineUpdate' => 'Actualizează',
 			'games.offlineRemove' => 'Elimină de pe telefon',
 			'games.offlineDone' => 'Curs păstrat: poți juca fără rețea.',

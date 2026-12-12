@@ -663,6 +663,7 @@ class _Translations$hymns$en extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Number, title or words';
 	@override String get openNumber => 'Go to a number';
+	@override String get backToTop => 'Back to top';
 	@override late final _Translations$hymns$tabs$en tabs = _Translations$hymns$tabs$en._(_root);
 	@override String get chooseBook => 'Choose the hymn book';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
@@ -6931,6 +6932,7 @@ extension on TranslationsEn {
 			'admin.empty' => 'No admin yet.',
 			'hymns.searchHint' => 'Number, title or words',
 			'hymns.openNumber' => 'Go to a number',
+			'hymns.backToTop' => 'Back to top',
 			'hymns.tabs.all' => 'All',
 			'hymns.tabs.favorites' => 'Favorites',
 			'hymns.tabs.recent' => 'Recent',
@@ -7309,9 +7311,9 @@ extension on TranslationsEn {
 			'premium.yearText' => 'The story of your year: your faithfulness, your prayer time, your highlights, to keep and share.',
 			'premium.freeForAll' => 'The Bible, prayer, retreats, the report and the hymns stay free for everyone.',
 			'premium.includes' => 'With Premium',
-			'premium.end.channel' => 'End of Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'End of Premium',
 			'premium.end.weekTitle' => 'Your Premium ends soon',
 			'premium.end.weekBody' => ({required Object date}) => '7 days left, until ${date}. Extend it to keep your year and your widget.',
 			'premium.end.dayTitle' => 'Your Premium ends tomorrow',
@@ -7823,9 +7825,9 @@ extension on TranslationsEn {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Remove ${version} from your phone?',
 			'bible.removeDownloadText' => 'The chapters you have already read stay available offline.',
 			'bible.offline' => 'This chapter is not on your phone yet. Get back online, or download this Bible to read it without network.',
-			'bible.notInVersion' => 'This passage is not in this version.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'This passage is not in this version.',
 			'bible.marks' => 'My verses',
 			'bible.favorites' => 'Saved',
 			'bible.highlights' => 'Highlighted',
@@ -8337,9 +8339,9 @@ extension on TranslationsEn {
 			'biblePlan.orders.canonical' => 'Book by book',
 			'biblePlan.orders.parallel' => 'OT + NT each day',
 			'biblePlan.reminder' => 'Daily reminder',
-			'biblePlan.reminderAt' => 'Reminder time',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Reminder time',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapters in ${days} days, about ${perDay} a day',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} chapter', other: '${n} chapters', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'in ${days}',
@@ -8851,9 +8853,9 @@ extension on TranslationsEn {
 			'finances.plan.title' => 'My plan for the month',
 			'finances.plan.noIncome' => 'Note your income: your plan fills in by itself.',
 			'finances.plan.fixed' => 'fixed',
-			'finances.plan.toGive' => ({required Object amount}) => 'To give: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'To give: ${amount}',
 			'finances.plan.given' => 'Given',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} of it carried over',
 			'finances.plan.toSave' => ({required Object amount}) => 'To set aside: ${amount}',
@@ -9365,9 +9367,9 @@ extension on TranslationsEn {
 			'games.offlineKept' => 'Course kept on your phone',
 			'games.offlineLoading' => 'Downloading…',
 			'games.offlineUpdate' => 'Update',
-			'games.offlineRemove' => 'Remove from the phone',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Remove from the phone',
 			'games.offlineDone' => 'Course kept: you can play without network.',
 			'games.offlineBanner' => 'Offline: your lessons will be sent as soon as the network is back.',
 			'games.flightShort' => 'Bonus',

@@ -683,6 +683,7 @@ class _Translations$hymns$ru extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Номер, название или слова';
 	@override String get openNumber => 'Перейти к номеру';
+	@override String get backToTop => 'Наверх';
 	@override late final _Translations$hymns$tabs$ru tabs = _Translations$hymns$tabs$ru._(_root);
 	@override String get chooseBook => 'Выбрать сборник';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
@@ -7268,6 +7269,7 @@ extension on TranslationsRu {
 			'admin.empty' => 'Пока нет ни одного админа.',
 			'hymns.searchHint' => 'Номер, название или слова',
 			'hymns.openNumber' => 'Перейти к номеру',
+			'hymns.backToTop' => 'Наверх',
 			'hymns.tabs.all' => 'Все',
 			'hymns.tabs.favorites' => 'Избранное',
 			'hymns.tabs.recent' => 'Недавние',
@@ -7646,9 +7648,9 @@ extension on TranslationsRu {
 			'premium.yearText' => 'История твоего года: верность, время молитвы, яркие моменты — чтобы сохранить и поделиться.',
 			'premium.freeForAll' => 'Библия, молитва, уединения, отчёт и гимны остаются бесплатными для всех.',
 			'premium.includes' => 'С Premium',
-			'premium.end.channel' => 'Окончание Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Окончание Premium',
 			'premium.end.weekTitle' => 'Твой Premium скоро закончится',
 			'premium.end.weekBody' => ({required Object date}) => 'Осталось 7 дней, до ${date}. Продли его, чтобы сохранить свой год и виджет.',
 			'premium.end.dayTitle' => 'Твой Premium закончится завтра',
@@ -8160,9 +8162,9 @@ extension on TranslationsRu {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Удалить ${version} с телефона?',
 			'bible.removeDownloadText' => 'Уже прочитанные главы останутся доступны без сети.',
 			'bible.offline' => 'Этой главы ещё нет на твоём телефоне. Подключись к сети или скачай эту Библию, чтобы читать без сети.',
-			'bible.notInVersion' => 'Этого отрывка нет в этом переводе.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Этого отрывка нет в этом переводе.',
 			'bible.marks' => 'Мои стихи',
 			'bible.favorites' => 'Избранное',
 			'bible.highlights' => 'Выделенные',
@@ -8674,9 +8676,9 @@ extension on TranslationsRu {
 			'biblePlan.orders.canonical' => 'Книга за книгой',
 			'biblePlan.orders.parallel' => 'ВЗ + НЗ каждый день',
 			'biblePlan.reminder' => 'Ежедневное напоминание',
-			'biblePlan.reminderAt' => 'Время напоминания',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Время напоминания',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => 'Глав: ${chapters}, дней: ${days}, примерно ${perDay} в день',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} глава', few: '${n} главы', many: '${n} глав', other: '${n} главы', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'за ${days}',
@@ -9188,9 +9190,9 @@ extension on TranslationsRu {
 			'finances.plan.title' => 'Мой план на месяц',
 			'finances.plan.noIncome' => 'Запиши свои доходы: план заполнится сам.',
 			'finances.plan.fixed' => 'фикс.',
-			'finances.plan.toGive' => ({required Object amount}) => 'Отдать: ${amount}',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Отдать: ${amount}',
 			'finances.plan.given' => 'Отдано',
 			'finances.plan.carried' => ({required Object amount}) => 'из них ${amount} перенесено',
 			'finances.plan.toSave' => ({required Object amount}) => 'Отложить: ${amount}',
@@ -9702,9 +9704,9 @@ extension on TranslationsRu {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Скачай ${n} урок этого курса', few: 'Скачай ${n} урока этого курса', many: 'Скачай ${n} уроков этого курса', other: 'Скачай ${n} урока этого курса', ), 
 			'games.offlineKept' => 'Курс сохранён на телефоне',
 			'games.offlineLoading' => 'Загрузка…',
-			'games.offlineUpdate' => 'Обновить',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineUpdate' => 'Обновить',
 			'games.offlineRemove' => 'Удалить с телефона',
 			'games.offlineDone' => 'Курс сохранён: можно играть без сети.',
 			'games.offlineBanner' => 'Офлайн: уроки отправятся, как только вернётся сеть.',

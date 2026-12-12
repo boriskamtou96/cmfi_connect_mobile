@@ -653,6 +653,7 @@ class Translations$hymns$zh extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => '编号、标题或歌词';
 	@override String get openNumber => '按编号查找';
+	@override String get backToTop => '返回顶部';
 	@override late final Translations$hymns$tabs$zh tabs = Translations$hymns$tabs$zh.internal(_root);
 	@override String get chooseBook => '选择诗歌本';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
@@ -4095,6 +4096,8 @@ class Translations$bible$studyHome$zh extends Translations$bible$studyHome$fr {
 	@override String get searchText => '经文或词语';
 	@override String get concordance => '经文汇编';
 	@override String get concordanceText => '一个词在整本圣经中';
+	@override String get dictionary => '词典';
+	@override String get dictionaryText => '圣经中的人物、地名和词语';
 	@override String get meditation => '默想';
 	@override String get meditationText => '默想今日经文';
 	@override String get versions => '译本';
@@ -6772,6 +6775,7 @@ extension on TranslationsZh {
 			'admin.empty' => '暂时还没有管理员。',
 			'hymns.searchHint' => '编号、标题或歌词',
 			'hymns.openNumber' => '按编号查找',
+			'hymns.backToTop' => '返回顶部',
 			'hymns.tabs.all' => '全部',
 			'hymns.tabs.favorites' => '收藏',
 			'hymns.tabs.recent' => '最近',
@@ -7150,9 +7154,9 @@ extension on TranslationsZh {
 			'premium.yearText' => '你一年的故事：你的忠心、祷告时间、精彩时刻，可保存也可分享。',
 			'premium.freeForAll' => '圣经、祷告、退修、报告和诗歌对所有人始终免费。',
 			'premium.includes' => 'Premium 包含',
-			'premium.end.channel' => 'Premium 到期',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium 到期',
 			'premium.end.weekTitle' => '你的 Premium 即将到期',
 			'premium.end.weekBody' => ({required Object date}) => '还剩 7 天，到 ${date} 为止。续期即可保留你的年度回顾和小组件。',
 			'premium.end.dayTitle' => '你的 Premium 明天到期',
@@ -7664,9 +7668,9 @@ extension on TranslationsZh {
 			'bible.removeDownloadTitle' => ({required Object version}) => '从手机移除 ${version}？',
 			'bible.removeDownloadText' => '你已读过的章节仍可离线阅读。',
 			'bible.offline' => '这一章还不在你的手机上。请重新联网，或下载这本圣经以便离线阅读。',
-			'bible.notInVersion' => '这个译本中没有这段经文。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => '这个译本中没有这段经文。',
 			'bible.marks' => '我的经文',
 			'bible.favorites' => '收藏',
 			'bible.highlights' => '标记',
@@ -7830,6 +7834,8 @@ extension on TranslationsZh {
 			'bible.studyHome.searchText' => '经文或词语',
 			'bible.studyHome.concordance' => '经文汇编',
 			'bible.studyHome.concordanceText' => '一个词在整本圣经中',
+			'bible.studyHome.dictionary' => '词典',
+			'bible.studyHome.dictionaryText' => '圣经中的人物、地名和词语',
 			'bible.studyHome.meditation' => '默想',
 			'bible.studyHome.meditationText' => '默想今日经文',
 			'bible.studyHome.versions' => '译本',
@@ -8176,11 +8182,11 @@ extension on TranslationsZh {
 			'biblePlan.orders.canonical' => '按书卷顺序',
 			'biblePlan.orders.parallel' => '新旧约每天',
 			'biblePlan.reminder' => '每日提醒',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminderAt' => '提醒时间',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天读 ${chapters} 章，每天约 ${perDay} 章',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days}读完',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '每天约 ${perDay} 章',
 			'biblePlan.customDays' => '天数',
@@ -8690,11 +8696,11 @@ extension on TranslationsZh {
 			'finances.plan.title' => '我的本月计划',
 			'finances.plan.noIncome' => '记下你的收入：计划会自动填好。',
 			'finances.plan.fixed' => '固定',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toGive' => ({required Object amount}) => '待奉献：${amount}',
 			'finances.plan.given' => '已奉献',
 			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 为结转',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => '待存入：${amount}',
 			'finances.plan.saved' => '已存入',
 			'finances.plan.choosePercent' => '选择百分比',
@@ -9204,11 +9210,11 @@ extension on TranslationsZh {
 			'games.offlineRemove' => '从手机移除',
 			'games.offlineDone' => '课程已保存：没有网络也能玩。',
 			'games.offlineBanner' => '离线：网络恢复后会立即发送你的课程。',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => '额外',
 			'games.offlineKeptShort' => '已保存',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 节课', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.flightTitle' => '飞翔的经文',
 			'games.flightText' => '额外游戏：按顺序接住经文的词语',
 			'games.flightHint' => '点击佐伊上方或下方让她飞起来，按顺序接住词语。',

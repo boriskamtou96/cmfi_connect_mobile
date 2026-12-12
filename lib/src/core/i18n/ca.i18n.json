@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Número, títol o paraules",
     "openNumber": "Ves a un número",
+    "backToTop": "Torna a dalt",
     "tabs": {
       "all": "Tots",
       "favorites": "Preferits",
@@ -2151,6 +2152,8 @@
       "searchText": "Un passatge o paraules",
       "concordance": "Concordança",
       "concordanceText": "Una paraula en tota la Bíblia",
+      "dictionary": "Diccionari",
+      "dictionaryText": "Persones, llocs i paraules de la Bíblia",
       "meditation": "Meditació",
       "meditationText": "El vers d'avui, meditat",
       "versions": "Versions",

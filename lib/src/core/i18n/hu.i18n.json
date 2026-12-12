@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Szám, cím vagy szöveg",
     "openNumber": "Ugrás egy számra",
+    "backToTop": "Vissza a tetejére",
     "tabs": {
       "all": "Mind",
       "favorites": "Kedvencek",
@@ -2151,6 +2152,8 @@
       "searchText": "Igehely vagy szavak",
       "concordance": "Konkordancia",
       "concordanceText": "Egy szó az egész Bibliában",
+      "dictionary": "Szótár",
+      "dictionaryText": "A Biblia személyei, helyei és szavai",
       "meditation": "Elmélkedés",
       "meditationText": "A mai ige, átelmélkedve",
       "versions": "Fordítások",

@@ -12,22 +12,29 @@ import '../../../core/utils/text_direction.dart';
 import '../../../core/widgets/adaptive.dart';
 import '../../../routing/player_routes.dart';
 
-/// Above the tabs, on every tab, while a teaching is open on the shared
-/// player (playing or paused): what is heard, pause / resume, and a touch
-/// on it reopens its full player; the cross closes it. It stays when the
-/// tabs hide on scroll, with the stopwatch under it. Nothing for what its
-/// own screen controls (a chapter of the Bible, a hymn: [fullPlayerOf]),
-/// nor when nothing is open.
+/// Above the tabs, on every tab, while something is open on the shared
+/// player (playing or paused) whose screen is left: a teaching, a chapter
+/// of the Bible (Trésorsonore, the BSB), a hymn. What is heard, pause /
+/// resume, and a touch on it reopens the screen it comes from; the cross
+/// closes it. It stays when the tabs hide on scroll, with the stopwatch
+/// under it. Nothing where the tab already shows it in a bar of its own
+/// (the text of the Bible: [hasOwnBar]), nor when nothing is open.
 class ListeningBar extends ConsumerWidget {
-  const ListeningBar({super.key});
+  const ListeningBar({required this.tab, super.key});
 
-  /// Whether the bar shows for what the player holds now.
-  static bool showsFor(PlayerSnapshot snapshot) => hasFullPlayer(snapshot.item);
+  /// The name of the route of the tab open.
+  final String tab;
+
+  /// Whether the bar shows for [item], what the player holds now, on [tab].
+  static bool showsFor(WidgetRef ref, String tab, AudioItem? item) =>
+      hasFullPlayer(item) && !hasOwnBar(ref, tab, item);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final snapshot = ref.watch(playerNowProvider);
-    final full = fullPlayerOf(context, snapshot.item);
+    final full = showsFor(ref, tab, snapshot.item)
+        ? fullPlayerOf(context, snapshot.item)
+        : null;
     return AnimatedSwitcher(
       duration: AppMotion.of(context, AppMotion.medium),
       switchInCurve: AppMotion.standard,
@@ -56,7 +63,7 @@ class _Bar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t.miniPlayer;
     final item = snapshot.item!;
-    final artist = item.artist;
+    final artist = full.subtitle;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final floating = context.isCupertino;
     final duration = snapshot.duration ?? item.duration;

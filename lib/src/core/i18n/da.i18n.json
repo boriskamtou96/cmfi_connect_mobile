@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Nummer, titel eller ord",
     "openNumber": "Gå til et nummer",
+    "backToTop": "Til toppen",
     "tabs": {
       "all": "Alle",
       "favorites": "Favoritter",
@@ -2151,6 +2152,8 @@
       "searchText": "En tekst eller ord",
       "concordance": "Konkordans",
       "concordanceText": "Et ord i hele Bibelen",
+      "dictionary": "Ordbog",
+      "dictionaryText": "Personer, steder og ord i Bibelen",
       "meditation": "Meditation",
       "meditationText": "Dagens vers, overvejet",
       "versions": "Udgaver",

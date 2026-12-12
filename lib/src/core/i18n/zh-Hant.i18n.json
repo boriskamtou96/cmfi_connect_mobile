@@ -790,6 +790,7 @@
   "hymns": {
     "searchHint": "編號、標題或歌詞",
     "openNumber": "前往編號",
+    "backToTop": "返回頂部",
     "tabs": {
       "all": "全部",
       "favorites": "我的最愛",
@@ -2090,6 +2091,8 @@
       "searchText": "一段經文或幾個詞",
       "concordance": "詞彙索引",
       "concordanceText": "一個詞在整本聖經中的出現處",
+      "dictionary": "詞典",
+      "dictionaryText": "聖經中的人物、地名和詞語",
       "meditation": "默想",
       "meditationText": "默想今天的經文",
       "versions": "譯本",

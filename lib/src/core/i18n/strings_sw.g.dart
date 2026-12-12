@@ -663,6 +663,7 @@ class _Translations$hymns$sw extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Namba, kichwa au maneno';
 	@override String get openNumber => 'Nenda kwenye namba';
+	@override String get backToTop => 'Rudi juu';
 	@override late final _Translations$hymns$tabs$sw tabs = _Translations$hymns$tabs$sw._(_root);
 	@override String get chooseBook => 'Chagua kitabu cha nyimbo';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
@@ -4221,6 +4222,8 @@ class _Translations$bible$studyHome$sw extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Kifungu au maneno';
 	@override String get concordance => 'Itifaki';
 	@override String get concordanceText => 'Neno katika Biblia nzima';
+	@override String get dictionary => 'Kamusi';
+	@override String get dictionaryText => 'Watu, mahali na maneno ya Biblia';
 	@override String get meditation => 'Tafakari';
 	@override String get meditationText => 'Mstari wa siku, uliotafakariwa';
 	@override String get versions => 'Matoleo';
@@ -6929,6 +6932,7 @@ extension on TranslationsSw {
 			'admin.empty' => 'Hakuna admin kwa sasa.',
 			'hymns.searchHint' => 'Namba, kichwa au maneno',
 			'hymns.openNumber' => 'Nenda kwenye namba',
+			'hymns.backToTop' => 'Rudi juu',
 			'hymns.tabs.all' => 'Zote',
 			'hymns.tabs.favorites' => 'Vipendwa',
 			'hymns.tabs.recent' => 'Za karibuni',
@@ -7307,9 +7311,9 @@ extension on TranslationsSw {
 			'premium.yearText' => 'Simulizi ya mwaka wako: uaminifu wako, nyakati zako za maombi, matukio yako makuu, ya kuhifadhi na kushiriki.',
 			'premium.freeForAll' => 'Biblia, maombi, mafungo, ripoti na nyimbo zinabaki bure kwa wote.',
 			'premium.includes' => 'Ukiwa na Premium',
-			'premium.end.channel' => 'Mwisho wa Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Mwisho wa Premium',
 			'premium.end.weekTitle' => 'Premium yako inaisha hivi karibuni',
 			'premium.end.weekBody' => ({required Object date}) => 'Zimebaki siku 7, hadi ${date}. Iongeze ili uhifadhi mwaka wako na wijeti yako.',
 			'premium.end.dayTitle' => 'Premium yako inaisha kesho',
@@ -7821,9 +7825,9 @@ extension on TranslationsSw {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Ondoa ${version} kwenye simu?',
 			'bible.removeDownloadText' => 'Sura ulizokwisha kusoma zinabaki kupatikana bila mtandao.',
 			'bible.offline' => 'Sura hii bado haiko kwenye simu yako. Unganisha tena, au pakua Biblia hii ili uisome bila mtandao.',
-			'bible.notInVersion' => 'Kifungu hiki hakimo katika toleo hili.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Kifungu hiki hakimo katika toleo hili.',
 			'bible.marks' => 'Mistari yangu',
 			'bible.favorites' => 'Vipendwa',
 			'bible.highlights' => 'Iliyoangaziwa',
@@ -7987,6 +7991,8 @@ extension on TranslationsSw {
 			'bible.studyHome.searchText' => 'Kifungu au maneno',
 			'bible.studyHome.concordance' => 'Itifaki',
 			'bible.studyHome.concordanceText' => 'Neno katika Biblia nzima',
+			'bible.studyHome.dictionary' => 'Kamusi',
+			'bible.studyHome.dictionaryText' => 'Watu, mahali na maneno ya Biblia',
 			'bible.studyHome.meditation' => 'Tafakari',
 			'bible.studyHome.meditationText' => 'Mstari wa siku, uliotafakariwa',
 			'bible.studyHome.versions' => 'Matoleo',
@@ -8333,11 +8339,11 @@ extension on TranslationsSw {
 			'biblePlan.orders.canonical' => 'Kitabu baada ya kitabu',
 			'biblePlan.orders.parallel' => 'AK + AJ kila siku',
 			'biblePlan.reminder' => 'Kikumbusho kila siku',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminderAt' => 'Saa ya kikumbusho',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => 'Sura ${chapters} kwa siku ${days}, takriban ${perDay} kwa siku',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'sura ${n}', other: 'sura ${n}', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'kwa ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'takriban ${perDay} kwa siku',
 			'biblePlan.customDays' => 'Idadi ya siku',
@@ -8847,11 +8853,11 @@ extension on TranslationsSw {
 			'finances.plan.title' => 'Mpango wangu wa mwezi',
 			'finances.plan.noIncome' => 'Andika mapato yako: mpango wako utajijaza wenyewe.',
 			'finances.plan.fixed' => 'kiasi maalum',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toGive' => ({required Object amount}) => 'Ya kutoa: ${amount}',
 			'finances.plan.given' => 'Imetolewa',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} kati yake kimehamishwa',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Ya kuweka kando: ${amount}',
 			'finances.plan.saved' => 'Imewekwa kando',
 			'finances.plan.choosePercent' => 'Chagua asilimia',
@@ -9361,11 +9367,11 @@ extension on TranslationsSw {
 			'games.offlineKept' => 'Njia imehifadhiwa kwenye simu yako',
 			'games.offlineLoading' => 'Inapakua…',
 			'games.offlineUpdate' => 'Sasisha',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineRemove' => 'Ondoa kwenye simu',
 			'games.offlineDone' => 'Njia imehifadhiwa: unaweza kucheza bila mtandao.',
 			'games.offlineBanner' => 'Nje ya mtandao: masomo yako yatatumwa mtandao utakaporudi.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Ziada',
 			'games.offlineKeptShort' => 'Imehifadhiwa',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Somo ${n}', other: 'Masomo ${n}', ), 

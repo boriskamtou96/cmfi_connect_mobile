@@ -663,6 +663,7 @@ class _Translations$hymns$ca extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Número, títol o paraules';
 	@override String get openNumber => 'Ves a un número';
+	@override String get backToTop => 'Torna a dalt';
 	@override late final _Translations$hymns$tabs$ca tabs = _Translations$hymns$tabs$ca._(_root);
 	@override String get chooseBook => 'Tria el cançoner';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
@@ -4221,6 +4222,8 @@ class _Translations$bible$studyHome$ca extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Un passatge o paraules';
 	@override String get concordance => 'Concordança';
 	@override String get concordanceText => 'Una paraula en tota la Bíblia';
+	@override String get dictionary => 'Diccionari';
+	@override String get dictionaryText => 'Persones, llocs i paraules de la Bíblia';
 	@override String get meditation => 'Meditació';
 	@override String get meditationText => 'El vers d\'avui, meditat';
 	@override String get versions => 'Versions';
@@ -6929,6 +6932,7 @@ extension on TranslationsCa {
 			'admin.empty' => 'Encara no hi ha cap administrador.',
 			'hymns.searchHint' => 'Número, títol o paraules',
 			'hymns.openNumber' => 'Ves a un número',
+			'hymns.backToTop' => 'Torna a dalt',
 			'hymns.tabs.all' => 'Tots',
 			'hymns.tabs.favorites' => 'Preferits',
 			'hymns.tabs.recent' => 'Recents',
@@ -7307,9 +7311,9 @@ extension on TranslationsCa {
 			'premium.yearText' => 'La història del teu any: la teva fidelitat, el teu temps d\'oració, els teus moments destacats, per guardar i compartir.',
 			'premium.freeForAll' => 'La Bíblia, l\'oració, els retirs, l\'informe i els cants continuen sent gratuïts per a tothom.',
 			'premium.includes' => 'Amb Premium',
-			'premium.end.channel' => 'Final de Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Final de Premium',
 			'premium.end.weekTitle' => 'El teu Premium s\'acaba aviat',
 			'premium.end.weekBody' => ({required Object date}) => 'Queden 7 dies, fins al ${date}. Allarga\'l per conservar el teu any i el teu widget.',
 			'premium.end.dayTitle' => 'El teu Premium s\'acaba demà',
@@ -7821,9 +7825,9 @@ extension on TranslationsCa {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Vols treure ${version} del teu telèfon?',
 			'bible.removeDownloadText' => 'Els capítols que ja has llegit continuaran disponibles sense connexió.',
 			'bible.offline' => 'Aquest capítol encara no és al teu telèfon. Torna a connectar-te o descarrega aquesta Bíblia per llegir-la sense xarxa.',
-			'bible.notInVersion' => 'Aquest passatge no és en aquesta versió.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Aquest passatge no és en aquesta versió.',
 			'bible.marks' => 'Els meus versos',
 			'bible.favorites' => 'Desats',
 			'bible.highlights' => 'Ressaltats',
@@ -7987,6 +7991,8 @@ extension on TranslationsCa {
 			'bible.studyHome.searchText' => 'Un passatge o paraules',
 			'bible.studyHome.concordance' => 'Concordança',
 			'bible.studyHome.concordanceText' => 'Una paraula en tota la Bíblia',
+			'bible.studyHome.dictionary' => 'Diccionari',
+			'bible.studyHome.dictionaryText' => 'Persones, llocs i paraules de la Bíblia',
 			'bible.studyHome.meditation' => 'Meditació',
 			'bible.studyHome.meditationText' => 'El vers d\'avui, meditat',
 			'bible.studyHome.versions' => 'Versions',
@@ -8333,11 +8339,11 @@ extension on TranslationsCa {
 			'biblePlan.orders.canonical' => 'Llibre per llibre',
 			'biblePlan.orders.parallel' => 'AT + NT cada dia',
 			'biblePlan.reminder' => 'Recordatori diari',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminderAt' => 'Hora del recordatori',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítols en ${days} dies, uns ${perDay} al dia',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} capítol', other: '${n} capítols', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'uns ${perDay} al dia',
 			'biblePlan.customDays' => 'Nombre de dies',
@@ -8847,11 +8853,11 @@ extension on TranslationsCa {
 			'finances.plan.title' => 'El meu pla del mes',
 			'finances.plan.noIncome' => 'Anota els teus ingressos: el pla s\'omple sol.',
 			'finances.plan.fixed' => 'fix',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toGive' => ({required Object amount}) => 'A donar: ${amount}',
 			'finances.plan.given' => 'Donat',
 			'finances.plan.carried' => ({required Object amount}) => 'dels quals ${amount} traspassats',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'A apartar: ${amount}',
 			'finances.plan.saved' => 'Apartat',
 			'finances.plan.choosePercent' => 'Tria un percentatge',
@@ -9361,11 +9367,11 @@ extension on TranslationsCa {
 			'games.offlineKept' => 'Curs guardat al teu telèfon',
 			'games.offlineLoading' => 'Descarregant…',
 			'games.offlineUpdate' => 'Actualitza',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineRemove' => 'Treu del telèfon',
 			'games.offlineDone' => 'Curs guardat: pots jugar sense xarxa.',
 			'games.offlineBanner' => 'Sense connexió: les teves lliçons s\'enviaran tan bon punt torni la xarxa.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Guardat',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} lliçó', other: '${n} lliçons', ), 

@@ -847,6 +847,7 @@
   "hymns": {
     "searchHint": "Номер, название или слова",
     "openNumber": "Перейти к номеру",
+    "backToTop": "Наверх",
     "tabs": {
       "all": "Все",
       "favorites": "Избранное",
@@ -2273,6 +2274,8 @@
       "searchText": "Отрывок или слова",
       "concordance": "Симфония",
       "concordanceText": "Слово во всей Библии",
+      "dictionary": "Словарь",
+      "dictionaryText": "Люди, места и слова Библии",
       "meditation": "Размышление",
       "meditationText": "Размышление над стихом дня",
       "versions": "Переводы",

@@ -654,6 +654,7 @@ class _Translations$hymns$zh_Hant extends Translations$hymns$zh {
 	// Translations
 	@override String get searchHint => '編號、標題或歌詞';
 	@override String get openNumber => '前往編號';
+	@override String get backToTop => '返回頂部';
 	@override late final _Translations$hymns$tabs$zh_Hant tabs = _Translations$hymns$tabs$zh_Hant._(_root);
 	@override String get chooseBook => '選擇詩歌本';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
@@ -4082,6 +4083,8 @@ class _Translations$bible$studyHome$zh_Hant extends Translations$bible$studyHome
 	@override String get searchText => '一段經文或幾個詞';
 	@override String get concordance => '詞彙索引';
 	@override String get concordanceText => '一個詞在整本聖經中的出現處';
+	@override String get dictionary => '詞典';
+	@override String get dictionaryText => '聖經中的人物、地名和詞語';
 	@override String get meditation => '默想';
 	@override String get meditationText => '默想今天的經文';
 	@override String get versions => '譯本';
@@ -6763,6 +6766,7 @@ extension on TranslationsZhHant {
 			'admin.empty' => '還沒有管理員。',
 			'hymns.searchHint' => '編號、標題或歌詞',
 			'hymns.openNumber' => '前往編號',
+			'hymns.backToTop' => '返回頂部',
 			'hymns.tabs.all' => '全部',
 			'hymns.tabs.favorites' => '我的最愛',
 			'hymns.tabs.recent' => '最近',
@@ -7141,9 +7145,9 @@ extension on TranslationsZhHant {
 			'premium.yearText' => '你這一年的故事：你的忠心、禱告時間和亮點，可以留念也可以分享。',
 			'premium.freeForAll' => '聖經、禱告、退修、報告和詩歌，人人都能免費使用。',
 			'premium.includes' => 'Premium 包含',
-			'premium.end.channel' => 'Premium 到期',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium 到期',
 			'premium.end.weekTitle' => '你的 Premium 即將到期',
 			'premium.end.weekBody' => ({required Object date}) => '剩下 7 天，到 ${date} 為止。請延長，以保留你的年度回顧和小工具。',
 			'premium.end.dayTitle' => '你的 Premium 明天到期',
@@ -7655,9 +7659,9 @@ extension on TranslationsZhHant {
 			'bible.removeDownloadTitle' => ({required Object version}) => '要從手機移除 ${version} 嗎？',
 			'bible.removeDownloadText' => '你已經讀過的章節仍可離線閱讀。',
 			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
-			'bible.notInVersion' => '這個譯本中沒有這段經文。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => '這個譯本中沒有這段經文。',
 			'bible.marks' => '我的經文',
 			'bible.favorites' => '已收藏',
 			'bible.highlights' => '已標記',
@@ -7821,6 +7825,8 @@ extension on TranslationsZhHant {
 			'bible.studyHome.searchText' => '一段經文或幾個詞',
 			'bible.studyHome.concordance' => '詞彙索引',
 			'bible.studyHome.concordanceText' => '一個詞在整本聖經中的出現處',
+			'bible.studyHome.dictionary' => '詞典',
+			'bible.studyHome.dictionaryText' => '聖經中的人物、地名和詞語',
 			'bible.studyHome.meditation' => '默想',
 			'bible.studyHome.meditationText' => '默想今天的經文',
 			'bible.studyHome.versions' => '譯本',
@@ -8167,11 +8173,11 @@ extension on TranslationsZhHant {
 			'biblePlan.orders.canonical' => '按書卷順序',
 			'biblePlan.orders.parallel' => '每天新舊約並讀',
 			'biblePlan.reminder' => '每日提醒',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminderAt' => '提醒時間',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天讀 ${chapters} 章，每天約 ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days}內',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '每天約 ${perDay}',
 			'biblePlan.customDays' => '天數',
@@ -8681,11 +8687,11 @@ extension on TranslationsZhHant {
 			'finances.plan.title' => '我的本月計畫',
 			'finances.plan.noIncome' => '記下你的收入：計畫會自動填好。',
 			'finances.plan.fixed' => '固定',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toGive' => ({required Object amount}) => '應奉獻：${amount}',
 			'finances.plan.given' => '已奉獻',
 			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 從上月轉入',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => '應存下：${amount}',
 			'finances.plan.saved' => '已存下',
 			'finances.plan.choosePercent' => '選擇百分比',
@@ -9195,11 +9201,11 @@ extension on TranslationsZhHant {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下載這個課程的 ${n} 堂課', ), 
 			'games.offlineKept' => '課程已保存在你的手機上',
 			'games.offlineLoading' => '下載中…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => '從手機移除',
 			'games.offlineDone' => '課程已保存：沒有網路也能玩。',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineBanner' => '離線中：等網路恢復後，你的課程會馬上傳送。',
 			'games.flightShort' => '加分關卡',
 			'games.offlineKeptShort' => '已保存',

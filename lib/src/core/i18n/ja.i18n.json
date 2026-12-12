@@ -790,6 +790,7 @@
   "hymns": {
     "searchHint": "番号、タイトル、歌詞",
     "openNumber": "番号で開く",
+    "backToTop": "トップへ戻る",
     "tabs": {
       "all": "すべて",
       "favorites": "お気に入り",
@@ -2090,6 +2091,8 @@
       "searchText": "箇所や言葉で",
       "concordance": "コンコーダンス",
       "concordanceText": "聖書全体で言葉を探す",
+      "dictionary": "辞典",
+      "dictionaryText": "聖書の人物・地名・ことば",
       "meditation": "黙想",
       "meditationText": "今日の御言葉を黙想する",
       "versions": "訳",

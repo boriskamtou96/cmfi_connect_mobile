@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Number, title or words",
     "openNumber": "Go to a number",
+    "backToTop": "Back to top",
     "tabs": {
       "all": "All",
       "favorites": "Favorites",
@@ -2151,6 +2152,8 @@
       "searchText": "A passage or words",
       "concordance": "Concordance",
       "concordanceText": "A word across the whole Bible",
+      "dictionary": "Dictionary",
+      "dictionaryText": "People, places and words of the Bible",
       "meditation": "Meditation",
       "meditationText": "Today's verse, meditated",
       "versions": "Versions",

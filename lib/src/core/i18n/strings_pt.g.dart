@@ -663,6 +663,7 @@ class Translations$hymns$pt extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Número, título ou letra';
 	@override String get openNumber => 'Ir para um número';
+	@override String get backToTop => 'Voltar ao topo';
 	@override late final Translations$hymns$tabs$pt tabs = Translations$hymns$tabs$pt.internal(_root);
 	@override String get chooseBook => 'Escolher o hinário';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
@@ -4221,6 +4222,8 @@ class Translations$bible$studyHome$pt extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Uma passagem ou palavras';
 	@override String get concordance => 'Concordância';
 	@override String get concordanceText => 'Uma palavra em toda a Bíblia';
+	@override String get dictionary => 'Dicionário';
+	@override String get dictionaryText => 'Pessoas, lugares e palavras da Bíblia';
 	@override String get meditation => 'Meditação';
 	@override String get meditationText => 'O versículo do dia, meditado';
 	@override String get versions => 'Versões';
@@ -6931,6 +6934,7 @@ extension on TranslationsPt {
 			'admin.empty' => 'Nenhum admin por agora.',
 			'hymns.searchHint' => 'Número, título ou letra',
 			'hymns.openNumber' => 'Ir para um número',
+			'hymns.backToTop' => 'Voltar ao topo',
 			'hymns.tabs.all' => 'Todos',
 			'hymns.tabs.favorites' => 'Favoritos',
 			'hymns.tabs.recent' => 'Recentes',
@@ -7309,9 +7313,9 @@ extension on TranslationsPt {
 			'premium.yearText' => 'A história do teu ano: a tua fidelidade, os teus tempos de oração, os teus momentos marcantes, para guardar e partilhar.',
 			'premium.freeForAll' => 'A Bíblia, a oração, os retiros, o relatório e os cânticos continuam gratuitos para todos.',
 			'premium.includes' => 'Com o Premium',
-			'premium.end.channel' => 'Fim do Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Fim do Premium',
 			'premium.end.weekTitle' => 'O teu Premium termina em breve',
 			'premium.end.weekBody' => ({required Object date}) => 'Faltam 7 dias, até ${date}. Prolonga-o para manteres o teu ano e o teu widget.',
 			'premium.end.dayTitle' => 'O teu Premium termina amanhã',
@@ -7823,9 +7827,9 @@ extension on TranslationsPt {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Remover ${version} do telemóvel?',
 			'bible.removeDownloadText' => 'Os capítulos que já leste continuam disponíveis sem rede.',
 			'bible.offline' => 'Este capítulo ainda não está no teu telemóvel. Liga-te à internet, ou descarrega esta Bíblia para a leres sem rede.',
-			'bible.notInVersion' => 'Esta passagem não existe nesta versão.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Esta passagem não existe nesta versão.',
 			'bible.marks' => 'Os meus versículos',
 			'bible.favorites' => 'Favoritos',
 			'bible.highlights' => 'Destacados',
@@ -7989,6 +7993,8 @@ extension on TranslationsPt {
 			'bible.studyHome.searchText' => 'Uma passagem ou palavras',
 			'bible.studyHome.concordance' => 'Concordância',
 			'bible.studyHome.concordanceText' => 'Uma palavra em toda a Bíblia',
+			'bible.studyHome.dictionary' => 'Dicionário',
+			'bible.studyHome.dictionaryText' => 'Pessoas, lugares e palavras da Bíblia',
 			'bible.studyHome.meditation' => 'Meditação',
 			'bible.studyHome.meditationText' => 'O versículo do dia, meditado',
 			'bible.studyHome.versions' => 'Versões',
@@ -8335,11 +8341,11 @@ extension on TranslationsPt {
 			'biblePlan.orders.canonical' => 'Livro após livro',
 			'biblePlan.orders.parallel' => 'AT + NT todos os dias',
 			'biblePlan.reminder' => 'Lembrete diário',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminderAt' => 'Hora do lembrete',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítulos em ${days} dias, cerca de ${perDay} por dia',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} capítulo', other: '${n} capítulos', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'em ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'cerca de ${perDay} por dia',
 			'biblePlan.customDays' => 'Número de dias',
@@ -8849,11 +8855,11 @@ extension on TranslationsPt {
 			'finances.plan.title' => 'O meu plano do mês',
 			'finances.plan.noIncome' => 'Regista os teus rendimentos: o teu plano preenche-se sozinho.',
 			'finances.plan.fixed' => 'fixo',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toGive' => ({required Object amount}) => 'A dar: ${amount}',
 			'finances.plan.given' => 'Dado',
 			'finances.plan.carried' => ({required Object amount}) => 'dos quais ${amount} transitados',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'A pôr de lado: ${amount}',
 			'finances.plan.saved' => 'Posto de lado',
 			'finances.plan.choosePercent' => 'Escolher uma percentagem',
@@ -9363,11 +9369,11 @@ extension on TranslationsPt {
 			'games.offlineTitle' => 'Jogar offline',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Descarrega a lição deste percurso', other: 'Descarrega as ${n} lições deste percurso', ), 
 			'games.offlineKept' => 'Percurso guardado no teu telemóvel',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineLoading' => 'A descarregar…',
 			'games.offlineUpdate' => 'Atualizar',
 			'games.offlineRemove' => 'Remover do telemóvel',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'Percurso guardado: podes jogar sem rede.',
 			'games.offlineBanner' => 'Offline: as tuas lições serão enviadas quando a rede voltar.',
 			'games.flightShort' => 'Bónus',

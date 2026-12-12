@@ -683,6 +683,7 @@ class _Translations$hymns$uk extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Номер, назва або слова';
 	@override String get openNumber => 'Перейти до номера';
+	@override String get backToTop => 'Нагору';
 	@override late final _Translations$hymns$tabs$uk tabs = _Translations$hymns$tabs$uk._(_root);
 	@override String get chooseBook => 'Вибери збірник гімнів';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
@@ -4501,6 +4502,8 @@ class _Translations$bible$studyHome$uk extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Уривок або слова';
 	@override String get concordance => 'Конкорданція';
 	@override String get concordanceText => 'Слово в усій Біблії';
+	@override String get dictionary => 'Словник';
+	@override String get dictionaryText => 'Люди, місця і слова Біблії';
 	@override String get meditation => 'Роздуми';
 	@override String get meditationText => 'Сьогоднішній вірш для роздумів';
 	@override String get versions => 'Переклади';
@@ -7266,6 +7269,7 @@ extension on TranslationsUk {
 			'admin.empty' => 'Адміністраторів ще немає.',
 			'hymns.searchHint' => 'Номер, назва або слова',
 			'hymns.openNumber' => 'Перейти до номера',
+			'hymns.backToTop' => 'Нагору',
 			'hymns.tabs.all' => 'Усі',
 			'hymns.tabs.favorites' => 'Обране',
 			'hymns.tabs.recent' => 'Нещодавні',
@@ -7644,9 +7648,9 @@ extension on TranslationsUk {
 			'premium.yearText' => 'Історія твого року: твоя вірність, твій час молитви, твої найкращі моменти, щоб зберегти й поділитися.',
 			'premium.freeForAll' => 'Біблія, молитва, ретрити, звіт і гімни залишаються безкоштовними для всіх.',
 			'premium.includes' => 'З Premium',
-			'premium.end.channel' => 'Завершення Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Завершення Premium',
 			'premium.end.weekTitle' => 'Твій Premium скоро завершиться',
 			'premium.end.weekBody' => ({required Object date}) => 'Залишилось 7 днів, до ${date}. Продовж його, щоб зберегти свій рік і віджет.',
 			'premium.end.dayTitle' => 'Твій Premium завершується завтра',
@@ -8158,9 +8162,9 @@ extension on TranslationsUk {
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Видалити ${version} з телефона?',
 			'bible.removeDownloadText' => 'Розділи, які ти вже читав(ла), залишаться доступними офлайн.',
 			'bible.offline' => 'Цього розділу ще немає на твоєму телефоні. Підключись до мережі або завантаж цю Біблію, щоб читати без мережі.',
-			'bible.notInVersion' => 'Цього уривка немає в цьому перекладі.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Цього уривка немає в цьому перекладі.',
 			'bible.marks' => 'Мої вірші',
 			'bible.favorites' => 'Збережені',
 			'bible.highlights' => 'Виділені',
@@ -8324,6 +8328,8 @@ extension on TranslationsUk {
 			'bible.studyHome.searchText' => 'Уривок або слова',
 			'bible.studyHome.concordance' => 'Конкорданція',
 			'bible.studyHome.concordanceText' => 'Слово в усій Біблії',
+			'bible.studyHome.dictionary' => 'Словник',
+			'bible.studyHome.dictionaryText' => 'Люди, місця і слова Біблії',
 			'bible.studyHome.meditation' => 'Роздуми',
 			'bible.studyHome.meditationText' => 'Сьогоднішній вірш для роздумів',
 			'bible.studyHome.versions' => 'Переклади',
@@ -8670,11 +8676,11 @@ extension on TranslationsUk {
 			'biblePlan.orders.canonical' => 'Книга за книгою',
 			'biblePlan.orders.parallel' => 'СЗ + НЗ щодня',
 			'biblePlan.reminder' => 'Щоденне нагадування',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminderAt' => 'Час нагадування',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} розділів за ${days} днів, близько ${perDay} на день',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} розділ', few: '${n} розділи', many: '${n} розділів', other: '${n} розділу', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'за ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'близько ${perDay} на день',
 			'biblePlan.customDays' => 'Кількість днів',
@@ -9184,11 +9190,11 @@ extension on TranslationsUk {
 			'finances.plan.title' => 'Мій план на місяць',
 			'finances.plan.noIncome' => 'Запиши свій дохід: план заповниться сам.',
 			'finances.plan.fixed' => 'фіксовано',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toGive' => ({required Object amount}) => 'Віддати: ${amount}',
 			'finances.plan.given' => 'Віддано',
 			'finances.plan.carried' => ({required Object amount}) => 'з них ${amount} перенесено',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Відкласти: ${amount}',
 			'finances.plan.saved' => 'Відкладено',
 			'finances.plan.choosePercent' => 'Обрати відсоток',
@@ -9698,11 +9704,11 @@ extension on TranslationsUk {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Завантажити урок цього курсу', few: 'Завантажити ${n} уроки цього курсу', many: 'Завантажити ${n} уроків цього курсу', other: 'Завантажити ${n} уроку цього курсу', ), 
 			'games.offlineKept' => 'Курс збережено на твоєму телефоні',
 			'games.offlineLoading' => 'Завантаження…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => 'Оновити',
 			'games.offlineRemove' => 'Видалити з телефона',
 			'games.offlineDone' => 'Курс збережено: можна грати без мережі.',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineBanner' => 'Офлайн: твої уроки буде надіслано, щойно з\'явиться мережа.',
 			'games.flightShort' => 'Бонус',
 			'games.offlineKeptShort' => 'Збережено',

@@ -5,6 +5,7 @@ import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_home.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_position.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_settings.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_study.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
 import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
@@ -184,6 +185,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Écouter'), findsNothing);
     expect(find.text('Écouter la Bible'), findsNothing);
+  });
+
+  testWidgets('« Approfondir » opens the Bible dictionary', (tester) async {
+    final app = await openBible(tester);
+    // read in an isolate: its skeleton would shimmer under pumpAndSettle
+    await tester.runAsync(
+      () => app.container.read(bibleDictionaryProvider('en').future),
+    );
+    await scrollTo(tester, find.text('Approfondir'), 200);
+    final card = find.text('Dictionnaire');
+    await tester.ensureVisible(card);
+    await tester.pumpAndSettle();
+    expect(find.text('Personnes, lieux et mots de la Bible'), findsOneWidget);
+    await tester.tap(card);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Cherche une personne'), findsOneWidget);
   });
 
   testWidgets('at 200 % and in Arabic, nothing is cut', (tester) async {

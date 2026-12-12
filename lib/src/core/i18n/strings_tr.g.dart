@@ -663,6 +663,7 @@ class _Translations$hymns$tr extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Numara, başlık ya da sözler';
 	@override String get openNumber => 'Bir numaraya git';
+	@override String get backToTop => 'Başa dön';
 	@override late final _Translations$hymns$tabs$tr tabs = _Translations$hymns$tabs$tr._(_root);
 	@override String get chooseBook => 'İlahi kitabını seç';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
@@ -4221,6 +4222,8 @@ class _Translations$bible$studyHome$tr extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Bir bölüm ya da sözcükler';
 	@override String get concordance => 'Konkordans';
 	@override String get concordanceText => 'Tüm Kutsal Kitap\'ta bir sözcük';
+	@override String get dictionary => 'Sözlük';
+	@override String get dictionaryText => 'Kutsal Kitap\'taki kişiler, yerler ve sözcükler';
 	@override String get meditation => 'Tefekkür';
 	@override String get meditationText => 'Günün ayeti üzerine tefekkür';
 	@override String get versions => 'Çeviriler';
@@ -6930,6 +6933,7 @@ extension on TranslationsTr {
 			'admin.empty' => 'Henüz yönetici yok.',
 			'hymns.searchHint' => 'Numara, başlık ya da sözler',
 			'hymns.openNumber' => 'Bir numaraya git',
+			'hymns.backToTop' => 'Başa dön',
 			'hymns.tabs.all' => 'Tümü',
 			'hymns.tabs.favorites' => 'Favoriler',
 			'hymns.tabs.recent' => 'Son açılanlar',
@@ -7308,9 +7312,9 @@ extension on TranslationsTr {
 			'premium.yearText' => 'Yılının hikâyesi: bağlılığın, dua sürelerin, öne çıkan anların; saklaman ve paylaşman için.',
 			'premium.freeForAll' => 'Kutsal Kitap, dua, inziva zamanları, rapor ve ilahiler herkes için ücretsiz kalır.',
 			'premium.includes' => 'Premium ile',
-			'premium.end.channel' => 'Premium\'un sonu',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium\'un sonu',
 			'premium.end.weekTitle' => 'Premium\'un yakında bitiyor',
 			'premium.end.weekBody' => ({required Object date}) => '${date} tarihine kadar 7 gün kaldı. Yılını ve widget\'ını korumak için uzat.',
 			'premium.end.dayTitle' => 'Premium\'un yarın bitiyor',
@@ -7822,9 +7826,9 @@ extension on TranslationsTr {
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} telefonundan kaldırılsın mı?',
 			'bible.removeDownloadText' => 'Daha önce okuduğun bölümler çevrimdışı erişilebilir kalır.',
 			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
-			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
 			'bible.marks' => 'Ayetlerim',
 			'bible.favorites' => 'Kaydedilenler',
 			'bible.highlights' => 'Vurgulananlar',
@@ -7988,6 +7992,8 @@ extension on TranslationsTr {
 			'bible.studyHome.searchText' => 'Bir bölüm ya da sözcükler',
 			'bible.studyHome.concordance' => 'Konkordans',
 			'bible.studyHome.concordanceText' => 'Tüm Kutsal Kitap\'ta bir sözcük',
+			'bible.studyHome.dictionary' => 'Sözlük',
+			'bible.studyHome.dictionaryText' => 'Kutsal Kitap\'taki kişiler, yerler ve sözcükler',
 			'bible.studyHome.meditation' => 'Tefekkür',
 			'bible.studyHome.meditationText' => 'Günün ayeti üzerine tefekkür',
 			'bible.studyHome.versions' => 'Çeviriler',
@@ -8334,11 +8340,11 @@ extension on TranslationsTr {
 			'biblePlan.orders.canonical' => 'Kitap kitap',
 			'biblePlan.orders.parallel' => 'Her gün EA + YA',
 			'biblePlan.reminder' => 'Günlük hatırlatma',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminderAt' => 'Hatırlatma saati',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} günde ${chapters} bölüm, günde yaklaşık ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm', other: '${n} bölüm', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} içinde',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'günde yaklaşık ${perDay}',
 			'biblePlan.customDays' => 'Gün sayısı',
@@ -8848,11 +8854,11 @@ extension on TranslationsTr {
 			'finances.plan.title' => 'Ayın planım',
 			'finances.plan.noIncome' => 'Gelirini kaydet: planın kendiliğinden dolar.',
 			'finances.plan.fixed' => 'sabit',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toGive' => ({required Object amount}) => 'Verilecek: ${amount}',
 			'finances.plan.given' => 'Verildi',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} kadarı devredildi',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Kenara ayrılacak: ${amount}',
 			'finances.plan.saved' => 'Kenara ayrıldı',
 			'finances.plan.choosePercent' => 'Bir yüzde seç',
@@ -9362,11 +9368,11 @@ extension on TranslationsTr {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bu kursun dersini indir', other: 'Bu kursun ${n} dersini indir', ), 
 			'games.offlineKept' => 'Kurs telefonunda saklanıyor',
 			'games.offlineLoading' => 'İndiriliyor…',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineUpdate' => 'Güncelle',
 			'games.offlineRemove' => 'Telefondan kaldır',
 			'games.offlineDone' => 'Kurs saklandı: ağ olmadan oynayabilirsin.',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineBanner' => 'Çevrimdışı: derslerin ağ gelir gelmez gönderilecek.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Saklandı',

@@ -653,6 +653,7 @@ class _Translations$hymns$ja extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => '番号、タイトル、歌詞';
 	@override String get openNumber => '番号で開く';
+	@override String get backToTop => 'トップへ戻る';
 	@override late final _Translations$hymns$tabs$ja tabs = _Translations$hymns$tabs$ja._(_root);
 	@override String get chooseBook => '賛美歌集を選ぶ';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
@@ -4081,6 +4082,8 @@ class _Translations$bible$studyHome$ja extends Translations$bible$studyHome$fr {
 	@override String get searchText => '箇所や言葉で';
 	@override String get concordance => 'コンコーダンス';
 	@override String get concordanceText => '聖書全体で言葉を探す';
+	@override String get dictionary => '辞典';
+	@override String get dictionaryText => '聖書の人物・地名・ことば';
 	@override String get meditation => '黙想';
 	@override String get meditationText => '今日の御言葉を黙想する';
 	@override String get versions => '訳';
@@ -6766,6 +6769,7 @@ extension on TranslationsJa {
 			'admin.empty' => '管理者はまだいません。',
 			'hymns.searchHint' => '番号、タイトル、歌詞',
 			'hymns.openNumber' => '番号で開く',
+			'hymns.backToTop' => 'トップへ戻る',
 			'hymns.tabs.all' => 'すべて',
 			'hymns.tabs.favorites' => 'お気に入り',
 			'hymns.tabs.recent' => '最近',
@@ -7144,9 +7148,9 @@ extension on TranslationsJa {
 			'premium.yearText' => 'あなたの1年の物語。忠実さ、祈りの時間、ハイライトを、残して分かち合えます。',
 			'premium.freeForAll' => '聖書、祈り、リトリート、報告、賛美歌は、これからもみんな無料です。',
 			'premium.includes' => 'Premiumの内容',
-			'premium.end.channel' => 'Premiumの終了',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premiumの終了',
 			'premium.end.weekTitle' => 'まもなくPremiumが終了します',
 			'premium.end.weekBody' => ({required Object date}) => '${date}まで、あと7日です。1年の振り返りとウィジェットを使い続けるには延長してね。',
 			'premium.end.dayTitle' => 'Premiumは明日終了します',
@@ -7658,9 +7662,9 @@ extension on TranslationsJa {
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version}をスマホから削除しますか?',
 			'bible.removeDownloadText' => 'すでに読んだ章は、オフラインでも読めます。',
 			'bible.offline' => 'この章はまだスマホにありません。オンラインに戻るか、この聖書をダウンロードしてネットワークなしで読んでね。',
-			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
 			'bible.marks' => '私の御言葉',
 			'bible.favorites' => '保存した節',
 			'bible.highlights' => 'ハイライト',
@@ -7824,6 +7828,8 @@ extension on TranslationsJa {
 			'bible.studyHome.searchText' => '箇所や言葉で',
 			'bible.studyHome.concordance' => 'コンコーダンス',
 			'bible.studyHome.concordanceText' => '聖書全体で言葉を探す',
+			'bible.studyHome.dictionary' => '辞典',
+			'bible.studyHome.dictionaryText' => '聖書の人物・地名・ことば',
 			'bible.studyHome.meditation' => '黙想',
 			'bible.studyHome.meditationText' => '今日の御言葉を黙想する',
 			'bible.studyHome.versions' => '訳',
@@ -8170,11 +8176,11 @@ extension on TranslationsJa {
 			'biblePlan.orders.canonical' => '書の順に',
 			'biblePlan.orders.parallel' => '毎日 旧約+新約',
 			'biblePlan.reminder' => '毎日のリマインダー',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.reminderAt' => 'リマインダーの時刻',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}日で${chapters}章、1日あたり約${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}章', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days}で',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '1日あたり約${perDay}',
 			'biblePlan.customDays' => '日数',
@@ -8684,11 +8690,11 @@ extension on TranslationsJa {
 			'finances.plan.title' => '今月のわたしの計画',
 			'finances.plan.noIncome' => '収入を記録しよう。計画が自動で埋まります。',
 			'finances.plan.fixed' => '固定',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.toGive' => ({required Object amount}) => 'ささげる額: ${amount}',
 			'finances.plan.given' => 'ささげた',
 			'finances.plan.carried' => ({required Object amount}) => 'うち ${amount} は繰り越し',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => '取り分ける額: ${amount}',
 			'finances.plan.saved' => '取り分けた',
 			'finances.plan.choosePercent' => '割合を選ぶ',
@@ -9198,11 +9204,11 @@ extension on TranslationsJa {
 			'games.letters' => 'ABCD',
 			'games.orderHint' => '正しい順にタップしてね。場所をタップすると空になります。',
 			'games.matchHint' => '左の項目をタップして、対応する右の項目をタップしてね。',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineTitle' => 'オフラインで遊ぶ',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'このコースの${n}つのレッスンをダウンロード', ), 
 			'games.offlineKept' => 'コースをスマホに保存済み',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'ダウンロード中…',
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => 'スマホから削除',

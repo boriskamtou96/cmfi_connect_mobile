@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Numero, nimi tai sanat",
     "openNumber": "Siirry numeroon",
+    "backToTop": "Takaisin ylös",
     "tabs": {
       "all": "Kaikki",
       "favorites": "Suosikit",
@@ -2151,6 +2152,8 @@
       "searchText": "Kohta tai sanoja",
       "concordance": "Konkordanssi",
       "concordanceText": "Sana koko Raamatussa",
+      "dictionary": "Sanakirja",
+      "dictionaryText": "Raamatun henkilöt, paikat ja sanat",
       "meditation": "Mietiskely",
       "meditationText": "Päivän jae, mietiskelty",
       "versions": "Käännökset",

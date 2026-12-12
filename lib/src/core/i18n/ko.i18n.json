@@ -790,6 +790,7 @@
   "hymns": {
     "searchHint": "번호, 제목 또는 가사",
     "openNumber": "번호로 이동",
+    "backToTop": "맨 위로",
     "tabs": {
       "all": "전체",
       "favorites": "즐겨찾기",
@@ -2090,6 +2091,8 @@
       "searchText": "구절 또는 단어",
       "concordance": "성구 사전",
       "concordanceText": "성경 전체에서 찾는 단어",
+      "dictionary": "사전",
+      "dictionaryText": "성경의 인물, 장소, 낱말",
       "meditation": "묵상",
       "meditationText": "오늘의 말씀 묵상",
       "versions": "번역본",

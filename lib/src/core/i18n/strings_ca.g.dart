@@ -663,6 +663,7 @@ class _Translations$hymns$ca extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Número, títol o paraules';
 	@override String get openNumber => 'Ves a un número';
+	@override String get backToTop => 'Torna a dalt';
 	@override late final _Translations$hymns$tabs$ca tabs = _Translations$hymns$tabs$ca._(_root);
 	@override String get chooseBook => 'Tria el cançoner';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
@@ -4223,6 +4224,8 @@ class _Translations$bible$studyHome$ca extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Un passatge o paraules';
 	@override String get concordance => 'Concordança';
 	@override String get concordanceText => 'Una paraula en tota la Bíblia';
+	@override String get dictionary => 'Diccionari';
+	@override String get dictionaryText => 'Persones, llocs i paraules de la Bíblia';
 	@override String get meditation => 'Meditació';
 	@override String get meditationText => 'El vers d\'avui, meditat';
 	@override String get versions => 'Versions';
@@ -5039,7 +5042,7 @@ class _Translations$invite$screen$ca extends Translations$invite$screen$fr {
 	@override String get discipleText => 'El teu futur deixeble es registra amb aquest enllaç: t\'envia una sol·licitud de mentor de discipulat, que acceptes amb un toc. Després de la seva primera setmana, un mes de Premium per a cadascun de vosaltres.';
 	@override String get toDisciple => 'Acompanyes algú? Envia el teu enllaç de mentor de discipulat';
 	@override String get shareButton => 'Comparteix el meu enllaç';
-	@override String share({required Object link}) => 'Et convido a CMFI Connect, l\'app de la comunitat per anotar cada dia el teu camí amb Déu. Registra\'t amb el meu enllaç: ${link}';
+	@override String share({required Object link}) => 'Et convido a CMFI Connect, l\'app de la CMFI per créixer amb Déu cada dia: la Bíblia per llegir, escoltar i estudiar, himnes, pregària i recessos, ensenyaments, jocs bíblics, esdeveniments, i fins i tot el teu informe diari i les teves finances. Registra\'t amb el meu enllaç: ${link}';
 	@override String discipleShare({required Object link}) => 'Et convido a CMFI Connect per acompanyar-te en el teu camí amb Déu. Registra\'t amb aquest enllaç i tria\'m com a mentor de discipulat: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
 		one: '${n} persona convidada',
@@ -6931,6 +6934,7 @@ extension on TranslationsCa {
 			'admin.empty' => 'Encara no hi ha cap administrador.',
 			'hymns.searchHint' => 'Número, títol o paraules',
 			'hymns.openNumber' => 'Ves a un número',
+			'hymns.backToTop' => 'Torna a dalt',
 			'hymns.tabs.all' => 'Tots',
 			'hymns.tabs.favorites' => 'Preferits',
 			'hymns.tabs.recent' => 'Recents',
@@ -7309,9 +7313,9 @@ extension on TranslationsCa {
 			'premium.yearText' => 'La història del teu any: la teva fidelitat, el teu temps d\'oració, els teus moments destacats, per guardar i compartir.',
 			'premium.freeForAll' => 'La Bíblia, l\'oració, els retirs, l\'informe i els cants continuen sent gratuïts per a tothom.',
 			'premium.includes' => 'Amb Premium',
-			'premium.end.channel' => 'Final de Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Final de Premium',
 			'premium.end.weekTitle' => 'El teu Premium s\'acaba aviat',
 			'premium.end.weekBody' => ({required Object date}) => 'Queden 7 dies, fins al ${date}. Allarga\'l per conservar el teu any i el teu widget.',
 			'premium.end.dayTitle' => 'El teu Premium s\'acaba demà',
@@ -7823,9 +7827,9 @@ extension on TranslationsCa {
 			'bible.removeDownload' => 'Treu del telèfon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Vols treure ${version} del teu telèfon?',
 			'bible.removeDownloadText' => 'Els capítols que ja has llegit continuaran disponibles sense connexió.',
-			'bible.offline' => 'Aquest capítol encara no és al teu telèfon. Torna a connectar-te o descarrega aquesta Bíblia per llegir-la sense xarxa.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Aquest capítol encara no és al teu telèfon. Torna a connectar-te o descarrega aquesta Bíblia per llegir-la sense xarxa.',
 			'bible.notInVersion' => 'Aquest passatge no és en aquesta versió.',
 			'bible.marks' => 'Els meus versos',
 			'bible.favorites' => 'Desats',
@@ -7991,6 +7995,8 @@ extension on TranslationsCa {
 			'bible.studyHome.searchText' => 'Un passatge o paraules',
 			'bible.studyHome.concordance' => 'Concordança',
 			'bible.studyHome.concordanceText' => 'Una paraula en tota la Bíblia',
+			'bible.studyHome.dictionary' => 'Diccionari',
+			'bible.studyHome.dictionaryText' => 'Persones, llocs i paraules de la Bíblia',
 			'bible.studyHome.meditation' => 'Meditació',
 			'bible.studyHome.meditationText' => 'El vers d\'avui, meditat',
 			'bible.studyHome.versions' => 'Versions',
@@ -8335,11 +8341,11 @@ extension on TranslationsCa {
 			'biblePlan.newTestament' => 'Nou Testament',
 			'biblePlan.order' => 'Ordre',
 			'biblePlan.orders.canonical' => 'Llibre per llibre',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AT + NT cada dia',
 			'biblePlan.reminder' => 'Recordatori diari',
 			'biblePlan.reminderAt' => 'Hora del recordatori',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítols en ${days} dies, uns ${perDay} al dia',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} capítol', other: '${n} capítols', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
@@ -8849,11 +8855,11 @@ extension on TranslationsCa {
 			'finances.categories.leisure' => 'Sortides i lleure',
 			'finances.categories.other' => 'Altres',
 			'finances.plan.title' => 'El meu pla del mes',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Anota els teus ingressos: el pla s\'omple sol.',
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'A donar: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Donat',
 			'finances.plan.carried' => ({required Object amount}) => 'dels quals ${amount} traspassats',
 			'finances.plan.toSave' => ({required Object amount}) => 'A apartar: ${amount}',
@@ -9224,7 +9230,7 @@ extension on TranslationsCa {
 			'invite.screen.discipleText' => 'El teu futur deixeble es registra amb aquest enllaç: t\'envia una sol·licitud de mentor de discipulat, que acceptes amb un toc. Després de la seva primera setmana, un mes de Premium per a cadascun de vosaltres.',
 			'invite.screen.toDisciple' => 'Acompanyes algú? Envia el teu enllaç de mentor de discipulat',
 			'invite.screen.shareButton' => 'Comparteix el meu enllaç',
-			'invite.screen.share' => ({required Object link}) => 'Et convido a CMFI Connect, l\'app de la comunitat per anotar cada dia el teu camí amb Déu. Registra\'t amb el meu enllaç: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Et convido a CMFI Connect, l\'app de la CMFI per créixer amb Déu cada dia: la Bíblia per llegir, escoltar i estudiar, himnes, pregària i recessos, ensenyaments, jocs bíblics, esdeveniments, i fins i tot el teu informe diari i les teves finances. Registra\'t amb el meu enllaç: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Et convido a CMFI Connect per acompanyar-te en el teu camí amb Déu. Registra\'t amb aquest enllaç i tria\'m com a mentor de discipulat: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} persona convidada', other: '${n} persones convidades', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} ha fet la seva primera setmana', other: '${n} han fet la seva primera setmana', ), 
@@ -9363,11 +9369,11 @@ extension on TranslationsCa {
 			'games.offlineTitle' => 'Juga sense connexió',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Descarrega la lliçó d\'aquest curs', other: 'Descarrega les ${n} lliçons d\'aquest curs', ), 
 			'games.offlineKept' => 'Curs guardat al teu telèfon',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineLoading' => 'Descarregant…',
 			'games.offlineUpdate' => 'Actualitza',
 			'games.offlineRemove' => 'Treu del telèfon',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'Curs guardat: pots jugar sense xarxa.',
 			'games.offlineBanner' => 'Sense connexió: les teves lliçons s\'enviaran tan bon punt torni la xarxa.',
 			'games.flightShort' => 'Bonus',

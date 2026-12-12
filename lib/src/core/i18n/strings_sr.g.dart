@@ -673,6 +673,7 @@ class _Translations$hymns$sr extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Број, наслов или речи';
 	@override String get openNumber => 'Иди на број';
+	@override String get backToTop => 'Назад на врх';
 	@override late final _Translations$hymns$tabs$sr tabs = _Translations$hymns$tabs$sr._(_root);
 	@override String get chooseBook => 'Изабери песмарицу';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
@@ -4363,6 +4364,8 @@ class _Translations$bible$studyHome$sr extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Одломак или речи';
 	@override String get concordance => 'Конкорданција';
 	@override String get concordanceText => 'Реч у целој Библији';
+	@override String get dictionary => 'Речник';
+	@override String get dictionaryText => 'Личности, места и речи Библије';
 	@override String get meditation => 'Медитација';
 	@override String get meditationText => 'Данашњи стих, размишљан';
 	@override String get versions => 'Преводи';
@@ -5199,7 +5202,7 @@ class _Translations$invite$screen$sr extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Твој будући ученик се региструје преко овог линка: шаље ти захтев за духовног ментора, који прихваташ једним додиром. После његове прве недеље, месец Premium-а за сваког од вас.';
 	@override String get toDisciple => 'Пратиш некога? Пошаљи свој линк духовног ментора';
 	@override String get shareButton => 'Подели мој линк';
-	@override String share({required Object link}) => 'Позивам те на CMFI Connect, апликацију заједнице у којој сваког дана бележиш свој ход са Богом. Региструј се преко мог линка: ${link}';
+	@override String share({required Object link}) => 'Позивам те у CMFI Connect, апликацију CMFI да сваког дана растеш с Богом: Библија за читање, слушање и проучавање, песме, молитва и повлачења, учења, библијске игре, догађаји, па чак и твој дневни извештај и твоје финансије. Региструј се преко мог линка: ${link}';
 	@override String discipleShare({required Object link}) => 'Позивам те на CMFI Connect да бих те пратио у ходу са Богом. Региструј се преко овог линка и изабери мене за свог духовног ментора: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
 		one: '${n} позвана особа',
@@ -7100,6 +7103,7 @@ extension on TranslationsSr {
 			'admin.empty' => 'Још нема администратора.',
 			'hymns.searchHint' => 'Број, наслов или речи',
 			'hymns.openNumber' => 'Иди на број',
+			'hymns.backToTop' => 'Назад на врх',
 			'hymns.tabs.all' => 'Све',
 			'hymns.tabs.favorites' => 'Омиљене',
 			'hymns.tabs.recent' => 'Недавне',
@@ -7478,9 +7482,9 @@ extension on TranslationsSr {
 			'premium.yearText' => 'Прича твоје године: твоја верност, твоје време у молитви, твоји најлепши тренуци, да их сачуваш и поделиш.',
 			'premium.freeForAll' => 'Библија, молитва, ретрити, извештај и песме остају бесплатни за све.',
 			'premium.includes' => 'Уз Premium',
-			'premium.end.channel' => 'Крај Premium-а',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Крај Premium-а',
 			'premium.end.weekTitle' => 'Твој Premium ускоро истиче',
 			'premium.end.weekBody' => ({required Object date}) => 'Остало је 7 дана, до ${date}. Продужи га да задржиш своју годину и свој виџет.',
 			'premium.end.dayTitle' => 'Твој Premium истиче сутра',
@@ -7992,9 +7996,9 @@ extension on TranslationsSr {
 			'bible.removeDownload' => 'Уклони са телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Уклонити ${version} са телефона?',
 			'bible.removeDownloadText' => 'Поглавља која си већ прочитао/ла остају доступна без интернета.',
-			'bible.offline' => 'Ово поглавље још није на твом телефону. Поново се повежи или преузми ову Библију да је читаш без мреже.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Ово поглавље још није на твом телефону. Поново се повежи или преузми ову Библију да је читаш без мреже.',
 			'bible.notInVersion' => 'Овај одломак није у овом преводу.',
 			'bible.marks' => 'Моји стихови',
 			'bible.favorites' => 'Сачувано',
@@ -8160,6 +8164,8 @@ extension on TranslationsSr {
 			'bible.studyHome.searchText' => 'Одломак или речи',
 			'bible.studyHome.concordance' => 'Конкорданција',
 			'bible.studyHome.concordanceText' => 'Реч у целој Библији',
+			'bible.studyHome.dictionary' => 'Речник',
+			'bible.studyHome.dictionaryText' => 'Личности, места и речи Библије',
 			'bible.studyHome.meditation' => 'Медитација',
 			'bible.studyHome.meditationText' => 'Данашњи стих, размишљан',
 			'bible.studyHome.versions' => 'Преводи',
@@ -8504,11 +8510,11 @@ extension on TranslationsSr {
 			'biblePlan.newTestament' => 'Нови завет',
 			'biblePlan.order' => 'Редослед',
 			'biblePlan.orders.canonical' => 'Књига по књига',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'СЗ + НЗ сваког дана',
 			'biblePlan.reminder' => 'Дневни подсетник',
 			'biblePlan.reminderAt' => 'Време подсетника',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} поглавља за ${days} дана, око ${perDay} дневно',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} поглавље', few: '${n} поглавља', other: '${n} поглавља', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'за ${days}',
@@ -9018,11 +9024,11 @@ extension on TranslationsSr {
 			'finances.categories.leisure' => 'Изласци и разонода',
 			'finances.categories.other' => 'Остало',
 			'finances.plan.title' => 'Мој план за месец',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Забележи своје приходе: твој план се попуњава сам.',
 			'finances.plan.fixed' => 'фиксно',
 			'finances.plan.toGive' => ({required Object amount}) => 'За давање: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Дато',
 			'finances.plan.carried' => ({required Object amount}) => 'од тога ${amount} пренето',
 			'finances.plan.toSave' => ({required Object amount}) => 'За одвајање: ${amount}',
@@ -9394,7 +9400,7 @@ extension on TranslationsSr {
 			'invite.screen.discipleText' => 'Твој будући ученик се региструје преко овог линка: шаље ти захтев за духовног ментора, који прихваташ једним додиром. После његове прве недеље, месец Premium-а за сваког од вас.',
 			'invite.screen.toDisciple' => 'Пратиш некога? Пошаљи свој линк духовног ментора',
 			'invite.screen.shareButton' => 'Подели мој линк',
-			'invite.screen.share' => ({required Object link}) => 'Позивам те на CMFI Connect, апликацију заједнице у којој сваког дана бележиш свој ход са Богом. Региструј се преко мог линка: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Позивам те у CMFI Connect, апликацију CMFI да сваког дана растеш с Богом: Библија за читање, слушање и проучавање, песме, молитва и повлачења, учења, библијске игре, догађаји, па чак и твој дневни извештај и твоје финансије. Региструј се преко мог линка: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Позивам те на CMFI Connect да бих те пратио у ходу са Богом. Региструј се преко овог линка и изабери мене за свог духовног ментора: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} позвана особа', few: '${n} позване особе', other: '${n} позваних особа', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} је прошао прву недељу', few: '${n} су прошла прву недељу', other: '${n} је прошло прву недељу', ), 
@@ -9532,11 +9538,11 @@ extension on TranslationsSr {
 			'games.matchHint' => 'Додирни ставку лево, па ону која јој одговара десно.',
 			'games.offlineTitle' => 'Играј без интернета',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Преузми лекцију овог курса', few: 'Преузми ${n} лекције овог курса', other: 'Преузми ${n} лекција овог курса', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineKept' => 'Курс је сачуван на твом телефону',
 			'games.offlineLoading' => 'Преузимање…',
 			'games.offlineUpdate' => 'Ажурирај',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineRemove' => 'Уклони са телефона',
 			'games.offlineDone' => 'Курс је сачуван: можеш играти без мреже.',
 			'games.offlineBanner' => 'Без мреже: твоје лекције биће послате чим се мрежа врати.',

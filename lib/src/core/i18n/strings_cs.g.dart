@@ -673,6 +673,7 @@ class _Translations$hymns$cs extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Číslo, název nebo slova';
 	@override String get openNumber => 'Přejít na číslo';
+	@override String get backToTop => 'Zpět nahoru';
 	@override late final _Translations$hymns$tabs$cs tabs = _Translations$hymns$tabs$cs._(_root);
 	@override String get chooseBook => 'Vyber zpěvník';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
@@ -4363,6 +4364,8 @@ class _Translations$bible$studyHome$cs extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Místo nebo slova';
 	@override String get concordance => 'Konkordance';
 	@override String get concordanceText => 'Slovo napříč celou Biblí';
+	@override String get dictionary => 'Slovník';
+	@override String get dictionaryText => 'Osoby, místa a slova Bible';
 	@override String get meditation => 'Rozjímání';
 	@override String get meditationText => 'Dnešní verš, rozjímaný';
 	@override String get versions => 'Překlady';
@@ -5198,7 +5201,7 @@ class _Translations$invite$screen$cs extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Tvůj budoucí učedník se zaregistruje přes tento odkaz: pošle ti žádost, abys byl jeho mentorem, a ty ji přijmeš jedním klepnutím. Po jeho prvním týdnu měsíc Premium pro každého z vás.';
 	@override String get toDisciple => 'Doprovázíš někoho? Pošli svůj odkaz mentora';
 	@override String get shareButton => 'Sdílet můj odkaz';
-	@override String share({required Object link}) => 'Zvu tě do CMFI Connect, aplikace společenství, kde si každý den zapisuješ svou cestu s Bohem. Zaregistruj se přes můj odkaz: ${link}';
+	@override String share({required Object link}) => 'Zvu tě do CMFI Connect, aplikace CMFI, abys každý den rostl s Bohem: Bible ke čtení, poslechu i studiu, písně, modlitba a ztišení, vyučování, biblické hry, akce, a dokonce i tvůj denní záznam a tvoje finance. Zaregistruj se přes můj odkaz: ${link}';
 	@override String discipleShare({required Object link}) => 'Zvu tě do CMFI Connect, abych tě mohl doprovázet na tvé cestě s Bohem. Zaregistruj se přes tento odkaz a vyber si mě jako svého mentora: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
 		one: '${n} pozvaná osoba',
@@ -7099,6 +7102,7 @@ extension on TranslationsCs {
 			'admin.empty' => 'Zatím žádný admin.',
 			'hymns.searchHint' => 'Číslo, název nebo slova',
 			'hymns.openNumber' => 'Přejít na číslo',
+			'hymns.backToTop' => 'Zpět nahoru',
 			'hymns.tabs.all' => 'Všechny',
 			'hymns.tabs.favorites' => 'Oblíbené',
 			'hymns.tabs.recent' => 'Nedávné',
@@ -7477,9 +7481,9 @@ extension on TranslationsCs {
 			'premium.yearText' => 'Příběh tvého roku: tvá věrnost, tvůj čas modlitby, tvé nejlepší okamžiky, které si uchováš a podělíš se o ně.',
 			'premium.freeForAll' => 'Bible, modlitba, chvíle modlitby, hlášení a písně zůstávají zdarma pro všechny.',
 			'premium.includes' => 'S Premium',
-			'premium.end.channel' => 'Konec Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Konec Premium',
 			'premium.end.weekTitle' => 'Tvé Premium brzy skončí',
 			'premium.end.weekBody' => ({required Object date}) => 'Zbývá 7 dní, do ${date}. Prodluž ho, abys zachoval svůj rok a widget.',
 			'premium.end.dayTitle' => 'Tvé Premium zítra končí',
@@ -7991,9 +7995,9 @@ extension on TranslationsCs {
 			'bible.removeDownload' => 'Odebrat z telefonu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Odebrat ${version} z telefonu?',
 			'bible.removeDownloadText' => 'Kapitoly, které jsi už četl, zůstanou k dispozici offline.',
-			'bible.offline' => 'Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.',
 			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
 			'bible.marks' => 'Mé verše',
 			'bible.favorites' => 'Uložené',
@@ -8159,6 +8163,8 @@ extension on TranslationsCs {
 			'bible.studyHome.searchText' => 'Místo nebo slova',
 			'bible.studyHome.concordance' => 'Konkordance',
 			'bible.studyHome.concordanceText' => 'Slovo napříč celou Biblí',
+			'bible.studyHome.dictionary' => 'Slovník',
+			'bible.studyHome.dictionaryText' => 'Osoby, místa a slova Bible',
 			'bible.studyHome.meditation' => 'Rozjímání',
 			'bible.studyHome.meditationText' => 'Dnešní verš, rozjímaný',
 			'bible.studyHome.versions' => 'Překlady',
@@ -8503,11 +8509,11 @@ extension on TranslationsCs {
 			'biblePlan.newTestament' => 'Nový zákon',
 			'biblePlan.order' => 'Pořadí',
 			'biblePlan.orders.canonical' => 'Kniha po knize',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'SZ + NZ každý den',
 			'biblePlan.reminder' => 'Denní připomínka',
 			'biblePlan.reminderAt' => 'Čas připomínky',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitol za ${days} dní, asi ${perDay} denně',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kapitola', few: '${n} kapitoly', other: '${n} kapitol', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'za ${days}',
@@ -9017,11 +9023,11 @@ extension on TranslationsCs {
 			'finances.categories.leisure' => 'Výlety a volný čas',
 			'finances.categories.other' => 'Ostatní',
 			'finances.plan.title' => 'Můj plán na měsíc',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Zapiš své příjmy: plán se vyplní sám.',
 			'finances.plan.fixed' => 'pevná',
 			'finances.plan.toGive' => ({required Object amount}) => 'K dání: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Dáno',
 			'finances.plan.carried' => ({required Object amount}) => 'z toho ${amount} převedeno',
 			'finances.plan.toSave' => ({required Object amount}) => 'K odložení: ${amount}',
@@ -9392,7 +9398,7 @@ extension on TranslationsCs {
 			'invite.screen.discipleText' => 'Tvůj budoucí učedník se zaregistruje přes tento odkaz: pošle ti žádost, abys byl jeho mentorem, a ty ji přijmeš jedním klepnutím. Po jeho prvním týdnu měsíc Premium pro každého z vás.',
 			'invite.screen.toDisciple' => 'Doprovázíš někoho? Pošli svůj odkaz mentora',
 			'invite.screen.shareButton' => 'Sdílet můj odkaz',
-			'invite.screen.share' => ({required Object link}) => 'Zvu tě do CMFI Connect, aplikace společenství, kde si každý den zapisuješ svou cestu s Bohem. Zaregistruj se přes můj odkaz: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Zvu tě do CMFI Connect, aplikace CMFI, abys každý den rostl s Bohem: Bible ke čtení, poslechu i studiu, písně, modlitba a ztišení, vyučování, biblické hry, akce, a dokonce i tvůj denní záznam a tvoje finance. Zaregistruj se přes můj odkaz: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Zvu tě do CMFI Connect, abych tě mohl doprovázet na tvé cestě s Bohem. Zaregistruj se přes tento odkaz a vyber si mě jako svého mentora: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} pozvaná osoba', few: '${n} pozvané osoby', other: '${n} pozvaných osob', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} má za sebou první týden', few: '${n} mají za sebou první týden', other: '${n} má za sebou první týden', ), 
@@ -9531,11 +9537,11 @@ extension on TranslationsCs {
 			'games.offlineTitle' => 'Hrát offline',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Stáhnout lekci tohoto kurzu', few: 'Stáhnout ${n} lekce tohoto kurzu', other: 'Stáhnout ${n} lekcí tohoto kurzu', ), 
 			'games.offlineKept' => 'Kurz uložen v tvém telefonu',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineLoading' => 'Stahování…',
 			'games.offlineUpdate' => 'Aktualizovat',
 			'games.offlineRemove' => 'Odebrat z telefonu',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'Kurz uložen: můžeš hrát bez připojení.',
 			'games.offlineBanner' => 'Offline: tvé lekce se odešlou, jakmile se vrátí připojení.',
 			'games.flightShort' => 'Bonus',

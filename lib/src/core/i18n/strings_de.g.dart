@@ -663,6 +663,7 @@ class _Translations$hymns$de extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Nummer, Titel oder Text';
 	@override String get openNumber => 'Zu Nummer springen';
+	@override String get backToTop => 'Nach oben';
 	@override late final _Translations$hymns$tabs$de tabs = _Translations$hymns$tabs$de._(_root);
 	@override String get chooseBook => 'Liederbuch wählen';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
@@ -4222,6 +4223,8 @@ class _Translations$bible$studyHome$de extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Eine Stelle oder Wörter';
 	@override String get concordance => 'Konkordanz';
 	@override String get concordanceText => 'Ein Wort in der ganzen Bibel';
+	@override String get dictionary => 'Wörterbuch';
+	@override String get dictionaryText => 'Personen, Orte und Begriffe der Bibel';
 	@override String get meditation => 'Meditation';
 	@override String get meditationText => 'Der Vers des Tages, meditiert';
 	@override String get versions => 'Übersetzungen';
@@ -5030,7 +5033,7 @@ class _Translations$invite$screen$de extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Dein künftiger Jünger meldet sich mit diesem Link an: Er schickt dir eine Anfrage als Jüngermacher, die du mit einem Tippen annimmst. Nach seiner ersten Woche bekommt jeder einen Monat Premium.';
 	@override String get toDisciple => 'Begleitest du jemanden? Schick deinen Jüngermacher-Link';
 	@override String get shareButton => 'Meinen Link teilen';
-	@override String share({required Object link}) => 'Ich lade dich zu CMFI Connect ein, der App der Gemeinschaft, um jeden Tag deinen Weg mit Gott festzuhalten. Melde dich mit meinem Link an: ${link}';
+	@override String share({required Object link}) => 'Ich lade dich zu CMFI Connect ein, der App der CMFI, um jeden Tag mit Gott zu wachsen: die Bibel zum Lesen, Hören und Studieren, Lieder, Gebet und Gebetszeiten, Predigten, Bibelspiele, Veranstaltungen und sogar dein Tagesbericht und deine Finanzen. Melde dich mit meinem Link an: ${link}';
 	@override String discipleShare({required Object link}) => 'Ich lade dich zu CMFI Connect ein, um dich auf deinem Weg mit Gott zu begleiten. Melde dich mit diesem Link an und wähle mich als Jüngermacher: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: '${n} Person eingeladen',
@@ -6922,6 +6925,7 @@ extension on TranslationsDe {
 			'admin.empty' => 'Noch keine Admins.',
 			'hymns.searchHint' => 'Nummer, Titel oder Text',
 			'hymns.openNumber' => 'Zu Nummer springen',
+			'hymns.backToTop' => 'Nach oben',
 			'hymns.tabs.all' => 'Alle',
 			'hymns.tabs.favorites' => 'Favoriten',
 			'hymns.tabs.recent' => 'Zuletzt',
@@ -7300,9 +7304,9 @@ extension on TranslationsDe {
 			'premium.yearText' => 'Die Geschichte deines Jahres: deine Treue, deine Gebetszeit, deine Höhepunkte – zum Behalten und Teilen.',
 			'premium.freeForAll' => 'Die Bibel, das Gebet, die Rückzüge, der Bericht und die Lieder bleiben für alle kostenlos.',
 			'premium.includes' => 'Mit Premium',
-			'premium.end.channel' => 'Ende von Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Ende von Premium',
 			'premium.end.weekTitle' => 'Dein Premium endet bald',
 			'premium.end.weekBody' => ({required Object date}) => 'Noch 7 Tage, bis zum ${date}. Verlängere es, um dein Jahr und dein Widget zu behalten.',
 			'premium.end.dayTitle' => 'Dein Premium endet morgen',
@@ -7814,9 +7818,9 @@ extension on TranslationsDe {
 			'bible.removeDownload' => 'Vom Handy entfernen',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} vom Handy entfernen?',
 			'bible.removeDownloadText' => 'Die Kapitel, die du schon gelesen hast, bleiben ohne Netz verfügbar.',
-			'bible.offline' => 'Dieses Kapitel ist noch nicht auf deinem Handy. Geh wieder online oder lade diese Bibel herunter, um sie ohne Netz zu lesen.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Dieses Kapitel ist noch nicht auf deinem Handy. Geh wieder online oder lade diese Bibel herunter, um sie ohne Netz zu lesen.',
 			'bible.notInVersion' => 'Diese Stelle gibt es in dieser Übersetzung nicht.',
 			'bible.marks' => 'Meine Verse',
 			'bible.favorites' => 'Gemerkt',
@@ -7982,6 +7986,8 @@ extension on TranslationsDe {
 			'bible.studyHome.searchText' => 'Eine Stelle oder Wörter',
 			'bible.studyHome.concordance' => 'Konkordanz',
 			'bible.studyHome.concordanceText' => 'Ein Wort in der ganzen Bibel',
+			'bible.studyHome.dictionary' => 'Wörterbuch',
+			'bible.studyHome.dictionaryText' => 'Personen, Orte und Begriffe der Bibel',
 			'bible.studyHome.meditation' => 'Meditation',
 			'bible.studyHome.meditationText' => 'Der Vers des Tages, meditiert',
 			'bible.studyHome.versions' => 'Übersetzungen',
@@ -8326,11 +8332,11 @@ extension on TranslationsDe {
 			'biblePlan.newTestament' => 'Neues Testament',
 			'biblePlan.order' => 'Reihenfolge',
 			'biblePlan.orders.canonical' => 'Buch für Buch',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AT + NT jeden Tag',
 			'biblePlan.reminder' => 'Tägliche Erinnerung',
 			'biblePlan.reminderAt' => 'Uhrzeit der Erinnerung',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} Kapitel in ${days} Tagen, etwa ${perDay} pro Tag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Kapitel', other: '${n} Kapitel', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'über ${days}',
@@ -8840,11 +8846,11 @@ extension on TranslationsDe {
 			'finances.categories.leisure' => 'Ausgehen und Freizeit',
 			'finances.categories.other' => 'Sonstiges',
 			'finances.plan.title' => 'Mein Plan für den Monat',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Trag dein Einkommen ein: Dein Plan füllt sich von selbst.',
 			'finances.plan.fixed' => 'fest',
 			'finances.plan.toGive' => ({required Object amount}) => 'Zu geben: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Gegeben',
 			'finances.plan.carried' => ({required Object amount}) => 'davon ${amount} übertragen',
 			'finances.plan.toSave' => ({required Object amount}) => 'Zurückzulegen: ${amount}',
@@ -9207,7 +9213,7 @@ extension on TranslationsDe {
 			'invite.screen.discipleText' => 'Dein künftiger Jünger meldet sich mit diesem Link an: Er schickt dir eine Anfrage als Jüngermacher, die du mit einem Tippen annimmst. Nach seiner ersten Woche bekommt jeder einen Monat Premium.',
 			'invite.screen.toDisciple' => 'Begleitest du jemanden? Schick deinen Jüngermacher-Link',
 			'invite.screen.shareButton' => 'Meinen Link teilen',
-			'invite.screen.share' => ({required Object link}) => 'Ich lade dich zu CMFI Connect ein, der App der Gemeinschaft, um jeden Tag deinen Weg mit Gott festzuhalten. Melde dich mit meinem Link an: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Ich lade dich zu CMFI Connect ein, der App der CMFI, um jeden Tag mit Gott zu wachsen: die Bibel zum Lesen, Hören und Studieren, Lieder, Gebet und Gebetszeiten, Predigten, Bibelspiele, Veranstaltungen und sogar dein Tagesbericht und deine Finanzen. Melde dich mit meinem Link an: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Ich lade dich zu CMFI Connect ein, um dich auf deinem Weg mit Gott zu begleiten. Melde dich mit diesem Link an und wähle mich als Jüngermacher: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Person eingeladen', other: '${n} Personen eingeladen', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} hat die erste Woche geschafft', other: '${n} haben die erste Woche geschafft', ), 
@@ -9354,11 +9360,11 @@ extension on TranslationsDe {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Gespeichert',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Lektion', other: '${n} Lektionen', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.flightTitle' => 'Vers im Flug',
 			'games.flightText' => 'Bonus: Fange die Wörter eines Verses der Reihe nach',
 			'games.flightHint' => 'Tippe über oder unter Zoé, um sie fliegen zu lassen, und fange die Wörter der Reihe nach.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightWon' => 'Vers eingeprägt!',
 			'games.flightLost' => 'Zoé hat ihre Herzen verloren',
 			'games.flightLostText' => 'Macht nichts: Der Vers wartet auf dich. Versuch es noch einmal!',

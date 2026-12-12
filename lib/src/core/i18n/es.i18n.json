@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Número, título o letra",
     "openNumber": "Ir a un número",
+    "backToTop": "Volver arriba",
     "tabs": {
       "all": "Todos",
       "favorites": "Favoritos",
@@ -2152,6 +2153,8 @@
       "searchText": "Un pasaje o palabras",
       "concordance": "Concordancia",
       "concordanceText": "Una palabra en toda la Biblia",
+      "dictionary": "Diccionario",
+      "dictionaryText": "Personas, lugares y palabras de la Biblia",
       "meditation": "Meditación",
       "meditationText": "El versículo del día, meditado",
       "versions": "Versiones",
@@ -3826,7 +3829,7 @@
       "discipleText": "Tu futuro discípulo se registra con este enlace: te envía una solicitud de hacedor de discípulos, que aceptas con un toque. Tras su primera semana, un mes de Premium para cada uno.",
       "toDisciple": "¿Acompañas a alguien? Envía tu enlace de hacedor de discípulos",
       "shareButton": "Compartir mi enlace",
-      "share": "Te invito a CMFI Connect, la app de la comunidad para anotar cada día tu camino con Dios. Regístrate con mi enlace: {link}",
+      "share": "Te invito a CMFI Connect, la app de la CMFI para crecer con Dios cada día: la Biblia para leer, escuchar y estudiar, himnos, oración y retiros, enseñanzas, juegos bíblicos, eventos, e incluso tu informe diario y tus finanzas. Regístrate con mi enlace: {link}",
       "discipleShare": "Te invito a CMFI Connect para acompañarte en tu camino con Dios. Regístrate con este enlace y elígeme como hacedor de discípulos: {link}",
       "invited(plural, param=n)": {
         "one": "{n} persona invitada",

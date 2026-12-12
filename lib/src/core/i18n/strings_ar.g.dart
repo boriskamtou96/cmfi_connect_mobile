@@ -702,6 +702,7 @@ class _Translations$hymns$ar extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'الرقم أو العنوان أو الكلمات';
 	@override String get openNumber => 'الانتقال إلى رقم';
+	@override String get backToTop => 'العودة إلى الأعلى';
 	@override late final _Translations$hymns$tabs$ar tabs = _Translations$hymns$tabs$ar._(_root);
 	@override String get chooseBook => 'اختر كتاب الترانيم';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
@@ -4682,6 +4683,8 @@ class _Translations$bible$studyHome$ar extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'مقطع أو كلمات';
 	@override String get concordance => 'فهرس الكلمات';
 	@override String get concordanceText => 'كلمة في الكتاب المقدس كله';
+	@override String get dictionary => 'القاموس';
+	@override String get dictionaryText => 'أشخاص الكتاب المقدس وأماكنه وكلماته';
 	@override String get meditation => 'تأمل';
 	@override String get meditationText => 'آية اليوم، للتأمل';
 	@override String get versions => 'الترجمات';
@@ -5570,7 +5573,7 @@ class _Translations$invite$screen$ar extends Translations$invite$screen$fr {
 	@override String get discipleText => 'يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.';
 	@override String get toDisciple => 'ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ';
 	@override String get shareButton => 'شارك رابطي';
-	@override String share({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: ${link}';
+	@override String share({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق CMFI لتنمو مع الله كل يوم: الكتاب المقدس لتقرأه وتسمعه وتدرسه، والترانيم، والصلاة والخلوات، والتعاليم، وألعاب من الكتاب المقدس، والفعاليات، وحتى تقريرك اليومي وأموالك. سجّل برابطي: ${link}';
 	@override String discipleShare({required Object link}) => 'أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: '${n} من المدعوين',
@@ -7493,6 +7496,7 @@ extension on TranslationsAr {
 			'admin.empty' => 'لا يوجد مشرفون حتى الآن.',
 			'hymns.searchHint' => 'الرقم أو العنوان أو الكلمات',
 			'hymns.openNumber' => 'الانتقال إلى رقم',
+			'hymns.backToTop' => 'العودة إلى الأعلى',
 			'hymns.tabs.all' => 'الكل',
 			'hymns.tabs.favorites' => 'المفضلة',
 			'hymns.tabs.recent' => 'الأخيرة',
@@ -7871,9 +7875,9 @@ extension on TranslationsAr {
 			'premium.yearText' => 'قصة سنتك: أمانتك، وأوقات صلاتك، ولحظاتك المميزة، لتحتفظ بها وتشاركها.',
 			'premium.freeForAll' => 'الكتاب المقدس والصلاة والخلوات والتقرير والترانيم تبقى مجانية للجميع.',
 			'premium.includes' => 'مع Premium',
-			'premium.end.channel' => 'انتهاء Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'انتهاء Premium',
 			'premium.end.weekTitle' => 'ينتهي Premium قريبًا',
 			'premium.end.weekBody' => ({required Object date}) => 'بقيت 7 أيام، حتى ${date}. مدِّده لتحتفظ بسنتك وأداتك.',
 			'premium.end.dayTitle' => 'ينتهي Premium غدًا',
@@ -8385,9 +8389,9 @@ extension on TranslationsAr {
 			'bible.removeDownload' => 'إزالة من الهاتف',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'إزالة ${version} من الهاتف؟',
 			'bible.removeDownloadText' => 'الأصحاحات التي قرأتها تبقى متاحة دون اتصال.',
-			'bible.offline' => 'هذا الأصحاح ليس على هاتفك بعد. أعد الاتصال، أو نزّل هذا الكتاب المقدس لقراءته دون اتصال.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'هذا الأصحاح ليس على هاتفك بعد. أعد الاتصال، أو نزّل هذا الكتاب المقدس لقراءته دون اتصال.',
 			'bible.notInVersion' => 'هذا المقطع غير موجود في هذه الترجمة.',
 			'bible.marks' => 'آياتي',
 			'bible.favorites' => 'المحفوظة',
@@ -8553,6 +8557,8 @@ extension on TranslationsAr {
 			'bible.studyHome.searchText' => 'مقطع أو كلمات',
 			'bible.studyHome.concordance' => 'فهرس الكلمات',
 			'bible.studyHome.concordanceText' => 'كلمة في الكتاب المقدس كله',
+			'bible.studyHome.dictionary' => 'القاموس',
+			'bible.studyHome.dictionaryText' => 'أشخاص الكتاب المقدس وأماكنه وكلماته',
 			'bible.studyHome.meditation' => 'تأمل',
 			'bible.studyHome.meditationText' => 'آية اليوم، للتأمل',
 			'bible.studyHome.versions' => 'الترجمات',
@@ -8897,11 +8903,11 @@ extension on TranslationsAr {
 			'biblePlan.newTestament' => 'العهد الجديد',
 			'biblePlan.order' => 'الترتيب',
 			'biblePlan.orders.canonical' => 'سفرًا بعد سفر',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'العهدان كل يوم',
 			'biblePlan.reminder' => 'تذكير يومي',
 			'biblePlan.reminderAt' => 'وقت التذكير',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} أصحاحًا في ${days} يومًا، نحو ${perDay} في اليوم',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أصحاح', one: 'أصحاح واحد', two: 'أصحاحان', few: '${n} أصحاحات', many: '${n} أصحاحًا', other: '${n} أصحاح', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'في ${days}',
@@ -9411,11 +9417,11 @@ extension on TranslationsAr {
 			'finances.categories.leisure' => 'النزهات والترفيه',
 			'finances.categories.other' => 'أخرى',
 			'finances.plan.title' => 'خطتي لهذا الشهر',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'سجِّل دخلك: خطتك تمتلئ وحدها.',
 			'finances.plan.fixed' => 'ثابت',
 			'finances.plan.toGive' => ({required Object amount}) => 'للعطاء: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'أُعطي',
 			'finances.plan.carried' => ({required Object amount}) => 'منها ${amount} مُرحَّلة',
 			'finances.plan.toSave' => ({required Object amount}) => 'للادخار: ${amount}',
@@ -9782,7 +9788,7 @@ extension on TranslationsAr {
 			'invite.screen.discipleText' => 'يسجّل تلميذك المقبل بهذا الرابط: يرسل إليك طلبًا لتكون صانع التلاميذ له، فتقبله بلمسة. بعد أسبوعه الأول، شهر من Premium لكلٍّ منكما.',
 			'invite.screen.toDisciple' => 'ترافق أحدًا؟ أرسل رابطك كصانع للتلاميذ',
 			'invite.screen.shareButton' => 'شارك رابطي',
-			'invite.screen.share' => ({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق الجماعة لتدوّن كل يوم مسيرتك مع الله. سجّل برابطي: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'أدعوك إلى CMFI Connect، تطبيق CMFI لتنمو مع الله كل يوم: الكتاب المقدس لتقرأه وتسمعه وتدرسه، والترانيم، والصلاة والخلوات، والتعاليم، وألعاب من الكتاب المقدس، والفعاليات، وحتى تقريرك اليومي وأموالك. سجّل برابطي: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'أدعوك إلى CMFI Connect لأرافقك في مسيرتك مع الله. سجّل بهذا الرابط واخترني صانع التلاميذ لك: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} من المدعوين', one: '${n} من المدعوين', two: '${n} من المدعوين', few: '${n} من المدعوين', many: '${n} من المدعوين', other: '${n} من المدعوين', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أتمّوا أسبوعهم الأول', one: '${n} أتمّوا أسبوعهم الأول', two: '${n} أتمّوا أسبوعهم الأول', few: '${n} أتمّوا أسبوعهم الأول', many: '${n} أتمّوا أسبوعهم الأول', other: '${n} أتمّوا أسبوعهم الأول', ), 
@@ -9925,11 +9931,11 @@ extension on TranslationsAr {
 			'games.offlineUpdate' => 'تحديث',
 			'games.offlineRemove' => 'إزالة من الهاتف',
 			'games.offlineDone' => 'تم حفظ المسار: يمكنك اللعب دون اتصال.',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineBanner' => 'دون اتصال: ستُرسل دروسك فور عودة الشبكة.',
 			'games.flightShort' => 'مكافأة',
 			'games.offlineKeptShort' => 'محفوظ',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا دروس', one: 'درس واحد', two: 'درسان', few: '${n} دروس', many: '${n} درسًا', other: '${n} درس', ), 
 			'games.flightTitle' => 'آية في الطيران',
 			'games.flightText' => 'مكافأة: التقط كلمات الآية بالترتيب',

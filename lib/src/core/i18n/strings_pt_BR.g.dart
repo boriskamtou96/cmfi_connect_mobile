@@ -664,6 +664,7 @@ class _Translations$hymns$pt_BR extends Translations$hymns$pt {
 	// Translations
 	@override String get searchHint => 'Número, título ou letra';
 	@override String get openNumber => 'Ir para um número';
+	@override String get backToTop => 'Voltar ao topo';
 	@override late final _Translations$hymns$tabs$pt_BR tabs = _Translations$hymns$tabs$pt_BR._(_root);
 	@override String get chooseBook => 'Escolha o hinário';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
@@ -4224,6 +4225,8 @@ class _Translations$bible$studyHome$pt_BR extends Translations$bible$studyHome$p
 	@override String get searchText => 'Uma passagem ou palavras';
 	@override String get concordance => 'Concordância';
 	@override String get concordanceText => 'Uma palavra em toda a Bíblia';
+	@override String get dictionary => 'Dicionário';
+	@override String get dictionaryText => 'Pessoas, lugares e palavras da Bíblia';
 	@override String get meditation => 'Meditação';
 	@override String get meditationText => 'O versículo de hoje, meditado';
 	@override String get versions => 'Versões';
@@ -5043,7 +5046,7 @@ class _Translations$invite$screen$pt_BR extends Translations$invite$screen$pt {
 	@override String get discipleText => 'Seu futuro discípulo se cadastra com este link: ele envia a você um pedido de discipulador, que você aceita com um toque. Depois da primeira semana dele, um mês de Premium para cada um.';
 	@override String get toDisciple => 'Está acompanhando alguém? Envie seu link de discipulador';
 	@override String get shareButton => 'Compartilhar meu link';
-	@override String share({required Object link}) => 'Convido você para o CMFI Connect, o aplicativo da comunidade para registrar todo dia sua caminhada com Deus. Cadastre-se com o meu link: ${link}';
+	@override String share({required Object link}) => 'Convido você para o CMFI Connect, o app da CMFI para crescer com Deus todos os dias: a Bíblia para ler, ouvir e estudar, hinos, oração e retiros, ensinos, jogos bíblicos, eventos, e até o seu relatório diário e as suas finanças. Cadastre-se com o meu link: ${link}';
 	@override String discipleShare({required Object link}) => 'Convido você para o CMFI Connect para acompanhar você na sua caminhada com Deus. Cadastre-se com este link e me escolha como discipulador: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
 		one: '${n} pessoa convidada',
@@ -6935,6 +6938,7 @@ extension on TranslationsPtBr {
 			'admin.empty' => 'Ainda sem administradores.',
 			'hymns.searchHint' => 'Número, título ou letra',
 			'hymns.openNumber' => 'Ir para um número',
+			'hymns.backToTop' => 'Voltar ao topo',
 			'hymns.tabs.all' => 'Todos',
 			'hymns.tabs.favorites' => 'Favoritos',
 			'hymns.tabs.recent' => 'Recentes',
@@ -7313,9 +7317,9 @@ extension on TranslationsPtBr {
 			'premium.yearText' => 'A história do seu ano: sua fidelidade, seu tempo de oração, seus destaques, para guardar e compartilhar.',
 			'premium.freeForAll' => 'A Bíblia, a oração, os retiros, o relatório e os hinos continuam gratuitos para todos.',
 			'premium.includes' => 'Com o Premium',
-			'premium.end.channel' => 'Fim do Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Fim do Premium',
 			'premium.end.weekTitle' => 'Seu Premium termina em breve',
 			'premium.end.weekBody' => ({required Object date}) => 'Faltam 7 dias, até ${date}. Prolongue-o para manter seu ano e seu widget.',
 			'premium.end.dayTitle' => 'Seu Premium termina amanhã',
@@ -7827,9 +7831,9 @@ extension on TranslationsPtBr {
 			'bible.removeDownload' => 'Remover do telefone',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Remover ${version} do seu telefone?',
 			'bible.removeDownloadText' => 'Os capítulos que você já leu continuam disponíveis offline.',
-			'bible.offline' => 'Este capítulo ainda não está no seu telefone. Volte a ficar online ou baixe esta Bíblia para lê-la sem rede.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Este capítulo ainda não está no seu telefone. Volte a ficar online ou baixe esta Bíblia para lê-la sem rede.',
 			'bible.notInVersion' => 'Esta passagem não está nesta versão.',
 			'bible.marks' => 'Meus versículos',
 			'bible.favorites' => 'Salvos',
@@ -7995,6 +7999,8 @@ extension on TranslationsPtBr {
 			'bible.studyHome.searchText' => 'Uma passagem ou palavras',
 			'bible.studyHome.concordance' => 'Concordância',
 			'bible.studyHome.concordanceText' => 'Uma palavra em toda a Bíblia',
+			'bible.studyHome.dictionary' => 'Dicionário',
+			'bible.studyHome.dictionaryText' => 'Pessoas, lugares e palavras da Bíblia',
 			'bible.studyHome.meditation' => 'Meditação',
 			'bible.studyHome.meditationText' => 'O versículo de hoje, meditado',
 			'bible.studyHome.versions' => 'Versões',
@@ -8339,11 +8345,11 @@ extension on TranslationsPtBr {
 			'biblePlan.newTestament' => 'Novo Testamento',
 			'biblePlan.order' => 'Ordem',
 			'biblePlan.orders.canonical' => 'Livro por livro',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AT + NT a cada dia',
 			'biblePlan.reminder' => 'Lembrete diário',
 			'biblePlan.reminderAt' => 'Hora do lembrete',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítulos em ${days} dias, cerca de ${perDay} por dia',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} capítulo', other: '${n} capítulos', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'em ${days}',
@@ -8853,11 +8859,11 @@ extension on TranslationsPtBr {
 			'finances.categories.leisure' => 'Passeios e lazer',
 			'finances.categories.other' => 'Outros',
 			'finances.plan.title' => 'Meu plano do mês',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Registre sua renda: seu plano se preenche sozinho.',
 			'finances.plan.fixed' => 'fixo',
 			'finances.plan.toGive' => ({required Object amount}) => 'A dar: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Dado',
 			'finances.plan.carried' => ({required Object amount}) => 'sendo ${amount} transferidos',
 			'finances.plan.toSave' => ({required Object amount}) => 'A separar: ${amount}',
@@ -9231,7 +9237,7 @@ extension on TranslationsPtBr {
 			'invite.screen.discipleText' => 'Seu futuro discípulo se cadastra com este link: ele envia a você um pedido de discipulador, que você aceita com um toque. Depois da primeira semana dele, um mês de Premium para cada um.',
 			'invite.screen.toDisciple' => 'Está acompanhando alguém? Envie seu link de discipulador',
 			'invite.screen.shareButton' => 'Compartilhar meu link',
-			'invite.screen.share' => ({required Object link}) => 'Convido você para o CMFI Connect, o aplicativo da comunidade para registrar todo dia sua caminhada com Deus. Cadastre-se com o meu link: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Convido você para o CMFI Connect, o app da CMFI para crescer com Deus todos os dias: a Bíblia para ler, ouvir e estudar, hinos, oração e retiros, ensinos, jogos bíblicos, eventos, e até o seu relatório diário e as suas finanças. Cadastre-se com o meu link: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Convido você para o CMFI Connect para acompanhar você na sua caminhada com Deus. Cadastre-se com este link e me escolha como discipulador: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} pessoa convidada', other: '${n} pessoas convidadas', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} completou a primeira semana', other: '${n} completaram a primeira semana', ), 
@@ -9367,11 +9373,11 @@ extension on TranslationsPtBr {
 			'games.letters' => 'ABCD',
 			'games.orderHint' => 'Toque nos itens na ordem certa. Toque em um lugar para esvaziá-lo.',
 			'games.matchHint' => 'Toque em um item à esquerda e depois no que combina com ele à direita.',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineTitle' => 'Jogar offline',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Baixar a lição deste curso', other: 'Baixar as ${n} lições deste curso', ), 
 			'games.offlineKept' => 'Curso guardado no seu telefone',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'Baixando…',
 			'games.offlineUpdate' => 'Atualizar',
 			'games.offlineRemove' => 'Remover do telefone',

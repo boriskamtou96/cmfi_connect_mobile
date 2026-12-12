@@ -654,6 +654,7 @@ class _Translations$hymns$zh_Hant extends Translations$hymns$zh {
 	// Translations
 	@override String get searchHint => '編號、標題或歌詞';
 	@override String get openNumber => '前往編號';
+	@override String get backToTop => '返回頂部';
 	@override late final _Translations$hymns$tabs$zh_Hant tabs = _Translations$hymns$tabs$zh_Hant._(_root);
 	@override String get chooseBook => '選擇詩歌本';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
@@ -4084,6 +4085,8 @@ class _Translations$bible$studyHome$zh_Hant extends Translations$bible$studyHome
 	@override String get searchText => '一段經文或幾個詞';
 	@override String get concordance => '詞彙索引';
 	@override String get concordanceText => '一個詞在整本聖經中的出現處';
+	@override String get dictionary => '詞典';
+	@override String get dictionaryText => '聖經中的人物、地名和詞語';
 	@override String get meditation => '默想';
 	@override String get meditationText => '默想今天的經文';
 	@override String get versions => '譯本';
@@ -4882,7 +4885,7 @@ class _Translations$invite$screen$zh_Hant extends Translations$invite$screen$zh 
 	@override String get discipleText => '你未來的門徒用這個連結註冊：他會向你發出門徒訓練導師的請求，你只要點一下就能接受。在他的第一週之後，你們各得一個月 Premium。';
 	@override String get toDisciple => '正在陪伴某人嗎？傳送你的門徒訓練導師連結';
 	@override String get shareButton => '分享我的連結';
-	@override String share({required Object link}) => '我邀請你使用 CMFI Connect，這是團契的應用程式，讓你每天記錄與神同行的腳蹤。用我的連結註冊：${link}';
+	@override String share({required Object link}) => '我邀請你加入 CMFI Connect，這是 CMFI 的應用程式，幫助你每天與神一同成長：閱讀、聆聽和研讀聖經，詩歌，禱告與退修，講道，聖經遊戲，活動，還有你的每日記錄和財務。用我的連結註冊：${link}';
 	@override String discipleShare({required Object link}) => '我邀請你使用 CMFI Connect，好讓我能陪伴你與神同行。用這個連結註冊，並選擇我作你的門徒訓練導師：${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '已邀請 ${n} 人',
@@ -6765,6 +6768,7 @@ extension on TranslationsZhHant {
 			'admin.empty' => '還沒有管理員。',
 			'hymns.searchHint' => '編號、標題或歌詞',
 			'hymns.openNumber' => '前往編號',
+			'hymns.backToTop' => '返回頂部',
 			'hymns.tabs.all' => '全部',
 			'hymns.tabs.favorites' => '我的最愛',
 			'hymns.tabs.recent' => '最近',
@@ -7143,9 +7147,9 @@ extension on TranslationsZhHant {
 			'premium.yearText' => '你這一年的故事：你的忠心、禱告時間和亮點，可以留念也可以分享。',
 			'premium.freeForAll' => '聖經、禱告、退修、報告和詩歌，人人都能免費使用。',
 			'premium.includes' => 'Premium 包含',
-			'premium.end.channel' => 'Premium 到期',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium 到期',
 			'premium.end.weekTitle' => '你的 Premium 即將到期',
 			'premium.end.weekBody' => ({required Object date}) => '剩下 7 天，到 ${date} 為止。請延長，以保留你的年度回顧和小工具。',
 			'premium.end.dayTitle' => '你的 Premium 明天到期',
@@ -7657,9 +7661,9 @@ extension on TranslationsZhHant {
 			'bible.removeDownload' => '從手機移除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '要從手機移除 ${version} 嗎？',
 			'bible.removeDownloadText' => '你已經讀過的章節仍可離線閱讀。',
-			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
 			'bible.notInVersion' => '這個譯本中沒有這段經文。',
 			'bible.marks' => '我的經文',
 			'bible.favorites' => '已收藏',
@@ -7825,6 +7829,8 @@ extension on TranslationsZhHant {
 			'bible.studyHome.searchText' => '一段經文或幾個詞',
 			'bible.studyHome.concordance' => '詞彙索引',
 			'bible.studyHome.concordanceText' => '一個詞在整本聖經中的出現處',
+			'bible.studyHome.dictionary' => '詞典',
+			'bible.studyHome.dictionaryText' => '聖經中的人物、地名和詞語',
 			'bible.studyHome.meditation' => '默想',
 			'bible.studyHome.meditationText' => '默想今天的經文',
 			'bible.studyHome.versions' => '譯本',
@@ -8169,11 +8175,11 @@ extension on TranslationsZhHant {
 			'biblePlan.newTestament' => '新約',
 			'biblePlan.order' => '順序',
 			'biblePlan.orders.canonical' => '按書卷順序',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '每天新舊約並讀',
 			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒時間',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天讀 ${chapters} 章，每天約 ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days}內',
@@ -8683,11 +8689,11 @@ extension on TranslationsZhHant {
 			'finances.categories.leisure' => '外出與休閒',
 			'finances.categories.other' => '其他',
 			'finances.plan.title' => '我的本月計畫',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => '記下你的收入：計畫會自動填好。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => '應奉獻：${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => '已奉獻',
 			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 從上月轉入',
 			'finances.plan.toSave' => ({required Object amount}) => '應存下：${amount}',
@@ -9059,7 +9065,7 @@ extension on TranslationsZhHant {
 			'invite.screen.discipleText' => '你未來的門徒用這個連結註冊：他會向你發出門徒訓練導師的請求，你只要點一下就能接受。在他的第一週之後，你們各得一個月 Premium。',
 			'invite.screen.toDisciple' => '正在陪伴某人嗎？傳送你的門徒訓練導師連結',
 			'invite.screen.shareButton' => '分享我的連結',
-			'invite.screen.share' => ({required Object link}) => '我邀請你使用 CMFI Connect，這是團契的應用程式，讓你每天記錄與神同行的腳蹤。用我的連結註冊：${link}',
+			'invite.screen.share' => ({required Object link}) => '我邀請你加入 CMFI Connect，這是 CMFI 的應用程式，幫助你每天與神一同成長：閱讀、聆聽和研讀聖經，詩歌，禱告與退修，講道，聖經遊戲，活動，還有你的每日記錄和財務。用我的連結註冊：${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => '我邀請你使用 CMFI Connect，好讓我能陪伴你與神同行。用這個連結註冊，並選擇我作你的門徒訓練導師：${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已邀請 ${n} 人', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 人已完成第一週', ), 
@@ -9197,11 +9203,11 @@ extension on TranslationsZhHant {
 			'games.matchHint' => '先點左邊的一個項目，再點右邊與它配對的項目。',
 			'games.offlineTitle' => '離線遊玩',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下載這個課程的 ${n} 堂課', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineKept' => '課程已保存在你的手機上',
 			'games.offlineLoading' => '下載中…',
 			'games.offlineUpdate' => '更新',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineRemove' => '從手機移除',
 			'games.offlineDone' => '課程已保存：沒有網路也能玩。',
 			'games.offlineBanner' => '離線中：等網路恢復後，你的課程會馬上傳送。',

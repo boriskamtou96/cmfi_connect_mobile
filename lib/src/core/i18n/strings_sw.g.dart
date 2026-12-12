@@ -663,6 +663,7 @@ class _Translations$hymns$sw extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Namba, kichwa au maneno';
 	@override String get openNumber => 'Nenda kwenye namba';
+	@override String get backToTop => 'Rudi juu';
 	@override late final _Translations$hymns$tabs$sw tabs = _Translations$hymns$tabs$sw._(_root);
 	@override String get chooseBook => 'Chagua kitabu cha nyimbo';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
@@ -4223,6 +4224,8 @@ class _Translations$bible$studyHome$sw extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Kifungu au maneno';
 	@override String get concordance => 'Itifaki';
 	@override String get concordanceText => 'Neno katika Biblia nzima';
+	@override String get dictionary => 'Kamusi';
+	@override String get dictionaryText => 'Watu, mahali na maneno ya Biblia';
 	@override String get meditation => 'Tafakari';
 	@override String get meditationText => 'Mstari wa siku, uliotafakariwa';
 	@override String get versions => 'Matoleo';
@@ -5039,7 +5042,7 @@ class _Translations$invite$screen$sw extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Mwanafunzi wako wa baadaye anajisajili kwa kiungo hiki: anakutumia ombi la mfanya wanafunzi, unalikubali kwa mguso mmoja. Baada ya wiki yao ya kwanza, mwezi wa Premium kwa kila mmoja wenu.';
 	@override String get toDisciple => 'Unatembea na mtu? Tuma kiungo chako cha mfanya wanafunzi';
 	@override String get shareButton => 'Shiriki kiungo changu';
-	@override String share({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya jumuiya ya kuandika safari yako na Mungu kila siku. Jisajili kwa kiungo changu: ${link}';
+	@override String share({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya CMFI ya kukua na Mungu kila siku: Biblia ya kusoma, kusikiliza na kujifunza, nyimbo, maombi na mafungo, mafundisho, michezo ya Biblia, matukio, na hata ripoti yako ya kila siku na fedha zako. Jisajili kwa kiungo changu: ${link}';
 	@override String discipleShare({required Object link}) => 'Nakualika kwenye CMFI Connect ili nitembee nawe pamoja na Mungu. Jisajili kwa kiungo hiki na unichague kama mfanya wanafunzi wako: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
 		one: 'Mtu ${n} amealikwa',
@@ -6931,6 +6934,7 @@ extension on TranslationsSw {
 			'admin.empty' => 'Hakuna admin kwa sasa.',
 			'hymns.searchHint' => 'Namba, kichwa au maneno',
 			'hymns.openNumber' => 'Nenda kwenye namba',
+			'hymns.backToTop' => 'Rudi juu',
 			'hymns.tabs.all' => 'Zote',
 			'hymns.tabs.favorites' => 'Vipendwa',
 			'hymns.tabs.recent' => 'Za karibuni',
@@ -7309,9 +7313,9 @@ extension on TranslationsSw {
 			'premium.yearText' => 'Simulizi ya mwaka wako: uaminifu wako, nyakati zako za maombi, matukio yako makuu, ya kuhifadhi na kushiriki.',
 			'premium.freeForAll' => 'Biblia, maombi, mafungo, ripoti na nyimbo zinabaki bure kwa wote.',
 			'premium.includes' => 'Ukiwa na Premium',
-			'premium.end.channel' => 'Mwisho wa Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Mwisho wa Premium',
 			'premium.end.weekTitle' => 'Premium yako inaisha hivi karibuni',
 			'premium.end.weekBody' => ({required Object date}) => 'Zimebaki siku 7, hadi ${date}. Iongeze ili uhifadhi mwaka wako na wijeti yako.',
 			'premium.end.dayTitle' => 'Premium yako inaisha kesho',
@@ -7823,9 +7827,9 @@ extension on TranslationsSw {
 			'bible.removeDownload' => 'Ondoa kwenye simu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Ondoa ${version} kwenye simu?',
 			'bible.removeDownloadText' => 'Sura ulizokwisha kusoma zinabaki kupatikana bila mtandao.',
-			'bible.offline' => 'Sura hii bado haiko kwenye simu yako. Unganisha tena, au pakua Biblia hii ili uisome bila mtandao.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Sura hii bado haiko kwenye simu yako. Unganisha tena, au pakua Biblia hii ili uisome bila mtandao.',
 			'bible.notInVersion' => 'Kifungu hiki hakimo katika toleo hili.',
 			'bible.marks' => 'Mistari yangu',
 			'bible.favorites' => 'Vipendwa',
@@ -7991,6 +7995,8 @@ extension on TranslationsSw {
 			'bible.studyHome.searchText' => 'Kifungu au maneno',
 			'bible.studyHome.concordance' => 'Itifaki',
 			'bible.studyHome.concordanceText' => 'Neno katika Biblia nzima',
+			'bible.studyHome.dictionary' => 'Kamusi',
+			'bible.studyHome.dictionaryText' => 'Watu, mahali na maneno ya Biblia',
 			'bible.studyHome.meditation' => 'Tafakari',
 			'bible.studyHome.meditationText' => 'Mstari wa siku, uliotafakariwa',
 			'bible.studyHome.versions' => 'Matoleo',
@@ -8335,11 +8341,11 @@ extension on TranslationsSw {
 			'biblePlan.newTestament' => 'Agano Jipya',
 			'biblePlan.order' => 'Mpangilio',
 			'biblePlan.orders.canonical' => 'Kitabu baada ya kitabu',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AK + AJ kila siku',
 			'biblePlan.reminder' => 'Kikumbusho kila siku',
 			'biblePlan.reminderAt' => 'Saa ya kikumbusho',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => 'Sura ${chapters} kwa siku ${days}, takriban ${perDay} kwa siku',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'sura ${n}', other: 'sura ${n}', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'kwa ${days}',
@@ -8849,11 +8855,11 @@ extension on TranslationsSw {
 			'finances.categories.leisure' => 'Matembezi na burudani',
 			'finances.categories.other' => 'Mengineyo',
 			'finances.plan.title' => 'Mpango wangu wa mwezi',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Andika mapato yako: mpango wako utajijaza wenyewe.',
 			'finances.plan.fixed' => 'kiasi maalum',
 			'finances.plan.toGive' => ({required Object amount}) => 'Ya kutoa: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Imetolewa',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} kati yake kimehamishwa',
 			'finances.plan.toSave' => ({required Object amount}) => 'Ya kuweka kando: ${amount}',
@@ -9224,7 +9230,7 @@ extension on TranslationsSw {
 			'invite.screen.discipleText' => 'Mwanafunzi wako wa baadaye anajisajili kwa kiungo hiki: anakutumia ombi la mfanya wanafunzi, unalikubali kwa mguso mmoja. Baada ya wiki yao ya kwanza, mwezi wa Premium kwa kila mmoja wenu.',
 			'invite.screen.toDisciple' => 'Unatembea na mtu? Tuma kiungo chako cha mfanya wanafunzi',
 			'invite.screen.shareButton' => 'Shiriki kiungo changu',
-			'invite.screen.share' => ({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya jumuiya ya kuandika safari yako na Mungu kila siku. Jisajili kwa kiungo changu: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya CMFI ya kukua na Mungu kila siku: Biblia ya kusoma, kusikiliza na kujifunza, nyimbo, maombi na mafungo, mafundisho, michezo ya Biblia, matukio, na hata ripoti yako ya kila siku na fedha zako. Jisajili kwa kiungo changu: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Nakualika kwenye CMFI Connect ili nitembee nawe pamoja na Mungu. Jisajili kwa kiungo hiki na unichague kama mfanya wanafunzi wako: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Mtu ${n} amealikwa', other: 'Watu ${n} wamealikwa', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: '${n} amekamilisha wiki yake ya kwanza', other: '${n} wamekamilisha wiki yao ya kwanza', ), 
@@ -9363,11 +9369,11 @@ extension on TranslationsSw {
 			'games.offlineTitle' => 'Cheza nje ya mtandao',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Pakua somo la njia hii', other: 'Pakua masomo ${n} ya njia hii', ), 
 			'games.offlineKept' => 'Njia imehifadhiwa kwenye simu yako',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineLoading' => 'Inapakua…',
 			'games.offlineUpdate' => 'Sasisha',
 			'games.offlineRemove' => 'Ondoa kwenye simu',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'Njia imehifadhiwa: unaweza kucheza bila mtandao.',
 			'games.offlineBanner' => 'Nje ya mtandao: masomo yako yatatumwa mtandao utakaporudi.',
 			'games.flightShort' => 'Ziada',

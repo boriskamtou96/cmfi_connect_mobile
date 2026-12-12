@@ -10,7 +10,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import '../../../helpers/fakes.dart';
 import '../../../helpers/pump_app.dart';
 
-/// The sample book, hymns 1 and 3 with a recording, 2 without.
+/// The sample book, hymns 1 and 3 with a recording, 2 without; the one of 3
+/// has a credit (CC BY).
 final bookWithAudio = sampleHymnBook.copyWith(
   hymns: [
     sampleHymnBook.hymns[0].copyWith(
@@ -22,10 +23,17 @@ final bookWithAudio = sampleHymnBook.copyWith(
     ),
     sampleHymnBook.hymns[1],
     sampleHymnBook.hymns[2].copyWith(
-      audio: const HymnAudio(url: '/v1/media/three.m4a', durationSeconds: 200),
+      audio: const HymnAudio(
+        url: '/v1/media/three.m4a',
+        durationSeconds: 200,
+        credit: _credit,
+        creditUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      ),
     ),
   ],
 );
+
+const _credit = 'Richard M. S. Irwin, Hymns Without Words — CC BY-SA 4.0';
 
 void main() {
   setUpAll(initializeDateFormatting);
@@ -66,6 +74,23 @@ void main() {
       },
     });
     expect(hymn.audio?.duration, const Duration(seconds: 365));
+    expect(hymn.audio?.credit, isEmpty);
+    expect(hymn.audio?.creditUrl, isNull);
+    final credited = Hymn.fromJson({
+      'number': 29,
+      'title': 'And can it be',
+      'parts': <Object>[],
+      'audio': {
+        'url': 'https://media.cmfi-connect.com/def.m4a',
+        'credit': _credit,
+        'credit_url': 'https://creativecommons.org/licenses/by-sa/4.0/',
+      },
+    });
+    expect(credited.audio?.credit, _credit);
+    expect(
+      credited.audio?.creditUrl,
+      'https://creativecommons.org/licenses/by-sa/4.0/',
+    );
     expect(Hymn.fromJson(hymn.toJson()), hymn);
     expect(
       Hymn.fromJson({'number': 1, 'title': 'x', 'parts': <Object>[]}).audio,
@@ -105,6 +130,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(app.player.calls.last, 'stop');
     expect(find.text('1. A Toi la gloire'), findsNothing);
+  });
+
+  testWidgets('the credit of a recording is under the title, and opens its '
+      'licence', (tester) async {
+    final app = await openHymn(tester, sampleHymnBook.hymns[2].title);
+
+    expect(find.text(_credit), findsOneWidget);
+    await tester.tap(find.text(_credit));
+    await tester.pumpAndSettle();
+    expect(app.links.opened, [
+      Uri.parse('https://creativecommons.org/licenses/by-sa/4.0/'),
+    ]);
+  });
+
+  testWidgets('a recording without a credit shows none', (tester) async {
+    await openHymn(tester, 'A Toi la gloire');
+
+    expect(find.text(_credit), findsNothing);
+    expect(find.textContaining('CC BY'), findsNothing);
   });
 
   testWidgets('a hymn without a recording has nothing to listen to', (

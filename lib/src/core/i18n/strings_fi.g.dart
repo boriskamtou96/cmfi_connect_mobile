@@ -663,6 +663,7 @@ class _Translations$hymns$fi extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Numero, nimi tai sanat';
 	@override String get openNumber => 'Siirry numeroon';
+	@override String get backToTop => 'Takaisin ylös';
 	@override late final _Translations$hymns$tabs$fi tabs = _Translations$hymns$tabs$fi._(_root);
 	@override String get chooseBook => 'Valitse virsikirja';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
@@ -4223,6 +4224,8 @@ class _Translations$bible$studyHome$fi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Kohta tai sanoja';
 	@override String get concordance => 'Konkordanssi';
 	@override String get concordanceText => 'Sana koko Raamatussa';
+	@override String get dictionary => 'Sanakirja';
+	@override String get dictionaryText => 'Raamatun henkilöt, paikat ja sanat';
 	@override String get meditation => 'Mietiskely';
 	@override String get meditationText => 'Päivän jae, mietiskelty';
 	@override String get versions => 'Käännökset';
@@ -5039,7 +5042,7 @@ class _Translations$invite$screen$fi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Tuleva opetuslapsesi rekisteröityy tällä linkillä: hän lähettää sinulle opetuslapseuttajapyynnön, jonka hyväksyt yhdellä napautuksella. Hänen ensimmäisen viikkonsa jälkeen kuukausi Premiumia kummallekin.';
 	@override String get toDisciple => 'Kuljetko jonkun rinnalla? Lähetä opetuslapseuttajalinkkisi';
 	@override String get shareButton => 'Jaa linkkini';
-	@override String share({required Object link}) => 'Kutsun sinut CMFI Connectiin, yhteisön sovellukseen, jolla voit kirjata vaelluksesi Jumalan kanssa joka päivä. Rekisteröidy linkilläni: ${link}';
+	@override String share({required Object link}) => 'Kutsun sinut CMFI Connectiin, CMFI:n sovellukseen, jonka avulla kasvat Jumalan yhteydessä joka päivä: Raamattu luettavaksi, kuunneltavaksi ja tutkittavaksi, laulut, rukous ja hiljentymiset, opetukset, raamattupelit, tapahtumat ja jopa päiväraporttisi ja raha-asiasi. Rekisteröidy linkilläni: ${link}';
 	@override String discipleShare({required Object link}) => 'Kutsun sinut CMFI Connectiin, jotta voin kulkea rinnallasi Jumalan kanssa. Rekisteröidy tällä linkillä ja valitse minut opetuslapseuttajaksesi: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
 		one: '${n} henkilö kutsuttu',
@@ -6931,6 +6934,7 @@ extension on TranslationsFi {
 			'admin.empty' => 'Ei vielä ylläpitäjiä.',
 			'hymns.searchHint' => 'Numero, nimi tai sanat',
 			'hymns.openNumber' => 'Siirry numeroon',
+			'hymns.backToTop' => 'Takaisin ylös',
 			'hymns.tabs.all' => 'Kaikki',
 			'hymns.tabs.favorites' => 'Suosikit',
 			'hymns.tabs.recent' => 'Viimeisimmät',
@@ -7309,9 +7313,9 @@ extension on TranslationsFi {
 			'premium.yearText' => 'Vuotesi tarina: uskollisuutesi, rukousaikasi ja kohokohtasi, talteen ja jaettavaksi.',
 			'premium.freeForAll' => 'Raamattu, rukous, retriitit, raportti ja virret pysyvät ilmaisina kaikille.',
 			'premium.includes' => 'Premiumin mukana',
-			'premium.end.channel' => 'Premiumin päättyminen',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premiumin päättyminen',
 			'premium.end.weekTitle' => 'Premiumisi päättyy pian',
 			'premium.end.weekBody' => ({required Object date}) => '7 päivää jäljellä, ${date} asti. Jatka sitä säilyttääksesi vuotesi ja widgetisi.',
 			'premium.end.dayTitle' => 'Premiumisi päättyy huomenna',
@@ -7823,9 +7827,9 @@ extension on TranslationsFi {
 			'bible.removeDownload' => 'Poista puhelimesta',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Poistetaanko ${version} puhelimestasi?',
 			'bible.removeDownloadText' => 'Jo lukemasi luvut pysyvät käytettävissä offline-tilassa.',
-			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
 			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
 			'bible.marks' => 'Jakeeni',
 			'bible.favorites' => 'Tallennetut',
@@ -7991,6 +7995,8 @@ extension on TranslationsFi {
 			'bible.studyHome.searchText' => 'Kohta tai sanoja',
 			'bible.studyHome.concordance' => 'Konkordanssi',
 			'bible.studyHome.concordanceText' => 'Sana koko Raamatussa',
+			'bible.studyHome.dictionary' => 'Sanakirja',
+			'bible.studyHome.dictionaryText' => 'Raamatun henkilöt, paikat ja sanat',
 			'bible.studyHome.meditation' => 'Mietiskely',
 			'bible.studyHome.meditationText' => 'Päivän jae, mietiskelty',
 			'bible.studyHome.versions' => 'Käännökset',
@@ -8335,11 +8341,11 @@ extension on TranslationsFi {
 			'biblePlan.newTestament' => 'Uusi testamentti',
 			'biblePlan.order' => 'Järjestys',
 			'biblePlan.orders.canonical' => 'Kirja kirjalta',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'VT + UT joka päivä',
 			'biblePlan.reminder' => 'Päivittäinen muistutus',
 			'biblePlan.reminderAt' => 'Muistutuksen aika',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} lukua ${days} päivässä, noin ${perDay} päivässä',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} aikana',
@@ -8849,11 +8855,11 @@ extension on TranslationsFi {
 			'finances.categories.leisure' => 'Vapaa-aika ja harrastukset',
 			'finances.categories.other' => 'Muut',
 			'finances.plan.title' => 'Kuukauden suunnitelmani',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Kirjaa tulosi: suunnitelmasi täyttyy itsestään.',
 			'finances.plan.fixed' => 'kiinteä',
 			'finances.plan.toGive' => ({required Object amount}) => 'Annettavaa: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Annettu',
 			'finances.plan.carried' => ({required Object amount}) => 'josta ${amount} siirretty',
 			'finances.plan.toSave' => ({required Object amount}) => 'Säästettävää: ${amount}',
@@ -9224,7 +9230,7 @@ extension on TranslationsFi {
 			'invite.screen.discipleText' => 'Tuleva opetuslapsesi rekisteröityy tällä linkillä: hän lähettää sinulle opetuslapseuttajapyynnön, jonka hyväksyt yhdellä napautuksella. Hänen ensimmäisen viikkonsa jälkeen kuukausi Premiumia kummallekin.',
 			'invite.screen.toDisciple' => 'Kuljetko jonkun rinnalla? Lähetä opetuslapseuttajalinkkisi',
 			'invite.screen.shareButton' => 'Jaa linkkini',
-			'invite.screen.share' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, yhteisön sovellukseen, jolla voit kirjata vaelluksesi Jumalan kanssa joka päivä. Rekisteröidy linkilläni: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, CMFI:n sovellukseen, jonka avulla kasvat Jumalan yhteydessä joka päivä: Raamattu luettavaksi, kuunneltavaksi ja tutkittavaksi, laulut, rukous ja hiljentymiset, opetukset, raamattupelit, tapahtumat ja jopa päiväraporttisi ja raha-asiasi. Rekisteröidy linkilläni: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, jotta voin kulkea rinnallasi Jumalan kanssa. Rekisteröidy tällä linkillä ja valitse minut opetuslapseuttajaksesi: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} henkilö kutsuttu', other: '${n} henkilöä kutsuttu', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} on tehnyt ensimmäisen viikkonsa', other: '${n} on tehnyt ensimmäisen viikkonsa', ), 
@@ -9363,11 +9369,11 @@ extension on TranslationsFi {
 			'games.offlineTitle' => 'Pelaa offline-tilassa',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'Lataa tämän kurssin oppitunti', other: 'Lataa tämän kurssin ${n} oppituntia', ), 
 			'games.offlineKept' => 'Kurssi tallennettu puhelimeesi',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineLoading' => 'Ladataan…',
 			'games.offlineUpdate' => 'Päivitä',
 			'games.offlineRemove' => 'Poista puhelimesta',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'Kurssi tallennettu: voit pelata ilman verkkoyhteyttä.',
 			'games.offlineBanner' => 'Offline: oppituntisi lähetetään heti kun verkkoyhteys palaa.',
 			'games.flightShort' => 'Bonus',

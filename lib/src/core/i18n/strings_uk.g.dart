@@ -683,6 +683,7 @@ class _Translations$hymns$uk extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Номер, назва або слова';
 	@override String get openNumber => 'Перейти до номера';
+	@override String get backToTop => 'Нагору';
 	@override late final _Translations$hymns$tabs$uk tabs = _Translations$hymns$tabs$uk._(_root);
 	@override String get chooseBook => 'Вибери збірник гімнів';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
@@ -4503,6 +4504,8 @@ class _Translations$bible$studyHome$uk extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Уривок або слова';
 	@override String get concordance => 'Конкорданція';
 	@override String get concordanceText => 'Слово в усій Біблії';
+	@override String get dictionary => 'Словник';
+	@override String get dictionaryText => 'Люди, місця і слова Біблії';
 	@override String get meditation => 'Роздуми';
 	@override String get meditationText => 'Сьогоднішній вірш для роздумів';
 	@override String get versions => 'Переклади';
@@ -5358,7 +5361,7 @@ class _Translations$invite$screen$uk extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Твій майбутній учень реєструється за цим посиланням: він надсилає тобі запит на наставництво, а ти приймаєш його одним дотиком. Після його першого тижня — місяць Premium кожному з вас.';
 	@override String get toDisciple => 'Супроводжуєш когось? Надішли своє посилання наставника';
 	@override String get shareButton => 'Поділитися моїм посиланням';
-	@override String share({required Object link}) => 'Запрошую тебе до CMFI Connect — застосунку спільноти, щоб щодня записувати свою ходу з Богом. Зареєструйся за моїм посиланням: ${link}';
+	@override String share({required Object link}) => 'Запрошую тебе до CMFI Connect — застосунку CMFI, щоб щодня зростати з Богом: Біблія, яку можна читати, слухати й вивчати, гімни, молитва й усамітнення, проповіді, біблійні ігри, події і навіть твій щоденний звіт і твої фінанси. Зареєструйся за моїм посиланням: ${link}';
 	@override String discipleShare({required Object link}) => 'Запрошую тебе до CMFI Connect, щоб я міг іти поруч із тобою в ході з Богом. Зареєструйся за цим посиланням і обери мене своїм наставником: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
 		one: 'Запрошено ${n} особу',
@@ -7268,6 +7271,7 @@ extension on TranslationsUk {
 			'admin.empty' => 'Адміністраторів ще немає.',
 			'hymns.searchHint' => 'Номер, назва або слова',
 			'hymns.openNumber' => 'Перейти до номера',
+			'hymns.backToTop' => 'Нагору',
 			'hymns.tabs.all' => 'Усі',
 			'hymns.tabs.favorites' => 'Обране',
 			'hymns.tabs.recent' => 'Нещодавні',
@@ -7646,9 +7650,9 @@ extension on TranslationsUk {
 			'premium.yearText' => 'Історія твого року: твоя вірність, твій час молитви, твої найкращі моменти, щоб зберегти й поділитися.',
 			'premium.freeForAll' => 'Біблія, молитва, ретрити, звіт і гімни залишаються безкоштовними для всіх.',
 			'premium.includes' => 'З Premium',
-			'premium.end.channel' => 'Завершення Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Завершення Premium',
 			'premium.end.weekTitle' => 'Твій Premium скоро завершиться',
 			'premium.end.weekBody' => ({required Object date}) => 'Залишилось 7 днів, до ${date}. Продовж його, щоб зберегти свій рік і віджет.',
 			'premium.end.dayTitle' => 'Твій Premium завершується завтра',
@@ -8160,9 +8164,9 @@ extension on TranslationsUk {
 			'bible.removeDownload' => 'Видалити з телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Видалити ${version} з телефона?',
 			'bible.removeDownloadText' => 'Розділи, які ти вже читав(ла), залишаться доступними офлайн.',
-			'bible.offline' => 'Цього розділу ще немає на твоєму телефоні. Підключись до мережі або завантаж цю Біблію, щоб читати без мережі.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Цього розділу ще немає на твоєму телефоні. Підключись до мережі або завантаж цю Біблію, щоб читати без мережі.',
 			'bible.notInVersion' => 'Цього уривка немає в цьому перекладі.',
 			'bible.marks' => 'Мої вірші',
 			'bible.favorites' => 'Збережені',
@@ -8328,6 +8332,8 @@ extension on TranslationsUk {
 			'bible.studyHome.searchText' => 'Уривок або слова',
 			'bible.studyHome.concordance' => 'Конкорданція',
 			'bible.studyHome.concordanceText' => 'Слово в усій Біблії',
+			'bible.studyHome.dictionary' => 'Словник',
+			'bible.studyHome.dictionaryText' => 'Люди, місця і слова Біблії',
 			'bible.studyHome.meditation' => 'Роздуми',
 			'bible.studyHome.meditationText' => 'Сьогоднішній вірш для роздумів',
 			'bible.studyHome.versions' => 'Переклади',
@@ -8672,11 +8678,11 @@ extension on TranslationsUk {
 			'biblePlan.newTestament' => 'Новий Заповіт',
 			'biblePlan.order' => 'Порядок',
 			'biblePlan.orders.canonical' => 'Книга за книгою',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'СЗ + НЗ щодня',
 			'biblePlan.reminder' => 'Щоденне нагадування',
 			'biblePlan.reminderAt' => 'Час нагадування',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} розділів за ${days} днів, близько ${perDay} на день',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} розділ', few: '${n} розділи', many: '${n} розділів', other: '${n} розділу', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'за ${days}',
@@ -9186,11 +9192,11 @@ extension on TranslationsUk {
 			'finances.categories.leisure' => 'Дозвілля й розваги',
 			'finances.categories.other' => 'Інше',
 			'finances.plan.title' => 'Мій план на місяць',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Запиши свій дохід: план заповниться сам.',
 			'finances.plan.fixed' => 'фіксовано',
 			'finances.plan.toGive' => ({required Object amount}) => 'Віддати: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Віддано',
 			'finances.plan.carried' => ({required Object amount}) => 'з них ${amount} перенесено',
 			'finances.plan.toSave' => ({required Object amount}) => 'Відкласти: ${amount}',
@@ -9562,7 +9568,7 @@ extension on TranslationsUk {
 			'invite.screen.discipleText' => 'Твій майбутній учень реєструється за цим посиланням: він надсилає тобі запит на наставництво, а ти приймаєш його одним дотиком. Після його першого тижня — місяць Premium кожному з вас.',
 			'invite.screen.toDisciple' => 'Супроводжуєш когось? Надішли своє посилання наставника',
 			'invite.screen.shareButton' => 'Поділитися моїм посиланням',
-			'invite.screen.share' => ({required Object link}) => 'Запрошую тебе до CMFI Connect — застосунку спільноти, щоб щодня записувати свою ходу з Богом. Зареєструйся за моїм посиланням: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Запрошую тебе до CMFI Connect — застосунку CMFI, щоб щодня зростати з Богом: Біблія, яку можна читати, слухати й вивчати, гімни, молитва й усамітнення, проповіді, біблійні ігри, події і навіть твій щоденний звіт і твої фінанси. Зареєструйся за моїм посиланням: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Запрошую тебе до CMFI Connect, щоб я міг іти поруч із тобою в ході з Богом. Зареєструйся за цим посиланням і обери мене своїм наставником: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Запрошено ${n} особу', few: 'Запрошено ${n} особи', many: 'Запрошено ${n} осіб', other: 'Запрошено ${n} особи', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} пройшов свій перший тиждень', few: '${n} пройшли свій перший тиждень', many: '${n} пройшли свій перший тиждень', other: '${n} пройшли свій перший тиждень', ), 
@@ -9700,11 +9706,11 @@ extension on TranslationsUk {
 			'games.matchHint' => 'Торкнись пункту ліворуч, потім відповідного праворуч.',
 			'games.offlineTitle' => 'Грати офлайн',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Завантажити урок цього курсу', few: 'Завантажити ${n} уроки цього курсу', many: 'Завантажити ${n} уроків цього курсу', other: 'Завантажити ${n} уроку цього курсу', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineKept' => 'Курс збережено на твоєму телефоні',
 			'games.offlineLoading' => 'Завантаження…',
 			'games.offlineUpdate' => 'Оновити',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineRemove' => 'Видалити з телефона',
 			'games.offlineDone' => 'Курс збережено: можна грати без мережі.',
 			'games.offlineBanner' => 'Офлайн: твої уроки буде надіслано, щойно з\'явиться мережа.',

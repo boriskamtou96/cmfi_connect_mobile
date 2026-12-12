@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Number, title or words",
     "openNumber": "Go to a number",
+    "backToTop": "Back to top",
     "tabs": {
       "all": "All",
       "favorites": "Favorites",
@@ -2153,6 +2154,8 @@
       "searchText": "A passage or words",
       "concordance": "Concordance",
       "concordanceText": "A word across the whole Bible",
+      "dictionary": "Dictionary",
+      "dictionaryText": "People, places and words of the Bible",
       "meditation": "Meditation",
       "meditationText": "Today's verse, meditated",
       "versions": "Versions",
@@ -3831,7 +3834,7 @@
       "discipleText": "Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.",
       "toDisciple": "Walking with someone? Send your disciple maker link",
       "shareButton": "Share my link",
-      "share": "I invite you to CMFI Connect, the community's app to note your walk with God every day. Sign up with my link: {link}",
+      "share": "I invite you to CMFI Connect, the CMFI app to grow with God every day: the Bible to read, listen to and study, hymns, prayer and retreats, teachings, Bible games, events, and even your daily report and your finances. Sign up with my link: {link}",
       "discipleShare": "I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: {link}",
       "invited(plural, param=n)": {
         "one": "{n} person invited",

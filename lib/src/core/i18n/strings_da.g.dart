@@ -663,6 +663,7 @@ class _Translations$hymns$da extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Nummer, titel eller ord';
 	@override String get openNumber => 'Gå til et nummer';
+	@override String get backToTop => 'Til toppen';
 	@override late final _Translations$hymns$tabs$da tabs = _Translations$hymns$tabs$da._(_root);
 	@override String get chooseBook => 'Vælg salmebogen';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
@@ -4223,6 +4224,8 @@ class _Translations$bible$studyHome$da extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'En tekst eller ord';
 	@override String get concordance => 'Konkordans';
 	@override String get concordanceText => 'Et ord i hele Bibelen';
+	@override String get dictionary => 'Ordbog';
+	@override String get dictionaryText => 'Personer, steder og ord i Bibelen';
 	@override String get meditation => 'Meditation';
 	@override String get meditationText => 'Dagens vers, overvejet';
 	@override String get versions => 'Udgaver';
@@ -5039,7 +5042,7 @@ class _Translations$invite$screen$da extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Din kommende discipel tilmelder sig med dette link: vedkommende sender dig en anmodning om at blive discipelgører, som du accepterer med ét tryk. Efter den første uge får I hver en måned Premium.';
 	@override String get toDisciple => 'Går du sammen med nogen? Send dit discipelgører-link';
 	@override String get shareButton => 'Del mit link';
-	@override String share({required Object link}) => 'Jeg inviterer dig til CMFI Connect, fællesskabets app til hver dag at notere din vandring med Gud. Tilmeld dig med mit link: ${link}';
+	@override String share({required Object link}) => 'Jeg inviterer dig til CMFI Connect, CMFI\'s app til at vokse med Gud hver dag: Bibelen til at læse, lytte til og studere, salmer, bøn og stilletider, undervisning, bibelspil, begivenheder og endda din daglige rapport og din økonomi. Tilmeld dig med mit link: ${link}';
 	@override String discipleShare({required Object link}) => 'Jeg inviterer dig til CMFI Connect, så jeg kan gå sammen med dig i din vandring med Gud. Tilmeld dig med dette link, og vælg mig som din discipelgører: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
 		one: '${n} person inviteret',
@@ -6931,6 +6934,7 @@ extension on TranslationsDa {
 			'admin.empty' => 'Ingen administrator endnu.',
 			'hymns.searchHint' => 'Nummer, titel eller ord',
 			'hymns.openNumber' => 'Gå til et nummer',
+			'hymns.backToTop' => 'Til toppen',
 			'hymns.tabs.all' => 'Alle',
 			'hymns.tabs.favorites' => 'Favoritter',
 			'hymns.tabs.recent' => 'Seneste',
@@ -7309,9 +7313,9 @@ extension on TranslationsDa {
 			'premium.yearText' => 'Historien om dit år: din trofasthed, din bønnetid, dine højdepunkter, til at gemme og dele.',
 			'premium.freeForAll' => 'Bibelen, bønnen, retræterne, rapporten og salmerne forbliver gratis for alle.',
 			'premium.includes' => 'Med Premium',
-			'premium.end.channel' => 'Premium slutter',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium slutter',
 			'premium.end.weekTitle' => 'Dit Premium slutter snart',
 			'premium.end.weekBody' => ({required Object date}) => '7 dage tilbage, indtil ${date}. Forlæng det for at beholde dit år og din widget.',
 			'premium.end.dayTitle' => 'Dit Premium slutter i morgen',
@@ -7823,9 +7827,9 @@ extension on TranslationsDa {
 			'bible.removeDownload' => 'Fjern fra telefonen',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Fjerne ${version} fra din telefon?',
 			'bible.removeDownloadText' => 'De kapitler, du allerede har læst, forbliver tilgængelige offline.',
-			'bible.offline' => 'Dette kapitel er endnu ikke på din telefon. Gå online igen, eller download denne Bibel for at læse den uden netværk.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Dette kapitel er endnu ikke på din telefon. Gå online igen, eller download denne Bibel for at læse den uden netværk.',
 			'bible.notInVersion' => 'Denne tekst findes ikke i denne udgave.',
 			'bible.marks' => 'Mine vers',
 			'bible.favorites' => 'Gemt',
@@ -7991,6 +7995,8 @@ extension on TranslationsDa {
 			'bible.studyHome.searchText' => 'En tekst eller ord',
 			'bible.studyHome.concordance' => 'Konkordans',
 			'bible.studyHome.concordanceText' => 'Et ord i hele Bibelen',
+			'bible.studyHome.dictionary' => 'Ordbog',
+			'bible.studyHome.dictionaryText' => 'Personer, steder og ord i Bibelen',
 			'bible.studyHome.meditation' => 'Meditation',
 			'bible.studyHome.meditationText' => 'Dagens vers, overvejet',
 			'bible.studyHome.versions' => 'Udgaver',
@@ -8335,11 +8341,11 @@ extension on TranslationsDa {
 			'biblePlan.newTestament' => 'Det Nye Testamente',
 			'biblePlan.order' => 'Rækkefølge',
 			'biblePlan.orders.canonical' => 'Bog for bog',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'GT + NT hver dag',
 			'biblePlan.reminder' => 'Daglig påmindelse',
 			'biblePlan.reminderAt' => 'Tidspunkt for påmindelse',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitler på ${days} dage, ca. ${perDay} om dagen',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} kapitel', other: '${n} kapitler', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'på ${days}',
@@ -8849,11 +8855,11 @@ extension on TranslationsDa {
 			'finances.categories.leisure' => 'Udflugter og fritid',
 			'finances.categories.other' => 'Andet',
 			'finances.plan.title' => 'Min plan for måneden',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Notér din indtægt: din plan udfylder sig selv.',
 			'finances.plan.fixed' => 'fast',
 			'finances.plan.toGive' => ({required Object amount}) => 'At give: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Givet',
 			'finances.plan.carried' => ({required Object amount}) => 'heraf ${amount} overført',
 			'finances.plan.toSave' => ({required Object amount}) => 'At lægge til side: ${amount}',
@@ -9224,7 +9230,7 @@ extension on TranslationsDa {
 			'invite.screen.discipleText' => 'Din kommende discipel tilmelder sig med dette link: vedkommende sender dig en anmodning om at blive discipelgører, som du accepterer med ét tryk. Efter den første uge får I hver en måned Premium.',
 			'invite.screen.toDisciple' => 'Går du sammen med nogen? Send dit discipelgører-link',
 			'invite.screen.shareButton' => 'Del mit link',
-			'invite.screen.share' => ({required Object link}) => 'Jeg inviterer dig til CMFI Connect, fællesskabets app til hver dag at notere din vandring med Gud. Tilmeld dig med mit link: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Jeg inviterer dig til CMFI Connect, CMFI\'s app til at vokse med Gud hver dag: Bibelen til at læse, lytte til og studere, salmer, bøn og stilletider, undervisning, bibelspil, begivenheder og endda din daglige rapport og din økonomi. Tilmeld dig med mit link: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Jeg inviterer dig til CMFI Connect, så jeg kan gå sammen med dig i din vandring med Gud. Tilmeld dig med dette link, og vælg mig som din discipelgører: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} person inviteret', other: '${n} personer inviteret', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} har gennemført sin første uge', other: '${n} har gennemført deres første uge', ), 
@@ -9363,11 +9369,11 @@ extension on TranslationsDa {
 			'games.offlineTitle' => 'Spil offline',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: 'Download lektionen i dette forløb', other: 'Download de ${n} lektioner i dette forløb', ), 
 			'games.offlineKept' => 'Forløb gemt på din telefon',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineLoading' => 'Downloader…',
 			'games.offlineUpdate' => 'Opdatér',
 			'games.offlineRemove' => 'Fjern fra telefonen',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'Forløb gemt: du kan spille uden netværk.',
 			'games.offlineBanner' => 'Offline: dine lektioner sendes, så snart netværket er tilbage.',
 			'games.flightShort' => 'Bonus',

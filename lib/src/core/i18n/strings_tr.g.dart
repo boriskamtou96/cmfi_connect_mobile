@@ -663,6 +663,7 @@ class _Translations$hymns$tr extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Numara, başlık ya da sözler';
 	@override String get openNumber => 'Bir numaraya git';
+	@override String get backToTop => 'Başa dön';
 	@override late final _Translations$hymns$tabs$tr tabs = _Translations$hymns$tabs$tr._(_root);
 	@override String get chooseBook => 'İlahi kitabını seç';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
@@ -4223,6 +4224,8 @@ class _Translations$bible$studyHome$tr extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Bir bölüm ya da sözcükler';
 	@override String get concordance => 'Konkordans';
 	@override String get concordanceText => 'Tüm Kutsal Kitap\'ta bir sözcük';
+	@override String get dictionary => 'Sözlük';
+	@override String get dictionaryText => 'Kutsal Kitap\'taki kişiler, yerler ve sözcükler';
 	@override String get meditation => 'Tefekkür';
 	@override String get meditationText => 'Günün ayeti üzerine tefekkür';
 	@override String get versions => 'Çeviriler';
@@ -5040,7 +5043,7 @@ class _Translations$invite$screen$tr extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.';
 	@override String get toDisciple => 'Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder';
 	@override String get shareButton => 'Bağlantımı paylaş';
-	@override String share({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: ${link}';
+	@override String share({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; her gün Tanrı\'yla birlikte büyümen için CMFI\'nin uygulaması: okumak, dinlemek ve incelemek için Kutsal Kitap, ilahiler, dua ve inziva zamanları, vaazlar, Kutsal Kitap oyunları, etkinlikler, hatta günlük raporun ve bütçen. Bağlantımla kaydol: ${link}';
 	@override String discipleShare({required Object link}) => 'Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect\'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
 		one: '${n} kişi davet edildi',
@@ -6932,6 +6935,7 @@ extension on TranslationsTr {
 			'admin.empty' => 'Henüz yönetici yok.',
 			'hymns.searchHint' => 'Numara, başlık ya da sözler',
 			'hymns.openNumber' => 'Bir numaraya git',
+			'hymns.backToTop' => 'Başa dön',
 			'hymns.tabs.all' => 'Tümü',
 			'hymns.tabs.favorites' => 'Favoriler',
 			'hymns.tabs.recent' => 'Son açılanlar',
@@ -7310,9 +7314,9 @@ extension on TranslationsTr {
 			'premium.yearText' => 'Yılının hikâyesi: bağlılığın, dua sürelerin, öne çıkan anların; saklaman ve paylaşman için.',
 			'premium.freeForAll' => 'Kutsal Kitap, dua, inziva zamanları, rapor ve ilahiler herkes için ücretsiz kalır.',
 			'premium.includes' => 'Premium ile',
-			'premium.end.channel' => 'Premium\'un sonu',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium\'un sonu',
 			'premium.end.weekTitle' => 'Premium\'un yakında bitiyor',
 			'premium.end.weekBody' => ({required Object date}) => '${date} tarihine kadar 7 gün kaldı. Yılını ve widget\'ını korumak için uzat.',
 			'premium.end.dayTitle' => 'Premium\'un yarın bitiyor',
@@ -7824,9 +7828,9 @@ extension on TranslationsTr {
 			'bible.removeDownload' => 'Telefondan kaldır',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} telefonundan kaldırılsın mı?',
 			'bible.removeDownloadText' => 'Daha önce okuduğun bölümler çevrimdışı erişilebilir kalır.',
-			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
 			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
 			'bible.marks' => 'Ayetlerim',
 			'bible.favorites' => 'Kaydedilenler',
@@ -7992,6 +7996,8 @@ extension on TranslationsTr {
 			'bible.studyHome.searchText' => 'Bir bölüm ya da sözcükler',
 			'bible.studyHome.concordance' => 'Konkordans',
 			'bible.studyHome.concordanceText' => 'Tüm Kutsal Kitap\'ta bir sözcük',
+			'bible.studyHome.dictionary' => 'Sözlük',
+			'bible.studyHome.dictionaryText' => 'Kutsal Kitap\'taki kişiler, yerler ve sözcükler',
 			'bible.studyHome.meditation' => 'Tefekkür',
 			'bible.studyHome.meditationText' => 'Günün ayeti üzerine tefekkür',
 			'bible.studyHome.versions' => 'Çeviriler',
@@ -8336,11 +8342,11 @@ extension on TranslationsTr {
 			'biblePlan.newTestament' => 'Yeni Antlaşma',
 			'biblePlan.order' => 'Sıra',
 			'biblePlan.orders.canonical' => 'Kitap kitap',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Her gün EA + YA',
 			'biblePlan.reminder' => 'Günlük hatırlatma',
 			'biblePlan.reminderAt' => 'Hatırlatma saati',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} günde ${chapters} bölüm, günde yaklaşık ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm', other: '${n} bölüm', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} içinde',
@@ -8850,11 +8856,11 @@ extension on TranslationsTr {
 			'finances.categories.leisure' => 'Gezme ve eğlence',
 			'finances.categories.other' => 'Diğer',
 			'finances.plan.title' => 'Ayın planım',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Gelirini kaydet: planın kendiliğinden dolar.',
 			'finances.plan.fixed' => 'sabit',
 			'finances.plan.toGive' => ({required Object amount}) => 'Verilecek: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Verildi',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} kadarı devredildi',
 			'finances.plan.toSave' => ({required Object amount}) => 'Kenara ayrılacak: ${amount}',
@@ -9226,7 +9232,7 @@ extension on TranslationsTr {
 			'invite.screen.discipleText' => 'Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.',
 			'invite.screen.toDisciple' => 'Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder',
 			'invite.screen.shareButton' => 'Bağlantımı paylaş',
-			'invite.screen.share' => ({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; her gün Tanrı\'yla birlikte büyümen için CMFI\'nin uygulaması: okumak, dinlemek ve incelemek için Kutsal Kitap, ilahiler, dua ve inziva zamanları, vaazlar, Kutsal Kitap oyunları, etkinlikler, hatta günlük raporun ve bütçen. Bağlantımla kaydol: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect\'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi davet edildi', other: '${n} kişi davet edildi', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi ilk haftasını tamamladı', other: '${n} kişi ilk haftasını tamamladı', ), 
@@ -9364,11 +9370,11 @@ extension on TranslationsTr {
 			'games.matchHint' => 'Soldaki bir öğeye, sonra sağdaki eşine dokun.',
 			'games.offlineTitle' => 'Çevrimdışı oyna',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bu kursun dersini indir', other: 'Bu kursun ${n} dersini indir', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineKept' => 'Kurs telefonunda saklanıyor',
 			'games.offlineLoading' => 'İndiriliyor…',
 			'games.offlineUpdate' => 'Güncelle',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineRemove' => 'Telefondan kaldır',
 			'games.offlineDone' => 'Kurs saklandı: ağ olmadan oynayabilirsin.',
 			'games.offlineBanner' => 'Çevrimdışı: derslerin ağ gelir gelmez gönderilecek.',

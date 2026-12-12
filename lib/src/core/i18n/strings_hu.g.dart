@@ -663,6 +663,7 @@ class _Translations$hymns$hu extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Szám, cím vagy szöveg';
 	@override String get openNumber => 'Ugrás egy számra';
+	@override String get backToTop => 'Vissza a tetejére';
 	@override late final _Translations$hymns$tabs$hu tabs = _Translations$hymns$tabs$hu._(_root);
 	@override String get chooseBook => 'Válaszd ki az énekeskönyvet';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
@@ -4223,6 +4224,8 @@ class _Translations$bible$studyHome$hu extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Igehely vagy szavak';
 	@override String get concordance => 'Konkordancia';
 	@override String get concordanceText => 'Egy szó az egész Bibliában';
+	@override String get dictionary => 'Szótár';
+	@override String get dictionaryText => 'A Biblia személyei, helyei és szavai';
 	@override String get meditation => 'Elmélkedés';
 	@override String get meditationText => 'A mai ige, átelmélkedve';
 	@override String get versions => 'Fordítások';
@@ -5041,7 +5044,7 @@ class _Translations$invite$screen$hu extends Translations$invite$screen$fr {
 	@override String get discipleText => 'A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.';
 	@override String get toDisciple => 'Valakivel együtt jársz? Küldd el a tanítványozói linkedet';
 	@override String get shareButton => 'Linkem megosztása';
-	@override String share({required Object link}) => 'Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: ${link}';
+	@override String share({required Object link}) => 'Meghívlak a CMFI Connectbe, a CMFI alkalmazásába, hogy minden nap növekedj Istennel: a Biblia olvasásra, hallgatásra és tanulmányozásra, énekek, ima és elcsendesedések, tanítások, bibliai játékok, események, sőt még a napi beszámolód és a pénzügyeid is. Regisztrálj a linkemmel: ${link}';
 	@override String discipleShare({required Object link}) => 'Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: '${n} meghívott személy',
@@ -6933,6 +6936,7 @@ extension on TranslationsHu {
 			'admin.empty' => 'Még nincs admin.',
 			'hymns.searchHint' => 'Szám, cím vagy szöveg',
 			'hymns.openNumber' => 'Ugrás egy számra',
+			'hymns.backToTop' => 'Vissza a tetejére',
 			'hymns.tabs.all' => 'Mind',
 			'hymns.tabs.favorites' => 'Kedvencek',
 			'hymns.tabs.recent' => 'Legutóbbiak',
@@ -7311,9 +7315,9 @@ extension on TranslationsHu {
 			'premium.yearText' => 'Az éved története: a hűséged, az imaidőd, a kiemelkedő pillanataid, megtartásra és megosztásra.',
 			'premium.freeForAll' => 'A Biblia, az ima, a lelkigyakorlatok, a jelentés és az énekek mindenki számára ingyenesek maradnak.',
 			'premium.includes' => 'A Premiummal',
-			'premium.end.channel' => 'A Premium vége',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'A Premium vége',
 			'premium.end.weekTitle' => 'A Premiumod hamarosan lejár',
 			'premium.end.weekBody' => ({required Object date}) => 'Még 7 nap van hátra, eddig: ${date}. Hosszabbítsd meg, hogy megtartsd az évedet és a widgetedet.',
 			'premium.end.dayTitle' => 'A Premiumod holnap lejár',
@@ -7825,9 +7829,9 @@ extension on TranslationsHu {
 			'bible.removeDownload' => 'Eltávolítás a telefonról',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Eltávolítod a(z) ${version} fordítást a telefonodról?',
 			'bible.removeDownloadText' => 'A már elolvasott fejezetek offline is elérhetők maradnak.',
-			'bible.offline' => 'Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.',
 			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
 			'bible.marks' => 'Verseim',
 			'bible.favorites' => 'Mentett',
@@ -7993,6 +7997,8 @@ extension on TranslationsHu {
 			'bible.studyHome.searchText' => 'Igehely vagy szavak',
 			'bible.studyHome.concordance' => 'Konkordancia',
 			'bible.studyHome.concordanceText' => 'Egy szó az egész Bibliában',
+			'bible.studyHome.dictionary' => 'Szótár',
+			'bible.studyHome.dictionaryText' => 'A Biblia személyei, helyei és szavai',
 			'bible.studyHome.meditation' => 'Elmélkedés',
 			'bible.studyHome.meditationText' => 'A mai ige, átelmélkedve',
 			'bible.studyHome.versions' => 'Fordítások',
@@ -8337,11 +8343,11 @@ extension on TranslationsHu {
 			'biblePlan.newTestament' => 'Újszövetség',
 			'biblePlan.order' => 'Sorrend',
 			'biblePlan.orders.canonical' => 'Könyvről könyvre',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Ó- + Újszövetség naponta',
 			'biblePlan.reminder' => 'Napi emlékeztető',
 			'biblePlan.reminderAt' => 'Emlékeztető ideje',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} fejezet ${days} nap alatt, naponta kb. ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} fejezet', other: '${n} fejezet', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} alatt',
@@ -8851,11 +8857,11 @@ extension on TranslationsHu {
 			'finances.categories.leisure' => 'Kikapcsolódás és szabadidő',
 			'finances.categories.other' => 'Egyéb',
 			'finances.plan.title' => 'Havi tervem',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Rögzítsd a jövedelmedet: a terved magától kitöltődik.',
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'Adandó: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Megadva',
 			'finances.plan.carried' => ({required Object amount}) => 'ebből ${amount} áthozva',
 			'finances.plan.toSave' => ({required Object amount}) => 'Félreteendő: ${amount}',
@@ -9228,7 +9234,7 @@ extension on TranslationsHu {
 			'invite.screen.discipleText' => 'A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.',
 			'invite.screen.toDisciple' => 'Valakivel együtt jársz? Küldd el a tanítványozói linkedet',
 			'invite.screen.shareButton' => 'Linkem megosztása',
-			'invite.screen.share' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, a CMFI alkalmazásába, hogy minden nap növekedj Istennel: a Biblia olvasásra, hallgatásra és tanulmányozásra, énekek, ima és elcsendesedések, tanítások, bibliai játékok, események, sőt még a napi beszámolód és a pénzügyeid is. Regisztrálj a linkemmel: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} meghívott személy', other: '${n} meghívott személy', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} teljesítette az első hetét', other: '${n} teljesítette az első hetét', ), 
@@ -9365,11 +9371,11 @@ extension on TranslationsHu {
 			'games.orderHint' => 'Koppints az elemekre a helyes sorrendben. Koppints egy helyre a kiürítéséhez.',
 			'games.matchHint' => 'Koppints egy elemre a bal oldalon, majd a hozzá illőre a jobb oldalon.',
 			'games.offlineTitle' => 'Játék offline',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'A kurzus leckéjének letöltése', other: 'A kurzus ${n} leckéjének letöltése', ), 
 			'games.offlineKept' => 'A kurzus a telefonodon van',
 			'games.offlineLoading' => 'Letöltés…',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineUpdate' => 'Frissítés',
 			'games.offlineRemove' => 'Eltávolítás a telefonról',
 			'games.offlineDone' => 'A kurzus letöltve: hálózat nélkül is játszhatsz.',

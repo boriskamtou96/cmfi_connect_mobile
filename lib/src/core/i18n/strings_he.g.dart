@@ -673,6 +673,7 @@ class _Translations$hymns$he extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'מספר, כותרת או מילים';
 	@override String get openNumber => 'עבור למספר';
+	@override String get backToTop => 'חזרה למעלה';
 	@override late final _Translations$hymns$tabs$he tabs = _Translations$hymns$tabs$he._(_root);
 	@override String get chooseBook => 'בחר את השירון';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
@@ -4363,6 +4364,8 @@ class _Translations$bible$studyHome$he extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'קטע או מילים';
 	@override String get concordance => 'מפתח מילים';
 	@override String get concordanceText => 'מילה בכל המקרא';
+	@override String get dictionary => 'מילון';
+	@override String get dictionaryText => 'אנשים, מקומות ומילים בכתבי הקודש';
 	@override String get meditation => 'הגות';
 	@override String get meditationText => 'פסוק היום, בהגות';
 	@override String get versions => 'תרגומים';
@@ -5200,7 +5203,7 @@ class _Translations$invite$screen$he extends Translations$invite$screen$fr {
 	@override String get discipleText => 'התלמיד העתידי שלך נרשם עם הקישור הזה: הוא שולח לך בקשת עושה תלמידים, שאתה מאשר בהקשה אחת. אחרי השבוע הראשון שלו, חודש Premium לכל אחד מכם.';
 	@override String get toDisciple => 'הולך עם מישהו? שלח את קישור עושה התלמידים שלך';
 	@override String get shareButton => 'שתף את הקישור שלי';
-	@override String share({required Object link}) => 'אני מזמין אותך ל-CMFI Connect, האפליקציה של הקהילה לרשום כל יום את ההליכה שלך עם אלוהים. הירשם עם הקישור שלי: ${link}';
+	@override String share({required Object link}) => 'הזמנה ממני ל-CMFI Connect, האפליקציה של CMFI לצמוח עם אלוהים בכל יום: כתבי הקודש לקריאה, להאזנה וללימוד, מזמורים, תפילה וזמני התבודדות, דרשות, משחקי תנ"ך, אירועים, ואפילו הדוח היומי והכספים שלך. הירשם/י עם הקישור שלי: ${link}';
 	@override String discipleShare({required Object link}) => 'אני מזמין אותך ל-CMFI Connect כדי ללכת איתך עם אלוהים. הירשם עם הקישור הזה ובחר בי כעושה התלמידים שלך: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
 		one: 'אדם אחד הוזמן',
@@ -7101,6 +7104,7 @@ extension on TranslationsHe {
 			'admin.empty' => 'עדיין אין מנהל.',
 			'hymns.searchHint' => 'מספר, כותרת או מילים',
 			'hymns.openNumber' => 'עבור למספר',
+			'hymns.backToTop' => 'חזרה למעלה',
 			'hymns.tabs.all' => 'הכול',
 			'hymns.tabs.favorites' => 'מועדפים',
 			'hymns.tabs.recent' => 'אחרונים',
@@ -7479,9 +7483,9 @@ extension on TranslationsHe {
 			'premium.yearText' => 'סיפור השנה שלך: הנאמנות שלך, זמן התפילה שלך, רגעי השיא שלך, לשמירה ולשיתוף.',
 			'premium.freeForAll' => 'המקרא, התפילה, הריטריטים, הדוח והשירים נשארים חינם לכולם.',
 			'premium.includes' => 'עם Premium',
-			'premium.end.channel' => 'סיום Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'סיום Premium',
 			'premium.end.weekTitle' => 'ה-Premium שלך מסתיים בקרוב',
 			'premium.end.weekBody' => ({required Object date}) => 'נותרו 7 ימים, עד ${date}. הארך אותו כדי לשמור על השנה ועל הווידג׳ט שלך.',
 			'premium.end.dayTitle' => 'ה-Premium שלך מסתיים מחר',
@@ -7993,9 +7997,9 @@ extension on TranslationsHe {
 			'bible.removeDownload' => 'הסר מהטלפון',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'להסיר את ${version} מהטלפון שלך?',
 			'bible.removeDownloadText' => 'הפרקים שכבר קראת נשארים זמינים במצב לא מקוון.',
-			'bible.offline' => 'הפרק הזה עדיין לא בטלפון שלך. התחבר שוב לרשת, או הורד את המקרא הזה כדי לקרוא אותו בלי רשת.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'הפרק הזה עדיין לא בטלפון שלך. התחבר שוב לרשת, או הורד את המקרא הזה כדי לקרוא אותו בלי רשת.',
 			'bible.notInVersion' => 'הקטע הזה אינו בתרגום הזה.',
 			'bible.marks' => 'הפסוקים שלי',
 			'bible.favorites' => 'שמורים',
@@ -8161,6 +8165,8 @@ extension on TranslationsHe {
 			'bible.studyHome.searchText' => 'קטע או מילים',
 			'bible.studyHome.concordance' => 'מפתח מילים',
 			'bible.studyHome.concordanceText' => 'מילה בכל המקרא',
+			'bible.studyHome.dictionary' => 'מילון',
+			'bible.studyHome.dictionaryText' => 'אנשים, מקומות ומילים בכתבי הקודש',
 			'bible.studyHome.meditation' => 'הגות',
 			'bible.studyHome.meditationText' => 'פסוק היום, בהגות',
 			'bible.studyHome.versions' => 'תרגומים',
@@ -8505,11 +8511,11 @@ extension on TranslationsHe {
 			'biblePlan.newTestament' => 'הברית החדשה',
 			'biblePlan.order' => 'סדר',
 			'biblePlan.orders.canonical' => 'ספר אחר ספר',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'ישנה + חדשה בכל יום',
 			'biblePlan.reminder' => 'תזכורת יומית',
 			'biblePlan.reminderAt' => 'שעת התזכורת',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} פרקים ב-${days} ימים, בערך ${perDay} ביום',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'פרק אחד', two: 'שני פרקים', other: '${n} פרקים', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'ב-${days}',
@@ -9019,11 +9025,11 @@ extension on TranslationsHe {
 			'finances.categories.leisure' => 'בילויים ופנאי',
 			'finances.categories.other' => 'אחר',
 			'finances.plan.title' => 'התוכנית שלי לחודש',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'רשום את ההכנסות שלך: התוכנית תתמלא מעצמה.',
 			'finances.plan.fixed' => 'קבוע',
 			'finances.plan.toGive' => ({required Object amount}) => 'לתת: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'ניתן',
 			'finances.plan.carried' => ({required Object amount}) => 'מתוכם ${amount} הועברו',
 			'finances.plan.toSave' => ({required Object amount}) => 'להפריש: ${amount}',
@@ -9396,7 +9402,7 @@ extension on TranslationsHe {
 			'invite.screen.discipleText' => 'התלמיד העתידי שלך נרשם עם הקישור הזה: הוא שולח לך בקשת עושה תלמידים, שאתה מאשר בהקשה אחת. אחרי השבוע הראשון שלו, חודש Premium לכל אחד מכם.',
 			'invite.screen.toDisciple' => 'הולך עם מישהו? שלח את קישור עושה התלמידים שלך',
 			'invite.screen.shareButton' => 'שתף את הקישור שלי',
-			'invite.screen.share' => ({required Object link}) => 'אני מזמין אותך ל-CMFI Connect, האפליקציה של הקהילה לרשום כל יום את ההליכה שלך עם אלוהים. הירשם עם הקישור שלי: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'הזמנה ממני ל-CMFI Connect, האפליקציה של CMFI לצמוח עם אלוהים בכל יום: כתבי הקודש לקריאה, להאזנה וללימוד, מזמורים, תפילה וזמני התבודדות, דרשות, משחקי תנ"ך, אירועים, ואפילו הדוח היומי והכספים שלך. הירשם/י עם הקישור שלי: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'אני מזמין אותך ל-CMFI Connect כדי ללכת איתך עם אלוהים. הירשם עם הקישור הזה ובחר בי כעושה התלמידים שלך: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'אדם אחד הוזמן', two: '${n} אנשים הוזמנו', other: '${n} אנשים הוזמנו', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: '${n} השלים את השבוע הראשון', two: '${n} השלימו את השבוע הראשון', other: '${n} השלימו את השבוע הראשון', ), 
@@ -9533,11 +9539,11 @@ extension on TranslationsHe {
 			'games.orderHint' => 'הקש על הפריטים בסדר הנכון. הקש על מקום כדי לרוקן אותו.',
 			'games.matchHint' => 'הקש על פריט בצד אחד, ואז על הפריט שמתאים לו בצד השני.',
 			'games.offlineTitle' => 'שחק במצב לא מקוון',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'הורד את השיעור של הקורס הזה', two: 'הורד את שני השיעורים של הקורס הזה', other: 'הורד את ${n} השיעורים של הקורס הזה', ), 
 			'games.offlineKept' => 'הקורס שמור בטלפון שלך',
 			'games.offlineLoading' => 'מוריד…',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineUpdate' => 'עדכן',
 			'games.offlineRemove' => 'הסר מהטלפון',
 			'games.offlineDone' => 'הקורס נשמר: אפשר לשחק בלי רשת.',

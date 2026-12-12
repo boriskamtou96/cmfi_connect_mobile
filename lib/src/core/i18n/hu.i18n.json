@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Szám, cím vagy szöveg",
     "openNumber": "Ugrás egy számra",
+    "backToTop": "Vissza a tetejére",
     "tabs": {
       "all": "Mind",
       "favorites": "Kedvencek",
@@ -2153,6 +2154,8 @@
       "searchText": "Igehely vagy szavak",
       "concordance": "Konkordancia",
       "concordanceText": "Egy szó az egész Bibliában",
+      "dictionary": "Szótár",
+      "dictionaryText": "A Biblia személyei, helyei és szavai",
       "meditation": "Elmélkedés",
       "meditationText": "A mai ige, átelmélkedve",
       "versions": "Fordítások",
@@ -3833,7 +3836,7 @@
       "discipleText": "A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.",
       "toDisciple": "Valakivel együtt jársz? Küldd el a tanítványozói linkedet",
       "shareButton": "Linkem megosztása",
-      "share": "Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: {link}",
+      "share": "Meghívlak a CMFI Connectbe, a CMFI alkalmazásába, hogy minden nap növekedj Istennel: a Biblia olvasásra, hallgatásra és tanulmányozásra, énekek, ima és elcsendesedések, tanítások, bibliai játékok, események, sőt még a napi beszámolód és a pénzügyeid is. Regisztrálj a linkemmel: {link}",
       "discipleShare": "Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: {link}",
       "invited(plural, param=n)": {
         "one": "{n} meghívott személy",

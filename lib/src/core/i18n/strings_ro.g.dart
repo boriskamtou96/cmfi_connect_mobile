@@ -673,6 +673,7 @@ class _Translations$hymns$ro extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Număr, titlu sau cuvinte';
 	@override String get openNumber => 'Mergi la un număr';
+	@override String get backToTop => 'Înapoi sus';
 	@override late final _Translations$hymns$tabs$ro tabs = _Translations$hymns$tabs$ro._(_root);
 	@override String get chooseBook => 'Alege cărticica de cântări';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
@@ -4363,6 +4364,8 @@ class _Translations$bible$studyHome$ro extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Un pasaj sau cuvinte';
 	@override String get concordance => 'Concordanță';
 	@override String get concordanceText => 'Un cuvânt în toată Biblia';
+	@override String get dictionary => 'Dicționar';
+	@override String get dictionaryText => 'Persoane, locuri și cuvinte din Biblie';
 	@override String get meditation => 'Meditație';
 	@override String get meditationText => 'Versetul de azi, meditat';
 	@override String get versions => 'Versiuni';
@@ -5200,7 +5203,7 @@ class _Translations$invite$screen$ro extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Viitorul tău ucenic se înscrie cu acest link: îți trimite o cerere de ucenicizator, pe care o accepți dintr-o atingere. După prima lui săptămână, o lună de Premium pentru fiecare dintre voi.';
 	@override String get toDisciple => 'Însoțești pe cineva? Trimite-i linkul tău de ucenicizator';
 	@override String get shareButton => 'Împărtășește linkul meu';
-	@override String share({required Object link}) => 'Te invit pe CMFI Connect, aplicația comunității ca să-ți notezi zilnic umblarea cu Dumnezeu. Înscrie-te cu linkul meu: ${link}';
+	@override String share({required Object link}) => 'Te invit pe CMFI Connect, aplicația CMFI ca să crești cu Dumnezeu în fiecare zi: Biblia de citit, ascultat și studiat, cântări, rugăciune și retrageri, învățături, jocuri biblice, evenimente, și chiar raportul tău zilnic și finanțele tale. Înscrie-te cu linkul meu: ${link}';
 	@override String discipleShare({required Object link}) => 'Te invit pe CMFI Connect ca să te însoțesc în umblarea cu Dumnezeu. Înscrie-te cu acest link și alege-mă ca ucenicizator: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
 		one: '${n} persoană invitată',
@@ -7101,6 +7104,7 @@ extension on TranslationsRo {
 			'admin.empty' => 'Încă niciun administrator.',
 			'hymns.searchHint' => 'Număr, titlu sau cuvinte',
 			'hymns.openNumber' => 'Mergi la un număr',
+			'hymns.backToTop' => 'Înapoi sus',
 			'hymns.tabs.all' => 'Toate',
 			'hymns.tabs.favorites' => 'Favorite',
 			'hymns.tabs.recent' => 'Recente',
@@ -7479,9 +7483,9 @@ extension on TranslationsRo {
 			'premium.yearText' => 'Povestea anului tău: credincioșia ta, timpul tău de rugăciune, momentele tale de vârf, de păstrat și de împărtășit.',
 			'premium.freeForAll' => 'Biblia, rugăciunea, retragerile, raportul și cântările rămân gratuite pentru toți.',
 			'premium.includes' => 'Cu Premium',
-			'premium.end.channel' => 'Sfârșitul Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Sfârșitul Premium',
 			'premium.end.weekTitle' => 'Premium se termină în curând',
 			'premium.end.weekBody' => ({required Object date}) => 'Au mai rămas 7 zile, până pe ${date}. Prelungește-l ca să-ți păstrezi anul și widgetul.',
 			'premium.end.dayTitle' => 'Premium se termină mâine',
@@ -7993,9 +7997,9 @@ extension on TranslationsRo {
 			'bible.removeDownload' => 'Elimină de pe telefon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Elimini ${version} de pe telefon?',
 			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
-			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
 			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
 			'bible.marks' => 'Versetele mele',
 			'bible.favorites' => 'Salvate',
@@ -8161,6 +8165,8 @@ extension on TranslationsRo {
 			'bible.studyHome.searchText' => 'Un pasaj sau cuvinte',
 			'bible.studyHome.concordance' => 'Concordanță',
 			'bible.studyHome.concordanceText' => 'Un cuvânt în toată Biblia',
+			'bible.studyHome.dictionary' => 'Dicționar',
+			'bible.studyHome.dictionaryText' => 'Persoane, locuri și cuvinte din Biblie',
 			'bible.studyHome.meditation' => 'Meditație',
 			'bible.studyHome.meditationText' => 'Versetul de azi, meditat',
 			'bible.studyHome.versions' => 'Versiuni',
@@ -8505,11 +8511,11 @@ extension on TranslationsRo {
 			'biblePlan.newTestament' => 'Noul Testament',
 			'biblePlan.order' => 'Ordine',
 			'biblePlan.orders.canonical' => 'Carte după carte',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'VT + NT în fiecare zi',
 			'biblePlan.reminder' => 'Memento zilnic',
 			'biblePlan.reminderAt' => 'Ora mementoului',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capitole în ${days} zile, aproximativ ${perDay} pe zi',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} capitol', few: '${n} capitole', other: '${n} de capitole', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'în ${days}',
@@ -9019,11 +9025,11 @@ extension on TranslationsRo {
 			'finances.categories.leisure' => 'Ieșiri și timp liber',
 			'finances.categories.other' => 'Altele',
 			'finances.plan.title' => 'Planul meu pentru lună',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Notează-ți veniturile: planul tău se completează singur.',
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'De dat: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Dat',
 			'finances.plan.carried' => ({required Object amount}) => 'din care ${amount} reportați',
 			'finances.plan.toSave' => ({required Object amount}) => 'De pus deoparte: ${amount}',
@@ -9396,7 +9402,7 @@ extension on TranslationsRo {
 			'invite.screen.discipleText' => 'Viitorul tău ucenic se înscrie cu acest link: îți trimite o cerere de ucenicizator, pe care o accepți dintr-o atingere. După prima lui săptămână, o lună de Premium pentru fiecare dintre voi.',
 			'invite.screen.toDisciple' => 'Însoțești pe cineva? Trimite-i linkul tău de ucenicizator',
 			'invite.screen.shareButton' => 'Împărtășește linkul meu',
-			'invite.screen.share' => ({required Object link}) => 'Te invit pe CMFI Connect, aplicația comunității ca să-ți notezi zilnic umblarea cu Dumnezeu. Înscrie-te cu linkul meu: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Te invit pe CMFI Connect, aplicația CMFI ca să crești cu Dumnezeu în fiecare zi: Biblia de citit, ascultat și studiat, cântări, rugăciune și retrageri, învățături, jocuri biblice, evenimente, și chiar raportul tău zilnic și finanțele tale. Înscrie-te cu linkul meu: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Te invit pe CMFI Connect ca să te însoțesc în umblarea cu Dumnezeu. Înscrie-te cu acest link și alege-mă ca ucenicizator: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} persoană invitată', few: '${n} persoane invitate', other: '${n} de persoane invitate', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} și-a făcut prima săptămână', few: '${n} și-au făcut prima săptămână', other: '${n} și-au făcut prima săptămână', ), 
@@ -9533,11 +9539,11 @@ extension on TranslationsRo {
 			'games.orderHint' => 'Atinge elementele în ordinea corectă. Atinge un loc ca să-l golești.',
 			'games.matchHint' => 'Atinge un element din stânga, apoi pe cel care i se potrivește din dreapta.',
 			'games.offlineTitle' => 'Joacă offline',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Descarcă lecția acestui curs', few: 'Descarcă cele ${n} lecții ale acestui curs', other: 'Descarcă cele ${n} de lecții ale acestui curs', ), 
 			'games.offlineKept' => 'Curs păstrat pe telefonul tău',
 			'games.offlineLoading' => 'Se descarcă…',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineUpdate' => 'Actualizează',
 			'games.offlineRemove' => 'Elimină de pe telefon',
 			'games.offlineDone' => 'Curs păstrat: poți juca fără rețea.',

@@ -663,6 +663,7 @@ class _Translations$hymns$nl extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Nummer, titel of woorden';
 	@override String get openNumber => 'Naar een nummer gaan';
+	@override String get backToTop => 'Terug naar boven';
 	@override late final _Translations$hymns$tabs$nl tabs = _Translations$hymns$tabs$nl._(_root);
 	@override String get chooseBook => 'Kies het liedboek';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
@@ -4223,6 +4224,8 @@ class _Translations$bible$studyHome$nl extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Een passage of woorden';
 	@override String get concordance => 'Concordantie';
 	@override String get concordanceText => 'Een woord in de hele Bijbel';
+	@override String get dictionary => 'Woordenboek';
+	@override String get dictionaryText => 'Personen, plaatsen en woorden uit de Bijbel';
 	@override String get meditation => 'Meditatie';
 	@override String get meditationText => 'Het vers van vandaag, overdacht';
 	@override String get versions => 'Vertalingen';
@@ -5041,7 +5044,7 @@ class _Translations$invite$screen$nl extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Je toekomstige discipel meldt zich aan met deze link: hij of zij stuurt je een verzoek als discipelmaker, dat je met één tik accepteert. Na de eerste week krijgen jullie allebei een maand Premium.';
 	@override String get toDisciple => 'Loop je met iemand mee? Stuur je discipelmakerlink';
 	@override String get shareButton => 'Mijn link delen';
-	@override String share({required Object link}) => 'Ik nodig je uit voor CMFI Connect, de app van de gemeenschap om elke dag je wandel met God bij te houden. Meld je aan met mijn link: ${link}';
+	@override String share({required Object link}) => 'Ik nodig je uit voor CMFI Connect, de app van CMFI om elke dag met God te groeien: de Bijbel om te lezen, te beluisteren en te bestuderen, liederen, gebed en stille tijden, onderwijs, Bijbelspellen, evenementen, en zelfs je dagverslag en je financiën. Meld je aan met mijn link: ${link}';
 	@override String discipleShare({required Object link}) => 'Ik nodig je uit voor CMFI Connect, zodat ik met je mee kan lopen in je wandel met God. Meld je aan met deze link en kies mij als discipelmaker: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
 		one: '${n} persoon uitgenodigd',
@@ -6933,6 +6936,7 @@ extension on TranslationsNl {
 			'admin.empty' => 'Nog geen beheerder.',
 			'hymns.searchHint' => 'Nummer, titel of woorden',
 			'hymns.openNumber' => 'Naar een nummer gaan',
+			'hymns.backToTop' => 'Terug naar boven',
 			'hymns.tabs.all' => 'Alle',
 			'hymns.tabs.favorites' => 'Favorieten',
 			'hymns.tabs.recent' => 'Recent',
@@ -7311,9 +7315,9 @@ extension on TranslationsNl {
 			'premium.yearText' => 'Het verhaal van je jaar: je trouw, je gebedstijd, je hoogtepunten, om te bewaren en te delen.',
 			'premium.freeForAll' => 'De Bijbel, het gebed, de retraites, het rapport en de liederen blijven gratis voor iedereen.',
 			'premium.includes' => 'Met Premium',
-			'premium.end.channel' => 'Einde van Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Einde van Premium',
 			'premium.end.weekTitle' => 'Je Premium eindigt binnenkort',
 			'premium.end.weekBody' => ({required Object date}) => 'Nog 7 dagen, tot ${date}. Verleng het om je jaar en je widget te behouden.',
 			'premium.end.dayTitle' => 'Je Premium eindigt morgen',
@@ -7825,9 +7829,9 @@ extension on TranslationsNl {
 			'bible.removeDownload' => 'Van telefoon verwijderen',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} van je telefoon verwijderen?',
 			'bible.removeDownloadText' => 'De hoofdstukken die je al hebt gelezen, blijven offline beschikbaar.',
-			'bible.offline' => 'Dit hoofdstuk staat nog niet op je telefoon. Ga weer online, of download deze Bijbel om hem zonder netwerk te lezen.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Dit hoofdstuk staat nog niet op je telefoon. Ga weer online, of download deze Bijbel om hem zonder netwerk te lezen.',
 			'bible.notInVersion' => 'Deze passage staat niet in deze vertaling.',
 			'bible.marks' => 'Mijn verzen',
 			'bible.favorites' => 'Bewaard',
@@ -7993,6 +7997,8 @@ extension on TranslationsNl {
 			'bible.studyHome.searchText' => 'Een passage of woorden',
 			'bible.studyHome.concordance' => 'Concordantie',
 			'bible.studyHome.concordanceText' => 'Een woord in de hele Bijbel',
+			'bible.studyHome.dictionary' => 'Woordenboek',
+			'bible.studyHome.dictionaryText' => 'Personen, plaatsen en woorden uit de Bijbel',
 			'bible.studyHome.meditation' => 'Meditatie',
 			'bible.studyHome.meditationText' => 'Het vers van vandaag, overdacht',
 			'bible.studyHome.versions' => 'Vertalingen',
@@ -8337,11 +8343,11 @@ extension on TranslationsNl {
 			'biblePlan.newTestament' => 'Nieuwe Testament',
 			'biblePlan.order' => 'Volgorde',
 			'biblePlan.orders.canonical' => 'Boek voor boek',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'OT + NT elke dag',
 			'biblePlan.reminder' => 'Dagelijkse herinnering',
 			'biblePlan.reminderAt' => 'Tijd van de herinnering',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} hoofdstukken in ${days} dagen, ongeveer ${perDay} per dag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} hoofdstuk', other: '${n} hoofdstukken', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'in ${days}',
@@ -8851,11 +8857,11 @@ extension on TranslationsNl {
 			'finances.categories.leisure' => 'Uitjes en vrije tijd',
 			'finances.categories.other' => 'Overig',
 			'finances.plan.title' => 'Mijn plan voor de maand',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Noteer je inkomen: je plan vult zichzelf in.',
 			'finances.plan.fixed' => 'vast',
 			'finances.plan.toGive' => ({required Object amount}) => 'Te geven: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Gegeven',
 			'finances.plan.carried' => ({required Object amount}) => 'waarvan ${amount} overgedragen',
 			'finances.plan.toSave' => ({required Object amount}) => 'Opzij te zetten: ${amount}',
@@ -9228,7 +9234,7 @@ extension on TranslationsNl {
 			'invite.screen.discipleText' => 'Je toekomstige discipel meldt zich aan met deze link: hij of zij stuurt je een verzoek als discipelmaker, dat je met één tik accepteert. Na de eerste week krijgen jullie allebei een maand Premium.',
 			'invite.screen.toDisciple' => 'Loop je met iemand mee? Stuur je discipelmakerlink',
 			'invite.screen.shareButton' => 'Mijn link delen',
-			'invite.screen.share' => ({required Object link}) => 'Ik nodig je uit voor CMFI Connect, de app van de gemeenschap om elke dag je wandel met God bij te houden. Meld je aan met mijn link: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Ik nodig je uit voor CMFI Connect, de app van CMFI om elke dag met God te groeien: de Bijbel om te lezen, te beluisteren en te bestuderen, liederen, gebed en stille tijden, onderwijs, Bijbelspellen, evenementen, en zelfs je dagverslag en je financiën. Meld je aan met mijn link: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Ik nodig je uit voor CMFI Connect, zodat ik met je mee kan lopen in je wandel met God. Meld je aan met deze link en kies mij als discipelmaker: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} persoon uitgenodigd', other: '${n} personen uitgenodigd', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} heeft de eerste week gehaald', other: '${n} hebben de eerste week gehaald', ), 
@@ -9365,11 +9371,11 @@ extension on TranslationsNl {
 			'games.orderHint' => 'Tik de items in de juiste volgorde aan. Tik op een plek om hem leeg te maken.',
 			'games.matchHint' => 'Tik links op een item en dan rechts op het item dat erbij hoort.',
 			'games.offlineTitle' => 'Offline spelen',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'De les van deze cursus downloaden', other: 'De ${n} lessen van deze cursus downloaden', ), 
 			'games.offlineKept' => 'Cursus bewaard op je telefoon',
 			'games.offlineLoading' => 'Downloaden…',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineUpdate' => 'Bijwerken',
 			'games.offlineRemove' => 'Van de telefoon verwijderen',
 			'games.offlineDone' => 'Cursus bewaard: je kunt zonder netwerk spelen.',

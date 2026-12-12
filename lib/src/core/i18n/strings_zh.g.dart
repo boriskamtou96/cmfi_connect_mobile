@@ -653,6 +653,7 @@ class Translations$hymns$zh extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => '编号、标题或歌词';
 	@override String get openNumber => '按编号查找';
+	@override String get backToTop => '返回顶部';
 	@override late final Translations$hymns$tabs$zh tabs = Translations$hymns$tabs$zh.internal(_root);
 	@override String get chooseBook => '选择诗歌本';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
@@ -4097,6 +4098,8 @@ class Translations$bible$studyHome$zh extends Translations$bible$studyHome$fr {
 	@override String get searchText => '经文或词语';
 	@override String get concordance => '经文汇编';
 	@override String get concordanceText => '一个词在整本圣经中';
+	@override String get dictionary => '词典';
+	@override String get dictionaryText => '圣经中的人物、地名和词语';
 	@override String get meditation => '默想';
 	@override String get meditationText => '默想今日经文';
 	@override String get versions => '译本';
@@ -4891,7 +4894,7 @@ class Translations$invite$screen$zh extends Translations$invite$screen$fr {
 	@override String get discipleText => '你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。';
 	@override String get toDisciple => '你在陪伴某人吗？发送你的门徒培育者链接';
 	@override String get shareButton => '分享我的链接';
-	@override String share({required Object link}) => '我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：${link}';
+	@override String share({required Object link}) => '我邀请你加入 CMFI Connect，这是 CMFI 的应用，帮助你每天与神一同成长：阅读、聆听和研读圣经，诗歌，祷告与退修，讲道，圣经游戏，活动，还有你的每日记录和财务。用我的链接注册：${link}';
 	@override String discipleShare({required Object link}) => '我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '已邀请 ${n} 人',
@@ -6774,6 +6777,7 @@ extension on TranslationsZh {
 			'admin.empty' => '暂时还没有管理员。',
 			'hymns.searchHint' => '编号、标题或歌词',
 			'hymns.openNumber' => '按编号查找',
+			'hymns.backToTop' => '返回顶部',
 			'hymns.tabs.all' => '全部',
 			'hymns.tabs.favorites' => '收藏',
 			'hymns.tabs.recent' => '最近',
@@ -7152,9 +7156,9 @@ extension on TranslationsZh {
 			'premium.yearText' => '你一年的故事：你的忠心、祷告时间、精彩时刻，可保存也可分享。',
 			'premium.freeForAll' => '圣经、祷告、退修、报告和诗歌对所有人始终免费。',
 			'premium.includes' => 'Premium 包含',
-			'premium.end.channel' => 'Premium 到期',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium 到期',
 			'premium.end.weekTitle' => '你的 Premium 即将到期',
 			'premium.end.weekBody' => ({required Object date}) => '还剩 7 天，到 ${date} 为止。续期即可保留你的年度回顾和小组件。',
 			'premium.end.dayTitle' => '你的 Premium 明天到期',
@@ -7666,9 +7670,9 @@ extension on TranslationsZh {
 			'bible.removeDownload' => '从手机移除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '从手机移除 ${version}？',
 			'bible.removeDownloadText' => '你已读过的章节仍可离线阅读。',
-			'bible.offline' => '这一章还不在你的手机上。请重新联网，或下载这本圣经以便离线阅读。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => '这一章还不在你的手机上。请重新联网，或下载这本圣经以便离线阅读。',
 			'bible.notInVersion' => '这个译本中没有这段经文。',
 			'bible.marks' => '我的经文',
 			'bible.favorites' => '收藏',
@@ -7834,6 +7838,8 @@ extension on TranslationsZh {
 			'bible.studyHome.searchText' => '经文或词语',
 			'bible.studyHome.concordance' => '经文汇编',
 			'bible.studyHome.concordanceText' => '一个词在整本圣经中',
+			'bible.studyHome.dictionary' => '词典',
+			'bible.studyHome.dictionaryText' => '圣经中的人物、地名和词语',
 			'bible.studyHome.meditation' => '默想',
 			'bible.studyHome.meditationText' => '默想今日经文',
 			'bible.studyHome.versions' => '译本',
@@ -8178,11 +8184,11 @@ extension on TranslationsZh {
 			'biblePlan.newTestament' => '新约',
 			'biblePlan.order' => '顺序',
 			'biblePlan.orders.canonical' => '按书卷顺序',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '新旧约每天',
 			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒时间',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天读 ${chapters} 章，每天约 ${perDay} 章',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days}读完',
@@ -8692,11 +8698,11 @@ extension on TranslationsZh {
 			'finances.categories.leisure' => '外出与休闲',
 			'finances.categories.other' => '其他',
 			'finances.plan.title' => '我的本月计划',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => '记下你的收入：计划会自动填好。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => '待奉献：${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => '已奉献',
 			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 为结转',
 			'finances.plan.toSave' => ({required Object amount}) => '待存入：${amount}',
@@ -9064,7 +9070,7 @@ extension on TranslationsZh {
 			'invite.screen.discipleText' => '你未来的门徒用这个链接注册：他会向你发送门徒培育者请求，你轻点一下即可接受。他完成第一周后，你们各得一个月 Premium。',
 			'invite.screen.toDisciple' => '你在陪伴某人吗？发送你的门徒培育者链接',
 			'invite.screen.shareButton' => '分享我的链接',
-			'invite.screen.share' => ({required Object link}) => '我邀请你加入 CMFI Connect，这是团契的应用，每天记录你与神同行的脚步。用我的链接注册：${link}',
+			'invite.screen.share' => ({required Object link}) => '我邀请你加入 CMFI Connect，这是 CMFI 的应用，帮助你每天与神一同成长：阅读、聆听和研读圣经，诗歌，祷告与退修，讲道，圣经游戏，活动，还有你的每日记录和财务。用我的链接注册：${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => '我邀请你加入 CMFI Connect，好在你与神同行的路上陪伴你。用这个链接注册，并选择我作为你的门徒培育者：${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已邀请 ${n} 人', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 人完成了第一周', ), 
@@ -9206,11 +9212,11 @@ extension on TranslationsZh {
 			'games.offlineLoading' => '正在下载…',
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => '从手机移除',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineDone' => '课程已保存：没有网络也能玩。',
 			'games.offlineBanner' => '离线：网络恢复后会立即发送你的课程。',
 			'games.flightShort' => '额外',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineKeptShort' => '已保存',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 节课', ), 
 			'games.flightTitle' => '飞翔的经文',

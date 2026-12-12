@@ -653,6 +653,7 @@ class _Translations$hymns$vi extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Số, tựa đề hoặc lời bài hát';
 	@override String get openNumber => 'Đến một số';
+	@override String get backToTop => 'Lên đầu trang';
 	@override late final _Translations$hymns$tabs$vi tabs = _Translations$hymns$tabs$vi._(_root);
 	@override String get chooseBook => 'Chọn sách thánh ca';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
@@ -4083,6 +4084,8 @@ class _Translations$bible$studyHome$vi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Một đoạn hoặc các từ';
 	@override String get concordance => 'Bảng tra cứu từ';
 	@override String get concordanceText => 'Một từ trong cả Kinh Thánh';
+	@override String get dictionary => 'Từ điển';
+	@override String get dictionaryText => 'Nhân vật, địa danh và từ ngữ trong Kinh Thánh';
 	@override String get meditation => 'Suy ngẫm';
 	@override String get meditationText => 'Câu Kinh Thánh hôm nay, để suy ngẫm';
 	@override String get versions => 'Bản dịch';
@@ -4881,7 +4884,7 @@ class _Translations$invite$screen$vi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Môn đồ tương lai của bạn đăng ký bằng liên kết này: họ gửi cho bạn một yêu cầu người đào tạo môn đồ, bạn chấp nhận chỉ với một chạm. Sau tuần đầu tiên của họ, mỗi người được một tháng Premium.';
 	@override String get toDisciple => 'Bạn đang đồng hành với ai đó? Gửi liên kết người đào tạo môn đồ của bạn';
 	@override String get shareButton => 'Chia sẻ liên kết của tôi';
-	@override String share({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của cộng đồng để ghi lại bước đi với Đức Chúa Trời mỗi ngày. Hãy đăng ký bằng liên kết của mình: ${link}';
+	@override String share({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của CMFI để lớn lên cùng Đức Chúa Trời mỗi ngày: Kinh Thánh để đọc, nghe và học, thánh ca, cầu nguyện và tĩnh tâm, bài giảng, trò chơi Kinh Thánh, sự kiện, và cả báo cáo hằng ngày lẫn tài chính của bạn. Đăng ký bằng liên kết của mình: ${link}';
 	@override String discipleShare({required Object link}) => 'Mình mời bạn dùng CMFI Connect để mình có thể đồng hành với bạn trong bước đi với Đức Chúa Trời. Hãy đăng ký bằng liên kết này và chọn mình làm người đào tạo môn đồ của bạn: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: 'Đã mời ${n} người',
@@ -6764,6 +6767,7 @@ extension on TranslationsVi {
 			'admin.empty' => 'Chưa có quản trị viên nào.',
 			'hymns.searchHint' => 'Số, tựa đề hoặc lời bài hát',
 			'hymns.openNumber' => 'Đến một số',
+			'hymns.backToTop' => 'Lên đầu trang',
 			'hymns.tabs.all' => 'Tất cả',
 			'hymns.tabs.favorites' => 'Yêu thích',
 			'hymns.tabs.recent' => 'Gần đây',
@@ -7142,9 +7146,9 @@ extension on TranslationsVi {
 			'premium.yearText' => 'Câu chuyện về năm của bạn: sự thành tín, thời gian cầu nguyện, những điểm nổi bật, để lưu giữ và chia sẻ.',
 			'premium.freeForAll' => 'Kinh Thánh, cầu nguyện, giờ tĩnh nguyện, báo cáo và thánh ca vẫn miễn phí cho mọi người.',
 			'premium.includes' => 'Với Premium',
-			'premium.end.channel' => 'Premium sắp hết hạn',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium sắp hết hạn',
 			'premium.end.weekTitle' => 'Premium của bạn sắp hết hạn',
 			'premium.end.weekBody' => ({required Object date}) => 'Còn 7 ngày, đến ${date}. Hãy gia hạn để giữ năm của bạn và tiện ích.',
 			'premium.end.dayTitle' => 'Premium của bạn hết hạn vào ngày mai',
@@ -7656,9 +7660,9 @@ extension on TranslationsVi {
 			'bible.removeDownload' => 'Xóa khỏi điện thoại',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Xóa ${version} khỏi điện thoại?',
 			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
-			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
 			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
 			'bible.marks' => 'Các câu của tôi',
 			'bible.favorites' => 'Đã lưu',
@@ -7824,6 +7828,8 @@ extension on TranslationsVi {
 			'bible.studyHome.searchText' => 'Một đoạn hoặc các từ',
 			'bible.studyHome.concordance' => 'Bảng tra cứu từ',
 			'bible.studyHome.concordanceText' => 'Một từ trong cả Kinh Thánh',
+			'bible.studyHome.dictionary' => 'Từ điển',
+			'bible.studyHome.dictionaryText' => 'Nhân vật, địa danh và từ ngữ trong Kinh Thánh',
 			'bible.studyHome.meditation' => 'Suy ngẫm',
 			'bible.studyHome.meditationText' => 'Câu Kinh Thánh hôm nay, để suy ngẫm',
 			'bible.studyHome.versions' => 'Bản dịch',
@@ -8168,11 +8174,11 @@ extension on TranslationsVi {
 			'biblePlan.newTestament' => 'Tân Ước',
 			'biblePlan.order' => 'Thứ tự',
 			'biblePlan.orders.canonical' => 'Từng sách một',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Cựu Ước + Tân Ước mỗi ngày',
 			'biblePlan.reminder' => 'Nhắc nhở hằng ngày',
 			'biblePlan.reminderAt' => 'Giờ nhắc',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chương trong ${days} ngày, khoảng ${perDay} mỗi ngày',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} chương', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'trong ${days}',
@@ -8682,11 +8688,11 @@ extension on TranslationsVi {
 			'finances.categories.leisure' => 'Đi chơi và giải trí',
 			'finances.categories.other' => 'Khác',
 			'finances.plan.title' => 'Kế hoạch tháng của tôi',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Hãy ghi thu nhập của bạn: kế hoạch sẽ tự điền.',
 			'finances.plan.fixed' => 'cố định',
 			'finances.plan.toGive' => ({required Object amount}) => 'Cần dâng: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'Đã dâng',
 			'finances.plan.carried' => ({required Object amount}) => 'trong đó ${amount} chuyển từ tháng trước',
 			'finances.plan.toSave' => ({required Object amount}) => 'Cần để dành: ${amount}',
@@ -9058,7 +9064,7 @@ extension on TranslationsVi {
 			'invite.screen.discipleText' => 'Môn đồ tương lai của bạn đăng ký bằng liên kết này: họ gửi cho bạn một yêu cầu người đào tạo môn đồ, bạn chấp nhận chỉ với một chạm. Sau tuần đầu tiên của họ, mỗi người được một tháng Premium.',
 			'invite.screen.toDisciple' => 'Bạn đang đồng hành với ai đó? Gửi liên kết người đào tạo môn đồ của bạn',
 			'invite.screen.shareButton' => 'Chia sẻ liên kết của tôi',
-			'invite.screen.share' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của cộng đồng để ghi lại bước đi với Đức Chúa Trời mỗi ngày. Hãy đăng ký bằng liên kết của mình: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của CMFI để lớn lên cùng Đức Chúa Trời mỗi ngày: Kinh Thánh để đọc, nghe và học, thánh ca, cầu nguyện và tĩnh tâm, bài giảng, trò chơi Kinh Thánh, sự kiện, và cả báo cáo hằng ngày lẫn tài chính của bạn. Đăng ký bằng liên kết của mình: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect để mình có thể đồng hành với bạn trong bước đi với Đức Chúa Trời. Hãy đăng ký bằng liên kết này và chọn mình làm người đào tạo môn đồ của bạn: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Đã mời ${n} người', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} người đã hoàn thành tuần đầu tiên', ), 
@@ -9196,11 +9202,11 @@ extension on TranslationsVi {
 			'games.matchHint' => 'Chạm vào một mục bên trái, rồi chạm vào mục ghép với nó bên phải.',
 			'games.offlineTitle' => 'Chơi ngoại tuyến',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Tải ${n} bài học của khóa này', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineKept' => 'Khóa học đã được lưu trên điện thoại của bạn',
 			'games.offlineLoading' => 'Đang tải…',
 			'games.offlineUpdate' => 'Cập nhật',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineRemove' => 'Xóa khỏi điện thoại',
 			'games.offlineDone' => 'Đã lưu khóa học: bạn có thể chơi khi không có mạng.',
 			'games.offlineBanner' => 'Ngoại tuyến: các bài học của bạn sẽ được gửi ngay khi có mạng trở lại.',

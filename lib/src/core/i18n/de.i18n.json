@@ -809,6 +809,7 @@
   "hymns": {
     "searchHint": "Nummer, Titel oder Text",
     "openNumber": "Zu Nummer springen",
+    "backToTop": "Nach oben",
     "tabs": {
       "all": "Alle",
       "favorites": "Favoriten",
@@ -2152,6 +2153,8 @@
       "searchText": "Eine Stelle oder Wörter",
       "concordance": "Konkordanz",
       "concordanceText": "Ein Wort in der ganzen Bibel",
+      "dictionary": "Wörterbuch",
+      "dictionaryText": "Personen, Orte und Begriffe der Bibel",
       "meditation": "Meditation",
       "meditationText": "Der Vers des Tages, meditiert",
       "versions": "Übersetzungen",
@@ -3822,7 +3825,7 @@
       "discipleText": "Dein künftiger Jünger meldet sich mit diesem Link an: Er schickt dir eine Anfrage als Jüngermacher, die du mit einem Tippen annimmst. Nach seiner ersten Woche bekommt jeder einen Monat Premium.",
       "toDisciple": "Begleitest du jemanden? Schick deinen Jüngermacher-Link",
       "shareButton": "Meinen Link teilen",
-      "share": "Ich lade dich zu CMFI Connect ein, der App der Gemeinschaft, um jeden Tag deinen Weg mit Gott festzuhalten. Melde dich mit meinem Link an: {link}",
+      "share": "Ich lade dich zu CMFI Connect ein, der App der CMFI, um jeden Tag mit Gott zu wachsen: die Bibel zum Lesen, Hören und Studieren, Lieder, Gebet und Gebetszeiten, Predigten, Bibelspiele, Veranstaltungen und sogar dein Tagesbericht und deine Finanzen. Melde dich mit meinem Link an: {link}",
       "discipleShare": "Ich lade dich zu CMFI Connect ein, um dich auf deinem Weg mit Gott zu begleiten. Melde dich mit diesem Link an und wähle mich als Jüngermacher: {link}",
       "invited(plural, param=n)": {
         "one": "{n} Person eingeladen",

@@ -663,6 +663,7 @@ class _Translations$hymns$hi extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'नंबर, शीर्षक या बोल';
 	@override String get openNumber => 'नंबर पर जाओ';
+	@override String get backToTop => 'ऊपर जाएँ';
 	@override late final _Translations$hymns$tabs$hi tabs = _Translations$hymns$tabs$hi._(_root);
 	@override String get chooseBook => 'भजन संग्रह चुनो';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
@@ -4219,6 +4220,8 @@ class _Translations$bible$studyHome$hi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'कोई अंश या शब्द';
 	@override String get concordance => 'शब्द-अनुक्रमणिका';
 	@override String get concordanceText => 'पूरी बाइबल में एक शब्द';
+	@override String get dictionary => 'शब्दकोश';
+	@override String get dictionaryText => 'बाइबल के लोग, स्थान और शब्द';
 	@override String get meditation => 'मनन';
 	@override String get meditationText => 'आज का वचन, मनन के लिए';
 	@override String get versions => 'संस्करण';
@@ -5025,7 +5028,7 @@ class _Translations$invite$screen$hi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।';
 	@override String get toDisciple => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो';
 	@override String get shareButton => 'मेरा लिंक साझा करो';
-	@override String share({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}';
+	@override String share({required Object link}) => 'तुम्हें CMFI Connect पर मेरा निमंत्रण है, CMFI का ऐप जिससे हर दिन परमेश्वर के साथ बढ़ते जाओ: बाइबल पढ़ने, सुनने और अध्ययन करने के लिए, भजन, प्रार्थना और एकांत समय, शिक्षाएँ, बाइबल के खेल, कार्यक्रम, और तुम्हारी दैनिक रिपोर्ट और तुम्हारा हिसाब-किताब भी। मेरे लिंक से रजिस्टर करो: ${link}';
 	@override String discipleShare({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} व्यक्ति आमंत्रित',
@@ -6917,6 +6920,7 @@ extension on TranslationsHi {
 			'admin.empty' => 'अभी तक कोई एडमिन नहीं है।',
 			'hymns.searchHint' => 'नंबर, शीर्षक या बोल',
 			'hymns.openNumber' => 'नंबर पर जाओ',
+			'hymns.backToTop' => 'ऊपर जाएँ',
 			'hymns.tabs.all' => 'सभी',
 			'hymns.tabs.favorites' => 'पसंदीदा',
 			'hymns.tabs.recent' => 'हाल के',
@@ -7295,9 +7299,9 @@ extension on TranslationsHi {
 			'premium.yearText' => 'आपके साल की कहानी: आपकी विश्वासयोग्यता, प्रार्थना का समय, खास पल — सहेजने और बाँटने के लिए।',
 			'premium.freeForAll' => 'बाइबल, प्रार्थना, रिट्रीट, रिपोर्ट और भजन सभी के लिए हमेशा मुफ़्त हैं।',
 			'premium.includes' => 'Premium के साथ',
-			'premium.end.channel' => 'Premium की समाप्ति',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium की समाप्ति',
 			'premium.end.weekTitle' => 'तुम्हारा Premium जल्द ख़त्म होगा',
 			'premium.end.weekBody' => ({required Object date}) => '7 दिन बाक़ी हैं, ${date} तक। अपना साल और विजेट बनाए रखने के लिए इसे आगे बढ़ाओ।',
 			'premium.end.dayTitle' => 'तुम्हारा Premium कल ख़त्म होगा',
@@ -7809,9 +7813,9 @@ extension on TranslationsHi {
 			'bible.removeDownload' => 'फ़ोन से हटाएँ',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
 			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
-			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
 			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			'bible.marks' => 'मेरे पद',
 			'bible.favorites' => 'सहेजे गए',
@@ -7977,6 +7981,8 @@ extension on TranslationsHi {
 			'bible.studyHome.searchText' => 'कोई अंश या शब्द',
 			'bible.studyHome.concordance' => 'शब्द-अनुक्रमणिका',
 			'bible.studyHome.concordanceText' => 'पूरी बाइबल में एक शब्द',
+			'bible.studyHome.dictionary' => 'शब्दकोश',
+			'bible.studyHome.dictionaryText' => 'बाइबल के लोग, स्थान और शब्द',
 			'bible.studyHome.meditation' => 'मनन',
 			'bible.studyHome.meditationText' => 'आज का वचन, मनन के लिए',
 			'bible.studyHome.versions' => 'संस्करण',
@@ -8321,11 +8327,11 @@ extension on TranslationsHi {
 			'biblePlan.newTestament' => 'नया नियम',
 			'biblePlan.order' => 'क्रम',
 			'biblePlan.orders.canonical' => 'पुस्तक दर पुस्तक',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'पुराना + नया हर दिन',
 			'biblePlan.reminder' => 'रोज़ का रिमाइंडर',
 			'biblePlan.reminderAt' => 'रिमाइंडर का समय',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} दिनों में ${chapters} अध्याय, रोज़ लगभग ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} में',
@@ -8835,11 +8841,11 @@ extension on TranslationsHi {
 			'finances.categories.leisure' => 'घूमना और मनोरंजन',
 			'finances.categories.other' => 'अन्य',
 			'finances.plan.title' => 'इस महीने की मेरी योजना',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => 'अपनी आय लिखो: तुम्हारी योजना अपने आप भर जाती है।',
 			'finances.plan.fixed' => 'तय',
 			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'दे दिया',
 			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
 			'finances.plan.toSave' => ({required Object amount}) => 'बचाना है: ${amount}',
@@ -9200,7 +9206,7 @@ extension on TranslationsHi {
 			'invite.screen.discipleText' => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।',
 			'invite.screen.toDisciple' => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो',
 			'invite.screen.shareButton' => 'मेरा लिंक साझा करो',
-			'invite.screen.share' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'तुम्हें CMFI Connect पर मेरा निमंत्रण है, CMFI का ऐप जिससे हर दिन परमेश्वर के साथ बढ़ते जाओ: बाइबल पढ़ने, सुनने और अध्ययन करने के लिए, भजन, प्रार्थना और एकांत समय, शिक्षाएँ, बाइबल के खेल, कार्यक्रम, और तुम्हारी दैनिक रिपोर्ट और तुम्हारा हिसाब-किताब भी। मेरे लिंक से रजिस्टर करो: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति आमंत्रित', other: '${n} लोग आमंत्रित', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} ने अपना पहला हफ़्ता पूरा किया', other: '${n} ने अपना पहला हफ़्ता पूरा किया', ), 
@@ -9349,11 +9355,11 @@ extension on TranslationsHi {
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पाठ', other: '${n} पाठ', ), 
 			'games.flightTitle' => 'उड़ता वचन',
 			'games.flightText' => 'बोनस: वचन के शब्दों को क्रम से पकड़ो',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightHint' => 'ज़ोए को उड़ाने के लिए उसके ऊपर या नीचे छुओ, और शब्दों को क्रम से पकड़ो।',
 			'games.flightWon' => 'वचन याद हो गया!',
 			'games.flightLost' => 'ज़ोए के दिल ख़त्म हो गए',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightLostText' => 'कोई बात नहीं: वचन तुम्हारा इंतज़ार कर रहा है। फिर से कोशिश करो!',
 			'games.flightAgain' => 'फिर से',
 			'games.flightNext' => 'दूसरा वचन',

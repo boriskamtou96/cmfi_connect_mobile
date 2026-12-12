@@ -653,6 +653,7 @@ class _Translations$hymns$ja extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => '番号、タイトル、歌詞';
 	@override String get openNumber => '番号で開く';
+	@override String get backToTop => 'トップへ戻る';
 	@override late final _Translations$hymns$tabs$ja tabs = _Translations$hymns$tabs$ja._(_root);
 	@override String get chooseBook => '賛美歌集を選ぶ';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
@@ -4083,6 +4084,8 @@ class _Translations$bible$studyHome$ja extends Translations$bible$studyHome$fr {
 	@override String get searchText => '箇所や言葉で';
 	@override String get concordance => 'コンコーダンス';
 	@override String get concordanceText => '聖書全体で言葉を探す';
+	@override String get dictionary => '辞典';
+	@override String get dictionaryText => '聖書の人物・地名・ことば';
 	@override String get meditation => '黙想';
 	@override String get meditationText => '今日の御言葉を黙想する';
 	@override String get versions => '訳';
@@ -4885,7 +4888,7 @@ class _Translations$invite$screen$ja extends Translations$invite$screen$fr {
 	@override String get discipleText => '未来の弟子がこのリンクで登録すると、あなたに弟子づくりの師のリクエストが届きます。ワンタップで承認できます。相手の最初の1週間のあと、お二人それぞれにPremium 1か月。';
 	@override String get toDisciple => 'だれかとともに歩んでいる? 弟子づくりの師のリンクを送ろう';
 	@override String get shareButton => 'リンクを共有';
-	@override String share({required Object link}) => 'CMFI Connectに招待します。神との歩みを毎日記録できる、共同体のアプリです。わたしのリンクから登録してね: ${link}';
+	@override String share({required Object link}) => 'CMFI Connect に招待します。CMFI のアプリで、毎日神さまとともに成長できます。聖書を読む・聴く・学ぶ、賛美歌、祈りとリトリート、メッセージ、聖書ゲーム、イベント、そして毎日の記録や家計の管理まで。私のリンクから登録してね：${link}';
 	@override String discipleShare({required Object link}) => 'CMFI Connectに招待します。神とともに、あなたと一緒に歩むためです。このリンクから登録して、わたしを弟子づくりの師に選んでね: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n}人を招待',
@@ -6768,6 +6771,7 @@ extension on TranslationsJa {
 			'admin.empty' => '管理者はまだいません。',
 			'hymns.searchHint' => '番号、タイトル、歌詞',
 			'hymns.openNumber' => '番号で開く',
+			'hymns.backToTop' => 'トップへ戻る',
 			'hymns.tabs.all' => 'すべて',
 			'hymns.tabs.favorites' => 'お気に入り',
 			'hymns.tabs.recent' => '最近',
@@ -7146,9 +7150,9 @@ extension on TranslationsJa {
 			'premium.yearText' => 'あなたの1年の物語。忠実さ、祈りの時間、ハイライトを、残して分かち合えます。',
 			'premium.freeForAll' => '聖書、祈り、リトリート、報告、賛美歌は、これからもみんな無料です。',
 			'premium.includes' => 'Premiumの内容',
-			'premium.end.channel' => 'Premiumの終了',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premiumの終了',
 			'premium.end.weekTitle' => 'まもなくPremiumが終了します',
 			'premium.end.weekBody' => ({required Object date}) => '${date}まで、あと7日です。1年の振り返りとウィジェットを使い続けるには延長してね。',
 			'premium.end.dayTitle' => 'Premiumは明日終了します',
@@ -7660,9 +7664,9 @@ extension on TranslationsJa {
 			'bible.removeDownload' => 'スマホから削除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version}をスマホから削除しますか?',
 			'bible.removeDownloadText' => 'すでに読んだ章は、オフラインでも読めます。',
-			'bible.offline' => 'この章はまだスマホにありません。オンラインに戻るか、この聖書をダウンロードしてネットワークなしで読んでね。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'この章はまだスマホにありません。オンラインに戻るか、この聖書をダウンロードしてネットワークなしで読んでね。',
 			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
 			'bible.marks' => '私の御言葉',
 			'bible.favorites' => '保存した節',
@@ -7828,6 +7832,8 @@ extension on TranslationsJa {
 			'bible.studyHome.searchText' => '箇所や言葉で',
 			'bible.studyHome.concordance' => 'コンコーダンス',
 			'bible.studyHome.concordanceText' => '聖書全体で言葉を探す',
+			'bible.studyHome.dictionary' => '辞典',
+			'bible.studyHome.dictionaryText' => '聖書の人物・地名・ことば',
 			'bible.studyHome.meditation' => '黙想',
 			'bible.studyHome.meditationText' => '今日の御言葉を黙想する',
 			'bible.studyHome.versions' => '訳',
@@ -8172,11 +8178,11 @@ extension on TranslationsJa {
 			'biblePlan.newTestament' => '新約聖書',
 			'biblePlan.order' => '順番',
 			'biblePlan.orders.canonical' => '書の順に',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '毎日 旧約+新約',
 			'biblePlan.reminder' => '毎日のリマインダー',
 			'biblePlan.reminderAt' => 'リマインダーの時刻',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}日で${chapters}章、1日あたり約${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}章', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days}で',
@@ -8686,11 +8692,11 @@ extension on TranslationsJa {
 			'finances.categories.leisure' => 'お出かけと娯楽',
 			'finances.categories.other' => 'その他',
 			'finances.plan.title' => '今月のわたしの計画',
+			_ => null,
+		} ?? switch (path) {
 			'finances.plan.noIncome' => '収入を記録しよう。計画が自動で埋まります。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => 'ささげる額: ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.given' => 'ささげた',
 			'finances.plan.carried' => ({required Object amount}) => 'うち ${amount} は繰り越し',
 			'finances.plan.toSave' => ({required Object amount}) => '取り分ける額: ${amount}',
@@ -9066,7 +9072,7 @@ extension on TranslationsJa {
 			'invite.screen.discipleText' => '未来の弟子がこのリンクで登録すると、あなたに弟子づくりの師のリクエストが届きます。ワンタップで承認できます。相手の最初の1週間のあと、お二人それぞれにPremium 1か月。',
 			'invite.screen.toDisciple' => 'だれかとともに歩んでいる? 弟子づくりの師のリンクを送ろう',
 			'invite.screen.shareButton' => 'リンクを共有',
-			'invite.screen.share' => ({required Object link}) => 'CMFI Connectに招待します。神との歩みを毎日記録できる、共同体のアプリです。わたしのリンクから登録してね: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'CMFI Connect に招待します。CMFI のアプリで、毎日神さまとともに成長できます。聖書を読む・聴く・学ぶ、賛美歌、祈りとリトリート、メッセージ、聖書ゲーム、イベント、そして毎日の記録や家計の管理まで。私のリンクから登録してね：${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'CMFI Connectに招待します。神とともに、あなたと一緒に歩むためです。このリンクから登録して、わたしを弟子づくりの師に選んでね: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}人を招待', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}人が最初の1週間を達成', ), 
@@ -9200,11 +9206,11 @@ extension on TranslationsJa {
 			'games.levelStars' => ({required Object total, required Object stars}) => 'スター: ${total}個中${stars}個',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}連続!', ), 
 			'games.letters' => 'ABCD',
+			_ => null,
+		} ?? switch (path) {
 			'games.orderHint' => '正しい順にタップしてね。場所をタップすると空になります。',
 			'games.matchHint' => '左の項目をタップして、対応する右の項目をタップしてね。',
 			'games.offlineTitle' => 'オフラインで遊ぶ',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'このコースの${n}つのレッスンをダウンロード', ), 
 			'games.offlineKept' => 'コースをスマホに保存済み',
 			'games.offlineLoading' => 'ダウンロード中…',

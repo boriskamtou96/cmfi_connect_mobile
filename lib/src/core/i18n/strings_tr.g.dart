@@ -1174,6 +1174,7 @@ class _Translations$bibleStudy$tr extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Kutsal Kitap sözlüğü: “${word}”';
 	@override String get noEntries => 'Sözlükte bu ayetlerle ilgili bir madde yok.';
 	@override String get inEnglish => 'Maddeler şimdilik İngilizce.';
+	@override String get translatedByAi => 'Maddeler yapay zekâ ile İngilizceden çevrildi.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, kamu malı), Theographic Bible Metadata aracılığıyla (CC BY-SA 4.0)';
 	@override String get hebrew => 'İbranice';
 	@override String get greek => 'Grekçe';
@@ -4129,6 +4130,7 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get play => 'Oynat';
 	@override String get pause => 'Duraklat';
 	@override String get creditHint => 'Trésorsonore sitesini aç';
+	@override String get creditHintBsb => 'OpenBible.com sitesini aç';
 	@override String get progress => 'Bölüm ilerlemesi';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} dk ${s} sn';
@@ -4137,7 +4139,7 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get collapse => 'Daralt';
 	@override String get more => 'Diğer seçenekler';
 	@override String get share => 'Paylaş';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Kitabı ve bölümü seç';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Yalnız ses';
@@ -4145,8 +4147,8 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Ana sürüm';
 	@override String get variantVoice => 'Yalnız ses';
 	@override String get read => 'Oku';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonore sesi Louis Segond 1910 çevirisini okur.';
+	@override String get voiceInfoBsb => 'Barry Hays, Berean Standard Bible’ı (BSB) okuyor.';
 	@override String get music => 'Fon müziği';
 	@override String get noMusic => 'Müzik yok';
 	@override String get musicLow => 'Düşük';
@@ -4170,7 +4172,7 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get offline => 'Ağ yok';
 	@override String get offlineText => 'Bu bölüm henüz telefonunda değil.';
 	@override String get phoneVoice => 'Telefonun sesiyle dinle';
-	@override String get fromStart => 'Trésorsonore bölümü baştan okur.';
+	@override String fromStart({required Object voice}) => '${voice} bölümü baştan okur.';
 	@override String get fromChapter => 'Bölümü dinle';
 	@override String get stopMusic => 'Müziği durdur';
 	@override String get open => 'Oynatıcıyı aç';
@@ -7779,6 +7781,7 @@ extension on TranslationsTr {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Kutsal Kitap sözlüğü: “${word}”',
 			'bibleStudy.noEntries' => 'Sözlükte bu ayetlerle ilgili bir madde yok.',
 			'bibleStudy.inEnglish' => 'Maddeler şimdilik İngilizce.',
+			'bibleStudy.translatedByAi' => 'Maddeler yapay zekâ ile İngilizceden çevrildi.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, kamu malı), Theographic Bible Metadata aracılığıyla (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'İbranice',
 			'bibleStudy.greek' => 'Grekçe',
@@ -7825,9 +7828,9 @@ extension on TranslationsTr {
 			'bible.removeDownload' => 'Telefondan kaldır',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} telefonundan kaldırılsın mı?',
 			'bible.removeDownloadText' => 'Daha önce okuduğun bölümler çevrimdışı erişilebilir kalır.',
-			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
 			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
 			'bible.marks' => 'Ayetlerim',
 			'bible.favorites' => 'Kaydedilenler',
@@ -7897,6 +7900,7 @@ extension on TranslationsTr {
 			'bible.listen.play' => 'Oynat',
 			'bible.listen.pause' => 'Duraklat',
 			'bible.listen.creditHint' => 'Trésorsonore sitesini aç',
+			'bible.listen.creditHintBsb' => 'OpenBible.com sitesini aç',
 			'bible.listen.progress' => 'Bölüm ilerlemesi',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} dk ${s} sn',
@@ -7905,7 +7909,7 @@ extension on TranslationsTr {
 			'bible.listen.collapse' => 'Daralt',
 			'bible.listen.more' => 'Diğer seçenekler',
 			'bible.listen.share' => 'Paylaş',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Kitabı ve bölümü seç',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Yalnız ses',
@@ -7913,8 +7917,8 @@ extension on TranslationsTr {
 			'bible.listen.variantMain' => 'Ana sürüm',
 			'bible.listen.variantVoice' => 'Yalnız ses',
 			'bible.listen.read' => 'Oku',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore sesi Louis Segond 1910 çevirisini okur.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays, Berean Standard Bible’ı (BSB) okuyor.',
 			'bible.listen.music' => 'Fon müziği',
 			'bible.listen.noMusic' => 'Müzik yok',
 			'bible.listen.musicLow' => 'Düşük',
@@ -7935,7 +7939,7 @@ extension on TranslationsTr {
 			'bible.listen.offline' => 'Ağ yok',
 			'bible.listen.offlineText' => 'Bu bölüm henüz telefonunda değil.',
 			'bible.listen.phoneVoice' => 'Telefonun sesiyle dinle',
-			'bible.listen.fromStart' => 'Trésorsonore bölümü baştan okur.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} bölümü baştan okur.',
 			'bible.listen.fromChapter' => 'Bölümü dinle',
 			'bible.listen.stopMusic' => 'Müziği durdur',
 			'bible.listen.open' => 'Oynatıcıyı aç',
@@ -8338,10 +8342,10 @@ extension on TranslationsTr {
 			'biblePlan.newTestament' => 'Yeni Antlaşma',
 			'biblePlan.order' => 'Sıra',
 			'biblePlan.orders.canonical' => 'Kitap kitap',
-			'biblePlan.orders.parallel' => 'Her gün EA + YA',
-			'biblePlan.reminder' => 'Günlük hatırlatma',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.orders.parallel' => 'Her gün EA + YA',
+			'biblePlan.reminder' => 'Günlük hatırlatma',
 			'biblePlan.reminderAt' => 'Hatırlatma saati',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} günde ${chapters} bölüm, günde yaklaşık ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm', other: '${n} bölüm', ), 
@@ -8852,10 +8856,10 @@ extension on TranslationsTr {
 			'finances.categories.leisure' => 'Gezme ve eğlence',
 			'finances.categories.other' => 'Diğer',
 			'finances.plan.title' => 'Ayın planım',
-			'finances.plan.noIncome' => 'Gelirini kaydet: planın kendiliğinden dolar.',
-			'finances.plan.fixed' => 'sabit',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.noIncome' => 'Gelirini kaydet: planın kendiliğinden dolar.',
+			'finances.plan.fixed' => 'sabit',
 			'finances.plan.toGive' => ({required Object amount}) => 'Verilecek: ${amount}',
 			'finances.plan.given' => 'Verildi',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} kadarı devredildi',
@@ -9366,10 +9370,10 @@ extension on TranslationsTr {
 			'games.matchHint' => 'Soldaki bir öğeye, sonra sağdaki eşine dokun.',
 			'games.offlineTitle' => 'Çevrimdışı oyna',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bu kursun dersini indir', other: 'Bu kursun ${n} dersini indir', ), 
-			'games.offlineKept' => 'Kurs telefonunda saklanıyor',
-			'games.offlineLoading' => 'İndiriliyor…',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineKept' => 'Kurs telefonunda saklanıyor',
+			'games.offlineLoading' => 'İndiriliyor…',
 			'games.offlineUpdate' => 'Güncelle',
 			'games.offlineRemove' => 'Telefondan kaldır',
 			'games.offlineDone' => 'Kurs saklandı: ağ olmadan oynayabilirsin.',

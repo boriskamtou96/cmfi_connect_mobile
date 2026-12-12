@@ -1149,6 +1149,7 @@ class _Translations$bibleStudy$zh_Hant extends Translations$bibleStudy$zh {
 	@override String dictionaryOf({required Object word}) => '聖經辭典：「${word}」';
 	@override String get noEntries => '辭典中沒有關於這些經文的條目。';
 	@override String get inEnglish => '條目目前為英文。';
+	@override String get translatedByAi => '條目由人工智慧從英文翻譯。';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary（1897，公共領域），經由 Theographic Bible Metadata（CC BY-SA 4.0）';
 	@override String get hebrew => '希伯來文';
 	@override String get greek => '希臘文';
@@ -3991,6 +3992,7 @@ class _Translations$bible$listen$zh_Hant extends Translations$bible$listen$zh {
 	@override String get play => '播放';
 	@override String get pause => '暫停';
 	@override String get creditHint => '打開 Trésorsonore 網站';
+	@override String get creditHintBsb => '開啟 OpenBible.com 網站';
 	@override String get progress => '本章進度';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
@@ -3999,7 +4001,7 @@ class _Translations$bible$listen$zh_Hant extends Translations$bible$listen$zh {
 	@override String get collapse => '收合';
 	@override String get more => '更多選項';
 	@override String get share => '分享';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => '選擇書卷和章';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · 僅人聲';
@@ -4007,8 +4009,8 @@ class _Translations$bible$listen$zh_Hant extends Translations$bible$listen$zh {
 	@override String get variantMain => '主要版本';
 	@override String get variantVoice => '僅人聲';
 	@override String get read => '閱讀';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonore 的聲音朗讀的是 Louis Segond 1910 譯本。';
+	@override String get voiceInfoBsb => 'Barry Hays 朗讀 Berean Standard Bible（BSB）。';
 	@override String get music => '背景音樂';
 	@override String get noMusic => '無音樂';
 	@override String get musicLow => '小聲';
@@ -4031,7 +4033,7 @@ class _Translations$bible$listen$zh_Hant extends Translations$bible$listen$zh {
 	@override String get offline => '沒有網路';
 	@override String get offlineText => '這一章還沒有在你的手機上。';
 	@override String get phoneVoice => '用手機的語音聆聽';
-	@override String get fromStart => 'Trésorsonore 會從頭朗讀這一章。';
+	@override String fromStart({required Object voice}) => '${voice} 會從頭朗讀這一章。';
 	@override String get fromChapter => '聆聽這一章';
 	@override String get stopMusic => '停止音樂';
 	@override String get open => '打開播放器';
@@ -7612,6 +7614,7 @@ extension on TranslationsZhHant {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => '聖經辭典：「${word}」',
 			'bibleStudy.noEntries' => '辭典中沒有關於這些經文的條目。',
 			'bibleStudy.inEnglish' => '條目目前為英文。',
+			'bibleStudy.translatedByAi' => '條目由人工智慧從英文翻譯。',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary（1897，公共領域），經由 Theographic Bible Metadata（CC BY-SA 4.0）',
 			'bibleStudy.hebrew' => '希伯來文',
 			'bibleStudy.greek' => '希臘文',
@@ -7658,9 +7661,9 @@ extension on TranslationsZhHant {
 			'bible.removeDownload' => '從手機移除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '要從手機移除 ${version} 嗎？',
 			'bible.removeDownloadText' => '你已經讀過的章節仍可離線閱讀。',
-			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
 			'bible.notInVersion' => '這個譯本中沒有這段經文。',
 			'bible.marks' => '我的經文',
 			'bible.favorites' => '已收藏',
@@ -7730,6 +7733,7 @@ extension on TranslationsZhHant {
 			'bible.listen.play' => '播放',
 			'bible.listen.pause' => '暫停',
 			'bible.listen.creditHint' => '打開 Trésorsonore 網站',
+			'bible.listen.creditHintBsb' => '開啟 OpenBible.com 網站',
 			'bible.listen.progress' => '本章進度',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',
@@ -7738,7 +7742,7 @@ extension on TranslationsZhHant {
 			'bible.listen.collapse' => '收合',
 			'bible.listen.more' => '更多選項',
 			'bible.listen.share' => '分享',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => '選擇書卷和章',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · 僅人聲',
@@ -7746,8 +7750,8 @@ extension on TranslationsZhHant {
 			'bible.listen.variantMain' => '主要版本',
 			'bible.listen.variantVoice' => '僅人聲',
 			'bible.listen.read' => '閱讀',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore 的聲音朗讀的是 Louis Segond 1910 譯本。',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays 朗讀 Berean Standard Bible（BSB）。',
 			'bible.listen.music' => '背景音樂',
 			'bible.listen.noMusic' => '無音樂',
 			'bible.listen.musicLow' => '小聲',
@@ -7768,7 +7772,7 @@ extension on TranslationsZhHant {
 			'bible.listen.offline' => '沒有網路',
 			'bible.listen.offlineText' => '這一章還沒有在你的手機上。',
 			'bible.listen.phoneVoice' => '用手機的語音聆聽',
-			'bible.listen.fromStart' => 'Trésorsonore 會從頭朗讀這一章。',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} 會從頭朗讀這一章。',
 			'bible.listen.fromChapter' => '聆聽這一章',
 			'bible.listen.stopMusic' => '停止音樂',
 			'bible.listen.open' => '打開播放器',
@@ -8171,10 +8175,10 @@ extension on TranslationsZhHant {
 			'biblePlan.newTestament' => '新約',
 			'biblePlan.order' => '順序',
 			'biblePlan.orders.canonical' => '按書卷順序',
-			'biblePlan.orders.parallel' => '每天新舊約並讀',
-			'biblePlan.reminder' => '每日提醒',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.orders.parallel' => '每天新舊約並讀',
+			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒時間',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天讀 ${chapters} 章，每天約 ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
@@ -8685,10 +8689,10 @@ extension on TranslationsZhHant {
 			'finances.categories.leisure' => '外出與休閒',
 			'finances.categories.other' => '其他',
 			'finances.plan.title' => '我的本月計畫',
-			'finances.plan.noIncome' => '記下你的收入：計畫會自動填好。',
-			'finances.plan.fixed' => '固定',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.noIncome' => '記下你的收入：計畫會自動填好。',
+			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => '應奉獻：${amount}',
 			'finances.plan.given' => '已奉獻',
 			'finances.plan.carried' => ({required Object amount}) => '其中 ${amount} 從上月轉入',
@@ -9199,10 +9203,10 @@ extension on TranslationsZhHant {
 			'games.matchHint' => '先點左邊的一個項目，再點右邊與它配對的項目。',
 			'games.offlineTitle' => '離線遊玩',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下載這個課程的 ${n} 堂課', ), 
-			'games.offlineKept' => '課程已保存在你的手機上',
-			'games.offlineLoading' => '下載中…',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineKept' => '課程已保存在你的手機上',
+			'games.offlineLoading' => '下載中…',
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => '從手機移除',
 			'games.offlineDone' => '課程已保存：沒有網路也能玩。',

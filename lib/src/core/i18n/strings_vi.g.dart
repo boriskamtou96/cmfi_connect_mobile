@@ -1148,6 +1148,7 @@ class _Translations$bibleStudy$vi extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Từ điển Kinh Thánh: “${word}”';
 	@override String get noEntries => 'Từ điển không có bài viết nào về các câu này.';
 	@override String get inEnglish => 'Hiện các bài viết đều bằng tiếng Anh.';
+	@override String get translatedByAi => 'Các mục được trí tuệ nhân tạo dịch từ tiếng Anh.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, phạm vi công cộng), qua Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hê-bơ-rơ';
 	@override String get greek => 'Hy Lạp';
@@ -3990,6 +3991,7 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get play => 'Phát';
 	@override String get pause => 'Tạm dừng';
 	@override String get creditHint => 'Mở trang web Trésorsonore';
+	@override String get creditHintBsb => 'Mở trang OpenBible.com';
 	@override String get progress => 'Tiến độ chương';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} phút ${s} giây';
@@ -3998,7 +4000,7 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get collapse => 'Thu gọn';
 	@override String get more => 'Thêm tùy chọn';
 	@override String get share => 'Chia sẻ';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Chọn sách và chương';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Chỉ giọng đọc';
@@ -4006,8 +4008,8 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Bản chính';
 	@override String get variantVoice => 'Chỉ giọng đọc';
 	@override String get read => 'Đọc';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Giọng đọc của Trésorsonore đọc bản Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays đọc bản Berean Standard Bible (BSB).';
 	@override String get music => 'Nhạc nền';
 	@override String get noMusic => 'Không nhạc';
 	@override String get musicLow => 'Nhỏ';
@@ -4030,7 +4032,7 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get offline => 'Không có mạng';
 	@override String get offlineText => 'Chương này chưa có trên điện thoại của bạn.';
 	@override String get phoneVoice => 'Nghe bằng giọng của điện thoại';
-	@override String get fromStart => 'Trésorsonore đọc chương từ đầu.';
+	@override String fromStart({required Object voice}) => '${voice} đọc chương từ đầu.';
 	@override String get fromChapter => 'Nghe chương này';
 	@override String get stopMusic => 'Tắt nhạc';
 	@override String get open => 'Mở trình phát';
@@ -7611,6 +7613,7 @@ extension on TranslationsVi {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Từ điển Kinh Thánh: “${word}”',
 			'bibleStudy.noEntries' => 'Từ điển không có bài viết nào về các câu này.',
 			'bibleStudy.inEnglish' => 'Hiện các bài viết đều bằng tiếng Anh.',
+			'bibleStudy.translatedByAi' => 'Các mục được trí tuệ nhân tạo dịch từ tiếng Anh.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, phạm vi công cộng), qua Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hê-bơ-rơ',
 			'bibleStudy.greek' => 'Hy Lạp',
@@ -7657,9 +7660,9 @@ extension on TranslationsVi {
 			'bible.removeDownload' => 'Xóa khỏi điện thoại',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Xóa ${version} khỏi điện thoại?',
 			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
-			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
 			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
 			'bible.marks' => 'Các câu của tôi',
 			'bible.favorites' => 'Đã lưu',
@@ -7729,6 +7732,7 @@ extension on TranslationsVi {
 			'bible.listen.play' => 'Phát',
 			'bible.listen.pause' => 'Tạm dừng',
 			'bible.listen.creditHint' => 'Mở trang web Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Mở trang OpenBible.com',
 			'bible.listen.progress' => 'Tiến độ chương',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} phút ${s} giây',
@@ -7737,7 +7741,7 @@ extension on TranslationsVi {
 			'bible.listen.collapse' => 'Thu gọn',
 			'bible.listen.more' => 'Thêm tùy chọn',
 			'bible.listen.share' => 'Chia sẻ',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Chọn sách và chương',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Chỉ giọng đọc',
@@ -7745,8 +7749,8 @@ extension on TranslationsVi {
 			'bible.listen.variantMain' => 'Bản chính',
 			'bible.listen.variantVoice' => 'Chỉ giọng đọc',
 			'bible.listen.read' => 'Đọc',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Giọng đọc của Trésorsonore đọc bản Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays đọc bản Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Nhạc nền',
 			'bible.listen.noMusic' => 'Không nhạc',
 			'bible.listen.musicLow' => 'Nhỏ',
@@ -7767,7 +7771,7 @@ extension on TranslationsVi {
 			'bible.listen.offline' => 'Không có mạng',
 			'bible.listen.offlineText' => 'Chương này chưa có trên điện thoại của bạn.',
 			'bible.listen.phoneVoice' => 'Nghe bằng giọng của điện thoại',
-			'bible.listen.fromStart' => 'Trésorsonore đọc chương từ đầu.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} đọc chương từ đầu.',
 			'bible.listen.fromChapter' => 'Nghe chương này',
 			'bible.listen.stopMusic' => 'Tắt nhạc',
 			'bible.listen.open' => 'Mở trình phát',
@@ -8170,10 +8174,10 @@ extension on TranslationsVi {
 			'biblePlan.newTestament' => 'Tân Ước',
 			'biblePlan.order' => 'Thứ tự',
 			'biblePlan.orders.canonical' => 'Từng sách một',
-			'biblePlan.orders.parallel' => 'Cựu Ước + Tân Ước mỗi ngày',
-			'biblePlan.reminder' => 'Nhắc nhở hằng ngày',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.orders.parallel' => 'Cựu Ước + Tân Ước mỗi ngày',
+			'biblePlan.reminder' => 'Nhắc nhở hằng ngày',
 			'biblePlan.reminderAt' => 'Giờ nhắc',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chương trong ${days} ngày, khoảng ${perDay} mỗi ngày',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} chương', ), 
@@ -8684,10 +8688,10 @@ extension on TranslationsVi {
 			'finances.categories.leisure' => 'Đi chơi và giải trí',
 			'finances.categories.other' => 'Khác',
 			'finances.plan.title' => 'Kế hoạch tháng của tôi',
-			'finances.plan.noIncome' => 'Hãy ghi thu nhập của bạn: kế hoạch sẽ tự điền.',
-			'finances.plan.fixed' => 'cố định',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.noIncome' => 'Hãy ghi thu nhập của bạn: kế hoạch sẽ tự điền.',
+			'finances.plan.fixed' => 'cố định',
 			'finances.plan.toGive' => ({required Object amount}) => 'Cần dâng: ${amount}',
 			'finances.plan.given' => 'Đã dâng',
 			'finances.plan.carried' => ({required Object amount}) => 'trong đó ${amount} chuyển từ tháng trước',
@@ -9198,10 +9202,10 @@ extension on TranslationsVi {
 			'games.matchHint' => 'Chạm vào một mục bên trái, rồi chạm vào mục ghép với nó bên phải.',
 			'games.offlineTitle' => 'Chơi ngoại tuyến',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Tải ${n} bài học của khóa này', ), 
-			'games.offlineKept' => 'Khóa học đã được lưu trên điện thoại của bạn',
-			'games.offlineLoading' => 'Đang tải…',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineKept' => 'Khóa học đã được lưu trên điện thoại của bạn',
+			'games.offlineLoading' => 'Đang tải…',
 			'games.offlineUpdate' => 'Cập nhật',
 			'games.offlineRemove' => 'Xóa khỏi điện thoại',
 			'games.offlineDone' => 'Đã lưu khóa học: bạn có thể chơi khi không có mạng.',

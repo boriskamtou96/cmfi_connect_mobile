@@ -1226,6 +1226,7 @@ class _Translations$bibleStudy$uk extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Біблійний словник: «${word}»';
 	@override String get noEntries => 'У словнику немає статей про ці вірші.';
 	@override String get inEnglish => 'Поки що статті англійською.';
+	@override String get translatedByAi => 'Статті перекладено з англійської штучним інтелектом.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, суспільне надбання), через Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Іврит';
 	@override String get greek => 'Грецька';
@@ -4407,6 +4408,7 @@ class _Translations$bible$listen$uk extends Translations$bible$listen$fr {
 	@override String get play => 'Відтворити';
 	@override String get pause => 'Пауза';
 	@override String get creditHint => 'Відкрити сайт Trésorsonore';
+	@override String get creditHintBsb => 'Відкрити сайт OpenBible.com';
 	@override String get progress => 'Прогрес розділу';
 	@override String progressValue({required Object position, required Object duration}) => '${position} з ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} хв ${s} с';
@@ -4415,7 +4417,7 @@ class _Translations$bible$listen$uk extends Translations$bible$listen$fr {
 	@override String get collapse => 'Згорнути';
 	@override String get more => 'Більше можливостей';
 	@override String get share => 'Поділитися';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Вибери книгу й розділ';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Лише голос';
@@ -4423,8 +4425,8 @@ class _Translations$bible$listen$uk extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Основна версія';
 	@override String get variantVoice => 'Лише голос';
 	@override String get read => 'Читати';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Голос Trésorsonore читає переклад Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Баррі Гейз читає Berean Standard Bible (BSB).';
 	@override String get music => 'Фонова музика';
 	@override String get noMusic => 'Без музики';
 	@override String get musicLow => 'Тиха';
@@ -4450,7 +4452,7 @@ class _Translations$bible$listen$uk extends Translations$bible$listen$fr {
 	@override String get offline => 'Немає мережі';
 	@override String get offlineText => 'Цього розділу ще немає на твоєму телефоні.';
 	@override String get phoneVoice => 'Слухати голосом телефона';
-	@override String get fromStart => 'Trésorsonore читає розділ з початку.';
+	@override String fromStart({required Object voice}) => '${voice} читає розділ з початку.';
 	@override String get fromChapter => 'Слухати розділ';
 	@override String get stopMusic => 'Вимкнути музику';
 	@override String get open => 'Відкрити програвач';
@@ -8115,6 +8117,7 @@ extension on TranslationsUk {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Біблійний словник: «${word}»',
 			'bibleStudy.noEntries' => 'У словнику немає статей про ці вірші.',
 			'bibleStudy.inEnglish' => 'Поки що статті англійською.',
+			'bibleStudy.translatedByAi' => 'Статті перекладено з англійської штучним інтелектом.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, суспільне надбання), через Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Іврит',
 			'bibleStudy.greek' => 'Грецька',
@@ -8161,9 +8164,9 @@ extension on TranslationsUk {
 			'bible.removeDownload' => 'Видалити з телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Видалити ${version} з телефона?',
 			'bible.removeDownloadText' => 'Розділи, які ти вже читав(ла), залишаться доступними офлайн.',
-			'bible.offline' => 'Цього розділу ще немає на твоєму телефоні. Підключись до мережі або завантаж цю Біблію, щоб читати без мережі.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Цього розділу ще немає на твоєму телефоні. Підключись до мережі або завантаж цю Біблію, щоб читати без мережі.',
 			'bible.notInVersion' => 'Цього уривка немає в цьому перекладі.',
 			'bible.marks' => 'Мої вірші',
 			'bible.favorites' => 'Збережені',
@@ -8233,6 +8236,7 @@ extension on TranslationsUk {
 			'bible.listen.play' => 'Відтворити',
 			'bible.listen.pause' => 'Пауза',
 			'bible.listen.creditHint' => 'Відкрити сайт Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Відкрити сайт OpenBible.com',
 			'bible.listen.progress' => 'Прогрес розділу',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} з ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} хв ${s} с',
@@ -8241,7 +8245,7 @@ extension on TranslationsUk {
 			'bible.listen.collapse' => 'Згорнути',
 			'bible.listen.more' => 'Більше можливостей',
 			'bible.listen.share' => 'Поділитися',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Вибери книгу й розділ',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Лише голос',
@@ -8249,8 +8253,8 @@ extension on TranslationsUk {
 			'bible.listen.variantMain' => 'Основна версія',
 			'bible.listen.variantVoice' => 'Лише голос',
 			'bible.listen.read' => 'Читати',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Голос Trésorsonore читає переклад Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Баррі Гейз читає Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Фонова музика',
 			'bible.listen.noMusic' => 'Без музики',
 			'bible.listen.musicLow' => 'Тиха',
@@ -8271,7 +8275,7 @@ extension on TranslationsUk {
 			'bible.listen.offline' => 'Немає мережі',
 			'bible.listen.offlineText' => 'Цього розділу ще немає на твоєму телефоні.',
 			'bible.listen.phoneVoice' => 'Слухати голосом телефона',
-			'bible.listen.fromStart' => 'Trésorsonore читає розділ з початку.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} читає розділ з початку.',
 			'bible.listen.fromChapter' => 'Слухати розділ',
 			'bible.listen.stopMusic' => 'Вимкнути музику',
 			'bible.listen.open' => 'Відкрити програвач',
@@ -8674,10 +8678,10 @@ extension on TranslationsUk {
 			'biblePlan.newTestament' => 'Новий Заповіт',
 			'biblePlan.order' => 'Порядок',
 			'biblePlan.orders.canonical' => 'Книга за книгою',
-			'biblePlan.orders.parallel' => 'СЗ + НЗ щодня',
-			'biblePlan.reminder' => 'Щоденне нагадування',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.orders.parallel' => 'СЗ + НЗ щодня',
+			'biblePlan.reminder' => 'Щоденне нагадування',
 			'biblePlan.reminderAt' => 'Час нагадування',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} розділів за ${days} днів, близько ${perDay} на день',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} розділ', few: '${n} розділи', many: '${n} розділів', other: '${n} розділу', ), 
@@ -9188,10 +9192,10 @@ extension on TranslationsUk {
 			'finances.categories.leisure' => 'Дозвілля й розваги',
 			'finances.categories.other' => 'Інше',
 			'finances.plan.title' => 'Мій план на місяць',
-			'finances.plan.noIncome' => 'Запиши свій дохід: план заповниться сам.',
-			'finances.plan.fixed' => 'фіксовано',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.noIncome' => 'Запиши свій дохід: план заповниться сам.',
+			'finances.plan.fixed' => 'фіксовано',
 			'finances.plan.toGive' => ({required Object amount}) => 'Віддати: ${amount}',
 			'finances.plan.given' => 'Віддано',
 			'finances.plan.carried' => ({required Object amount}) => 'з них ${amount} перенесено',
@@ -9702,10 +9706,10 @@ extension on TranslationsUk {
 			'games.matchHint' => 'Торкнись пункту ліворуч, потім відповідного праворуч.',
 			'games.offlineTitle' => 'Грати офлайн',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Завантажити урок цього курсу', few: 'Завантажити ${n} уроки цього курсу', many: 'Завантажити ${n} уроків цього курсу', other: 'Завантажити ${n} уроку цього курсу', ), 
-			'games.offlineKept' => 'Курс збережено на твоєму телефоні',
-			'games.offlineLoading' => 'Завантаження…',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineKept' => 'Курс збережено на твоєму телефоні',
+			'games.offlineLoading' => 'Завантаження…',
 			'games.offlineUpdate' => 'Оновити',
 			'games.offlineRemove' => 'Видалити з телефона',
 			'games.offlineDone' => 'Курс збережено: можна грати без мережі.',

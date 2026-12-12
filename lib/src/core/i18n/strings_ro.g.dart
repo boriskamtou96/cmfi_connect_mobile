@@ -1200,6 +1200,7 @@ class _Translations$bibleStudy$ro extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Dicționar biblic: „${word}”';
 	@override String get noEntries => 'Dicționarul nu are niciun articol despre aceste versete.';
 	@override String get inEnglish => 'Deocamdată articolele sunt în engleză.';
+	@override String get translatedByAi => 'Articole traduse din engleză cu inteligență artificială.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domeniu public), prin Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Ebraică';
 	@override String get greek => 'Greacă';
@@ -4268,6 +4269,7 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get play => 'Redă';
 	@override String get pause => 'Pauză';
 	@override String get creditHint => 'Deschide site-ul Trésorsonore';
+	@override String get creditHintBsb => 'Deschide site-ul OpenBible.com';
 	@override String get progress => 'Progresul capitolului';
 	@override String progressValue({required Object position, required Object duration}) => '${position} din ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4276,7 +4278,7 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get collapse => 'Restrânge';
 	@override String get more => 'Mai multe opțiuni';
 	@override String get share => 'Distribuie';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Alege cartea și capitolul';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Doar voce';
@@ -4284,8 +4286,8 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Versiunea principală';
 	@override String get variantVoice => 'Doar voce';
 	@override String get read => 'Citește';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Vocea Trésorsonore citește Biblia Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays citește Berean Standard Bible (BSB).';
 	@override String get music => 'Muzică de fundal';
 	@override String get noMusic => 'Fără muzică';
 	@override String get musicLow => 'Încet';
@@ -4310,7 +4312,7 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get offline => 'Fără rețea';
 	@override String get offlineText => 'Acest capitol nu este încă pe telefonul tău.';
 	@override String get phoneVoice => 'Ascultă cu vocea telefonului';
-	@override String get fromStart => 'Trésorsonore citește capitolul de la început.';
+	@override String fromStart({required Object voice}) => '${voice} citește capitolul de la început.';
 	@override String get fromChapter => 'Ascultă capitolul';
 	@override String get stopMusic => 'Oprește muzica';
 	@override String get open => 'Deschide playerul';
@@ -7948,6 +7950,7 @@ extension on TranslationsRo {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Dicționar biblic: „${word}”',
 			'bibleStudy.noEntries' => 'Dicționarul nu are niciun articol despre aceste versete.',
 			'bibleStudy.inEnglish' => 'Deocamdată articolele sunt în engleză.',
+			'bibleStudy.translatedByAi' => 'Articole traduse din engleză cu inteligență artificială.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domeniu public), prin Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Ebraică',
 			'bibleStudy.greek' => 'Greacă',
@@ -7994,9 +7997,9 @@ extension on TranslationsRo {
 			'bible.removeDownload' => 'Elimină de pe telefon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Elimini ${version} de pe telefon?',
 			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
-			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
 			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
 			'bible.marks' => 'Versetele mele',
 			'bible.favorites' => 'Salvate',
@@ -8066,6 +8069,7 @@ extension on TranslationsRo {
 			'bible.listen.play' => 'Redă',
 			'bible.listen.pause' => 'Pauză',
 			'bible.listen.creditHint' => 'Deschide site-ul Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Deschide site-ul OpenBible.com',
 			'bible.listen.progress' => 'Progresul capitolului',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} din ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8074,7 +8078,7 @@ extension on TranslationsRo {
 			'bible.listen.collapse' => 'Restrânge',
 			'bible.listen.more' => 'Mai multe opțiuni',
 			'bible.listen.share' => 'Distribuie',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Alege cartea și capitolul',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Doar voce',
@@ -8082,8 +8086,8 @@ extension on TranslationsRo {
 			'bible.listen.variantMain' => 'Versiunea principală',
 			'bible.listen.variantVoice' => 'Doar voce',
 			'bible.listen.read' => 'Citește',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Vocea Trésorsonore citește Biblia Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays citește Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Muzică de fundal',
 			'bible.listen.noMusic' => 'Fără muzică',
 			'bible.listen.musicLow' => 'Încet',
@@ -8104,7 +8108,7 @@ extension on TranslationsRo {
 			'bible.listen.offline' => 'Fără rețea',
 			'bible.listen.offlineText' => 'Acest capitol nu este încă pe telefonul tău.',
 			'bible.listen.phoneVoice' => 'Ascultă cu vocea telefonului',
-			'bible.listen.fromStart' => 'Trésorsonore citește capitolul de la început.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} citește capitolul de la început.',
 			'bible.listen.fromChapter' => 'Ascultă capitolul',
 			'bible.listen.stopMusic' => 'Oprește muzica',
 			'bible.listen.open' => 'Deschide playerul',
@@ -8507,10 +8511,10 @@ extension on TranslationsRo {
 			'biblePlan.newTestament' => 'Noul Testament',
 			'biblePlan.order' => 'Ordine',
 			'biblePlan.orders.canonical' => 'Carte după carte',
-			'biblePlan.orders.parallel' => 'VT + NT în fiecare zi',
-			'biblePlan.reminder' => 'Memento zilnic',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.orders.parallel' => 'VT + NT în fiecare zi',
+			'biblePlan.reminder' => 'Memento zilnic',
 			'biblePlan.reminderAt' => 'Ora mementoului',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capitole în ${days} zile, aproximativ ${perDay} pe zi',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} capitol', few: '${n} capitole', other: '${n} de capitole', ), 
@@ -9021,10 +9025,10 @@ extension on TranslationsRo {
 			'finances.categories.leisure' => 'Ieșiri și timp liber',
 			'finances.categories.other' => 'Altele',
 			'finances.plan.title' => 'Planul meu pentru lună',
-			'finances.plan.noIncome' => 'Notează-ți veniturile: planul tău se completează singur.',
-			'finances.plan.fixed' => 'fix',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.noIncome' => 'Notează-ți veniturile: planul tău se completează singur.',
+			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'De dat: ${amount}',
 			'finances.plan.given' => 'Dat',
 			'finances.plan.carried' => ({required Object amount}) => 'din care ${amount} reportați',
@@ -9535,10 +9539,10 @@ extension on TranslationsRo {
 			'games.orderHint' => 'Atinge elementele în ordinea corectă. Atinge un loc ca să-l golești.',
 			'games.matchHint' => 'Atinge un element din stânga, apoi pe cel care i se potrivește din dreapta.',
 			'games.offlineTitle' => 'Joacă offline',
-			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Descarcă lecția acestui curs', few: 'Descarcă cele ${n} lecții ale acestui curs', other: 'Descarcă cele ${n} de lecții ale acestui curs', ), 
-			'games.offlineKept' => 'Curs păstrat pe telefonul tău',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Descarcă lecția acestui curs', few: 'Descarcă cele ${n} lecții ale acestui curs', other: 'Descarcă cele ${n} de lecții ale acestui curs', ), 
+			'games.offlineKept' => 'Curs păstrat pe telefonul tău',
 			'games.offlineLoading' => 'Se descarcă…',
 			'games.offlineUpdate' => 'Actualizează',
 			'games.offlineRemove' => 'Elimină de pe telefon',

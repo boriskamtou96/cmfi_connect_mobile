@@ -63,4 +63,4 @@ bool hasOwnBar(WidgetRef ref, String tab, AudioItem? item) =>
     tab == BibleRoute.name &&
     ref.watch(bibleReaderV2Provider) &&
     ref.watch(bibleTabProvider) == BibleTabPage.reader &&
-    tresorsonoreFor(ref);
+    recordedBibleFor(ref);

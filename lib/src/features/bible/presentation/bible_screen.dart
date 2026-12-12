@@ -51,6 +51,7 @@ import '../application/bible_tags.dart';
 import '../application/memory_verses.dart';
 import '../application/reader_v2.dart';
 import '../domain/bible.dart';
+import '../domain/bible_audio.dart';
 import '../domain/bible_version.dart';
 import 'bible_study_home.dart';
 import 'concordance_screen.dart';
@@ -173,8 +174,10 @@ class _Reader extends HookConsumerWidget {
     final panelHeight = useState(0.0);
     // « Autour du verset »: the passage the chapter folds around
     final around = useState<AroundPassage?>(null);
-    // Trésorsonore instead of the phone's voice (v2, a French version)
-    final tresor = tresorsonoreFor(ref);
+    // a recorded voice instead of the phone's (v2, a French or English
+    // version: Trésorsonore, the BSB)
+    final recording = recordingOf(ref);
+    final tresor = recording != null;
     final audio = tresor ? ref.watch(bibleAudioProvider) : null;
     // read with the new reader: the music lowers under the voice
     final music = v2 ? ref.watch(ambientMusicProvider) : null;
@@ -194,8 +197,8 @@ class _Reader extends HookConsumerWidget {
     // the text moved by the member's finger since the chapter opened
     final userScrolled = useRef(false);
 
-    // Trésorsonore no longer fits (another language, the switch off): it
-    // stops
+    // the recording heard no longer fits (a version of another language, the
+    // switch off): it stops
     void stopTresorsonore() {
       if (ref.read(bibleAudioProvider) != null) {
         unawaited(ref.read(bibleAudioProvider.notifier).stop());
@@ -203,7 +206,8 @@ class _Reader extends HookConsumerWidget {
     }
 
     ref.listen(bibleVersionProvider, (_, version) {
-      if (version.language != 'fr') {
+      final heard = ref.read(bibleAudioProvider)?.variant.recording;
+      if (heard != null && heard != recordingFor(version.language)) {
         stopTresorsonore();
       }
     });
@@ -321,7 +325,7 @@ class _Reader extends HookConsumerWidget {
     // again, never restarted
     void listenHere() {
       if (ref.read(bibleAudioProvider) == null) {
-        playTresorsonore(ref, current);
+        playRecordedBible(ref, current);
       }
       openListening();
     }
@@ -546,8 +550,8 @@ class _Reader extends HookConsumerWidget {
               );
         case ListenFromVerse() when tresor:
           // no timing per verse: the chapter, from its start, and it says so
-          playTresorsonore(ref, current);
-          toast.info(t.bible.listen.fromStart);
+          playRecordedBible(ref, current);
+          toast.info(t.bible.listen.fromStart(voice: recording.voice));
         case ListenFromVerse():
           await ref.read(bibleListeningProvider.notifier).start([
             current.chapterRef,

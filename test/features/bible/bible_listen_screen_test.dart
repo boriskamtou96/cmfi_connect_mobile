@@ -8,8 +8,8 @@ import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/features/bible/application/ambient_music.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_position.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_recordings.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
-import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
 import 'package:cmfi_connect/src/features/bible/domain/ambience.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
@@ -45,11 +45,11 @@ const _ambiences = [
 ];
 
 void main() {
-  late TresorsonoreManifest manifest;
+  late BibleRecordings manifest;
 
   setUpAll(() async {
     await initializeDateFormatting();
-    manifest = TresorsonoreManifest.parse(
+    manifest = BibleRecordings.parse(
       jsonDecode(File('assets/bible/tresorsonore.json').readAsStringSync())
           as Map<String, dynamic>,
     );
@@ -80,7 +80,7 @@ void main() {
       overrides: [
         bibleReaderV2Provider.overrideWithBuild((ref, _) => true),
         bibleAudioFilesProvider.overrideWithValue(FakeBibleAudioFiles()),
-        tresorsonoreProvider.overrideWith((ref) async => manifest),
+        bibleRecordingsProvider.overrideWith((ref) async => manifest),
       ],
     );
     app.player.offline = offline;

@@ -1174,6 +1174,7 @@ class _Translations$bibleStudy$ca extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Diccionari bíblic: «${word}»';
 	@override String get noEntries => 'El diccionari no té cap article sobre aquests versos.';
 	@override String get inEnglish => 'De moment, els articles són en anglès.';
+	@override String get translatedByAi => 'Articles traduïts de l’anglès per intel·ligència artificial.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domini públic), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebreu';
 	@override String get greek => 'Grec';
@@ -4129,6 +4130,7 @@ class _Translations$bible$listen$ca extends Translations$bible$listen$fr {
 	@override String get play => 'Reprodueix';
 	@override String get pause => 'Pausa';
 	@override String get creditHint => 'Obre el web de Trésorsonore';
+	@override String get creditHintBsb => 'Obre el lloc OpenBible.com';
 	@override String get progress => 'Progrés del capítol';
 	@override String progressValue({required Object position, required Object duration}) => '${position} de ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4137,7 +4139,7 @@ class _Translations$bible$listen$ca extends Translations$bible$listen$fr {
 	@override String get collapse => 'Replega';
 	@override String get more => 'Més opcions';
 	@override String get share => 'Comparteix';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Tria el llibre i el capítol';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Només veu';
@@ -4145,8 +4147,8 @@ class _Translations$bible$listen$ca extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Versió principal';
 	@override String get variantVoice => 'Només veu';
 	@override String get read => 'Llegeix';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'La veu de Trésorsonore llegeix la Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays llegeix la Berean Standard Bible (BSB).';
 	@override String get music => 'Música de fons';
 	@override String get noMusic => 'Sense música';
 	@override String get musicLow => 'Baix';
@@ -4170,7 +4172,7 @@ class _Translations$bible$listen$ca extends Translations$bible$listen$fr {
 	@override String get offline => 'Sense xarxa';
 	@override String get offlineText => 'Aquest capítol encara no és al teu telèfon.';
 	@override String get phoneVoice => 'Escolta amb la veu del telèfon';
-	@override String get fromStart => 'Trésorsonore llegeix el capítol des del principi.';
+	@override String fromStart({required Object voice}) => '${voice} llegeix el capítol des del principi.';
 	@override String get fromChapter => 'Escolta el capítol';
 	@override String get stopMusic => 'Atura la música';
 	@override String get open => 'Obre el reproductor';
@@ -7778,6 +7780,7 @@ extension on TranslationsCa {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Diccionari bíblic: «${word}»',
 			'bibleStudy.noEntries' => 'El diccionari no té cap article sobre aquests versos.',
 			'bibleStudy.inEnglish' => 'De moment, els articles són en anglès.',
+			'bibleStudy.translatedByAi' => 'Articles traduïts de l’anglès per intel·ligència artificial.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domini públic), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebreu',
 			'bibleStudy.greek' => 'Grec',
@@ -7824,9 +7827,9 @@ extension on TranslationsCa {
 			'bible.removeDownload' => 'Treu del telèfon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Vols treure ${version} del teu telèfon?',
 			'bible.removeDownloadText' => 'Els capítols que ja has llegit continuaran disponibles sense connexió.',
-			'bible.offline' => 'Aquest capítol encara no és al teu telèfon. Torna a connectar-te o descarrega aquesta Bíblia per llegir-la sense xarxa.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Aquest capítol encara no és al teu telèfon. Torna a connectar-te o descarrega aquesta Bíblia per llegir-la sense xarxa.',
 			'bible.notInVersion' => 'Aquest passatge no és en aquesta versió.',
 			'bible.marks' => 'Els meus versos',
 			'bible.favorites' => 'Desats',
@@ -7896,6 +7899,7 @@ extension on TranslationsCa {
 			'bible.listen.play' => 'Reprodueix',
 			'bible.listen.pause' => 'Pausa',
 			'bible.listen.creditHint' => 'Obre el web de Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Obre el lloc OpenBible.com',
 			'bible.listen.progress' => 'Progrés del capítol',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} de ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7904,7 +7908,7 @@ extension on TranslationsCa {
 			'bible.listen.collapse' => 'Replega',
 			'bible.listen.more' => 'Més opcions',
 			'bible.listen.share' => 'Comparteix',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Tria el llibre i el capítol',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Només veu',
@@ -7912,8 +7916,8 @@ extension on TranslationsCa {
 			'bible.listen.variantMain' => 'Versió principal',
 			'bible.listen.variantVoice' => 'Només veu',
 			'bible.listen.read' => 'Llegeix',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'La veu de Trésorsonore llegeix la Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays llegeix la Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Música de fons',
 			'bible.listen.noMusic' => 'Sense música',
 			'bible.listen.musicLow' => 'Baix',
@@ -7934,7 +7938,7 @@ extension on TranslationsCa {
 			'bible.listen.offline' => 'Sense xarxa',
 			'bible.listen.offlineText' => 'Aquest capítol encara no és al teu telèfon.',
 			'bible.listen.phoneVoice' => 'Escolta amb la veu del telèfon',
-			'bible.listen.fromStart' => 'Trésorsonore llegeix el capítol des del principi.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} llegeix el capítol des del principi.',
 			'bible.listen.fromChapter' => 'Escolta el capítol',
 			'bible.listen.stopMusic' => 'Atura la música',
 			'bible.listen.open' => 'Obre el reproductor',
@@ -8337,10 +8341,10 @@ extension on TranslationsCa {
 			'biblePlan.newTestament' => 'Nou Testament',
 			'biblePlan.order' => 'Ordre',
 			'biblePlan.orders.canonical' => 'Llibre per llibre',
-			'biblePlan.orders.parallel' => 'AT + NT cada dia',
-			'biblePlan.reminder' => 'Recordatori diari',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.orders.parallel' => 'AT + NT cada dia',
+			'biblePlan.reminder' => 'Recordatori diari',
 			'biblePlan.reminderAt' => 'Hora del recordatori',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítols en ${days} dies, uns ${perDay} al dia',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} capítol', other: '${n} capítols', ), 
@@ -8851,10 +8855,10 @@ extension on TranslationsCa {
 			'finances.categories.leisure' => 'Sortides i lleure',
 			'finances.categories.other' => 'Altres',
 			'finances.plan.title' => 'El meu pla del mes',
-			'finances.plan.noIncome' => 'Anota els teus ingressos: el pla s\'omple sol.',
-			'finances.plan.fixed' => 'fix',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.noIncome' => 'Anota els teus ingressos: el pla s\'omple sol.',
+			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'A donar: ${amount}',
 			'finances.plan.given' => 'Donat',
 			'finances.plan.carried' => ({required Object amount}) => 'dels quals ${amount} traspassats',
@@ -9365,10 +9369,10 @@ extension on TranslationsCa {
 			'games.offlineTitle' => 'Juga sense connexió',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Descarrega la lliçó d\'aquest curs', other: 'Descarrega les ${n} lliçons d\'aquest curs', ), 
 			'games.offlineKept' => 'Curs guardat al teu telèfon',
-			'games.offlineLoading' => 'Descarregant…',
-			'games.offlineUpdate' => 'Actualitza',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineLoading' => 'Descarregant…',
+			'games.offlineUpdate' => 'Actualitza',
 			'games.offlineRemove' => 'Treu del telèfon',
 			'games.offlineDone' => 'Curs guardat: pots jugar sense xarxa.',
 			'games.offlineBanner' => 'Sense connexió: les teves lliçons s\'enviaran tan bon punt torni la xarxa.',

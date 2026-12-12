@@ -1175,6 +1175,7 @@ class _Translations$bibleStudy$pt_BR extends Translations$bibleStudy$pt {
 	@override String dictionaryOf({required Object word}) => 'Dicionário bíblico: “${word}”';
 	@override String get noEntries => 'O dicionário não tem verbete sobre estes versículos.';
 	@override String get inEnglish => 'Por enquanto, os verbetes estão em inglês.';
+	@override String get translatedByAi => 'Artigos traduzidos do inglês por inteligência artificial.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domínio público), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebraico';
 	@override String get greek => 'Grego';
@@ -4130,6 +4131,7 @@ class _Translations$bible$listen$pt_BR extends Translations$bible$listen$pt {
 	@override String get play => 'Reproduzir';
 	@override String get pause => 'Pausar';
 	@override String get creditHint => 'Abrir o site Trésorsonore';
+	@override String get creditHintBsb => 'Abrir o site OpenBible.com';
 	@override String get progress => 'Progresso do capítulo';
 	@override String progressValue({required Object position, required Object duration}) => '${position} de ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4138,7 +4140,7 @@ class _Translations$bible$listen$pt_BR extends Translations$bible$listen$pt {
 	@override String get collapse => 'Recolher';
 	@override String get more => 'Mais opções';
 	@override String get share => 'Compartilhar';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Escolha o livro e o capítulo';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Só a voz';
@@ -4146,8 +4148,8 @@ class _Translations$bible$listen$pt_BR extends Translations$bible$listen$pt {
 	@override String get variantMain => 'Versão principal';
 	@override String get variantVoice => 'Só a voz';
 	@override String get read => 'Ler';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'A voz da Trésorsonore lê a Bíblia Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays lê a Berean Standard Bible (BSB).';
 	@override String get music => 'Música de fundo';
 	@override String get noMusic => 'Sem música';
 	@override String get musicLow => 'Baixo';
@@ -4171,7 +4173,7 @@ class _Translations$bible$listen$pt_BR extends Translations$bible$listen$pt {
 	@override String get offline => 'Sem rede';
 	@override String get offlineText => 'Este capítulo ainda não está no seu telefone.';
 	@override String get phoneVoice => 'Ouvir com a voz do telefone';
-	@override String get fromStart => 'A Trésorsonore lê o capítulo desde o início.';
+	@override String fromStart({required Object voice}) => 'A ${voice} lê o capítulo desde o início.';
 	@override String get fromChapter => 'Ouvir o capítulo';
 	@override String get stopMusic => 'Parar a música';
 	@override String get open => 'Abrir o player';
@@ -7782,6 +7784,7 @@ extension on TranslationsPtBr {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Dicionário bíblico: “${word}”',
 			'bibleStudy.noEntries' => 'O dicionário não tem verbete sobre estes versículos.',
 			'bibleStudy.inEnglish' => 'Por enquanto, os verbetes estão em inglês.',
+			'bibleStudy.translatedByAi' => 'Artigos traduzidos do inglês por inteligência artificial.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domínio público), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebraico',
 			'bibleStudy.greek' => 'Grego',
@@ -7828,9 +7831,9 @@ extension on TranslationsPtBr {
 			'bible.removeDownload' => 'Remover do telefone',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Remover ${version} do seu telefone?',
 			'bible.removeDownloadText' => 'Os capítulos que você já leu continuam disponíveis offline.',
-			'bible.offline' => 'Este capítulo ainda não está no seu telefone. Volte a ficar online ou baixe esta Bíblia para lê-la sem rede.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Este capítulo ainda não está no seu telefone. Volte a ficar online ou baixe esta Bíblia para lê-la sem rede.',
 			'bible.notInVersion' => 'Esta passagem não está nesta versão.',
 			'bible.marks' => 'Meus versículos',
 			'bible.favorites' => 'Salvos',
@@ -7900,6 +7903,7 @@ extension on TranslationsPtBr {
 			'bible.listen.play' => 'Reproduzir',
 			'bible.listen.pause' => 'Pausar',
 			'bible.listen.creditHint' => 'Abrir o site Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Abrir o site OpenBible.com',
 			'bible.listen.progress' => 'Progresso do capítulo',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} de ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7908,7 +7912,7 @@ extension on TranslationsPtBr {
 			'bible.listen.collapse' => 'Recolher',
 			'bible.listen.more' => 'Mais opções',
 			'bible.listen.share' => 'Compartilhar',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Escolha o livro e o capítulo',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Só a voz',
@@ -7916,8 +7920,8 @@ extension on TranslationsPtBr {
 			'bible.listen.variantMain' => 'Versão principal',
 			'bible.listen.variantVoice' => 'Só a voz',
 			'bible.listen.read' => 'Ler',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'A voz da Trésorsonore lê a Bíblia Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays lê a Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Música de fundo',
 			'bible.listen.noMusic' => 'Sem música',
 			'bible.listen.musicLow' => 'Baixo',
@@ -7938,7 +7942,7 @@ extension on TranslationsPtBr {
 			'bible.listen.offline' => 'Sem rede',
 			'bible.listen.offlineText' => 'Este capítulo ainda não está no seu telefone.',
 			'bible.listen.phoneVoice' => 'Ouvir com a voz do telefone',
-			'bible.listen.fromStart' => 'A Trésorsonore lê o capítulo desde o início.',
+			'bible.listen.fromStart' => ({required Object voice}) => 'A ${voice} lê o capítulo desde o início.',
 			'bible.listen.fromChapter' => 'Ouvir o capítulo',
 			'bible.listen.stopMusic' => 'Parar a música',
 			'bible.listen.open' => 'Abrir o player',
@@ -8341,10 +8345,10 @@ extension on TranslationsPtBr {
 			'biblePlan.newTestament' => 'Novo Testamento',
 			'biblePlan.order' => 'Ordem',
 			'biblePlan.orders.canonical' => 'Livro por livro',
-			'biblePlan.orders.parallel' => 'AT + NT a cada dia',
-			'biblePlan.reminder' => 'Lembrete diário',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.orders.parallel' => 'AT + NT a cada dia',
+			'biblePlan.reminder' => 'Lembrete diário',
 			'biblePlan.reminderAt' => 'Hora do lembrete',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capítulos em ${days} dias, cerca de ${perDay} por dia',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} capítulo', other: '${n} capítulos', ), 
@@ -8855,10 +8859,10 @@ extension on TranslationsPtBr {
 			'finances.categories.leisure' => 'Passeios e lazer',
 			'finances.categories.other' => 'Outros',
 			'finances.plan.title' => 'Meu plano do mês',
-			'finances.plan.noIncome' => 'Registre sua renda: seu plano se preenche sozinho.',
-			'finances.plan.fixed' => 'fixo',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.noIncome' => 'Registre sua renda: seu plano se preenche sozinho.',
+			'finances.plan.fixed' => 'fixo',
 			'finances.plan.toGive' => ({required Object amount}) => 'A dar: ${amount}',
 			'finances.plan.given' => 'Dado',
 			'finances.plan.carried' => ({required Object amount}) => 'sendo ${amount} transferidos',
@@ -9369,10 +9373,10 @@ extension on TranslationsPtBr {
 			'games.letters' => 'ABCD',
 			'games.orderHint' => 'Toque nos itens na ordem certa. Toque em um lugar para esvaziá-lo.',
 			'games.matchHint' => 'Toque em um item à esquerda e depois no que combina com ele à direita.',
-			'games.offlineTitle' => 'Jogar offline',
-			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Baixar a lição deste curso', other: 'Baixar as ${n} lições deste curso', ), 
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineTitle' => 'Jogar offline',
+			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Baixar a lição deste curso', other: 'Baixar as ${n} lições deste curso', ), 
 			'games.offlineKept' => 'Curso guardado no seu telefone',
 			'games.offlineLoading' => 'Baixando…',
 			'games.offlineUpdate' => 'Atualizar',

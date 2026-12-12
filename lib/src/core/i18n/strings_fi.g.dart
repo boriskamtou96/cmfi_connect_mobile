@@ -1174,6 +1174,7 @@ class _Translations$bibleStudy$fi extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Raamatun sanakirja: ”${word}”';
 	@override String get noEntries => 'Sanakirjassa ei ole artikkelia näistä jakeista.';
 	@override String get inEnglish => 'Artikkelit ovat toistaiseksi englanniksi.';
+	@override String get translatedByAi => 'Artikkelit käännetty englannista tekoälyllä.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Heprea';
 	@override String get greek => 'Kreikka';
@@ -4129,6 +4130,7 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get play => 'Toista';
 	@override String get pause => 'Tauko';
 	@override String get creditHint => 'Avaa Trésorsonoren verkkosivusto';
+	@override String get creditHintBsb => 'Avaa OpenBible.com-sivusto';
 	@override String get progress => 'Luvun edistyminen';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4137,7 +4139,7 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get collapse => 'Pienennä';
 	@override String get more => 'Lisää vaihtoehtoja';
 	@override String get share => 'Jaa';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Valitse kirja ja luku';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Vain ääni';
@@ -4145,8 +4147,8 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Pääversio';
 	@override String get variantVoice => 'Vain ääni';
 	@override String get read => 'Lue';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonoren ääni lukee Louis Segondin vuoden 1910 käännöstä.';
+	@override String get voiceInfoBsb => 'Barry Hays lukee Berean Standard Biblen (BSB).';
 	@override String get music => 'Taustamusiikki';
 	@override String get noMusic => 'Ei musiikkia';
 	@override String get musicLow => 'Hiljainen';
@@ -4170,7 +4172,7 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get offline => 'Ei verkkoyhteyttä';
 	@override String get offlineText => 'Tämä luku ei ole vielä puhelimessasi.';
 	@override String get phoneVoice => 'Kuuntele puhelimen äänellä';
-	@override String get fromStart => 'Trésorsonore lukee luvun alusta.';
+	@override String fromStart({required Object voice}) => '${voice} lukee luvun alusta.';
 	@override String get fromChapter => 'Kuuntele luku';
 	@override String get stopMusic => 'Pysäytä musiikki';
 	@override String get open => 'Avaa soitin';
@@ -7778,6 +7780,7 @@ extension on TranslationsFi {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Raamatun sanakirja: ”${word}”',
 			'bibleStudy.noEntries' => 'Sanakirjassa ei ole artikkelia näistä jakeista.',
 			'bibleStudy.inEnglish' => 'Artikkelit ovat toistaiseksi englanniksi.',
+			'bibleStudy.translatedByAi' => 'Artikkelit käännetty englannista tekoälyllä.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Heprea',
 			'bibleStudy.greek' => 'Kreikka',
@@ -7824,9 +7827,9 @@ extension on TranslationsFi {
 			'bible.removeDownload' => 'Poista puhelimesta',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Poistetaanko ${version} puhelimestasi?',
 			'bible.removeDownloadText' => 'Jo lukemasi luvut pysyvät käytettävissä offline-tilassa.',
-			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
 			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
 			'bible.marks' => 'Jakeeni',
 			'bible.favorites' => 'Tallennetut',
@@ -7896,6 +7899,7 @@ extension on TranslationsFi {
 			'bible.listen.play' => 'Toista',
 			'bible.listen.pause' => 'Tauko',
 			'bible.listen.creditHint' => 'Avaa Trésorsonoren verkkosivusto',
+			'bible.listen.creditHintBsb' => 'Avaa OpenBible.com-sivusto',
 			'bible.listen.progress' => 'Luvun edistyminen',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -7904,7 +7908,7 @@ extension on TranslationsFi {
 			'bible.listen.collapse' => 'Pienennä',
 			'bible.listen.more' => 'Lisää vaihtoehtoja',
 			'bible.listen.share' => 'Jaa',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Valitse kirja ja luku',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Vain ääni',
@@ -7912,8 +7916,8 @@ extension on TranslationsFi {
 			'bible.listen.variantMain' => 'Pääversio',
 			'bible.listen.variantVoice' => 'Vain ääni',
 			'bible.listen.read' => 'Lue',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonoren ääni lukee Louis Segondin vuoden 1910 käännöstä.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays lukee Berean Standard Biblen (BSB).',
 			'bible.listen.music' => 'Taustamusiikki',
 			'bible.listen.noMusic' => 'Ei musiikkia',
 			'bible.listen.musicLow' => 'Hiljainen',
@@ -7934,7 +7938,7 @@ extension on TranslationsFi {
 			'bible.listen.offline' => 'Ei verkkoyhteyttä',
 			'bible.listen.offlineText' => 'Tämä luku ei ole vielä puhelimessasi.',
 			'bible.listen.phoneVoice' => 'Kuuntele puhelimen äänellä',
-			'bible.listen.fromStart' => 'Trésorsonore lukee luvun alusta.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} lukee luvun alusta.',
 			'bible.listen.fromChapter' => 'Kuuntele luku',
 			'bible.listen.stopMusic' => 'Pysäytä musiikki',
 			'bible.listen.open' => 'Avaa soitin',
@@ -8337,10 +8341,10 @@ extension on TranslationsFi {
 			'biblePlan.newTestament' => 'Uusi testamentti',
 			'biblePlan.order' => 'Järjestys',
 			'biblePlan.orders.canonical' => 'Kirja kirjalta',
-			'biblePlan.orders.parallel' => 'VT + UT joka päivä',
-			'biblePlan.reminder' => 'Päivittäinen muistutus',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.orders.parallel' => 'VT + UT joka päivä',
+			'biblePlan.reminder' => 'Päivittäinen muistutus',
 			'biblePlan.reminderAt' => 'Muistutuksen aika',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} lukua ${days} päivässä, noin ${perDay} päivässä',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
@@ -8851,10 +8855,10 @@ extension on TranslationsFi {
 			'finances.categories.leisure' => 'Vapaa-aika ja harrastukset',
 			'finances.categories.other' => 'Muut',
 			'finances.plan.title' => 'Kuukauden suunnitelmani',
-			'finances.plan.noIncome' => 'Kirjaa tulosi: suunnitelmasi täyttyy itsestään.',
-			'finances.plan.fixed' => 'kiinteä',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.noIncome' => 'Kirjaa tulosi: suunnitelmasi täyttyy itsestään.',
+			'finances.plan.fixed' => 'kiinteä',
 			'finances.plan.toGive' => ({required Object amount}) => 'Annettavaa: ${amount}',
 			'finances.plan.given' => 'Annettu',
 			'finances.plan.carried' => ({required Object amount}) => 'josta ${amount} siirretty',
@@ -9365,10 +9369,10 @@ extension on TranslationsFi {
 			'games.offlineTitle' => 'Pelaa offline-tilassa',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'Lataa tämän kurssin oppitunti', other: 'Lataa tämän kurssin ${n} oppituntia', ), 
 			'games.offlineKept' => 'Kurssi tallennettu puhelimeesi',
-			'games.offlineLoading' => 'Ladataan…',
-			'games.offlineUpdate' => 'Päivitä',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineLoading' => 'Ladataan…',
+			'games.offlineUpdate' => 'Päivitä',
 			'games.offlineRemove' => 'Poista puhelimesta',
 			'games.offlineDone' => 'Kurssi tallennettu: voit pelata ilman verkkoyhteyttä.',
 			'games.offlineBanner' => 'Offline: oppituntisi lähetetään heti kun verkkoyhteys palaa.',

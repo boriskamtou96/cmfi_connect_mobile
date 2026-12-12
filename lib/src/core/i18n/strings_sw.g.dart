@@ -4222,6 +4222,8 @@ class _Translations$bible$studyHome$sw extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Kifungu au maneno';
 	@override String get concordance => 'Itifaki';
 	@override String get concordanceText => 'Neno katika Biblia nzima';
+	@override String get dictionary => 'Kamusi';
+	@override String get dictionaryText => 'Watu, mahali na maneno ya Biblia';
 	@override String get meditation => 'Tafakari';
 	@override String get meditationText => 'Mstari wa siku, uliotafakariwa';
 	@override String get versions => 'Matoleo';
@@ -7989,6 +7991,8 @@ extension on TranslationsSw {
 			'bible.studyHome.searchText' => 'Kifungu au maneno',
 			'bible.studyHome.concordance' => 'Itifaki',
 			'bible.studyHome.concordanceText' => 'Neno katika Biblia nzima',
+			'bible.studyHome.dictionary' => 'Kamusi',
+			'bible.studyHome.dictionaryText' => 'Watu, mahali na maneno ya Biblia',
 			'bible.studyHome.meditation' => 'Tafakari',
 			'bible.studyHome.meditationText' => 'Mstari wa siku, uliotafakariwa',
 			'bible.studyHome.versions' => 'Matoleo',
@@ -8335,10 +8339,10 @@ extension on TranslationsSw {
 			'biblePlan.orders.canonical' => 'Kitabu baada ya kitabu',
 			'biblePlan.orders.parallel' => 'AK + AJ kila siku',
 			'biblePlan.reminder' => 'Kikumbusho kila siku',
-			'biblePlan.reminderAt' => 'Saa ya kikumbusho',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => 'Sura ${chapters} kwa siku ${days}, takriban ${perDay} kwa siku',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Saa ya kikumbusho',
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => 'Sura ${chapters} kwa siku ${days}, takriban ${perDay} kwa siku',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'sura ${n}', other: 'sura ${n}', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'kwa ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'takriban ${perDay} kwa siku',
@@ -8849,10 +8853,10 @@ extension on TranslationsSw {
 			'finances.plan.title' => 'Mpango wangu wa mwezi',
 			'finances.plan.noIncome' => 'Andika mapato yako: mpango wako utajijaza wenyewe.',
 			'finances.plan.fixed' => 'kiasi maalum',
-			'finances.plan.toGive' => ({required Object amount}) => 'Ya kutoa: ${amount}',
-			'finances.plan.given' => 'Imetolewa',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Ya kutoa: ${amount}',
+			'finances.plan.given' => 'Imetolewa',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} kati yake kimehamishwa',
 			'finances.plan.toSave' => ({required Object amount}) => 'Ya kuweka kando: ${amount}',
 			'finances.plan.saved' => 'Imewekwa kando',
@@ -9363,10 +9367,10 @@ extension on TranslationsSw {
 			'games.offlineKept' => 'Njia imehifadhiwa kwenye simu yako',
 			'games.offlineLoading' => 'Inapakua…',
 			'games.offlineUpdate' => 'Sasisha',
-			'games.offlineRemove' => 'Ondoa kwenye simu',
-			'games.offlineDone' => 'Njia imehifadhiwa: unaweza kucheza bila mtandao.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Ondoa kwenye simu',
+			'games.offlineDone' => 'Njia imehifadhiwa: unaweza kucheza bila mtandao.',
 			'games.offlineBanner' => 'Nje ya mtandao: masomo yako yatatumwa mtandao utakaporudi.',
 			'games.flightShort' => 'Ziada',
 			'games.offlineKeptShort' => 'Imehifadhiwa',

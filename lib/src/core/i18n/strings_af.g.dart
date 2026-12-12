@@ -4222,6 +4222,8 @@ class _Translations$bible$studyHome$af extends Translations$bible$studyHome$fr {
 	@override String get searchText => '\'n Gedeelte of woorde';
 	@override String get concordance => 'Konkordansie';
 	@override String get concordanceText => '\'n Woord deur die hele Bybel';
+	@override String get dictionary => 'Woordeboek';
+	@override String get dictionaryText => 'Mense, plekke en woorde van die Bybel';
 	@override String get meditation => 'Meditasie';
 	@override String get meditationText => 'Vandag se vers, oordink';
 	@override String get versions => 'Vertalings';
@@ -7989,6 +7991,8 @@ extension on TranslationsAf {
 			'bible.studyHome.searchText' => '\'n Gedeelte of woorde',
 			'bible.studyHome.concordance' => 'Konkordansie',
 			'bible.studyHome.concordanceText' => '\'n Woord deur die hele Bybel',
+			'bible.studyHome.dictionary' => 'Woordeboek',
+			'bible.studyHome.dictionaryText' => 'Mense, plekke en woorde van die Bybel',
 			'bible.studyHome.meditation' => 'Meditasie',
 			'bible.studyHome.meditationText' => 'Vandag se vers, oordink',
 			'bible.studyHome.versions' => 'Vertalings',
@@ -8335,10 +8339,10 @@ extension on TranslationsAf {
 			'biblePlan.orders.canonical' => 'Boek vir boek',
 			'biblePlan.orders.parallel' => 'OT + NT elke dag',
 			'biblePlan.reminder' => 'Daaglikse herinnering',
-			'biblePlan.reminderAt' => 'Herinneringstyd',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} hoofstukke in ${days} dae, ongeveer ${perDay} per dag',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Herinneringstyd',
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} hoofstukke in ${days} dae, ongeveer ${perDay} per dag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} hoofstuk', other: '${n} hoofstukke', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'in ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'ongeveer ${perDay} per dag',
@@ -8849,10 +8853,10 @@ extension on TranslationsAf {
 			'finances.plan.title' => 'My plan vir die maand',
 			'finances.plan.noIncome' => 'Teken jou inkomste aan: jou plan vul homself in.',
 			'finances.plan.fixed' => 'vas',
-			'finances.plan.toGive' => ({required Object amount}) => 'Om te gee: ${amount}',
-			'finances.plan.given' => 'Gegee',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Om te gee: ${amount}',
+			'finances.plan.given' => 'Gegee',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} daarvan oorgedra',
 			'finances.plan.toSave' => ({required Object amount}) => 'Om opsy te sit: ${amount}',
 			'finances.plan.saved' => 'Opsy gesit',
@@ -9363,10 +9367,10 @@ extension on TranslationsAf {
 			'games.offlineKept' => 'Kursus op jou foon bewaar',
 			'games.offlineLoading' => 'Laai tans af…',
 			'games.offlineUpdate' => 'Werk by',
-			'games.offlineRemove' => 'Verwyder van die foon',
-			'games.offlineDone' => 'Kursus bewaar: jy kan sonder netwerk speel.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Verwyder van die foon',
+			'games.offlineDone' => 'Kursus bewaar: jy kan sonder netwerk speel.',
 			'games.offlineBanner' => 'Aflyn: jou lesse sal gestuur word sodra die netwerk terug is.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Bewaar',

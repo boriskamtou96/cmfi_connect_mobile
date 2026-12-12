@@ -4222,6 +4222,8 @@ class _Translations$bible$studyHome$en extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'A passage or words';
 	@override String get concordance => 'Concordance';
 	@override String get concordanceText => 'A word across the whole Bible';
+	@override String get dictionary => 'Dictionary';
+	@override String get dictionaryText => 'People, places and words of the Bible';
 	@override String get meditation => 'Meditation';
 	@override String get meditationText => 'Today\'s verse, meditated';
 	@override String get versions => 'Versions';
@@ -7989,6 +7991,8 @@ extension on TranslationsEn {
 			'bible.studyHome.searchText' => 'A passage or words',
 			'bible.studyHome.concordance' => 'Concordance',
 			'bible.studyHome.concordanceText' => 'A word across the whole Bible',
+			'bible.studyHome.dictionary' => 'Dictionary',
+			'bible.studyHome.dictionaryText' => 'People, places and words of the Bible',
 			'bible.studyHome.meditation' => 'Meditation',
 			'bible.studyHome.meditationText' => 'Today\'s verse, meditated',
 			'bible.studyHome.versions' => 'Versions',
@@ -8335,10 +8339,10 @@ extension on TranslationsEn {
 			'biblePlan.orders.canonical' => 'Book by book',
 			'biblePlan.orders.parallel' => 'OT + NT each day',
 			'biblePlan.reminder' => 'Daily reminder',
-			'biblePlan.reminderAt' => 'Reminder time',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapters in ${days} days, about ${perDay} a day',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Reminder time',
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapters in ${days} days, about ${perDay} a day',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} chapter', other: '${n} chapters', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'in ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'about ${perDay} a day',
@@ -8849,10 +8853,10 @@ extension on TranslationsEn {
 			'finances.plan.title' => 'My plan for the month',
 			'finances.plan.noIncome' => 'Note your income: your plan fills in by itself.',
 			'finances.plan.fixed' => 'fixed',
-			'finances.plan.toGive' => ({required Object amount}) => 'To give: ${amount}',
-			'finances.plan.given' => 'Given',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'To give: ${amount}',
+			'finances.plan.given' => 'Given',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} of it carried over',
 			'finances.plan.toSave' => ({required Object amount}) => 'To set aside: ${amount}',
 			'finances.plan.saved' => 'Set aside',
@@ -9363,10 +9367,10 @@ extension on TranslationsEn {
 			'games.offlineKept' => 'Course kept on your phone',
 			'games.offlineLoading' => 'Downloading…',
 			'games.offlineUpdate' => 'Update',
-			'games.offlineRemove' => 'Remove from the phone',
-			'games.offlineDone' => 'Course kept: you can play without network.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Remove from the phone',
+			'games.offlineDone' => 'Course kept: you can play without network.',
 			'games.offlineBanner' => 'Offline: your lessons will be sent as soon as the network is back.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Kept',

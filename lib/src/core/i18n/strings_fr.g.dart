@@ -8968,6 +8968,12 @@ class Translations$bible$studyHome$fr {
 	/// fr: 'Un mot dans toute la Bible'
 	String get concordanceText => 'Un mot dans toute la Bible';
 
+	/// fr: 'Dictionnaire'
+	String get dictionary => 'Dictionnaire';
+
+	/// fr: 'Personnes, lieux et mots de la Bible'
+	String get dictionaryText => 'Personnes, lieux et mots de la Bible';
+
 	/// fr: 'Méditation'
 	String get meditation => 'Méditation';
 
@@ -14079,6 +14085,8 @@ extension on Translations {
 			'bible.studyHome.searchText' => 'Un passage ou des mots',
 			'bible.studyHome.concordance' => 'Concordance',
 			'bible.studyHome.concordanceText' => 'Un mot dans toute la Bible',
+			'bible.studyHome.dictionary' => 'Dictionnaire',
+			'bible.studyHome.dictionaryText' => 'Personnes, lieux et mots de la Bible',
 			'bible.studyHome.meditation' => 'Méditation',
 			'bible.studyHome.meditationText' => 'Le verset du jour, médité',
 			'bible.studyHome.versions' => 'Versions',
@@ -14425,10 +14433,10 @@ extension on Translations {
 			'biblePlan.orders.canonical' => 'Livre après livre',
 			'biblePlan.orders.parallel' => 'AT + NT chaque jour',
 			'biblePlan.reminder' => 'Rappel chaque jour',
-			'biblePlan.reminderAt' => 'Heure du rappel',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapitres en ${days} jours, environ ${perDay} par jour',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Heure du rappel',
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapitres en ${days} jours, environ ${perDay} par jour',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} chapitre', other: '${n} chapitres', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'environ ${perDay} par jour',
@@ -14939,10 +14947,10 @@ extension on Translations {
 			'finances.plan.title' => 'Mon plan du mois',
 			'finances.plan.noIncome' => 'Note ton revenu : ton plan se remplit tout seul.',
 			'finances.plan.fixed' => 'fixe',
-			'finances.plan.toGive' => ({required Object amount}) => 'À donner : ${amount}',
-			'finances.plan.given' => 'Donné',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'À donner : ${amount}',
+			'finances.plan.given' => 'Donné',
 			'finances.plan.carried' => ({required Object amount}) => 'dont ${amount} reportés',
 			'finances.plan.toSave' => ({required Object amount}) => 'À mettre de côté : ${amount}',
 			'finances.plan.saved' => 'Mis de côté',
@@ -15453,10 +15461,10 @@ extension on Translations {
 			'games.offlineKept' => 'Parcours gardé sur ton téléphone',
 			'games.offlineLoading' => 'Téléchargement…',
 			'games.offlineUpdate' => 'Mettre à jour',
-			'games.offlineRemove' => 'Retirer du téléphone',
-			'games.offlineDone' => 'Parcours gardé : tu peux jouer sans réseau.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Retirer du téléphone',
+			'games.offlineDone' => 'Parcours gardé : tu peux jouer sans réseau.',
 			'games.offlineBanner' => 'Hors ligne : tes leçons partiront dès le retour du réseau.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Gardé',

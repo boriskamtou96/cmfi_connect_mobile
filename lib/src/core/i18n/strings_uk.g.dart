@@ -4502,6 +4502,8 @@ class _Translations$bible$studyHome$uk extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Уривок або слова';
 	@override String get concordance => 'Конкорданція';
 	@override String get concordanceText => 'Слово в усій Біблії';
+	@override String get dictionary => 'Словник';
+	@override String get dictionaryText => 'Люди, місця і слова Біблії';
 	@override String get meditation => 'Роздуми';
 	@override String get meditationText => 'Сьогоднішній вірш для роздумів';
 	@override String get versions => 'Переклади';
@@ -8326,6 +8328,8 @@ extension on TranslationsUk {
 			'bible.studyHome.searchText' => 'Уривок або слова',
 			'bible.studyHome.concordance' => 'Конкорданція',
 			'bible.studyHome.concordanceText' => 'Слово в усій Біблії',
+			'bible.studyHome.dictionary' => 'Словник',
+			'bible.studyHome.dictionaryText' => 'Люди, місця і слова Біблії',
 			'bible.studyHome.meditation' => 'Роздуми',
 			'bible.studyHome.meditationText' => 'Сьогоднішній вірш для роздумів',
 			'bible.studyHome.versions' => 'Переклади',
@@ -8672,10 +8676,10 @@ extension on TranslationsUk {
 			'biblePlan.orders.canonical' => 'Книга за книгою',
 			'biblePlan.orders.parallel' => 'СЗ + НЗ щодня',
 			'biblePlan.reminder' => 'Щоденне нагадування',
-			'biblePlan.reminderAt' => 'Час нагадування',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} розділів за ${days} днів, близько ${perDay} на день',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Час нагадування',
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} розділів за ${days} днів, близько ${perDay} на день',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} розділ', few: '${n} розділи', many: '${n} розділів', other: '${n} розділу', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'за ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'близько ${perDay} на день',
@@ -9186,10 +9190,10 @@ extension on TranslationsUk {
 			'finances.plan.title' => 'Мій план на місяць',
 			'finances.plan.noIncome' => 'Запиши свій дохід: план заповниться сам.',
 			'finances.plan.fixed' => 'фіксовано',
-			'finances.plan.toGive' => ({required Object amount}) => 'Віддати: ${amount}',
-			'finances.plan.given' => 'Віддано',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Віддати: ${amount}',
+			'finances.plan.given' => 'Віддано',
 			'finances.plan.carried' => ({required Object amount}) => 'з них ${amount} перенесено',
 			'finances.plan.toSave' => ({required Object amount}) => 'Відкласти: ${amount}',
 			'finances.plan.saved' => 'Відкладено',
@@ -9700,10 +9704,10 @@ extension on TranslationsUk {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Завантажити урок цього курсу', few: 'Завантажити ${n} уроки цього курсу', many: 'Завантажити ${n} уроків цього курсу', other: 'Завантажити ${n} уроку цього курсу', ), 
 			'games.offlineKept' => 'Курс збережено на твоєму телефоні',
 			'games.offlineLoading' => 'Завантаження…',
-			'games.offlineUpdate' => 'Оновити',
-			'games.offlineRemove' => 'Видалити з телефона',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineUpdate' => 'Оновити',
+			'games.offlineRemove' => 'Видалити з телефона',
 			'games.offlineDone' => 'Курс збережено: можна грати без мережі.',
 			'games.offlineBanner' => 'Офлайн: твої уроки буде надіслано, щойно з\'явиться мережа.',
 			'games.flightShort' => 'Бонус',

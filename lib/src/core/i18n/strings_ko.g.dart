@@ -4082,6 +4082,8 @@ class _Translations$bible$studyHome$ko extends Translations$bible$studyHome$fr {
 	@override String get searchText => '구절 또는 단어';
 	@override String get concordance => '성구 사전';
 	@override String get concordanceText => '성경 전체에서 찾는 단어';
+	@override String get dictionary => '사전';
+	@override String get dictionaryText => '성경의 인물, 장소, 낱말';
 	@override String get meditation => '묵상';
 	@override String get meditationText => '오늘의 말씀 묵상';
 	@override String get versions => '번역본';
@@ -7825,6 +7827,8 @@ extension on TranslationsKo {
 			'bible.studyHome.searchText' => '구절 또는 단어',
 			'bible.studyHome.concordance' => '성구 사전',
 			'bible.studyHome.concordanceText' => '성경 전체에서 찾는 단어',
+			'bible.studyHome.dictionary' => '사전',
+			'bible.studyHome.dictionaryText' => '성경의 인물, 장소, 낱말',
 			'bible.studyHome.meditation' => '묵상',
 			'bible.studyHome.meditationText' => '오늘의 말씀 묵상',
 			'bible.studyHome.versions' => '번역본',
@@ -8171,10 +8175,10 @@ extension on TranslationsKo {
 			'biblePlan.orders.canonical' => '책 순서대로',
 			'biblePlan.orders.parallel' => '매일 구약 + 신약',
 			'biblePlan.reminder' => '매일 알림',
-			'biblePlan.reminderAt' => '알림 시간',
-			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}일 동안 ${chapters}장, 하루 약 ${perDay}',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => '알림 시간',
+			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days}일 동안 ${chapters}장, 하루 약 ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} 동안',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '하루 약 ${perDay}',
@@ -8685,10 +8689,10 @@ extension on TranslationsKo {
 			'finances.plan.title' => '이번 달 계획',
 			'finances.plan.noIncome' => '수입을 기록하면 계획이 저절로 채워져요.',
 			'finances.plan.fixed' => '고정',
-			'finances.plan.toGive' => ({required Object amount}) => '드릴 금액: ${amount}',
-			'finances.plan.given' => '드림',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => '드릴 금액: ${amount}',
+			'finances.plan.given' => '드림',
 			'finances.plan.carried' => ({required Object amount}) => '그중 ${amount} 이월',
 			'finances.plan.toSave' => ({required Object amount}) => '떼어 둘 금액: ${amount}',
 			'finances.plan.saved' => '떼어 둠',
@@ -9199,10 +9203,10 @@ extension on TranslationsKo {
 			'games.orderHint' => '알맞은 순서대로 항목을 누르세요. 칸을 누르면 비워져요.',
 			'games.matchHint' => '왼쪽 항목을 누른 뒤, 오른쪽에서 짝이 되는 항목을 누르세요.',
 			'games.offlineTitle' => '오프라인으로 하기',
-			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '이 과정의 레슨 ${n}개 내려받기', ), 
-			'games.offlineKept' => '과정을 휴대폰에 보관했어요',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '이 과정의 레슨 ${n}개 내려받기', ), 
+			'games.offlineKept' => '과정을 휴대폰에 보관했어요',
 			'games.offlineLoading' => '내려받는 중…',
 			'games.offlineUpdate' => '업데이트',
 			'games.offlineRemove' => '휴대폰에서 삭제',

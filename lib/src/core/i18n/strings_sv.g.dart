@@ -4222,6 +4222,8 @@ class _Translations$bible$studyHome$sv extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Ett textställe eller ord';
 	@override String get concordance => 'Konkordans';
 	@override String get concordanceText => 'Ett ord i hela Bibeln';
+	@override String get dictionary => 'Ordbok';
+	@override String get dictionaryText => 'Personer, platser och ord i Bibeln';
 	@override String get meditation => 'Meditation';
 	@override String get meditationText => 'Dagens vers, begrundad';
 	@override String get versions => 'Översättningar';
@@ -7989,6 +7991,8 @@ extension on TranslationsSv {
 			'bible.studyHome.searchText' => 'Ett textställe eller ord',
 			'bible.studyHome.concordance' => 'Konkordans',
 			'bible.studyHome.concordanceText' => 'Ett ord i hela Bibeln',
+			'bible.studyHome.dictionary' => 'Ordbok',
+			'bible.studyHome.dictionaryText' => 'Personer, platser och ord i Bibeln',
 			'bible.studyHome.meditation' => 'Meditation',
 			'bible.studyHome.meditationText' => 'Dagens vers, begrundad',
 			'bible.studyHome.versions' => 'Översättningar',
@@ -8335,10 +8339,10 @@ extension on TranslationsSv {
 			'biblePlan.orders.canonical' => 'Bok för bok',
 			'biblePlan.orders.parallel' => 'GT + NT varje dag',
 			'biblePlan.reminder' => 'Daglig påminnelse',
-			'biblePlan.reminderAt' => 'Tid för påminnelsen',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitel på ${days} dagar, ungefär ${perDay} per dag',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Tid för påminnelsen',
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitel på ${days} dagar, ungefär ${perDay} per dag',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} kapitel', other: '${n} kapitel', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'på ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'ungefär ${perDay} per dag',
@@ -8849,10 +8853,10 @@ extension on TranslationsSv {
 			'finances.plan.title' => 'Min plan för månaden',
 			'finances.plan.noIncome' => 'Anteckna dina inkomster: din plan fylls i av sig själv.',
 			'finances.plan.fixed' => 'fast',
-			'finances.plan.toGive' => ({required Object amount}) => 'Att ge: ${amount}',
-			'finances.plan.given' => 'Givet',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Att ge: ${amount}',
+			'finances.plan.given' => 'Givet',
 			'finances.plan.carried' => ({required Object amount}) => 'varav ${amount} överfört',
 			'finances.plan.toSave' => ({required Object amount}) => 'Att lägga undan: ${amount}',
 			'finances.plan.saved' => 'Undanlagt',
@@ -9363,10 +9367,10 @@ extension on TranslationsSv {
 			'games.offlineKept' => 'Kursen finns på din telefon',
 			'games.offlineLoading' => 'Laddar ner…',
 			'games.offlineUpdate' => 'Uppdatera',
-			'games.offlineRemove' => 'Ta bort från telefonen',
-			'games.offlineDone' => 'Kursen är sparad: du kan spela utan nätverk.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Ta bort från telefonen',
+			'games.offlineDone' => 'Kursen är sparad: du kan spela utan nätverk.',
 			'games.offlineBanner' => 'Offline: dina lektioner skickas så snart nätverket är tillbaka.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Sparad',

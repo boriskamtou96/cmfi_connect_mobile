@@ -4502,6 +4502,8 @@ class _Translations$bible$studyHome$pl extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Fragment lub słowa';
 	@override String get concordance => 'Konkordancja';
 	@override String get concordanceText => 'Słowo w całej Biblii';
+	@override String get dictionary => 'Słownik';
+	@override String get dictionaryText => 'Postacie, miejsca i słowa Biblii';
 	@override String get meditation => 'Rozmyślanie';
 	@override String get meditationText => 'Dzisiejszy werset do rozmyślania';
 	@override String get versions => 'Wersje';
@@ -8326,6 +8328,8 @@ extension on TranslationsPl {
 			'bible.studyHome.searchText' => 'Fragment lub słowa',
 			'bible.studyHome.concordance' => 'Konkordancja',
 			'bible.studyHome.concordanceText' => 'Słowo w całej Biblii',
+			'bible.studyHome.dictionary' => 'Słownik',
+			'bible.studyHome.dictionaryText' => 'Postacie, miejsca i słowa Biblii',
 			'bible.studyHome.meditation' => 'Rozmyślanie',
 			'bible.studyHome.meditationText' => 'Dzisiejszy werset do rozmyślania',
 			'bible.studyHome.versions' => 'Wersje',
@@ -8672,10 +8676,10 @@ extension on TranslationsPl {
 			'biblePlan.orders.canonical' => 'Księga po księdze',
 			'biblePlan.orders.parallel' => 'ST + NT każdego dnia',
 			'biblePlan.reminder' => 'Codzienne przypomnienie',
-			'biblePlan.reminderAt' => 'Godzina przypomnienia',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} rozdz. na ${days} dni, około ${perDay} dziennie',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Godzina przypomnienia',
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} rozdz. na ${days} dni, około ${perDay} dziennie',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} rozdział', few: '${n} rozdziały', many: '${n} rozdziałów', other: '${n} rozdziału', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'w ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'około ${perDay} dziennie',
@@ -9186,10 +9190,10 @@ extension on TranslationsPl {
 			'finances.plan.title' => 'Mój plan na miesiąc',
 			'finances.plan.noIncome' => 'Zapisz swój dochód: plan wypełni się sam.',
 			'finances.plan.fixed' => 'stała',
-			'finances.plan.toGive' => ({required Object amount}) => 'Do oddania: ${amount}',
-			'finances.plan.given' => 'Oddane',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Do oddania: ${amount}',
+			'finances.plan.given' => 'Oddane',
 			'finances.plan.carried' => ({required Object amount}) => 'w tym ${amount} przeniesione',
 			'finances.plan.toSave' => ({required Object amount}) => 'Do odłożenia: ${amount}',
 			'finances.plan.saved' => 'Odłożone',
@@ -9700,10 +9704,10 @@ extension on TranslationsPl {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: 'Pobierz lekcję tego kursu', few: 'Pobierz ${n} lekcje tego kursu', many: 'Pobierz ${n} lekcji tego kursu', other: 'Pobierz ${n} lekcji tego kursu', ), 
 			'games.offlineKept' => 'Kurs zachowany w telefonie',
 			'games.offlineLoading' => 'Pobieranie…',
-			'games.offlineUpdate' => 'Aktualizuj',
-			'games.offlineRemove' => 'Usuń z telefonu',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineUpdate' => 'Aktualizuj',
+			'games.offlineRemove' => 'Usuń z telefonu',
 			'games.offlineDone' => 'Kurs zachowany: możesz grać bez sieci.',
 			'games.offlineBanner' => 'Offline: twoje lekcje zostaną wysłane, gdy tylko wróci sieć.',
 			'games.flightShort' => 'Bonus',

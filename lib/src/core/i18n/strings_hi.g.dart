@@ -4218,6 +4218,8 @@ class _Translations$bible$studyHome$hi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'कोई अंश या शब्द';
 	@override String get concordance => 'शब्द-अनुक्रमणिका';
 	@override String get concordanceText => 'पूरी बाइबल में एक शब्द';
+	@override String get dictionary => 'शब्दकोश';
+	@override String get dictionaryText => 'बाइबल के लोग, स्थान और शब्द';
 	@override String get meditation => 'मनन';
 	@override String get meditationText => 'आज का वचन, मनन के लिए';
 	@override String get versions => 'संस्करण';
@@ -7975,6 +7977,8 @@ extension on TranslationsHi {
 			'bible.studyHome.searchText' => 'कोई अंश या शब्द',
 			'bible.studyHome.concordance' => 'शब्द-अनुक्रमणिका',
 			'bible.studyHome.concordanceText' => 'पूरी बाइबल में एक शब्द',
+			'bible.studyHome.dictionary' => 'शब्दकोश',
+			'bible.studyHome.dictionaryText' => 'बाइबल के लोग, स्थान और शब्द',
 			'bible.studyHome.meditation' => 'मनन',
 			'bible.studyHome.meditationText' => 'आज का वचन, मनन के लिए',
 			'bible.studyHome.versions' => 'संस्करण',
@@ -8321,10 +8325,10 @@ extension on TranslationsHi {
 			'biblePlan.orders.canonical' => 'पुस्तक दर पुस्तक',
 			'biblePlan.orders.parallel' => 'पुराना + नया हर दिन',
 			'biblePlan.reminder' => 'रोज़ का रिमाइंडर',
-			'biblePlan.reminderAt' => 'रिमाइंडर का समय',
-			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} दिनों में ${chapters} अध्याय, रोज़ लगभग ${perDay}',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'रिमाइंडर का समय',
+			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} दिनों में ${chapters} अध्याय, रोज़ लगभग ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
 			'biblePlan.inDays' => ({required Object days}) => '${days} में',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'रोज़ लगभग ${perDay}',
@@ -8835,10 +8839,10 @@ extension on TranslationsHi {
 			'finances.plan.title' => 'इस महीने की मेरी योजना',
 			'finances.plan.noIncome' => 'अपनी आय लिखो: तुम्हारी योजना अपने आप भर जाती है।',
 			'finances.plan.fixed' => 'तय',
-			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
-			'finances.plan.given' => 'दे दिया',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
+			'finances.plan.given' => 'दे दिया',
 			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
 			'finances.plan.toSave' => ({required Object amount}) => 'बचाना है: ${amount}',
 			'finances.plan.saved' => 'बचा लिया',
@@ -9349,10 +9353,10 @@ extension on TranslationsHi {
 			'games.flightText' => 'बोनस: वचन के शब्दों को क्रम से पकड़ो',
 			'games.flightHint' => 'ज़ोए को उड़ाने के लिए उसके ऊपर या नीचे छुओ, और शब्दों को क्रम से पकड़ो।',
 			'games.flightWon' => 'वचन याद हो गया!',
-			'games.flightLost' => 'ज़ोए के दिल ख़त्म हो गए',
-			'games.flightLostText' => 'कोई बात नहीं: वचन तुम्हारा इंतज़ार कर रहा है। फिर से कोशिश करो!',
 			_ => null,
 		} ?? switch (path) {
+			'games.flightLost' => 'ज़ोए के दिल ख़त्म हो गए',
+			'games.flightLostText' => 'कोई बात नहीं: वचन तुम्हारा इंतज़ार कर रहा है। फिर से कोशिश करो!',
 			'games.flightAgain' => 'फिर से',
 			'games.flightNext' => 'दूसरा वचन',
 			'games.flightDone' => 'पूरा',

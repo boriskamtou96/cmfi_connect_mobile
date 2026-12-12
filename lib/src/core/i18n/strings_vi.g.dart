@@ -4082,6 +4082,8 @@ class _Translations$bible$studyHome$vi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Một đoạn hoặc các từ';
 	@override String get concordance => 'Bảng tra cứu từ';
 	@override String get concordanceText => 'Một từ trong cả Kinh Thánh';
+	@override String get dictionary => 'Từ điển';
+	@override String get dictionaryText => 'Nhân vật, địa danh và từ ngữ trong Kinh Thánh';
 	@override String get meditation => 'Suy ngẫm';
 	@override String get meditationText => 'Câu Kinh Thánh hôm nay, để suy ngẫm';
 	@override String get versions => 'Bản dịch';
@@ -7822,6 +7824,8 @@ extension on TranslationsVi {
 			'bible.studyHome.searchText' => 'Một đoạn hoặc các từ',
 			'bible.studyHome.concordance' => 'Bảng tra cứu từ',
 			'bible.studyHome.concordanceText' => 'Một từ trong cả Kinh Thánh',
+			'bible.studyHome.dictionary' => 'Từ điển',
+			'bible.studyHome.dictionaryText' => 'Nhân vật, địa danh và từ ngữ trong Kinh Thánh',
 			'bible.studyHome.meditation' => 'Suy ngẫm',
 			'bible.studyHome.meditationText' => 'Câu Kinh Thánh hôm nay, để suy ngẫm',
 			'bible.studyHome.versions' => 'Bản dịch',
@@ -8168,10 +8172,10 @@ extension on TranslationsVi {
 			'biblePlan.orders.canonical' => 'Từng sách một',
 			'biblePlan.orders.parallel' => 'Cựu Ước + Tân Ước mỗi ngày',
 			'biblePlan.reminder' => 'Nhắc nhở hằng ngày',
-			'biblePlan.reminderAt' => 'Giờ nhắc',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chương trong ${days} ngày, khoảng ${perDay} mỗi ngày',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Giờ nhắc',
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chương trong ${days} ngày, khoảng ${perDay} mỗi ngày',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} chương', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'trong ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'khoảng ${perDay} mỗi ngày',
@@ -8682,10 +8686,10 @@ extension on TranslationsVi {
 			'finances.plan.title' => 'Kế hoạch tháng của tôi',
 			'finances.plan.noIncome' => 'Hãy ghi thu nhập của bạn: kế hoạch sẽ tự điền.',
 			'finances.plan.fixed' => 'cố định',
-			'finances.plan.toGive' => ({required Object amount}) => 'Cần dâng: ${amount}',
-			'finances.plan.given' => 'Đã dâng',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'Cần dâng: ${amount}',
+			'finances.plan.given' => 'Đã dâng',
 			'finances.plan.carried' => ({required Object amount}) => 'trong đó ${amount} chuyển từ tháng trước',
 			'finances.plan.toSave' => ({required Object amount}) => 'Cần để dành: ${amount}',
 			'finances.plan.saved' => 'Đã để dành',
@@ -9196,10 +9200,10 @@ extension on TranslationsVi {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Tải ${n} bài học của khóa này', ), 
 			'games.offlineKept' => 'Khóa học đã được lưu trên điện thoại của bạn',
 			'games.offlineLoading' => 'Đang tải…',
-			'games.offlineUpdate' => 'Cập nhật',
-			'games.offlineRemove' => 'Xóa khỏi điện thoại',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineUpdate' => 'Cập nhật',
+			'games.offlineRemove' => 'Xóa khỏi điện thoại',
 			'games.offlineDone' => 'Đã lưu khóa học: bạn có thể chơi khi không có mạng.',
 			'games.offlineBanner' => 'Ngoại tuyến: các bài học của bạn sẽ được gửi ngay khi có mạng trở lại.',
 			'games.flightShort' => 'Thưởng',

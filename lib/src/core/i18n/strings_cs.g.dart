@@ -4362,6 +4362,8 @@ class _Translations$bible$studyHome$cs extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Místo nebo slova';
 	@override String get concordance => 'Konkordance';
 	@override String get concordanceText => 'Slovo napříč celou Biblí';
+	@override String get dictionary => 'Slovník';
+	@override String get dictionaryText => 'Osoby, místa a slova Bible';
 	@override String get meditation => 'Rozjímání';
 	@override String get meditationText => 'Dnešní verš, rozjímaný';
 	@override String get versions => 'Překlady';
@@ -8157,6 +8159,8 @@ extension on TranslationsCs {
 			'bible.studyHome.searchText' => 'Místo nebo slova',
 			'bible.studyHome.concordance' => 'Konkordance',
 			'bible.studyHome.concordanceText' => 'Slovo napříč celou Biblí',
+			'bible.studyHome.dictionary' => 'Slovník',
+			'bible.studyHome.dictionaryText' => 'Osoby, místa a slova Bible',
 			'bible.studyHome.meditation' => 'Rozjímání',
 			'bible.studyHome.meditationText' => 'Dnešní verš, rozjímaný',
 			'bible.studyHome.versions' => 'Překlady',
@@ -8503,10 +8507,10 @@ extension on TranslationsCs {
 			'biblePlan.orders.canonical' => 'Kniha po knize',
 			'biblePlan.orders.parallel' => 'SZ + NZ každý den',
 			'biblePlan.reminder' => 'Denní připomínka',
-			'biblePlan.reminderAt' => 'Čas připomínky',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitol za ${days} dní, asi ${perDay} denně',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Čas připomínky',
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitol za ${days} dní, asi ${perDay} denně',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kapitola', few: '${n} kapitoly', other: '${n} kapitol', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'za ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'asi ${perDay} denně',
@@ -9017,10 +9021,10 @@ extension on TranslationsCs {
 			'finances.plan.title' => 'Můj plán na měsíc',
 			'finances.plan.noIncome' => 'Zapiš své příjmy: plán se vyplní sám.',
 			'finances.plan.fixed' => 'pevná',
-			'finances.plan.toGive' => ({required Object amount}) => 'K dání: ${amount}',
-			'finances.plan.given' => 'Dáno',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'K dání: ${amount}',
+			'finances.plan.given' => 'Dáno',
 			'finances.plan.carried' => ({required Object amount}) => 'z toho ${amount} převedeno',
 			'finances.plan.toSave' => ({required Object amount}) => 'K odložení: ${amount}',
 			'finances.plan.saved' => 'Odloženo',
@@ -9531,10 +9535,10 @@ extension on TranslationsCs {
 			'games.offlineKept' => 'Kurz uložen v tvém telefonu',
 			'games.offlineLoading' => 'Stahování…',
 			'games.offlineUpdate' => 'Aktualizovat',
-			'games.offlineRemove' => 'Odebrat z telefonu',
-			'games.offlineDone' => 'Kurz uložen: můžeš hrát bez připojení.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Odebrat z telefonu',
+			'games.offlineDone' => 'Kurz uložen: můžeš hrát bez připojení.',
 			'games.offlineBanner' => 'Offline: tvé lekce se odešlou, jakmile se vrátí připojení.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Uloženo',

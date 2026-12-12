@@ -643,7 +643,8 @@ class _Plan extends ConsumerWidget {
   }
 }
 
-/// « Approfondir »: the tools, in cards that slide sideways.
+/// « Approfondir »: the tools (search, concordance, dictionary, meditation,
+/// versions, offline), in cards that slide sideways.
 class _Explore extends ConsumerWidget {
   const _Explore({required this.version});
 
@@ -679,6 +680,12 @@ class _Explore extends ConsumerWidget {
         title: t.concordance,
         text: t.concordanceText,
         onTap: () => unawaited(context.router.push(ConcordanceRoute())),
+      ),
+      (
+        icon: AppIcons.dictionary,
+        title: t.dictionary,
+        text: t.dictionaryText,
+        onTap: () => unawaited(context.router.push(BibleDictionaryRoute())),
       ),
       (
         icon: AppIcons.meditation,

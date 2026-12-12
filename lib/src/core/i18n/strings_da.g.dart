@@ -4222,6 +4222,8 @@ class _Translations$bible$studyHome$da extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'En tekst eller ord';
 	@override String get concordance => 'Konkordans';
 	@override String get concordanceText => 'Et ord i hele Bibelen';
+	@override String get dictionary => 'Ordbog';
+	@override String get dictionaryText => 'Personer, steder og ord i Bibelen';
 	@override String get meditation => 'Meditation';
 	@override String get meditationText => 'Dagens vers, overvejet';
 	@override String get versions => 'Udgaver';
@@ -7989,6 +7991,8 @@ extension on TranslationsDa {
 			'bible.studyHome.searchText' => 'En tekst eller ord',
 			'bible.studyHome.concordance' => 'Konkordans',
 			'bible.studyHome.concordanceText' => 'Et ord i hele Bibelen',
+			'bible.studyHome.dictionary' => 'Ordbog',
+			'bible.studyHome.dictionaryText' => 'Personer, steder og ord i Bibelen',
 			'bible.studyHome.meditation' => 'Meditation',
 			'bible.studyHome.meditationText' => 'Dagens vers, overvejet',
 			'bible.studyHome.versions' => 'Udgaver',
@@ -8335,10 +8339,10 @@ extension on TranslationsDa {
 			'biblePlan.orders.canonical' => 'Bog for bog',
 			'biblePlan.orders.parallel' => 'GT + NT hver dag',
 			'biblePlan.reminder' => 'Daglig påmindelse',
-			'biblePlan.reminderAt' => 'Tidspunkt for påmindelse',
-			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitler på ${days} dage, ca. ${perDay} om dagen',
 			_ => null,
 		} ?? switch (path) {
+			'biblePlan.reminderAt' => 'Tidspunkt for påmindelse',
+			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitler på ${days} dage, ca. ${perDay} om dagen',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} kapitel', other: '${n} kapitler', ), 
 			'biblePlan.inDays' => ({required Object days}) => 'på ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'ca. ${perDay} om dagen',
@@ -8849,10 +8853,10 @@ extension on TranslationsDa {
 			'finances.plan.title' => 'Min plan for måneden',
 			'finances.plan.noIncome' => 'Notér din indtægt: din plan udfylder sig selv.',
 			'finances.plan.fixed' => 'fast',
-			'finances.plan.toGive' => ({required Object amount}) => 'At give: ${amount}',
-			'finances.plan.given' => 'Givet',
 			_ => null,
 		} ?? switch (path) {
+			'finances.plan.toGive' => ({required Object amount}) => 'At give: ${amount}',
+			'finances.plan.given' => 'Givet',
 			'finances.plan.carried' => ({required Object amount}) => 'heraf ${amount} overført',
 			'finances.plan.toSave' => ({required Object amount}) => 'At lægge til side: ${amount}',
 			'finances.plan.saved' => 'Lagt til side',
@@ -9363,10 +9367,10 @@ extension on TranslationsDa {
 			'games.offlineKept' => 'Forløb gemt på din telefon',
 			'games.offlineLoading' => 'Downloader…',
 			'games.offlineUpdate' => 'Opdatér',
-			'games.offlineRemove' => 'Fjern fra telefonen',
-			'games.offlineDone' => 'Forløb gemt: du kan spille uden netværk.',
 			_ => null,
 		} ?? switch (path) {
+			'games.offlineRemove' => 'Fjern fra telefonen',
+			'games.offlineDone' => 'Forløb gemt: du kan spille uden netværk.',
 			'games.offlineBanner' => 'Offline: dine lektioner sendes, så snart netværket er tilbage.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Gemt',

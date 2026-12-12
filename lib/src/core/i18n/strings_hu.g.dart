@@ -5042,7 +5042,7 @@ class _Translations$invite$screen$hu extends Translations$invite$screen$fr {
 	@override String get discipleText => 'A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.';
 	@override String get toDisciple => 'Valakivel együtt jársz? Küldd el a tanítványozói linkedet';
 	@override String get shareButton => 'Linkem megosztása';
-	@override String share({required Object link}) => 'Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: ${link}';
+	@override String share({required Object link}) => 'Meghívlak a CMFI Connectbe, a CMFI alkalmazásába, hogy minden nap növekedj Istennel: a Biblia olvasásra, hallgatásra és tanulmányozásra, énekek, ima és elcsendesedések, tanítások, bibliai játékok, események, sőt még a napi beszámolód és a pénzügyeid is. Regisztrálj a linkemmel: ${link}';
 	@override String discipleShare({required Object link}) => 'Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: '${n} meghívott személy',
@@ -9230,7 +9230,7 @@ extension on TranslationsHu {
 			'invite.screen.discipleText' => 'A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.',
 			'invite.screen.toDisciple' => 'Valakivel együtt jársz? Küldd el a tanítványozói linkedet',
 			'invite.screen.shareButton' => 'Linkem megosztása',
-			'invite.screen.share' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, a CMFI alkalmazásába, hogy minden nap növekedj Istennel: a Biblia olvasásra, hallgatásra és tanulmányozásra, énekek, ima és elcsendesedések, tanítások, bibliai játékok, események, sőt még a napi beszámolód és a pénzügyeid is. Regisztrálj a linkemmel: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} meghívott személy', other: '${n} meghívott személy', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} teljesítette az első hetét', other: '${n} teljesítette az első hetét', ), 

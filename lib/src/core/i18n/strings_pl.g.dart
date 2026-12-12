@@ -5359,7 +5359,7 @@ class _Translations$invite$screen$pl extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Twój przyszły uczeń rejestruje się przez ten link: wysyła ci prośbę o opiekę duchową, którą akceptujesz jednym dotknięciem. Po jego pierwszym tygodniu każde z was dostaje miesiąc Premium.';
 	@override String get toDisciple => 'Prowadzisz kogoś? Wyślij swój link opiekuna duchowego';
 	@override String get shareButton => 'Udostępnij mój link';
-	@override String share({required Object link}) => 'Zapraszam cię do CMFI Connect, aplikacji wspólnoty, w której codziennie zapisujesz swoje chodzenie z Bogiem. Zarejestruj się przez mój link: ${link}';
+	@override String share({required Object link}) => 'Zapraszam cię do CMFI Connect, aplikacji CMFI, by każdego dnia wzrastać z Bogiem: Biblia do czytania, słuchania i studiowania, pieśni, modlitwa i skupienia, nauczania, gry biblijne, wydarzenia, a nawet twój dzienny raport i twoje finanse. Zarejestruj się przez mój link: ${link}';
 	@override String discipleShare({required Object link}) => 'Zapraszam cię do CMFI Connect, abym mógł towarzyszyć ci w chodzeniu z Bogiem. Zarejestruj się przez ten link i wybierz mnie jako opiekuna duchowego: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
 		one: '${n} zaproszona osoba',
@@ -9564,7 +9564,7 @@ extension on TranslationsPl {
 			'invite.screen.discipleText' => 'Twój przyszły uczeń rejestruje się przez ten link: wysyła ci prośbę o opiekę duchową, którą akceptujesz jednym dotknięciem. Po jego pierwszym tygodniu każde z was dostaje miesiąc Premium.',
 			'invite.screen.toDisciple' => 'Prowadzisz kogoś? Wyślij swój link opiekuna duchowego',
 			'invite.screen.shareButton' => 'Udostępnij mój link',
-			'invite.screen.share' => ({required Object link}) => 'Zapraszam cię do CMFI Connect, aplikacji wspólnoty, w której codziennie zapisujesz swoje chodzenie z Bogiem. Zarejestruj się przez mój link: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Zapraszam cię do CMFI Connect, aplikacji CMFI, by każdego dnia wzrastać z Bogiem: Biblia do czytania, słuchania i studiowania, pieśni, modlitwa i skupienia, nauczania, gry biblijne, wydarzenia, a nawet twój dzienny raport i twoje finanse. Zarejestruj się przez mój link: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Zapraszam cię do CMFI Connect, abym mógł towarzyszyć ci w chodzeniu z Bogiem. Zarejestruj się przez ten link i wybierz mnie jako opiekuna duchowego: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} zaproszona osoba', few: '${n} zaproszone osoby', many: '${n} zaproszonych osób', other: '${n} zaproszonej osoby', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} osoba ukończyła pierwszy tydzień', few: '${n} osoby ukończyły pierwszy tydzień', many: '${n} osób ukończyło pierwszy tydzień', other: '${n} osoby ukończyło pierwszy tydzień', ), 

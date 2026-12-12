@@ -5040,7 +5040,7 @@ class _Translations$invite$screen$el extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Ο μελλοντικός μαθητής σου εγγράφεται με αυτόν τον σύνδεσμο: σου στέλνει αίτημα μαθητοποιού, που το αποδέχεσαι με ένα πάτημα. Μετά την πρώτη του εβδομάδα, ένας μήνας Premium για τον καθένα σας.';
 	@override String get toDisciple => 'Συνοδεύεις κάποιον; Στείλε τον σύνδεσμό σου ως μαθητοποιός';
 	@override String get shareButton => 'Κοινοποίηση του συνδέσμου μου';
-	@override String share({required Object link}) => 'Σε προσκαλώ στο CMFI Connect, την εφαρμογή της κοινότητας για να καταγράφεις κάθε μέρα την πορεία σου με τον Θεό. Εγγράψου με τον σύνδεσμό μου: ${link}';
+	@override String share({required Object link}) => 'Σε προσκαλώ στο CMFI Connect, την εφαρμογή της CMFI για να μεγαλώνεις με τον Θεό κάθε μέρα: η Βίβλος για ανάγνωση, ακρόαση και μελέτη, ύμνοι, προσευχή και περίοδοι απομόνωσης, διδασκαλίες, βιβλικά παιχνίδια, εκδηλώσεις, ακόμη και η ημερήσια αναφορά σου και τα οικονομικά σου. Γράψου με τον σύνδεσμό μου: ${link}';
 	@override String discipleShare({required Object link}) => 'Σε προσκαλώ στο CMFI Connect για να σε συνοδεύω στην πορεία σου με τον Θεό. Εγγράψου με αυτόν τον σύνδεσμο και διάλεξέ με ως μαθητοποιό σου: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
 		one: '${n} άτομο προσκλήθηκε',
@@ -9226,7 +9226,7 @@ extension on TranslationsEl {
 			'invite.screen.discipleText' => 'Ο μελλοντικός μαθητής σου εγγράφεται με αυτόν τον σύνδεσμο: σου στέλνει αίτημα μαθητοποιού, που το αποδέχεσαι με ένα πάτημα. Μετά την πρώτη του εβδομάδα, ένας μήνας Premium για τον καθένα σας.',
 			'invite.screen.toDisciple' => 'Συνοδεύεις κάποιον; Στείλε τον σύνδεσμό σου ως μαθητοποιός',
 			'invite.screen.shareButton' => 'Κοινοποίηση του συνδέσμου μου',
-			'invite.screen.share' => ({required Object link}) => 'Σε προσκαλώ στο CMFI Connect, την εφαρμογή της κοινότητας για να καταγράφεις κάθε μέρα την πορεία σου με τον Θεό. Εγγράψου με τον σύνδεσμό μου: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Σε προσκαλώ στο CMFI Connect, την εφαρμογή της CMFI για να μεγαλώνεις με τον Θεό κάθε μέρα: η Βίβλος για ανάγνωση, ακρόαση και μελέτη, ύμνοι, προσευχή και περίοδοι απομόνωσης, διδασκαλίες, βιβλικά παιχνίδια, εκδηλώσεις, ακόμη και η ημερήσια αναφορά σου και τα οικονομικά σου. Γράψου με τον σύνδεσμό μου: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Σε προσκαλώ στο CMFI Connect για να σε συνοδεύω στην πορεία σου με τον Θεό. Εγγράψου με αυτόν τον σύνδεσμο και διάλεξέ με ως μαθητοποιό σου: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} άτομο προσκλήθηκε', other: '${n} άτομα προσκλήθηκαν', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} ολοκλήρωσε την πρώτη του εβδομάδα', other: '${n} ολοκλήρωσαν την πρώτη τους εβδομάδα', ), 

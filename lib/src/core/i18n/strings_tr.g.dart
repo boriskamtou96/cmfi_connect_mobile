@@ -5041,7 +5041,7 @@ class _Translations$invite$screen$tr extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.';
 	@override String get toDisciple => 'Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder';
 	@override String get shareButton => 'Bağlantımı paylaş';
-	@override String share({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: ${link}';
+	@override String share({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; her gün Tanrı\'yla birlikte büyümen için CMFI\'nin uygulaması: okumak, dinlemek ve incelemek için Kutsal Kitap, ilahiler, dua ve inziva zamanları, vaazlar, Kutsal Kitap oyunları, etkinlikler, hatta günlük raporun ve bütçen. Bağlantımla kaydol: ${link}';
 	@override String discipleShare({required Object link}) => 'Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect\'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
 		one: '${n} kişi davet edildi',
@@ -9228,7 +9228,7 @@ extension on TranslationsTr {
 			'invite.screen.discipleText' => 'Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.',
 			'invite.screen.toDisciple' => 'Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder',
 			'invite.screen.shareButton' => 'Bağlantımı paylaş',
-			'invite.screen.share' => ({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; her gün Tanrı\'yla birlikte büyümen için CMFI\'nin uygulaması: okumak, dinlemek ve incelemek için Kutsal Kitap, ilahiler, dua ve inziva zamanları, vaazlar, Kutsal Kitap oyunları, etkinlikler, hatta günlük raporun ve bütçen. Bağlantımla kaydol: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect\'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi davet edildi', other: '${n} kişi davet edildi', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi ilk haftasını tamamladı', other: '${n} kişi ilk haftasını tamamladı', ), 

@@ -3832,7 +3832,7 @@
       "discipleText": "Din kommende discipel tilmelder sig med dette link: vedkommende sender dig en anmodning om at blive discipelgører, som du accepterer med ét tryk. Efter den første uge får I hver en måned Premium.",
       "toDisciple": "Går du sammen med nogen? Send dit discipelgører-link",
       "shareButton": "Del mit link",
-      "share": "Jeg inviterer dig til CMFI Connect, fællesskabets app til hver dag at notere din vandring med Gud. Tilmeld dig med mit link: {link}",
+      "share": "Jeg inviterer dig til CMFI Connect, CMFI's app til at vokse med Gud hver dag: Bibelen til at læse, lytte til og studere, salmer, bøn og stilletider, undervisning, bibelspil, begivenheder og endda din daglige rapport og din økonomi. Tilmeld dig med mit link: {link}",
       "discipleShare": "Jeg inviterer dig til CMFI Connect, så jeg kan gå sammen med dig i din vandring med Gud. Tilmeld dig med dette link, og vælg mig som din discipelgører: {link}",
       "invited(plural, param=n)": {
         "one": "{n} person inviteret",

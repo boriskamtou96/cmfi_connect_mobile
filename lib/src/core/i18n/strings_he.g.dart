@@ -5201,7 +5201,7 @@ class _Translations$invite$screen$he extends Translations$invite$screen$fr {
 	@override String get discipleText => 'התלמיד העתידי שלך נרשם עם הקישור הזה: הוא שולח לך בקשת עושה תלמידים, שאתה מאשר בהקשה אחת. אחרי השבוע הראשון שלו, חודש Premium לכל אחד מכם.';
 	@override String get toDisciple => 'הולך עם מישהו? שלח את קישור עושה התלמידים שלך';
 	@override String get shareButton => 'שתף את הקישור שלי';
-	@override String share({required Object link}) => 'אני מזמין אותך ל-CMFI Connect, האפליקציה של הקהילה לרשום כל יום את ההליכה שלך עם אלוהים. הירשם עם הקישור שלי: ${link}';
+	@override String share({required Object link}) => 'הזמנה ממני ל-CMFI Connect, האפליקציה של CMFI לצמוח עם אלוהים בכל יום: כתבי הקודש לקריאה, להאזנה וללימוד, מזמורים, תפילה וזמני התבודדות, דרשות, משחקי תנ"ך, אירועים, ואפילו הדוח היומי והכספים שלך. הירשם/י עם הקישור שלי: ${link}';
 	@override String discipleShare({required Object link}) => 'אני מזמין אותך ל-CMFI Connect כדי ללכת איתך עם אלוהים. הירשם עם הקישור הזה ובחר בי כעושה התלמידים שלך: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
 		one: 'אדם אחד הוזמן',
@@ -9398,7 +9398,7 @@ extension on TranslationsHe {
 			'invite.screen.discipleText' => 'התלמיד העתידי שלך נרשם עם הקישור הזה: הוא שולח לך בקשת עושה תלמידים, שאתה מאשר בהקשה אחת. אחרי השבוע הראשון שלו, חודש Premium לכל אחד מכם.',
 			'invite.screen.toDisciple' => 'הולך עם מישהו? שלח את קישור עושה התלמידים שלך',
 			'invite.screen.shareButton' => 'שתף את הקישור שלי',
-			'invite.screen.share' => ({required Object link}) => 'אני מזמין אותך ל-CMFI Connect, האפליקציה של הקהילה לרשום כל יום את ההליכה שלך עם אלוהים. הירשם עם הקישור שלי: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'הזמנה ממני ל-CMFI Connect, האפליקציה של CMFI לצמוח עם אלוהים בכל יום: כתבי הקודש לקריאה, להאזנה וללימוד, מזמורים, תפילה וזמני התבודדות, דרשות, משחקי תנ"ך, אירועים, ואפילו הדוח היומי והכספים שלך. הירשם/י עם הקישור שלי: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'אני מזמין אותך ל-CMFI Connect כדי ללכת איתך עם אלוהים. הירשם עם הקישור הזה ובחר בי כעושה התלמידים שלך: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'אדם אחד הוזמן', two: '${n} אנשים הוזמנו', other: '${n} אנשים הוזמנו', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: '${n} השלים את השבוע הראשון', two: '${n} השלימו את השבוע הראשון', other: '${n} השלימו את השבוע הראשון', ), 

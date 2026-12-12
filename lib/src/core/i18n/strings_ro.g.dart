@@ -5201,7 +5201,7 @@ class _Translations$invite$screen$ro extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Viitorul tău ucenic se înscrie cu acest link: îți trimite o cerere de ucenicizator, pe care o accepți dintr-o atingere. După prima lui săptămână, o lună de Premium pentru fiecare dintre voi.';
 	@override String get toDisciple => 'Însoțești pe cineva? Trimite-i linkul tău de ucenicizator';
 	@override String get shareButton => 'Împărtășește linkul meu';
-	@override String share({required Object link}) => 'Te invit pe CMFI Connect, aplicația comunității ca să-ți notezi zilnic umblarea cu Dumnezeu. Înscrie-te cu linkul meu: ${link}';
+	@override String share({required Object link}) => 'Te invit pe CMFI Connect, aplicația CMFI ca să crești cu Dumnezeu în fiecare zi: Biblia de citit, ascultat și studiat, cântări, rugăciune și retrageri, învățături, jocuri biblice, evenimente, și chiar raportul tău zilnic și finanțele tale. Înscrie-te cu linkul meu: ${link}';
 	@override String discipleShare({required Object link}) => 'Te invit pe CMFI Connect ca să te însoțesc în umblarea cu Dumnezeu. Înscrie-te cu acest link și alege-mă ca ucenicizator: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
 		one: '${n} persoană invitată',
@@ -9398,7 +9398,7 @@ extension on TranslationsRo {
 			'invite.screen.discipleText' => 'Viitorul tău ucenic se înscrie cu acest link: îți trimite o cerere de ucenicizator, pe care o accepți dintr-o atingere. După prima lui săptămână, o lună de Premium pentru fiecare dintre voi.',
 			'invite.screen.toDisciple' => 'Însoțești pe cineva? Trimite-i linkul tău de ucenicizator',
 			'invite.screen.shareButton' => 'Împărtășește linkul meu',
-			'invite.screen.share' => ({required Object link}) => 'Te invit pe CMFI Connect, aplicația comunității ca să-ți notezi zilnic umblarea cu Dumnezeu. Înscrie-te cu linkul meu: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Te invit pe CMFI Connect, aplicația CMFI ca să crești cu Dumnezeu în fiecare zi: Biblia de citit, ascultat și studiat, cântări, rugăciune și retrageri, învățături, jocuri biblice, evenimente, și chiar raportul tău zilnic și finanțele tale. Înscrie-te cu linkul meu: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Te invit pe CMFI Connect ca să te însoțesc în umblarea cu Dumnezeu. Înscrie-te cu acest link și alege-mă ca ucenicizator: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} persoană invitată', few: '${n} persoane invitate', other: '${n} de persoane invitate', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} și-a făcut prima săptămână', few: '${n} și-au făcut prima săptămână', other: '${n} și-au făcut prima săptămână', ), 

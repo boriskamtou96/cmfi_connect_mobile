@@ -3831,7 +3831,7 @@
       "discipleText": "Ton futur disciple s'inscrit avec ce lien : il t'envoie une demande de faiseur de disciples, que tu acceptes d'un toucher. Après sa première semaine, un mois de Premium pour chacun.",
       "toDisciple": "Tu accompagnes quelqu'un ? Envoie ton lien de faiseur de disciples",
       "shareButton": "Partager mon lien",
-      "share": "Je t'invite sur CMFI Connect, l'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : {link}",
+      "share": "Je t'invite sur CMFI Connect, l'app de la CMCI pour grandir avec Dieu chaque jour : la Bible à lire, écouter et étudier, les cantiques, la prière et les retraites, les enseignements, des jeux bibliques, les évènements, et même ton compte rendu et tes finances. Inscris-toi avec mon lien : {link}",
       "discipleShare": "Je t'invite sur CMFI Connect pour t'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : {link}",
       "invited(plural, param=n)": {
         "one": "{n} personne invitée",

@@ -5040,7 +5040,7 @@ class _Translations$invite$screen$en extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.';
 	@override String get toDisciple => 'Walking with someone? Send your disciple maker link';
 	@override String get shareButton => 'Share my link';
-	@override String share({required Object link}) => 'I invite you to CMFI Connect, the community\'s app to note your walk with God every day. Sign up with my link: ${link}';
+	@override String share({required Object link}) => 'I invite you to CMFI Connect, the CMFI app to grow with God every day: the Bible to read, listen to and study, hymns, prayer and retreats, teachings, Bible games, events, and even your daily report and your finances. Sign up with my link: ${link}';
 	@override String discipleShare({required Object link}) => 'I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '${n} person invited',
@@ -9226,7 +9226,7 @@ extension on TranslationsEn {
 			'invite.screen.discipleText' => 'Your future disciple signs up with this link: they send you a disciple maker request, which you accept in one tap. After their first week, a month of Premium for each of you.',
 			'invite.screen.toDisciple' => 'Walking with someone? Send your disciple maker link',
 			'invite.screen.shareButton' => 'Share my link',
-			'invite.screen.share' => ({required Object link}) => 'I invite you to CMFI Connect, the community\'s app to note your walk with God every day. Sign up with my link: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'I invite you to CMFI Connect, the CMFI app to grow with God every day: the Bible to read, listen to and study, hymns, prayer and retreats, teachings, Bible games, events, and even your daily report and your finances. Sign up with my link: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'I invite you to CMFI Connect so I can walk with you with God. Sign up with this link and choose me as your disciple maker: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} person invited', other: '${n} people invited', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} made their first week', other: '${n} made their first week', ), 

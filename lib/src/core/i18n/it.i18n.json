@@ -3832,7 +3832,7 @@
       "discipleText": "Il tuo futuro discepolo si iscrive con questo link: ti invia una richiesta di discepolatore, che accetti con un tocco. Dopo la sua prima settimana, un mese di Premium per ciascuno di voi.",
       "toDisciple": "Cammini con qualcuno? Invia il tuo link da discepolatore",
       "shareButton": "Condividi il mio link",
-      "share": "Ti invito su CMFI Connect, l'app della comunità per annotare ogni giorno il tuo cammino con Dio. Iscriviti con il mio link: {link}",
+      "share": "Ti invito su CMFI Connect, l'app della CMFI per crescere con Dio ogni giorno: la Bibbia da leggere, ascoltare e studiare, inni, preghiera e ritiri, insegnamenti, giochi biblici, eventi, e persino il tuo resoconto quotidiano e le tue finanze. Iscriviti con il mio link: {link}",
       "discipleShare": "Ti invito su CMFI Connect per camminare con te con Dio. Iscriviti con questo link e scegli me come tuo discepolatore: {link}",
       "invited(plural, param=n)": {
         "one": "{n} persona invitata",

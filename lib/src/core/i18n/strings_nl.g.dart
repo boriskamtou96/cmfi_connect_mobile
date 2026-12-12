@@ -5042,7 +5042,7 @@ class _Translations$invite$screen$nl extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Je toekomstige discipel meldt zich aan met deze link: hij of zij stuurt je een verzoek als discipelmaker, dat je met één tik accepteert. Na de eerste week krijgen jullie allebei een maand Premium.';
 	@override String get toDisciple => 'Loop je met iemand mee? Stuur je discipelmakerlink';
 	@override String get shareButton => 'Mijn link delen';
-	@override String share({required Object link}) => 'Ik nodig je uit voor CMFI Connect, de app van de gemeenschap om elke dag je wandel met God bij te houden. Meld je aan met mijn link: ${link}';
+	@override String share({required Object link}) => 'Ik nodig je uit voor CMFI Connect, de app van CMFI om elke dag met God te groeien: de Bijbel om te lezen, te beluisteren en te bestuderen, liederen, gebed en stille tijden, onderwijs, Bijbelspellen, evenementen, en zelfs je dagverslag en je financiën. Meld je aan met mijn link: ${link}';
 	@override String discipleShare({required Object link}) => 'Ik nodig je uit voor CMFI Connect, zodat ik met je mee kan lopen in je wandel met God. Meld je aan met deze link en kies mij als discipelmaker: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
 		one: '${n} persoon uitgenodigd',
@@ -9230,7 +9230,7 @@ extension on TranslationsNl {
 			'invite.screen.discipleText' => 'Je toekomstige discipel meldt zich aan met deze link: hij of zij stuurt je een verzoek als discipelmaker, dat je met één tik accepteert. Na de eerste week krijgen jullie allebei een maand Premium.',
 			'invite.screen.toDisciple' => 'Loop je met iemand mee? Stuur je discipelmakerlink',
 			'invite.screen.shareButton' => 'Mijn link delen',
-			'invite.screen.share' => ({required Object link}) => 'Ik nodig je uit voor CMFI Connect, de app van de gemeenschap om elke dag je wandel met God bij te houden. Meld je aan met mijn link: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Ik nodig je uit voor CMFI Connect, de app van CMFI om elke dag met God te groeien: de Bijbel om te lezen, te beluisteren en te bestuderen, liederen, gebed en stille tijden, onderwijs, Bijbelspellen, evenementen, en zelfs je dagverslag en je financiën. Meld je aan met mijn link: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Ik nodig je uit voor CMFI Connect, zodat ik met je mee kan lopen in je wandel met God. Meld je aan met deze link en kies mij als discipelmaker: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} persoon uitgenodigd', other: '${n} personen uitgenodigd', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} heeft de eerste week gehaald', other: '${n} hebben de eerste week gehaald', ), 

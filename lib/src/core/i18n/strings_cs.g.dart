@@ -1981,6 +1981,11 @@ class _Translations$meditation$cs extends Translations$meditation$fr {
 	@override String get undone => 'Odebráno z tvého hlášení';
 	@override String get empty => 'Tvá rozjímání se zobrazí tady.';
 	@override String get openInBible => 'Otevřít v Bibli';
+	@override String get short => 'Krátké';
+	@override String get deep => 'Do hloubky';
+	@override late final _Translations$meditation$fire$cs fire = _Translations$meditation$fire$cs._(_root);
+	@override late final _Translations$meditation$obedience$cs obedience = _Translations$meditation$obedience$cs._(_root);
+	@override late final _Translations$meditation$passage$cs passage = _Translations$meditation$passage$cs._(_root);
 }
 
 // Path: memorize
@@ -4499,6 +4504,76 @@ class _Translations$documents$admin$cs extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Zmizí všem členům. Nelze to vrátit zpět.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$cs extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Vejdi kterýmikoli dveřmi chceš.';
+	@override String lit({required Object count}) => 'Rozsvícené dveře: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$cs doors = _Translations$meditation$fire$doors$cs._(_root);
+	@override String get prepareText => 'Zastav se. Živý Bůh s tebou chce právě teď mluvit.';
+	@override String get prayer => 'Otče, otevři mé oči i srdce. Duchu svatý, zapal ve mně své Slovo a pomoz mi ho poslechnout. Ve jménu Ježíše, amen.';
+	@override String get readHint => 'Přečti si ho dvakrát nebo třikrát, pokud můžeš, nahlas.';
+	@override String get observeHint => 'Buď detektivem: nejdřív se dívej, co text říká, a teprve potom, co říká tobě.';
+	@override String get savourHint => 'Nespěchej. Vychutnej každé slovo.';
+	@override String get tapWord => 'Klepni na slovo ve verši a zastav se u něj.';
+	@override String get sieve => 'Prosít text';
+	@override String get obeyHint => 'Bůh promluvil: co uděláš? Něco tvého, proveditelného, co si můžeš ověřit.';
+	@override String get addToObey => 'Přidat k mým krokům poslušnosti';
+	@override String get prayHint => 'Odpověz mu tím, co ti právě řekl. Mluv s ním ze srdce.';
+	@override String get memorize => 'Naučit se tento verš zpaměti';
+	@override String get memorized => 'Přidáno k veršům, které se učíš';
+	@override String get alreadyMemorized => 'Už je mezi verši, které se učíš';
+	@override String followUp({required Object decision}) => 'Tvé rozhodnutí: „${decision}“. Už je to splněno?';
+	@override String get yes => 'Ano';
+	@override String get notYet => 'Ještě ne';
+	@override String get close => 'Zavřít dveře';
+	@override String get partyTitle => 'Oheň hoří!';
+	@override String get partyText => 'Teď jdi a uskutečni to.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(count,
+		one: '${count} bod k poslušnosti',
+		few: '${count} body k poslušnosti',
+		other: '${count} bodů k poslušnosti',
+	);
+	@override String get amen => 'Amen';
+	@override late final _Translations$meditation$fire$fields$cs fields = _Translations$meditation$fire$fields$cs._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$cs extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mé kroky poslušnosti';
+	@override String get todo => 'K poslušnosti';
+	@override String get done => 'Splněno';
+	@override String doneOn({required Object date}) => 'Splněno ${date}';
+	@override String get empty => 'Tady se objeví body, v nichž tě Bůh volá k poslušnosti.';
+	@override String get add => 'Dnes udělám…';
+	@override String get addButton => 'Přidat';
+	@override String get remove => 'Odebrat';
+	@override String get removeTitle => 'Odebrat tento bod?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$cs extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Vybrat text';
+	@override String get back => 'Zpět k verši dne';
+	@override String get unavailable => 'Tuto kapitolu v telefonu nemáš. Připoj se, nebo si stáhni Bibli.';
+	@override String get pickHint => 'Klepni na první verš a potom na poslední.';
+	@override String get meditate => 'Rozjímat';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$cs extends Translations$souls$csv$fr {
 	_Translations$souls$csv$cs._(TranslationsCs root) : this._root = root, super.internal(root);
@@ -5777,6 +5852,49 @@ class _Translations$bible$v2$aroundPage$cs extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Opakovat';
 	@override String get learn => 'Naučit se zpaměti';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$cs extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Ztiš se';
+	@override String get read => 'Hltej text';
+	@override String get observe => 'Pátrej';
+	@override String get savour => 'Vychutnej';
+	@override String get obey => 'Poslechni';
+	@override String get answer => 'Odpověz Bohu';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$cs extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'O čem je tento text?';
+	@override String get observeWho => 'Kdo mluví a ke komu?';
+	@override String get observeSituation => 'V jaké situaci?';
+	@override String get observeWords => 'Která slova nebo myšlenky se opakují?';
+	@override String get meditateWords => 'Co ti ta slova říkají';
+	@override String get meditateOwn => 'Řekni verš svými slovy';
+	@override String get meditateName => 'Řekni ho se svým jménem';
+	@override String get sin => 'Hřích, který vyznat';
+	@override String get promise => 'Zaslíbení, kterého se chopit';
+	@override String get attitude => 'Postoj, který změnit';
+	@override String get command => 'Příkaz, který poslechnout';
+	@override String get example => 'Příklad k následování';
+	@override String get error => 'Chyba, které se vyhnout';
+	@override String get truth => 'Pravda, které věřit';
+	@override String get thanks => 'Důvod k vděčnosti';
+	@override String get adore => 'Uctívám Boha za…';
+	@override String get confess => 'Vyznávám…';
+	@override String get gratitude => 'Děkuji za…';
+	@override String get ask => 'Prosím o…';
 }
 
 // Path: finances.wisdom.themes
@@ -8638,6 +8756,70 @@ extension on TranslationsCs {
 			'meditation.undone' => 'Odebráno z tvého hlášení',
 			'meditation.empty' => 'Tvá rozjímání se zobrazí tady.',
 			'meditation.openInBible' => 'Otevřít v Bibli',
+			'meditation.short' => 'Krátké',
+			'meditation.deep' => 'Do hloubky',
+			'meditation.fire.hint' => 'Vejdi kterýmikoli dveřmi chceš.',
+			'meditation.fire.lit' => ({required Object count}) => 'Rozsvícené dveře: ${count}/6',
+			'meditation.fire.doors.silence' => 'Ztiš se',
+			'meditation.fire.doors.read' => 'Hltej text',
+			'meditation.fire.doors.observe' => 'Pátrej',
+			'meditation.fire.doors.savour' => 'Vychutnej',
+			'meditation.fire.doors.obey' => 'Poslechni',
+			'meditation.fire.doors.answer' => 'Odpověz Bohu',
+			'meditation.fire.prepareText' => 'Zastav se. Živý Bůh s tebou chce právě teď mluvit.',
+			'meditation.fire.prayer' => 'Otče, otevři mé oči i srdce. Duchu svatý, zapal ve mně své Slovo a pomoz mi ho poslechnout. Ve jménu Ježíše, amen.',
+			'meditation.fire.readHint' => 'Přečti si ho dvakrát nebo třikrát, pokud můžeš, nahlas.',
+			'meditation.fire.observeHint' => 'Buď detektivem: nejdřív se dívej, co text říká, a teprve potom, co říká tobě.',
+			'meditation.fire.savourHint' => 'Nespěchej. Vychutnej každé slovo.',
+			'meditation.fire.tapWord' => 'Klepni na slovo ve verši a zastav se u něj.',
+			'meditation.fire.sieve' => 'Prosít text',
+			'meditation.fire.obeyHint' => 'Bůh promluvil: co uděláš? Něco tvého, proveditelného, co si můžeš ověřit.',
+			'meditation.fire.addToObey' => 'Přidat k mým krokům poslušnosti',
+			'meditation.fire.prayHint' => 'Odpověz mu tím, co ti právě řekl. Mluv s ním ze srdce.',
+			'meditation.fire.memorize' => 'Naučit se tento verš zpaměti',
+			'meditation.fire.memorized' => 'Přidáno k veršům, které se učíš',
+			'meditation.fire.alreadyMemorized' => 'Už je mezi verši, které se učíš',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Tvé rozhodnutí: „${decision}“. Už je to splněno?',
+			'meditation.fire.yes' => 'Ano',
+			'meditation.fire.notYet' => 'Ještě ne',
+			'meditation.fire.close' => 'Zavřít dveře',
+			'meditation.fire.partyTitle' => 'Oheň hoří!',
+			'meditation.fire.partyText' => 'Teď jdi a uskutečni to.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(count, one: '${count} bod k poslušnosti', few: '${count} body k poslušnosti', other: '${count} bodů k poslušnosti', ), 
+			'meditation.fire.amen' => 'Amen',
+			'meditation.fire.fields.passage' => 'O čem je tento text?',
+			'meditation.fire.fields.observeWho' => 'Kdo mluví a ke komu?',
+			'meditation.fire.fields.observeSituation' => 'V jaké situaci?',
+			'meditation.fire.fields.observeWords' => 'Která slova nebo myšlenky se opakují?',
+			'meditation.fire.fields.meditateWords' => 'Co ti ta slova říkají',
+			'meditation.fire.fields.meditateOwn' => 'Řekni verš svými slovy',
+			'meditation.fire.fields.meditateName' => 'Řekni ho se svým jménem',
+			'meditation.fire.fields.sin' => 'Hřích, který vyznat',
+			'meditation.fire.fields.promise' => 'Zaslíbení, kterého se chopit',
+			'meditation.fire.fields.attitude' => 'Postoj, který změnit',
+			'meditation.fire.fields.command' => 'Příkaz, který poslechnout',
+			'meditation.fire.fields.example' => 'Příklad k následování',
+			'meditation.fire.fields.error' => 'Chyba, které se vyhnout',
+			'meditation.fire.fields.truth' => 'Pravda, které věřit',
+			'meditation.fire.fields.thanks' => 'Důvod k vděčnosti',
+			'meditation.fire.fields.adore' => 'Uctívám Boha za…',
+			'meditation.fire.fields.confess' => 'Vyznávám…',
+			'meditation.fire.fields.gratitude' => 'Děkuji za…',
+			'meditation.fire.fields.ask' => 'Prosím o…',
+			'meditation.obedience.title' => 'Mé kroky poslušnosti',
+			'meditation.obedience.todo' => 'K poslušnosti',
+			'meditation.obedience.done' => 'Splněno',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Splněno ${date}',
+			'meditation.obedience.empty' => 'Tady se objeví body, v nichž tě Bůh volá k poslušnosti.',
+			'meditation.obedience.add' => 'Dnes udělám…',
+			'meditation.obedience.addButton' => 'Přidat',
+			'meditation.obedience.remove' => 'Odebrat',
+			'meditation.obedience.removeTitle' => 'Odebrat tento bod?',
+			'meditation.passage.choose' => 'Vybrat text',
+			'meditation.passage.back' => 'Zpět k verši dne',
+			'meditation.passage.unavailable' => 'Tuto kapitolu v telefonu nemáš. Připoj se, nebo si stáhni Bibli.',
+			'meditation.passage.pickHint' => 'Klepni na první verš a potom na poslední.',
+			'meditation.passage.meditate' => 'Rozjímat',
 			'memorize.title' => 'Učení zpaměti',
 			'memorize.subtitle' => 'Ukryj Slovo ve svém srdci',
 			'memorize.toReview' => 'K opakování',
@@ -8954,6 +9136,8 @@ extension on TranslationsCs {
 			'finances.wisdom.titles.9' => 'Sněhová koule',
 			'finances.wisdom.titles.10' => 'Spokojenost',
 			'finances.wisdom.titles.11' => 'Vydělávat, spořit, dávat',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Tvoje peníze nejsou tvoje; spravuješ je. Co vyděláš, ti svěřil Bůh, a každý výdaj je rozhodnutí učiněné v jeho jménu. Pečlivě s nimi hospodařit je už bohoslužba.',
 			'finances.wisdom.texts.1' => 'V den, kdy přijde příjem, odlož nejdřív desátek, před nájmem, před nákupem. To, co dáváme jako první, ukazuje, komu důvěřujeme; to, co dáváme ze zbytku, často nakonec chybí.',
 			'finances.wisdom.texts.2' => 'Bůh hledí víc na srdce než na částku. R. G. LeTourneau, americký průmyslník, nakonec dával 90 % svých příjmů; rád říkal, že Boží lopata je větší než ta jeho. Dávej štědře, jako když seješ.',
@@ -9018,8 +9202,6 @@ extension on TranslationsCs {
 			'finances.plan.toGive' => ({required Object amount}) => 'K dání: ${amount}',
 			'finances.plan.given' => 'Dáno',
 			'finances.plan.carried' => ({required Object amount}) => 'z toho ${amount} převedeno',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'K odložení: ${amount}',
 			'finances.plan.saved' => 'Odloženo',
 			'finances.plan.choosePercent' => 'Vyber procento',
@@ -9468,6 +9650,8 @@ extension on TranslationsCs {
 			'games.start' => 'Začít',
 			'games.replay' => 'Hrát znovu',
 			'games.check' => 'Zkontrolovat',
+			_ => null,
+		} ?? switch (path) {
 			'games.next' => 'Pokračovat',
 			'games.locked' => 'Nejdřív dokonči předchozí lekci.',
 			'games.right' => 'Výborně!',
@@ -9532,8 +9716,6 @@ extension on TranslationsCs {
 			'games.offlineRemove' => 'Odebrat z telefonu',
 			'games.offlineDone' => 'Kurz uložen: můžeš hrát bez připojení.',
 			'games.offlineBanner' => 'Offline: tvé lekce se odešlou, jakmile se vrátí připojení.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Uloženo',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} lekce', few: '${n} lekce', other: '${n} lekcí', ), 

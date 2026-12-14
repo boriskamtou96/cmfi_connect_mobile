@@ -6,34 +6,44 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
+import '../../../core/services/bible_passages.dart';
 import '../../../core/services/current_day.dart';
-import '../../../core/services/deep_links.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../../../core/utils/date_format.dart';
 import '../../../core/utils/text_direction.dart';
 import '../../../core/widgets/app_toast.dart';
+import '../../../core/widgets/segmented_tabs.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../routing/app_router.dart';
+import '../application/meditation_depth.dart';
 import '../application/meditations.dart';
 import '../application/verse_of_the_day.dart';
 import '../domain/meditation.dart';
-import '../domain/verse.dart';
+import 'widgets/fire_meditation.dart';
+import 'widgets/meditation_record.dart';
+import 'widgets/meditation_widgets.dart';
 
-/// The guided meditation of a day (04/12/2026): the verse of that day, three
-/// questions and the member's answers, kept as they are typed. Today's ends
-/// with « Terminer ma méditation » (one time and its minutes in the report's
+/// The guided meditation of a day (04/12/2026): the verse of that day, or a
+/// passage the member chooses, lived as « Courte » (three questions) or
+/// « Approfondie » (the six doors of « Le feu »). Today's ends with
+/// « Terminer ma méditation » (one time and its minutes in the report's
 /// « Méditation »); a past day is read only. [day] is "2026-12-04", empty
-/// for today.
+/// for today; [passage] ("ROM.8.1-11") is meditated today instead of the
+/// verse.
 @RoutePage()
 class MeditationScreen extends HookConsumerWidget {
-  const MeditationScreen({@QueryParam('day') this.day = '', super.key});
+  const MeditationScreen({
+    @QueryParam('day') this.day = '',
+    @QueryParam('passage') this.passage = '',
+    super.key,
+  });
 
   final String day;
+  final String passage;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -53,6 +63,34 @@ class MeditationScreen extends HookConsumerWidget {
         meditations[Meditation.keyOf(shown)] ??
         Meditation(day: shown, updatedAt: DateTime.now());
     final busy = useState(false);
+    final depth = ref.watch(meditationDepthProvider);
+    final deep = depth == MeditationMode.deep;
+    final meditated = meditation.chosen != null
+        ? Meditated.passage(meditation.chosen!)
+        : verse == null
+        ? null
+        : Meditated.verse(verse);
+
+    // opened from the reader: today meditates those verses
+    useEffect(() {
+      if (!isToday || passage.isEmpty) {
+        return null;
+      }
+      final toast = ref.read(toasterProvider).of(context);
+      final unavailable = t.passage.unavailable;
+      final passages = ref.read(biblePassagesProvider);
+      unawaited(
+        Future(() async {
+          final loaded = await passages.load(passage);
+          if (loaded == null) {
+            toast.error(unavailable);
+          } else {
+            await notifier.choosePassage(shown, loaded);
+          }
+        }),
+      );
+      return null;
+    }, [passage, isToday]);
 
     // today's minutes start when the verse is there (after this frame: a
     // provider is not changed while the screen builds)
@@ -70,6 +108,12 @@ class MeditationScreen extends HookConsumerWidget {
       try {
         final counted = await notifier.finish(shown);
         toast.success(counted ? t.counted : t.kept);
+        if (deep && context.mounted) {
+          await showMeditationParty(
+            context,
+            points: notifier.of(shown).obediences.length,
+          );
+        }
       } finally {
         if (context.mounted) {
           busy.value = false;
@@ -93,11 +137,23 @@ class MeditationScreen extends HookConsumerWidget {
       }
     }
 
+    final choice = PassageChoice(
+      day: shown,
+      chosen: meditation.chosen,
+      verseReference: verse?.reference,
+    );
+
     return SubPage(
       title: isToday
           ? t.title
           : context.formatDate(shown, 'EEEE d MMMM').capitalized,
       actions: [
+        IconButton(
+          tooltip: t.obedience.title,
+          icon: const Icon(AppIcons.obedience),
+          onPressed: () =>
+              unawaited(context.router.push(const ObediencesRoute())),
+        ),
         IconButton(
           tooltip: t.history,
           icon: const Icon(AppIcons.meditations),
@@ -113,27 +169,50 @@ class MeditationScreen extends HookConsumerWidget {
           AppSpacing.xxl,
         ),
         children: [
-          if (isToday)
+          if (isToday) ...[
             Text(
               context.formatDate(shown, 'EEEE d MMMM').capitalized,
               style: theme.textTheme.labelLarge?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-          const SizedBox(height: AppSpacing.md),
-          if (verse != null) _VerseCard(verse: verse),
-          for (var index = 0; index < meditationQuestions; index++)
-            _Question(
-              key: ValueKey('${meditation.key}-$index'),
-              number: index + 1,
-              question: t.questions[index],
-              answer: index < meditation.answers.length
-                  ? meditation.answers[index]
-                  : '',
-              readOnly: !isToday,
-              onChanged: (text) =>
-                  unawaited(notifier.answer(shown, index, text)),
+            const SizedBox(height: AppSpacing.sm),
+            SegmentedTabs(
+              labels: [t.short, t.deep],
+              selectedIndex: depth.index,
+              onChanged: (index) => ref
+                  .read(meditationDepthProvider.notifier)
+                  .choose(MeditationMode.values[index]),
             ),
+          ],
+          const SizedBox(height: AppSpacing.md),
+          if (isToday) FollowUp(today: now),
+          if (meditated != null)
+            if (isToday && deep)
+              FireMeditation(
+                day: shown,
+                meditated: meditated,
+                meditation: meditation,
+                underCard: choice,
+              )
+            else ...[
+              MeditatedCard(meditated: meditated),
+              if (isToday) choice,
+            ],
+          if (isToday ? !deep : _answered(meditation) || !_studied(meditation))
+            for (var index = 0; index < meditationQuestions; index++)
+              _Question(
+                key: ValueKey('${meditation.key}-$index'),
+                number: index + 1,
+                question: t.questions[index],
+                answer: index < meditation.answers.length
+                    ? meditation.answers[index]
+                    : '',
+                readOnly: !isToday,
+                onChanged: (text) =>
+                    unawaited(notifier.answer(shown, index, text)),
+              ),
+          if (!isToday) MeditationRecord(meditation: meditation),
           const SizedBox(height: AppSpacing.xl),
           if (meditation.done)
             Row(
@@ -159,89 +238,19 @@ class MeditationScreen extends HookConsumerWidget {
             )
           else if (isToday)
             FilledButton(
-              onPressed: busy.value || verse == null
+              // the whole fire is lit: the button shines
+              style: deep && MeditationDoor.values.every(meditation.lit)
+                  ? FilledButton.styleFrom(
+                      backgroundColor: AppColors.gold,
+                      foregroundColor: AppColors.night,
+                    )
+                  : null,
+              onPressed: busy.value || meditated == null
                   ? null
                   : () => unawaited(finish()),
               child: Text(t.finish),
             ),
         ],
-      ),
-    );
-  }
-}
-
-/// The verse of the day, in the night and gold of the home's card.
-class _VerseCard extends ConsumerWidget {
-  const _VerseCard({required this.verse});
-
-  final Verse verse;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppColors.night,
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl - 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              verse.text,
-              textDirection: contentDirection(verse.text),
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontFamily: 'Lora',
-                fontStyle: FontStyle.italic,
-                color: Colors.white,
-                height: 1.45,
-              ),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              verse.reference,
-              style: theme.textTheme.labelLarge?.copyWith(
-                fontFamily: AppTheme.fontFamily,
-                fontWeight: FontWeight.w800,
-                color: AppColors.goldLight,
-              ),
-            ),
-            Text(
-              verse.source,
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: Colors.white.withValues(alpha: 0.6),
-              ),
-            ),
-            if (verse.osis case final osis?) ...[
-              const SizedBox(height: AppSpacing.sm),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: TextButton.icon(
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.goldLight,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                    ),
-                    minimumSize: const Size(48, 48),
-                    textStyle: theme.textTheme.labelLarge?.copyWith(
-                      fontFamily: AppTheme.fontFamily,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  icon: const Icon(AppIcons.bible, size: 18),
-                  // the Bible tab, on the verse (lit): `verses` doesn't know
-                  // `bible`, the app opens it as a link
-                  onPressed: () => ref
-                      .read(pendingDeepLinkProvider.notifier)
-                      .open(BibleLink(osis)),
-                  label: Text(context.t.meditation.openInBible),
-                ),
-              ),
-            ],
-          ],
-        ),
       ),
     );
   }
@@ -301,3 +310,10 @@ class _Question extends HookWidget {
     );
   }
 }
+
+bool _answered(Meditation meditation) =>
+    meditation.answers.any((answer) => answer.trim().isNotEmpty);
+
+bool _studied(Meditation meditation) =>
+    meditation.obediences.isNotEmpty ||
+    meditation.study.values.any((text) => text.trim().isNotEmpty);

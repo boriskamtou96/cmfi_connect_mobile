@@ -1813,6 +1813,11 @@ class _Translations$meditation$ja extends Translations$meditation$fr {
 	@override String get undone => '報告から外しました';
 	@override String get empty => 'あなたの黙想がここに表示されます。';
 	@override String get openInBible => '聖書で開く';
+	@override String get short => '短め';
+	@override String get deep => 'じっくり';
+	@override late final _Translations$meditation$fire$ja fire = _Translations$meditation$fire$ja._(_root);
+	@override late final _Translations$meditation$obedience$ja obedience = _Translations$meditation$obedience$ja._(_root);
+	@override late final _Translations$meditation$passage$ja passage = _Translations$meditation$passage$ja._(_root);
 }
 
 // Path: memorize
@@ -4219,6 +4224,74 @@ class _Translations$documents$admin$ja extends Translations$documents$admin$fr {
 	@override String get deleteText => 'すべてのメンバーから消えます。元に戻せません。';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$ja extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => '好きな扉から入ろう。';
+	@override String lit({required Object count}) => '灯った扉:${count}/6';
+	@override late final _Translations$meditation$fire$doors$ja doors = _Translations$meditation$fire$doors$ja._(_root);
+	@override String get prepareText => '立ち止まろう。生ける神が、今あなたに語ろうとしておられる。';
+	@override String get prayer => '父よ、私の目と心を開いてください。聖霊よ、御言葉を私のうちに燃え上がらせ、従えるように助けてください。イエスの御名によって、アーメン。';
+	@override String get readHint => '二、三回読もう。できれば声に出して。';
+	@override String get observeHint => '探偵になろう。自分に何を語っているかを探る前に、本文が何と言っているかをよく見よう。';
+	@override String get savourHint => '急がないで。一つひとつの言葉を味わおう。';
+	@override String get tapWord => '御言葉の中の言葉をタップして、じっくり思い巡らそう。';
+	@override String get sieve => '本文をふるいにかける';
+	@override String get obeyHint => '神は語られた。あなたはどうする? 自分のことで、実行でき、確かめられることを一つ。';
+	@override String get addToObey => '私の従順リストに追加';
+	@override String get prayHint => '今語られたことをもって、神に応えよう。心の底から語りかけよう。';
+	@override String get memorize => 'この御言葉を暗唱する';
+	@override String get memorized => '暗唱に追加しました';
+	@override String get alreadyMemorized => 'すでに暗唱に入っています';
+	@override String followUp({required Object decision}) => 'あなたの決心:「${decision}」。実行した?';
+	@override String get yes => 'はい';
+	@override String get notYet => 'まだ';
+	@override String get close => '扉を閉じる';
+	@override String get partyTitle => '火が灯った!';
+	@override String get partyText => 'さあ、行って実践しよう。';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(count,
+		other: '従うことが${count}件',
+	);
+	@override String get amen => 'アーメン';
+	@override late final _Translations$meditation$fire$fields$ja fields = _Translations$meditation$fire$fields$ja._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$ja extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '私の従順リスト';
+	@override String get todo => 'これから従う';
+	@override String get done => '従った';
+	@override String doneOn({required Object date}) => '${date}に実行';
+	@override String get empty => '神があなたに従うよう招いておられることが、ここに表示されます。';
+	@override String get add => '今日、私は…';
+	@override String get addButton => '追加';
+	@override String get remove => '削除';
+	@override String get removeTitle => 'この項目を削除しますか?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$ja extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => '箇所を選ぶ';
+	@override String get back => '今日の御言葉に戻る';
+	@override String get unavailable => 'この章は端末にありません。インターネットに接続するか、聖書をダウンロードしてください。';
+	@override String get pickHint => '最初の節をタップして、次に最後の節をタップ。';
+	@override String get meditate => '黙想する';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$ja extends Translations$souls$csv$fr {
 	_Translations$souls$csv$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -5446,6 +5519,49 @@ class _Translations$bible$v2$aroundPage$ja extends Translations$bible$v2$aroundP
 	);
 	@override String get review => '復習';
 	@override String get learn => '暗記する';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$ja extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => '静まる';
+	@override String get read => '御言葉をむさぼる';
+	@override String get observe => '調べる';
+	@override String get savour => '味わう';
+	@override String get obey => '従う';
+	@override String get answer => '神に応える';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$ja extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'この箇所は何について語っている?';
+	@override String get observeWho => '誰が、誰に語っている?';
+	@override String get observeSituation => 'どんな状況で?';
+	@override String get observeWords => '繰り返される言葉や考えは?';
+	@override String get meditateWords => '言葉があなたに語ること';
+	@override String get meditateOwn => '御言葉を自分の言葉で言い直す';
+	@override String get meditateName => '自分の名前を入れて言ってみる';
+	@override String get sin => '告白すべき罪';
+	@override String get promise => '握りしめる約束';
+	@override String get attitude => '変えるべき態度';
+	@override String get command => '従うべき命令';
+	@override String get example => '見習うべき模範';
+	@override String get error => '避けるべき過ち';
+	@override String get truth => '信じるべき真理';
+	@override String get thanks => '感謝すること';
+	@override String get adore => '神をあがめます。それは…';
+	@override String get confess => '告白します…';
+	@override String get gratitude => '感謝します…';
+	@override String get ask => '願います…';
 }
 
 // Path: finances.wisdom.themes
@@ -8307,6 +8423,70 @@ extension on TranslationsJa {
 			'meditation.undone' => '報告から外しました',
 			'meditation.empty' => 'あなたの黙想がここに表示されます。',
 			'meditation.openInBible' => '聖書で開く',
+			'meditation.short' => '短め',
+			'meditation.deep' => 'じっくり',
+			'meditation.fire.hint' => '好きな扉から入ろう。',
+			'meditation.fire.lit' => ({required Object count}) => '灯った扉:${count}/6',
+			'meditation.fire.doors.silence' => '静まる',
+			'meditation.fire.doors.read' => '御言葉をむさぼる',
+			'meditation.fire.doors.observe' => '調べる',
+			'meditation.fire.doors.savour' => '味わう',
+			'meditation.fire.doors.obey' => '従う',
+			'meditation.fire.doors.answer' => '神に応える',
+			'meditation.fire.prepareText' => '立ち止まろう。生ける神が、今あなたに語ろうとしておられる。',
+			'meditation.fire.prayer' => '父よ、私の目と心を開いてください。聖霊よ、御言葉を私のうちに燃え上がらせ、従えるように助けてください。イエスの御名によって、アーメン。',
+			'meditation.fire.readHint' => '二、三回読もう。できれば声に出して。',
+			'meditation.fire.observeHint' => '探偵になろう。自分に何を語っているかを探る前に、本文が何と言っているかをよく見よう。',
+			'meditation.fire.savourHint' => '急がないで。一つひとつの言葉を味わおう。',
+			'meditation.fire.tapWord' => '御言葉の中の言葉をタップして、じっくり思い巡らそう。',
+			'meditation.fire.sieve' => '本文をふるいにかける',
+			'meditation.fire.obeyHint' => '神は語られた。あなたはどうする? 自分のことで、実行でき、確かめられることを一つ。',
+			'meditation.fire.addToObey' => '私の従順リストに追加',
+			'meditation.fire.prayHint' => '今語られたことをもって、神に応えよう。心の底から語りかけよう。',
+			'meditation.fire.memorize' => 'この御言葉を暗唱する',
+			'meditation.fire.memorized' => '暗唱に追加しました',
+			'meditation.fire.alreadyMemorized' => 'すでに暗唱に入っています',
+			'meditation.fire.followUp' => ({required Object decision}) => 'あなたの決心:「${decision}」。実行した?',
+			'meditation.fire.yes' => 'はい',
+			'meditation.fire.notYet' => 'まだ',
+			'meditation.fire.close' => '扉を閉じる',
+			'meditation.fire.partyTitle' => '火が灯った!',
+			'meditation.fire.partyText' => 'さあ、行って実践しよう。',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(count, other: '従うことが${count}件', ), 
+			'meditation.fire.amen' => 'アーメン',
+			'meditation.fire.fields.passage' => 'この箇所は何について語っている?',
+			'meditation.fire.fields.observeWho' => '誰が、誰に語っている?',
+			'meditation.fire.fields.observeSituation' => 'どんな状況で?',
+			'meditation.fire.fields.observeWords' => '繰り返される言葉や考えは?',
+			'meditation.fire.fields.meditateWords' => '言葉があなたに語ること',
+			'meditation.fire.fields.meditateOwn' => '御言葉を自分の言葉で言い直す',
+			'meditation.fire.fields.meditateName' => '自分の名前を入れて言ってみる',
+			'meditation.fire.fields.sin' => '告白すべき罪',
+			'meditation.fire.fields.promise' => '握りしめる約束',
+			'meditation.fire.fields.attitude' => '変えるべき態度',
+			'meditation.fire.fields.command' => '従うべき命令',
+			'meditation.fire.fields.example' => '見習うべき模範',
+			'meditation.fire.fields.error' => '避けるべき過ち',
+			'meditation.fire.fields.truth' => '信じるべき真理',
+			'meditation.fire.fields.thanks' => '感謝すること',
+			'meditation.fire.fields.adore' => '神をあがめます。それは…',
+			'meditation.fire.fields.confess' => '告白します…',
+			'meditation.fire.fields.gratitude' => '感謝します…',
+			'meditation.fire.fields.ask' => '願います…',
+			'meditation.obedience.title' => '私の従順リスト',
+			'meditation.obedience.todo' => 'これから従う',
+			'meditation.obedience.done' => '従った',
+			'meditation.obedience.doneOn' => ({required Object date}) => '${date}に実行',
+			'meditation.obedience.empty' => '神があなたに従うよう招いておられることが、ここに表示されます。',
+			'meditation.obedience.add' => '今日、私は…',
+			'meditation.obedience.addButton' => '追加',
+			'meditation.obedience.remove' => '削除',
+			'meditation.obedience.removeTitle' => 'この項目を削除しますか?',
+			'meditation.passage.choose' => '箇所を選ぶ',
+			'meditation.passage.back' => '今日の御言葉に戻る',
+			'meditation.passage.unavailable' => 'この章は端末にありません。インターネットに接続するか、聖書をダウンロードしてください。',
+			'meditation.passage.pickHint' => '最初の節をタップして、次に最後の節をタップ。',
+			'meditation.passage.meditate' => '黙想する',
 			'memorize.title' => '暗唱',
 			'memorize.subtitle' => '御言葉を心にたくわえよう',
 			'memorize.toReview' => '復習する',
@@ -8623,6 +8803,8 @@ extension on TranslationsJa {
 			'finances.wisdom.titles.9' => '雪だるま式',
 			'finances.wisdom.titles.10' => '満ち足りる心',
 			'finances.wisdom.titles.11' => '稼ぎ、貯め、ささげる',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'お金はあなたのものではなく、あなたが管理するものです。得たものは神から託されたもので、一つひとつの支出は神の名によってなされる決断です。心を込めて管理すること自体が、すでに礼拝です。',
 			'finances.wisdom.texts.1' => '収入が入った日には、家賃や買い物より先に、まず十分の一献金を取り分けよう。最初にささげるものは、だれに信頼しているかを表します。残りからささげようとすると、たいてい足りなくなります。',
 			'finances.wisdom.texts.2' => '神は金額より心をご覧になります。アメリカの実業家R・G・ルトゥルノーは、ついに収入の90%をささげるようになりました。神のシャベルは自分のものより大きい、と好んで言っていたそうです。種をまくように、惜しみなくささげよう。',
@@ -8687,8 +8869,6 @@ extension on TranslationsJa {
 			'finances.plan.toGive' => ({required Object amount}) => 'ささげる額: ${amount}',
 			'finances.plan.given' => 'ささげた',
 			'finances.plan.carried' => ({required Object amount}) => 'うち ${amount} は繰り越し',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => '取り分ける額: ${amount}',
 			'finances.plan.saved' => '取り分けた',
 			'finances.plan.choosePercent' => '割合を選ぶ',
@@ -9137,6 +9317,8 @@ extension on TranslationsJa {
 			'reading.editTitle' => '本を編集',
 			'reading.save' => '保存',
 			'reading.saved' => '本を更新しました。',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'ゲームは近日公開',
 			'games.soonText' => '遊びながら御言葉を学ぼう。レベル、ポイント、メンバー同士のランキング。もう少しだけお待ちください!',
 			'games.start' => '始める',
@@ -9201,8 +9383,6 @@ extension on TranslationsJa {
 			'games.offlineTitle' => 'オフラインで遊ぶ',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'このコースの${n}つのレッスンをダウンロード', ), 
 			'games.offlineKept' => 'コースをスマホに保存済み',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'ダウンロード中…',
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => 'スマホから削除',

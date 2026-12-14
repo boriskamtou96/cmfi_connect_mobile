@@ -6,11 +6,13 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'bible_passages.dart';
 import 'src/core/config/firebase_options.dart';
 import 'src/core/config/flavor.dart';
 import 'src/core/i18n/languages.dart';
 import 'src/core/i18n/strings.g.dart';
 import 'src/core/services/app_log.dart';
+import 'src/core/services/bible_passages.dart';
 import 'src/core/services/crash_reporting.dart';
 import 'src/core/storage/local_store.dart';
 import 'src/core/storage/preferences.dart';
@@ -60,6 +62,7 @@ Future<void> bootstrap(Flavor flavor) async {
         localStoreProvider.overrideWithValue(localStore),
         // the data kept on the account, which core doesn't know
         syncedCollectionsProvider.overrideWith(appSyncedCollections),
+        biblePassagesProvider.overrideWith(appBiblePassages),
       ],
       child: TranslationProvider(
         // a version no longer allowed shows only the update screen

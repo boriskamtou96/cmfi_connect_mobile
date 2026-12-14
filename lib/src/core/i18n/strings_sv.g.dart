@@ -1897,6 +1897,11 @@ class _Translations$meditation$sv extends Translations$meditation$fr {
 	@override String get undone => 'Borttagen från din rapport';
 	@override String get empty => 'Dina meditationer visas här.';
 	@override String get openInBible => 'Öppna i Bibeln';
+	@override String get short => 'Kort';
+	@override String get deep => 'Fördjupad';
+	@override late final _Translations$meditation$fire$sv fire = _Translations$meditation$fire$sv._(_root);
+	@override late final _Translations$meditation$obedience$sv obedience = _Translations$meditation$obedience$sv._(_root);
+	@override late final _Translations$meditation$passage$sv passage = _Translations$meditation$passage$sv._(_root);
 }
 
 // Path: memorize
@@ -4359,6 +4364,75 @@ class _Translations$documents$admin$sv extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Det försvinner för alla medlemmar. Det går inte att ångra.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$sv extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Gå in genom vilken dörr du vill.';
+	@override String lit({required Object count}) => 'Tända dörrar: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$sv doors = _Translations$meditation$fire$doors$sv._(_root);
+	@override String get prepareText => 'Stanna upp. Den levande Guden vill tala till dig nu.';
+	@override String get prayer => 'Far, öppna mina ögon och mitt hjärta. Helige Ande, sätt ditt ord i brand i mig och hjälp mig att lyda det. I Jesu namn, amen.';
+	@override String get readHint => 'Läs det två eller tre gånger, högt om du kan.';
+	@override String get observeHint => 'Var en detektiv: se vad texten säger innan du söker vad den säger till dig.';
+	@override String get savourHint => 'Ha inte bråttom. Smaka på varje ord.';
+	@override String get tapWord => 'Tryck på ett ord i versen och dröj vid det.';
+	@override String get sieve => 'Sålla texten';
+	@override String get obeyHint => 'Gud har talat: vad ska du göra? Något eget, genomförbart, som du kan följa upp.';
+	@override String get addToObey => 'Lägg till i min lydnadslista';
+	@override String get prayHint => 'Svara honom med det han just har sagt till dig. Tala från hjärtat.';
+	@override String get memorize => 'Lär dig den här versen utantill';
+	@override String get memorized => 'Tillagd bland verserna du lär dig';
+	@override String get alreadyMemorized => 'Finns redan bland verserna du lär dig';
+	@override String followUp({required Object decision}) => 'Du bestämde: ”${decision}”. Har du gjort det?';
+	@override String get yes => 'Ja';
+	@override String get notYet => 'Inte än';
+	@override String get close => 'Stäng dörren';
+	@override String get partyTitle => 'Elden är tänd!';
+	@override String get partyText => 'Gå nu och gör det.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(count,
+		one: '${count} punkt att lyda',
+		other: '${count} punkter att lyda',
+	);
+	@override String get amen => 'Amen';
+	@override late final _Translations$meditation$fire$fields$sv fields = _Translations$meditation$fire$fields$sv._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$sv extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Min lydnadslista';
+	@override String get todo => 'Att lyda';
+	@override String get done => 'Gjort';
+	@override String doneOn({required Object date}) => 'Gjort den ${date}';
+	@override String get empty => 'Här visas det som Gud kallar dig att lyda honom i.';
+	@override String get add => 'I dag ska jag…';
+	@override String get addButton => 'Lägg till';
+	@override String get remove => 'Ta bort';
+	@override String get removeTitle => 'Ta bort den här punkten?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$sv extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Välj ett avsnitt';
+	@override String get back => 'Tillbaka till dagens bibelvers';
+	@override String get unavailable => 'Det här kapitlet finns inte på din telefon. Anslut till nätet eller ladda ner din Bibel.';
+	@override String get pickHint => 'Tryck på den första versen och sedan på den sista.';
+	@override String get meditate => 'Meditera';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$sv extends Translations$souls$csv$fr {
 	_Translations$souls$csv$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -5609,6 +5683,49 @@ class _Translations$bible$v2$aroundPage$sv extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Repetera';
 	@override String get learn => 'Lär dig utantill';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$sv extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Var stilla';
+	@override String get read => 'Sluka texten';
+	@override String get observe => 'Undersök';
+	@override String get savour => 'Njut av ordet';
+	@override String get obey => 'Lyd';
+	@override String get answer => 'Svara Gud';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$sv extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Vad handlar det här avsnittet om?';
+	@override String get observeWho => 'Vem talar, och till vem?';
+	@override String get observeSituation => 'I vilken situation?';
+	@override String get observeWords => 'Vilka ord eller tankar återkommer?';
+	@override String get meditateWords => 'Vad orden säger dig';
+	@override String get meditateOwn => 'Säg versen med dina egna ord';
+	@override String get meditateName => 'Säg den med ditt förnamn';
+	@override String get sin => 'En synd att bekänna';
+	@override String get promise => 'Ett löfte att gripa';
+	@override String get attitude => 'En attityd att ändra';
+	@override String get command => 'Ett bud att lyda';
+	@override String get example => 'Ett exempel att följa';
+	@override String get error => 'Ett misstag att undvika';
+	@override String get truth => 'En sanning att tro';
+	@override String get thanks => 'Något att vara tacksam för';
+	@override String get adore => 'Jag tillber Gud för…';
+	@override String get confess => 'Jag bekänner…';
+	@override String get gratitude => 'Jag tackar för…';
+	@override String get ask => 'Jag ber om…';
 }
 
 // Path: finances.wisdom.themes
@@ -8470,6 +8587,70 @@ extension on TranslationsSv {
 			'meditation.undone' => 'Borttagen från din rapport',
 			'meditation.empty' => 'Dina meditationer visas här.',
 			'meditation.openInBible' => 'Öppna i Bibeln',
+			'meditation.short' => 'Kort',
+			'meditation.deep' => 'Fördjupad',
+			'meditation.fire.hint' => 'Gå in genom vilken dörr du vill.',
+			'meditation.fire.lit' => ({required Object count}) => 'Tända dörrar: ${count}/6',
+			'meditation.fire.doors.silence' => 'Var stilla',
+			'meditation.fire.doors.read' => 'Sluka texten',
+			'meditation.fire.doors.observe' => 'Undersök',
+			'meditation.fire.doors.savour' => 'Njut av ordet',
+			'meditation.fire.doors.obey' => 'Lyd',
+			'meditation.fire.doors.answer' => 'Svara Gud',
+			'meditation.fire.prepareText' => 'Stanna upp. Den levande Guden vill tala till dig nu.',
+			'meditation.fire.prayer' => 'Far, öppna mina ögon och mitt hjärta. Helige Ande, sätt ditt ord i brand i mig och hjälp mig att lyda det. I Jesu namn, amen.',
+			'meditation.fire.readHint' => 'Läs det två eller tre gånger, högt om du kan.',
+			'meditation.fire.observeHint' => 'Var en detektiv: se vad texten säger innan du söker vad den säger till dig.',
+			'meditation.fire.savourHint' => 'Ha inte bråttom. Smaka på varje ord.',
+			'meditation.fire.tapWord' => 'Tryck på ett ord i versen och dröj vid det.',
+			'meditation.fire.sieve' => 'Sålla texten',
+			'meditation.fire.obeyHint' => 'Gud har talat: vad ska du göra? Något eget, genomförbart, som du kan följa upp.',
+			'meditation.fire.addToObey' => 'Lägg till i min lydnadslista',
+			'meditation.fire.prayHint' => 'Svara honom med det han just har sagt till dig. Tala från hjärtat.',
+			'meditation.fire.memorize' => 'Lär dig den här versen utantill',
+			'meditation.fire.memorized' => 'Tillagd bland verserna du lär dig',
+			'meditation.fire.alreadyMemorized' => 'Finns redan bland verserna du lär dig',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Du bestämde: ”${decision}”. Har du gjort det?',
+			'meditation.fire.yes' => 'Ja',
+			'meditation.fire.notYet' => 'Inte än',
+			'meditation.fire.close' => 'Stäng dörren',
+			'meditation.fire.partyTitle' => 'Elden är tänd!',
+			'meditation.fire.partyText' => 'Gå nu och gör det.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(count, one: '${count} punkt att lyda', other: '${count} punkter att lyda', ), 
+			'meditation.fire.amen' => 'Amen',
+			'meditation.fire.fields.passage' => 'Vad handlar det här avsnittet om?',
+			'meditation.fire.fields.observeWho' => 'Vem talar, och till vem?',
+			'meditation.fire.fields.observeSituation' => 'I vilken situation?',
+			'meditation.fire.fields.observeWords' => 'Vilka ord eller tankar återkommer?',
+			'meditation.fire.fields.meditateWords' => 'Vad orden säger dig',
+			'meditation.fire.fields.meditateOwn' => 'Säg versen med dina egna ord',
+			'meditation.fire.fields.meditateName' => 'Säg den med ditt förnamn',
+			'meditation.fire.fields.sin' => 'En synd att bekänna',
+			'meditation.fire.fields.promise' => 'Ett löfte att gripa',
+			'meditation.fire.fields.attitude' => 'En attityd att ändra',
+			'meditation.fire.fields.command' => 'Ett bud att lyda',
+			'meditation.fire.fields.example' => 'Ett exempel att följa',
+			'meditation.fire.fields.error' => 'Ett misstag att undvika',
+			'meditation.fire.fields.truth' => 'En sanning att tro',
+			'meditation.fire.fields.thanks' => 'Något att vara tacksam för',
+			'meditation.fire.fields.adore' => 'Jag tillber Gud för…',
+			'meditation.fire.fields.confess' => 'Jag bekänner…',
+			'meditation.fire.fields.gratitude' => 'Jag tackar för…',
+			'meditation.fire.fields.ask' => 'Jag ber om…',
+			'meditation.obedience.title' => 'Min lydnadslista',
+			'meditation.obedience.todo' => 'Att lyda',
+			'meditation.obedience.done' => 'Gjort',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Gjort den ${date}',
+			'meditation.obedience.empty' => 'Här visas det som Gud kallar dig att lyda honom i.',
+			'meditation.obedience.add' => 'I dag ska jag…',
+			'meditation.obedience.addButton' => 'Lägg till',
+			'meditation.obedience.remove' => 'Ta bort',
+			'meditation.obedience.removeTitle' => 'Ta bort den här punkten?',
+			'meditation.passage.choose' => 'Välj ett avsnitt',
+			'meditation.passage.back' => 'Tillbaka till dagens bibelvers',
+			'meditation.passage.unavailable' => 'Det här kapitlet finns inte på din telefon. Anslut till nätet eller ladda ner din Bibel.',
+			'meditation.passage.pickHint' => 'Tryck på den första versen och sedan på den sista.',
+			'meditation.passage.meditate' => 'Meditera',
 			'memorize.title' => 'Utantillinlärning',
 			'memorize.subtitle' => 'Göm Ordet i ditt hjärta',
 			'memorize.toReview' => 'Att repetera',
@@ -8786,6 +8967,8 @@ extension on TranslationsSv {
 			'finances.wisdom.titles.9' => 'Snöbollen',
 			'finances.wisdom.titles.10' => 'Förnöjsamhet',
 			'finances.wisdom.titles.11' => 'Tjäna, spara, ge',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Dina pengar är inte dina: du förvaltar dem. Det du tjänar har Gud anförtrott dig, och varje utgift är ett beslut som fattas i hans namn. Att förvalta dem med omsorg är redan tillbedjan.',
 			'finances.wisdom.texts.1' => 'Den dag inkomsten kommer, lägg först undan tiondet, före hyran, före inköpen. Det vi ger först visar vem vi litar på; det vi ger av det som blir över brukar till slut saknas.',
 			'finances.wisdom.texts.2' => 'Gud ser mer till hjärtat än till beloppet. R. G. LeTourneau, en amerikansk industriman, kom till slut att ge 90 % av sina inkomster; han brukade säga att Guds skyffel är större än hans. Ge frikostigt, som man sår.',
@@ -8850,8 +9033,6 @@ extension on TranslationsSv {
 			'finances.plan.toGive' => ({required Object amount}) => 'Att ge: ${amount}',
 			'finances.plan.given' => 'Givet',
 			'finances.plan.carried' => ({required Object amount}) => 'varav ${amount} överfört',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Att lägga undan: ${amount}',
 			'finances.plan.saved' => 'Undanlagt',
 			'finances.plan.choosePercent' => 'Välj en procentsats',
@@ -9300,6 +9481,8 @@ extension on TranslationsSv {
 			'games.start' => 'Starta',
 			'games.replay' => 'Spela igen',
 			'games.check' => 'Kontrollera',
+			_ => null,
+		} ?? switch (path) {
 			'games.next' => 'Fortsätt',
 			'games.locked' => 'Slutför lektionen före den först.',
 			'games.right' => 'Bra jobbat!',
@@ -9364,8 +9547,6 @@ extension on TranslationsSv {
 			'games.offlineRemove' => 'Ta bort från telefonen',
 			'games.offlineDone' => 'Kursen är sparad: du kan spela utan nätverk.',
 			'games.offlineBanner' => 'Offline: dina lektioner skickas så snart nätverket är tillbaka.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Sparad',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} lektion', other: '${n} lektioner', ), 

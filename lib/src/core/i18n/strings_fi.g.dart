@@ -1897,6 +1897,11 @@ class _Translations$meditation$fi extends Translations$meditation$fr {
 	@override String get undone => 'Poistettu raportistasi';
 	@override String get empty => 'Mietiskelysi näkyvät täällä.';
 	@override String get openInBible => 'Avaa Raamatussa';
+	@override String get short => 'Lyhyt';
+	@override String get deep => 'Syventävä';
+	@override late final _Translations$meditation$fire$fi fire = _Translations$meditation$fire$fi._(_root);
+	@override late final _Translations$meditation$obedience$fi obedience = _Translations$meditation$obedience$fi._(_root);
+	@override late final _Translations$meditation$passage$fi passage = _Translations$meditation$passage$fi._(_root);
 }
 
 // Path: memorize
@@ -4359,6 +4364,75 @@ class _Translations$documents$admin$fi extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Se katoaa kaikilta jäseniltä. Tätä ei voi perua.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$fi extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Astu sisään mistä ovesta haluat.';
+	@override String lit({required Object count}) => 'Syttyneet ovet: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$fi doors = _Translations$meditation$fire$doors$fi._(_root);
+	@override String get prepareText => 'Pysähdy. Elävä Jumala haluaa puhua sinulle juuri nyt.';
+	@override String get prayer => 'Isä, avaa silmäni ja sydämeni. Pyhä Henki, sytytä sanasi palamaan minussa ja auta minua tottelemaan sitä. Jeesuksen nimessä, aamen.';
+	@override String get readHint => 'Lue se kaksi tai kolme kertaa, ääneen jos voit.';
+	@override String get observeHint => 'Ole etsivä: katso, mitä teksti sanoo, ennen kuin kysyt, mitä se sanoo sinulle.';
+	@override String get savourHint => 'Älä kiirehdi. Maistele jokaista sanaa.';
+	@override String get tapWord => 'Napauta jakeen sanaa ja viivy siinä.';
+	@override String get sieve => 'Seulo teksti';
+	@override String get obeyHint => 'Jumala on puhunut: mitä aiot tehdä? Jotain omaa, toteutettavissa olevaa, jonka voit tarkistaa.';
+	@override String get addToObey => 'Lisää kuuliaisuuden askeliini';
+	@override String get prayHint => 'Vastaa hänelle sillä, mitä hän juuri sanoi sinulle. Puhu hänelle sydämesi pohjasta.';
+	@override String get memorize => 'Opettele tämä jae ulkoa';
+	@override String get memorized => 'Lisätty ulkoa opeteltaviin';
+	@override String get alreadyMemorized => 'On jo opeteltavissa jakeissasi';
+	@override String followUp({required Object decision}) => 'Päätit: ”${decision}”. Teitkö sen?';
+	@override String get yes => 'Kyllä';
+	@override String get notYet => 'En vielä';
+	@override String get close => 'Sulje ovi';
+	@override String get partyTitle => 'Tuli palaa!';
+	@override String get partyText => 'Mene nyt ja toteuta se.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(count,
+		one: '${count} toteltava kohta',
+		other: '${count} toteltavaa kohtaa',
+	);
+	@override String get amen => 'Aamen';
+	@override late final _Translations$meditation$fire$fields$fi fields = _Translations$meditation$fire$fields$fi._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$fi extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kuuliaisuuden askeleeni';
+	@override String get todo => 'Toteltavana';
+	@override String get done => 'Toteltu';
+	@override String doneOn({required Object date}) => 'Toteltu ${date}';
+	@override String get empty => 'Tässä näkyvät asiat, joissa Jumala kutsuu sinua tottelemaan.';
+	@override String get add => 'Tänään aion…';
+	@override String get addButton => 'Lisää';
+	@override String get remove => 'Poista';
+	@override String get removeTitle => 'Poistetaanko tämä kohta?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$fi extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Valitse tekstikohta';
+	@override String get back => 'Takaisin päivän jakeeseen';
+	@override String get unavailable => 'Tämä luku ei ole puhelimessasi. Yhdistä verkkoon tai lataa Raamattusi.';
+	@override String get pickHint => 'Napauta ensin ensimmäistä jaetta, sitten viimeistä.';
+	@override String get meditate => 'Mietiskele';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$fi extends Translations$souls$csv$fr {
 	_Translations$souls$csv$fi._(TranslationsFi root) : this._root = root, super.internal(root);
@@ -5609,6 +5683,49 @@ class _Translations$bible$v2$aroundPage$fi extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Kertaa';
 	@override String get learn => 'Opettele ulkoa';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$fi extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Hiljenny';
+	@override String get read => 'Ahmi teksti';
+	@override String get observe => 'Tutki';
+	@override String get savour => 'Maistele';
+	@override String get obey => 'Tottele';
+	@override String get answer => 'Vastaa Jumalalle';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$fi extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Mistä tämä tekstikohta puhuu?';
+	@override String get observeWho => 'Kuka puhuu ja kenelle?';
+	@override String get observeSituation => 'Missä tilanteessa?';
+	@override String get observeWords => 'Mitkä sanat tai ajatukset toistuvat?';
+	@override String get meditateWords => 'Mitä sanat kertovat sinulle';
+	@override String get meditateOwn => 'Sano jae omin sanoin';
+	@override String get meditateName => 'Sano se etunimesi kanssa';
+	@override String get sin => 'Synti, joka tunnustaa';
+	@override String get promise => 'Lupaus, johon tarttua';
+	@override String get attitude => 'Asenne, joka muuttaa';
+	@override String get command => 'Käsky, jota totella';
+	@override String get example => 'Esimerkki, jota seurata';
+	@override String get error => 'Virhe, jota välttää';
+	@override String get truth => 'Totuus, johon uskoa';
+	@override String get thanks => 'Kiitoksen aihe';
+	@override String get adore => 'Palvon Jumalaa, koska…';
+	@override String get confess => 'Tunnustan…';
+	@override String get gratitude => 'Kiitän siitä, että…';
+	@override String get ask => 'Pyydän…';
 }
 
 // Path: finances.wisdom.themes
@@ -8470,6 +8587,70 @@ extension on TranslationsFi {
 			'meditation.undone' => 'Poistettu raportistasi',
 			'meditation.empty' => 'Mietiskelysi näkyvät täällä.',
 			'meditation.openInBible' => 'Avaa Raamatussa',
+			'meditation.short' => 'Lyhyt',
+			'meditation.deep' => 'Syventävä',
+			'meditation.fire.hint' => 'Astu sisään mistä ovesta haluat.',
+			'meditation.fire.lit' => ({required Object count}) => 'Syttyneet ovet: ${count}/6',
+			'meditation.fire.doors.silence' => 'Hiljenny',
+			'meditation.fire.doors.read' => 'Ahmi teksti',
+			'meditation.fire.doors.observe' => 'Tutki',
+			'meditation.fire.doors.savour' => 'Maistele',
+			'meditation.fire.doors.obey' => 'Tottele',
+			'meditation.fire.doors.answer' => 'Vastaa Jumalalle',
+			'meditation.fire.prepareText' => 'Pysähdy. Elävä Jumala haluaa puhua sinulle juuri nyt.',
+			'meditation.fire.prayer' => 'Isä, avaa silmäni ja sydämeni. Pyhä Henki, sytytä sanasi palamaan minussa ja auta minua tottelemaan sitä. Jeesuksen nimessä, aamen.',
+			'meditation.fire.readHint' => 'Lue se kaksi tai kolme kertaa, ääneen jos voit.',
+			'meditation.fire.observeHint' => 'Ole etsivä: katso, mitä teksti sanoo, ennen kuin kysyt, mitä se sanoo sinulle.',
+			'meditation.fire.savourHint' => 'Älä kiirehdi. Maistele jokaista sanaa.',
+			'meditation.fire.tapWord' => 'Napauta jakeen sanaa ja viivy siinä.',
+			'meditation.fire.sieve' => 'Seulo teksti',
+			'meditation.fire.obeyHint' => 'Jumala on puhunut: mitä aiot tehdä? Jotain omaa, toteutettavissa olevaa, jonka voit tarkistaa.',
+			'meditation.fire.addToObey' => 'Lisää kuuliaisuuden askeliini',
+			'meditation.fire.prayHint' => 'Vastaa hänelle sillä, mitä hän juuri sanoi sinulle. Puhu hänelle sydämesi pohjasta.',
+			'meditation.fire.memorize' => 'Opettele tämä jae ulkoa',
+			'meditation.fire.memorized' => 'Lisätty ulkoa opeteltaviin',
+			'meditation.fire.alreadyMemorized' => 'On jo opeteltavissa jakeissasi',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Päätit: ”${decision}”. Teitkö sen?',
+			'meditation.fire.yes' => 'Kyllä',
+			'meditation.fire.notYet' => 'En vielä',
+			'meditation.fire.close' => 'Sulje ovi',
+			'meditation.fire.partyTitle' => 'Tuli palaa!',
+			'meditation.fire.partyText' => 'Mene nyt ja toteuta se.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(count, one: '${count} toteltava kohta', other: '${count} toteltavaa kohtaa', ), 
+			'meditation.fire.amen' => 'Aamen',
+			'meditation.fire.fields.passage' => 'Mistä tämä tekstikohta puhuu?',
+			'meditation.fire.fields.observeWho' => 'Kuka puhuu ja kenelle?',
+			'meditation.fire.fields.observeSituation' => 'Missä tilanteessa?',
+			'meditation.fire.fields.observeWords' => 'Mitkä sanat tai ajatukset toistuvat?',
+			'meditation.fire.fields.meditateWords' => 'Mitä sanat kertovat sinulle',
+			'meditation.fire.fields.meditateOwn' => 'Sano jae omin sanoin',
+			'meditation.fire.fields.meditateName' => 'Sano se etunimesi kanssa',
+			'meditation.fire.fields.sin' => 'Synti, joka tunnustaa',
+			'meditation.fire.fields.promise' => 'Lupaus, johon tarttua',
+			'meditation.fire.fields.attitude' => 'Asenne, joka muuttaa',
+			'meditation.fire.fields.command' => 'Käsky, jota totella',
+			'meditation.fire.fields.example' => 'Esimerkki, jota seurata',
+			'meditation.fire.fields.error' => 'Virhe, jota välttää',
+			'meditation.fire.fields.truth' => 'Totuus, johon uskoa',
+			'meditation.fire.fields.thanks' => 'Kiitoksen aihe',
+			'meditation.fire.fields.adore' => 'Palvon Jumalaa, koska…',
+			'meditation.fire.fields.confess' => 'Tunnustan…',
+			'meditation.fire.fields.gratitude' => 'Kiitän siitä, että…',
+			'meditation.fire.fields.ask' => 'Pyydän…',
+			'meditation.obedience.title' => 'Kuuliaisuuden askeleeni',
+			'meditation.obedience.todo' => 'Toteltavana',
+			'meditation.obedience.done' => 'Toteltu',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Toteltu ${date}',
+			'meditation.obedience.empty' => 'Tässä näkyvät asiat, joissa Jumala kutsuu sinua tottelemaan.',
+			'meditation.obedience.add' => 'Tänään aion…',
+			'meditation.obedience.addButton' => 'Lisää',
+			'meditation.obedience.remove' => 'Poista',
+			'meditation.obedience.removeTitle' => 'Poistetaanko tämä kohta?',
+			'meditation.passage.choose' => 'Valitse tekstikohta',
+			'meditation.passage.back' => 'Takaisin päivän jakeeseen',
+			'meditation.passage.unavailable' => 'Tämä luku ei ole puhelimessasi. Yhdistä verkkoon tai lataa Raamattusi.',
+			'meditation.passage.pickHint' => 'Napauta ensin ensimmäistä jaetta, sitten viimeistä.',
+			'meditation.passage.meditate' => 'Mietiskele',
 			'memorize.title' => 'Ulkoa opettelu',
 			'memorize.subtitle' => 'Kätke Sana sydämeesi',
 			'memorize.toReview' => 'Kerrattavat',
@@ -8786,6 +8967,8 @@ extension on TranslationsFi {
 			'finances.wisdom.titles.9' => 'Lumipallo',
 			'finances.wisdom.titles.10' => 'Tyytyväisyys',
 			'finances.wisdom.titles.11' => 'Ansaitse, säästä, anna',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Et omista rahojasi; sinä hoidat niitä. Se, mitä ansaitset, on Jumalan sinulle uskomaa, ja jokainen meno on hänen nimessään tehty päätös. Huolellinen hoitaminen on jo jumalanpalvelusta.',
 			'finances.wisdom.texts.1' => 'Sinä päivänä, kun tulot saapuvat, pane ensin kymmenykset sivuun, ennen vuokraa, ennen ostoksia. Se, minkä annamme ensin, näyttää, keneen luotamme; se, mikä annetaan tähteistä, jää usein antamatta.',
 			'finances.wisdom.texts.2' => 'Jumala katsoo sydäntä enemmän kuin summaa. Amerikkalainen teollisuusmies R. G. LeTourneau päätyi antamaan 90 % tuloistaan; hän sanoi mielellään, että Jumalan lapio on suurempi kuin hänen. Anna vapaasti, niin kuin kylvetään.',
@@ -8850,8 +9033,6 @@ extension on TranslationsFi {
 			'finances.plan.toGive' => ({required Object amount}) => 'Annettavaa: ${amount}',
 			'finances.plan.given' => 'Annettu',
 			'finances.plan.carried' => ({required Object amount}) => 'josta ${amount} siirretty',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Säästettävää: ${amount}',
 			'finances.plan.saved' => 'Pantu sivuun',
 			'finances.plan.choosePercent' => 'Valitse prosentti',
@@ -9300,6 +9481,8 @@ extension on TranslationsFi {
 			'games.start' => 'Aloita',
 			'games.replay' => 'Pelaa uudelleen',
 			'games.check' => 'Tarkista',
+			_ => null,
+		} ?? switch (path) {
 			'games.next' => 'Jatka',
 			'games.locked' => 'Suorita ensin sitä edeltävä oppitunti.',
 			'games.right' => 'Hyvin tehty!',
@@ -9364,8 +9547,6 @@ extension on TranslationsFi {
 			'games.offlineRemove' => 'Poista puhelimesta',
 			'games.offlineDone' => 'Kurssi tallennettu: voit pelata ilman verkkoyhteyttä.',
 			'games.offlineBanner' => 'Offline: oppituntisi lähetetään heti kun verkkoyhteys palaa.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Tallennettu',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} oppitunti', other: '${n} oppituntia', ), 

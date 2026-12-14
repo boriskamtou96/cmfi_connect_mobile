@@ -1897,6 +1897,11 @@ class _Translations$meditation$nb extends Translations$meditation$fr {
 	@override String get undone => 'Fjernet fra rapporten din';
 	@override String get empty => 'Meditasjonene dine vises her.';
 	@override String get openInBible => 'Åpne i Bibelen';
+	@override String get short => 'Kort';
+	@override String get deep => 'Grundig';
+	@override late final _Translations$meditation$fire$nb fire = _Translations$meditation$fire$nb._(_root);
+	@override late final _Translations$meditation$obedience$nb obedience = _Translations$meditation$obedience$nb._(_root);
+	@override late final _Translations$meditation$passage$nb passage = _Translations$meditation$passage$nb._(_root);
 }
 
 // Path: memorize
@@ -4359,6 +4364,75 @@ class _Translations$documents$admin$nb extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Det forsvinner for alle medlemmer. Dette kan ikke angres.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$nb extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Gå inn gjennom den døren du vil.';
+	@override String lit({required Object count}) => 'Tente dører: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$nb doors = _Translations$meditation$fire$doors$nb._(_root);
+	@override String get prepareText => 'Stopp opp. Den levende Gud vil tale til deg nå.';
+	@override String get prayer => 'Far, åpne øynene og hjertet mitt. Hellige Ånd, sett ditt Ord i brann i meg og hjelp meg å adlyde det. I Jesu navn, amen.';
+	@override String get readHint => 'Les det to eller tre ganger, høyt hvis du kan.';
+	@override String get observeHint => 'Vær detektiv: se hva teksten sier før du spør hva den sier til deg.';
+	@override String get savourHint => 'Ikke skynd deg. Smak på hvert ord.';
+	@override String get tapWord => 'Trykk på et ord i verset og dvel ved det.';
+	@override String get sieve => 'Sil teksten';
+	@override String get obeyHint => 'Gud har talt: Hva vil du gjøre? Noe som er ditt, gjennomførbart, og som du kan sjekke.';
+	@override String get addToObey => 'Legg til i lydighetslisten min';
+	@override String get prayHint => 'Svar ham med det han nettopp har sagt til deg. Snakk fra hjertet.';
+	@override String get memorize => 'Lær dette verset utenat';
+	@override String get memorized => 'Lagt til i versene du memorerer';
+	@override String get alreadyMemorized => 'Allerede blant versene du memorerer';
+	@override String followUp({required Object decision}) => 'Du bestemte: «${decision}». Har du gjort det?';
+	@override String get yes => 'Ja';
+	@override String get notYet => 'Ikke ennå';
+	@override String get close => 'Lukk døren';
+	@override String get partyTitle => 'Ilden er tent!';
+	@override String get partyText => 'Gå nå og gjør det.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(count,
+		one: '${count} punkt å adlyde',
+		other: '${count} punkter å adlyde',
+	);
+	@override String get amen => 'Amen';
+	@override late final _Translations$meditation$fire$fields$nb fields = _Translations$meditation$fire$fields$nb._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$nb extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Lydighetslisten min';
+	@override String get todo => 'Å adlyde';
+	@override String get done => 'Adlydt';
+	@override String doneOn({required Object date}) => 'Adlydt ${date}';
+	@override String get empty => 'Punktene der Gud kaller deg til å adlyde, vises her.';
+	@override String get add => 'I dag vil jeg…';
+	@override String get addButton => 'Legg til';
+	@override String get remove => 'Fjern';
+	@override String get removeTitle => 'Fjerne dette punktet?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$nb extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Velg et avsnitt';
+	@override String get back => 'Tilbake til dagens vers';
+	@override String get unavailable => 'Dette kapittelet ligger ikke på telefonen din. Koble til nettet eller last ned Bibelen din.';
+	@override String get pickHint => 'Trykk på det første verset, deretter det siste.';
+	@override String get meditate => 'Mediter';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$nb extends Translations$souls$csv$fr {
 	_Translations$souls$csv$nb._(TranslationsNb root) : this._root = root, super.internal(root);
@@ -5606,6 +5680,49 @@ class _Translations$bible$v2$aroundPage$nb extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Repeter';
 	@override String get learn => 'Lær utenat';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$nb extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Vær stille';
+	@override String get read => 'Sluk teksten';
+	@override String get observe => 'Undersøk';
+	@override String get savour => 'Nyt ordet';
+	@override String get obey => 'Adlyd';
+	@override String get answer => 'Svar Gud';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$nb extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Hva handler dette avsnittet om?';
+	@override String get observeWho => 'Hvem snakker, og til hvem?';
+	@override String get observeSituation => 'I hvilken situasjon?';
+	@override String get observeWords => 'Hvilke ord eller tanker går igjen?';
+	@override String get meditateWords => 'Hva ordene sier deg';
+	@override String get meditateOwn => 'Si verset med dine egne ord';
+	@override String get meditateName => 'Si det med fornavnet ditt';
+	@override String get sin => 'En synd å bekjenne';
+	@override String get promise => 'Et løfte å gripe';
+	@override String get attitude => 'En holdning å endre';
+	@override String get command => 'Et bud å adlyde';
+	@override String get example => 'Et eksempel å følge';
+	@override String get error => 'En feil å unngå';
+	@override String get truth => 'En sannhet å tro';
+	@override String get thanks => 'En grunn til takknemlighet';
+	@override String get adore => 'Jeg tilber Gud for…';
+	@override String get confess => 'Jeg bekjenner…';
+	@override String get gratitude => 'Jeg takker for…';
+	@override String get ask => 'Jeg ber om…';
 }
 
 // Path: finances.wisdom.themes
@@ -8467,6 +8584,70 @@ extension on TranslationsNb {
 			'meditation.undone' => 'Fjernet fra rapporten din',
 			'meditation.empty' => 'Meditasjonene dine vises her.',
 			'meditation.openInBible' => 'Åpne i Bibelen',
+			'meditation.short' => 'Kort',
+			'meditation.deep' => 'Grundig',
+			'meditation.fire.hint' => 'Gå inn gjennom den døren du vil.',
+			'meditation.fire.lit' => ({required Object count}) => 'Tente dører: ${count}/6',
+			'meditation.fire.doors.silence' => 'Vær stille',
+			'meditation.fire.doors.read' => 'Sluk teksten',
+			'meditation.fire.doors.observe' => 'Undersøk',
+			'meditation.fire.doors.savour' => 'Nyt ordet',
+			'meditation.fire.doors.obey' => 'Adlyd',
+			'meditation.fire.doors.answer' => 'Svar Gud',
+			'meditation.fire.prepareText' => 'Stopp opp. Den levende Gud vil tale til deg nå.',
+			'meditation.fire.prayer' => 'Far, åpne øynene og hjertet mitt. Hellige Ånd, sett ditt Ord i brann i meg og hjelp meg å adlyde det. I Jesu navn, amen.',
+			'meditation.fire.readHint' => 'Les det to eller tre ganger, høyt hvis du kan.',
+			'meditation.fire.observeHint' => 'Vær detektiv: se hva teksten sier før du spør hva den sier til deg.',
+			'meditation.fire.savourHint' => 'Ikke skynd deg. Smak på hvert ord.',
+			'meditation.fire.tapWord' => 'Trykk på et ord i verset og dvel ved det.',
+			'meditation.fire.sieve' => 'Sil teksten',
+			'meditation.fire.obeyHint' => 'Gud har talt: Hva vil du gjøre? Noe som er ditt, gjennomførbart, og som du kan sjekke.',
+			'meditation.fire.addToObey' => 'Legg til i lydighetslisten min',
+			'meditation.fire.prayHint' => 'Svar ham med det han nettopp har sagt til deg. Snakk fra hjertet.',
+			'meditation.fire.memorize' => 'Lær dette verset utenat',
+			'meditation.fire.memorized' => 'Lagt til i versene du memorerer',
+			'meditation.fire.alreadyMemorized' => 'Allerede blant versene du memorerer',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Du bestemte: «${decision}». Har du gjort det?',
+			'meditation.fire.yes' => 'Ja',
+			'meditation.fire.notYet' => 'Ikke ennå',
+			'meditation.fire.close' => 'Lukk døren',
+			'meditation.fire.partyTitle' => 'Ilden er tent!',
+			'meditation.fire.partyText' => 'Gå nå og gjør det.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(count, one: '${count} punkt å adlyde', other: '${count} punkter å adlyde', ), 
+			'meditation.fire.amen' => 'Amen',
+			'meditation.fire.fields.passage' => 'Hva handler dette avsnittet om?',
+			'meditation.fire.fields.observeWho' => 'Hvem snakker, og til hvem?',
+			'meditation.fire.fields.observeSituation' => 'I hvilken situasjon?',
+			'meditation.fire.fields.observeWords' => 'Hvilke ord eller tanker går igjen?',
+			'meditation.fire.fields.meditateWords' => 'Hva ordene sier deg',
+			'meditation.fire.fields.meditateOwn' => 'Si verset med dine egne ord',
+			'meditation.fire.fields.meditateName' => 'Si det med fornavnet ditt',
+			'meditation.fire.fields.sin' => 'En synd å bekjenne',
+			'meditation.fire.fields.promise' => 'Et løfte å gripe',
+			'meditation.fire.fields.attitude' => 'En holdning å endre',
+			'meditation.fire.fields.command' => 'Et bud å adlyde',
+			'meditation.fire.fields.example' => 'Et eksempel å følge',
+			'meditation.fire.fields.error' => 'En feil å unngå',
+			'meditation.fire.fields.truth' => 'En sannhet å tro',
+			'meditation.fire.fields.thanks' => 'En grunn til takknemlighet',
+			'meditation.fire.fields.adore' => 'Jeg tilber Gud for…',
+			'meditation.fire.fields.confess' => 'Jeg bekjenner…',
+			'meditation.fire.fields.gratitude' => 'Jeg takker for…',
+			'meditation.fire.fields.ask' => 'Jeg ber om…',
+			'meditation.obedience.title' => 'Lydighetslisten min',
+			'meditation.obedience.todo' => 'Å adlyde',
+			'meditation.obedience.done' => 'Adlydt',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Adlydt ${date}',
+			'meditation.obedience.empty' => 'Punktene der Gud kaller deg til å adlyde, vises her.',
+			'meditation.obedience.add' => 'I dag vil jeg…',
+			'meditation.obedience.addButton' => 'Legg til',
+			'meditation.obedience.remove' => 'Fjern',
+			'meditation.obedience.removeTitle' => 'Fjerne dette punktet?',
+			'meditation.passage.choose' => 'Velg et avsnitt',
+			'meditation.passage.back' => 'Tilbake til dagens vers',
+			'meditation.passage.unavailable' => 'Dette kapittelet ligger ikke på telefonen din. Koble til nettet eller last ned Bibelen din.',
+			'meditation.passage.pickHint' => 'Trykk på det første verset, deretter det siste.',
+			'meditation.passage.meditate' => 'Mediter',
 			'memorize.title' => 'Memorering',
 			'memorize.subtitle' => 'Gjem Ordet i hjertet ditt',
 			'memorize.toReview' => 'Til repetisjon',
@@ -8783,6 +8964,8 @@ extension on TranslationsNb {
 			'finances.wisdom.titles.9' => 'Snøballen',
 			'finances.wisdom.titles.10' => 'Nøysomhet',
 			'finances.wisdom.titles.11' => 'Tjen, spar, gi',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Du eier ikke pengene dine; du forvalter dem. Det du tjener, er betrodd deg av Gud, og hver utgift er en avgjørelse tatt i hans navn. Å forvalte dem med omhu er allerede tilbedelse.',
 			'finances.wisdom.texts.1' => 'Den dagen inntekten kommer, sett av tienden først, før husleien, før handlingen. Det vi gir først, viser hvem vi stoler på; det vi gir av restene, ender ofte med å mangle.',
 			'finances.wisdom.texts.2' => 'Gud ser mer på hjertet enn på beløpet. R. G. LeTourneau, en amerikansk industrimann, endte med å gi 90 % av inntekten sin; han likte å si at Guds spade er større enn hans. Gi rundhåndet, slik man sår.',
@@ -8847,8 +9030,6 @@ extension on TranslationsNb {
 			'finances.plan.toGive' => ({required Object amount}) => 'Å gi: ${amount}',
 			'finances.plan.given' => 'Gitt',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} av det overført',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Å sette av: ${amount}',
 			'finances.plan.saved' => 'Satt av',
 			'finances.plan.choosePercent' => 'Velg en prosent',
@@ -9297,6 +9478,8 @@ extension on TranslationsNb {
 			'games.next' => 'Fortsett',
 			'games.locked' => 'Fullfør leksjonen foran først.',
 			'games.right' => 'Bra jobbet!',
+			_ => null,
+		} ?? switch (path) {
 			'games.wrong' => 'Ikke helt',
 			'games.rightAnswer' => ({required Object answer}) => 'Riktig svar: ${answer}',
 			'games.retry' => 'La oss se den igjen',
@@ -9361,8 +9544,6 @@ extension on TranslationsNb {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Lagret',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} leksjon', other: '${n} leksjoner', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.flightTitle' => 'Vers på flukt',
 			'games.flightText' => 'Bonus: fang ordene i et vers i riktig rekkefølge',
 			'games.flightHint' => 'Trykk over eller under Zoé for å få henne til å fly, og fang ordene i rekkefølge.',

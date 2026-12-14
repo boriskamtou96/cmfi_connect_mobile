@@ -2065,6 +2065,11 @@ class _Translations$meditation$ru extends Translations$meditation$fr {
 	@override String get undone => 'Убрано из твоего отчёта';
 	@override String get empty => 'Здесь появятся твои размышления.';
 	@override String get openInBible => 'Открыть в Библии';
+	@override String get short => 'Краткое';
+	@override String get deep => 'Углублённое';
+	@override late final _Translations$meditation$fire$ru fire = _Translations$meditation$fire$ru._(_root);
+	@override late final _Translations$meditation$obedience$ru obedience = _Translations$meditation$obedience$ru._(_root);
+	@override late final _Translations$meditation$passage$ru passage = _Translations$meditation$passage$ru._(_root);
 }
 
 // Path: memorize
@@ -4639,6 +4644,77 @@ class _Translations$documents$admin$ru extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Он исчезнет у всех участников. Это действие необратимо.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$ru extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Входи в любую дверь, какую хочешь.';
+	@override String lit({required Object count}) => 'Зажжённые двери: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$ru doors = _Translations$meditation$fire$doors$ru._(_root);
+	@override String get prepareText => 'Остановись. Живой Бог хочет говорить с тобой прямо сейчас.';
+	@override String get prayer => 'Отец, открой мои глаза и сердце. Дух Святой, воспламени во мне Твоё Слово и помоги мне повиноваться ему. Во имя Иисуса, аминь.';
+	@override String get readHint => 'Прочти его два-три раза, по возможности вслух.';
+	@override String get observeHint => 'Будь следопытом: сначала посмотри, что говорит текст, а потом ищи, что он говорит тебе.';
+	@override String get savourHint => 'Не спеши. Вкуси каждое слово.';
+	@override String get tapWord => 'Коснись слова в стихе и задержись на нём.';
+	@override String get sieve => 'Просеять текст';
+	@override String get obeyHint => 'Бог сказал: что ты сделаешь? Что-то своё, выполнимое, что можно проверить.';
+	@override String get addToObey => 'Добавить в мои шаги послушания';
+	@override String get prayHint => 'Ответь Ему тем, что Он только что сказал тебе. Говори с Ним от всего сердца.';
+	@override String get memorize => 'Заучить этот стих';
+	@override String get memorized => 'Добавлено в заучивание';
+	@override String get alreadyMemorized => 'Уже есть в заучивании';
+	@override String followUp({required Object decision}) => 'Твоё решение: «${decision}». Это сделано?';
+	@override String get yes => 'Да';
+	@override String get notYet => 'Ещё нет';
+	@override String get close => 'Закрыть дверь';
+	@override String get partyTitle => 'Огонь зажжён!';
+	@override String get partyText => 'Теперь иди и исполни это.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(count,
+		one: '${count} пункт для исполнения',
+		few: '${count} пункта для исполнения',
+		many: '${count} пунктов для исполнения',
+		other: '${count} пункта для исполнения',
+	);
+	@override String get amen => 'Аминь';
+	@override late final _Translations$meditation$fire$fields$ru fields = _Translations$meditation$fire$fields$ru._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$ru extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Мои шаги послушания';
+	@override String get todo => 'Исполнить';
+	@override String get done => 'Исполнено';
+	@override String doneOn({required Object date}) => 'Исполнено ${date}';
+	@override String get empty => 'Здесь появятся дела, в которых Бог призывает тебя к послушанию.';
+	@override String get add => 'Сегодня я…';
+	@override String get addButton => 'Добавить';
+	@override String get remove => 'Убрать';
+	@override String get removeTitle => 'Убрать этот пункт?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$ru extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Выбрать отрывок';
+	@override String get back => 'Вернуться к стиху дня';
+	@override String get unavailable => 'Этой главы нет в твоём телефоне. Подключись к сети или скачай свою Библию.';
+	@override String get pickHint => 'Коснись первого стиха, потом последнего.';
+	@override String get meditate => 'Размышлять';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$ru extends Translations$souls$csv$fr {
 	_Translations$souls$csv$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -5946,6 +6022,49 @@ class _Translations$bible$v2$aroundPage$ru extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Повторить';
 	@override String get learn => 'Выучить наизусть';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$ru extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Умолкни';
+	@override String get read => 'Поглощай текст';
+	@override String get observe => 'Исследуй';
+	@override String get savour => 'Вкушай';
+	@override String get obey => 'Повинуйся';
+	@override String get answer => 'Ответь Богу';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$ru extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'О чём этот отрывок?';
+	@override String get observeWho => 'Кто говорит и кому?';
+	@override String get observeSituation => 'В какой ситуации?';
+	@override String get observeWords => 'Какие слова или мысли повторяются?';
+	@override String get meditateWords => 'Что говорят тебе эти слова';
+	@override String get meditateOwn => 'Перескажи стих своими словами';
+	@override String get meditateName => 'Произнеси его со своим именем';
+	@override String get sin => 'Грех, который нужно исповедать';
+	@override String get promise => 'Обещание, за которое ухватиться';
+	@override String get attitude => 'Отношение, которое нужно изменить';
+	@override String get command => 'Повеление, которому повиноваться';
+	@override String get example => 'Пример для подражания';
+	@override String get error => 'Ошибка, которой надо избегать';
+	@override String get truth => 'Истина, в которую нужно верить';
+	@override String get thanks => 'Повод для благодарности';
+	@override String get adore => 'Я поклоняюсь Богу за…';
+	@override String get confess => 'Я исповедую…';
+	@override String get gratitude => 'Я благодарю за…';
+	@override String get ask => 'Я прошу…';
 }
 
 // Path: finances.wisdom.themes
@@ -8807,6 +8926,70 @@ extension on TranslationsRu {
 			'meditation.undone' => 'Убрано из твоего отчёта',
 			'meditation.empty' => 'Здесь появятся твои размышления.',
 			'meditation.openInBible' => 'Открыть в Библии',
+			'meditation.short' => 'Краткое',
+			'meditation.deep' => 'Углублённое',
+			'meditation.fire.hint' => 'Входи в любую дверь, какую хочешь.',
+			'meditation.fire.lit' => ({required Object count}) => 'Зажжённые двери: ${count}/6',
+			'meditation.fire.doors.silence' => 'Умолкни',
+			'meditation.fire.doors.read' => 'Поглощай текст',
+			'meditation.fire.doors.observe' => 'Исследуй',
+			'meditation.fire.doors.savour' => 'Вкушай',
+			'meditation.fire.doors.obey' => 'Повинуйся',
+			'meditation.fire.doors.answer' => 'Ответь Богу',
+			'meditation.fire.prepareText' => 'Остановись. Живой Бог хочет говорить с тобой прямо сейчас.',
+			'meditation.fire.prayer' => 'Отец, открой мои глаза и сердце. Дух Святой, воспламени во мне Твоё Слово и помоги мне повиноваться ему. Во имя Иисуса, аминь.',
+			'meditation.fire.readHint' => 'Прочти его два-три раза, по возможности вслух.',
+			'meditation.fire.observeHint' => 'Будь следопытом: сначала посмотри, что говорит текст, а потом ищи, что он говорит тебе.',
+			'meditation.fire.savourHint' => 'Не спеши. Вкуси каждое слово.',
+			'meditation.fire.tapWord' => 'Коснись слова в стихе и задержись на нём.',
+			'meditation.fire.sieve' => 'Просеять текст',
+			'meditation.fire.obeyHint' => 'Бог сказал: что ты сделаешь? Что-то своё, выполнимое, что можно проверить.',
+			'meditation.fire.addToObey' => 'Добавить в мои шаги послушания',
+			'meditation.fire.prayHint' => 'Ответь Ему тем, что Он только что сказал тебе. Говори с Ним от всего сердца.',
+			'meditation.fire.memorize' => 'Заучить этот стих',
+			'meditation.fire.memorized' => 'Добавлено в заучивание',
+			'meditation.fire.alreadyMemorized' => 'Уже есть в заучивании',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Твоё решение: «${decision}». Это сделано?',
+			'meditation.fire.yes' => 'Да',
+			'meditation.fire.notYet' => 'Ещё нет',
+			'meditation.fire.close' => 'Закрыть дверь',
+			'meditation.fire.partyTitle' => 'Огонь зажжён!',
+			'meditation.fire.partyText' => 'Теперь иди и исполни это.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(count, one: '${count} пункт для исполнения', few: '${count} пункта для исполнения', many: '${count} пунктов для исполнения', other: '${count} пункта для исполнения', ), 
+			'meditation.fire.amen' => 'Аминь',
+			'meditation.fire.fields.passage' => 'О чём этот отрывок?',
+			'meditation.fire.fields.observeWho' => 'Кто говорит и кому?',
+			'meditation.fire.fields.observeSituation' => 'В какой ситуации?',
+			'meditation.fire.fields.observeWords' => 'Какие слова или мысли повторяются?',
+			'meditation.fire.fields.meditateWords' => 'Что говорят тебе эти слова',
+			'meditation.fire.fields.meditateOwn' => 'Перескажи стих своими словами',
+			'meditation.fire.fields.meditateName' => 'Произнеси его со своим именем',
+			'meditation.fire.fields.sin' => 'Грех, который нужно исповедать',
+			'meditation.fire.fields.promise' => 'Обещание, за которое ухватиться',
+			'meditation.fire.fields.attitude' => 'Отношение, которое нужно изменить',
+			'meditation.fire.fields.command' => 'Повеление, которому повиноваться',
+			'meditation.fire.fields.example' => 'Пример для подражания',
+			'meditation.fire.fields.error' => 'Ошибка, которой надо избегать',
+			'meditation.fire.fields.truth' => 'Истина, в которую нужно верить',
+			'meditation.fire.fields.thanks' => 'Повод для благодарности',
+			'meditation.fire.fields.adore' => 'Я поклоняюсь Богу за…',
+			'meditation.fire.fields.confess' => 'Я исповедую…',
+			'meditation.fire.fields.gratitude' => 'Я благодарю за…',
+			'meditation.fire.fields.ask' => 'Я прошу…',
+			'meditation.obedience.title' => 'Мои шаги послушания',
+			'meditation.obedience.todo' => 'Исполнить',
+			'meditation.obedience.done' => 'Исполнено',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Исполнено ${date}',
+			'meditation.obedience.empty' => 'Здесь появятся дела, в которых Бог призывает тебя к послушанию.',
+			'meditation.obedience.add' => 'Сегодня я…',
+			'meditation.obedience.addButton' => 'Добавить',
+			'meditation.obedience.remove' => 'Убрать',
+			'meditation.obedience.removeTitle' => 'Убрать этот пункт?',
+			'meditation.passage.choose' => 'Выбрать отрывок',
+			'meditation.passage.back' => 'Вернуться к стиху дня',
+			'meditation.passage.unavailable' => 'Этой главы нет в твоём телефоне. Подключись к сети или скачай свою Библию.',
+			'meditation.passage.pickHint' => 'Коснись первого стиха, потом последнего.',
+			'meditation.passage.meditate' => 'Размышлять',
 			'memorize.title' => 'Заучивание',
 			'memorize.subtitle' => 'Сокрой Слово в своём сердце',
 			'memorize.toReview' => 'Повторить',
@@ -9123,6 +9306,8 @@ extension on TranslationsRu {
 			'finances.wisdom.titles.9' => 'Снежный ком',
 			'finances.wisdom.titles.10' => 'Довольство',
 			'finances.wisdom.titles.11' => 'Зарабатывать, копить, давать',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Твои деньги тебе не принадлежат: ты ими управляешь. То, что ты зарабатываешь, доверено тебе Богом, и каждый расход — это решение, принятое от Его имени. Бережно управлять ими — уже поклонение.',
 			'finances.wisdom.texts.1' => 'В день, когда приходит доход, сначала отложи десятину — до аренды, до покупок. То, что мы отдаём первым, показывает, кому мы доверяем; то, что отдаём из остатков, часто так и не находится.',
 			'finances.wisdom.texts.2' => 'Бог смотрит больше на сердце, чем на сумму. Р. Г. Летурно, американский промышленник, в итоге отдавал 90% своих доходов; он любил говорить, что Божья лопата больше его собственной. Давай щедро, как сеют.',
@@ -9187,8 +9372,6 @@ extension on TranslationsRu {
 			'finances.plan.toGive' => ({required Object amount}) => 'Отдать: ${amount}',
 			'finances.plan.given' => 'Отдано',
 			'finances.plan.carried' => ({required Object amount}) => 'из них ${amount} перенесено',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Отложить: ${amount}',
 			'finances.plan.saved' => 'Отложено',
 			'finances.plan.choosePercent' => 'Выбрать процент',
@@ -9637,6 +9820,8 @@ extension on TranslationsRu {
 			'games.soonText' => 'Изучай Слово, играя: уровни, очки и рейтинг среди участников. Ещё немного терпения!',
 			'games.start' => 'Начать',
 			'games.replay' => 'Ещё раз',
+			_ => null,
+		} ?? switch (path) {
 			'games.check' => 'Проверить',
 			'games.next' => 'Дальше',
 			'games.locked' => 'Сначала заверши предыдущий урок.',
@@ -9701,8 +9886,6 @@ extension on TranslationsRu {
 			'games.offlineUpdate' => 'Обновить',
 			'games.offlineRemove' => 'Удалить с телефона',
 			'games.offlineDone' => 'Курс сохранён: можно играть без сети.',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineBanner' => 'Офлайн: уроки отправятся, как только вернётся сеть.',
 			'games.flightShort' => 'Бонус',
 			'games.offlineKeptShort' => 'Сохранён',

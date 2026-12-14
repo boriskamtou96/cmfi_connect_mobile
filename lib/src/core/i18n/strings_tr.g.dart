@@ -1897,6 +1897,11 @@ class _Translations$meditation$tr extends Translations$meditation$fr {
 	@override String get undone => 'Raporundan çıkarıldı';
 	@override String get empty => 'Tefekkürlerin burada görünecek.';
 	@override String get openInBible => 'Kutsal Kitap\'ta aç';
+	@override String get short => 'Kısa';
+	@override String get deep => 'Derin';
+	@override late final _Translations$meditation$fire$tr fire = _Translations$meditation$fire$tr._(_root);
+	@override late final _Translations$meditation$obedience$tr obedience = _Translations$meditation$obedience$tr._(_root);
+	@override late final _Translations$meditation$passage$tr passage = _Translations$meditation$passage$tr._(_root);
 }
 
 // Path: memorize
@@ -4359,6 +4364,75 @@ class _Translations$documents$admin$tr extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Tüm üyeler için kaybolur. Bu geri alınamaz.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$tr extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'İstediğin kapıdan gir.';
+	@override String lit({required Object count}) => 'Yanan kapılar: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$tr doors = _Translations$meditation$fire$doors$tr._(_root);
+	@override String get prepareText => 'Dur. Yaşayan Tanrı şu anda seninle konuşmak istiyor.';
+	@override String get prayer => 'Baba, gözlerimi ve yüreğimi aç. Kutsal Ruh, Sözünü içimde alevlendir ve ona itaat etmeme yardım et. İsa\'nın adıyla, amin.';
+	@override String get readHint => 'Onu iki üç kez oku, yapabiliyorsan yüksek sesle.';
+	@override String get observeHint => 'Dedektif ol: metnin sana ne dediğini aramadan önce ne söylediğine bak.';
+	@override String get savourHint => 'Acele etme. Her sözcüğün tadına var.';
+	@override String get tapWord => 'Ayetteki bir sözcüğe dokun ve üzerinde dur.';
+	@override String get sieve => 'Metni elekten geçir';
+	@override String get obeyHint => 'Tanrı konuştu: ne yapacaksın? Kendine ait, yapılabilir ve kontrol edebileceğin bir şey.';
+	@override String get addToObey => 'İtaat listeme ekle';
+	@override String get prayHint => 'Sana az önce söyledikleriyle O\'na karşılık ver. O\'nunla yürekten konuş.';
+	@override String get memorize => 'Bu ayeti ezberle';
+	@override String get memorized => 'Ezber listene eklendi';
+	@override String get alreadyMemorized => 'Zaten ezber listende';
+	@override String followUp({required Object decision}) => 'Kararın şuydu: “${decision}”. Yaptın mı?';
+	@override String get yes => 'Evet';
+	@override String get notYet => 'Henüz değil';
+	@override String get close => 'Kapıyı kapat';
+	@override String get partyTitle => 'Ateş yandı!';
+	@override String get partyText => 'Şimdi git ve bunu uygula.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(count,
+		one: 'İtaat edilecek ${count} madde',
+		other: 'İtaat edilecek ${count} madde',
+	);
+	@override String get amen => 'Amin';
+	@override late final _Translations$meditation$fire$fields$tr fields = _Translations$meditation$fire$fields$tr._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$tr extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'İtaat listem';
+	@override String get todo => 'İtaat edilecek';
+	@override String get done => 'Yapıldı';
+	@override String doneOn({required Object date}) => '${date} tarihinde yapıldı';
+	@override String get empty => 'Tanrı\'nın seni itaate çağırdığı konular burada görünecek.';
+	@override String get add => 'Bugün şunu yapacağım…';
+	@override String get addButton => 'Ekle';
+	@override String get remove => 'Kaldır';
+	@override String get removeTitle => 'Bu madde kaldırılsın mı?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$tr extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Bir bölüm seç';
+	@override String get back => 'Günün ayetine dön';
+	@override String get unavailable => 'Bu bölüm telefonunda yok. İnternete bağlan veya Kutsal Kitabını indir.';
+	@override String get pickHint => 'Önce ilk ayete, sonra son ayete dokun.';
+	@override String get meditate => 'Derin düşün';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$tr extends Translations$souls$csv$fr {
 	_Translations$souls$csv$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -5610,6 +5684,49 @@ class _Translations$bible$v2$aroundPage$tr extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Tekrar et';
 	@override String get learn => 'Ezberle';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$tr extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Sessiz ol';
+	@override String get read => 'Metni yut';
+	@override String get observe => 'Araştır';
+	@override String get savour => 'Tadını çıkar';
+	@override String get obey => 'İtaat et';
+	@override String get answer => 'Tanrı\'ya karşılık ver';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$tr extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Bu bölüm neden söz ediyor?';
+	@override String get observeWho => 'Kim konuşuyor, kime?';
+	@override String get observeSituation => 'Hangi durumda?';
+	@override String get observeWords => 'Hangi sözcükler veya düşünceler tekrarlanıyor?';
+	@override String get meditateWords => 'Sözcüklerin sana söyledikleri';
+	@override String get meditateOwn => 'Ayeti kendi sözlerinle söyle';
+	@override String get meditateName => 'Onu kendi adınla söyle';
+	@override String get sin => 'İtiraf edilecek bir günah';
+	@override String get promise => 'Sarılacak bir vaat';
+	@override String get attitude => 'Değiştirilecek bir tutum';
+	@override String get command => 'İtaat edilecek bir buyruk';
+	@override String get example => 'İzlenecek bir örnek';
+	@override String get error => 'Kaçınılacak bir hata';
+	@override String get truth => 'İnanılacak bir gerçek';
+	@override String get thanks => 'Şükredilecek bir şey';
+	@override String get adore => 'Tanrı\'ya tapınıyorum, çünkü…';
+	@override String get confess => 'İtiraf ediyorum…';
+	@override String get gratitude => 'Şunun için şükrediyorum…';
+	@override String get ask => 'Şunu diliyorum…';
 }
 
 // Path: finances.wisdom.themes
@@ -8471,6 +8588,70 @@ extension on TranslationsTr {
 			'meditation.undone' => 'Raporundan çıkarıldı',
 			'meditation.empty' => 'Tefekkürlerin burada görünecek.',
 			'meditation.openInBible' => 'Kutsal Kitap\'ta aç',
+			'meditation.short' => 'Kısa',
+			'meditation.deep' => 'Derin',
+			'meditation.fire.hint' => 'İstediğin kapıdan gir.',
+			'meditation.fire.lit' => ({required Object count}) => 'Yanan kapılar: ${count}/6',
+			'meditation.fire.doors.silence' => 'Sessiz ol',
+			'meditation.fire.doors.read' => 'Metni yut',
+			'meditation.fire.doors.observe' => 'Araştır',
+			'meditation.fire.doors.savour' => 'Tadını çıkar',
+			'meditation.fire.doors.obey' => 'İtaat et',
+			'meditation.fire.doors.answer' => 'Tanrı\'ya karşılık ver',
+			'meditation.fire.prepareText' => 'Dur. Yaşayan Tanrı şu anda seninle konuşmak istiyor.',
+			'meditation.fire.prayer' => 'Baba, gözlerimi ve yüreğimi aç. Kutsal Ruh, Sözünü içimde alevlendir ve ona itaat etmeme yardım et. İsa\'nın adıyla, amin.',
+			'meditation.fire.readHint' => 'Onu iki üç kez oku, yapabiliyorsan yüksek sesle.',
+			'meditation.fire.observeHint' => 'Dedektif ol: metnin sana ne dediğini aramadan önce ne söylediğine bak.',
+			'meditation.fire.savourHint' => 'Acele etme. Her sözcüğün tadına var.',
+			'meditation.fire.tapWord' => 'Ayetteki bir sözcüğe dokun ve üzerinde dur.',
+			'meditation.fire.sieve' => 'Metni elekten geçir',
+			'meditation.fire.obeyHint' => 'Tanrı konuştu: ne yapacaksın? Kendine ait, yapılabilir ve kontrol edebileceğin bir şey.',
+			'meditation.fire.addToObey' => 'İtaat listeme ekle',
+			'meditation.fire.prayHint' => 'Sana az önce söyledikleriyle O\'na karşılık ver. O\'nunla yürekten konuş.',
+			'meditation.fire.memorize' => 'Bu ayeti ezberle',
+			'meditation.fire.memorized' => 'Ezber listene eklendi',
+			'meditation.fire.alreadyMemorized' => 'Zaten ezber listende',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Kararın şuydu: “${decision}”. Yaptın mı?',
+			'meditation.fire.yes' => 'Evet',
+			'meditation.fire.notYet' => 'Henüz değil',
+			'meditation.fire.close' => 'Kapıyı kapat',
+			'meditation.fire.partyTitle' => 'Ateş yandı!',
+			'meditation.fire.partyText' => 'Şimdi git ve bunu uygula.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(count, one: 'İtaat edilecek ${count} madde', other: 'İtaat edilecek ${count} madde', ), 
+			'meditation.fire.amen' => 'Amin',
+			'meditation.fire.fields.passage' => 'Bu bölüm neden söz ediyor?',
+			'meditation.fire.fields.observeWho' => 'Kim konuşuyor, kime?',
+			'meditation.fire.fields.observeSituation' => 'Hangi durumda?',
+			'meditation.fire.fields.observeWords' => 'Hangi sözcükler veya düşünceler tekrarlanıyor?',
+			'meditation.fire.fields.meditateWords' => 'Sözcüklerin sana söyledikleri',
+			'meditation.fire.fields.meditateOwn' => 'Ayeti kendi sözlerinle söyle',
+			'meditation.fire.fields.meditateName' => 'Onu kendi adınla söyle',
+			'meditation.fire.fields.sin' => 'İtiraf edilecek bir günah',
+			'meditation.fire.fields.promise' => 'Sarılacak bir vaat',
+			'meditation.fire.fields.attitude' => 'Değiştirilecek bir tutum',
+			'meditation.fire.fields.command' => 'İtaat edilecek bir buyruk',
+			'meditation.fire.fields.example' => 'İzlenecek bir örnek',
+			'meditation.fire.fields.error' => 'Kaçınılacak bir hata',
+			'meditation.fire.fields.truth' => 'İnanılacak bir gerçek',
+			'meditation.fire.fields.thanks' => 'Şükredilecek bir şey',
+			'meditation.fire.fields.adore' => 'Tanrı\'ya tapınıyorum, çünkü…',
+			'meditation.fire.fields.confess' => 'İtiraf ediyorum…',
+			'meditation.fire.fields.gratitude' => 'Şunun için şükrediyorum…',
+			'meditation.fire.fields.ask' => 'Şunu diliyorum…',
+			'meditation.obedience.title' => 'İtaat listem',
+			'meditation.obedience.todo' => 'İtaat edilecek',
+			'meditation.obedience.done' => 'Yapıldı',
+			'meditation.obedience.doneOn' => ({required Object date}) => '${date} tarihinde yapıldı',
+			'meditation.obedience.empty' => 'Tanrı\'nın seni itaate çağırdığı konular burada görünecek.',
+			'meditation.obedience.add' => 'Bugün şunu yapacağım…',
+			'meditation.obedience.addButton' => 'Ekle',
+			'meditation.obedience.remove' => 'Kaldır',
+			'meditation.obedience.removeTitle' => 'Bu madde kaldırılsın mı?',
+			'meditation.passage.choose' => 'Bir bölüm seç',
+			'meditation.passage.back' => 'Günün ayetine dön',
+			'meditation.passage.unavailable' => 'Bu bölüm telefonunda yok. İnternete bağlan veya Kutsal Kitabını indir.',
+			'meditation.passage.pickHint' => 'Önce ilk ayete, sonra son ayete dokun.',
+			'meditation.passage.meditate' => 'Derin düşün',
 			'memorize.title' => 'Ezber',
 			'memorize.subtitle' => 'Sözü yüreğine sakla',
 			'memorize.toReview' => 'Tekrar edilecek',
@@ -8787,6 +8968,8 @@ extension on TranslationsTr {
 			'finances.wisdom.titles.9' => 'Kartopu',
 			'finances.wisdom.titles.10' => 'Kanaat',
 			'finances.wisdom.titles.11' => 'Kazan, biriktir, ver',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Paran senin malın değil; sen onun kâhyasısın. Kazandığın şey sana Tanrı tarafından emanet edilmiştir ve her harcama O\'nun adına verilmiş bir karardır. Onu özenle yönetmek zaten tapınmadır.',
 			'finances.wisdom.texts.1' => 'Gelirin geldiği gün, kiradan önce, alışverişten önce ilk iş ondalığı ayır. İlk verdiğimiz, kime güvendiğimizi gösterir; artandan verdiğimiz ise çoğu zaman eksik kalır.',
 			'finances.wisdom.texts.2' => 'Tanrı tutardan çok yüreğe bakar. Amerikalı sanayici R. G. LeTourneau sonunda gelirinin %90\'ını verir oldu; Tanrı\'nın küreğinin kendisininkinden büyük olduğunu söylemeyi severdi. Tohum eker gibi, cömertçe ver.',
@@ -8851,8 +9034,6 @@ extension on TranslationsTr {
 			'finances.plan.toGive' => ({required Object amount}) => 'Verilecek: ${amount}',
 			'finances.plan.given' => 'Verildi',
 			'finances.plan.carried' => ({required Object amount}) => '${amount} kadarı devredildi',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Kenara ayrılacak: ${amount}',
 			'finances.plan.saved' => 'Kenara ayrıldı',
 			'finances.plan.choosePercent' => 'Bir yüzde seç',
@@ -9301,6 +9482,8 @@ extension on TranslationsTr {
 			'games.soonText' => 'Sözü oynayarak öğren: seviyeler, puanlar ve üyeler arasında bir sıralama. Biraz daha sabır!',
 			'games.start' => 'Başla',
 			'games.replay' => 'Tekrar oyna',
+			_ => null,
+		} ?? switch (path) {
 			'games.check' => 'Kontrol et',
 			'games.next' => 'Devam',
 			'games.locked' => 'Önce ondan önceki dersi bitir.',
@@ -9365,8 +9548,6 @@ extension on TranslationsTr {
 			'games.offlineUpdate' => 'Güncelle',
 			'games.offlineRemove' => 'Telefondan kaldır',
 			'games.offlineDone' => 'Kurs saklandı: ağ olmadan oynayabilirsin.',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineBanner' => 'Çevrimdışı: derslerin ağ gelir gelmez gönderilecek.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Saklandı',

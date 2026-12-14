@@ -1981,6 +1981,11 @@ class _Translations$meditation$he extends Translations$meditation$fr {
 	@override String get undone => 'הוסר מהדוח שלך';
 	@override String get empty => 'ההגיגים שלך יופיעו כאן.';
 	@override String get openInBible => 'פתח במקרא';
+	@override String get short => 'קצרה';
+	@override String get deep => 'מעמיקה';
+	@override late final _Translations$meditation$fire$he fire = _Translations$meditation$fire$he._(_root);
+	@override late final _Translations$meditation$obedience$he obedience = _Translations$meditation$obedience$he._(_root);
+	@override late final _Translations$meditation$passage$he passage = _Translations$meditation$passage$he._(_root);
 }
 
 // Path: memorize
@@ -4499,6 +4504,76 @@ class _Translations$documents$admin$he extends Translations$documents$admin$fr {
 	@override String get deleteText => 'הוא ייעלם עבור כל החברים. אי אפשר לבטל זאת.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$he extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'היכנס מאיזו דלת שתרצה.';
+	@override String lit({required Object count}) => 'דלתות דולקות: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$he doors = _Translations$meditation$fire$doors$he._(_root);
+	@override String get prepareText => 'עצור. אלוהים החי רוצה לדבר אליך עכשיו.';
+	@override String get prayer => 'אבא, פתח את עיניי ואת ליבי. רוח הקודש, הצת את דברך בתוכי ועזור לי לציית לו. בשם ישוע, אמן.';
+	@override String get readHint => 'קרא אותו פעמיים או שלוש, בקול רם אם אתה יכול.';
+	@override String get observeHint => 'היה בלש: בדוק מה הטקסט אומר לפני שתשאל מה הוא אומר לך.';
+	@override String get savourHint => 'אל תמהר. טעם כל מילה.';
+	@override String get tapWord => 'גע במילה מהפסוק והתעכב עליה.';
+	@override String get sieve => 'נפה את הטקסט';
+	@override String get obeyHint => 'אלוהים דיבר: מה תעשה? משהו משלך, בר ביצוע, שתוכל לבדוק.';
+	@override String get addToObey => 'הוסף לרשימת הציות שלי';
+	@override String get prayHint => 'ענה לו במה שהוא אמר לך זה עתה. דבר אליו מעומק הלב.';
+	@override String get memorize => 'שנן את הפסוק הזה';
+	@override String get memorized => 'נוסף לשינון שלך';
+	@override String get alreadyMemorized => 'כבר נמצא בשינון שלך';
+	@override String followUp({required Object decision}) => 'החלטת: „${decision}”. האם עשית זאת?';
+	@override String get yes => 'כן';
+	@override String get notYet => 'עדיין לא';
+	@override String get close => 'סגור את הדלת';
+	@override String get partyTitle => 'האש דולקת!';
+	@override String get partyText => 'עכשיו לך ועשה זאת.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(count,
+		one: 'סעיף אחד לציות',
+		two: 'שני סעיפים לציות',
+		other: '${count} סעיפים לציות',
+	);
+	@override String get amen => 'אמן';
+	@override late final _Translations$meditation$fire$fields$he fields = _Translations$meditation$fire$fields$he._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$he extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'רשימת הציות שלי';
+	@override String get todo => 'לציות';
+	@override String get done => 'בוצע';
+	@override String doneOn({required Object date}) => 'בוצע ב-${date}';
+	@override String get empty => 'כאן יופיעו הדברים שאלוהים קורא לך לציית בהם.';
+	@override String get add => 'היום אני אעשה…';
+	@override String get addButton => 'הוסף';
+	@override String get remove => 'הסר';
+	@override String get removeTitle => 'להסיר את הסעיף הזה?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$he extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'בחר קטע';
+	@override String get back => 'חזרה לפסוק היום';
+	@override String get unavailable => 'הפרק הזה לא נמצא בטלפון שלך. התחבר לאינטרנט או הורד את התנ״ך שלך.';
+	@override String get pickHint => 'גע בפסוק הראשון ואז באחרון.';
+	@override String get meditate => 'הגה';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$he extends Translations$souls$csv$fr {
 	_Translations$souls$csv$he._(TranslationsHe root) : this._root = root, super.internal(root);
@@ -5779,6 +5854,49 @@ class _Translations$bible$v2$aroundPage$he extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'חזרה';
 	@override String get learn => 'למד בעל פה';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$he extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'דום';
+	@override String get read => 'טרוף את הטקסט';
+	@override String get observe => 'חקור';
+	@override String get savour => 'התענג';
+	@override String get obey => 'ציית';
+	@override String get answer => 'ענה לאלוהים';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$he extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'על מה הקטע הזה מדבר?';
+	@override String get observeWho => 'מי מדבר, ואל מי?';
+	@override String get observeSituation => 'באיזה מצב?';
+	@override String get observeWords => 'אילו מילים או רעיונות חוזרים?';
+	@override String get meditateWords => 'מה המילים אומרות לך';
+	@override String get meditateOwn => 'אמור את הפסוק במילים שלך';
+	@override String get meditateName => 'אמור אותו עם שמך';
+	@override String get sin => 'חטא להתוודות עליו';
+	@override String get promise => 'הבטחה לאחוז בה';
+	@override String get attitude => 'גישה לשנות';
+	@override String get command => 'ציווי לציית לו';
+	@override String get example => 'דוגמה ללכת בעקבותיה';
+	@override String get error => 'טעות להימנע ממנה';
+	@override String get truth => 'אמת להאמין בה';
+	@override String get thanks => 'סיבה להודיה';
+	@override String get adore => 'אני משתחווה לאלוהים על…';
+	@override String get confess => 'אני מתוודה…';
+	@override String get gratitude => 'אני מודה על…';
+	@override String get ask => 'אני מבקש…';
 }
 
 // Path: finances.wisdom.themes
@@ -8640,6 +8758,70 @@ extension on TranslationsHe {
 			'meditation.undone' => 'הוסר מהדוח שלך',
 			'meditation.empty' => 'ההגיגים שלך יופיעו כאן.',
 			'meditation.openInBible' => 'פתח במקרא',
+			'meditation.short' => 'קצרה',
+			'meditation.deep' => 'מעמיקה',
+			'meditation.fire.hint' => 'היכנס מאיזו דלת שתרצה.',
+			'meditation.fire.lit' => ({required Object count}) => 'דלתות דולקות: ${count}/6',
+			'meditation.fire.doors.silence' => 'דום',
+			'meditation.fire.doors.read' => 'טרוף את הטקסט',
+			'meditation.fire.doors.observe' => 'חקור',
+			'meditation.fire.doors.savour' => 'התענג',
+			'meditation.fire.doors.obey' => 'ציית',
+			'meditation.fire.doors.answer' => 'ענה לאלוהים',
+			'meditation.fire.prepareText' => 'עצור. אלוהים החי רוצה לדבר אליך עכשיו.',
+			'meditation.fire.prayer' => 'אבא, פתח את עיניי ואת ליבי. רוח הקודש, הצת את דברך בתוכי ועזור לי לציית לו. בשם ישוע, אמן.',
+			'meditation.fire.readHint' => 'קרא אותו פעמיים או שלוש, בקול רם אם אתה יכול.',
+			'meditation.fire.observeHint' => 'היה בלש: בדוק מה הטקסט אומר לפני שתשאל מה הוא אומר לך.',
+			'meditation.fire.savourHint' => 'אל תמהר. טעם כל מילה.',
+			'meditation.fire.tapWord' => 'גע במילה מהפסוק והתעכב עליה.',
+			'meditation.fire.sieve' => 'נפה את הטקסט',
+			'meditation.fire.obeyHint' => 'אלוהים דיבר: מה תעשה? משהו משלך, בר ביצוע, שתוכל לבדוק.',
+			'meditation.fire.addToObey' => 'הוסף לרשימת הציות שלי',
+			'meditation.fire.prayHint' => 'ענה לו במה שהוא אמר לך זה עתה. דבר אליו מעומק הלב.',
+			'meditation.fire.memorize' => 'שנן את הפסוק הזה',
+			'meditation.fire.memorized' => 'נוסף לשינון שלך',
+			'meditation.fire.alreadyMemorized' => 'כבר נמצא בשינון שלך',
+			'meditation.fire.followUp' => ({required Object decision}) => 'החלטת: „${decision}”. האם עשית זאת?',
+			'meditation.fire.yes' => 'כן',
+			'meditation.fire.notYet' => 'עדיין לא',
+			'meditation.fire.close' => 'סגור את הדלת',
+			'meditation.fire.partyTitle' => 'האש דולקת!',
+			'meditation.fire.partyText' => 'עכשיו לך ועשה זאת.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(count, one: 'סעיף אחד לציות', two: 'שני סעיפים לציות', other: '${count} סעיפים לציות', ), 
+			'meditation.fire.amen' => 'אמן',
+			'meditation.fire.fields.passage' => 'על מה הקטע הזה מדבר?',
+			'meditation.fire.fields.observeWho' => 'מי מדבר, ואל מי?',
+			'meditation.fire.fields.observeSituation' => 'באיזה מצב?',
+			'meditation.fire.fields.observeWords' => 'אילו מילים או רעיונות חוזרים?',
+			'meditation.fire.fields.meditateWords' => 'מה המילים אומרות לך',
+			'meditation.fire.fields.meditateOwn' => 'אמור את הפסוק במילים שלך',
+			'meditation.fire.fields.meditateName' => 'אמור אותו עם שמך',
+			'meditation.fire.fields.sin' => 'חטא להתוודות עליו',
+			'meditation.fire.fields.promise' => 'הבטחה לאחוז בה',
+			'meditation.fire.fields.attitude' => 'גישה לשנות',
+			'meditation.fire.fields.command' => 'ציווי לציית לו',
+			'meditation.fire.fields.example' => 'דוגמה ללכת בעקבותיה',
+			'meditation.fire.fields.error' => 'טעות להימנע ממנה',
+			'meditation.fire.fields.truth' => 'אמת להאמין בה',
+			'meditation.fire.fields.thanks' => 'סיבה להודיה',
+			'meditation.fire.fields.adore' => 'אני משתחווה לאלוהים על…',
+			'meditation.fire.fields.confess' => 'אני מתוודה…',
+			'meditation.fire.fields.gratitude' => 'אני מודה על…',
+			'meditation.fire.fields.ask' => 'אני מבקש…',
+			'meditation.obedience.title' => 'רשימת הציות שלי',
+			'meditation.obedience.todo' => 'לציות',
+			'meditation.obedience.done' => 'בוצע',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'בוצע ב-${date}',
+			'meditation.obedience.empty' => 'כאן יופיעו הדברים שאלוהים קורא לך לציית בהם.',
+			'meditation.obedience.add' => 'היום אני אעשה…',
+			'meditation.obedience.addButton' => 'הוסף',
+			'meditation.obedience.remove' => 'הסר',
+			'meditation.obedience.removeTitle' => 'להסיר את הסעיף הזה?',
+			'meditation.passage.choose' => 'בחר קטע',
+			'meditation.passage.back' => 'חזרה לפסוק היום',
+			'meditation.passage.unavailable' => 'הפרק הזה לא נמצא בטלפון שלך. התחבר לאינטרנט או הורד את התנ״ך שלך.',
+			'meditation.passage.pickHint' => 'גע בפסוק הראשון ואז באחרון.',
+			'meditation.passage.meditate' => 'הגה',
 			'memorize.title' => 'שינון',
 			'memorize.subtitle' => 'צפן את הדבר בלבך',
 			'memorize.toReview' => 'לחזרה',
@@ -8956,6 +9138,8 @@ extension on TranslationsHe {
 			'finances.wisdom.titles.9' => 'כדור השלג',
 			'finances.wisdom.titles.10' => 'הסתפקות',
 			'finances.wisdom.titles.11' => 'להרוויח, לחסוך, לתת',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'הכסף שלך לא שייך לך; אתה מנהל אותו. מה שאתה מרוויח הופקד בידך על ידי אלוהים, וכל הוצאה היא החלטה שמתקבלת בשמו. לנהל אותו בקפידה זו כבר עבודת אלוהים.',
 			'finances.wisdom.texts.1' => 'ביום שההכנסה מגיעה, הפרש קודם את המעשר, לפני שכר הדירה, לפני הקניות. מה שאנחנו נותנים ראשון מראה במי אנחנו בוטחים; מה שנותנים מהשאריות בדרך כלל חסר בסוף.',
 			'finances.wisdom.texts.2' => 'אלוהים מסתכל על הלב יותר מעל הסכום. ר. ג. לטורנו, תעשיין אמריקאי, הגיע לתת 90% מהכנסותיו; הוא אהב לומר שהאת של אלוהים גדול משלו. תן בנדיבות, כמו שזורעים.',
@@ -9020,8 +9204,6 @@ extension on TranslationsHe {
 			'finances.plan.toGive' => ({required Object amount}) => 'לתת: ${amount}',
 			'finances.plan.given' => 'ניתן',
 			'finances.plan.carried' => ({required Object amount}) => 'מתוכם ${amount} הועברו',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'להפריש: ${amount}',
 			'finances.plan.saved' => 'הופרש',
 			'finances.plan.choosePercent' => 'בחר אחוז',
@@ -9470,6 +9652,8 @@ extension on TranslationsHe {
 			'games.soonTitle' => 'משחקים בקרוב',
 			'games.soonText' => 'למד את הדבר תוך כדי משחק: שלבים, נקודות ולוח מובילים בין החברים. עוד קצת סבלנות!',
 			'games.start' => 'התחל',
+			_ => null,
+		} ?? switch (path) {
 			'games.replay' => 'שחק שוב',
 			'games.check' => 'בדוק',
 			'games.next' => 'המשך',
@@ -9534,8 +9718,6 @@ extension on TranslationsHe {
 			'games.offlineLoading' => 'מוריד…',
 			'games.offlineUpdate' => 'עדכן',
 			'games.offlineRemove' => 'הסר מהטלפון',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'הקורס נשמר: אפשר לשחק בלי רשת.',
 			'games.offlineBanner' => 'לא מקוון: השיעורים שלך יישלחו ברגע שהרשת תחזור.',
 			'games.flightShort' => 'בונוס',

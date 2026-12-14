@@ -1893,6 +1893,11 @@ class _Translations$meditation$hi extends Translations$meditation$fr {
 	@override String get undone => 'तुम्हारी रिपोर्ट से हटाया गया';
 	@override String get empty => 'तुम्हारे मनन यहाँ दिखेंगे।';
 	@override String get openInBible => 'बाइबल में खोलो';
+	@override String get short => 'संक्षिप्त';
+	@override String get deep => 'गहराई से';
+	@override late final _Translations$meditation$fire$hi fire = _Translations$meditation$fire$hi._(_root);
+	@override late final _Translations$meditation$obedience$hi obedience = _Translations$meditation$obedience$hi._(_root);
+	@override late final _Translations$meditation$passage$hi passage = _Translations$meditation$passage$hi._(_root);
 }
 
 // Path: memorize
@@ -4355,6 +4360,75 @@ class _Translations$documents$admin$hi extends Translations$documents$admin$fr {
 	@override String get deleteText => 'यह सभी सदस्यों के लिए गायब हो जाएगा। इसे वापस नहीं किया जा सकता।';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$hi extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'जिस द्वार से चाहो, अंदर आओ।';
+	@override String lit({required Object count}) => 'जले हुए द्वार: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$hi doors = _Translations$meditation$fire$doors$hi._(_root);
+	@override String get prepareText => 'रुको। जीवित परमेश्वर अभी तुमसे बात करना चाहता है।';
+	@override String get prayer => 'हे पिता, मेरी आँखें और मेरा हृदय खोल। हे पवित्र आत्मा, अपने वचन को मुझमें आग की तरह जला और उसे मानने में मेरी सहायता कर। यीशु के नाम में, आमीन।';
+	@override String get readHint => 'इसे दो या तीन बार पढ़ो, हो सके तो ऊँची आवाज़ में।';
+	@override String get observeHint => 'एक जासूस बनो: यह पूछने से पहले कि वचन तुमसे क्या कहता है, देखो कि वह क्या कहता है।';
+	@override String get savourHint => 'जल्दी मत करो। हर शब्द का स्वाद लो।';
+	@override String get tapWord => 'वचन के किसी शब्द को छुओ और उस पर ठहरो।';
+	@override String get sieve => 'वचन को छानो';
+	@override String get obeyHint => 'परमेश्वर ने बोला है: तुम क्या करोगे? कुछ तुम्हारा अपना, करने योग्य, जिसे तुम जाँच सको।';
+	@override String get addToObey => 'मेरी आज्ञाकारिता सूची में जोड़ो';
+	@override String get prayHint => 'उसने अभी जो तुमसे कहा है, उसी से उसे उत्तर दो। दिल की गहराई से उससे बात करो।';
+	@override String get memorize => 'यह वचन कंठस्थ करो';
+	@override String get memorized => 'तुम्हारे कंठस्थ वचनों में जोड़ा गया';
+	@override String get alreadyMemorized => 'पहले से तुम्हारे कंठस्थ वचनों में है';
+	@override String followUp({required Object decision}) => 'तुमने निर्णय लिया था: “${decision}”। क्या तुमने वह किया?';
+	@override String get yes => 'हाँ';
+	@override String get notYet => 'अभी नहीं';
+	@override String get close => 'द्वार बंद करो';
+	@override String get partyTitle => 'आग जल उठी है!';
+	@override String get partyText => 'अब जाओ और इसे अमल में लाओ।';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(count,
+		one: 'मानने के लिए ${count} बात',
+		other: 'मानने के लिए ${count} बातें',
+	);
+	@override String get amen => 'आमीन';
+	@override late final _Translations$meditation$fire$fields$hi fields = _Translations$meditation$fire$fields$hi._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$hi extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'मेरी आज्ञाकारिता सूची';
+	@override String get todo => 'मानना बाकी';
+	@override String get done => 'मान लिया';
+	@override String doneOn({required Object date}) => '${date} को माना';
+	@override String get empty => 'जिन बातों में परमेश्वर तुम्हें आज्ञा मानने के लिए बुलाता है, वे यहाँ दिखेंगी।';
+	@override String get add => 'आज मैं…';
+	@override String get addButton => 'जोड़ो';
+	@override String get remove => 'हटाओ';
+	@override String get removeTitle => 'इस बात को हटाएँ?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$hi extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'अंश चुनो';
+	@override String get back => 'आज के वचन पर लौटो';
+	@override String get unavailable => 'यह अध्याय तुम्हारे फ़ोन में नहीं है। इंटरनेट से जुड़ो या अपनी बाइबल डाउनलोड करो।';
+	@override String get pickHint => 'पहले वचन को छुओ, फिर आख़िरी को।';
+	@override String get meditate => 'मनन करो';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$hi extends Translations$souls$csv$fr {
 	_Translations$souls$csv$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -5595,6 +5669,49 @@ class _Translations$bible$v2$aroundPage$hi extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'दोहराओ';
 	@override String get learn => 'कंठस्थ करो';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$hi extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'शांत हो जाओ';
+	@override String get read => 'वचन को निगल जाओ';
+	@override String get observe => 'खोजबीन करो';
+	@override String get savour => 'स्वाद लो';
+	@override String get obey => 'आज्ञा मानो';
+	@override String get answer => 'परमेश्वर को उत्तर दो';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$hi extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'यह अंश किस बारे में है?';
+	@override String get observeWho => 'कौन बोल रहा है, और किससे?';
+	@override String get observeSituation => 'किस परिस्थिति में?';
+	@override String get observeWords => 'कौन से शब्द या विचार बार-बार आते हैं?';
+	@override String get meditateWords => 'शब्द तुमसे क्या कहते हैं';
+	@override String get meditateOwn => 'वचन को अपने शब्दों में कहो';
+	@override String get meditateName => 'इसे अपने नाम के साथ कहो';
+	@override String get sin => 'एक पाप जिसे मान लेना है';
+	@override String get promise => 'एक प्रतिज्ञा जिसे थामना है';
+	@override String get attitude => 'एक रवैया जिसे बदलना है';
+	@override String get command => 'एक आज्ञा जिसे मानना है';
+	@override String get example => 'एक उदाहरण जिस पर चलना है';
+	@override String get error => 'एक गलती जिससे बचना है';
+	@override String get truth => 'एक सत्य जिस पर विश्वास करना है';
+	@override String get thanks => 'धन्यवाद का एक कारण';
+	@override String get adore => 'मैं परमेश्वर की आराधना करता हूँ क्योंकि…';
+	@override String get confess => 'मैं मान लेता हूँ…';
+	@override String get gratitude => 'मैं धन्यवाद देता हूँ…';
+	@override String get ask => 'मैं माँगता हूँ…';
 }
 
 // Path: finances.wisdom.themes
@@ -8456,6 +8573,70 @@ extension on TranslationsHi {
 			'meditation.undone' => 'तुम्हारी रिपोर्ट से हटाया गया',
 			'meditation.empty' => 'तुम्हारे मनन यहाँ दिखेंगे।',
 			'meditation.openInBible' => 'बाइबल में खोलो',
+			'meditation.short' => 'संक्षिप्त',
+			'meditation.deep' => 'गहराई से',
+			'meditation.fire.hint' => 'जिस द्वार से चाहो, अंदर आओ।',
+			'meditation.fire.lit' => ({required Object count}) => 'जले हुए द्वार: ${count}/6',
+			'meditation.fire.doors.silence' => 'शांत हो जाओ',
+			'meditation.fire.doors.read' => 'वचन को निगल जाओ',
+			'meditation.fire.doors.observe' => 'खोजबीन करो',
+			'meditation.fire.doors.savour' => 'स्वाद लो',
+			'meditation.fire.doors.obey' => 'आज्ञा मानो',
+			'meditation.fire.doors.answer' => 'परमेश्वर को उत्तर दो',
+			'meditation.fire.prepareText' => 'रुको। जीवित परमेश्वर अभी तुमसे बात करना चाहता है।',
+			'meditation.fire.prayer' => 'हे पिता, मेरी आँखें और मेरा हृदय खोल। हे पवित्र आत्मा, अपने वचन को मुझमें आग की तरह जला और उसे मानने में मेरी सहायता कर। यीशु के नाम में, आमीन।',
+			'meditation.fire.readHint' => 'इसे दो या तीन बार पढ़ो, हो सके तो ऊँची आवाज़ में।',
+			'meditation.fire.observeHint' => 'एक जासूस बनो: यह पूछने से पहले कि वचन तुमसे क्या कहता है, देखो कि वह क्या कहता है।',
+			'meditation.fire.savourHint' => 'जल्दी मत करो। हर शब्द का स्वाद लो।',
+			'meditation.fire.tapWord' => 'वचन के किसी शब्द को छुओ और उस पर ठहरो।',
+			'meditation.fire.sieve' => 'वचन को छानो',
+			'meditation.fire.obeyHint' => 'परमेश्वर ने बोला है: तुम क्या करोगे? कुछ तुम्हारा अपना, करने योग्य, जिसे तुम जाँच सको।',
+			'meditation.fire.addToObey' => 'मेरी आज्ञाकारिता सूची में जोड़ो',
+			'meditation.fire.prayHint' => 'उसने अभी जो तुमसे कहा है, उसी से उसे उत्तर दो। दिल की गहराई से उससे बात करो।',
+			'meditation.fire.memorize' => 'यह वचन कंठस्थ करो',
+			'meditation.fire.memorized' => 'तुम्हारे कंठस्थ वचनों में जोड़ा गया',
+			'meditation.fire.alreadyMemorized' => 'पहले से तुम्हारे कंठस्थ वचनों में है',
+			'meditation.fire.followUp' => ({required Object decision}) => 'तुमने निर्णय लिया था: “${decision}”। क्या तुमने वह किया?',
+			'meditation.fire.yes' => 'हाँ',
+			'meditation.fire.notYet' => 'अभी नहीं',
+			'meditation.fire.close' => 'द्वार बंद करो',
+			'meditation.fire.partyTitle' => 'आग जल उठी है!',
+			'meditation.fire.partyText' => 'अब जाओ और इसे अमल में लाओ।',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(count, one: 'मानने के लिए ${count} बात', other: 'मानने के लिए ${count} बातें', ), 
+			'meditation.fire.amen' => 'आमीन',
+			'meditation.fire.fields.passage' => 'यह अंश किस बारे में है?',
+			'meditation.fire.fields.observeWho' => 'कौन बोल रहा है, और किससे?',
+			'meditation.fire.fields.observeSituation' => 'किस परिस्थिति में?',
+			'meditation.fire.fields.observeWords' => 'कौन से शब्द या विचार बार-बार आते हैं?',
+			'meditation.fire.fields.meditateWords' => 'शब्द तुमसे क्या कहते हैं',
+			'meditation.fire.fields.meditateOwn' => 'वचन को अपने शब्दों में कहो',
+			'meditation.fire.fields.meditateName' => 'इसे अपने नाम के साथ कहो',
+			'meditation.fire.fields.sin' => 'एक पाप जिसे मान लेना है',
+			'meditation.fire.fields.promise' => 'एक प्रतिज्ञा जिसे थामना है',
+			'meditation.fire.fields.attitude' => 'एक रवैया जिसे बदलना है',
+			'meditation.fire.fields.command' => 'एक आज्ञा जिसे मानना है',
+			'meditation.fire.fields.example' => 'एक उदाहरण जिस पर चलना है',
+			'meditation.fire.fields.error' => 'एक गलती जिससे बचना है',
+			'meditation.fire.fields.truth' => 'एक सत्य जिस पर विश्वास करना है',
+			'meditation.fire.fields.thanks' => 'धन्यवाद का एक कारण',
+			'meditation.fire.fields.adore' => 'मैं परमेश्वर की आराधना करता हूँ क्योंकि…',
+			'meditation.fire.fields.confess' => 'मैं मान लेता हूँ…',
+			'meditation.fire.fields.gratitude' => 'मैं धन्यवाद देता हूँ…',
+			'meditation.fire.fields.ask' => 'मैं माँगता हूँ…',
+			'meditation.obedience.title' => 'मेरी आज्ञाकारिता सूची',
+			'meditation.obedience.todo' => 'मानना बाकी',
+			'meditation.obedience.done' => 'मान लिया',
+			'meditation.obedience.doneOn' => ({required Object date}) => '${date} को माना',
+			'meditation.obedience.empty' => 'जिन बातों में परमेश्वर तुम्हें आज्ञा मानने के लिए बुलाता है, वे यहाँ दिखेंगी।',
+			'meditation.obedience.add' => 'आज मैं…',
+			'meditation.obedience.addButton' => 'जोड़ो',
+			'meditation.obedience.remove' => 'हटाओ',
+			'meditation.obedience.removeTitle' => 'इस बात को हटाएँ?',
+			'meditation.passage.choose' => 'अंश चुनो',
+			'meditation.passage.back' => 'आज के वचन पर लौटो',
+			'meditation.passage.unavailable' => 'यह अध्याय तुम्हारे फ़ोन में नहीं है। इंटरनेट से जुड़ो या अपनी बाइबल डाउनलोड करो।',
+			'meditation.passage.pickHint' => 'पहले वचन को छुओ, फिर आख़िरी को।',
+			'meditation.passage.meditate' => 'मनन करो',
 			'memorize.title' => 'कंठस्थ करना',
 			'memorize.subtitle' => 'वचन को अपने हृदय में रखो',
 			'memorize.toReview' => 'दोहराने को',
@@ -8772,6 +8953,8 @@ extension on TranslationsHi {
 			'finances.wisdom.titles.9' => 'बर्फ़ का गोला',
 			'finances.wisdom.titles.10' => 'सन्तोष',
 			'finances.wisdom.titles.11' => 'कमाओ, बचाओ, दो',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'तुम अपने पैसे के मालिक नहीं, उसके भण्डारी हो। जो तुम कमाते हो वह परमेश्वर ने तुम्हें सौंपा है, और हर खर्च उसके नाम पर लिया गया एक निर्णय है। उसे सावधानी से सँभालना भी आराधना है।',
 			'finances.wisdom.texts.1' => 'जिस दिन आय आए, सबसे पहले दशमांश अलग करो, किराए से पहले, ख़रीदारी से पहले। जो हम पहले देते हैं वह दिखाता है कि हम किस पर भरोसा करते हैं; जो बचे हुए में से देते हैं वह अक्सर कम पड़ जाता है।',
 			'finances.wisdom.texts.2' => 'परमेश्वर रकम से ज़्यादा मन को देखता है। अमेरिकी उद्योगपति आर. जी. लेटर्नो अंत में अपनी आय का 90% देने लगे; वे कहा करते थे कि परमेश्वर का फावड़ा उनके फावड़े से बड़ा है। खुले मन से दो, जैसे बीज बोते हैं।',
@@ -8836,8 +9019,6 @@ extension on TranslationsHi {
 			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
 			'finances.plan.given' => 'दे दिया',
 			'finances.plan.carried' => ({required Object amount}) => 'जिसमें ${amount} पिछला बकाया',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'बचाना है: ${amount}',
 			'finances.plan.saved' => 'बचा लिया',
 			'finances.plan.choosePercent' => 'प्रतिशत चुनो',
@@ -9286,6 +9467,8 @@ extension on TranslationsHi {
 			'games.quitTitle' => 'पाठ छोड़ना है?',
 			'games.quitText' => 'इस पाठ के तुम्हारे उत्तर नहीं रखे जाएँगे।',
 			'games.quitConfirm' => 'छोड़ो',
+			_ => null,
+		} ?? switch (path) {
 			'games.done' => 'पाठ पूरा हुआ!',
 			'games.perfect' => 'बिना गलती के!',
 			'games.replayDone' => 'पाठ दोहराया गया!',
@@ -9350,8 +9533,6 @@ extension on TranslationsHi {
 			'games.flightLost' => 'ज़ोए के दिल ख़त्म हो गए',
 			'games.flightLostText' => 'कोई बात नहीं: वचन तुम्हारा इंतज़ार कर रहा है। फिर से कोशिश करो!',
 			'games.flightAgain' => 'फिर से',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightNext' => 'दूसरा वचन',
 			'games.flightDone' => 'पूरा',
 			'games.journey.title' => 'कनान की विजय',

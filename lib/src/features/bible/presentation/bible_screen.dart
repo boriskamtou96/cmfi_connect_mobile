@@ -488,6 +488,10 @@ class _Reader extends HookConsumerWidget {
             verses: [for (final (:ref, text: _) in marked(verses)) ref],
             label: label(verses),
           );
+        case MeditateVerses():
+          await context.router.push(
+            MeditationRoute(passage: passageOf(verses)),
+          );
         case MemorizeVerses():
           final numbers = [for (final verse in verses) verse.number];
           final added = await ref

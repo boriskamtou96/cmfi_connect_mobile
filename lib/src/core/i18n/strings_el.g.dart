@@ -1897,6 +1897,11 @@ class _Translations$meditation$el extends Translations$meditation$fr {
 	@override String get undone => 'Αφαιρέθηκε από την αναφορά σου';
 	@override String get empty => 'Οι περισυλλογές σου θα εμφανίζονται εδώ.';
 	@override String get openInBible => 'Άνοιγμα στη Βίβλο';
+	@override String get short => 'Σύντομη';
+	@override String get deep => 'Σε βάθος';
+	@override late final _Translations$meditation$fire$el fire = _Translations$meditation$fire$el._(_root);
+	@override late final _Translations$meditation$obedience$el obedience = _Translations$meditation$obedience$el._(_root);
+	@override late final _Translations$meditation$passage$el passage = _Translations$meditation$passage$el._(_root);
 }
 
 // Path: memorize
@@ -4359,6 +4364,75 @@ class _Translations$documents$admin$el extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Εξαφανίζεται για όλα τα μέλη. Αυτό δεν μπορεί να αναιρεθεί.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$el extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Μπες από όποια πόρτα θέλεις.';
+	@override String lit({required Object count}) => 'Αναμμένες πόρτες: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$el doors = _Translations$meditation$fire$doors$el._(_root);
+	@override String get prepareText => 'Σταμάτα. Ο ζωντανός Θεός θέλει να σου μιλήσει τώρα.';
+	@override String get prayer => 'Πατέρα, άνοιξε τα μάτια μου και την καρδιά μου. Άγιο Πνεύμα, άναψε φωτιά τον Λόγο Σου μέσα μου και βοήθησέ με να Τον υπακούσω. Στο όνομα του Ιησού, αμήν.';
+	@override String get readHint => 'Διάβασέ το δύο ή τρεις φορές, φωναχτά αν μπορείς.';
+	@override String get observeHint => 'Γίνε ντετέκτιβ: δες τι λέει το κείμενο πριν ψάξεις τι λέει σε σένα.';
+	@override String get savourHint => 'Μη βιάζεσαι. Γεύσου κάθε λέξη.';
+	@override String get tapWord => 'Άγγιξε μια λέξη του στίχου και μείνε σε αυτήν.';
+	@override String get sieve => 'Κοσκίνισε το κείμενο';
+	@override String get obeyHint => 'Ο Θεός μίλησε: τι θα κάνεις; Κάτι δικό σου, εφικτό, που μπορείς να ελέγξεις.';
+	@override String get addToObey => 'Προσθήκη στις υπακοές μου';
+	@override String get prayHint => 'Απάντησέ Του με όσα μόλις σου είπε. Μίλησέ Του από τα βάθη της καρδιάς σου.';
+	@override String get memorize => 'Απομνημόνευσε αυτόν τον στίχο';
+	@override String get memorized => 'Προστέθηκε στην απομνημόνευσή σου';
+	@override String get alreadyMemorized => 'Υπάρχει ήδη στην απομνημόνευσή σου';
+	@override String followUp({required Object decision}) => 'Αποφάσισες: «${decision}». Το έκανες;';
+	@override String get yes => 'Ναι';
+	@override String get notYet => 'Όχι ακόμη';
+	@override String get close => 'Κλείσε την πόρτα';
+	@override String get partyTitle => 'Η φωτιά άναψε!';
+	@override String get partyText => 'Τώρα πήγαινε και κάν\' το πράξη.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(count,
+		one: '${count} σημείο για υπακοή',
+		other: '${count} σημεία για υπακοή',
+	);
+	@override String get amen => 'Αμήν';
+	@override late final _Translations$meditation$fire$fields$el fields = _Translations$meditation$fire$fields$el._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$el extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Οι υπακοές μου';
+	@override String get todo => 'Προς υπακοή';
+	@override String get done => 'Έγινε';
+	@override String doneOn({required Object date}) => 'Έγινε στις ${date}';
+	@override String get empty => 'Εδώ θα εμφανίζονται τα σημεία στα οποία ο Θεός σε καλεί να υπακούσεις.';
+	@override String get add => 'Σήμερα θα…';
+	@override String get addButton => 'Προσθήκη';
+	@override String get remove => 'Αφαίρεση';
+	@override String get removeTitle => 'Να αφαιρεθεί αυτό το σημείο;';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$el extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Διάλεξε ένα απόσπασμα';
+	@override String get back => 'Πίσω στον στίχο της ημέρας';
+	@override String get unavailable => 'Αυτό το κεφάλαιο δεν είναι στο τηλέφωνό σου. Συνδέσου ή κατέβασε τη Βίβλο σου.';
+	@override String get pickHint => 'Άγγιξε τον πρώτο στίχο και μετά τον τελευταίο.';
+	@override String get meditate => 'Στοχάσου';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$el extends Translations$souls$csv$fr {
 	_Translations$souls$csv$el._(TranslationsEl root) : this._root = root, super.internal(root);
@@ -5609,6 +5683,49 @@ class _Translations$bible$v2$aroundPage$el extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Επανάληψη';
 	@override String get learn => 'Μάθε απέξω';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$el extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Ησύχασε';
+	@override String get read => 'Καταβρόχθισε το κείμενο';
+	@override String get observe => 'Ερεύνησε';
+	@override String get savour => 'Γεύσου';
+	@override String get obey => 'Υπάκουσε';
+	@override String get answer => 'Απάντησε στον Θεό';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$el extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Για τι μιλά αυτό το απόσπασμα;';
+	@override String get observeWho => 'Ποιος μιλά και σε ποιον;';
+	@override String get observeSituation => 'Σε ποια περίσταση;';
+	@override String get observeWords => 'Ποιες λέξεις ή ιδέες επαναλαμβάνονται;';
+	@override String get meditateWords => 'Τι σου λένε οι λέξεις';
+	@override String get meditateOwn => 'Πες τον στίχο με δικά σου λόγια';
+	@override String get meditateName => 'Πες τον με το όνομά σου';
+	@override String get sin => 'Μια αμαρτία να εξομολογηθείς';
+	@override String get promise => 'Μια υπόσχεση να κρατήσεις';
+	@override String get attitude => 'Μια στάση να αλλάξεις';
+	@override String get command => 'Μια εντολή να υπακούσεις';
+	@override String get example => 'Ένα παράδειγμα να ακολουθήσεις';
+	@override String get error => 'Ένα λάθος να αποφύγεις';
+	@override String get truth => 'Μια αλήθεια να πιστέψεις';
+	@override String get thanks => 'Ένας λόγος ευγνωμοσύνης';
+	@override String get adore => 'Λατρεύω τον Θεό για…';
+	@override String get confess => 'Εξομολογούμαι…';
+	@override String get gratitude => 'Ευχαριστώ για…';
+	@override String get ask => 'Ζητώ…';
 }
 
 // Path: finances.wisdom.themes
@@ -8470,6 +8587,70 @@ extension on TranslationsEl {
 			'meditation.undone' => 'Αφαιρέθηκε από την αναφορά σου',
 			'meditation.empty' => 'Οι περισυλλογές σου θα εμφανίζονται εδώ.',
 			'meditation.openInBible' => 'Άνοιγμα στη Βίβλο',
+			'meditation.short' => 'Σύντομη',
+			'meditation.deep' => 'Σε βάθος',
+			'meditation.fire.hint' => 'Μπες από όποια πόρτα θέλεις.',
+			'meditation.fire.lit' => ({required Object count}) => 'Αναμμένες πόρτες: ${count}/6',
+			'meditation.fire.doors.silence' => 'Ησύχασε',
+			'meditation.fire.doors.read' => 'Καταβρόχθισε το κείμενο',
+			'meditation.fire.doors.observe' => 'Ερεύνησε',
+			'meditation.fire.doors.savour' => 'Γεύσου',
+			'meditation.fire.doors.obey' => 'Υπάκουσε',
+			'meditation.fire.doors.answer' => 'Απάντησε στον Θεό',
+			'meditation.fire.prepareText' => 'Σταμάτα. Ο ζωντανός Θεός θέλει να σου μιλήσει τώρα.',
+			'meditation.fire.prayer' => 'Πατέρα, άνοιξε τα μάτια μου και την καρδιά μου. Άγιο Πνεύμα, άναψε φωτιά τον Λόγο Σου μέσα μου και βοήθησέ με να Τον υπακούσω. Στο όνομα του Ιησού, αμήν.',
+			'meditation.fire.readHint' => 'Διάβασέ το δύο ή τρεις φορές, φωναχτά αν μπορείς.',
+			'meditation.fire.observeHint' => 'Γίνε ντετέκτιβ: δες τι λέει το κείμενο πριν ψάξεις τι λέει σε σένα.',
+			'meditation.fire.savourHint' => 'Μη βιάζεσαι. Γεύσου κάθε λέξη.',
+			'meditation.fire.tapWord' => 'Άγγιξε μια λέξη του στίχου και μείνε σε αυτήν.',
+			'meditation.fire.sieve' => 'Κοσκίνισε το κείμενο',
+			'meditation.fire.obeyHint' => 'Ο Θεός μίλησε: τι θα κάνεις; Κάτι δικό σου, εφικτό, που μπορείς να ελέγξεις.',
+			'meditation.fire.addToObey' => 'Προσθήκη στις υπακοές μου',
+			'meditation.fire.prayHint' => 'Απάντησέ Του με όσα μόλις σου είπε. Μίλησέ Του από τα βάθη της καρδιάς σου.',
+			'meditation.fire.memorize' => 'Απομνημόνευσε αυτόν τον στίχο',
+			'meditation.fire.memorized' => 'Προστέθηκε στην απομνημόνευσή σου',
+			'meditation.fire.alreadyMemorized' => 'Υπάρχει ήδη στην απομνημόνευσή σου',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Αποφάσισες: «${decision}». Το έκανες;',
+			'meditation.fire.yes' => 'Ναι',
+			'meditation.fire.notYet' => 'Όχι ακόμη',
+			'meditation.fire.close' => 'Κλείσε την πόρτα',
+			'meditation.fire.partyTitle' => 'Η φωτιά άναψε!',
+			'meditation.fire.partyText' => 'Τώρα πήγαινε και κάν\' το πράξη.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(count, one: '${count} σημείο για υπακοή', other: '${count} σημεία για υπακοή', ), 
+			'meditation.fire.amen' => 'Αμήν',
+			'meditation.fire.fields.passage' => 'Για τι μιλά αυτό το απόσπασμα;',
+			'meditation.fire.fields.observeWho' => 'Ποιος μιλά και σε ποιον;',
+			'meditation.fire.fields.observeSituation' => 'Σε ποια περίσταση;',
+			'meditation.fire.fields.observeWords' => 'Ποιες λέξεις ή ιδέες επαναλαμβάνονται;',
+			'meditation.fire.fields.meditateWords' => 'Τι σου λένε οι λέξεις',
+			'meditation.fire.fields.meditateOwn' => 'Πες τον στίχο με δικά σου λόγια',
+			'meditation.fire.fields.meditateName' => 'Πες τον με το όνομά σου',
+			'meditation.fire.fields.sin' => 'Μια αμαρτία να εξομολογηθείς',
+			'meditation.fire.fields.promise' => 'Μια υπόσχεση να κρατήσεις',
+			'meditation.fire.fields.attitude' => 'Μια στάση να αλλάξεις',
+			'meditation.fire.fields.command' => 'Μια εντολή να υπακούσεις',
+			'meditation.fire.fields.example' => 'Ένα παράδειγμα να ακολουθήσεις',
+			'meditation.fire.fields.error' => 'Ένα λάθος να αποφύγεις',
+			'meditation.fire.fields.truth' => 'Μια αλήθεια να πιστέψεις',
+			'meditation.fire.fields.thanks' => 'Ένας λόγος ευγνωμοσύνης',
+			'meditation.fire.fields.adore' => 'Λατρεύω τον Θεό για…',
+			'meditation.fire.fields.confess' => 'Εξομολογούμαι…',
+			'meditation.fire.fields.gratitude' => 'Ευχαριστώ για…',
+			'meditation.fire.fields.ask' => 'Ζητώ…',
+			'meditation.obedience.title' => 'Οι υπακοές μου',
+			'meditation.obedience.todo' => 'Προς υπακοή',
+			'meditation.obedience.done' => 'Έγινε',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Έγινε στις ${date}',
+			'meditation.obedience.empty' => 'Εδώ θα εμφανίζονται τα σημεία στα οποία ο Θεός σε καλεί να υπακούσεις.',
+			'meditation.obedience.add' => 'Σήμερα θα…',
+			'meditation.obedience.addButton' => 'Προσθήκη',
+			'meditation.obedience.remove' => 'Αφαίρεση',
+			'meditation.obedience.removeTitle' => 'Να αφαιρεθεί αυτό το σημείο;',
+			'meditation.passage.choose' => 'Διάλεξε ένα απόσπασμα',
+			'meditation.passage.back' => 'Πίσω στον στίχο της ημέρας',
+			'meditation.passage.unavailable' => 'Αυτό το κεφάλαιο δεν είναι στο τηλέφωνό σου. Συνδέσου ή κατέβασε τη Βίβλο σου.',
+			'meditation.passage.pickHint' => 'Άγγιξε τον πρώτο στίχο και μετά τον τελευταίο.',
+			'meditation.passage.meditate' => 'Στοχάσου',
 			'memorize.title' => 'Απομνημόνευση',
 			'memorize.subtitle' => 'Κρύψε τον Λόγο στην καρδιά σου',
 			'memorize.toReview' => 'Για επανάληψη',
@@ -8786,6 +8967,8 @@ extension on TranslationsEl {
 			'finances.wisdom.titles.9' => 'Η χιονόμπαλα',
 			'finances.wisdom.titles.10' => 'Η αυτάρκεια',
 			'finances.wisdom.titles.11' => 'Κέρδισε, αποταμίευσε, δώσε',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Τα χρήματά σου δεν είναι δικά σου· τα διαχειρίζεσαι. Ό,τι κερδίζεις σου το εμπιστεύεται ο Θεός, και κάθε έξοδο είναι μια απόφαση που παίρνεται στο όνομά Του. Το να τα διαχειρίζεσαι με φροντίδα είναι ήδη λατρεία.',
 			'finances.wisdom.texts.1' => 'Τη μέρα που έρχεται το εισόδημα, βάλε πρώτα στην άκρη το δέκατο, πριν από το ενοίκιο, πριν από τα ψώνια. Ό,τι δίνουμε πρώτο δείχνει σε ποιον εμπιστευόμαστε· ό,τι δίνουμε από τα περισσεύματα συχνά καταλήγει να λείπει.',
 			'finances.wisdom.texts.2' => 'Ο Θεός κοιτάζει την καρδιά περισσότερο από το ποσό. Ο R. G. LeTourneau, Αμερικανός βιομήχανος, έφτασε να δίνει το 90% του εισοδήματός του· του άρεσε να λέει ότι το φτυάρι του Θεού είναι μεγαλύτερο από το δικό του. Δίνε απλόχερα, όπως σπέρνεις.',
@@ -8850,8 +9033,6 @@ extension on TranslationsEl {
 			'finances.plan.toGive' => ({required Object amount}) => 'Προς απόδοση: ${amount}',
 			'finances.plan.given' => 'Δόθηκε',
 			'finances.plan.carried' => ({required Object amount}) => 'εκ των οποίων ${amount} μεταφέρθηκαν',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Για την άκρη: ${amount}',
 			'finances.plan.saved' => 'Μπήκε στην άκρη',
 			'finances.plan.choosePercent' => 'Διάλεξε ένα ποσοστό',
@@ -9300,6 +9481,8 @@ extension on TranslationsEl {
 			'games.start' => 'Έναρξη',
 			'games.replay' => 'Παίξε ξανά',
 			'games.check' => 'Έλεγχος',
+			_ => null,
+		} ?? switch (path) {
 			'games.next' => 'Συνέχεια',
 			'games.locked' => 'Ολοκλήρωσε πρώτα το προηγούμενο μάθημα.',
 			'games.right' => 'Μπράβο!',
@@ -9364,8 +9547,6 @@ extension on TranslationsEl {
 			'games.offlineRemove' => 'Αφαίρεση από το τηλέφωνο',
 			'games.offlineDone' => 'Η πορεία αποθηκεύτηκε: μπορείς να παίζεις χωρίς δίκτυο.',
 			'games.offlineBanner' => 'Εκτός σύνδεσης: τα μαθήματά σου θα σταλούν μόλις επανέλθει το δίκτυο.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Μπόνους',
 			'games.offlineKeptShort' => 'Αποθηκευμένη',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} μάθημα', other: '${n} μαθήματα', ), 

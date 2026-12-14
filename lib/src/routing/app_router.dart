@@ -108,6 +108,7 @@ import '../features/teachings/presentation/teaching_player_screen.dart';
 import '../features/teachings/presentation/teachings_screen.dart';
 import '../features/verses/presentation/meditation_screen.dart';
 import '../features/verses/presentation/meditations_screen.dart';
+import '../features/verses/presentation/obediences_screen.dart';
 import 'auth_guard.dart';
 import 'fade_through_route.dart';
 import 'premium_guard.dart';
@@ -291,6 +292,11 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/verses/meditation',
       page: MeditationRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/verses/obediences',
+      page: ObediencesRoute.page,
       guards: [authGuard],
     ),
     AutoRoute(

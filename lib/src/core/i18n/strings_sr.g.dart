@@ -1981,6 +1981,11 @@ class _Translations$meditation$sr extends Translations$meditation$fr {
 	@override String get undone => 'Уклоњено из твог извештаја';
 	@override String get empty => 'Твоје медитације ће се појавити овде.';
 	@override String get openInBible => 'Отвори у Библији';
+	@override String get short => 'Кратка';
+	@override String get deep => 'Детаљна';
+	@override late final _Translations$meditation$fire$sr fire = _Translations$meditation$fire$sr._(_root);
+	@override late final _Translations$meditation$obedience$sr obedience = _Translations$meditation$obedience$sr._(_root);
+	@override late final _Translations$meditation$passage$sr passage = _Translations$meditation$passage$sr._(_root);
 }
 
 // Path: memorize
@@ -4499,6 +4504,76 @@ class _Translations$documents$admin$sr extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Нестаје за све чланове. Ово се не може поништити.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$sr extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Уђи на која год врата желиш.';
+	@override String lit({required Object count}) => 'Упаљена врата: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$sr doors = _Translations$meditation$fire$doors$sr._(_root);
+	@override String get prepareText => 'Стани. Живи Бог жели сада да ти говори.';
+	@override String get prayer => 'Оче, отвори моје очи и срце. Свети Душе, запали своју Реч у мени и помози ми да је послушам. У Исусово име, амин.';
+	@override String get readHint => 'Прочитај га два или три пута, наглас ако можеш.';
+	@override String get observeHint => 'Буди детектив: погледај шта текст каже пре него што потражиш шта каже теби.';
+	@override String get savourHint => 'Не жури. Окуси сваку реч.';
+	@override String get tapWord => 'Додирни реч у стиху и задржи се на њој.';
+	@override String get sieve => 'Просеј текст';
+	@override String get obeyHint => 'Бог је проговорио: шта ћеш учинити? Нешто своје, изводљиво, што можеш да провериш.';
+	@override String get addToObey => 'Додај у моју листу послушности';
+	@override String get prayHint => 'Одговори Му оним што ти је управо рекао. Говори Му из дубине срца.';
+	@override String get memorize => 'Научи овај стих напамет';
+	@override String get memorized => 'Додато међу стихове које учиш';
+	@override String get alreadyMemorized => 'Већ је међу стиховима које учиш';
+	@override String followUp({required Object decision}) => 'Твоја одлука: „${decision}“. Да ли је то учињено?';
+	@override String get yes => 'Да';
+	@override String get notYet => 'Још не';
+	@override String get close => 'Затвори врата';
+	@override String get partyTitle => 'Ватра гори!';
+	@override String get partyText => 'Сада иди и спроведи то у дело.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(count,
+		one: '${count} тачка за послушност',
+		few: '${count} тачке за послушност',
+		other: '${count} тачака за послушност',
+	);
+	@override String get amen => 'Амин';
+	@override late final _Translations$meditation$fire$fields$sr fields = _Translations$meditation$fire$fields$sr._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$sr extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Моја листа послушности';
+	@override String get todo => 'За послушност';
+	@override String get done => 'Послушано';
+	@override String doneOn({required Object date}) => 'Послушано ${date}';
+	@override String get empty => 'Овде ће се појавити ствари у којима те Бог позива на послушност.';
+	@override String get add => 'Данас ћу…';
+	@override String get addButton => 'Додај';
+	@override String get remove => 'Уклони';
+	@override String get removeTitle => 'Уклонити ову тачку?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$sr extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Изабери одломак';
+	@override String get back => 'Назад на стих дана';
+	@override String get unavailable => 'Ово поглавље није на твом телефону. Повежи се на интернет или преузми своју Библију.';
+	@override String get pickHint => 'Додирни први стих, па последњи.';
+	@override String get meditate => 'Медитирај';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$sr extends Translations$souls$csv$fr {
 	_Translations$souls$csv$sr._(TranslationsSr root) : this._root = root, super.internal(root);
@@ -5778,6 +5853,49 @@ class _Translations$bible$v2$aroundPage$sr extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Понови';
 	@override String get learn => 'Научи напамет';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$sr extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Утихни';
+	@override String get read => 'Прогутај текст';
+	@override String get observe => 'Истражи';
+	@override String get savour => 'Окуси';
+	@override String get obey => 'Послушај';
+	@override String get answer => 'Одговори Богу';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$sr extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'О чему говори овај одломак?';
+	@override String get observeWho => 'Ко говори и коме?';
+	@override String get observeSituation => 'У каквој ситуацији?';
+	@override String get observeWords => 'Које се речи или мисли понављају?';
+	@override String get meditateWords => 'Шта ти те речи говоре';
+	@override String get meditateOwn => 'Реци стих својим речима';
+	@override String get meditateName => 'Изговори га са својим именом';
+	@override String get sin => 'Грех који треба исповедити';
+	@override String get promise => 'Обећање за које се треба ухватити';
+	@override String get attitude => 'Став који треба променити';
+	@override String get command => 'Заповест коју треба послушати';
+	@override String get example => 'Пример који треба следити';
+	@override String get error => 'Грешка коју треба избећи';
+	@override String get truth => 'Истина у коју треба веровати';
+	@override String get thanks => 'Разлог за захвалност';
+	@override String get adore => 'Обожавам Бога због…';
+	@override String get confess => 'Исповедам…';
+	@override String get gratitude => 'Захваљујем за…';
+	@override String get ask => 'Молим…';
 }
 
 // Path: finances.wisdom.themes
@@ -8639,6 +8757,70 @@ extension on TranslationsSr {
 			'meditation.undone' => 'Уклоњено из твог извештаја',
 			'meditation.empty' => 'Твоје медитације ће се појавити овде.',
 			'meditation.openInBible' => 'Отвори у Библији',
+			'meditation.short' => 'Кратка',
+			'meditation.deep' => 'Детаљна',
+			'meditation.fire.hint' => 'Уђи на која год врата желиш.',
+			'meditation.fire.lit' => ({required Object count}) => 'Упаљена врата: ${count}/6',
+			'meditation.fire.doors.silence' => 'Утихни',
+			'meditation.fire.doors.read' => 'Прогутај текст',
+			'meditation.fire.doors.observe' => 'Истражи',
+			'meditation.fire.doors.savour' => 'Окуси',
+			'meditation.fire.doors.obey' => 'Послушај',
+			'meditation.fire.doors.answer' => 'Одговори Богу',
+			'meditation.fire.prepareText' => 'Стани. Живи Бог жели сада да ти говори.',
+			'meditation.fire.prayer' => 'Оче, отвори моје очи и срце. Свети Душе, запали своју Реч у мени и помози ми да је послушам. У Исусово име, амин.',
+			'meditation.fire.readHint' => 'Прочитај га два или три пута, наглас ако можеш.',
+			'meditation.fire.observeHint' => 'Буди детектив: погледај шта текст каже пре него што потражиш шта каже теби.',
+			'meditation.fire.savourHint' => 'Не жури. Окуси сваку реч.',
+			'meditation.fire.tapWord' => 'Додирни реч у стиху и задржи се на њој.',
+			'meditation.fire.sieve' => 'Просеј текст',
+			'meditation.fire.obeyHint' => 'Бог је проговорио: шта ћеш учинити? Нешто своје, изводљиво, што можеш да провериш.',
+			'meditation.fire.addToObey' => 'Додај у моју листу послушности',
+			'meditation.fire.prayHint' => 'Одговори Му оним што ти је управо рекао. Говори Му из дубине срца.',
+			'meditation.fire.memorize' => 'Научи овај стих напамет',
+			'meditation.fire.memorized' => 'Додато међу стихове које учиш',
+			'meditation.fire.alreadyMemorized' => 'Већ је међу стиховима које учиш',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Твоја одлука: „${decision}“. Да ли је то учињено?',
+			'meditation.fire.yes' => 'Да',
+			'meditation.fire.notYet' => 'Још не',
+			'meditation.fire.close' => 'Затвори врата',
+			'meditation.fire.partyTitle' => 'Ватра гори!',
+			'meditation.fire.partyText' => 'Сада иди и спроведи то у дело.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(count, one: '${count} тачка за послушност', few: '${count} тачке за послушност', other: '${count} тачака за послушност', ), 
+			'meditation.fire.amen' => 'Амин',
+			'meditation.fire.fields.passage' => 'О чему говори овај одломак?',
+			'meditation.fire.fields.observeWho' => 'Ко говори и коме?',
+			'meditation.fire.fields.observeSituation' => 'У каквој ситуацији?',
+			'meditation.fire.fields.observeWords' => 'Које се речи или мисли понављају?',
+			'meditation.fire.fields.meditateWords' => 'Шта ти те речи говоре',
+			'meditation.fire.fields.meditateOwn' => 'Реци стих својим речима',
+			'meditation.fire.fields.meditateName' => 'Изговори га са својим именом',
+			'meditation.fire.fields.sin' => 'Грех који треба исповедити',
+			'meditation.fire.fields.promise' => 'Обећање за које се треба ухватити',
+			'meditation.fire.fields.attitude' => 'Став који треба променити',
+			'meditation.fire.fields.command' => 'Заповест коју треба послушати',
+			'meditation.fire.fields.example' => 'Пример који треба следити',
+			'meditation.fire.fields.error' => 'Грешка коју треба избећи',
+			'meditation.fire.fields.truth' => 'Истина у коју треба веровати',
+			'meditation.fire.fields.thanks' => 'Разлог за захвалност',
+			'meditation.fire.fields.adore' => 'Обожавам Бога због…',
+			'meditation.fire.fields.confess' => 'Исповедам…',
+			'meditation.fire.fields.gratitude' => 'Захваљујем за…',
+			'meditation.fire.fields.ask' => 'Молим…',
+			'meditation.obedience.title' => 'Моја листа послушности',
+			'meditation.obedience.todo' => 'За послушност',
+			'meditation.obedience.done' => 'Послушано',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Послушано ${date}',
+			'meditation.obedience.empty' => 'Овде ће се појавити ствари у којима те Бог позива на послушност.',
+			'meditation.obedience.add' => 'Данас ћу…',
+			'meditation.obedience.addButton' => 'Додај',
+			'meditation.obedience.remove' => 'Уклони',
+			'meditation.obedience.removeTitle' => 'Уклонити ову тачку?',
+			'meditation.passage.choose' => 'Изабери одломак',
+			'meditation.passage.back' => 'Назад на стих дана',
+			'meditation.passage.unavailable' => 'Ово поглавље није на твом телефону. Повежи се на интернет или преузми своју Библију.',
+			'meditation.passage.pickHint' => 'Додирни први стих, па последњи.',
+			'meditation.passage.meditate' => 'Медитирај',
 			'memorize.title' => 'Учење напамет',
 			'memorize.subtitle' => 'Сакриј Реч у своје срце',
 			'memorize.toReview' => 'За понављање',
@@ -8955,6 +9137,8 @@ extension on TranslationsSr {
 			'finances.wisdom.titles.9' => 'Грудва снега',
 			'finances.wisdom.titles.10' => 'Задовољство',
 			'finances.wisdom.titles.11' => 'Зарађуј, штеди, дај',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Твој новац није твој: ти њиме управљаш. Оно што зарађујеш поверио ти је Бог, а сваки трошак је одлука донета у Његово име. Пажљиво управљати њиме већ је поклоњење.',
 			'finances.wisdom.texts.1' => 'Оног дана кад стигне приход, прво одвој десетак, пре кирије, пре куповине. Оно што дајемо прво показује коме верујемо; оно што дајемо од остатка често на крају изостане.',
 			'finances.wisdom.texts.2' => 'Бог гледа више на срце него на износ. Р. Г. Летурно, амерички индустријалац, на крају је давао 90% својих прихода; волео је да каже да је Божја лопата већа од његове. Дај великодушно, као што се сеје.',
@@ -9019,8 +9203,6 @@ extension on TranslationsSr {
 			'finances.plan.toGive' => ({required Object amount}) => 'За давање: ${amount}',
 			'finances.plan.given' => 'Дато',
 			'finances.plan.carried' => ({required Object amount}) => 'од тога ${amount} пренето',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'За одвајање: ${amount}',
 			'finances.plan.saved' => 'Одвојено',
 			'finances.plan.choosePercent' => 'Изабери проценат',
@@ -9469,6 +9651,8 @@ extension on TranslationsSr {
 			'games.soonText' => 'Учи Реч играјући се: нивои, бодови и ранг-листа међу члановима. Још мало стрпљења!',
 			'games.start' => 'Почни',
 			'games.replay' => 'Играј поново',
+			_ => null,
+		} ?? switch (path) {
 			'games.check' => 'Провери',
 			'games.next' => 'Настави',
 			'games.locked' => 'Прво заврши лекцију пре ове.',
@@ -9533,8 +9717,6 @@ extension on TranslationsSr {
 			'games.offlineUpdate' => 'Ажурирај',
 			'games.offlineRemove' => 'Уклони са телефона',
 			'games.offlineDone' => 'Курс је сачуван: можеш играти без мреже.',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineBanner' => 'Без мреже: твоје лекције биће послате чим се мрежа врати.',
 			'games.flightShort' => 'Бонус',
 			'games.offlineKeptShort' => 'Сачувано',

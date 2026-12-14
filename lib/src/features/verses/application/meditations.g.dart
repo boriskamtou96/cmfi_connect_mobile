@@ -56,7 +56,7 @@ final class MeditationsProvider
   }
 }
 
-String _$meditationsHash() => r'776621c17a3a0330ea808b29a1dfe00990be901f';
+String _$meditationsHash() => r'eb0917135b0ba6dde3fec9b5adeb66e4fff7f6dc';
 
 /// The guided meditations (04/12/2026), by day, kept on the phone
 /// (`LocalStore`) and on the account (`AccountSync`, one item a day: a

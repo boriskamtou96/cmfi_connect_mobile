@@ -1897,6 +1897,11 @@ class _Translations$meditation$hu extends Translations$meditation$fr {
 	@override String get undone => 'Eltávolítva a jelentésedből';
 	@override String get empty => 'Az elmélkedéseid itt jelennek meg.';
 	@override String get openInBible => 'Megnyitás a Bibliában';
+	@override String get short => 'Rövid';
+	@override String get deep => 'Elmélyült';
+	@override late final _Translations$meditation$fire$hu fire = _Translations$meditation$fire$hu._(_root);
+	@override late final _Translations$meditation$obedience$hu obedience = _Translations$meditation$obedience$hu._(_root);
+	@override late final _Translations$meditation$passage$hu passage = _Translations$meditation$passage$hu._(_root);
 }
 
 // Path: memorize
@@ -4359,6 +4364,75 @@ class _Translations$documents$admin$hu extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Minden tag számára eltűnik. Ez nem vonható vissza.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$hu extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Lépj be azon az ajtón, amelyiken szeretnél.';
+	@override String lit({required Object count}) => 'Meggyújtott ajtók: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$hu doors = _Translations$meditation$fire$doors$hu._(_root);
+	@override String get prepareText => 'Állj meg. Az élő Isten most akar szólni hozzád.';
+	@override String get prayer => 'Atyám, nyisd meg a szememet és a szívemet. Szentlélek, gyújtsd lángra bennem az Igédet, és segíts engedelmeskednem neki. Jézus nevében, ámen.';
+	@override String get readHint => 'Olvasd el kétszer-háromszor, ha tudod, hangosan.';
+	@override String get observeHint => 'Légy nyomozó: nézd meg, mit mond a szöveg, mielőtt azt keresed, mit mond neked.';
+	@override String get savourHint => 'Ne siess. Ízlelj meg minden szót.';
+	@override String get tapWord => 'Érints meg egy szót az igeversben, és időzz el rajta.';
+	@override String get sieve => 'Szitáld át a szöveget';
+	@override String get obeyHint => 'Isten szólt: mit fogsz tenni? Valami sajátot, megvalósíthatót, amit ellenőrizni tudsz.';
+	@override String get addToObey => 'Hozzáadás az engedelmességi listámhoz';
+	@override String get prayHint => 'Válaszolj neki azzal, amit az imént mondott neked. Szólj hozzá a szíved mélyéből.';
+	@override String get memorize => 'Tanuld meg ezt a verset';
+	@override String get memorized => 'Hozzáadva a memorizált versekhez';
+	@override String get alreadyMemorized => 'Már a memorizált versek között van';
+	@override String followUp({required Object decision}) => 'Így döntöttél: „${decision}”. Megtetted?';
+	@override String get yes => 'Igen';
+	@override String get notYet => 'Még nem';
+	@override String get close => 'Ajtó bezárása';
+	@override String get partyTitle => 'Ég a tűz!';
+	@override String get partyText => 'Most menj, és váltsd tettekre.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(count,
+		one: '${count} engedelmeskedendő pont',
+		other: '${count} engedelmeskedendő pont',
+	);
+	@override String get amen => 'Ámen';
+	@override late final _Translations$meditation$fire$fields$hu fields = _Translations$meditation$fire$fields$hu._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$hu extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Engedelmességi listám';
+	@override String get todo => 'Teendő';
+	@override String get done => 'Megtettem';
+	@override String doneOn({required Object date}) => 'Megtéve: ${date}';
+	@override String get empty => 'Itt jelennek meg azok a pontok, amelyekben Isten engedelmességre hív.';
+	@override String get add => 'Ma meg fogom…';
+	@override String get addButton => 'Hozzáadás';
+	@override String get remove => 'Eltávolítás';
+	@override String get removeTitle => 'Eltávolítod ezt a pontot?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$hu extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Szakasz választása';
+	@override String get back => 'Vissza a nap igéjéhez';
+	@override String get unavailable => 'Ez a fejezet nincs a telefonodon. Csatlakozz az internethez, vagy töltsd le a Bibliádat.';
+	@override String get pickHint => 'Érintsd meg az első verset, majd az utolsót.';
+	@override String get meditate => 'Elmélkedj';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$hu extends Translations$souls$csv$fr {
 	_Translations$souls$csv$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -5611,6 +5685,49 @@ class _Translations$bible$v2$aroundPage$hu extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Átismétlés';
 	@override String get learn => 'Kívülről tanulás';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$hu extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Csendesedj el';
+	@override String get read => 'Fald a szöveget';
+	@override String get observe => 'Nyomozz';
+	@override String get savour => 'Ízlelgesd';
+	@override String get obey => 'Engedelmeskedj';
+	@override String get answer => 'Válaszolj Istennek';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$hu extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Miről szól ez a szakasz?';
+	@override String get observeWho => 'Ki beszél, és kihez?';
+	@override String get observeSituation => 'Milyen helyzetben?';
+	@override String get observeWords => 'Mely szavak vagy gondolatok ismétlődnek?';
+	@override String get meditateWords => 'Amit a szavak mondanak neked';
+	@override String get meditateOwn => 'Mondd el a verset a saját szavaiddal';
+	@override String get meditateName => 'Mondd el a keresztneveddel';
+	@override String get sin => 'Egy megvallandó bűn';
+	@override String get promise => 'Egy ígéret, amelyet megragadhatsz';
+	@override String get attitude => 'Egy megváltoztatandó hozzáállás';
+	@override String get command => 'Egy parancs, amelynek engedelmeskedj';
+	@override String get example => 'Egy követendő példa';
+	@override String get error => 'Egy elkerülendő hiba';
+	@override String get truth => 'Egy igazság, amelyet higgy el';
+	@override String get thanks => 'Ok a hálára';
+	@override String get adore => 'Imádom Istent, mert…';
+	@override String get confess => 'Megvallom…';
+	@override String get gratitude => 'Hálát adok…';
+	@override String get ask => 'Kérem…';
 }
 
 // Path: finances.wisdom.themes
@@ -8472,6 +8589,70 @@ extension on TranslationsHu {
 			'meditation.undone' => 'Eltávolítva a jelentésedből',
 			'meditation.empty' => 'Az elmélkedéseid itt jelennek meg.',
 			'meditation.openInBible' => 'Megnyitás a Bibliában',
+			'meditation.short' => 'Rövid',
+			'meditation.deep' => 'Elmélyült',
+			'meditation.fire.hint' => 'Lépj be azon az ajtón, amelyiken szeretnél.',
+			'meditation.fire.lit' => ({required Object count}) => 'Meggyújtott ajtók: ${count}/6',
+			'meditation.fire.doors.silence' => 'Csendesedj el',
+			'meditation.fire.doors.read' => 'Fald a szöveget',
+			'meditation.fire.doors.observe' => 'Nyomozz',
+			'meditation.fire.doors.savour' => 'Ízlelgesd',
+			'meditation.fire.doors.obey' => 'Engedelmeskedj',
+			'meditation.fire.doors.answer' => 'Válaszolj Istennek',
+			'meditation.fire.prepareText' => 'Állj meg. Az élő Isten most akar szólni hozzád.',
+			'meditation.fire.prayer' => 'Atyám, nyisd meg a szememet és a szívemet. Szentlélek, gyújtsd lángra bennem az Igédet, és segíts engedelmeskednem neki. Jézus nevében, ámen.',
+			'meditation.fire.readHint' => 'Olvasd el kétszer-háromszor, ha tudod, hangosan.',
+			'meditation.fire.observeHint' => 'Légy nyomozó: nézd meg, mit mond a szöveg, mielőtt azt keresed, mit mond neked.',
+			'meditation.fire.savourHint' => 'Ne siess. Ízlelj meg minden szót.',
+			'meditation.fire.tapWord' => 'Érints meg egy szót az igeversben, és időzz el rajta.',
+			'meditation.fire.sieve' => 'Szitáld át a szöveget',
+			'meditation.fire.obeyHint' => 'Isten szólt: mit fogsz tenni? Valami sajátot, megvalósíthatót, amit ellenőrizni tudsz.',
+			'meditation.fire.addToObey' => 'Hozzáadás az engedelmességi listámhoz',
+			'meditation.fire.prayHint' => 'Válaszolj neki azzal, amit az imént mondott neked. Szólj hozzá a szíved mélyéből.',
+			'meditation.fire.memorize' => 'Tanuld meg ezt a verset',
+			'meditation.fire.memorized' => 'Hozzáadva a memorizált versekhez',
+			'meditation.fire.alreadyMemorized' => 'Már a memorizált versek között van',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Így döntöttél: „${decision}”. Megtetted?',
+			'meditation.fire.yes' => 'Igen',
+			'meditation.fire.notYet' => 'Még nem',
+			'meditation.fire.close' => 'Ajtó bezárása',
+			'meditation.fire.partyTitle' => 'Ég a tűz!',
+			'meditation.fire.partyText' => 'Most menj, és váltsd tettekre.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(count, one: '${count} engedelmeskedendő pont', other: '${count} engedelmeskedendő pont', ), 
+			'meditation.fire.amen' => 'Ámen',
+			'meditation.fire.fields.passage' => 'Miről szól ez a szakasz?',
+			'meditation.fire.fields.observeWho' => 'Ki beszél, és kihez?',
+			'meditation.fire.fields.observeSituation' => 'Milyen helyzetben?',
+			'meditation.fire.fields.observeWords' => 'Mely szavak vagy gondolatok ismétlődnek?',
+			'meditation.fire.fields.meditateWords' => 'Amit a szavak mondanak neked',
+			'meditation.fire.fields.meditateOwn' => 'Mondd el a verset a saját szavaiddal',
+			'meditation.fire.fields.meditateName' => 'Mondd el a keresztneveddel',
+			'meditation.fire.fields.sin' => 'Egy megvallandó bűn',
+			'meditation.fire.fields.promise' => 'Egy ígéret, amelyet megragadhatsz',
+			'meditation.fire.fields.attitude' => 'Egy megváltoztatandó hozzáállás',
+			'meditation.fire.fields.command' => 'Egy parancs, amelynek engedelmeskedj',
+			'meditation.fire.fields.example' => 'Egy követendő példa',
+			'meditation.fire.fields.error' => 'Egy elkerülendő hiba',
+			'meditation.fire.fields.truth' => 'Egy igazság, amelyet higgy el',
+			'meditation.fire.fields.thanks' => 'Ok a hálára',
+			'meditation.fire.fields.adore' => 'Imádom Istent, mert…',
+			'meditation.fire.fields.confess' => 'Megvallom…',
+			'meditation.fire.fields.gratitude' => 'Hálát adok…',
+			'meditation.fire.fields.ask' => 'Kérem…',
+			'meditation.obedience.title' => 'Engedelmességi listám',
+			'meditation.obedience.todo' => 'Teendő',
+			'meditation.obedience.done' => 'Megtettem',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Megtéve: ${date}',
+			'meditation.obedience.empty' => 'Itt jelennek meg azok a pontok, amelyekben Isten engedelmességre hív.',
+			'meditation.obedience.add' => 'Ma meg fogom…',
+			'meditation.obedience.addButton' => 'Hozzáadás',
+			'meditation.obedience.remove' => 'Eltávolítás',
+			'meditation.obedience.removeTitle' => 'Eltávolítod ezt a pontot?',
+			'meditation.passage.choose' => 'Szakasz választása',
+			'meditation.passage.back' => 'Vissza a nap igéjéhez',
+			'meditation.passage.unavailable' => 'Ez a fejezet nincs a telefonodon. Csatlakozz az internethez, vagy töltsd le a Bibliádat.',
+			'meditation.passage.pickHint' => 'Érintsd meg az első verset, majd az utolsót.',
+			'meditation.passage.meditate' => 'Elmélkedj',
 			'memorize.title' => 'Memorizálás',
 			'memorize.subtitle' => 'Rejtsd el az Igét a szívedben',
 			'memorize.toReview' => 'Átismétlendő',
@@ -8788,6 +8969,8 @@ extension on TranslationsHu {
 			'finances.wisdom.titles.9' => 'A hógolyó',
 			'finances.wisdom.titles.10' => 'Megelégedés',
 			'finances.wisdom.titles.11' => 'Keress, takarékoskodj, adj',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'A pénzed nem a tiéd; te sáfárkodsz vele. Amit keresel, azt Isten bízta rád, és minden kiadás az Ő nevében hozott döntés. Gondosan bánni vele már maga is istentisztelet.',
 			'finances.wisdom.texts.1' => 'Azon a napon, amikor megjön a jövedelem, először a tizedet tedd félre, a lakbér előtt, a bevásárlás előtt. Amit először adunk, megmutatja, kiben bízunk; amit a maradékból adunk, az gyakran végül hiányzik.',
 			'finances.wisdom.texts.2' => 'Isten inkább a szívet nézi, mint az összeget. R. G. LeTourneau amerikai gyáros végül jövedelme 90%-át adta oda; szívesen mondogatta, hogy Isten lapátja nagyobb, mint az övé. Adj szabadon, ahogy vetni szokás.',
@@ -8852,8 +9035,6 @@ extension on TranslationsHu {
 			'finances.plan.toGive' => ({required Object amount}) => 'Adandó: ${amount}',
 			'finances.plan.given' => 'Megadva',
 			'finances.plan.carried' => ({required Object amount}) => 'ebből ${amount} áthozva',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'Félreteendő: ${amount}',
 			'finances.plan.saved' => 'Félretéve',
 			'finances.plan.choosePercent' => 'Válassz százalékot',
@@ -9302,6 +9483,8 @@ extension on TranslationsHu {
 			'games.soonTitle' => 'A játékok hamarosan érkeznek',
 			'games.soonText' => 'Tanuld az Igét játék közben: szintek, pontok és ranglista a tagok között. Még egy kis türelem!',
 			'games.start' => 'Indítás',
+			_ => null,
+		} ?? switch (path) {
 			'games.replay' => 'Újra játszom',
 			'games.check' => 'Ellenőrzés',
 			'games.next' => 'Tovább',
@@ -9366,8 +9549,6 @@ extension on TranslationsHu {
 			'games.offlineLoading' => 'Letöltés…',
 			'games.offlineUpdate' => 'Frissítés',
 			'games.offlineRemove' => 'Eltávolítás a telefonról',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => 'A kurzus letöltve: hálózat nélkül is játszhatsz.',
 			'games.offlineBanner' => 'Offline: a leckéid elküldődnek, amint visszatér a hálózat.',
 			'games.flightShort' => 'Bónusz',

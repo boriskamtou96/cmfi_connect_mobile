@@ -13,10 +13,15 @@ part 'verse_of_the_day.g.dart';
 /// The languages with a verse calendar; another one reads the English.
 const _languages = {'fr', 'en', 'es', 'de', 'zh', 'ar', 'hi', 'pt', 'sw', 'ru'};
 
+/// The language of the verses (and their passages) for [language]: English
+/// when the app has none in it.
+String verseLanguage(String language) =>
+    _languages.contains(language) ? language : 'en';
+
 /// The calendar of [language], read once from the assets.
 @Riverpod(keepAlive: true)
 Future<VerseCalendar> verseCalendar(Ref ref, String language) async {
-  final code = _languages.contains(language) ? language : 'en';
+  final code = verseLanguage(language);
   // decoded here: loadString hands files over 50 KB to another isolate,
   // which is not worth it for ~100 KB
   final data = await rootBundle.load('assets/verses/verses_$code.json');

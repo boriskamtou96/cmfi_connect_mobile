@@ -68,7 +68,7 @@ final class VerseCalendarProvider
   }
 }
 
-String _$verseCalendarHash() => r'163ea02966e71a16c2396f8393288b31bca99a70';
+String _$verseCalendarHash() => r'8f5ce4fe46872d085271e019f33a2f36fac9bc11';
 
 /// The calendar of [language], read once from the assets.
 

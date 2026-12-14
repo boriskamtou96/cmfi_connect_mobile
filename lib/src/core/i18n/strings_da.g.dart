@@ -1897,6 +1897,11 @@ class _Translations$meditation$da extends Translations$meditation$fr {
 	@override String get undone => 'Fjernet fra din rapport';
 	@override String get empty => 'Dine meditationer vises her.';
 	@override String get openInBible => 'Åbn i Bibelen';
+	@override String get short => 'Kort';
+	@override String get deep => 'Dybdegående';
+	@override late final _Translations$meditation$fire$da fire = _Translations$meditation$fire$da._(_root);
+	@override late final _Translations$meditation$obedience$da obedience = _Translations$meditation$obedience$da._(_root);
+	@override late final _Translations$meditation$passage$da passage = _Translations$meditation$passage$da._(_root);
 }
 
 // Path: memorize
@@ -4359,6 +4364,75 @@ class _Translations$documents$admin$da extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Det forsvinder for alle medlemmer. Det kan ikke fortrydes.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$da extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Gå ind ad den dør, du vil.';
+	@override String lit({required Object count}) => 'Tændte døre: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$da doors = _Translations$meditation$fire$doors$da._(_root);
+	@override String get prepareText => 'Stop op. Den levende Gud vil tale til dig nu.';
+	@override String get prayer => 'Far, åbn mine øjne og mit hjerte. Helligånd, sæt ild til dit Ord i mig, og hjælp mig at adlyde det. I Jesu navn, amen.';
+	@override String get readHint => 'Læs det to eller tre gange, højt hvis du kan.';
+	@override String get observeHint => 'Vær detektiv: se på, hvad teksten siger, før du spørger, hvad den siger til dig.';
+	@override String get savourHint => 'Skynd dig ikke. Smag på hvert ord.';
+	@override String get tapWord => 'Tryk på et ord i verset, og dvæl ved det.';
+	@override String get sieve => 'Si teksten';
+	@override String get obeyHint => 'Gud har talt: Hvad vil du gøre? Noget, der er dit, kan lade sig gøre, og som du kan tjekke.';
+	@override String get addToObey => 'Føj til mine lydighedspunkter';
+	@override String get prayHint => 'Svar ham med det, han lige har sagt til dig. Tal fra hjertet.';
+	@override String get memorize => 'Lær dette vers udenad';
+	@override String get memorized => 'Føjet til dine vers under indlæring';
+	@override String get alreadyMemorized => 'Allerede blandt dine vers under indlæring';
+	@override String followUp({required Object decision}) => 'Du besluttede: »${decision}«. Har du gjort det?';
+	@override String get yes => 'Ja';
+	@override String get notYet => 'Ikke endnu';
+	@override String get close => 'Luk døren';
+	@override String get partyTitle => 'Ilden er tændt!';
+	@override String get partyText => 'Gå nu ud og gør det.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(count,
+		one: '${count} punkt at adlyde',
+		other: '${count} punkter at adlyde',
+	);
+	@override String get amen => 'Amen';
+	@override late final _Translations$meditation$fire$fields$da fields = _Translations$meditation$fire$fields$da._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$da extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mine lydighedspunkter';
+	@override String get todo => 'At adlyde';
+	@override String get done => 'Adlydt';
+	@override String doneOn({required Object date}) => 'Adlydt den ${date}';
+	@override String get empty => 'De punkter, hvor Gud kalder dig til at adlyde, vises her.';
+	@override String get add => 'I dag vil jeg…';
+	@override String get addButton => 'Tilføj';
+	@override String get remove => 'Fjern';
+	@override String get removeTitle => 'Fjern dette punkt?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$da extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Vælg et afsnit';
+	@override String get back => 'Tilbage til dagens vers';
+	@override String get unavailable => 'Dette kapitel er ikke på din telefon. Gå online, eller hent din bibel.';
+	@override String get pickHint => 'Tryk på det første vers og derefter det sidste.';
+	@override String get meditate => 'Meditér';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$da extends Translations$souls$csv$fr {
 	_Translations$souls$csv$da._(TranslationsDa root) : this._root = root, super.internal(root);
@@ -5609,6 +5683,49 @@ class _Translations$bible$v2$aroundPage$da extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Repetér';
 	@override String get learn => 'Lær udenad';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$da extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Vær stille';
+	@override String get read => 'Slug teksten';
+	@override String get observe => 'Undersøg';
+	@override String get savour => 'Nyd det';
+	@override String get obey => 'Adlyd';
+	@override String get answer => 'Svar Gud';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$da extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Hvad handler dette afsnit om?';
+	@override String get observeWho => 'Hvem taler, og til hvem?';
+	@override String get observeSituation => 'I hvilken situation?';
+	@override String get observeWords => 'Hvilke ord eller tanker går igen?';
+	@override String get meditateWords => 'Hvad ordene siger dig';
+	@override String get meditateOwn => 'Sig verset med dine egne ord';
+	@override String get meditateName => 'Sig det med dit fornavn';
+	@override String get sin => 'En synd at bekende';
+	@override String get promise => 'Et løfte at gribe';
+	@override String get attitude => 'En holdning at ændre';
+	@override String get command => 'En befaling at adlyde';
+	@override String get example => 'Et eksempel at følge';
+	@override String get error => 'En fejl at undgå';
+	@override String get truth => 'En sandhed at tro';
+	@override String get thanks => 'En grund til at være taknemmelig';
+	@override String get adore => 'Jeg tilbeder Gud for…';
+	@override String get confess => 'Jeg bekender…';
+	@override String get gratitude => 'Jeg takker for…';
+	@override String get ask => 'Jeg beder om…';
 }
 
 // Path: finances.wisdom.themes
@@ -8470,6 +8587,70 @@ extension on TranslationsDa {
 			'meditation.undone' => 'Fjernet fra din rapport',
 			'meditation.empty' => 'Dine meditationer vises her.',
 			'meditation.openInBible' => 'Åbn i Bibelen',
+			'meditation.short' => 'Kort',
+			'meditation.deep' => 'Dybdegående',
+			'meditation.fire.hint' => 'Gå ind ad den dør, du vil.',
+			'meditation.fire.lit' => ({required Object count}) => 'Tændte døre: ${count}/6',
+			'meditation.fire.doors.silence' => 'Vær stille',
+			'meditation.fire.doors.read' => 'Slug teksten',
+			'meditation.fire.doors.observe' => 'Undersøg',
+			'meditation.fire.doors.savour' => 'Nyd det',
+			'meditation.fire.doors.obey' => 'Adlyd',
+			'meditation.fire.doors.answer' => 'Svar Gud',
+			'meditation.fire.prepareText' => 'Stop op. Den levende Gud vil tale til dig nu.',
+			'meditation.fire.prayer' => 'Far, åbn mine øjne og mit hjerte. Helligånd, sæt ild til dit Ord i mig, og hjælp mig at adlyde det. I Jesu navn, amen.',
+			'meditation.fire.readHint' => 'Læs det to eller tre gange, højt hvis du kan.',
+			'meditation.fire.observeHint' => 'Vær detektiv: se på, hvad teksten siger, før du spørger, hvad den siger til dig.',
+			'meditation.fire.savourHint' => 'Skynd dig ikke. Smag på hvert ord.',
+			'meditation.fire.tapWord' => 'Tryk på et ord i verset, og dvæl ved det.',
+			'meditation.fire.sieve' => 'Si teksten',
+			'meditation.fire.obeyHint' => 'Gud har talt: Hvad vil du gøre? Noget, der er dit, kan lade sig gøre, og som du kan tjekke.',
+			'meditation.fire.addToObey' => 'Føj til mine lydighedspunkter',
+			'meditation.fire.prayHint' => 'Svar ham med det, han lige har sagt til dig. Tal fra hjertet.',
+			'meditation.fire.memorize' => 'Lær dette vers udenad',
+			'meditation.fire.memorized' => 'Føjet til dine vers under indlæring',
+			'meditation.fire.alreadyMemorized' => 'Allerede blandt dine vers under indlæring',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Du besluttede: »${decision}«. Har du gjort det?',
+			'meditation.fire.yes' => 'Ja',
+			'meditation.fire.notYet' => 'Ikke endnu',
+			'meditation.fire.close' => 'Luk døren',
+			'meditation.fire.partyTitle' => 'Ilden er tændt!',
+			'meditation.fire.partyText' => 'Gå nu ud og gør det.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(count, one: '${count} punkt at adlyde', other: '${count} punkter at adlyde', ), 
+			'meditation.fire.amen' => 'Amen',
+			'meditation.fire.fields.passage' => 'Hvad handler dette afsnit om?',
+			'meditation.fire.fields.observeWho' => 'Hvem taler, og til hvem?',
+			'meditation.fire.fields.observeSituation' => 'I hvilken situation?',
+			'meditation.fire.fields.observeWords' => 'Hvilke ord eller tanker går igen?',
+			'meditation.fire.fields.meditateWords' => 'Hvad ordene siger dig',
+			'meditation.fire.fields.meditateOwn' => 'Sig verset med dine egne ord',
+			'meditation.fire.fields.meditateName' => 'Sig det med dit fornavn',
+			'meditation.fire.fields.sin' => 'En synd at bekende',
+			'meditation.fire.fields.promise' => 'Et løfte at gribe',
+			'meditation.fire.fields.attitude' => 'En holdning at ændre',
+			'meditation.fire.fields.command' => 'En befaling at adlyde',
+			'meditation.fire.fields.example' => 'Et eksempel at følge',
+			'meditation.fire.fields.error' => 'En fejl at undgå',
+			'meditation.fire.fields.truth' => 'En sandhed at tro',
+			'meditation.fire.fields.thanks' => 'En grund til at være taknemmelig',
+			'meditation.fire.fields.adore' => 'Jeg tilbeder Gud for…',
+			'meditation.fire.fields.confess' => 'Jeg bekender…',
+			'meditation.fire.fields.gratitude' => 'Jeg takker for…',
+			'meditation.fire.fields.ask' => 'Jeg beder om…',
+			'meditation.obedience.title' => 'Mine lydighedspunkter',
+			'meditation.obedience.todo' => 'At adlyde',
+			'meditation.obedience.done' => 'Adlydt',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Adlydt den ${date}',
+			'meditation.obedience.empty' => 'De punkter, hvor Gud kalder dig til at adlyde, vises her.',
+			'meditation.obedience.add' => 'I dag vil jeg…',
+			'meditation.obedience.addButton' => 'Tilføj',
+			'meditation.obedience.remove' => 'Fjern',
+			'meditation.obedience.removeTitle' => 'Fjern dette punkt?',
+			'meditation.passage.choose' => 'Vælg et afsnit',
+			'meditation.passage.back' => 'Tilbage til dagens vers',
+			'meditation.passage.unavailable' => 'Dette kapitel er ikke på din telefon. Gå online, eller hent din bibel.',
+			'meditation.passage.pickHint' => 'Tryk på det første vers og derefter det sidste.',
+			'meditation.passage.meditate' => 'Meditér',
 			'memorize.title' => 'Udenadslære',
 			'memorize.subtitle' => 'Gem Ordet i dit hjerte',
 			'memorize.toReview' => 'At repetere',
@@ -8786,6 +8967,8 @@ extension on TranslationsDa {
 			'finances.wisdom.titles.9' => 'Sneboldmetoden',
 			'finances.wisdom.titles.10' => 'Nøjsomhed',
 			'finances.wisdom.titles.11' => 'Tjen, spar, giv',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Dine penge er ikke dine; du forvalter dem. Det, du tjener, er betroet dig af Gud, og hver udgift er en beslutning truffet i hans navn. At forvalte dem med omhu er allerede tilbedelse.',
 			'finances.wisdom.texts.1' => 'Den dag indtægten kommer, så læg først tienden til side, før huslejen, før indkøbene. Det, vi giver først, viser, hvem vi stoler på; det, vi giver af resterne, ender ofte med at mangle.',
 			'finances.wisdom.texts.2' => 'Gud ser mere på hjertet end på beløbet. R. G. LeTourneau, en amerikansk industrimand, endte med at give 90 % af sin indkomst; han sagde gerne, at Guds skovl er større end hans. Giv rundhåndet, ligesom når du sår.',
@@ -8850,8 +9033,6 @@ extension on TranslationsDa {
 			'finances.plan.toGive' => ({required Object amount}) => 'At give: ${amount}',
 			'finances.plan.given' => 'Givet',
 			'finances.plan.carried' => ({required Object amount}) => 'heraf ${amount} overført',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.toSave' => ({required Object amount}) => 'At lægge til side: ${amount}',
 			'finances.plan.saved' => 'Lagt til side',
 			'finances.plan.choosePercent' => 'Vælg en procentsats',
@@ -9300,6 +9481,8 @@ extension on TranslationsDa {
 			'games.start' => 'Start',
 			'games.replay' => 'Spil igen',
 			'games.check' => 'Tjek',
+			_ => null,
+		} ?? switch (path) {
 			'games.next' => 'Fortsæt',
 			'games.locked' => 'Gennemfør først lektionen før denne.',
 			'games.right' => 'Godt gået!',
@@ -9364,8 +9547,6 @@ extension on TranslationsDa {
 			'games.offlineRemove' => 'Fjern fra telefonen',
 			'games.offlineDone' => 'Forløb gemt: du kan spille uden netværk.',
 			'games.offlineBanner' => 'Offline: dine lektioner sendes, så snart netværket er tilbage.',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Gemt',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} lektion', other: '${n} lektioner', ), 

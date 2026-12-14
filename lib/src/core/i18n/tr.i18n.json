@@ -2260,6 +2260,37 @@
         "review": "Tekrar et",
         "learn": "Ezberle"
       }
+    },
+    "find": {
+      "ideas": "Arama fikirleri",
+      "tryWith": "Şunu dene",
+      "resultsFor": "“{word}” için sonuçlar",
+      "related": "Yakın konular",
+      "images": "Ayet görselleri",
+      "imagesText": "Bir kelime, paylaşılacak görseller",
+      "imagesHint": "Bir kelime: esenlik, sevgi…",
+      "imagesNone": "“{word}” için görsel yok. Başka bir kelime dene.",
+      "shareImage": "Görseli paylaş",
+      "readVerse": "Ayeti oku",
+      "imageOf": "Görsel: {passage}",
+      "themes(map)": {
+        "peace": "esenlik",
+        "love": "sevgi",
+        "faith": "iman",
+        "hope": "umut",
+        "forgiveness": "bağışlama",
+        "fear": "korku",
+        "joy": "sevinç",
+        "patience": "sabır",
+        "strength": "güç",
+        "healing": "şifa",
+        "prayer": "dua",
+        "grace": "lütuf",
+        "wisdom": "bilgelik",
+        "gratitude": "şükran",
+        "marriage": "evlilik",
+        "family": "aile"
+      }
     }
   },
   "profilePhoto": {

@@ -1304,6 +1304,7 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get noteOpen => 'टिप्पणी देखें';
 	@override late final _Translations$bible$studyHome$hi studyHome = _Translations$bible$studyHome$hi._(_root);
 	@override late final _Translations$bible$v2$hi v2 = _Translations$bible$v2$hi._(_root);
+	@override late final _Translations$bible$find$hi find = _Translations$bible$find$hi._(_root);
 }
 
 // Path: profilePhoto
@@ -4275,6 +4276,44 @@ class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$hi compareSheet = _Translations$bible$v2$compareSheet$hi._(_root);
 	@override late final _Translations$bible$v2$tags$hi tags = _Translations$bible$v2$tags$hi._(_root);
 	@override late final _Translations$bible$v2$aroundPage$hi aroundPage = _Translations$bible$v2$aroundPage$hi._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$hi extends Translations$bible$find$fr {
+	_Translations$bible$find$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'खोज के सुझाव';
+	@override String get tryWith => 'यह आज़माओ';
+	@override String resultsFor({required Object word}) => '“${word}” के परिणाम';
+	@override String get related => 'मिलते-जुलते विषय';
+	@override String get images => 'वचनों की तस्वीरें';
+	@override String get imagesText => 'एक शब्द, साझा करने के लिए तस्वीरें';
+	@override String get imagesHint => 'एक शब्द: शांति, प्रेम…';
+	@override String imagesNone({required Object word}) => '“${word}” के लिए कोई तस्वीर नहीं। दूसरा शब्द आज़माओ।';
+	@override String get shareImage => 'तस्वीर साझा करो';
+	@override String get readVerse => 'वचन पढ़ो';
+	@override String imageOf({required Object passage}) => '${passage} की तस्वीर';
+	@override Map<String, String> get themes => {
+		'peace': 'शांति',
+		'love': 'प्रेम',
+		'faith': 'विश्वास',
+		'hope': 'आशा',
+		'forgiveness': 'क्षमा',
+		'fear': 'डर',
+		'joy': 'आनंद',
+		'patience': 'धीरज',
+		'strength': 'सामर्थ्य',
+		'healing': 'चंगाई',
+		'prayer': 'प्रार्थना',
+		'grace': 'अनुग्रह',
+		'wisdom': 'बुद्धि',
+		'gratitude': 'धन्यवाद',
+		'marriage': 'विवाह',
+		'family': 'परिवार',
+	};
 }
 
 // Path: disciples.finances
@@ -8079,6 +8118,33 @@ extension on TranslationsHi {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संदर्भ देखो', other: 'सभी ${n} संदर्भ देखो', ), 
 			'bible.v2.aroundPage.review' => 'दोहराओ',
 			'bible.v2.aroundPage.learn' => 'कंठस्थ करो',
+			'bible.find.ideas' => 'खोज के सुझाव',
+			'bible.find.tryWith' => 'यह आज़माओ',
+			'bible.find.resultsFor' => ({required Object word}) => '“${word}” के परिणाम',
+			'bible.find.related' => 'मिलते-जुलते विषय',
+			'bible.find.images' => 'वचनों की तस्वीरें',
+			'bible.find.imagesText' => 'एक शब्द, साझा करने के लिए तस्वीरें',
+			'bible.find.imagesHint' => 'एक शब्द: शांति, प्रेम…',
+			'bible.find.imagesNone' => ({required Object word}) => '“${word}” के लिए कोई तस्वीर नहीं। दूसरा शब्द आज़माओ।',
+			'bible.find.shareImage' => 'तस्वीर साझा करो',
+			'bible.find.readVerse' => 'वचन पढ़ो',
+			'bible.find.imageOf' => ({required Object passage}) => '${passage} की तस्वीर',
+			'bible.find.themes.peace' => 'शांति',
+			'bible.find.themes.love' => 'प्रेम',
+			'bible.find.themes.faith' => 'विश्वास',
+			'bible.find.themes.hope' => 'आशा',
+			'bible.find.themes.forgiveness' => 'क्षमा',
+			'bible.find.themes.fear' => 'डर',
+			'bible.find.themes.joy' => 'आनंद',
+			'bible.find.themes.patience' => 'धीरज',
+			'bible.find.themes.strength' => 'सामर्थ्य',
+			'bible.find.themes.healing' => 'चंगाई',
+			'bible.find.themes.prayer' => 'प्रार्थना',
+			'bible.find.themes.grace' => 'अनुग्रह',
+			'bible.find.themes.wisdom' => 'बुद्धि',
+			'bible.find.themes.gratitude' => 'धन्यवाद',
+			'bible.find.themes.marriage' => 'विवाह',
+			'bible.find.themes.family' => 'परिवार',
 			'profilePhoto.title' => 'प्रोफ़ाइल फ़ोटो',
 			'profilePhoto.add' => 'प्रोफ़ाइल फ़ोटो जोड़ें',
 			'profilePhoto.change' => 'प्रोफ़ाइल फ़ोटो बदलें',
@@ -8305,6 +8371,8 @@ extension on TranslationsHi {
 			'documents.admin.category' => 'श्रेणी',
 			'documents.admin.noCategory' => 'कोई नहीं',
 			'documents.admin.newCategory' => 'नई श्रेणी',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'श्रेणी का नाम',
 			'documents.admin.visibility' => 'प्रकाशन',
 			'documents.admin.published' => 'अभी प्रकाशित करें',
@@ -8332,8 +8400,6 @@ extension on TranslationsHi {
 			'biblePlan.scopes.oldTestament' => 'पुराना नियम',
 			'biblePlan.scopes.psalmsProverbs' => 'भजन संहिता और नीतिवचन',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'पुराना नियम',
 			'biblePlan.newTestament' => 'नया नियम',
 			'biblePlan.order' => 'क्रम',
@@ -8819,6 +8885,8 @@ extension on TranslationsHi {
 			'finances.wisdom.verses.1' => '“अपनी सम्पत्ति के द्वारा और अपनी भूमि की सारी पहली उपज देकर यहोवा की प्रतिष्ठा करना…”',
 			'finances.wisdom.verses.2' => '“हर एक जन जैसा मन में ठाने वैसा ही दान करे; न कुढ़-कुढ़ के, और न दबाव से, क्योंकि परमेश्वर हर्ष से देनेवाले से प्रेम रखता है।”',
 			'finances.wisdom.verses.3' => '“बुद्धिमान के घर में उत्तम धन और तेल पाए जाते हैं, परन्तु मूर्ख उनको उड़ा डालता है।”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“चींटियाँ निर्बल जाति तो हैं, परन्तु धूपकाल में अपनी भोजनवस्तु बटोरती हैं…”',
 			'finances.wisdom.verses.5' => '“धोखे से कमाया धन जल्दी घटता है, परन्तु जो अपने परिश्रम से बटोरता, उसकी बढ़ती होती है।”',
 			'finances.wisdom.verses.6' => '“तुम में से कौन है कि गढ़ बनाना चाहता हो, और पहले बैठकर खर्च न जोड़े, कि पूरा करने की सामर्थ्य मेरे पास है कि नहीं?”',
@@ -8846,8 +8914,6 @@ extension on TranslationsHi {
 			'finances.categories.health' => 'स्वास्थ्य',
 			'finances.categories.education' => 'शिक्षा और बच्चे',
 			'finances.categories.family' => 'परिवार और सहायता',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'कपड़े',
 			'finances.categories.leisure' => 'घूमना और मनोरंजन',
 			'finances.categories.other' => 'अन्य',
@@ -9333,6 +9399,8 @@ extension on TranslationsHi {
 			'games.joinTitle' => 'लीडरबोर्ड में दिखना है?',
 			'games.joinText' => 'दूसरे सदस्य तुम्हारा यूज़रनेम, तुम्हारी फ़ोटो और तुम्हारे खेल के अंक देखेंगे। तुम कभी भी अपना मन बदल सकते हो।',
 			'games.joinYes' => 'हाँ, मैं शामिल हूँ',
+			_ => null,
+		} ?? switch (path) {
 			'games.joinNo' => 'नहीं, धन्यवाद',
 			'games.appear' => 'लीडरबोर्ड में दिखना',
 			'games.boardEmpty' => 'इस हफ़्ते अभी तक किसी ने नहीं खेला। तुम शुरुआत करो।',
@@ -9360,8 +9428,6 @@ extension on TranslationsHi {
 			'games.offlineRemove' => 'फ़ोन से हटाओ',
 			'games.offlineDone' => 'कोर्स रखा गया: अब बिना नेटवर्क खेल सकते हो।',
 			'games.offlineBanner' => 'ऑफ़लाइन: नेटवर्क लौटते ही तुम्हारे पाठ भेज दिए जाएँगे।',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightShort' => 'बोनस',
 			'games.offlineKeptShort' => 'रखा है',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पाठ', other: '${n} पाठ', ), 

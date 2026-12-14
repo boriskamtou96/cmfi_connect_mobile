@@ -2260,6 +2260,37 @@
         "review": "Repassa",
         "learn": "Aprèn de memòria"
       }
+    },
+    "find": {
+      "ideas": "Idees de cerca",
+      "tryWith": "Prova amb",
+      "resultsFor": "Resultats per a «{word}»",
+      "related": "Temes propers",
+      "images": "Imatges de versicles",
+      "imagesText": "Una paraula, imatges per compartir",
+      "imagesHint": "Una paraula: pau, amor…",
+      "imagesNone": "Cap imatge per a «{word}». Prova una altra paraula.",
+      "shareImage": "Comparteix la imatge",
+      "readVerse": "Llegeix el versicle",
+      "imageOf": "Imatge de {passage}",
+      "themes(map)": {
+        "peace": "pau",
+        "love": "amor",
+        "faith": "fe",
+        "hope": "esperança",
+        "forgiveness": "perdó",
+        "fear": "por",
+        "joy": "alegria",
+        "patience": "paciència",
+        "strength": "força",
+        "healing": "guarició",
+        "prayer": "pregària",
+        "grace": "gràcia",
+        "wisdom": "saviesa",
+        "gratitude": "gratitud",
+        "marriage": "matrimoni",
+        "family": "família"
+      }
     }
   },
   "profilePhoto": {

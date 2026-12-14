@@ -1426,6 +1426,7 @@ class _Translations$bible$ar extends Translations$bible$fr {
 	@override String get noteOpen => 'عرض الملاحظة';
 	@override late final _Translations$bible$studyHome$ar studyHome = _Translations$bible$studyHome$ar._(_root);
 	@override late final _Translations$bible$v2$ar v2 = _Translations$bible$v2$ar._(_root);
+	@override late final _Translations$bible$find$ar find = _Translations$bible$find$ar._(_root);
 }
 
 // Path: profilePhoto
@@ -4738,6 +4739,44 @@ class _Translations$bible$v2$ar extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ar compareSheet = _Translations$bible$v2$compareSheet$ar._(_root);
 	@override late final _Translations$bible$v2$tags$ar tags = _Translations$bible$v2$tags$ar._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ar aroundPage = _Translations$bible$v2$aroundPage$ar._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ar extends Translations$bible$find$fr {
+	_Translations$bible$find$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'أفكار للبحث';
+	@override String get tryWith => 'جرّب';
+	@override String resultsFor({required Object word}) => 'نتائج «${word}»';
+	@override String get related => 'مواضيع قريبة';
+	@override String get images => 'صور آيات';
+	@override String get imagesText => 'كلمة واحدة وصور للمشاركة';
+	@override String get imagesHint => 'كلمة واحدة: سلام، محبة…';
+	@override String imagesNone({required Object word}) => 'لا توجد صورة لـ «${word}». جرّب كلمة أخرى.';
+	@override String get shareImage => 'مشاركة الصورة';
+	@override String get readVerse => 'اقرأ الآية';
+	@override String imageOf({required Object passage}) => 'صورة ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'سلام',
+		'love': 'محبة',
+		'faith': 'إيمان',
+		'hope': 'رجاء',
+		'forgiveness': 'غفران',
+		'fear': 'خوف',
+		'joy': 'فرح',
+		'patience': 'صبر',
+		'strength': 'قوة',
+		'healing': 'شفاء',
+		'prayer': 'صلاة',
+		'grace': 'نعمة',
+		'wisdom': 'حكمة',
+		'gratitude': 'شكر',
+		'marriage': 'زواج',
+		'family': 'عائلة',
+	};
 }
 
 // Path: disciples.finances
@@ -8655,6 +8694,33 @@ extension on TranslationsAr {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'اعرض الشاهد', other: 'اعرض الشواهد (${n})', ), 
 			'bible.v2.aroundPage.review' => 'راجِع',
 			'bible.v2.aroundPage.learn' => 'احفظها عن ظهر قلب',
+			'bible.find.ideas' => 'أفكار للبحث',
+			'bible.find.tryWith' => 'جرّب',
+			'bible.find.resultsFor' => ({required Object word}) => 'نتائج «${word}»',
+			'bible.find.related' => 'مواضيع قريبة',
+			'bible.find.images' => 'صور آيات',
+			'bible.find.imagesText' => 'كلمة واحدة وصور للمشاركة',
+			'bible.find.imagesHint' => 'كلمة واحدة: سلام، محبة…',
+			'bible.find.imagesNone' => ({required Object word}) => 'لا توجد صورة لـ «${word}». جرّب كلمة أخرى.',
+			'bible.find.shareImage' => 'مشاركة الصورة',
+			'bible.find.readVerse' => 'اقرأ الآية',
+			'bible.find.imageOf' => ({required Object passage}) => 'صورة ${passage}',
+			'bible.find.themes.peace' => 'سلام',
+			'bible.find.themes.love' => 'محبة',
+			'bible.find.themes.faith' => 'إيمان',
+			'bible.find.themes.hope' => 'رجاء',
+			'bible.find.themes.forgiveness' => 'غفران',
+			'bible.find.themes.fear' => 'خوف',
+			'bible.find.themes.joy' => 'فرح',
+			'bible.find.themes.patience' => 'صبر',
+			'bible.find.themes.strength' => 'قوة',
+			'bible.find.themes.healing' => 'شفاء',
+			'bible.find.themes.prayer' => 'صلاة',
+			'bible.find.themes.grace' => 'نعمة',
+			'bible.find.themes.wisdom' => 'حكمة',
+			'bible.find.themes.gratitude' => 'شكر',
+			'bible.find.themes.marriage' => 'زواج',
+			'bible.find.themes.family' => 'عائلة',
 			'profilePhoto.title' => 'صورة الملف الشخصي',
 			'profilePhoto.add' => 'إضافة صورة للملف الشخصي',
 			'profilePhoto.change' => 'تغيير صورة الملف الشخصي',
@@ -8881,6 +8947,8 @@ extension on TranslationsAr {
 			'documents.admin.category' => 'الفئة',
 			'documents.admin.noCategory' => 'بلا',
 			'documents.admin.newCategory' => 'فئة جديدة',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'اسم الفئة',
 			'documents.admin.visibility' => 'النشر',
 			'documents.admin.published' => 'انشر الآن',
@@ -8908,8 +8976,6 @@ extension on TranslationsAr {
 			'biblePlan.scopes.oldTestament' => 'العهد القديم',
 			'biblePlan.scopes.psalmsProverbs' => 'المزامير والأمثال',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أصحاح', one: 'أصحاح واحد', two: 'أصحاحان', few: '${n} أصحاحات', many: '${n} أصحاحًا', other: '${n} أصحاح', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'العهد القديم',
 			'biblePlan.newTestament' => 'العهد الجديد',
 			'biblePlan.order' => 'الترتيب',
@@ -9395,6 +9461,8 @@ extension on TranslationsAr {
 			'finances.wisdom.verses.1' => '«أَكْرِمِ ٱلرَّبَّ مِنْ مَالِكَ وَمِنْ كُلِّ بَاكُورَاتِ غَلَّتِكَ…»',
 			'finances.wisdom.verses.2' => '«كُلُّ وَاحِدٍ كَمَا يَنْوِي بِقَلْبِهِ، لَيْسَ عَنْ حُزْنٍ أَوِ ٱضْطِرَارٍ. لِأَنَّ ٱلْمُعْطِيَ ٱلْمَسْرُورَ يُحِبُّهُ ٱللهُ.»',
 			'finances.wisdom.verses.3' => '«كَنْزٌ مُشْتَهًى وَزَيْتٌ فِي بَيْتِ ٱلْحَكِيمِ، أَمَّا ٱلرَّجُلُ ٱلْجَاهِلُ فَيُتْلِفُهُ.»',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '«ٱلنَّمْلُ طَائِفَةٌ غَيْرُ قَوِيَّةٍ، وَلَكِنَّهُ يُعِدُّ طَعَامَهُ فِي ٱلصَّيْفِ.»',
 			'finances.wisdom.verses.5' => '«غِنَى ٱلْبُطْلِ يَقِلُّ، وَٱلْجَامِعُ بِيَدِهِ يَزْدَادُ.»',
 			'finances.wisdom.verses.6' => '«وَمَنْ مِنْكُمْ وَهُوَ يُرِيدُ أَنْ يَبْنِيَ بُرْجًا لَا يَجْلِسُ أَوَّلًا وَيَحْسِبُ ٱلنَّفَقَةَ، هَلْ عِنْدَهُ مَا يَلْزَمُ لِكَمَالِهِ؟»',
@@ -9422,8 +9490,6 @@ extension on TranslationsAr {
 			'finances.categories.health' => 'الصحة',
 			'finances.categories.education' => 'التعليم والأولاد',
 			'finances.categories.family' => 'العائلة والمساعدة',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'الملابس',
 			'finances.categories.leisure' => 'النزهات والترفيه',
 			'finances.categories.other' => 'أخرى',
@@ -9909,6 +9975,8 @@ extension on TranslationsAr {
 			'games.lessonLocked' => 'درس مغلق',
 			'games.leaderboard' => 'الترتيب',
 			'games.week' => 'هذا الأسبوع',
+			_ => null,
+		} ?? switch (path) {
 			'games.ever' => 'منذ البداية',
 			'games.scopeAll' => 'الجميع',
 			'games.scopeCircle' => 'دائرتي',
@@ -9936,8 +10004,6 @@ extension on TranslationsAr {
 			'games.matchHint' => 'المس عنصرًا من جهة، ثم ما يناسبه من الجهة الأخرى.',
 			'games.offlineTitle' => 'العب دون اتصال',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'نزّل دروس هذا المسار', one: 'نزّل درس هذا المسار', two: 'نزّل درسَي هذا المسار', few: 'نزّل دروس هذا المسار الـ${n}', many: 'نزّل دروس هذا المسار الـ${n}', other: 'نزّل دروس هذا المسار الـ${n}', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineKept' => 'المسار محفوظ على هاتفك',
 			'games.offlineLoading' => 'جارٍ التنزيل…',
 			'games.offlineUpdate' => 'تحديث',

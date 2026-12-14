@@ -2259,6 +2259,37 @@
         "review": "Wiederholen",
         "learn": "Auswendig lernen"
       }
+    },
+    "find": {
+      "ideas": "Ideen für die Suche",
+      "tryWith": "Versuch es mit",
+      "resultsFor": "Ergebnisse für „{word}“",
+      "related": "Verwandte Themen",
+      "images": "Versbilder",
+      "imagesText": "Ein Wort, Bilder zum Teilen",
+      "imagesHint": "Ein Wort: Frieden, Liebe…",
+      "imagesNone": "Kein Bild für „{word}“. Versuch ein anderes Wort.",
+      "shareImage": "Bild teilen",
+      "readVerse": "Vers lesen",
+      "imageOf": "Bild zu {passage}",
+      "themes(map)": {
+        "peace": "Frieden",
+        "love": "Liebe",
+        "faith": "Glaube",
+        "hope": "Hoffnung",
+        "forgiveness": "Vergebung",
+        "fear": "Angst",
+        "joy": "Freude",
+        "patience": "Geduld",
+        "strength": "Stärke",
+        "healing": "Heilung",
+        "prayer": "Gebet",
+        "grace": "Gnade",
+        "wisdom": "Weisheit",
+        "gratitude": "Dankbarkeit",
+        "marriage": "Ehe",
+        "family": "Familie"
+      }
     }
   },
   "profilePhoto": {

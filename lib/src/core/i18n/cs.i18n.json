@@ -2322,6 +2322,37 @@
         "review": "Opakovat",
         "learn": "Naučit se zpaměti"
       }
+    },
+    "find": {
+      "ideas": "Nápady na hledání",
+      "tryWith": "Zkus",
+      "resultsFor": "Výsledky pro „{word}“",
+      "related": "Příbuzná témata",
+      "images": "Obrázky s verši",
+      "imagesText": "Jedno slovo, obrázky ke sdílení",
+      "imagesHint": "Jedno slovo: pokoj, láska…",
+      "imagesNone": "Žádný obrázek pro „{word}“. Zkus jiné slovo.",
+      "shareImage": "Sdílet obrázek",
+      "readVerse": "Číst verš",
+      "imageOf": "Obrázek: {passage}",
+      "themes(map)": {
+        "peace": "pokoj",
+        "love": "láska",
+        "faith": "víra",
+        "hope": "naděje",
+        "forgiveness": "odpuštění",
+        "fear": "strach",
+        "joy": "radost",
+        "patience": "trpělivost",
+        "strength": "síla",
+        "healing": "uzdravení",
+        "prayer": "modlitba",
+        "grace": "milost",
+        "wisdom": "moudrost",
+        "gratitude": "vděčnost",
+        "marriage": "manželství",
+        "family": "rodina"
+      }
     }
   },
   "profilePhoto": {

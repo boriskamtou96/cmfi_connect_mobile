@@ -2260,6 +2260,37 @@
         "review": "Rever",
         "learn": "Decorar"
       }
+    },
+    "find": {
+      "ideas": "Ideias de pesquisa",
+      "tryWith": "Experimenta",
+      "resultsFor": "Resultados para «{word}»",
+      "related": "Temas próximos",
+      "images": "Imagens de versículos",
+      "imagesText": "Uma palavra, imagens para partilhar",
+      "imagesHint": "Uma palavra: paz, amor…",
+      "imagesNone": "Nenhuma imagem para «{word}». Tenta outra palavra.",
+      "shareImage": "Partilhar a imagem",
+      "readVerse": "Ler o versículo",
+      "imageOf": "Imagem de {passage}",
+      "themes(map)": {
+        "peace": "paz",
+        "love": "amor",
+        "faith": "fé",
+        "hope": "esperança",
+        "forgiveness": "perdão",
+        "fear": "medo",
+        "joy": "alegria",
+        "patience": "paciência",
+        "strength": "força",
+        "healing": "cura",
+        "prayer": "oração",
+        "grace": "graça",
+        "wisdom": "sabedoria",
+        "gratitude": "gratidão",
+        "marriage": "casamento",
+        "family": "família"
+      }
     }
   },
   "profilePhoto": {

@@ -1336,6 +1336,7 @@ class _Translations$bible$sr extends Translations$bible$fr {
 	@override String get noteOpen => 'Прикажи белешку';
 	@override late final _Translations$bible$studyHome$sr studyHome = _Translations$bible$studyHome$sr._(_root);
 	@override late final _Translations$bible$v2$sr v2 = _Translations$bible$v2$sr._(_root);
+	@override late final _Translations$bible$find$sr find = _Translations$bible$find$sr._(_root);
 }
 
 // Path: profilePhoto
@@ -4419,6 +4420,44 @@ class _Translations$bible$v2$sr extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$sr compareSheet = _Translations$bible$v2$compareSheet$sr._(_root);
 	@override late final _Translations$bible$v2$tags$sr tags = _Translations$bible$v2$tags$sr._(_root);
 	@override late final _Translations$bible$v2$aroundPage$sr aroundPage = _Translations$bible$v2$aroundPage$sr._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$sr extends Translations$bible$find$fr {
+	_Translations$bible$find$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Идеје за претрагу';
+	@override String get tryWith => 'Пробај';
+	@override String resultsFor({required Object word}) => 'Резултати за „${word}“';
+	@override String get related => 'Сродне теме';
+	@override String get images => 'Слике са стиховима';
+	@override String get imagesText => 'Једна реч, слике за дељење';
+	@override String get imagesHint => 'Једна реч: мир, љубав…';
+	@override String imagesNone({required Object word}) => 'Нема слике за „${word}“. Пробај другу реч.';
+	@override String get shareImage => 'Подели слику';
+	@override String get readVerse => 'Читај стих';
+	@override String imageOf({required Object passage}) => 'Слика: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'мир',
+		'love': 'љубав',
+		'faith': 'вера',
+		'hope': 'нада',
+		'forgiveness': 'опроштај',
+		'fear': 'страх',
+		'joy': 'радост',
+		'patience': 'стрпљење',
+		'strength': 'снага',
+		'healing': 'исцељење',
+		'prayer': 'молитва',
+		'grace': 'благодат',
+		'wisdom': 'мудрост',
+		'gratitude': 'захвалност',
+		'marriage': 'брак',
+		'family': 'породица',
+	};
 }
 
 // Path: disciples.finances
@@ -8262,6 +8301,33 @@ extension on TranslationsSr {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Види ${n} упоредно место', few: 'Види сва ${n} упоредна места', other: 'Види свих ${n} упоредних места', ), 
 			'bible.v2.aroundPage.review' => 'Понови',
 			'bible.v2.aroundPage.learn' => 'Научи напамет',
+			'bible.find.ideas' => 'Идеје за претрагу',
+			'bible.find.tryWith' => 'Пробај',
+			'bible.find.resultsFor' => ({required Object word}) => 'Резултати за „${word}“',
+			'bible.find.related' => 'Сродне теме',
+			'bible.find.images' => 'Слике са стиховима',
+			'bible.find.imagesText' => 'Једна реч, слике за дељење',
+			'bible.find.imagesHint' => 'Једна реч: мир, љубав…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Нема слике за „${word}“. Пробај другу реч.',
+			'bible.find.shareImage' => 'Подели слику',
+			'bible.find.readVerse' => 'Читај стих',
+			'bible.find.imageOf' => ({required Object passage}) => 'Слика: ${passage}',
+			'bible.find.themes.peace' => 'мир',
+			'bible.find.themes.love' => 'љубав',
+			'bible.find.themes.faith' => 'вера',
+			'bible.find.themes.hope' => 'нада',
+			'bible.find.themes.forgiveness' => 'опроштај',
+			'bible.find.themes.fear' => 'страх',
+			'bible.find.themes.joy' => 'радост',
+			'bible.find.themes.patience' => 'стрпљење',
+			'bible.find.themes.strength' => 'снага',
+			'bible.find.themes.healing' => 'исцељење',
+			'bible.find.themes.prayer' => 'молитва',
+			'bible.find.themes.grace' => 'благодат',
+			'bible.find.themes.wisdom' => 'мудрост',
+			'bible.find.themes.gratitude' => 'захвалност',
+			'bible.find.themes.marriage' => 'брак',
+			'bible.find.themes.family' => 'породица',
 			'profilePhoto.title' => 'Профилна фотографија',
 			'profilePhoto.add' => 'Додај профилну фотографију',
 			'profilePhoto.change' => 'Промени профилну фотографију',
@@ -8488,6 +8554,8 @@ extension on TranslationsSr {
 			'documents.admin.category' => 'Категорија',
 			'documents.admin.noCategory' => 'Ниједна',
 			'documents.admin.newCategory' => 'Нова категорија',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Назив категорије',
 			'documents.admin.visibility' => 'Објављивање',
 			'documents.admin.published' => 'Објави сада',
@@ -8515,8 +8583,6 @@ extension on TranslationsSr {
 			'biblePlan.scopes.oldTestament' => 'Стари завет',
 			'biblePlan.scopes.psalmsProverbs' => 'Псалми и Приче',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} пог.', few: '${n} пог.', other: '${n} пог.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Стари завет',
 			'biblePlan.newTestament' => 'Нови завет',
 			'biblePlan.order' => 'Редослед',
@@ -9002,6 +9068,8 @@ extension on TranslationsSr {
 			'finances.wisdom.verses.1' => '„Поштуј Господа имањем својим и првинама од свега дохотка својега…“',
 			'finances.wisdom.verses.2' => '„Сваки по вољи срца, а не са жалошћу или од невоље; јер Бог љуби онога који драге воље даје.“',
 			'finances.wisdom.verses.3' => '„Благо је драго и уље у стану мудрога, а безуман човек прождире га.“',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '„Мрави, народ слаб, али лети припремају себи храну…“',
 			'finances.wisdom.verses.5' => '„Имање стечено таштином умањује се, а ко сабира руком, умножава га.“',
 			'finances.wisdom.verses.6' => '„Јер који од вас кад хоће кулу да зида не седне најпре и не прорачуна трошак, хоће ли имати чим да сврши?“',
@@ -9029,8 +9097,6 @@ extension on TranslationsSr {
 			'finances.categories.health' => 'Здравље',
 			'finances.categories.education' => 'Образовање и деца',
 			'finances.categories.family' => 'Породица и подршка',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Одећа',
 			'finances.categories.leisure' => 'Изласци и разонода',
 			'finances.categories.other' => 'Остало',
@@ -9516,6 +9582,8 @@ extension on TranslationsSr {
 			'games.streakLabel' => 'Низ у игри',
 			'games.sending' => 'Слање твоје лекције…',
 			'games.sendFailed' => 'Твоја лекција није могла да се пошаље. Није изгубљена: покушај поново када се веза врати.',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendRetry' => 'Покушај поново',
 			'games.lessonDone' => 'Лекција завршена',
 			'games.lessonLocked' => 'Лекција закључана',
@@ -9543,8 +9611,6 @@ extension on TranslationsSr {
 			'games.readIn' => ({required Object place}) => 'Читај у: „${place}“',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Звездице: ${stars} од ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} заредом!', few: '${n} заредом!', other: '${n} заредом!', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.letters' => 'АБВГ',
 			'games.orderHint' => 'Додирни ставке правилним редом. Додирни место да га испразниш.',
 			'games.matchHint' => 'Додирни ставку лево, па ону која јој одговара десно.',

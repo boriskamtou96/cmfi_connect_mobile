@@ -1305,6 +1305,7 @@ class _Translations$bible$hu extends Translations$bible$fr {
 	@override String get noteOpen => 'Jegyzet megjelenítése';
 	@override late final _Translations$bible$studyHome$hu studyHome = _Translations$bible$studyHome$hu._(_root);
 	@override late final _Translations$bible$v2$hu v2 = _Translations$bible$v2$hu._(_root);
+	@override late final _Translations$bible$find$hu find = _Translations$bible$find$hu._(_root);
 }
 
 // Path: profilePhoto
@@ -4279,6 +4280,44 @@ class _Translations$bible$v2$hu extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$hu compareSheet = _Translations$bible$v2$compareSheet$hu._(_root);
 	@override late final _Translations$bible$v2$tags$hu tags = _Translations$bible$v2$tags$hu._(_root);
 	@override late final _Translations$bible$v2$aroundPage$hu aroundPage = _Translations$bible$v2$aroundPage$hu._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$hu extends Translations$bible$find$fr {
+	_Translations$bible$find$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Keresési ötletek';
+	@override String get tryWith => 'Próbáld ezzel';
+	@override String resultsFor({required Object word}) => 'Találatok erre: „${word}”';
+	@override String get related => 'Rokon témák';
+	@override String get images => 'Igevers-képek';
+	@override String get imagesText => 'Egy szó, megosztható képek';
+	@override String get imagesHint => 'Egy szó: béke, szeretet…';
+	@override String imagesNone({required Object word}) => 'Nincs kép erre: „${word}”. Próbálj másik szót.';
+	@override String get shareImage => 'Kép megosztása';
+	@override String get readVerse => 'Az igevers olvasása';
+	@override String imageOf({required Object passage}) => 'Kép: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'béke',
+		'love': 'szeretet',
+		'faith': 'hit',
+		'hope': 'remény',
+		'forgiveness': 'megbocsátás',
+		'fear': 'félelem',
+		'joy': 'öröm',
+		'patience': 'türelem',
+		'strength': 'erő',
+		'healing': 'gyógyulás',
+		'prayer': 'ima',
+		'grace': 'kegyelem',
+		'wisdom': 'bölcsesség',
+		'gratitude': 'hála',
+		'marriage': 'házasság',
+		'family': 'család',
+	};
 }
 
 // Path: disciples.finances
@@ -8095,6 +8134,33 @@ extension on TranslationsHu {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} hivatkozás megtekintése', other: 'Mind a(z) ${n} hivatkozás megtekintése', ), 
 			'bible.v2.aroundPage.review' => 'Átismétlés',
 			'bible.v2.aroundPage.learn' => 'Kívülről tanulás',
+			'bible.find.ideas' => 'Keresési ötletek',
+			'bible.find.tryWith' => 'Próbáld ezzel',
+			'bible.find.resultsFor' => ({required Object word}) => 'Találatok erre: „${word}”',
+			'bible.find.related' => 'Rokon témák',
+			'bible.find.images' => 'Igevers-képek',
+			'bible.find.imagesText' => 'Egy szó, megosztható képek',
+			'bible.find.imagesHint' => 'Egy szó: béke, szeretet…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Nincs kép erre: „${word}”. Próbálj másik szót.',
+			'bible.find.shareImage' => 'Kép megosztása',
+			'bible.find.readVerse' => 'Az igevers olvasása',
+			'bible.find.imageOf' => ({required Object passage}) => 'Kép: ${passage}',
+			'bible.find.themes.peace' => 'béke',
+			'bible.find.themes.love' => 'szeretet',
+			'bible.find.themes.faith' => 'hit',
+			'bible.find.themes.hope' => 'remény',
+			'bible.find.themes.forgiveness' => 'megbocsátás',
+			'bible.find.themes.fear' => 'félelem',
+			'bible.find.themes.joy' => 'öröm',
+			'bible.find.themes.patience' => 'türelem',
+			'bible.find.themes.strength' => 'erő',
+			'bible.find.themes.healing' => 'gyógyulás',
+			'bible.find.themes.prayer' => 'ima',
+			'bible.find.themes.grace' => 'kegyelem',
+			'bible.find.themes.wisdom' => 'bölcsesség',
+			'bible.find.themes.gratitude' => 'hála',
+			'bible.find.themes.marriage' => 'házasság',
+			'bible.find.themes.family' => 'család',
 			'profilePhoto.title' => 'Profilkép',
 			'profilePhoto.add' => 'Profilkép hozzáadása',
 			'profilePhoto.change' => 'Profilkép cseréje',
@@ -8321,6 +8387,8 @@ extension on TranslationsHu {
 			'documents.admin.category' => 'Kategória',
 			'documents.admin.noCategory' => 'Nincs',
 			'documents.admin.newCategory' => 'Új kategória',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'A kategória neve',
 			'documents.admin.visibility' => 'Közzététel',
 			'documents.admin.published' => 'Közzététel most',
@@ -8348,8 +8416,6 @@ extension on TranslationsHu {
 			'biblePlan.scopes.oldTestament' => 'Az Ószövetség',
 			'biblePlan.scopes.psalmsProverbs' => 'Zsoltárok és Példabeszédek',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} fej.', other: '${n} fej.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Ószövetség',
 			'biblePlan.newTestament' => 'Újszövetség',
 			'biblePlan.order' => 'Sorrend',
@@ -8835,6 +8901,8 @@ extension on TranslationsHu {
 			'finances.wisdom.verses.1' => '„Tiszteld az Urat a te vagyonodból, és minden jövedelmed zsengéjéből…”',
 			'finances.wisdom.verses.2' => '„Kiki amint eltökélte szívében, nem kedvetlenül, vagy kényszerítésből; mert a jókedvű adakozót szereti az Isten.”',
 			'finances.wisdom.verses.3' => '„Kívánatos kincs és olaj van a bölcsnek lakásában; a bolond ember pedig elnyeli azt.”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '„A hangyák nem erős nép, mégis nyárban gyűjtik meg az ő eledelöket…”',
 			'finances.wisdom.verses.5' => '„Az álnoksággal szerzett vagyon megfogy; aki pedig kézzel gyűjt, öregbíti azt.”',
 			'finances.wisdom.verses.6' => '„Mert ki az közületek, aki tornyot akarván építeni, előbb le nem ül és ki nem számítja a költséget, ha van-é mivel elvégeznie?”',
@@ -8862,8 +8930,6 @@ extension on TranslationsHu {
 			'finances.categories.health' => 'Egészség',
 			'finances.categories.education' => 'Oktatás és gyerekek',
 			'finances.categories.family' => 'Család és támogatás',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Ruházat',
 			'finances.categories.leisure' => 'Kikapcsolódás és szabadidő',
 			'finances.categories.other' => 'Egyéb',
@@ -9349,6 +9415,8 @@ extension on TranslationsHu {
 			'games.pointsLabel' => ({required Object n}) => '${n} pont',
 			'games.streakLabel' => 'Játéksorozat',
 			'games.sending' => 'A lecke küldése…',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendFailed' => 'A leckét nem sikerült elküldeni. Nem veszett el: próbáld újra, ha visszatér a kapcsolat.',
 			'games.sendRetry' => 'Újra',
 			'games.lessonDone' => 'Lecke kész',
@@ -9376,8 +9444,6 @@ extension on TranslationsHu {
 			'games.sendLater' => 'Kiléphetsz: magától elküldődik, amint visszatér a kapcsolat.',
 			'games.readIn' => ({required Object place}) => 'Olvasás itt: „${place}”',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Csillagok: ${stars} / ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} egymás után!', other: '${n} egymás után!', ), 
 			'games.letters' => 'ABCD',
 			'games.orderHint' => 'Koppints az elemekre a helyes sorrendben. Koppints egy helyre a kiürítéséhez.',

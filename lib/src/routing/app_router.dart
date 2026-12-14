@@ -26,6 +26,7 @@ import '../features/bible/presentation/concordance_screen.dart';
 import '../features/bible/presentation/memory_review_screen.dart';
 import '../features/bible/presentation/memory_screen.dart';
 import '../features/bible/presentation/note_editor_screen.dart';
+import '../features/bible/presentation/verse_images_screen.dart';
 import '../features/disciples/presentation/disciple_reports_screen.dart';
 import '../features/disciples/presentation/disciples_screen.dart';
 import '../features/disciples/presentation/received_reports_screen.dart';
@@ -218,6 +219,11 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/bible/search',
       page: BibleSearchRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/bible/images',
+      page: VerseImagesRoute.page,
       guards: [authGuard],
     ),
     // the chapter heard with Trésorsonore, full screen: it slides up

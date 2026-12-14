@@ -1336,6 +1336,7 @@ class _Translations$bible$ro extends Translations$bible$fr {
 	@override String get noteOpen => 'Arată nota';
 	@override late final _Translations$bible$studyHome$ro studyHome = _Translations$bible$studyHome$ro._(_root);
 	@override late final _Translations$bible$v2$ro v2 = _Translations$bible$v2$ro._(_root);
+	@override late final _Translations$bible$find$ro find = _Translations$bible$find$ro._(_root);
 }
 
 // Path: profilePhoto
@@ -4419,6 +4420,44 @@ class _Translations$bible$v2$ro extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ro compareSheet = _Translations$bible$v2$compareSheet$ro._(_root);
 	@override late final _Translations$bible$v2$tags$ro tags = _Translations$bible$v2$tags$ro._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ro aroundPage = _Translations$bible$v2$aroundPage$ro._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ro extends Translations$bible$find$fr {
+	_Translations$bible$find$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Idei de căutare';
+	@override String get tryWith => 'Încearcă';
+	@override String resultsFor({required Object word}) => 'Rezultate pentru „${word}”';
+	@override String get related => 'Teme apropiate';
+	@override String get images => 'Imagini cu versete';
+	@override String get imagesText => 'Un cuvânt, imagini de distribuit';
+	@override String get imagesHint => 'Un cuvânt: pace, iubire…';
+	@override String imagesNone({required Object word}) => 'Nicio imagine pentru „${word}”. Încearcă alt cuvânt.';
+	@override String get shareImage => 'Distribuie imaginea';
+	@override String get readVerse => 'Citește versetul';
+	@override String imageOf({required Object passage}) => 'Imagine din ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'pace',
+		'love': 'iubire',
+		'faith': 'credință',
+		'hope': 'speranță',
+		'forgiveness': 'iertare',
+		'fear': 'frică',
+		'joy': 'bucurie',
+		'patience': 'răbdare',
+		'strength': 'putere',
+		'healing': 'vindecare',
+		'prayer': 'rugăciune',
+		'grace': 'har',
+		'wisdom': 'înțelepciune',
+		'gratitude': 'recunoștință',
+		'marriage': 'căsătorie',
+		'family': 'familie',
+	};
 }
 
 // Path: disciples.finances
@@ -8263,6 +8302,33 @@ extension on TranslationsRo {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Vezi o referință', few: 'Vezi toate cele ${n} referințe', other: 'Vezi toate cele ${n} de referințe', ), 
 			'bible.v2.aroundPage.review' => 'Recapitulează',
 			'bible.v2.aroundPage.learn' => 'Învață pe de rost',
+			'bible.find.ideas' => 'Idei de căutare',
+			'bible.find.tryWith' => 'Încearcă',
+			'bible.find.resultsFor' => ({required Object word}) => 'Rezultate pentru „${word}”',
+			'bible.find.related' => 'Teme apropiate',
+			'bible.find.images' => 'Imagini cu versete',
+			'bible.find.imagesText' => 'Un cuvânt, imagini de distribuit',
+			'bible.find.imagesHint' => 'Un cuvânt: pace, iubire…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Nicio imagine pentru „${word}”. Încearcă alt cuvânt.',
+			'bible.find.shareImage' => 'Distribuie imaginea',
+			'bible.find.readVerse' => 'Citește versetul',
+			'bible.find.imageOf' => ({required Object passage}) => 'Imagine din ${passage}',
+			'bible.find.themes.peace' => 'pace',
+			'bible.find.themes.love' => 'iubire',
+			'bible.find.themes.faith' => 'credință',
+			'bible.find.themes.hope' => 'speranță',
+			'bible.find.themes.forgiveness' => 'iertare',
+			'bible.find.themes.fear' => 'frică',
+			'bible.find.themes.joy' => 'bucurie',
+			'bible.find.themes.patience' => 'răbdare',
+			'bible.find.themes.strength' => 'putere',
+			'bible.find.themes.healing' => 'vindecare',
+			'bible.find.themes.prayer' => 'rugăciune',
+			'bible.find.themes.grace' => 'har',
+			'bible.find.themes.wisdom' => 'înțelepciune',
+			'bible.find.themes.gratitude' => 'recunoștință',
+			'bible.find.themes.marriage' => 'căsătorie',
+			'bible.find.themes.family' => 'familie',
 			'profilePhoto.title' => 'Fotografie de profil',
 			'profilePhoto.add' => 'Adaugă o fotografie de profil',
 			'profilePhoto.change' => 'Schimbă fotografia de profil',
@@ -8489,6 +8555,8 @@ extension on TranslationsRo {
 			'documents.admin.category' => 'Categorie',
 			'documents.admin.noCategory' => 'Niciuna',
 			'documents.admin.newCategory' => 'Categorie nouă',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Numele categoriei',
 			'documents.admin.visibility' => 'Publicare',
 			'documents.admin.published' => 'Publică acum',
@@ -8516,8 +8584,6 @@ extension on TranslationsRo {
 			'biblePlan.scopes.oldTestament' => 'Vechiul Testament',
 			'biblePlan.scopes.psalmsProverbs' => 'Psalmii și Proverbele',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} cap.', few: '${n} cap.', other: '${n} cap.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Vechiul Testament',
 			'biblePlan.newTestament' => 'Noul Testament',
 			'biblePlan.order' => 'Ordine',
@@ -9003,6 +9069,8 @@ extension on TranslationsRo {
 			'finances.wisdom.verses.1' => '„Cinstește pe Domnul cu averile tale și cu cele dintâi roade din tot venitul tău…”',
 			'finances.wisdom.verses.2' => '„Fiecare să dea după cum a hotărât în inima lui: nu cu părere de rău sau de silă, căci pe cine dă cu bucurie îl iubește Dumnezeu.”',
 			'finances.wisdom.verses.3' => '„Comori de preț și untdelemn sunt în locuința celui înțelept, dar omul nechibzuit le risipește.”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '„Furnicile, un popor fără putere, dar își pregătesc hrana vara…”',
 			'finances.wisdom.verses.5' => '„Bogăția câștigată fără muncă se împuținează, dar ce se strânge treptat se mărește.”',
 			'finances.wisdom.verses.6' => '„Căci cine dintre voi, dacă vrea să zidească un turn, nu stă mai întâi să-și facă socoteala cheltuielilor, ca să vadă dacă are cu ce să-l isprăvească?”',
@@ -9030,8 +9098,6 @@ extension on TranslationsRo {
 			'finances.categories.health' => 'Sănătate',
 			'finances.categories.education' => 'Educație și copii',
 			'finances.categories.family' => 'Familie și sprijin',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Îmbrăcăminte',
 			'finances.categories.leisure' => 'Ieșiri și timp liber',
 			'finances.categories.other' => 'Altele',
@@ -9517,6 +9583,8 @@ extension on TranslationsRo {
 			'games.pointsLabel' => ({required Object n}) => '${n} puncte',
 			'games.streakLabel' => 'Seria de joc',
 			'games.sending' => 'Se trimite lecția ta…',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendFailed' => 'Lecția ta nu a putut fi trimisă. Nu este pierdută: încearcă din nou când revine conexiunea.',
 			'games.sendRetry' => 'Încearcă din nou',
 			'games.lessonDone' => 'Lecție terminată',
@@ -9544,8 +9612,6 @@ extension on TranslationsRo {
 			'games.sendLater' => 'Poți pleca: se va trimite singură de îndată ce revine conexiunea.',
 			'games.readIn' => ({required Object place}) => 'Citește în „${place}”',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Stele: ${stars} din ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} la rând!', few: '${n} la rând!', other: '${n} la rând!', ), 
 			'games.letters' => 'ABCD',
 			'games.orderHint' => 'Atinge elementele în ordinea corectă. Atinge un loc ca să-l golești.',

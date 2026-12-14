@@ -1305,6 +1305,7 @@ class _Translations$bible$fi extends Translations$bible$fr {
 	@override String get noteOpen => 'Näytä muistiinpano';
 	@override late final _Translations$bible$studyHome$fi studyHome = _Translations$bible$studyHome$fi._(_root);
 	@override late final _Translations$bible$v2$fi v2 = _Translations$bible$v2$fi._(_root);
+	@override late final _Translations$bible$find$fi find = _Translations$bible$find$fi._(_root);
 }
 
 // Path: profilePhoto
@@ -4279,6 +4280,44 @@ class _Translations$bible$v2$fi extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$fi compareSheet = _Translations$bible$v2$compareSheet$fi._(_root);
 	@override late final _Translations$bible$v2$tags$fi tags = _Translations$bible$v2$tags$fi._(_root);
 	@override late final _Translations$bible$v2$aroundPage$fi aroundPage = _Translations$bible$v2$aroundPage$fi._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$fi extends Translations$bible$find$fr {
+	_Translations$bible$find$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Hakuideoita';
+	@override String get tryWith => 'Kokeile';
+	@override String resultsFor({required Object word}) => 'Tulokset haulle ”${word}”';
+	@override String get related => 'Läheisiä teemoja';
+	@override String get images => 'Jaekuvat';
+	@override String get imagesText => 'Yksi sana, kuvia jaettavaksi';
+	@override String get imagesHint => 'Yksi sana: rauha, rakkaus…';
+	@override String imagesNone({required Object word}) => 'Ei kuvaa haulle ”${word}”. Kokeile toista sanaa.';
+	@override String get shareImage => 'Jaa kuva';
+	@override String get readVerse => 'Lue jae';
+	@override String imageOf({required Object passage}) => 'Kuva: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'rauha',
+		'love': 'rakkaus',
+		'faith': 'usko',
+		'hope': 'toivo',
+		'forgiveness': 'anteeksianto',
+		'fear': 'pelko',
+		'joy': 'ilo',
+		'patience': 'kärsivällisyys',
+		'strength': 'voima',
+		'healing': 'paraneminen',
+		'prayer': 'rukous',
+		'grace': 'armo',
+		'wisdom': 'viisaus',
+		'gratitude': 'kiitollisuus',
+		'marriage': 'avioliitto',
+		'family': 'perhe',
+	};
 }
 
 // Path: disciples.finances
@@ -8093,6 +8132,33 @@ extension on TranslationsFi {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'Näytä ${n} viittaus', other: 'Näytä kaikki ${n} viittausta', ), 
 			'bible.v2.aroundPage.review' => 'Kertaa',
 			'bible.v2.aroundPage.learn' => 'Opettele ulkoa',
+			'bible.find.ideas' => 'Hakuideoita',
+			'bible.find.tryWith' => 'Kokeile',
+			'bible.find.resultsFor' => ({required Object word}) => 'Tulokset haulle ”${word}”',
+			'bible.find.related' => 'Läheisiä teemoja',
+			'bible.find.images' => 'Jaekuvat',
+			'bible.find.imagesText' => 'Yksi sana, kuvia jaettavaksi',
+			'bible.find.imagesHint' => 'Yksi sana: rauha, rakkaus…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Ei kuvaa haulle ”${word}”. Kokeile toista sanaa.',
+			'bible.find.shareImage' => 'Jaa kuva',
+			'bible.find.readVerse' => 'Lue jae',
+			'bible.find.imageOf' => ({required Object passage}) => 'Kuva: ${passage}',
+			'bible.find.themes.peace' => 'rauha',
+			'bible.find.themes.love' => 'rakkaus',
+			'bible.find.themes.faith' => 'usko',
+			'bible.find.themes.hope' => 'toivo',
+			'bible.find.themes.forgiveness' => 'anteeksianto',
+			'bible.find.themes.fear' => 'pelko',
+			'bible.find.themes.joy' => 'ilo',
+			'bible.find.themes.patience' => 'kärsivällisyys',
+			'bible.find.themes.strength' => 'voima',
+			'bible.find.themes.healing' => 'paraneminen',
+			'bible.find.themes.prayer' => 'rukous',
+			'bible.find.themes.grace' => 'armo',
+			'bible.find.themes.wisdom' => 'viisaus',
+			'bible.find.themes.gratitude' => 'kiitollisuus',
+			'bible.find.themes.marriage' => 'avioliitto',
+			'bible.find.themes.family' => 'perhe',
 			'profilePhoto.title' => 'Profiilikuva',
 			'profilePhoto.add' => 'Lisää profiilikuva',
 			'profilePhoto.change' => 'Vaihda profiilikuva',
@@ -8319,6 +8385,8 @@ extension on TranslationsFi {
 			'documents.admin.category' => 'Luokka',
 			'documents.admin.noCategory' => 'Ei mitään',
 			'documents.admin.newCategory' => 'Uusi luokka',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Luokan nimi',
 			'documents.admin.visibility' => 'Julkaisu',
 			'documents.admin.published' => 'Julkaise nyt',
@@ -8346,8 +8414,6 @@ extension on TranslationsFi {
 			'biblePlan.scopes.oldTestament' => 'Vanha testamentti',
 			'biblePlan.scopes.psalmsProverbs' => 'Psalmit ja Sananlaskut',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Vanha testamentti',
 			'biblePlan.newTestament' => 'Uusi testamentti',
 			'biblePlan.order' => 'Järjestys',
@@ -8833,6 +8899,8 @@ extension on TranslationsFi {
 			'finances.wisdom.verses.1' => '”Kunnioita Herraa varallisuudellasi ja kaiken satosi uutiseloilla…”',
 			'finances.wisdom.verses.2' => '”Antakoon kukin sydämensä vakaumuksen mukaan, ei surkeillen eikä pakosta, sillä iloista antajaa Jumala rakastaa.”',
 			'finances.wisdom.verses.3' => '”Kallisarvoinen aarre ja öljy on viisaan asunnossa, mutta tyhmä ihminen hävittää ne.”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '”Muurahaiset, väki voimaton, mutta kesällä ne hankkivat ruokansa…”',
 			'finances.wisdom.verses.5' => '”Tyhjästä saatu rikkaus vähenee, mutta vähitellen koottu karttuu.”',
 			'finances.wisdom.verses.6' => '”Sillä jos joku teistä tahtoo rakentaa tornin, eikö hän ensin istu laskemaan kustannuksia, nähdäkseen, onko hänellä millä sen valmiiksi saattaa?”',
@@ -8860,8 +8928,6 @@ extension on TranslationsFi {
 			'finances.categories.health' => 'Terveys',
 			'finances.categories.education' => 'Koulutus ja lapset',
 			'finances.categories.family' => 'Perhe ja tuki',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Vaatteet',
 			'finances.categories.leisure' => 'Vapaa-aika ja harrastukset',
 			'finances.categories.other' => 'Muut',
@@ -9347,6 +9413,8 @@ extension on TranslationsFi {
 			'games.sending' => 'Lähetetään oppituntiasi…',
 			'games.sendFailed' => 'Oppituntiasi ei voitu lähettää. Se ei ole kadonnut: yritä uudelleen, kun yhteys on palannut.',
 			'games.sendRetry' => 'Yritä uudelleen',
+			_ => null,
+		} ?? switch (path) {
 			'games.lessonDone' => 'Oppitunti suoritettu',
 			'games.lessonLocked' => 'Oppitunti lukittu',
 			'games.leaderboard' => 'Tulostaulu',
@@ -9374,8 +9442,6 @@ extension on TranslationsFi {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Tähdet: ${stars}/${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} peräkkäin!', other: '${n} peräkkäin!', ), 
 			'games.letters' => 'ABCD',
-			_ => null,
-		} ?? switch (path) {
 			'games.orderHint' => 'Napauta kohdat oikeaan järjestykseen. Napauta paikkaa tyhjentääksesi sen.',
 			'games.matchHint' => 'Napauta kohtaa vasemmalta ja sitten siihen sopivaa oikealta.',
 			'games.offlineTitle' => 'Pelaa offline-tilassa',

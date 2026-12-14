@@ -1305,6 +1305,7 @@ class _Translations$bible$nl extends Translations$bible$fr {
 	@override String get noteOpen => 'De notitie tonen';
 	@override late final _Translations$bible$studyHome$nl studyHome = _Translations$bible$studyHome$nl._(_root);
 	@override late final _Translations$bible$v2$nl v2 = _Translations$bible$v2$nl._(_root);
+	@override late final _Translations$bible$find$nl find = _Translations$bible$find$nl._(_root);
 }
 
 // Path: profilePhoto
@@ -4279,6 +4280,44 @@ class _Translations$bible$v2$nl extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$nl compareSheet = _Translations$bible$v2$compareSheet$nl._(_root);
 	@override late final _Translations$bible$v2$tags$nl tags = _Translations$bible$v2$tags$nl._(_root);
 	@override late final _Translations$bible$v2$aroundPage$nl aroundPage = _Translations$bible$v2$aroundPage$nl._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$nl extends Translations$bible$find$fr {
+	_Translations$bible$find$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Zoekideeën';
+	@override String get tryWith => 'Probeer';
+	@override String resultsFor({required Object word}) => 'Resultaten voor ‘${word}’';
+	@override String get related => 'Verwante thema\'s';
+	@override String get images => 'Versafbeeldingen';
+	@override String get imagesText => 'Eén woord, afbeeldingen om te delen';
+	@override String get imagesHint => 'Eén woord: vrede, liefde…';
+	@override String imagesNone({required Object word}) => 'Geen afbeelding voor ‘${word}’. Probeer een ander woord.';
+	@override String get shareImage => 'Afbeelding delen';
+	@override String get readVerse => 'Vers lezen';
+	@override String imageOf({required Object passage}) => 'Afbeelding van ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'vrede',
+		'love': 'liefde',
+		'faith': 'geloof',
+		'hope': 'hoop',
+		'forgiveness': 'vergeving',
+		'fear': 'angst',
+		'joy': 'vreugde',
+		'patience': 'geduld',
+		'strength': 'kracht',
+		'healing': 'genezing',
+		'prayer': 'gebed',
+		'grace': 'genade',
+		'wisdom': 'wijsheid',
+		'gratitude': 'dankbaarheid',
+		'marriage': 'huwelijk',
+		'family': 'familie',
+	};
 }
 
 // Path: disciples.finances
@@ -8095,6 +8134,33 @@ extension on TranslationsNl {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} verwijzing bekijken', other: 'Alle ${n} verwijzingen bekijken', ), 
 			'bible.v2.aroundPage.review' => 'Herhalen',
 			'bible.v2.aroundPage.learn' => 'Uit het hoofd leren',
+			'bible.find.ideas' => 'Zoekideeën',
+			'bible.find.tryWith' => 'Probeer',
+			'bible.find.resultsFor' => ({required Object word}) => 'Resultaten voor ‘${word}’',
+			'bible.find.related' => 'Verwante thema\'s',
+			'bible.find.images' => 'Versafbeeldingen',
+			'bible.find.imagesText' => 'Eén woord, afbeeldingen om te delen',
+			'bible.find.imagesHint' => 'Eén woord: vrede, liefde…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Geen afbeelding voor ‘${word}’. Probeer een ander woord.',
+			'bible.find.shareImage' => 'Afbeelding delen',
+			'bible.find.readVerse' => 'Vers lezen',
+			'bible.find.imageOf' => ({required Object passage}) => 'Afbeelding van ${passage}',
+			'bible.find.themes.peace' => 'vrede',
+			'bible.find.themes.love' => 'liefde',
+			'bible.find.themes.faith' => 'geloof',
+			'bible.find.themes.hope' => 'hoop',
+			'bible.find.themes.forgiveness' => 'vergeving',
+			'bible.find.themes.fear' => 'angst',
+			'bible.find.themes.joy' => 'vreugde',
+			'bible.find.themes.patience' => 'geduld',
+			'bible.find.themes.strength' => 'kracht',
+			'bible.find.themes.healing' => 'genezing',
+			'bible.find.themes.prayer' => 'gebed',
+			'bible.find.themes.grace' => 'genade',
+			'bible.find.themes.wisdom' => 'wijsheid',
+			'bible.find.themes.gratitude' => 'dankbaarheid',
+			'bible.find.themes.marriage' => 'huwelijk',
+			'bible.find.themes.family' => 'familie',
 			'profilePhoto.title' => 'Profielfoto',
 			'profilePhoto.add' => 'Een profielfoto toevoegen',
 			'profilePhoto.change' => 'De profielfoto wijzigen',
@@ -8321,6 +8387,8 @@ extension on TranslationsNl {
 			'documents.admin.category' => 'Categorie',
 			'documents.admin.noCategory' => 'Geen',
 			'documents.admin.newCategory' => 'Nieuwe categorie',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Naam van de categorie',
 			'documents.admin.visibility' => 'Publicatie',
 			'documents.admin.published' => 'Nu publiceren',
@@ -8348,8 +8416,6 @@ extension on TranslationsNl {
 			'biblePlan.scopes.oldTestament' => 'Het Oude Testament',
 			'biblePlan.scopes.psalmsProverbs' => 'Psalmen en Spreuken',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} hfst.', other: '${n} hfst.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Oude Testament',
 			'biblePlan.newTestament' => 'Nieuwe Testament',
 			'biblePlan.order' => 'Volgorde',
@@ -8835,6 +8901,8 @@ extension on TranslationsNl {
 			'finances.wisdom.verses.1' => '“Vereer den HEERE van uw goed, en van de eerstelingen al uws inkomens…”',
 			'finances.wisdom.verses.2' => '“Een iegelijk doe, gelijk hij in zijn hart voorneemt; niet uit droefheid, of uit nooddwang; want God heeft een blijmoedigen gever lief.”',
 			'finances.wisdom.verses.3' => '“Een gewenste schat en olie is in des wijzen woning; maar een zot mens verslindt dat.”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“De mieren zijn een volk niet sterk, nochtans bereiden zij in den zomer haar spijs…”',
 			'finances.wisdom.verses.5' => '“Goed, uit ijdelheid gekregen, zal verminderd worden; maar die met de hand vergadert, zal het vermeerderen.”',
 			'finances.wisdom.verses.6' => '“Want wie van u, willende een toren bouwen, zit niet eerst neder, en overrekent de kosten, of hij hebbe hetgeen tot volmaking nodig is?”',
@@ -8862,8 +8930,6 @@ extension on TranslationsNl {
 			'finances.categories.health' => 'Gezondheid',
 			'finances.categories.education' => 'Onderwijs en kinderen',
 			'finances.categories.family' => 'Familie en steun',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Kleding',
 			'finances.categories.leisure' => 'Uitjes en vrije tijd',
 			'finances.categories.other' => 'Overig',
@@ -9349,6 +9415,8 @@ extension on TranslationsNl {
 			'games.pointsLabel' => ({required Object n}) => '${n} punten',
 			'games.streakLabel' => 'Spelreeks',
 			'games.sending' => 'Je les wordt verzonden…',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendFailed' => 'Je les kon niet worden verzonden. Ze is niet verloren: probeer het opnieuw zodra de verbinding terug is.',
 			'games.sendRetry' => 'Opnieuw proberen',
 			'games.lessonDone' => 'Les gedaan',
@@ -9376,8 +9444,6 @@ extension on TranslationsNl {
 			'games.sendLater' => 'Je kunt weggaan: ze wordt vanzelf verzonden zodra de verbinding terug is.',
 			'games.readIn' => ({required Object place}) => 'Lezen in “${place}”',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Sterren: ${stars} van ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} op rij!', other: '${n} op rij!', ), 
 			'games.letters' => 'ABCD',
 			'games.orderHint' => 'Tik de items in de juiste volgorde aan. Tik op een plek om hem leeg te maken.',

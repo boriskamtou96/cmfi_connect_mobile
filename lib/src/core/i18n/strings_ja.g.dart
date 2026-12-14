@@ -1274,6 +1274,7 @@ class _Translations$bible$ja extends Translations$bible$fr {
 	@override String get noteOpen => 'メモを表示';
 	@override late final _Translations$bible$studyHome$ja studyHome = _Translations$bible$studyHome$ja._(_root);
 	@override late final _Translations$bible$v2$ja v2 = _Translations$bible$v2$ja._(_root);
+	@override late final _Translations$bible$find$ja find = _Translations$bible$find$ja._(_root);
 }
 
 // Path: profilePhoto
@@ -4139,6 +4140,44 @@ class _Translations$bible$v2$ja extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ja compareSheet = _Translations$bible$v2$compareSheet$ja._(_root);
 	@override late final _Translations$bible$v2$tags$ja tags = _Translations$bible$v2$tags$ja._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ja aroundPage = _Translations$bible$v2$aroundPage$ja._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ja extends Translations$bible$find$fr {
+	_Translations$bible$find$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => '検索のヒント';
+	@override String get tryWith => 'こちらで試す';
+	@override String resultsFor({required Object word}) => '「${word}」の結果';
+	@override String get related => '近いテーマ';
+	@override String get images => '聖句の画像';
+	@override String get imagesText => '一つの言葉から、シェアできる画像を';
+	@override String get imagesHint => '一つの言葉:平和、愛…';
+	@override String imagesNone({required Object word}) => '「${word}」の画像はありません。別の言葉を試してね。';
+	@override String get shareImage => '画像をシェア';
+	@override String get readVerse => '聖句を読む';
+	@override String imageOf({required Object passage}) => '${passage}の画像';
+	@override Map<String, String> get themes => {
+		'peace': '平和',
+		'love': '愛',
+		'faith': '信仰',
+		'hope': '希望',
+		'forgiveness': '赦し',
+		'fear': '恐れ',
+		'joy': '喜び',
+		'patience': '忍耐',
+		'strength': '力',
+		'healing': '癒し',
+		'prayer': '祈り',
+		'grace': '恵み',
+		'wisdom': '知恵',
+		'gratitude': '感謝',
+		'marriage': '結婚',
+		'family': '家族',
+	};
 }
 
 // Path: disciples.finances
@@ -7930,6 +7969,33 @@ extension on TranslationsJa {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '参照箇所${n}件をすべて見る', ), 
 			'bible.v2.aroundPage.review' => '復習',
 			'bible.v2.aroundPage.learn' => '暗記する',
+			'bible.find.ideas' => '検索のヒント',
+			'bible.find.tryWith' => 'こちらで試す',
+			'bible.find.resultsFor' => ({required Object word}) => '「${word}」の結果',
+			'bible.find.related' => '近いテーマ',
+			'bible.find.images' => '聖句の画像',
+			'bible.find.imagesText' => '一つの言葉から、シェアできる画像を',
+			'bible.find.imagesHint' => '一つの言葉:平和、愛…',
+			'bible.find.imagesNone' => ({required Object word}) => '「${word}」の画像はありません。別の言葉を試してね。',
+			'bible.find.shareImage' => '画像をシェア',
+			'bible.find.readVerse' => '聖句を読む',
+			'bible.find.imageOf' => ({required Object passage}) => '${passage}の画像',
+			'bible.find.themes.peace' => '平和',
+			'bible.find.themes.love' => '愛',
+			'bible.find.themes.faith' => '信仰',
+			'bible.find.themes.hope' => '希望',
+			'bible.find.themes.forgiveness' => '赦し',
+			'bible.find.themes.fear' => '恐れ',
+			'bible.find.themes.joy' => '喜び',
+			'bible.find.themes.patience' => '忍耐',
+			'bible.find.themes.strength' => '力',
+			'bible.find.themes.healing' => '癒し',
+			'bible.find.themes.prayer' => '祈り',
+			'bible.find.themes.grace' => '恵み',
+			'bible.find.themes.wisdom' => '知恵',
+			'bible.find.themes.gratitude' => '感謝',
+			'bible.find.themes.marriage' => '結婚',
+			'bible.find.themes.family' => '家族',
 			'profilePhoto.title' => 'プロフィール写真',
 			'profilePhoto.add' => 'プロフィール写真を追加',
 			'profilePhoto.change' => 'プロフィール写真を変更',
@@ -8156,6 +8222,8 @@ extension on TranslationsJa {
 			'documents.admin.category' => 'カテゴリ',
 			'documents.admin.noCategory' => 'なし',
 			'documents.admin.newCategory' => '新しいカテゴリ',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'カテゴリ名',
 			'documents.admin.visibility' => '公開',
 			'documents.admin.published' => '今すぐ公開',
@@ -8183,8 +8251,6 @@ extension on TranslationsJa {
 			'biblePlan.scopes.oldTestament' => '旧約聖書',
 			'biblePlan.scopes.psalmsProverbs' => '詩編と箴言',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}章', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => '旧約聖書',
 			'biblePlan.newTestament' => '新約聖書',
 			'biblePlan.order' => '順番',
@@ -8670,6 +8736,8 @@ extension on TranslationsJa {
 			'finances.wisdom.verses.1' => '「あなたの財産と、すべての産物の初物とをもって主をあがめよ。……」',
 			'finances.wisdom.verses.2' => '「各自は惜しむ心からでなく、また、しいられてでもなく、自ら心で決めたとおりにすべきである。神は喜んで施す人を愛して下さるのである。」',
 			'finances.wisdom.verses.3' => '「知恵ある者の住まいには尊い宝があり、愚かな者はこれを飲みつくす。」',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '「ありは力のない種類だが、その食物を夏のうちに備える。……」',
 			'finances.wisdom.verses.5' => '「急いで得た富は減る、少しずつたくわえる者はそれを増すことができる。」',
 			'finances.wisdom.verses.6' => '「あなたがたのうちで、だれかが邸宅を建てようと思うなら、それを仕上げるのに足りるだけの金を持っているかどうかを見るために、まず、すわってその費用を計算しないだろうか。」',
@@ -8697,8 +8765,6 @@ extension on TranslationsJa {
 			'finances.categories.health' => '健康',
 			'finances.categories.education' => '教育と子ども',
 			'finances.categories.family' => '家族と支援',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => '衣服',
 			'finances.categories.leisure' => 'お出かけと娯楽',
 			'finances.categories.other' => 'その他',
@@ -9184,6 +9250,8 @@ extension on TranslationsJa {
 			'games.levelOf' => ({required Object n, required Object total, required Object done}) => 'レベル ${n} · ${total}中${done}',
 			'games.goal' => ({required Object goal, required Object done}) => '${goal}中${done}',
 			'games.goalLabel' => ({required Object goal, required Object done}) => '今日の目標: ${goal}ポイント中${done}ポイント',
+			_ => null,
+		} ?? switch (path) {
 			'games.pointsLabel' => ({required Object n}) => '${n}ポイント',
 			'games.streakLabel' => 'ゲームの連続記録',
 			'games.sending' => 'レッスンを送信中…',
@@ -9211,8 +9279,6 @@ extension on TranslationsJa {
 			'games.dailyEnd' => 'チャレンジ完了!',
 			'games.seeBoard' => 'ランキングを見る',
 			'games.rank' => ({required Object n}) => '${n}位',
-			_ => null,
-		} ?? switch (path) {
 			'games.sendLater' => '閉じてもだいじょうぶ。接続が戻り次第、自動で送信されます。',
 			'games.readIn' => ({required Object place}) => '「${place}」で読む',
 			'games.levelStars' => ({required Object total, required Object stars}) => 'スター: ${total}個中${stars}個',

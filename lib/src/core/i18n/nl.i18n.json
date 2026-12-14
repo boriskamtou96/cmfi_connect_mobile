@@ -2260,6 +2260,37 @@
         "review": "Herhalen",
         "learn": "Uit het hoofd leren"
       }
+    },
+    "find": {
+      "ideas": "Zoekideeën",
+      "tryWith": "Probeer",
+      "resultsFor": "Resultaten voor ‘{word}’",
+      "related": "Verwante thema's",
+      "images": "Versafbeeldingen",
+      "imagesText": "Eén woord, afbeeldingen om te delen",
+      "imagesHint": "Eén woord: vrede, liefde…",
+      "imagesNone": "Geen afbeelding voor ‘{word}’. Probeer een ander woord.",
+      "shareImage": "Afbeelding delen",
+      "readVerse": "Vers lezen",
+      "imageOf": "Afbeelding van {passage}",
+      "themes(map)": {
+        "peace": "vrede",
+        "love": "liefde",
+        "faith": "geloof",
+        "hope": "hoop",
+        "forgiveness": "vergeving",
+        "fear": "angst",
+        "joy": "vreugde",
+        "patience": "geduld",
+        "strength": "kracht",
+        "healing": "genezing",
+        "prayer": "gebed",
+        "grace": "genade",
+        "wisdom": "wijsheid",
+        "gratitude": "dankbaarheid",
+        "marriage": "huwelijk",
+        "family": "familie"
+      }
     }
   },
   "profilePhoto": {

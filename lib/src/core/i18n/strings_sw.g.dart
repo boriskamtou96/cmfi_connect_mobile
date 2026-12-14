@@ -1305,6 +1305,7 @@ class _Translations$bible$sw extends Translations$bible$fr {
 	@override String get noteOpen => 'Tazama dokezo';
 	@override late final _Translations$bible$studyHome$sw studyHome = _Translations$bible$studyHome$sw._(_root);
 	@override late final _Translations$bible$v2$sw v2 = _Translations$bible$v2$sw._(_root);
+	@override late final _Translations$bible$find$sw find = _Translations$bible$find$sw._(_root);
 }
 
 // Path: profilePhoto
@@ -4279,6 +4280,44 @@ class _Translations$bible$v2$sw extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$sw compareSheet = _Translations$bible$v2$compareSheet$sw._(_root);
 	@override late final _Translations$bible$v2$tags$sw tags = _Translations$bible$v2$tags$sw._(_root);
 	@override late final _Translations$bible$v2$aroundPage$sw aroundPage = _Translations$bible$v2$aroundPage$sw._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$sw extends Translations$bible$find$fr {
+	_Translations$bible$find$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Mawazo ya kutafuta';
+	@override String get tryWith => 'Jaribu';
+	@override String resultsFor({required Object word}) => 'Matokeo ya “${word}”';
+	@override String get related => 'Mada zinazokaribiana';
+	@override String get images => 'Picha za mistari';
+	@override String get imagesText => 'Neno moja, picha za kushiriki';
+	@override String get imagesHint => 'Neno moja: amani, upendo…';
+	@override String imagesNone({required Object word}) => 'Hakuna picha ya “${word}”. Jaribu neno lingine.';
+	@override String get shareImage => 'Shiriki picha';
+	@override String get readVerse => 'Soma mstari';
+	@override String imageOf({required Object passage}) => 'Picha ya ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'amani',
+		'love': 'upendo',
+		'faith': 'imani',
+		'hope': 'tumaini',
+		'forgiveness': 'msamaha',
+		'fear': 'hofu',
+		'joy': 'furaha',
+		'patience': 'uvumilivu',
+		'strength': 'nguvu',
+		'healing': 'uponyaji',
+		'prayer': 'maombi',
+		'grace': 'neema',
+		'wisdom': 'hekima',
+		'gratitude': 'shukrani',
+		'marriage': 'ndoa',
+		'family': 'familia',
+	};
 }
 
 // Path: disciples.finances
@@ -8093,6 +8132,33 @@ extension on TranslationsSw {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Tazama rejeo ${n}', other: 'Tazama marejeo yote ${n}', ), 
 			'bible.v2.aroundPage.review' => 'Rudia',
 			'bible.v2.aroundPage.learn' => 'Kariri kwa moyo',
+			'bible.find.ideas' => 'Mawazo ya kutafuta',
+			'bible.find.tryWith' => 'Jaribu',
+			'bible.find.resultsFor' => ({required Object word}) => 'Matokeo ya “${word}”',
+			'bible.find.related' => 'Mada zinazokaribiana',
+			'bible.find.images' => 'Picha za mistari',
+			'bible.find.imagesText' => 'Neno moja, picha za kushiriki',
+			'bible.find.imagesHint' => 'Neno moja: amani, upendo…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Hakuna picha ya “${word}”. Jaribu neno lingine.',
+			'bible.find.shareImage' => 'Shiriki picha',
+			'bible.find.readVerse' => 'Soma mstari',
+			'bible.find.imageOf' => ({required Object passage}) => 'Picha ya ${passage}',
+			'bible.find.themes.peace' => 'amani',
+			'bible.find.themes.love' => 'upendo',
+			'bible.find.themes.faith' => 'imani',
+			'bible.find.themes.hope' => 'tumaini',
+			'bible.find.themes.forgiveness' => 'msamaha',
+			'bible.find.themes.fear' => 'hofu',
+			'bible.find.themes.joy' => 'furaha',
+			'bible.find.themes.patience' => 'uvumilivu',
+			'bible.find.themes.strength' => 'nguvu',
+			'bible.find.themes.healing' => 'uponyaji',
+			'bible.find.themes.prayer' => 'maombi',
+			'bible.find.themes.grace' => 'neema',
+			'bible.find.themes.wisdom' => 'hekima',
+			'bible.find.themes.gratitude' => 'shukrani',
+			'bible.find.themes.marriage' => 'ndoa',
+			'bible.find.themes.family' => 'familia',
 			'profilePhoto.title' => 'Picha ya wasifu',
 			'profilePhoto.add' => 'Ongeza picha ya wasifu',
 			'profilePhoto.change' => 'Badilisha picha ya wasifu',
@@ -8319,6 +8385,8 @@ extension on TranslationsSw {
 			'documents.admin.category' => 'Aina',
 			'documents.admin.noCategory' => 'Hakuna',
 			'documents.admin.newCategory' => 'Aina mpya',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Jina la aina',
 			'documents.admin.visibility' => 'Uchapishaji',
 			'documents.admin.published' => 'Chapisha sasa',
@@ -8346,8 +8414,6 @@ extension on TranslationsSw {
 			'biblePlan.scopes.oldTestament' => 'Agano la Kale',
 			'biblePlan.scopes.psalmsProverbs' => 'Zaburi na Mithali',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'sura ${n}', other: 'sura ${n}', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Agano la Kale',
 			'biblePlan.newTestament' => 'Agano Jipya',
 			'biblePlan.order' => 'Mpangilio',
@@ -8833,6 +8899,8 @@ extension on TranslationsSw {
 			'finances.wisdom.verses.1' => '“Mheshimu BWANA kwa mali yako, Na kwa malimbuko ya mazao yako yote…”',
 			'finances.wisdom.verses.2' => '“Kila mtu na atoe kama alivyokusudia moyoni mwake; si kwa huzuni, wala si kwa lazima; maana Mungu humpenda yeye atoaye kwa moyo wa ukunjufu.”',
 			'finances.wisdom.verses.3' => '“Kuna akiba ya thamani na mafuta katika makao ya mwenye hekima; bali mpumbavu huvitumia vyote.”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“Chungu ni watu wasio na nguvu, lakini hujiwekea akiba ya chakula wakati wa hari…”',
 			'finances.wisdom.verses.5' => '“Mali iliyopatikana kwa ubatili itapunguka; bali yeye akusanyaye kwa kazi atazidishiwa.”',
 			'finances.wisdom.verses.6' => '“Maana ni nani katika ninyi, akitaka kujenga mnara, asiyeketi kwanza na kuhesabu gharama, kwamba anavyo vya kuumalizia?”',
@@ -8860,8 +8928,6 @@ extension on TranslationsSw {
 			'finances.categories.health' => 'Afya',
 			'finances.categories.education' => 'Elimu na watoto',
 			'finances.categories.family' => 'Familia na msaada',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Mavazi',
 			'finances.categories.leisure' => 'Matembezi na burudani',
 			'finances.categories.other' => 'Mengineyo',
@@ -9347,6 +9413,8 @@ extension on TranslationsSw {
 			'games.sending' => 'Inatuma somo lako…',
 			'games.sendFailed' => 'Somo lako halikuweza kutumwa. Halijapotea: jaribu tena mtandao ukirudi.',
 			'games.sendRetry' => 'Jaribu tena',
+			_ => null,
+		} ?? switch (path) {
 			'games.lessonDone' => 'Somo limekamilika',
 			'games.lessonLocked' => 'Somo limefungwa',
 			'games.leaderboard' => 'Msimamo',
@@ -9374,8 +9442,6 @@ extension on TranslationsSw {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Nyota: ${stars} kati ya ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: '${n} mfululizo!', other: '${n} mfululizo!', ), 
 			'games.letters' => 'ABCD',
-			_ => null,
-		} ?? switch (path) {
 			'games.orderHint' => 'Gusa vipengele kwa mpangilio sahihi. Gusa nafasi ili kuiacha wazi.',
 			'games.matchHint' => 'Gusa kipengele upande wa kushoto, kisha kile kinachoendana nacho upande wa kulia.',
 			'games.offlineTitle' => 'Cheza nje ya mtandao',

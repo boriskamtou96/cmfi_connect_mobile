@@ -2198,6 +2198,37 @@
         "review": "複習",
         "learn": "背下來"
       }
+    },
+    "find": {
+      "ideas": "搜尋靈感",
+      "tryWith": "試試",
+      "resultsFor": "「{word}」的結果",
+      "related": "相近主題",
+      "images": "經文圖片",
+      "imagesText": "一個詞，可分享的圖片",
+      "imagesHint": "一個詞：平安、愛…",
+      "imagesNone": "沒有「{word}」的圖片，換個詞試試。",
+      "shareImage": "分享圖片",
+      "readVerse": "閱讀經文",
+      "imageOf": "{passage}的圖片",
+      "themes(map)": {
+        "peace": "平安",
+        "love": "愛",
+        "faith": "信心",
+        "hope": "盼望",
+        "forgiveness": "饒恕",
+        "fear": "懼怕",
+        "joy": "喜樂",
+        "patience": "忍耐",
+        "strength": "力量",
+        "healing": "醫治",
+        "prayer": "禱告",
+        "grace": "恩典",
+        "wisdom": "智慧",
+        "gratitude": "感恩",
+        "marriage": "婚姻",
+        "family": "家庭"
+      }
     }
   },
   "profilePhoto": {

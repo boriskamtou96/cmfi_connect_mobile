@@ -142,3 +142,87 @@ final class VerseImagesOfFamily extends $Family
   @override
   String toString() => r'verseImagesOfProvider';
 }
+
+/// The picture of [id], asked when its tile is shown.
+
+@ProviderFor(verseImageById)
+final verseImageByIdProvider = VerseImageByIdFamily._();
+
+/// The picture of [id], asked when its tile is shown.
+
+final class VerseImageByIdProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<VerseImage?>,
+          VerseImage?,
+          FutureOr<VerseImage?>
+        >
+    with $FutureModifier<VerseImage?>, $FutureProvider<VerseImage?> {
+  /// The picture of [id], asked when its tile is shown.
+  VerseImageByIdProvider._({
+    required VerseImageByIdFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'verseImageByIdProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$verseImageByIdHash();
+
+  @override
+  String toString() {
+    return r'verseImageByIdProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<VerseImage?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<VerseImage?> create(Ref ref) {
+    final argument = this.argument as String;
+    return verseImageById(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is VerseImageByIdProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$verseImageByIdHash() => r'81fc042eec42b79947206105d8acbb680d973760';
+
+/// The picture of [id], asked when its tile is shown.
+
+final class VerseImageByIdFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<VerseImage?>, String> {
+  VerseImageByIdFamily._()
+    : super(
+        retry: null,
+        name: r'verseImageByIdProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The picture of [id], asked when its tile is shown.
+
+  VerseImageByIdProvider call(String id) =>
+      VerseImageByIdProvider._(argument: id, from: this);
+
+  @override
+  String toString() => r'verseImageByIdProvider';
+}

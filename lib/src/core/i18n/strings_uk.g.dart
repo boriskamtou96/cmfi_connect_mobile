@@ -1367,6 +1367,7 @@ class _Translations$bible$uk extends Translations$bible$fr {
 	@override String get noteOpen => 'Показати нотатку';
 	@override late final _Translations$bible$studyHome$uk studyHome = _Translations$bible$studyHome$uk._(_root);
 	@override late final _Translations$bible$v2$uk v2 = _Translations$bible$v2$uk._(_root);
+	@override late final _Translations$bible$find$uk find = _Translations$bible$find$uk._(_root);
 }
 
 // Path: profilePhoto
@@ -4559,6 +4560,44 @@ class _Translations$bible$v2$uk extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$uk compareSheet = _Translations$bible$v2$compareSheet$uk._(_root);
 	@override late final _Translations$bible$v2$tags$uk tags = _Translations$bible$v2$tags$uk._(_root);
 	@override late final _Translations$bible$v2$aroundPage$uk aroundPage = _Translations$bible$v2$aroundPage$uk._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$uk extends Translations$bible$find$fr {
+	_Translations$bible$find$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Ідеї для пошуку';
+	@override String get tryWith => 'Спробуй';
+	@override String resultsFor({required Object word}) => 'Результати для «${word}»';
+	@override String get related => 'Близькі теми';
+	@override String get images => 'Зображення з віршами';
+	@override String get imagesText => 'Одне слово — зображення, щоб поділитися';
+	@override String get imagesHint => 'Одне слово: мир, любов…';
+	@override String imagesNone({required Object word}) => 'Немає зображень для «${word}». Спробуй інше слово.';
+	@override String get shareImage => 'Поділитися зображенням';
+	@override String get readVerse => 'Читати вірш';
+	@override String imageOf({required Object passage}) => 'Зображення: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'мир',
+		'love': 'любов',
+		'faith': 'віра',
+		'hope': 'надія',
+		'forgiveness': 'прощення',
+		'fear': 'страх',
+		'joy': 'радість',
+		'patience': 'терпіння',
+		'strength': 'сила',
+		'healing': 'зцілення',
+		'prayer': 'молитва',
+		'grace': 'благодать',
+		'wisdom': 'мудрість',
+		'gratitude': 'вдячність',
+		'marriage': 'шлюб',
+		'family': 'родина',
+	};
 }
 
 // Path: disciples.finances
@@ -8430,6 +8469,33 @@ extension on TranslationsUk {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Переглянути ${n} посилання', few: 'Переглянути всі ${n} посилання', many: 'Переглянути всі ${n} посилань', other: 'Переглянути всі ${n} посилання', ), 
 			'bible.v2.aroundPage.review' => 'Повторити',
 			'bible.v2.aroundPage.learn' => 'Вивчити напам\'ять',
+			'bible.find.ideas' => 'Ідеї для пошуку',
+			'bible.find.tryWith' => 'Спробуй',
+			'bible.find.resultsFor' => ({required Object word}) => 'Результати для «${word}»',
+			'bible.find.related' => 'Близькі теми',
+			'bible.find.images' => 'Зображення з віршами',
+			'bible.find.imagesText' => 'Одне слово — зображення, щоб поділитися',
+			'bible.find.imagesHint' => 'Одне слово: мир, любов…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Немає зображень для «${word}». Спробуй інше слово.',
+			'bible.find.shareImage' => 'Поділитися зображенням',
+			'bible.find.readVerse' => 'Читати вірш',
+			'bible.find.imageOf' => ({required Object passage}) => 'Зображення: ${passage}',
+			'bible.find.themes.peace' => 'мир',
+			'bible.find.themes.love' => 'любов',
+			'bible.find.themes.faith' => 'віра',
+			'bible.find.themes.hope' => 'надія',
+			'bible.find.themes.forgiveness' => 'прощення',
+			'bible.find.themes.fear' => 'страх',
+			'bible.find.themes.joy' => 'радість',
+			'bible.find.themes.patience' => 'терпіння',
+			'bible.find.themes.strength' => 'сила',
+			'bible.find.themes.healing' => 'зцілення',
+			'bible.find.themes.prayer' => 'молитва',
+			'bible.find.themes.grace' => 'благодать',
+			'bible.find.themes.wisdom' => 'мудрість',
+			'bible.find.themes.gratitude' => 'вдячність',
+			'bible.find.themes.marriage' => 'шлюб',
+			'bible.find.themes.family' => 'родина',
 			'profilePhoto.title' => 'Фото профілю',
 			'profilePhoto.add' => 'Додати фото профілю',
 			'profilePhoto.change' => 'Змінити фото профілю',
@@ -8656,6 +8722,8 @@ extension on TranslationsUk {
 			'documents.admin.category' => 'Категорія',
 			'documents.admin.noCategory' => 'Немає',
 			'documents.admin.newCategory' => 'Нова категорія',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Назва категорії',
 			'documents.admin.visibility' => 'Публікація',
 			'documents.admin.published' => 'Опублікувати зараз',
@@ -8683,8 +8751,6 @@ extension on TranslationsUk {
 			'biblePlan.scopes.oldTestament' => 'Старий Заповіт',
 			'biblePlan.scopes.psalmsProverbs' => 'Псалми й Приповісті',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} розд.', few: '${n} розд.', many: '${n} розд.', other: '${n} розд.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Старий Заповіт',
 			'biblePlan.newTestament' => 'Новий Заповіт',
 			'biblePlan.order' => 'Порядок',
@@ -9170,6 +9236,8 @@ extension on TranslationsUk {
 			'finances.wisdom.verses.1' => '«Шануй Господа із маєтку свого, і з початку всіх плодів своїх…»',
 			'finances.wisdom.verses.2' => '«Кожен давай, як серце йому призволяє, не в смутку й не з примусу, бо Бог любить того, хто з радістю дає!»',
 			'finances.wisdom.verses.3' => '«Коштовний скарб та олива в домі мудрого, а нерозумна людина їх розтринькує.»',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '«Мурашки — народ не міцний, та вони свою їжу готують на літо…»',
 			'finances.wisdom.verses.5' => '«Багатство з марноти зменшиться, хто ж потроху збирає, той збільшить.»',
 			'finances.wisdom.verses.6' => '«Бо хто з вас, що бажає будувати башту, не сяде перше й не порахує видатків, чи має потрібне на виконання?»',
@@ -9197,8 +9265,6 @@ extension on TranslationsUk {
 			'finances.categories.health' => 'Здоров\'я',
 			'finances.categories.education' => 'Освіта й діти',
 			'finances.categories.family' => 'Сім\'я і підтримка',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Одяг',
 			'finances.categories.leisure' => 'Дозвілля й розваги',
 			'finances.categories.other' => 'Інше',
@@ -9684,6 +9750,8 @@ extension on TranslationsUk {
 			'games.streakLabel' => 'Ігрова серія',
 			'games.sending' => 'Надсилання твого уроку…',
 			'games.sendFailed' => 'Не вдалося надіслати твій урок. Він не втрачений: спробуй ще раз, коли з\'явиться зв\'язок.',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendRetry' => 'Спробувати ще раз',
 			'games.lessonDone' => 'Урок пройдено',
 			'games.lessonLocked' => 'Урок заблоковано',
@@ -9711,8 +9779,6 @@ extension on TranslationsUk {
 			'games.readIn' => ({required Object place}) => 'Читати в «${place}»',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Зірки: ${stars} з ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} поспіль!', few: '${n} поспіль!', many: '${n} поспіль!', other: '${n} поспіль!', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.letters' => 'АБВГ',
 			'games.orderHint' => 'Торкайся пунктів у правильному порядку. Торкнись місця, щоб звільнити його.',
 			'games.matchHint' => 'Торкнись пункту ліворуч, потім відповідного праворуч.',

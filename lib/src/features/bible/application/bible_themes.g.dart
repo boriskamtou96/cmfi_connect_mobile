@@ -82,7 +82,7 @@ final class BibleThemesProvider
   }
 }
 
-String _$bibleThemesHash() => r'7d682d5f851e107a4e408b508274287383a3fc65';
+String _$bibleThemesHash() => r'a2529cd01ccb1409dd454146aa8096f636c6c774';
 
 /// The verses on the theme of [query] ("peur", "le pardon"), found by the
 /// YouVersion Platform and read in [version] (any version: only the places

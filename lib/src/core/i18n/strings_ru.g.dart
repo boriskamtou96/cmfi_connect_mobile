@@ -1367,6 +1367,7 @@ class _Translations$bible$ru extends Translations$bible$fr {
 	@override String get noteOpen => 'Открыть заметку';
 	@override late final _Translations$bible$studyHome$ru studyHome = _Translations$bible$studyHome$ru._(_root);
 	@override late final _Translations$bible$v2$ru v2 = _Translations$bible$v2$ru._(_root);
+	@override late final _Translations$bible$find$ru find = _Translations$bible$find$ru._(_root);
 }
 
 // Path: profilePhoto
@@ -4559,6 +4560,44 @@ class _Translations$bible$v2$ru extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ru compareSheet = _Translations$bible$v2$compareSheet$ru._(_root);
 	@override late final _Translations$bible$v2$tags$ru tags = _Translations$bible$v2$tags$ru._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ru aroundPage = _Translations$bible$v2$aroundPage$ru._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ru extends Translations$bible$find$fr {
+	_Translations$bible$find$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Идеи для поиска';
+	@override String get tryWith => 'Попробуй';
+	@override String resultsFor({required Object word}) => 'Результаты для «${word}»';
+	@override String get related => 'Близкие темы';
+	@override String get images => 'Картинки со стихами';
+	@override String get imagesText => 'Одно слово — картинки, чтобы поделиться';
+	@override String get imagesHint => 'Одно слово: мир, любовь…';
+	@override String imagesNone({required Object word}) => 'Нет картинок для «${word}». Попробуй другое слово.';
+	@override String get shareImage => 'Поделиться картинкой';
+	@override String get readVerse => 'Читать стих';
+	@override String imageOf({required Object passage}) => 'Картинка: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'мир',
+		'love': 'любовь',
+		'faith': 'вера',
+		'hope': 'надежда',
+		'forgiveness': 'прощение',
+		'fear': 'страх',
+		'joy': 'радость',
+		'patience': 'терпение',
+		'strength': 'сила',
+		'healing': 'исцеление',
+		'prayer': 'молитва',
+		'grace': 'благодать',
+		'wisdom': 'мудрость',
+		'gratitude': 'благодарность',
+		'marriage': 'брак',
+		'family': 'семья',
+	};
 }
 
 // Path: disciples.finances
@@ -8430,6 +8469,33 @@ extension on TranslationsRu {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Показать ${n} ссылку', few: 'Показать ${n} ссылки', many: 'Показать ${n} ссылок', other: 'Показать ${n} ссылки', ), 
 			'bible.v2.aroundPage.review' => 'Повторить',
 			'bible.v2.aroundPage.learn' => 'Выучить наизусть',
+			'bible.find.ideas' => 'Идеи для поиска',
+			'bible.find.tryWith' => 'Попробуй',
+			'bible.find.resultsFor' => ({required Object word}) => 'Результаты для «${word}»',
+			'bible.find.related' => 'Близкие темы',
+			'bible.find.images' => 'Картинки со стихами',
+			'bible.find.imagesText' => 'Одно слово — картинки, чтобы поделиться',
+			'bible.find.imagesHint' => 'Одно слово: мир, любовь…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Нет картинок для «${word}». Попробуй другое слово.',
+			'bible.find.shareImage' => 'Поделиться картинкой',
+			'bible.find.readVerse' => 'Читать стих',
+			'bible.find.imageOf' => ({required Object passage}) => 'Картинка: ${passage}',
+			'bible.find.themes.peace' => 'мир',
+			'bible.find.themes.love' => 'любовь',
+			'bible.find.themes.faith' => 'вера',
+			'bible.find.themes.hope' => 'надежда',
+			'bible.find.themes.forgiveness' => 'прощение',
+			'bible.find.themes.fear' => 'страх',
+			'bible.find.themes.joy' => 'радость',
+			'bible.find.themes.patience' => 'терпение',
+			'bible.find.themes.strength' => 'сила',
+			'bible.find.themes.healing' => 'исцеление',
+			'bible.find.themes.prayer' => 'молитва',
+			'bible.find.themes.grace' => 'благодать',
+			'bible.find.themes.wisdom' => 'мудрость',
+			'bible.find.themes.gratitude' => 'благодарность',
+			'bible.find.themes.marriage' => 'брак',
+			'bible.find.themes.family' => 'семья',
 			'profilePhoto.title' => 'Фото профиля',
 			'profilePhoto.add' => 'Добавить фото профиля',
 			'profilePhoto.change' => 'Сменить фото профиля',
@@ -8656,6 +8722,8 @@ extension on TranslationsRu {
 			'documents.admin.category' => 'Категория',
 			'documents.admin.noCategory' => 'Нет',
 			'documents.admin.newCategory' => 'Новая категория',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Название категории',
 			'documents.admin.visibility' => 'Публикация',
 			'documents.admin.published' => 'Опубликовать сейчас',
@@ -8683,8 +8751,6 @@ extension on TranslationsRu {
 			'biblePlan.scopes.oldTestament' => 'Ветхий Завет',
 			'biblePlan.scopes.psalmsProverbs' => 'Псалтирь и Притчи',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} гл.', few: '${n} гл.', many: '${n} гл.', other: '${n} гл.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Ветхий Завет',
 			'biblePlan.newTestament' => 'Новый Завет',
 			'biblePlan.order' => 'Порядок',
@@ -9170,6 +9236,8 @@ extension on TranslationsRu {
 			'finances.wisdom.verses.1' => '«Чти Господа от имения твоего и от начатков всех прибытков твоих…»',
 			'finances.wisdom.verses.2' => '«Каждый уделяй по расположению сердца, не с огорчением и не с принуждением; ибо доброхотно дающего любит Бог».',
 			'finances.wisdom.verses.3' => '«Вожделенное сокровище и тук — в доме мудрого; а глупый человек расточает их».',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '«Муравьи — народ несильный, но летом заготовляют пищу свою…»',
 			'finances.wisdom.verses.5' => '«Богатство от суеты истощается, а собирающий трудами умножает его».',
 			'finances.wisdom.verses.6' => '«Ибо кто из вас, желая построить башню, не сядет прежде и не вычислит издержек, имеет ли он, что нужно для совершения её?»',
@@ -9197,8 +9265,6 @@ extension on TranslationsRu {
 			'finances.categories.health' => 'Здоровье',
 			'finances.categories.education' => 'Образование и дети',
 			'finances.categories.family' => 'Семья и помощь',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Одежда',
 			'finances.categories.leisure' => 'Досуг и отдых',
 			'finances.categories.other' => 'Другое',
@@ -9684,6 +9750,8 @@ extension on TranslationsRu {
 			'games.streakLabel' => 'Игровая серия',
 			'games.sending' => 'Отправка урока…',
 			'games.sendFailed' => 'Не удалось отправить урок. Он не потерян: повтори, когда появится связь.',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendRetry' => 'Повторить',
 			'games.lessonDone' => 'Урок пройден',
 			'games.lessonLocked' => 'Урок закрыт',
@@ -9711,8 +9779,6 @@ extension on TranslationsRu {
 			'games.readIn' => ({required Object place}) => 'Читать: «${place}»',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Звёзды: ${stars} из ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} подряд!', few: '${n} подряд!', many: '${n} подряд!', other: '${n} подряд!', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.letters' => 'АБВГ',
 			'games.orderHint' => 'Нажимай на элементы в правильном порядке. Нажми на место, чтобы очистить его.',
 			'games.matchHint' => 'Нажми на элемент слева, затем на подходящий справа.',

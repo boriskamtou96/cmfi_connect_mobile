@@ -2198,6 +2198,37 @@
         "review": "Ôn lại",
         "learn": "Học thuộc lòng"
       }
+    },
+    "find": {
+      "ideas": "Gợi ý tìm kiếm",
+      "tryWith": "Thử với",
+      "resultsFor": "Kết quả cho “{word}”",
+      "related": "Chủ đề gần",
+      "images": "Hình ảnh câu Kinh Thánh",
+      "imagesText": "Một từ, những hình ảnh để chia sẻ",
+      "imagesHint": "Một từ: bình an, yêu thương…",
+      "imagesNone": "Không có hình ảnh cho “{word}”. Hãy thử từ khác.",
+      "shareImage": "Chia sẻ hình ảnh",
+      "readVerse": "Đọc câu Kinh Thánh",
+      "imageOf": "Hình ảnh {passage}",
+      "themes(map)": {
+        "peace": "bình an",
+        "love": "yêu thương",
+        "faith": "đức tin",
+        "hope": "hy vọng",
+        "forgiveness": "tha thứ",
+        "fear": "sợ hãi",
+        "joy": "vui mừng",
+        "patience": "kiên nhẫn",
+        "strength": "sức mạnh",
+        "healing": "chữa lành",
+        "prayer": "cầu nguyện",
+        "grace": "ân điển",
+        "wisdom": "khôn ngoan",
+        "gratitude": "biết ơn",
+        "marriage": "hôn nhân",
+        "family": "gia đình"
+      }
     }
   },
   "profilePhoto": {

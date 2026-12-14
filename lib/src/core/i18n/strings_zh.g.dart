@@ -1274,6 +1274,7 @@ class Translations$bible$zh extends Translations$bible$fr {
 	@override String get noteOpen => '查看注释';
 	@override late final Translations$bible$studyHome$zh studyHome = Translations$bible$studyHome$zh.internal(_root);
 	@override late final Translations$bible$v2$zh v2 = Translations$bible$v2$zh.internal(_root);
+	@override late final Translations$bible$find$zh find = Translations$bible$find$zh.internal(_root);
 }
 
 // Path: profilePhoto
@@ -4153,6 +4154,44 @@ class Translations$bible$v2$zh extends Translations$bible$v2$fr {
 	@override late final Translations$bible$v2$compareSheet$zh compareSheet = Translations$bible$v2$compareSheet$zh.internal(_root);
 	@override late final Translations$bible$v2$tags$zh tags = Translations$bible$v2$tags$zh.internal(_root);
 	@override late final Translations$bible$v2$aroundPage$zh aroundPage = Translations$bible$v2$aroundPage$zh.internal(_root);
+}
+
+// Path: bible.find
+class Translations$bible$find$zh extends Translations$bible$find$fr {
+	Translations$bible$find$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => '搜索灵感';
+	@override String get tryWith => '试试';
+	@override String resultsFor({required Object word}) => '“${word}”的结果';
+	@override String get related => '相近主题';
+	@override String get images => '经文图片';
+	@override String get imagesText => '一个词，可分享的图片';
+	@override String get imagesHint => '一个词：平安、爱…';
+	@override String imagesNone({required Object word}) => '没有“${word}”的图片，换个词试试。';
+	@override String get shareImage => '分享图片';
+	@override String get readVerse => '阅读经文';
+	@override String imageOf({required Object passage}) => '${passage}的图片';
+	@override Map<String, String> get themes => {
+		'peace': '平安',
+		'love': '爱',
+		'faith': '信心',
+		'hope': '盼望',
+		'forgiveness': '饶恕',
+		'fear': '惧怕',
+		'joy': '喜乐',
+		'patience': '忍耐',
+		'strength': '力量',
+		'healing': '医治',
+		'prayer': '祷告',
+		'grace': '恩典',
+		'wisdom': '智慧',
+		'gratitude': '感恩',
+		'marriage': '婚姻',
+		'family': '家庭',
+	};
 }
 
 // Path: disciples.finances
@@ -7936,6 +7975,33 @@ extension on TranslationsZh {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看全部 ${n} 处串珠经文', ), 
 			'bible.v2.aroundPage.review' => '复习',
 			'bible.v2.aroundPage.learn' => '背下来',
+			'bible.find.ideas' => '搜索灵感',
+			'bible.find.tryWith' => '试试',
+			'bible.find.resultsFor' => ({required Object word}) => '“${word}”的结果',
+			'bible.find.related' => '相近主题',
+			'bible.find.images' => '经文图片',
+			'bible.find.imagesText' => '一个词，可分享的图片',
+			'bible.find.imagesHint' => '一个词：平安、爱…',
+			'bible.find.imagesNone' => ({required Object word}) => '没有“${word}”的图片，换个词试试。',
+			'bible.find.shareImage' => '分享图片',
+			'bible.find.readVerse' => '阅读经文',
+			'bible.find.imageOf' => ({required Object passage}) => '${passage}的图片',
+			'bible.find.themes.peace' => '平安',
+			'bible.find.themes.love' => '爱',
+			'bible.find.themes.faith' => '信心',
+			'bible.find.themes.hope' => '盼望',
+			'bible.find.themes.forgiveness' => '饶恕',
+			'bible.find.themes.fear' => '惧怕',
+			'bible.find.themes.joy' => '喜乐',
+			'bible.find.themes.patience' => '忍耐',
+			'bible.find.themes.strength' => '力量',
+			'bible.find.themes.healing' => '医治',
+			'bible.find.themes.prayer' => '祷告',
+			'bible.find.themes.grace' => '恩典',
+			'bible.find.themes.wisdom' => '智慧',
+			'bible.find.themes.gratitude' => '感恩',
+			'bible.find.themes.marriage' => '婚姻',
+			'bible.find.themes.family' => '家庭',
 			'profilePhoto.title' => '头像',
 			'profilePhoto.add' => '添加头像',
 			'profilePhoto.change' => '更换头像',
@@ -8162,6 +8228,8 @@ extension on TranslationsZh {
 			'documents.admin.category' => '类别',
 			'documents.admin.noCategory' => '无',
 			'documents.admin.newCategory' => '新类别',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => '类别名称',
 			'documents.admin.visibility' => '发布',
 			'documents.admin.published' => '立即发布',
@@ -8189,8 +8257,6 @@ extension on TranslationsZh {
 			'biblePlan.scopes.oldTestament' => '旧约',
 			'biblePlan.scopes.psalmsProverbs' => '诗篇和箴言',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => '旧约',
 			'biblePlan.newTestament' => '新约',
 			'biblePlan.order' => '顺序',
@@ -8676,6 +8742,8 @@ extension on TranslationsZh {
 			'finances.wisdom.verses.1' => '“你要以财物和一切初熟的土产尊荣耶和华。”',
 			'finances.wisdom.verses.2' => '“各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。”',
 			'finances.wisdom.verses.3' => '“智慧人家中积蓄宝物膏油；愚昧人随得来随吞下。”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“蚂蚁是无力之类，却在夏天预备粮食。”',
 			'finances.wisdom.verses.5' => '“不劳而得之财必然消耗；勤劳积蓄的，必见加增。”',
 			'finances.wisdom.verses.6' => '“你们哪一个要盖一座楼，不先坐下算计花费，能盖成不能呢？”',
@@ -8703,8 +8771,6 @@ extension on TranslationsZh {
 			'finances.categories.health' => '健康',
 			'finances.categories.education' => '教育与孩子',
 			'finances.categories.family' => '家庭与互助',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => '衣着',
 			'finances.categories.leisure' => '外出与休闲',
 			'finances.categories.other' => '其他',
@@ -9190,6 +9256,8 @@ extension on TranslationsZh {
 			'games.lessonDone' => '已完成的课',
 			'games.lessonLocked' => '未开放的课',
 			'games.leaderboard' => '排行榜',
+			_ => null,
+		} ?? switch (path) {
 			'games.week' => '本周',
 			'games.ever' => '累计',
 			'games.scopeAll' => '全部',
@@ -9217,8 +9285,6 @@ extension on TranslationsZh {
 			'games.orderHint' => '按正确的顺序点击各项。点击某个位置可将其清空。',
 			'games.matchHint' => '先点左边的一项，再点右边与之对应的一项。',
 			'games.offlineTitle' => '离线游玩',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载本课程的 ${n} 节课', ), 
 			'games.offlineKept' => '课程已保存在手机上',
 			'games.offlineLoading' => '正在下载…',

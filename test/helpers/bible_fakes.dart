@@ -8,6 +8,7 @@ import 'package:cmfi_connect/src/features/bible/infrastructure/bible_api.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_audio_files.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_storage.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/youversion_audio.dart';
+import 'package:cmfi_connect/src/features/bible/infrastructure/youversion_search.dart';
 import 'package:dio/dio.dart';
 
 /// A few books, as the API lists them (French names, as Louis Segond).
@@ -419,4 +420,49 @@ class FakeYouVersionAudio implements YouVersionAudio {
       offline
       ? throw const NetworkException()
       : 'The whole notice of ${recording.name}';
+}
+
+/// The search of the platform: what it finds, and what was asked
+/// (« fr:paix »).
+class FakeYouVersionSearch implements YouVersionSearch {
+  @override
+  bool searchable = true;
+
+  List<BiblePassage> themes = const [];
+  List<String> didYouMean = const [];
+  String? insteadOf;
+  List<String> popular = const [];
+  List<String> ends = const [];
+  List<String> near = const [];
+
+  /// No network: every call fails.
+  var offline = false;
+
+  final searches = <String>[];
+  final typed = <String>[];
+
+  T _answer<T>(T value) => offline ? throw const NetworkException() : value;
+
+  @override
+  Future<ThemeSearch> find(String query, String language) async {
+    searches.add('$language:$query');
+    return _answer((
+      passages: themes,
+      didYouMean: didYouMean,
+      insteadOf: insteadOf,
+    ));
+  }
+
+  @override
+  Future<List<String>> suggestions(String query, String language) async {
+    typed.add('$language:$query');
+    return _answer(ends);
+  }
+
+  @override
+  Future<List<String>> trending(String language) async => _answer(popular);
+
+  @override
+  Future<List<String>> topics(String query, String language) async =>
+      _answer(near);
 }

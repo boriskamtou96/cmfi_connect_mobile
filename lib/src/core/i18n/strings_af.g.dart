@@ -115,6 +115,7 @@ class _Translations$app$af extends Translations$app$fr {
 	@override String get shareInvite => 'Laai die CMFI Connect-toep af';
 	@override String shareOnApp({required Object what}) => '${what} op CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Die YouVersion Bible App is gratis. CMFI Connect is nie met YouVersion verbind nie.';
 }
 
 // Path: common
@@ -2424,6 +2425,7 @@ class _Translations$settings$af extends Translations$settings$fr {
 	@override String get contact => 'Kontak ons';
 	@override String get privacy => 'Privaatheid';
 	@override String get terms => 'Gebruiksvoorwaardes';
+	@override String get bibleApp => 'YouVersion Bible App';
 	@override String get storage => 'Berging';
 	@override String get bibleAudio => 'Afgelaaide oudio-Bybel';
 }
@@ -4131,6 +4133,9 @@ class _Translations$bible$listen$af extends Translations$bible$listen$fr {
 	@override String get pause => 'Onderbreek';
 	@override String get creditHint => 'Maak die Trésorsonore-webwerf oop';
 	@override String get creditHintBsb => 'Maak die OpenBible.com-webwerf oop';
+	@override String get creditHintStreamed => 'Sien die regte van hierdie opname';
+	@override String get streamedOnly => 'Hierdie Bybel het \'n netwerk nodig: dit kan nie op die foon gehou word nie.';
+	@override String readHeard({required Object version}) => 'Lees die teks wat jy hoor · ${version}';
 	@override String get progress => 'Vordering van die hoofstuk';
 	@override String progressValue({required Object position, required Object duration}) => '${position} van ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -6293,6 +6298,7 @@ extension on TranslationsAf {
 			'app.shareInvite' => 'Laai die CMFI Connect-toep af',
 			'app.shareOnApp' => ({required Object what}) => '${what} op CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Die YouVersion Bible App is gratis. CMFI Connect is nie met YouVersion verbind nie.',
 			'common.retry' => 'Probeer weer',
 			'common.cancel' => 'Kanselleer',
 			'common.save' => 'Stoor',
@@ -6798,9 +6804,9 @@ extension on TranslationsAf {
 			'newItem.codeTaken' => 'Hierdie kode word reeds gebruik, deur \'n standaarditem of een van jou items (selfs geargiveer).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelisasie',
-			'newItem.editTitle' => 'Wysig die item',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Wysig die item',
 			'newItem.save' => 'Stoor',
 			'newItem.saved' => ({required Object code}) => '${code} is bygewerk.',
 			'newItem.measuresKept' => 'Wat dit meet, verander nie: die dae wat reeds ingevul is, behou dit.',
@@ -7312,9 +7318,9 @@ extension on TranslationsAf {
 			'premium.yearTitle' => '“Jou jaar met God”',
 			'premium.yearText' => 'Die storie van jou jaar: jou getrouheid, jou gebedstyd, jou hoogtepunte, om te bewaar en te deel.',
 			'premium.freeForAll' => 'Die Bybel, gebed, retraites, die verslag en die liedere bly gratis vir almal.',
-			'premium.includes' => 'Met Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Met Premium',
 			'premium.end.channel' => 'Einde van Premium',
 			'premium.end.weekTitle' => 'Jou Premium eindig binnekort',
 			'premium.end.weekBody' => ({required Object date}) => 'Nog 7 dae, tot ${date}. Verleng dit om jou jaar en jou legstuk te behou.',
@@ -7826,9 +7832,9 @@ extension on TranslationsAf {
 			'bible.downloadDone' => ({required Object version}) => '${version} is op jou foon',
 			'bible.removeDownload' => 'Verwyder van foon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Verwyder ${version} van jou foon?',
-			'bible.removeDownloadText' => 'Die hoofstukke wat jy reeds gelees het, bly sonder internet beskikbaar.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Die hoofstukke wat jy reeds gelees het, bly sonder internet beskikbaar.',
 			'bible.offline' => 'Hierdie hoofstuk is nog nie op jou foon nie. Gaan weer aanlyn, of laai hierdie Bybel af om dit sonder netwerk te lees.',
 			'bible.notInVersion' => 'Hierdie gedeelte is nie in hierdie vertaling nie.',
 			'bible.marks' => 'My verse',
@@ -7900,6 +7906,9 @@ extension on TranslationsAf {
 			'bible.listen.pause' => 'Onderbreek',
 			'bible.listen.creditHint' => 'Maak die Trésorsonore-webwerf oop',
 			'bible.listen.creditHintBsb' => 'Maak die OpenBible.com-webwerf oop',
+			'bible.listen.creditHintStreamed' => 'Sien die regte van hierdie opname',
+			'bible.listen.streamedOnly' => 'Hierdie Bybel het \'n netwerk nodig: dit kan nie op die foon gehou word nie.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Lees die teks wat jy hoor · ${version}',
 			'bible.listen.progress' => 'Vordering van die hoofstuk',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} van ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8337,12 +8346,12 @@ extension on TranslationsAf {
 			'biblePlan.scopes.oldTestament' => 'Die Ou Testament',
 			'biblePlan.scopes.psalmsProverbs' => 'Psalms en Spreuke',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} hfst.', other: '${n} hfst.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Ou Testament',
 			'biblePlan.newTestament' => 'Nuwe Testament',
 			'biblePlan.order' => 'Volgorde',
 			'biblePlan.orders.canonical' => 'Boek vir boek',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'OT + NT elke dag',
 			'biblePlan.reminder' => 'Daaglikse herinnering',
 			'biblePlan.reminderAt' => 'Herinneringstyd',
@@ -8851,12 +8860,12 @@ extension on TranslationsAf {
 			'finances.categories.health' => 'Gesondheid',
 			'finances.categories.education' => 'Onderwys en kinders',
 			'finances.categories.family' => 'Gesin en ondersteuning',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Klere',
 			'finances.categories.leisure' => 'Uitstappies en ontspanning',
 			'finances.categories.other' => 'Ander',
 			'finances.plan.title' => 'My plan vir die maand',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Teken jou inkomste aan: jou plan vul homself in.',
 			'finances.plan.fixed' => 'vas',
 			'finances.plan.toGive' => ({required Object amount}) => 'Om te gee: ${amount}',
@@ -9250,6 +9259,7 @@ extension on TranslationsAf {
 			'settings.contact' => 'Kontak ons',
 			'settings.privacy' => 'Privaatheid',
 			'settings.terms' => 'Gebruiksvoorwaardes',
+			'settings.bibleApp' => 'YouVersion Bible App',
 			'settings.storage' => 'Berging',
 			'settings.bibleAudio' => 'Afgelaaide oudio-Bybel',
 			'reading.title' => 'My lees',
@@ -9364,13 +9374,13 @@ extension on TranslationsAf {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Sterre: ${stars} van ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} aaneen!', other: '${n} aaneen!', ), 
 			'games.letters' => 'ABCD',
+			_ => null,
+		} ?? switch (path) {
 			'games.orderHint' => 'Tik die items in die regte volgorde. Tik op \'n plek om dit leeg te maak.',
 			'games.matchHint' => 'Tik \'n item links, dan die een wat daarby pas regs.',
 			'games.offlineTitle' => 'Speel sonder internet',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'Laai die les van hierdie kursus af', other: 'Laai die ${n} lesse van hierdie kursus af', ), 
 			'games.offlineKept' => 'Kursus op jou foon bewaar',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'Laai tans af…',
 			'games.offlineUpdate' => 'Werk by',
 			'games.offlineRemove' => 'Verwyder van die foon',

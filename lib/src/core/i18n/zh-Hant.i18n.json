@@ -5,7 +5,8 @@
     "languageName": "繁體中文",
     "shareInvite": "下載 CMFI Connect 應用程式",
     "shareOnApp": "CMFI Connect 上的{what}",
-    "shareStores": "Android：{android}\niPhone：{ios}"
+    "shareStores": "Android：{android}\niPhone：{ios}",
+    "bibleAppFree": "YouVersion 的 Bible App 是免費的。CMFI Connect 與 YouVersion 沒有隸屬關係。"
   },
   "common": {
     "retry": "再試一次",
@@ -1992,6 +1993,9 @@
       "pause": "暫停",
       "creditHint": "打開 Trésorsonore 網站",
       "creditHintBsb": "開啟 OpenBible.com 網站",
+      "creditHintStreamed": "查看此錄音的版權資訊",
+      "streamedOnly": "這本聖經需要連線收聽，無法保存在手機上。",
+      "readHeard": "閱讀正在聽的經文 · {version}",
       "progress": "本章進度",
       "progressValue": "{position} / {duration}",
       "minutes": "{m} 分 {s} 秒",
@@ -3719,6 +3723,7 @@
     "contact": "聯絡我們",
     "privacy": "隱私權",
     "terms": "使用條款",
+    "bibleApp": "YouVersion 的 Bible App",
     "storage": "儲存空間",
     "bibleAudio": "已下載的有聲聖經"
   },

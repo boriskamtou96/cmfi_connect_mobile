@@ -115,6 +115,7 @@ class _Translations$app$sr extends Translations$app$fr {
 	@override String get shareInvite => 'Преузми апликацију CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} на CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Апликација Bible App компаније YouVersion је бесплатна. CMFI Connect није повезан са YouVersion.';
 }
 
 // Path: common
@@ -2521,6 +2522,7 @@ class _Translations$settings$sr extends Translations$settings$fr {
 	@override String get contact => 'Контактирај нас';
 	@override String get privacy => 'Приватност';
 	@override String get terms => 'Услови коришћења';
+	@override String get bibleApp => 'Bible App компаније YouVersion';
 	@override String get storage => 'Меморија';
 	@override String get bibleAudio => 'Преузета аудио Библија';
 }
@@ -4270,6 +4272,9 @@ class _Translations$bible$listen$sr extends Translations$bible$listen$fr {
 	@override String get pause => 'Паузирај';
 	@override String get creditHint => 'Отвори сајт Trésorsonore';
 	@override String get creditHintBsb => 'Отвори сајт OpenBible.com';
+	@override String get creditHintStreamed => 'Погледај права на овај снимак';
+	@override String get streamedOnly => 'Ова Библија се слуша уз мрежу: не чува се на телефону.';
+	@override String readHeard({required Object version}) => 'Читај текст који слушаш · ${version}';
 	@override String get progress => 'Напредак поглавља';
 	@override String progressValue({required Object position, required Object duration}) => '${position} од ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} мин ${s} с';
@@ -6462,6 +6467,7 @@ extension on TranslationsSr {
 			'app.shareInvite' => 'Преузми апликацију CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} на CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Апликација Bible App компаније YouVersion је бесплатна. CMFI Connect није повезан са YouVersion.',
 			'common.retry' => 'Покушај поново',
 			'common.cancel' => 'Откажи',
 			'common.save' => 'Сачувај',
@@ -6967,9 +6973,9 @@ extension on TranslationsSr {
 			'newItem.codeTaken' => 'Ова шифра је већ у употреби, као стандардна ставка или као једна од твојих ставки (чак и архивираних).',
 			'newItem.codeHint' => 'ЈЕВ',
 			'newItem.labelHint' => 'Сведочење',
-			'newItem.editTitle' => 'Измени ставку',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Измени ставку',
 			'newItem.save' => 'Сачувај',
 			'newItem.saved' => ({required Object code}) => '${code} је ажурирано.',
 			'newItem.measuresKept' => 'Оно што се мери се не мења: већ попуњени дани то задржавају.',
@@ -7481,9 +7487,9 @@ extension on TranslationsSr {
 			'premium.yearTitle' => '„Твоја година с Богом“',
 			'premium.yearText' => 'Прича твоје године: твоја верност, твоје време у молитви, твоји најлепши тренуци, да их сачуваш и поделиш.',
 			'premium.freeForAll' => 'Библија, молитва, ретрити, извештај и песме остају бесплатни за све.',
-			'premium.includes' => 'Уз Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Уз Premium',
 			'premium.end.channel' => 'Крај Premium-а',
 			'premium.end.weekTitle' => 'Твој Premium ускоро истиче',
 			'premium.end.weekBody' => ({required Object date}) => 'Остало је 7 дана, до ${date}. Продужи га да задржиш своју годину и свој виџет.',
@@ -7995,9 +8001,9 @@ extension on TranslationsSr {
 			'bible.downloadDone' => ({required Object version}) => '${version} је на твом телефону',
 			'bible.removeDownload' => 'Уклони са телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Уклонити ${version} са телефона?',
-			'bible.removeDownloadText' => 'Поглавља која си већ прочитао/ла остају доступна без интернета.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Поглавља која си већ прочитао/ла остају доступна без интернета.',
 			'bible.offline' => 'Ово поглавље још није на твом телефону. Поново се повежи или преузми ову Библију да је читаш без мреже.',
 			'bible.notInVersion' => 'Овај одломак није у овом преводу.',
 			'bible.marks' => 'Моји стихови',
@@ -8069,6 +8075,9 @@ extension on TranslationsSr {
 			'bible.listen.pause' => 'Паузирај',
 			'bible.listen.creditHint' => 'Отвори сајт Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Отвори сајт OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Погледај права на овај снимак',
+			'bible.listen.streamedOnly' => 'Ова Библија се слуша уз мрежу: не чува се на телефону.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Читај текст који слушаш · ${version}',
 			'bible.listen.progress' => 'Напредак поглавља',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} од ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} мин ${s} с',
@@ -8506,12 +8515,12 @@ extension on TranslationsSr {
 			'biblePlan.scopes.oldTestament' => 'Стари завет',
 			'biblePlan.scopes.psalmsProverbs' => 'Псалми и Приче',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} пог.', few: '${n} пог.', other: '${n} пог.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Стари завет',
 			'biblePlan.newTestament' => 'Нови завет',
 			'biblePlan.order' => 'Редослед',
 			'biblePlan.orders.canonical' => 'Књига по књига',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'СЗ + НЗ сваког дана',
 			'biblePlan.reminder' => 'Дневни подсетник',
 			'biblePlan.reminderAt' => 'Време подсетника',
@@ -9020,12 +9029,12 @@ extension on TranslationsSr {
 			'finances.categories.health' => 'Здравље',
 			'finances.categories.education' => 'Образовање и деца',
 			'finances.categories.family' => 'Породица и подршка',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Одећа',
 			'finances.categories.leisure' => 'Изласци и разонода',
 			'finances.categories.other' => 'Остало',
 			'finances.plan.title' => 'Мој план за месец',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Забележи своје приходе: твој план се попуњава сам.',
 			'finances.plan.fixed' => 'фиксно',
 			'finances.plan.toGive' => ({required Object amount}) => 'За давање: ${amount}',
@@ -9420,6 +9429,7 @@ extension on TranslationsSr {
 			'settings.contact' => 'Контактирај нас',
 			'settings.privacy' => 'Приватност',
 			'settings.terms' => 'Услови коришћења',
+			'settings.bibleApp' => 'Bible App компаније YouVersion',
 			'settings.storage' => 'Меморија',
 			'settings.bibleAudio' => 'Преузета аудио Библија',
 			'reading.title' => 'Моје читање',
@@ -9533,13 +9543,13 @@ extension on TranslationsSr {
 			'games.readIn' => ({required Object place}) => 'Читај у: „${place}“',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Звездице: ${stars} од ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} заредом!', few: '${n} заредом!', other: '${n} заредом!', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.letters' => 'АБВГ',
 			'games.orderHint' => 'Додирни ставке правилним редом. Додирни место да га испразниш.',
 			'games.matchHint' => 'Додирни ставку лево, па ону која јој одговара десно.',
 			'games.offlineTitle' => 'Играј без интернета',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Преузми лекцију овог курса', few: 'Преузми ${n} лекције овог курса', other: 'Преузми ${n} лекција овог курса', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineKept' => 'Курс је сачуван на твом телефону',
 			'games.offlineLoading' => 'Преузимање…',
 			'games.offlineUpdate' => 'Ажурирај',

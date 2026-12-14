@@ -115,6 +115,7 @@ class _Translations$app$cs extends Translations$app$fr {
 	@override String get shareInvite => 'Stáhni si aplikaci CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} v CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Aplikace Bible App od YouVersion je zdarma. CMFI Connect není s YouVersion nijak spojena.';
 }
 
 // Path: common
@@ -2521,6 +2522,7 @@ class _Translations$settings$cs extends Translations$settings$fr {
 	@override String get contact => 'Kontaktovat nás';
 	@override String get privacy => 'Ochrana soukromí';
 	@override String get terms => 'Podmínky použití';
+	@override String get bibleApp => 'Bible App od YouVersion';
 	@override String get storage => 'Úložiště';
 	@override String get bibleAudio => 'Stažená audio Bible';
 }
@@ -4270,6 +4272,9 @@ class _Translations$bible$listen$cs extends Translations$bible$listen$fr {
 	@override String get pause => 'Pozastavit';
 	@override String get creditHint => 'Otevřít web Trésorsonore';
 	@override String get creditHintBsb => 'Otevřít web OpenBible.com';
+	@override String get creditHintStreamed => 'Zobrazit práva k této nahrávce';
+	@override String get streamedOnly => 'Tuto Bibli lze poslouchat jen se sítí: do telefonu se neukládá.';
+	@override String readHeard({required Object version}) => 'Číst slyšený text · ${version}';
 	@override String get progress => 'Průběh kapitoly';
 	@override String progressValue({required Object position, required Object duration}) => '${position} z ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -6461,6 +6466,7 @@ extension on TranslationsCs {
 			'app.shareInvite' => 'Stáhni si aplikaci CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} v CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Aplikace Bible App od YouVersion je zdarma. CMFI Connect není s YouVersion nijak spojena.',
 			'common.retry' => 'Zkusit znovu',
 			'common.cancel' => 'Zrušit',
 			'common.save' => 'Uložit',
@@ -6966,9 +6972,9 @@ extension on TranslationsCs {
 			'newItem.codeTaken' => 'Tento kód už používá standardní položka nebo jedna z tvých položek (i archivovaná).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelizace',
-			'newItem.editTitle' => 'Upravit položku',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Upravit položku',
 			'newItem.save' => 'Uložit',
 			'newItem.saved' => ({required Object code}) => '${code} je upraveno.',
 			'newItem.measuresKept' => 'Co se měří, se nemění: už vyplněné dny si to zachovají.',
@@ -7480,9 +7486,9 @@ extension on TranslationsCs {
 			'premium.yearTitle' => '„Tvůj rok s Bohem“',
 			'premium.yearText' => 'Příběh tvého roku: tvá věrnost, tvůj čas modlitby, tvé nejlepší okamžiky, které si uchováš a podělíš se o ně.',
 			'premium.freeForAll' => 'Bible, modlitba, chvíle modlitby, hlášení a písně zůstávají zdarma pro všechny.',
-			'premium.includes' => 'S Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'S Premium',
 			'premium.end.channel' => 'Konec Premium',
 			'premium.end.weekTitle' => 'Tvé Premium brzy skončí',
 			'premium.end.weekBody' => ({required Object date}) => 'Zbývá 7 dní, do ${date}. Prodluž ho, abys zachoval svůj rok a widget.',
@@ -7994,9 +8000,9 @@ extension on TranslationsCs {
 			'bible.downloadDone' => ({required Object version}) => '${version} je v tvém telefonu',
 			'bible.removeDownload' => 'Odebrat z telefonu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Odebrat ${version} z telefonu?',
-			'bible.removeDownloadText' => 'Kapitoly, které jsi už četl, zůstanou k dispozici offline.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Kapitoly, které jsi už četl, zůstanou k dispozici offline.',
 			'bible.offline' => 'Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.',
 			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
 			'bible.marks' => 'Mé verše',
@@ -8068,6 +8074,9 @@ extension on TranslationsCs {
 			'bible.listen.pause' => 'Pozastavit',
 			'bible.listen.creditHint' => 'Otevřít web Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Otevřít web OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Zobrazit práva k této nahrávce',
+			'bible.listen.streamedOnly' => 'Tuto Bibli lze poslouchat jen se sítí: do telefonu se neukládá.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Číst slyšený text · ${version}',
 			'bible.listen.progress' => 'Průběh kapitoly',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} z ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8505,12 +8514,12 @@ extension on TranslationsCs {
 			'biblePlan.scopes.oldTestament' => 'Starý zákon',
 			'biblePlan.scopes.psalmsProverbs' => 'Žalmy a Přísloví',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kap.', few: '${n} kap.', other: '${n} kap.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Starý zákon',
 			'biblePlan.newTestament' => 'Nový zákon',
 			'biblePlan.order' => 'Pořadí',
 			'biblePlan.orders.canonical' => 'Kniha po knize',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'SZ + NZ každý den',
 			'biblePlan.reminder' => 'Denní připomínka',
 			'biblePlan.reminderAt' => 'Čas připomínky',
@@ -9019,12 +9028,12 @@ extension on TranslationsCs {
 			'finances.categories.health' => 'Zdraví',
 			'finances.categories.education' => 'Vzdělání a děti',
 			'finances.categories.family' => 'Rodina a podpora',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Oblečení',
 			'finances.categories.leisure' => 'Výlety a volný čas',
 			'finances.categories.other' => 'Ostatní',
 			'finances.plan.title' => 'Můj plán na měsíc',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Zapiš své příjmy: plán se vyplní sám.',
 			'finances.plan.fixed' => 'pevná',
 			'finances.plan.toGive' => ({required Object amount}) => 'K dání: ${amount}',
@@ -9418,6 +9427,7 @@ extension on TranslationsCs {
 			'settings.contact' => 'Kontaktovat nás',
 			'settings.privacy' => 'Ochrana soukromí',
 			'settings.terms' => 'Podmínky použití',
+			'settings.bibleApp' => 'Bible App od YouVersion',
 			'settings.storage' => 'Úložiště',
 			'settings.bibleAudio' => 'Stažená audio Bible',
 			'reading.title' => 'Mé čtení',
@@ -9532,13 +9542,13 @@ extension on TranslationsCs {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Hvězdy: ${stars} z ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} v řadě!', few: '${n} v řadě!', other: '${n} v řadě!', ), 
 			'games.letters' => 'ABCD',
+			_ => null,
+		} ?? switch (path) {
 			'games.orderHint' => 'Klepej na položky ve správném pořadí. Klepnutím na místo ho vyprázdníš.',
 			'games.matchHint' => 'Klepni na položku vlevo a pak na tu, která k ní patří, vpravo.',
 			'games.offlineTitle' => 'Hrát offline',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Stáhnout lekci tohoto kurzu', few: 'Stáhnout ${n} lekce tohoto kurzu', other: 'Stáhnout ${n} lekcí tohoto kurzu', ), 
 			'games.offlineKept' => 'Kurz uložen v tvém telefonu',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'Stahování…',
 			'games.offlineUpdate' => 'Aktualizovat',
 			'games.offlineRemove' => 'Odebrat z telefonu',

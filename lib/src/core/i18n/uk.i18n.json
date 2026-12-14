@@ -5,7 +5,8 @@
     "languageName": "Українська",
     "shareInvite": "Завантаж застосунок CMFI Connect",
     "shareOnApp": "{what} у CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Застосунок Bible App від YouVersion безкоштовний. CMFI Connect не пов'язаний з YouVersion."
   },
   "common": {
     "retry": "Спробувати ще раз",
@@ -2172,6 +2173,9 @@
       "pause": "Пауза",
       "creditHint": "Відкрити сайт Trésorsonore",
       "creditHintBsb": "Відкрити сайт OpenBible.com",
+      "creditHintStreamed": "Переглянути права на цей запис",
+      "streamedOnly": "Цю Біблію можна слухати лише з мережею: вона не зберігається на телефоні.",
+      "readHeard": "Читати текст, що звучить · {version}",
       "progress": "Прогрес розділу",
       "progressValue": "{position} з {duration}",
       "minutes": "{m} хв {s} с",
@@ -4169,6 +4173,7 @@
     "contact": "Зв'язатися з нами",
     "privacy": "Конфіденційність",
     "terms": "Умови користування",
+    "bibleApp": "Bible App від YouVersion",
     "storage": "Сховище",
     "bibleAudio": "Завантажена аудіобіблія"
   },

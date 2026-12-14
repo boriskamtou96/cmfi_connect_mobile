@@ -115,6 +115,7 @@ class _Translations$app$ro extends Translations$app$fr {
 	@override String get shareInvite => 'Descarcă aplicația CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} pe CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Bible App de la YouVersion este gratuită. CMFI Connect nu este afiliată cu YouVersion.';
 }
 
 // Path: common
@@ -2521,6 +2522,7 @@ class _Translations$settings$ro extends Translations$settings$fr {
 	@override String get contact => 'Contactează-ne';
 	@override String get privacy => 'Confidențialitate';
 	@override String get terms => 'Condiții de utilizare';
+	@override String get bibleApp => 'Bible App de la YouVersion';
 	@override String get storage => 'Stocare';
 	@override String get bibleAudio => 'Biblia audio descărcată';
 }
@@ -4270,6 +4272,9 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get pause => 'Pauză';
 	@override String get creditHint => 'Deschide site-ul Trésorsonore';
 	@override String get creditHintBsb => 'Deschide site-ul OpenBible.com';
+	@override String get creditHintStreamed => 'Vezi drepturile acestei înregistrări';
+	@override String get streamedOnly => 'Această Biblie se ascultă cu internet: nu se păstrează pe telefon.';
+	@override String readHeard({required Object version}) => 'Citește textul pe care îl auzi · ${version}';
 	@override String get progress => 'Progresul capitolului';
 	@override String progressValue({required Object position, required Object duration}) => '${position} din ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -6463,6 +6468,7 @@ extension on TranslationsRo {
 			'app.shareInvite' => 'Descarcă aplicația CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} pe CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Bible App de la YouVersion este gratuită. CMFI Connect nu este afiliată cu YouVersion.',
 			'common.retry' => 'Încearcă din nou',
 			'common.cancel' => 'Anulează',
 			'common.save' => 'Salvează',
@@ -6968,9 +6974,9 @@ extension on TranslationsRo {
 			'newItem.codeTaken' => 'Acest cod este deja folosit, de un element standard sau de unul dintre elementele tale (chiar arhivat).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evanghelizare',
-			'newItem.editTitle' => 'Modifică elementul',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Modifică elementul',
 			'newItem.save' => 'Salvează',
 			'newItem.saved' => ({required Object code}) => '${code} a fost actualizat.',
 			'newItem.measuresKept' => 'Ce măsoară nu se schimbă: zilele deja completate îl păstrează.',
@@ -7482,9 +7488,9 @@ extension on TranslationsRo {
 			'premium.yearTitle' => '„Anul tău cu Dumnezeu”',
 			'premium.yearText' => 'Povestea anului tău: credincioșia ta, timpul tău de rugăciune, momentele tale de vârf, de păstrat și de împărtășit.',
 			'premium.freeForAll' => 'Biblia, rugăciunea, retragerile, raportul și cântările rămân gratuite pentru toți.',
-			'premium.includes' => 'Cu Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Cu Premium',
 			'premium.end.channel' => 'Sfârșitul Premium',
 			'premium.end.weekTitle' => 'Premium se termină în curând',
 			'premium.end.weekBody' => ({required Object date}) => 'Au mai rămas 7 zile, până pe ${date}. Prelungește-l ca să-ți păstrezi anul și widgetul.',
@@ -7996,9 +8002,9 @@ extension on TranslationsRo {
 			'bible.downloadDone' => ({required Object version}) => '${version} este pe telefonul tău',
 			'bible.removeDownload' => 'Elimină de pe telefon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Elimini ${version} de pe telefon?',
-			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
 			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
 			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
 			'bible.marks' => 'Versetele mele',
@@ -8070,6 +8076,9 @@ extension on TranslationsRo {
 			'bible.listen.pause' => 'Pauză',
 			'bible.listen.creditHint' => 'Deschide site-ul Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Deschide site-ul OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Vezi drepturile acestei înregistrări',
+			'bible.listen.streamedOnly' => 'Această Biblie se ascultă cu internet: nu se păstrează pe telefon.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Citește textul pe care îl auzi · ${version}',
 			'bible.listen.progress' => 'Progresul capitolului',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} din ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8507,12 +8516,12 @@ extension on TranslationsRo {
 			'biblePlan.scopes.oldTestament' => 'Vechiul Testament',
 			'biblePlan.scopes.psalmsProverbs' => 'Psalmii și Proverbele',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} cap.', few: '${n} cap.', other: '${n} cap.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Vechiul Testament',
 			'biblePlan.newTestament' => 'Noul Testament',
 			'biblePlan.order' => 'Ordine',
 			'biblePlan.orders.canonical' => 'Carte după carte',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'VT + NT în fiecare zi',
 			'biblePlan.reminder' => 'Memento zilnic',
 			'biblePlan.reminderAt' => 'Ora mementoului',
@@ -9021,12 +9030,12 @@ extension on TranslationsRo {
 			'finances.categories.health' => 'Sănătate',
 			'finances.categories.education' => 'Educație și copii',
 			'finances.categories.family' => 'Familie și sprijin',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Îmbrăcăminte',
 			'finances.categories.leisure' => 'Ieșiri și timp liber',
 			'finances.categories.other' => 'Altele',
 			'finances.plan.title' => 'Planul meu pentru lună',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Notează-ți veniturile: planul tău se completează singur.',
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'De dat: ${amount}',
@@ -9422,6 +9431,7 @@ extension on TranslationsRo {
 			'settings.contact' => 'Contactează-ne',
 			'settings.privacy' => 'Confidențialitate',
 			'settings.terms' => 'Condiții de utilizare',
+			'settings.bibleApp' => 'Bible App de la YouVersion',
 			'settings.storage' => 'Stocare',
 			'settings.bibleAudio' => 'Biblia audio descărcată',
 			'reading.title' => 'Lectura mea',
@@ -9534,13 +9544,13 @@ extension on TranslationsRo {
 			'games.sendLater' => 'Poți pleca: se va trimite singură de îndată ce revine conexiunea.',
 			'games.readIn' => ({required Object place}) => 'Citește în „${place}”',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Stele: ${stars} din ${total}',
+			_ => null,
+		} ?? switch (path) {
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} la rând!', few: '${n} la rând!', other: '${n} la rând!', ), 
 			'games.letters' => 'ABCD',
 			'games.orderHint' => 'Atinge elementele în ordinea corectă. Atinge un loc ca să-l golești.',
 			'games.matchHint' => 'Atinge un element din stânga, apoi pe cel care i se potrivește din dreapta.',
 			'games.offlineTitle' => 'Joacă offline',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Descarcă lecția acestui curs', few: 'Descarcă cele ${n} lecții ale acestui curs', other: 'Descarcă cele ${n} de lecții ale acestui curs', ), 
 			'games.offlineKept' => 'Curs păstrat pe telefonul tău',
 			'games.offlineLoading' => 'Se descarcă…',

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -61,7 +62,10 @@ Color jesusColor(ReaderPalette palette) => palette.brightness == Brightness.dark
 /// chapter (for what covers the bottom of the screen). [around] (« Autour
 /// du verset »): the verses outside that passage fade then fold away, the
 /// headings too, and [aroundChild] unfolds under it, the passage scrolled to
-/// the top; null, the chapter as always.
+/// the top; null, the chapter as always. [heard] (a recording that gives the
+/// time of its verses): that verse stays lit, and the text follows it as
+/// long as the member stays with it (scrolled elsewhere, nothing moves until
+/// they come back to it).
 class ChapterView extends HookConsumerWidget {
   const ChapterView({
     required this.version,
@@ -73,6 +77,7 @@ class ChapterView extends HookConsumerWidget {
     required this.onTapVerse,
     this.focus,
     this.onFocused,
+    this.heard,
     this.footer,
     this.bookmarked = false,
     this.noted = const {},
@@ -99,6 +104,9 @@ class ChapterView extends HookConsumerWidget {
   /// A verse to show, then [onFocused] is called.
   final int? focus;
   final VoidCallback? onFocused;
+
+  /// The verse heard now.
+  final int? heard;
   final Widget? footer;
   final bool bookmarked;
 
@@ -199,6 +207,67 @@ class ChapterView extends HookConsumerWidget {
       });
       return null;
     }, [focus, chapter]);
+
+    // the verse heard: the text goes on when it comes near the bottom, if
+    // the one before was in view (the member is reading along)
+    final heardBefore = useRef<int?>(null);
+    final choosing = selected.isNotEmpty || around != null;
+    useEffect(() {
+      final verse = heard;
+      final before = heardBefore.value;
+      heardBefore.value = verse;
+      if (verse == null || choosing) {
+        return null;
+      }
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final target = keys[verse]?.currentContext;
+        if (!context.mounted || target == null || !target.mounted) {
+          return;
+        }
+        final scrollable = Scrollable.maybeOf(target);
+        final viewport = scrollable?.context.findRenderObject();
+        if (scrollable == null ||
+            scrollable.position.isScrollingNotifier.value ||
+            viewport is! RenderBox) {
+          return;
+        }
+        // where a verse is in the page, its top and its bottom
+        (double, double)? placeOf(int? number) =>
+            switch (keys[number]?.currentContext?.findRenderObject()) {
+              final RenderBox box when box.attached => (
+                box.localToGlobal(Offset.zero, ancestor: viewport).dy,
+                box
+                    .localToGlobal(
+                      box.size.bottomLeft(Offset.zero),
+                      ancestor: viewport,
+                    )
+                    .dy,
+              ),
+              _ => null,
+            };
+        final height = viewport.size.height;
+        bool inView((double, double)? place) =>
+            place != null && place.$2 > 0 && place.$1 < height;
+        final place = placeOf(verse);
+        if (before != null && !inView(placeOf(before)) && !inView(place)) {
+          return;
+        }
+        // what covers the bottom of the page counts as out of it
+        final bottom = math.max(height / 2, height - bottomSpace);
+        if (place == null || (place.$1 >= 0 && place.$2 <= bottom)) {
+          return;
+        }
+        unawaited(
+          scrollable.position.ensureVisible(
+            target.findRenderObject()!,
+            alignment: 0.15,
+            duration: AppMotion.of(context, AppMotion.slow),
+            curve: AppMotion.standard,
+          ),
+        );
+      });
+      return null;
+    }, [heard, chapter, choosing]);
 
     // « Autour du verset », or on its way back: the range folded around
     final range = around ?? page.value?.range;
@@ -312,7 +381,10 @@ class ChapterView extends HookConsumerWidget {
                       ?.bookmarked ??
                   false,
               selected: selected.contains(verse.number),
-              lit: lit.value?.verse == verse.number ? lit.value?.times : null,
+              lit: lit.value?.verse == verse.number && heard != verse.number
+                  ? lit.value?.times
+                  : null,
+              heard: heard == verse.number,
               jesus: settings.jesusInRed ? jesusColor(palette) : null,
               onTap: () => onTapVerse(verse),
               noted: noted.contains(verse.number),
@@ -383,6 +455,7 @@ class _VerseLine extends HookWidget {
     required this.bookmarked,
     required this.selected,
     required this.lit,
+    required this.heard,
     required this.jesus,
     required this.onTap,
     required this.noted,
@@ -404,6 +477,9 @@ class _VerseLine extends HookWidget {
 
   /// Just opened from elsewhere: lit a moment (the how-many-th time).
   final int? lit;
+
+  /// Heard now: lit as long as it is.
+  final bool heard;
 
   /// The color of the words of Jesus; null: as the others.
   final Color? jesus;
@@ -572,6 +648,25 @@ class _VerseLine extends HookWidget {
                   builder: (context, light, _) => DecoratedBox(
                     decoration: BoxDecoration(
                       color: palette.accent.withValues(alpha: 0.18 * light),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                  ),
+                ),
+              ),
+            if (tint)
+              PositionedDirectional(
+                start: -6,
+                end: -6,
+                top: 0,
+                bottom: 0,
+                child: AnimatedOpacity(
+                  key: ValueKey('verse-heard-${verse.number}'),
+                  opacity: heard ? 1 : 0,
+                  duration: AppMotion.of(context, AppMotion.medium),
+                  curve: AppMotion.standard,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: palette.accent.withValues(alpha: 0.18),
                       borderRadius: BorderRadius.circular(6),
                     ),
                   ),

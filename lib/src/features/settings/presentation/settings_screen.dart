@@ -19,6 +19,7 @@ import '../../../core/widgets/adaptive.dart';
 import '../../../core/widgets/adaptive_dialogs.dart';
 import '../../../core/widgets/adaptive_menus.dart';
 import '../../../core/widgets/app_toast.dart';
+import '../../../core/widgets/bible_app_notice.dart';
 import '../../../core/widgets/biometric_method.dart';
 import '../../../core/widgets/fade_slide_in.dart';
 import '../../../core/widgets/menu_tile.dart';
@@ -236,6 +237,14 @@ class SettingsScreen extends ConsumerWidget {
               icon: AppIcons.termsTile,
               title: s.terms,
               onTap: () => links.openInApp(sitePage('terms')),
+            ),
+            // the terms of the YouVersion Platform (recordings, pictures,
+            // themes): an app that sells something says its app is free
+            MenuTile(
+              icon: AppIcons.bibleAppTile,
+              title: s.bibleApp,
+              subtitle: t.app.bibleAppFree,
+              onTap: () => links.openInApp(bibleAppUrl),
             ),
           ]),
           FadeSlideIn(

@@ -8,15 +8,15 @@ part of 'bible_recordings.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The manifests of every [BibleRecording] (Trésorsonore, the BSB), read
-/// from the app bundle as one. `rootBundle.load` + `utf8.decode`:
+/// The manifests of the [ownRecordings] (Trésorsonore, the BSB), read from
+/// the app bundle as one; a streamed recording has none. `rootBundle.load` + `utf8.decode`:
 /// `loadString` goes through an isolate above 50 KB.
 
 @ProviderFor(bibleRecordings)
 final bibleRecordingsProvider = BibleRecordingsProvider._();
 
-/// The manifests of every [BibleRecording] (Trésorsonore, the BSB), read
-/// from the app bundle as one. `rootBundle.load` + `utf8.decode`:
+/// The manifests of the [ownRecordings] (Trésorsonore, the BSB), read from
+/// the app bundle as one; a streamed recording has none. `rootBundle.load` + `utf8.decode`:
 /// `loadString` goes through an isolate above 50 KB.
 
 final class BibleRecordingsProvider
@@ -27,8 +27,8 @@ final class BibleRecordingsProvider
           FutureOr<BibleRecordings>
         >
     with $FutureModifier<BibleRecordings>, $FutureProvider<BibleRecordings> {
-  /// The manifests of every [BibleRecording] (Trésorsonore, the BSB), read
-  /// from the app bundle as one. `rootBundle.load` + `utf8.decode`:
+  /// The manifests of the [ownRecordings] (Trésorsonore, the BSB), read from
+  /// the app bundle as one; a streamed recording has none. `rootBundle.load` + `utf8.decode`:
   /// `loadString` goes through an isolate above 50 KB.
   BibleRecordingsProvider._()
     : super(
@@ -56,7 +56,7 @@ final class BibleRecordingsProvider
   }
 }
 
-String _$bibleRecordingsHash() => r'32fdd54c43bddad452efd0c915132e1e3b52ad4d';
+String _$bibleRecordingsHash() => r'407adf5c6faa977bd2d4abc03febee4d0c6fa2bb';
 
 /// Whether the main recording carries music already (tests override it).
 

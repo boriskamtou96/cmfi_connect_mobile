@@ -115,6 +115,7 @@ class _Translations$app$de extends Translations$app$fr {
 	@override String get shareInvite => 'Lade die App CMFI Connect herunter';
 	@override String shareOnApp({required Object what}) => '${what} in CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Die Bible App von YouVersion ist kostenlos. CMFI Connect ist nicht mit YouVersion verbunden.';
 }
 
 // Path: common
@@ -2423,6 +2424,7 @@ class _Translations$settings$de extends Translations$settings$fr {
 	@override String get contact => 'Kontakt';
 	@override String get privacy => 'Datenschutz';
 	@override String get terms => 'Nutzungsbedingungen';
+	@override String get bibleApp => 'Bible App von YouVersion';
 	@override String get storage => 'Speicher';
 	@override String get bibleAudio => 'Heruntergeladene Hörbibel';
 }
@@ -4130,6 +4132,9 @@ class _Translations$bible$listen$de extends Translations$bible$listen$fr {
 	@override String get pause => 'Pause';
 	@override String get creditHint => 'Website von Trésorsonore öffnen';
 	@override String get creditHintBsb => 'Website OpenBible.com öffnen';
+	@override String get creditHintStreamed => 'Die Rechte dieser Aufnahme ansehen';
+	@override String get streamedOnly => 'Diese Bibel hörst du nur mit Netz: Sie lässt sich nicht auf dem Telefon speichern.';
+	@override String readHeard({required Object version}) => 'Den gehörten Text lesen · ${version}';
 	@override String get progress => 'Fortschritt im Kapitel';
 	@override String progressValue({required Object position, required Object duration}) => '${position} von ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} Min. ${s} Sek.';
@@ -6284,6 +6289,7 @@ extension on TranslationsDe {
 			'app.shareInvite' => 'Lade die App CMFI Connect herunter',
 			'app.shareOnApp' => ({required Object what}) => '${what} in CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Die Bible App von YouVersion ist kostenlos. CMFI Connect ist nicht mit YouVersion verbunden.',
 			'common.retry' => 'Erneut versuchen',
 			'common.cancel' => 'Abbrechen',
 			'common.save' => 'Speichern',
@@ -6789,9 +6795,9 @@ extension on TranslationsDe {
 			'newItem.codeTaken' => 'Dieser Code wird schon verwendet, von einem Standardelement oder von einem deiner Elemente (auch archiviert).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelisation',
-			'newItem.editTitle' => 'Eintrag bearbeiten',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Eintrag bearbeiten',
 			'newItem.save' => 'Speichern',
 			'newItem.saved' => ({required Object code}) => '${code} geändert',
 			'newItem.measuresKept' => 'Was er misst, bleibt gleich: Die schon ausgefüllten Tage behalten es.',
@@ -7303,9 +7309,9 @@ extension on TranslationsDe {
 			'premium.yearTitle' => '„Dein Jahr mit Gott“',
 			'premium.yearText' => 'Die Geschichte deines Jahres: deine Treue, deine Gebetszeit, deine Höhepunkte – zum Behalten und Teilen.',
 			'premium.freeForAll' => 'Die Bibel, das Gebet, die Rückzüge, der Bericht und die Lieder bleiben für alle kostenlos.',
-			'premium.includes' => 'Mit Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Mit Premium',
 			'premium.end.channel' => 'Ende von Premium',
 			'premium.end.weekTitle' => 'Dein Premium endet bald',
 			'premium.end.weekBody' => ({required Object date}) => 'Noch 7 Tage, bis zum ${date}. Verlängere es, um dein Jahr und dein Widget zu behalten.',
@@ -7817,9 +7823,9 @@ extension on TranslationsDe {
 			'bible.downloadDone' => ({required Object version}) => '${version} ist auf deinem Handy',
 			'bible.removeDownload' => 'Vom Handy entfernen',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} vom Handy entfernen?',
-			'bible.removeDownloadText' => 'Die Kapitel, die du schon gelesen hast, bleiben ohne Netz verfügbar.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Die Kapitel, die du schon gelesen hast, bleiben ohne Netz verfügbar.',
 			'bible.offline' => 'Dieses Kapitel ist noch nicht auf deinem Handy. Geh wieder online oder lade diese Bibel herunter, um sie ohne Netz zu lesen.',
 			'bible.notInVersion' => 'Diese Stelle gibt es in dieser Übersetzung nicht.',
 			'bible.marks' => 'Meine Verse',
@@ -7891,6 +7897,9 @@ extension on TranslationsDe {
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Website von Trésorsonore öffnen',
 			'bible.listen.creditHintBsb' => 'Website OpenBible.com öffnen',
+			'bible.listen.creditHintStreamed' => 'Die Rechte dieser Aufnahme ansehen',
+			'bible.listen.streamedOnly' => 'Diese Bibel hörst du nur mit Netz: Sie lässt sich nicht auf dem Telefon speichern.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Den gehörten Text lesen · ${version}',
 			'bible.listen.progress' => 'Fortschritt im Kapitel',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} von ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} Min. ${s} Sek.',
@@ -8328,12 +8337,12 @@ extension on TranslationsDe {
 			'biblePlan.scopes.oldTestament' => 'Das Alte Testament',
 			'biblePlan.scopes.psalmsProverbs' => 'Psalmen und Sprüche',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Kap.', other: '${n} Kap.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Altes Testament',
 			'biblePlan.newTestament' => 'Neues Testament',
 			'biblePlan.order' => 'Reihenfolge',
 			'biblePlan.orders.canonical' => 'Buch für Buch',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AT + NT jeden Tag',
 			'biblePlan.reminder' => 'Tägliche Erinnerung',
 			'biblePlan.reminderAt' => 'Uhrzeit der Erinnerung',
@@ -8842,12 +8851,12 @@ extension on TranslationsDe {
 			'finances.categories.health' => 'Gesundheit',
 			'finances.categories.education' => 'Bildung und Kinder',
 			'finances.categories.family' => 'Familie und Hilfe',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Kleidung',
 			'finances.categories.leisure' => 'Ausgehen und Freizeit',
 			'finances.categories.other' => 'Sonstiges',
 			'finances.plan.title' => 'Mein Plan für den Monat',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Trag dein Einkommen ein: Dein Plan füllt sich von selbst.',
 			'finances.plan.fixed' => 'fest',
 			'finances.plan.toGive' => ({required Object amount}) => 'Zu geben: ${amount}',
@@ -9233,6 +9242,7 @@ extension on TranslationsDe {
 			'settings.contact' => 'Kontakt',
 			'settings.privacy' => 'Datenschutz',
 			'settings.terms' => 'Nutzungsbedingungen',
+			'settings.bibleApp' => 'Bible App von YouVersion',
 			'settings.storage' => 'Speicher',
 			'settings.bibleAudio' => 'Heruntergeladene Hörbibel',
 			'reading.title' => 'Meine Lektüre',
@@ -9355,13 +9365,13 @@ extension on TranslationsDe {
 			'games.offlineLoading' => 'Wird heruntergeladen …',
 			'games.offlineUpdate' => 'Aktualisieren',
 			'games.offlineRemove' => 'Vom Handy entfernen',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineDone' => 'Kurs gespeichert: Du kannst ohne Netz spielen.',
 			'games.offlineBanner' => 'Offline: Deine Lektionen werden gesendet, sobald das Netz zurück ist.',
 			'games.flightShort' => 'Bonus',
 			'games.offlineKeptShort' => 'Gespeichert',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Lektion', other: '${n} Lektionen', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.flightTitle' => 'Vers im Flug',
 			'games.flightText' => 'Bonus: Fange die Wörter eines Verses der Reihe nach',
 			'games.flightHint' => 'Tippe über oder unter Zoé, um sie fliegen zu lassen, und fange die Wörter der Reihe nach.',

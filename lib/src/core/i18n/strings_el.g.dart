@@ -115,6 +115,7 @@ class _Translations$app$el extends Translations$app$fr {
 	@override String get shareInvite => 'Κατέβασε την εφαρμογή CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} στο CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Η εφαρμογή Bible App της YouVersion είναι δωρεάν. Το CMFI Connect δεν συνδέεται με τη YouVersion.';
 }
 
 // Path: common
@@ -2424,6 +2425,7 @@ class _Translations$settings$el extends Translations$settings$fr {
 	@override String get contact => 'Επικοινωνία';
 	@override String get privacy => 'Απόρρητο';
 	@override String get terms => 'Όροι χρήσης';
+	@override String get bibleApp => 'Bible App της YouVersion';
 	@override String get storage => 'Αποθηκευτικός χώρος';
 	@override String get bibleAudio => 'Βίβλος σε ήχο που έχει κατέβει';
 }
@@ -4131,6 +4133,9 @@ class _Translations$bible$listen$el extends Translations$bible$listen$fr {
 	@override String get pause => 'Παύση';
 	@override String get creditHint => 'Άνοιγμα της ιστοσελίδας Trésorsonore';
 	@override String get creditHintBsb => 'Άνοιγμα του ιστότοπου OpenBible.com';
+	@override String get creditHintStreamed => 'Δες τα δικαιώματα αυτής της ηχογράφησης';
+	@override String get streamedOnly => 'Αυτή η Βίβλος ακούγεται με δίκτυο: δεν αποθηκεύεται στο τηλέφωνο.';
+	@override String readHeard({required Object version}) => 'Διάβασε το κείμενο που ακούς · ${version}';
 	@override String get progress => 'Πρόοδος του κεφαλαίου';
 	@override String progressValue({required Object position, required Object duration}) => '${position} από ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} λ ${s} δ';
@@ -6293,6 +6298,7 @@ extension on TranslationsEl {
 			'app.shareInvite' => 'Κατέβασε την εφαρμογή CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} στο CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Η εφαρμογή Bible App της YouVersion είναι δωρεάν. Το CMFI Connect δεν συνδέεται με τη YouVersion.',
 			'common.retry' => 'Δοκίμασε ξανά',
 			'common.cancel' => 'Ακύρωση',
 			'common.save' => 'Αποθήκευση',
@@ -6798,9 +6804,9 @@ extension on TranslationsEl {
 			'newItem.codeTaken' => 'Αυτός ο κωδικός χρησιμοποιείται ήδη, από ένα βασικό στοιχείο ή από ένα δικό σου (ακόμη και αρχειοθετημένο).',
 			'newItem.codeHint' => 'ΕΥΑΓ',
 			'newItem.labelHint' => 'Ευαγγελισμός',
-			'newItem.editTitle' => 'Επεξεργασία στοιχείου',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Επεξεργασία στοιχείου',
 			'newItem.save' => 'Αποθήκευση',
 			'newItem.saved' => ({required Object code}) => 'Το ${code} ενημερώθηκε.',
 			'newItem.measuresKept' => 'Αυτό που μετράει δεν αλλάζει: οι ημέρες που έχουν ήδη συμπληρωθεί το κρατούν.',
@@ -7312,9 +7318,9 @@ extension on TranslationsEl {
 			'premium.yearTitle' => '«Η χρονιά σου με τον Θεό»',
 			'premium.yearText' => 'Η ιστορία της χρονιάς σου: η πιστότητά σου, ο χρόνος προσευχής σου, οι κορυφαίες στιγμές σου, για να τα κρατήσεις και να τα μοιραστείς.',
 			'premium.freeForAll' => 'Η Βίβλος, η προσευχή, οι αναχωρήσεις, η αναφορά και οι ύμνοι μένουν δωρεάν για όλους.',
-			'premium.includes' => 'Με το Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Με το Premium',
 			'premium.end.channel' => 'Λήξη του Premium',
 			'premium.end.weekTitle' => 'Το Premium σου λήγει σύντομα',
 			'premium.end.weekBody' => ({required Object date}) => 'Απομένουν 7 ημέρες, έως τις ${date}. Παράτεινέ το για να κρατήσεις τη χρονιά σου και το widget σου.',
@@ -7826,9 +7832,9 @@ extension on TranslationsEl {
 			'bible.downloadDone' => ({required Object version}) => 'Η μετάφραση ${version} είναι στο τηλέφωνό σου',
 			'bible.removeDownload' => 'Αφαίρεση από το τηλέφωνο',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Αφαίρεση της μετάφρασης ${version} από το τηλέφωνό σου;',
-			'bible.removeDownloadText' => 'Τα κεφάλαια που έχεις ήδη διαβάσει μένουν διαθέσιμα εκτός σύνδεσης.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Τα κεφάλαια που έχεις ήδη διαβάσει μένουν διαθέσιμα εκτός σύνδεσης.',
 			'bible.offline' => 'Αυτό το κεφάλαιο δεν είναι ακόμη στο τηλέφωνό σου. Συνδέσου ξανά ή κατέβασε αυτή τη Βίβλο για να το διαβάσεις χωρίς δίκτυο.',
 			'bible.notInVersion' => 'Αυτό το χωρίο δεν υπάρχει σε αυτή τη μετάφραση.',
 			'bible.marks' => 'Οι στίχοι μου',
@@ -7900,6 +7906,9 @@ extension on TranslationsEl {
 			'bible.listen.pause' => 'Παύση',
 			'bible.listen.creditHint' => 'Άνοιγμα της ιστοσελίδας Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Άνοιγμα του ιστότοπου OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Δες τα δικαιώματα αυτής της ηχογράφησης',
+			'bible.listen.streamedOnly' => 'Αυτή η Βίβλος ακούγεται με δίκτυο: δεν αποθηκεύεται στο τηλέφωνο.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Διάβασε το κείμενο που ακούς · ${version}',
 			'bible.listen.progress' => 'Πρόοδος του κεφαλαίου',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} από ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} λ ${s} δ',
@@ -8337,12 +8346,12 @@ extension on TranslationsEl {
 			'biblePlan.scopes.oldTestament' => 'Η Παλαιά Διαθήκη',
 			'biblePlan.scopes.psalmsProverbs' => 'Ψαλμοί και Παροιμίες',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} κεφ.', other: '${n} κεφ.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Παλαιά Διαθήκη',
 			'biblePlan.newTestament' => 'Καινή Διαθήκη',
 			'biblePlan.order' => 'Σειρά',
 			'biblePlan.orders.canonical' => 'Βιβλίο προς βιβλίο',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'ΠΔ + ΚΔ κάθε ημέρα',
 			'biblePlan.reminder' => 'Ημερήσια υπενθύμιση',
 			'biblePlan.reminderAt' => 'Ώρα υπενθύμισης',
@@ -8851,12 +8860,12 @@ extension on TranslationsEl {
 			'finances.categories.health' => 'Υγεία',
 			'finances.categories.education' => 'Εκπαίδευση και παιδιά',
 			'finances.categories.family' => 'Οικογένεια και στήριξη',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Ρουχισμός',
 			'finances.categories.leisure' => 'Έξοδοι και ψυχαγωγία',
 			'finances.categories.other' => 'Άλλα',
 			'finances.plan.title' => 'Το πλάνο μου για τον μήνα',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Κατάγραψε το εισόδημά σου: το πλάνο σου συμπληρώνεται μόνο του.',
 			'finances.plan.fixed' => 'σταθερό',
 			'finances.plan.toGive' => ({required Object amount}) => 'Προς απόδοση: ${amount}',
@@ -9250,6 +9259,7 @@ extension on TranslationsEl {
 			'settings.contact' => 'Επικοινωνία',
 			'settings.privacy' => 'Απόρρητο',
 			'settings.terms' => 'Όροι χρήσης',
+			'settings.bibleApp' => 'Bible App της YouVersion',
 			'settings.storage' => 'Αποθηκευτικός χώρος',
 			'settings.bibleAudio' => 'Βίβλος σε ήχο που έχει κατέβει',
 			'reading.title' => 'Η ανάγνωσή μου',
@@ -9364,13 +9374,13 @@ extension on TranslationsEl {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Αστέρια: ${stars} από ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} στη σειρά!', other: '${n} στη σειρά!', ), 
 			'games.letters' => 'ΑΒΓΔ',
+			_ => null,
+		} ?? switch (path) {
 			'games.orderHint' => 'Πάτησε τα στοιχεία με τη σωστή σειρά. Πάτησε μια θέση για να την αδειάσεις.',
 			'games.matchHint' => 'Πάτησε ένα στοιχείο αριστερά και μετά αυτό που ταιριάζει δεξιά.',
 			'games.offlineTitle' => 'Παίξε εκτός σύνδεσης',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Κατέβασε το μάθημα αυτού του μαθήματος-πορείας', other: 'Κατέβασε τα ${n} μαθήματα αυτής της πορείας', ), 
 			'games.offlineKept' => 'Η πορεία είναι αποθηκευμένη στο τηλέφωνό σου',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'Λήψη…',
 			'games.offlineUpdate' => 'Ενημέρωση',
 			'games.offlineRemove' => 'Αφαίρεση από το τηλέφωνο',

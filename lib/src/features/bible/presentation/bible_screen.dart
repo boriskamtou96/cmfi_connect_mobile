@@ -48,15 +48,16 @@ import '../application/bible_position.dart';
 import '../application/bible_reading.dart';
 import '../application/bible_settings.dart';
 import '../application/bible_tags.dart';
+import '../application/heard_verse.dart';
 import '../application/memory_verses.dart';
 import '../application/reader_v2.dart';
 import '../domain/bible.dart';
-import '../domain/bible_audio.dart';
 import '../domain/bible_version.dart';
 import 'bible_study_home.dart';
 import 'concordance_screen.dart';
 import 'listening/ambient_sheet.dart';
 import 'listening/floating_reader_pill.dart';
+import 'listening/heard_text_pill.dart';
 import 'listening/now_playing_bar.dart';
 import 'widgets/around_verse.dart';
 import 'widgets/bible_books_sheet.dart';
@@ -178,6 +179,8 @@ class _Reader extends HookConsumerWidget {
     // version: Trésorsonore, the BSB)
     final recording = recordingOf(ref);
     final tresor = recording != null;
+    // its verses have their time, good for the words shown
+    final timed = recording?.streamed?.texts.contains(version.id) ?? false;
     final audio = tresor ? ref.watch(bibleAudioProvider) : null;
     // read with the new reader: the music lowers under the voice
     final music = v2 ? ref.watch(ambientMusicProvider) : null;
@@ -207,9 +210,23 @@ class _Reader extends HookConsumerWidget {
 
     ref.listen(bibleVersionProvider, (_, version) {
       final heard = ref.read(bibleAudioProvider)?.variant.recording;
-      if (heard != null && heard != recordingFor(version.language)) {
+      if (heard != null && heard.language != version.language) {
         stopTresorsonore();
       }
+    });
+    // the recording goes on to the next chapter: the page turns with it when
+    // it showed the one heard, in the words heard
+    ref.listen(bibleAudioProvider, (before, now) {
+      if (before == null ||
+          now == null ||
+          before.chapter == now.chapter ||
+          before.chapter != current ||
+          !now.reads(version.id) ||
+          selected.value.isNotEmpty ||
+          around.value != null) {
+        return;
+      }
+      unawaited(ref.read(biblePositionProvider.notifier).set(now.chapter));
     });
     ref.listen(bibleReaderV2Provider, (_, on) {
       if (!on) {
@@ -548,6 +565,15 @@ class _Reader extends HookConsumerWidget {
                 subject: label(verses),
                 origin: originOf(anchor),
               );
+        case ListenFromVerse() when timed:
+          playRecordedBible(
+            ref,
+            BibleRef(
+              current.book,
+              current.chapter,
+              verses.map((verse) => verse.number).reduce(min),
+            ),
+          );
         case ListenFromVerse() when tresor:
           // no timing per verse: the chapter, from its start, and it says so
           playRecordedBible(ref, current);
@@ -849,6 +875,8 @@ class _Reader extends HookConsumerWidget {
                                         palette: palette,
                                       ),
                                       if (tresor) ...[
+                                        if (audio != null)
+                                          HeardTextPill(audio: audio),
                                         NowPlayingBar(
                                           onOpen: openListening,
                                           onMusic: onMusic,
@@ -885,7 +913,7 @@ class _Reader extends HookConsumerWidget {
                                     onTab: (tab) => panelTab.value = tab,
                                     onHeight: (height) =>
                                         panelHeight.value = height,
-                                    listenFromStart: tresor,
+                                    listenFromStart: tresor && !timed,
                                     onAction: act,
                                     onClose: () => selected.value = {},
                                   )
@@ -1503,6 +1531,13 @@ class _ChapterPage extends ConsumerWidget {
       place.chapter,
     );
     final chapter = ref.watch(provider);
+    final heard = v2
+        ? ref.watch(
+            litVerseProvider.select(
+              (lit) => lit?.chapterRef == place ? lit?.verse : null,
+            ),
+          )
+        : null;
 
     return switch (chapter) {
       AsyncValue(value: final chapter?) => ChapterView(
@@ -1516,6 +1551,7 @@ class _ChapterPage extends ConsumerWidget {
         onTapVerse: onTapVerse,
         focus: focus,
         onFocused: onFocused,
+        heard: heard,
         noted: noted,
         tagged: tagged,
         onTapSign: onTapSign,

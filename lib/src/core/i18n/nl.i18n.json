@@ -5,7 +5,8 @@
     "languageName": "Nederlands",
     "shareInvite": "Download de CMFI Connect-app",
     "shareOnApp": "{what} op CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "De Bible App van YouVersion is gratis. CMFI Connect is niet verbonden aan YouVersion."
   },
   "common": {
     "retry": "Opnieuw proberen",
@@ -2052,6 +2053,9 @@
       "pause": "Pauzeren",
       "creditHint": "Open de website van Trésorsonore",
       "creditHintBsb": "De website OpenBible.com openen",
+      "creditHintStreamed": "De rechten van deze opname bekijken",
+      "streamedOnly": "Deze Bijbel beluister je met internet: hij blijft niet op je telefoon staan.",
+      "readHeard": "Lees de tekst die je hoort · {version}",
       "progress": "Voortgang van het hoofdstuk",
       "progressValue": "{position} van {duration}",
       "minutes": "{m} min {s} s",
@@ -3870,6 +3874,7 @@
     "contact": "Contact opnemen",
     "privacy": "Privacy",
     "terms": "Gebruiksvoorwaarden",
+    "bibleApp": "Bible App van YouVersion",
     "storage": "Opslag",
     "bibleAudio": "Gedownloade audiobijbel"
   },

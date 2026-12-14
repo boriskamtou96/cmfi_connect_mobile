@@ -115,6 +115,7 @@ class _Translations$app$hi extends Translations$app$fr {
 	@override String get shareInvite => 'CMFI Connect ऐप डाउनलोड करो';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect पर ${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'YouVersion का Bible App मुफ़्त है। CMFI Connect, YouVersion से संबद्ध नहीं है।';
 }
 
 // Path: common
@@ -2420,6 +2421,7 @@ class _Translations$settings$hi extends Translations$settings$fr {
 	@override String get contact => 'हमसे संपर्क करो';
 	@override String get privacy => 'गोपनीयता';
 	@override String get terms => 'उपयोग की शर्तें';
+	@override String get bibleApp => 'YouVersion का Bible App';
 	@override String get storage => 'स्टोरेज';
 	@override String get bibleAudio => 'डाउनलोड की गई ऑडियो बाइबल';
 }
@@ -4127,6 +4129,9 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get pause => 'रोकें';
 	@override String get creditHint => 'Trésorsonore की वेबसाइट खोलें';
 	@override String get creditHintBsb => 'OpenBible.com वेबसाइट खोलें';
+	@override String get creditHintStreamed => 'इस रिकॉर्डिंग के अधिकार देखें';
+	@override String get streamedOnly => 'यह बाइबल नेटवर्क के साथ ही सुनी जाती है: इसे फ़ोन पर नहीं रखा जा सकता।';
+	@override String readHeard({required Object version}) => 'सुना जा रहा पाठ पढ़ें · ${version}';
 	@override String get progress => 'अध्याय की प्रगति';
 	@override String progressValue({required Object duration, required Object position}) => '${duration} में से ${position}';
 	@override String minutes({required Object m, required Object s}) => '${m} मि. ${s} से.';
@@ -6279,6 +6284,7 @@ extension on TranslationsHi {
 			'app.shareInvite' => 'CMFI Connect ऐप डाउनलोड करो',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect पर ${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'YouVersion का Bible App मुफ़्त है। CMFI Connect, YouVersion से संबद्ध नहीं है।',
 			'common.retry' => 'फिर से कोशिश करो',
 			'common.cancel' => 'रद्द करो',
 			'common.save' => 'सेव करो',
@@ -6784,9 +6790,9 @@ extension on TranslationsHi {
 			'newItem.codeTaken' => 'यह कोड पहले से इस्तेमाल हो रहा है, किसी मानक आइटम में या तुम्हारे किसी आइटम में (आर्काइव किए गए आइटम भी)।',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'सुसमाचार प्रचार',
-			'newItem.editTitle' => 'आइटम बदलें',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'आइटम बदलें',
 			'newItem.save' => 'सहेजें',
 			'newItem.saved' => ({required Object code}) => '${code} बदला गया',
 			'newItem.measuresKept' => 'यह क्या मापता है, वह नहीं बदलता: पहले भरे गए दिन उसे रखते हैं।',
@@ -7298,9 +7304,9 @@ extension on TranslationsHi {
 			'premium.yearTitle' => '“परमेश्वर के साथ आपका साल”',
 			'premium.yearText' => 'आपके साल की कहानी: आपकी विश्वासयोग्यता, प्रार्थना का समय, खास पल — सहेजने और बाँटने के लिए।',
 			'premium.freeForAll' => 'बाइबल, प्रार्थना, रिट्रीट, रिपोर्ट और भजन सभी के लिए हमेशा मुफ़्त हैं।',
-			'premium.includes' => 'Premium के साथ',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premium के साथ',
 			'premium.end.channel' => 'Premium की समाप्ति',
 			'premium.end.weekTitle' => 'तुम्हारा Premium जल्द ख़त्म होगा',
 			'premium.end.weekBody' => ({required Object date}) => '7 दिन बाक़ी हैं, ${date} तक। अपना साल और विजेट बनाए रखने के लिए इसे आगे बढ़ाओ।',
@@ -7812,9 +7818,9 @@ extension on TranslationsHi {
 			'bible.downloadDone' => ({required Object version}) => '${version} आपके फ़ोन पर है',
 			'bible.removeDownload' => 'फ़ोन से हटाएँ',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
-			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
 			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
 			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			'bible.marks' => 'मेरे पद',
@@ -7886,6 +7892,9 @@ extension on TranslationsHi {
 			'bible.listen.pause' => 'रोकें',
 			'bible.listen.creditHint' => 'Trésorsonore की वेबसाइट खोलें',
 			'bible.listen.creditHintBsb' => 'OpenBible.com वेबसाइट खोलें',
+			'bible.listen.creditHintStreamed' => 'इस रिकॉर्डिंग के अधिकार देखें',
+			'bible.listen.streamedOnly' => 'यह बाइबल नेटवर्क के साथ ही सुनी जाती है: इसे फ़ोन पर नहीं रखा जा सकता।',
+			'bible.listen.readHeard' => ({required Object version}) => 'सुना जा रहा पाठ पढ़ें · ${version}',
 			'bible.listen.progress' => 'अध्याय की प्रगति',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} में से ${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} मि. ${s} से.',
@@ -8323,12 +8332,12 @@ extension on TranslationsHi {
 			'biblePlan.scopes.oldTestament' => 'पुराना नियम',
 			'biblePlan.scopes.psalmsProverbs' => 'भजन संहिता और नीतिवचन',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'पुराना नियम',
 			'biblePlan.newTestament' => 'नया नियम',
 			'biblePlan.order' => 'क्रम',
 			'biblePlan.orders.canonical' => 'पुस्तक दर पुस्तक',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'पुराना + नया हर दिन',
 			'biblePlan.reminder' => 'रोज़ का रिमाइंडर',
 			'biblePlan.reminderAt' => 'रिमाइंडर का समय',
@@ -8837,12 +8846,12 @@ extension on TranslationsHi {
 			'finances.categories.health' => 'स्वास्थ्य',
 			'finances.categories.education' => 'शिक्षा और बच्चे',
 			'finances.categories.family' => 'परिवार और सहायता',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'कपड़े',
 			'finances.categories.leisure' => 'घूमना और मनोरंजन',
 			'finances.categories.other' => 'अन्य',
 			'finances.plan.title' => 'इस महीने की मेरी योजना',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'अपनी आय लिखो: तुम्हारी योजना अपने आप भर जाती है।',
 			'finances.plan.fixed' => 'तय',
 			'finances.plan.toGive' => ({required Object amount}) => 'देना है: ${amount}',
@@ -9226,6 +9235,7 @@ extension on TranslationsHi {
 			'settings.contact' => 'हमसे संपर्क करो',
 			'settings.privacy' => 'गोपनीयता',
 			'settings.terms' => 'उपयोग की शर्तें',
+			'settings.bibleApp' => 'YouVersion का Bible App',
 			'settings.storage' => 'स्टोरेज',
 			'settings.bibleAudio' => 'डाउनलोड की गई ऑडियो बाइबल',
 			'reading.title' => 'मेरा पठन',
@@ -9350,13 +9360,13 @@ extension on TranslationsHi {
 			'games.offlineRemove' => 'फ़ोन से हटाओ',
 			'games.offlineDone' => 'कोर्स रखा गया: अब बिना नेटवर्क खेल सकते हो।',
 			'games.offlineBanner' => 'ऑफ़लाइन: नेटवर्क लौटते ही तुम्हारे पाठ भेज दिए जाएँगे।',
+			_ => null,
+		} ?? switch (path) {
 			'games.flightShort' => 'बोनस',
 			'games.offlineKeptShort' => 'रखा है',
 			'games.offlineShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पाठ', other: '${n} पाठ', ), 
 			'games.flightTitle' => 'उड़ता वचन',
 			'games.flightText' => 'बोनस: वचन के शब्दों को क्रम से पकड़ो',
-			_ => null,
-		} ?? switch (path) {
 			'games.flightHint' => 'ज़ोए को उड़ाने के लिए उसके ऊपर या नीचे छुओ, और शब्दों को क्रम से पकड़ो।',
 			'games.flightWon' => 'वचन याद हो गया!',
 			'games.flightLost' => 'ज़ोए के दिल ख़त्म हो गए',

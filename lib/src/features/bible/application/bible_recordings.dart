@@ -7,14 +7,14 @@ import '../domain/bible_audio.dart';
 
 part 'bible_recordings.g.dart';
 
-/// The manifests of every [BibleRecording] (Trésorsonore, the BSB), read
-/// from the app bundle as one. `rootBundle.load` + `utf8.decode`:
+/// The manifests of the [ownRecordings] (Trésorsonore, the BSB), read from
+/// the app bundle as one; a streamed recording has none. `rootBundle.load` + `utf8.decode`:
 /// `loadString` goes through an isolate above 50 KB.
 @Riverpod(keepAlive: true)
 Future<BibleRecordings> bibleRecordings(Ref ref) async {
   final all = <BibleRecordings>[];
-  for (final recording in BibleRecording.values) {
-    final data = await rootBundle.load(recording.asset);
+  for (final asset in BibleRecording.values.map((one) => one.asset).nonNulls) {
+    final data = await rootBundle.load(asset);
     final text = utf8.decode(
       data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
     );

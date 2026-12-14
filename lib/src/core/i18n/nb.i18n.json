@@ -5,7 +5,8 @@
     "languageName": "Norsk bokmål",
     "shareInvite": "Last ned CMFI Connect-appen",
     "shareOnApp": "{what} på CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersions Bible App er gratis. CMFI Connect er ikke tilknyttet YouVersion."
   },
   "common": {
     "retry": "Prøv igjen",
@@ -2052,6 +2053,9 @@
       "pause": "Pause",
       "creditHint": "Åpne nettstedet til Trésorsonore",
       "creditHintBsb": "Åpne nettstedet OpenBible.com",
+      "creditHintStreamed": "Se rettighetene til dette opptaket",
+      "streamedOnly": "Denne Bibelen krever nett: den kan ikke lagres på telefonen.",
+      "readHeard": "Les teksten du hører · {version}",
       "progress": "Framdrift i kapitlet",
       "progressValue": "{position} av {duration}",
       "minutes": "{m} min {s} s",
@@ -3865,6 +3869,7 @@
     "contact": "Kontakt oss",
     "privacy": "Personvern",
     "terms": "Vilkår for bruk",
+    "bibleApp": "YouVersions Bible App",
     "storage": "Lagring",
     "bibleAudio": "Nedlastet lydbibel"
   },

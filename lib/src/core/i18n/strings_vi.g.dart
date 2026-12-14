@@ -115,6 +115,7 @@ class _Translations$app$vi extends Translations$app$fr {
 	@override String get shareInvite => 'Tải ứng dụng CMFI Connect nhé';
 	@override String shareOnApp({required Object what}) => '${what} trên CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Bible App của YouVersion miễn phí. CMFI Connect không liên kết với YouVersion.';
 }
 
 // Path: common
@@ -2327,6 +2328,7 @@ class _Translations$settings$vi extends Translations$settings$fr {
 	@override String get contact => 'Liên hệ với chúng tôi';
 	@override String get privacy => 'Quyền riêng tư';
 	@override String get terms => 'Điều khoản sử dụng';
+	@override String get bibleApp => 'Bible App của YouVersion';
 	@override String get storage => 'Bộ nhớ';
 	@override String get bibleAudio => 'Kinh Thánh nói đã tải';
 }
@@ -3992,6 +3994,9 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get pause => 'Tạm dừng';
 	@override String get creditHint => 'Mở trang web Trésorsonore';
 	@override String get creditHintBsb => 'Mở trang OpenBible.com';
+	@override String get creditHintStreamed => 'Xem bản quyền của bản ghi âm này';
+	@override String get streamedOnly => 'Bản Kinh Thánh này cần mạng để nghe: không thể lưu trên điện thoại.';
+	@override String readHeard({required Object version}) => 'Đọc bản văn đang nghe · ${version}';
 	@override String get progress => 'Tiến độ chương';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} phút ${s} giây';
@@ -6126,6 +6131,7 @@ extension on TranslationsVi {
 			'app.shareInvite' => 'Tải ứng dụng CMFI Connect nhé',
 			'app.shareOnApp' => ({required Object what}) => '${what} trên CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Bible App của YouVersion miễn phí. CMFI Connect không liên kết với YouVersion.',
 			'common.retry' => 'Thử lại',
 			'common.cancel' => 'Hủy',
 			'common.save' => 'Lưu',
@@ -6631,9 +6637,9 @@ extension on TranslationsVi {
 			'newItem.codeTaken' => 'Mã này đã được dùng, bởi một mục mặc định hoặc một mục của bạn (kể cả mục đã lưu trữ).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Truyền giảng',
-			'newItem.editTitle' => 'Sửa mục',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Sửa mục',
 			'newItem.save' => 'Lưu',
 			'newItem.saved' => ({required Object code}) => 'Đã cập nhật ${code}.',
 			'newItem.measuresKept' => 'Cách đo không thay đổi: những ngày đã điền vẫn giữ nguyên.',
@@ -7145,9 +7151,9 @@ extension on TranslationsVi {
 			'premium.yearTitle' => '“Năm của bạn với Đức Chúa Trời”',
 			'premium.yearText' => 'Câu chuyện về năm của bạn: sự thành tín, thời gian cầu nguyện, những điểm nổi bật, để lưu giữ và chia sẻ.',
 			'premium.freeForAll' => 'Kinh Thánh, cầu nguyện, giờ tĩnh nguyện, báo cáo và thánh ca vẫn miễn phí cho mọi người.',
-			'premium.includes' => 'Với Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Với Premium',
 			'premium.end.channel' => 'Premium sắp hết hạn',
 			'premium.end.weekTitle' => 'Premium của bạn sắp hết hạn',
 			'premium.end.weekBody' => ({required Object date}) => 'Còn 7 ngày, đến ${date}. Hãy gia hạn để giữ năm của bạn và tiện ích.',
@@ -7659,9 +7665,9 @@ extension on TranslationsVi {
 			'bible.downloadDone' => ({required Object version}) => '${version} đã có trên điện thoại của bạn',
 			'bible.removeDownload' => 'Xóa khỏi điện thoại',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Xóa ${version} khỏi điện thoại?',
-			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
 			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
 			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
 			'bible.marks' => 'Các câu của tôi',
@@ -7733,6 +7739,9 @@ extension on TranslationsVi {
 			'bible.listen.pause' => 'Tạm dừng',
 			'bible.listen.creditHint' => 'Mở trang web Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Mở trang OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Xem bản quyền của bản ghi âm này',
+			'bible.listen.streamedOnly' => 'Bản Kinh Thánh này cần mạng để nghe: không thể lưu trên điện thoại.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Đọc bản văn đang nghe · ${version}',
 			'bible.listen.progress' => 'Tiến độ chương',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} phút ${s} giây',
@@ -8170,12 +8179,12 @@ extension on TranslationsVi {
 			'biblePlan.scopes.oldTestament' => 'Cựu Ước',
 			'biblePlan.scopes.psalmsProverbs' => 'Thi Thiên và Châm Ngôn',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} chương', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Cựu Ước',
 			'biblePlan.newTestament' => 'Tân Ước',
 			'biblePlan.order' => 'Thứ tự',
 			'biblePlan.orders.canonical' => 'Từng sách một',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Cựu Ước + Tân Ước mỗi ngày',
 			'biblePlan.reminder' => 'Nhắc nhở hằng ngày',
 			'biblePlan.reminderAt' => 'Giờ nhắc',
@@ -8684,12 +8693,12 @@ extension on TranslationsVi {
 			'finances.categories.health' => 'Sức khỏe',
 			'finances.categories.education' => 'Học hành và con cái',
 			'finances.categories.family' => 'Gia đình và hỗ trợ',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Quần áo',
 			'finances.categories.leisure' => 'Đi chơi và giải trí',
 			'finances.categories.other' => 'Khác',
 			'finances.plan.title' => 'Kế hoạch tháng của tôi',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Hãy ghi thu nhập của bạn: kế hoạch sẽ tự điền.',
 			'finances.plan.fixed' => 'cố định',
 			'finances.plan.toGive' => ({required Object amount}) => 'Cần dâng: ${amount}',
@@ -9084,6 +9093,7 @@ extension on TranslationsVi {
 			'settings.contact' => 'Liên hệ với chúng tôi',
 			'settings.privacy' => 'Quyền riêng tư',
 			'settings.terms' => 'Điều khoản sử dụng',
+			'settings.bibleApp' => 'Bible App của YouVersion',
 			'settings.storage' => 'Bộ nhớ',
 			'settings.bibleAudio' => 'Kinh Thánh nói đã tải',
 			'reading.title' => 'Việc đọc sách của tôi',
@@ -9197,13 +9207,13 @@ extension on TranslationsVi {
 			'games.readIn' => ({required Object place}) => 'Đọc trong “${place}”',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Sao: ${stars}/${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} liên tiếp!', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.letters' => 'ABCD',
 			'games.orderHint' => 'Chạm vào các mục theo đúng thứ tự. Chạm vào một ô để làm trống.',
 			'games.matchHint' => 'Chạm vào một mục bên trái, rồi chạm vào mục ghép với nó bên phải.',
 			'games.offlineTitle' => 'Chơi ngoại tuyến',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Tải ${n} bài học của khóa này', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineKept' => 'Khóa học đã được lưu trên điện thoại của bạn',
 			'games.offlineLoading' => 'Đang tải…',
 			'games.offlineUpdate' => 'Cập nhật',

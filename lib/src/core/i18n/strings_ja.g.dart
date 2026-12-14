@@ -115,6 +115,7 @@ class _Translations$app$ja extends Translations$app$fr {
 	@override String get shareInvite => 'CMFI Connectアプリをダウンロードしよう';
 	@override String shareOnApp({required Object what}) => 'CMFI Connectの${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'YouVersionのBible Appは無料です。CMFI ConnectはYouVersionと提携していません。';
 }
 
 // Path: common
@@ -2327,6 +2328,7 @@ class _Translations$settings$ja extends Translations$settings$fr {
 	@override String get contact => 'お問い合わせ';
 	@override String get privacy => 'プライバシー';
 	@override String get terms => '利用規約';
+	@override String get bibleApp => 'YouVersionのBible App';
 	@override String get storage => 'ストレージ';
 	@override String get bibleAudio => 'ダウンロードした音声聖書';
 }
@@ -3992,6 +3994,9 @@ class _Translations$bible$listen$ja extends Translations$bible$listen$fr {
 	@override String get pause => '一時停止';
 	@override String get creditHint => 'Trésorsonoreのウェブサイトを開く';
 	@override String get creditHintBsb => 'OpenBible.com のサイトを開く';
+	@override String get creditHintStreamed => 'この録音の権利表示を見る';
+	@override String get streamedOnly => 'この聖書を聴くにはネットワークが必要です。端末には保存できません。';
+	@override String readHeard({required Object version}) => '聴いている本文を読む · ${version}';
 	@override String get progress => '章の進み具合';
 	@override String progressValue({required Object duration, required Object position}) => '${duration}中${position}';
 	@override String minutes({required Object m, required Object s}) => '${m}分${s}秒';
@@ -6130,6 +6135,7 @@ extension on TranslationsJa {
 			'app.shareInvite' => 'CMFI Connectアプリをダウンロードしよう',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connectの${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'YouVersionのBible Appは無料です。CMFI ConnectはYouVersionと提携していません。',
 			'common.retry' => 'もう一度',
 			'common.cancel' => 'キャンセル',
 			'common.save' => '保存',
@@ -6635,9 +6641,9 @@ extension on TranslationsJa {
 			'newItem.codeTaken' => 'このコードはすでに使われています(標準項目か、アーカイブ済みを含むあなたの項目)。',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '伝道',
-			'newItem.editTitle' => '項目を編集',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => '項目を編集',
 			'newItem.save' => '保存',
 			'newItem.saved' => ({required Object code}) => '${code}を更新しました。',
 			'newItem.measuresKept' => '記録するものは変更できません。記入済みの日はそのまま残ります。',
@@ -7149,9 +7155,9 @@ extension on TranslationsJa {
 			'premium.yearTitle' => '「神とともに歩んだ1年」',
 			'premium.yearText' => 'あなたの1年の物語。忠実さ、祈りの時間、ハイライトを、残して分かち合えます。',
 			'premium.freeForAll' => '聖書、祈り、リトリート、報告、賛美歌は、これからもみんな無料です。',
-			'premium.includes' => 'Premiumの内容',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premiumの内容',
 			'premium.end.channel' => 'Premiumの終了',
 			'premium.end.weekTitle' => 'まもなくPremiumが終了します',
 			'premium.end.weekBody' => ({required Object date}) => '${date}まで、あと7日です。1年の振り返りとウィジェットを使い続けるには延長してね。',
@@ -7663,9 +7669,9 @@ extension on TranslationsJa {
 			'bible.downloadDone' => ({required Object version}) => '${version}をスマホに保存しました',
 			'bible.removeDownload' => 'スマホから削除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version}をスマホから削除しますか?',
-			'bible.removeDownloadText' => 'すでに読んだ章は、オフラインでも読めます。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'すでに読んだ章は、オフラインでも読めます。',
 			'bible.offline' => 'この章はまだスマホにありません。オンラインに戻るか、この聖書をダウンロードしてネットワークなしで読んでね。',
 			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
 			'bible.marks' => '私の御言葉',
@@ -7737,6 +7743,9 @@ extension on TranslationsJa {
 			'bible.listen.pause' => '一時停止',
 			'bible.listen.creditHint' => 'Trésorsonoreのウェブサイトを開く',
 			'bible.listen.creditHintBsb' => 'OpenBible.com のサイトを開く',
+			'bible.listen.creditHintStreamed' => 'この録音の権利表示を見る',
+			'bible.listen.streamedOnly' => 'この聖書を聴くにはネットワークが必要です。端末には保存できません。',
+			'bible.listen.readHeard' => ({required Object version}) => '聴いている本文を読む · ${version}',
 			'bible.listen.progress' => '章の進み具合',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration}中${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m}分${s}秒',
@@ -8174,12 +8183,12 @@ extension on TranslationsJa {
 			'biblePlan.scopes.oldTestament' => '旧約聖書',
 			'biblePlan.scopes.psalmsProverbs' => '詩編と箴言',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}章', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => '旧約聖書',
 			'biblePlan.newTestament' => '新約聖書',
 			'biblePlan.order' => '順番',
 			'biblePlan.orders.canonical' => '書の順に',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '毎日 旧約+新約',
 			'biblePlan.reminder' => '毎日のリマインダー',
 			'biblePlan.reminderAt' => 'リマインダーの時刻',
@@ -8688,12 +8697,12 @@ extension on TranslationsJa {
 			'finances.categories.health' => '健康',
 			'finances.categories.education' => '教育と子ども',
 			'finances.categories.family' => '家族と支援',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => '衣服',
 			'finances.categories.leisure' => 'お出かけと娯楽',
 			'finances.categories.other' => 'その他',
 			'finances.plan.title' => '今月のわたしの計画',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => '収入を記録しよう。計画が自動で埋まります。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => 'ささげる額: ${amount}',
@@ -9092,6 +9101,7 @@ extension on TranslationsJa {
 			'settings.contact' => 'お問い合わせ',
 			'settings.privacy' => 'プライバシー',
 			'settings.terms' => '利用規約',
+			'settings.bibleApp' => 'YouVersionのBible App',
 			'settings.storage' => 'ストレージ',
 			'settings.bibleAudio' => 'ダウンロードした音声聖書',
 			'reading.title' => '私の読書',
@@ -9201,13 +9211,13 @@ extension on TranslationsJa {
 			'games.dailyEnd' => 'チャレンジ完了!',
 			'games.seeBoard' => 'ランキングを見る',
 			'games.rank' => ({required Object n}) => '${n}位',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendLater' => '閉じてもだいじょうぶ。接続が戻り次第、自動で送信されます。',
 			'games.readIn' => ({required Object place}) => '「${place}」で読む',
 			'games.levelStars' => ({required Object total, required Object stars}) => 'スター: ${total}個中${stars}個',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}連続!', ), 
 			'games.letters' => 'ABCD',
-			_ => null,
-		} ?? switch (path) {
 			'games.orderHint' => '正しい順にタップしてね。場所をタップすると空になります。',
 			'games.matchHint' => '左の項目をタップして、対応する右の項目をタップしてね。',
 			'games.offlineTitle' => 'オフラインで遊ぶ',

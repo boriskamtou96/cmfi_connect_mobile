@@ -260,6 +260,7 @@ class BibleListenScreen extends HookConsumerWidget {
                           chapter: chapter.chapter,
                           familyLabel: bookFamilyLabel(t, family),
                           size: cover,
+                          version: recording.abbreviation,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),

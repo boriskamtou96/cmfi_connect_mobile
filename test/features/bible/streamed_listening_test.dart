@@ -120,6 +120,8 @@ void main() {
     expect(files.downloads, isEmpty);
 
     expect(find.byType(BibleListenScreen), findsOneWidget);
+    // on the cover
+    expect(find.text('L12'), findsOneWidget);
     expect(
       find.text(BibleRecording.luther1912.streamed!.notice),
       findsOneWidget,

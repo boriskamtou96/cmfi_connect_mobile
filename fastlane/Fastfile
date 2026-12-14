@@ -133,7 +133,8 @@ def forget_native_assets
 end
 
 # A build without Screen Time: the Shield extensions are no longer built nor
-# embedded, and the app no longer asks for Family Controls.
+# embedded, the app no longer asks for Family Controls, and its Swift code no
+# longer imports the Screen Time frameworks (NO_SCREEN_TIME).
 def leave_out_screen_time
   require "xcodeproj"
   project = Xcodeproj::Project.open(File.join(ROOT, "ios", "Runner.xcodeproj"))
@@ -142,6 +143,10 @@ def leave_out_screen_time
   runner.copy_files_build_phases.each do |phase|
     phase.files.select { |file| SHIELD_TARGETS.any? { |name| file.display_name.to_s.start_with?(name) } }
          .each { |file| phase.remove_build_file(file) }
+  end
+  runner.build_configurations.each do |config|
+    conditions = config.build_settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] || "$(inherited)"
+    config.build_settings["SWIFT_ACTIVE_COMPILATION_CONDITIONS"] = "#{Array(conditions).join(' ')} NO_SCREEN_TIME"
   end
   project.save
   sh("/usr/libexec/PlistBuddy -c 'Delete :com.apple.developer.family-controls' " \
@@ -301,6 +306,7 @@ platform :ios do
       },
     )
     check_native_assets(ipa: lane_context[SharedValues::IPA_OUTPUT_PATH])
+    check_screen_time(ipa: lane_context[SharedValues::IPA_OUTPUT_PATH]) unless screen_time
     upload_dart_symbols("ios", flavor)
   end
 
@@ -315,6 +321,23 @@ platform :ios do
       platform = sh("vtool -show-build #{binary.shellescape} | awk '/platform/ {print $2}'", log: false).strip
       UI.user_error!("#{File.basename(ipa)} : objective_c.framework est fait pour #{platform}, pas pour l'iPhone") unless platform == "IOS"
       UI.success("#{File.basename(ipa)} : objective_c.framework pour l'iPhone")
+    end
+  end
+
+  # Refuses a build without Screen Time that still links its frameworks
+  # (refused by Apple: 1.1.13+37).
+  private_lane :check_screen_time do |options|
+    ipa = options[:ipa]
+    Dir.mktmpdir do |folder|
+      sh("unzip -q #{ipa.shellescape} -d #{folder.shellescape}", log: false)
+      linked = Dir.glob(File.join(folder, "Payload", "**", "*"))
+                  .select { |path| File.file?(path) && File.executable?(path) }
+                  .select { |path| sh("otool -L #{path.shellescape}", log: false).match?(/FamilyControls|ManagedSettings|DeviceActivity/) }
+      unless linked.empty?
+        names = linked.map { |path| File.basename(path) }.join(", ")
+        UI.user_error!("#{File.basename(ipa)} : les API Temps d'écran sont encore liées (#{names})")
+      end
+      UI.success("#{File.basename(ipa)} : aucune API Temps d'écran")
     end
   end
 

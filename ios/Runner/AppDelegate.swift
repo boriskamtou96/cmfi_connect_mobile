@@ -26,9 +26,11 @@ import UIKit
     let registry = engineBridge.pluginRegistry
     GeneratedPluginRegistrant.register(with: registry)
     // Cherche d'abord Dieu: the apps closed until the day's report (AppShield.swift)
-    if let registrar = registry.registrar(forPlugin: "AppShield") {
-      AppShield.register(with: registrar.messenger())
-    }
+    #if !NO_SCREEN_TIME
+      if let registrar = registry.registrar(forPlugin: "AppShield") {
+        AppShield.register(with: registrar.messenger())
+      }
+    #endif
     // the stopwatch on the lock screen (StopwatchActivities.swift)
     if #available(iOS 16.1, *), let registrar = registry.registrar(forPlugin: "Stopwatch") {
       StopwatchActivities.register(with: registrar.messenger())

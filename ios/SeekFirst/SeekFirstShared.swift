@@ -1,3 +1,7 @@
+// Left out of the store builds until Apple grants Family Controls
+// (NO_SCREEN_TIME, set by fastlane): Apple refuses an app that links the
+// Screen Time frameworks without the feature (2.5.1).
+#if !NO_SCREEN_TIME
 import DeviceActivity
 import FamilyControls
 import Foundation
@@ -171,3 +175,4 @@ enum SeekFirst {
     return true
   }
 }
+#endif

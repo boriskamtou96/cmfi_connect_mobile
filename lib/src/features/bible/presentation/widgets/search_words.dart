@@ -47,7 +47,11 @@ class SearchWords extends StatelessWidget {
           )
         : Padding(
             padding: padding,
-            child: Wrap(spacing: AppSpacing.sm, children: chips),
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: chips,
+            ),
           );
   }
 }

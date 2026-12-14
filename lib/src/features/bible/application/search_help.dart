@@ -80,11 +80,16 @@ Future<ThemeSearch?> themeSearch(Ref ref, String version, String query) async {
   if (!_asks(platform, query)) {
     return null;
   }
+  final language = languageOfVersion(version);
   try {
-    final found = await platform.find(query.trim(), languageOfVersion(version));
+    final found = await platform.find(query.trim(), language);
     return (
       passages: found.passages,
-      didYouMean: likelyWords(found.didYouMean, query),
+      didYouMean: likelyWords(
+        found.didYouMean,
+        query,
+        themes: themesIn(language),
+      ),
       insteadOf: found.insteadOf,
     );
   } on Object {

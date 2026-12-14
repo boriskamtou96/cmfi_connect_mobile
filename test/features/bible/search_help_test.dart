@@ -46,6 +46,16 @@ void main() {
       expect(likelyWords(['Paix'], 'paix'), isEmpty);
       expect(likelyWords(['foi'], 'loi'), isEmpty);
     });
+
+    test('our themes catch what the platform misses', () {
+      const themes = ['paix', 'guérison', 'pardon'];
+      expect(likelyWords([], 'guerrison', themes: themes), ['guérison']);
+      // twice the same word: once
+      expect(likelyWords(['pardon'], 'pardno', themes: themes), ['pardon']);
+      // one of them, or still being typed
+      expect(likelyWords([], 'paix', themes: themes), isEmpty);
+      expect(likelyWords([], 'guéris', themes: themes), isEmpty);
+    });
   });
 
   group('the search screen', () {

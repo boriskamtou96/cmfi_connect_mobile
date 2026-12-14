@@ -39,9 +39,19 @@ List<String> otherWords(List<String> words, String query, {required int max}) {
 
 /// « Essaie avec… »: among [proposals], the ones that could be what
 /// [query] meant, a letter or two away. The platform also proposes words
-/// that have nothing to do with it (in Hindi, in Korean).
-List<String> likelyWords(List<String> proposals, String query) {
+/// that have nothing to do with it (in Hindi, in Korean), and misses some
+/// slips: our own [themes] complete them, unless [query] is one of them, or
+/// its beginning.
+List<String> likelyWords(
+  List<String> proposals,
+  String query, {
+  List<String> themes = const [],
+}) {
   final typed = normalizeBibleText(query);
+  final ours = [
+    if (!themes.any((theme) => normalizeBibleText(theme).startsWith(typed)))
+      ...themes,
+  ];
   final allowed = switch (typed.length) {
     < 4 => 0,
     < 6 => 1,
@@ -50,7 +60,7 @@ List<String> likelyWords(List<String> proposals, String query) {
   };
   return otherWords(
     [
-      for (final proposal in proposals)
+      for (final proposal in [...proposals, ...ours])
         if (_distance(typed, normalizeBibleText(proposal)) <= allowed) proposal,
     ],
     query,

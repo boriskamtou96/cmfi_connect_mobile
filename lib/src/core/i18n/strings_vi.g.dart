@@ -1817,6 +1817,11 @@ class _Translations$meditation$vi extends Translations$meditation$fr {
 	@override String get undone => 'Đã bỏ khỏi báo cáo của bạn';
 	@override String get empty => 'Các lần suy ngẫm của bạn sẽ hiện ở đây.';
 	@override String get openInBible => 'Mở trong Kinh Thánh';
+	@override String get short => 'Ngắn';
+	@override String get deep => 'Chuyên sâu';
+	@override late final _Translations$meditation$fire$vi fire = _Translations$meditation$fire$vi._(_root);
+	@override late final _Translations$meditation$obedience$vi obedience = _Translations$meditation$obedience$vi._(_root);
+	@override late final _Translations$meditation$passage$vi passage = _Translations$meditation$passage$vi._(_root);
 }
 
 // Path: memorize
@@ -4268,6 +4273,74 @@ class _Translations$documents$admin$vi extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Tài liệu sẽ biến mất với mọi thành viên. Không thể hoàn tác.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$vi extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Hãy bước vào qua cánh cửa bạn muốn.';
+	@override String lit({required Object count}) => 'Cửa đã thắp sáng: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$vi doors = _Translations$meditation$fire$doors$vi._(_root);
+	@override String get prepareText => 'Hãy dừng lại. Đức Chúa Trời hằng sống muốn phán với bạn ngay bây giờ.';
+	@override String get prayer => 'Lạy Cha, xin mở mắt và lòng con. Lạy Đức Thánh Linh, xin đốt cháy Lời Ngài trong con và giúp con vâng theo. Nhân danh Chúa Giê-xu, amen.';
+	@override String get readHint => 'Hãy đọc hai ba lần, đọc lớn tiếng nếu có thể.';
+	@override String get observeHint => 'Hãy làm thám tử: xem bản văn nói gì trước khi tìm xem nó nói gì với bạn.';
+	@override String get savourHint => 'Đừng vội. Hãy nếm từng lời.';
+	@override String get tapWord => 'Chạm vào một từ trong câu và suy gẫm kỹ từ đó.';
+	@override String get sieve => 'Sàng lọc bản văn';
+	@override String get obeyHint => 'Chúa đã phán: bạn sẽ làm gì? Một điều của riêng bạn, làm được, và có thể kiểm tra.';
+	@override String get addToObey => 'Thêm vào danh sách vâng lời của tôi';
+	@override String get prayHint => 'Hãy đáp lời Ngài bằng chính điều Ngài vừa phán với bạn. Hãy thưa với Ngài từ đáy lòng.';
+	@override String get memorize => 'Học thuộc câu này';
+	@override String get memorized => 'Đã thêm vào phần học thuộc';
+	@override String get alreadyMemorized => 'Đã có trong phần học thuộc';
+	@override String followUp({required Object decision}) => 'Bạn đã quyết định: “${decision}”. Bạn đã làm chưa?';
+	@override String get yes => 'Rồi';
+	@override String get notYet => 'Chưa';
+	@override String get close => 'Đóng cửa';
+	@override String get partyTitle => 'Lửa đã cháy!';
+	@override String get partyText => 'Giờ hãy đi và làm theo.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(count,
+		other: '${count} điều cần vâng lời',
+	);
+	@override String get amen => 'Amen';
+	@override late final _Translations$meditation$fire$fields$vi fields = _Translations$meditation$fire$fields$vi._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$vi extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Danh sách vâng lời của tôi';
+	@override String get todo => 'Cần vâng lời';
+	@override String get done => 'Đã vâng lời';
+	@override String doneOn({required Object date}) => 'Đã vâng lời ngày ${date}';
+	@override String get empty => 'Những điều Chúa kêu gọi bạn vâng theo sẽ hiện ở đây.';
+	@override String get add => 'Hôm nay, tôi sẽ…';
+	@override String get addButton => 'Thêm';
+	@override String get remove => 'Xóa';
+	@override String get removeTitle => 'Xóa điều này?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$vi extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Chọn đoạn Kinh Thánh';
+	@override String get back => 'Trở lại câu Kinh Thánh trong ngày';
+	@override String get unavailable => 'Chương này không có trên điện thoại của bạn. Hãy kết nối mạng hoặc tải Kinh Thánh về.';
+	@override String get pickHint => 'Chạm vào câu đầu tiên, rồi đến câu cuối.';
+	@override String get meditate => 'Suy ngẫm';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$vi extends Translations$souls$csv$fr {
 	_Translations$souls$csv$vi._(TranslationsVi root) : this._root = root, super.internal(root);
@@ -5491,6 +5564,49 @@ class _Translations$bible$v2$aroundPage$vi extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Ôn lại';
 	@override String get learn => 'Học thuộc lòng';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$vi extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Yên lặng';
+	@override String get read => 'Nuốt lấy Lời Chúa';
+	@override String get observe => 'Tra xét';
+	@override String get savour => 'Nếm biết';
+	@override String get obey => 'Vâng lời';
+	@override String get answer => 'Đáp lời Chúa';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$vi extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Đoạn này nói về điều gì?';
+	@override String get observeWho => 'Ai đang nói, và nói với ai?';
+	@override String get observeSituation => 'Trong hoàn cảnh nào?';
+	@override String get observeWords => 'Những từ hay ý nào được lặp lại?';
+	@override String get meditateWords => 'Những lời ấy nói gì với bạn';
+	@override String get meditateOwn => 'Diễn đạt câu này bằng lời của bạn';
+	@override String get meditateName => 'Đọc câu này với tên của bạn';
+	@override String get sin => 'Một tội cần xưng ra';
+	@override String get promise => 'Một lời hứa cần nắm lấy';
+	@override String get attitude => 'Một thái độ cần thay đổi';
+	@override String get command => 'Một mạng lệnh cần vâng theo';
+	@override String get example => 'Một gương cần noi theo';
+	@override String get error => 'Một lỗi cần tránh';
+	@override String get truth => 'Một lẽ thật cần tin';
+	@override String get thanks => 'Một điều để tạ ơn';
+	@override String get adore => 'Con thờ phượng Chúa vì…';
+	@override String get confess => 'Con xưng nhận…';
+	@override String get gratitude => 'Con tạ ơn Chúa về…';
+	@override String get ask => 'Con cầu xin…';
 }
 
 // Path: finances.wisdom.themes
@@ -8388,6 +8504,70 @@ extension on TranslationsVi {
 			'meditation.undone' => 'Đã bỏ khỏi báo cáo của bạn',
 			'meditation.empty' => 'Các lần suy ngẫm của bạn sẽ hiện ở đây.',
 			'meditation.openInBible' => 'Mở trong Kinh Thánh',
+			'meditation.short' => 'Ngắn',
+			'meditation.deep' => 'Chuyên sâu',
+			'meditation.fire.hint' => 'Hãy bước vào qua cánh cửa bạn muốn.',
+			'meditation.fire.lit' => ({required Object count}) => 'Cửa đã thắp sáng: ${count}/6',
+			'meditation.fire.doors.silence' => 'Yên lặng',
+			'meditation.fire.doors.read' => 'Nuốt lấy Lời Chúa',
+			'meditation.fire.doors.observe' => 'Tra xét',
+			'meditation.fire.doors.savour' => 'Nếm biết',
+			'meditation.fire.doors.obey' => 'Vâng lời',
+			'meditation.fire.doors.answer' => 'Đáp lời Chúa',
+			'meditation.fire.prepareText' => 'Hãy dừng lại. Đức Chúa Trời hằng sống muốn phán với bạn ngay bây giờ.',
+			'meditation.fire.prayer' => 'Lạy Cha, xin mở mắt và lòng con. Lạy Đức Thánh Linh, xin đốt cháy Lời Ngài trong con và giúp con vâng theo. Nhân danh Chúa Giê-xu, amen.',
+			'meditation.fire.readHint' => 'Hãy đọc hai ba lần, đọc lớn tiếng nếu có thể.',
+			'meditation.fire.observeHint' => 'Hãy làm thám tử: xem bản văn nói gì trước khi tìm xem nó nói gì với bạn.',
+			'meditation.fire.savourHint' => 'Đừng vội. Hãy nếm từng lời.',
+			'meditation.fire.tapWord' => 'Chạm vào một từ trong câu và suy gẫm kỹ từ đó.',
+			'meditation.fire.sieve' => 'Sàng lọc bản văn',
+			'meditation.fire.obeyHint' => 'Chúa đã phán: bạn sẽ làm gì? Một điều của riêng bạn, làm được, và có thể kiểm tra.',
+			'meditation.fire.addToObey' => 'Thêm vào danh sách vâng lời của tôi',
+			'meditation.fire.prayHint' => 'Hãy đáp lời Ngài bằng chính điều Ngài vừa phán với bạn. Hãy thưa với Ngài từ đáy lòng.',
+			'meditation.fire.memorize' => 'Học thuộc câu này',
+			'meditation.fire.memorized' => 'Đã thêm vào phần học thuộc',
+			'meditation.fire.alreadyMemorized' => 'Đã có trong phần học thuộc',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Bạn đã quyết định: “${decision}”. Bạn đã làm chưa?',
+			'meditation.fire.yes' => 'Rồi',
+			'meditation.fire.notYet' => 'Chưa',
+			'meditation.fire.close' => 'Đóng cửa',
+			'meditation.fire.partyTitle' => 'Lửa đã cháy!',
+			'meditation.fire.partyText' => 'Giờ hãy đi và làm theo.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(count, other: '${count} điều cần vâng lời', ), 
+			'meditation.fire.amen' => 'Amen',
+			'meditation.fire.fields.passage' => 'Đoạn này nói về điều gì?',
+			'meditation.fire.fields.observeWho' => 'Ai đang nói, và nói với ai?',
+			'meditation.fire.fields.observeSituation' => 'Trong hoàn cảnh nào?',
+			'meditation.fire.fields.observeWords' => 'Những từ hay ý nào được lặp lại?',
+			'meditation.fire.fields.meditateWords' => 'Những lời ấy nói gì với bạn',
+			'meditation.fire.fields.meditateOwn' => 'Diễn đạt câu này bằng lời của bạn',
+			'meditation.fire.fields.meditateName' => 'Đọc câu này với tên của bạn',
+			'meditation.fire.fields.sin' => 'Một tội cần xưng ra',
+			'meditation.fire.fields.promise' => 'Một lời hứa cần nắm lấy',
+			'meditation.fire.fields.attitude' => 'Một thái độ cần thay đổi',
+			'meditation.fire.fields.command' => 'Một mạng lệnh cần vâng theo',
+			'meditation.fire.fields.example' => 'Một gương cần noi theo',
+			'meditation.fire.fields.error' => 'Một lỗi cần tránh',
+			'meditation.fire.fields.truth' => 'Một lẽ thật cần tin',
+			'meditation.fire.fields.thanks' => 'Một điều để tạ ơn',
+			'meditation.fire.fields.adore' => 'Con thờ phượng Chúa vì…',
+			'meditation.fire.fields.confess' => 'Con xưng nhận…',
+			'meditation.fire.fields.gratitude' => 'Con tạ ơn Chúa về…',
+			'meditation.fire.fields.ask' => 'Con cầu xin…',
+			'meditation.obedience.title' => 'Danh sách vâng lời của tôi',
+			'meditation.obedience.todo' => 'Cần vâng lời',
+			'meditation.obedience.done' => 'Đã vâng lời',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Đã vâng lời ngày ${date}',
+			'meditation.obedience.empty' => 'Những điều Chúa kêu gọi bạn vâng theo sẽ hiện ở đây.',
+			'meditation.obedience.add' => 'Hôm nay, tôi sẽ…',
+			'meditation.obedience.addButton' => 'Thêm',
+			'meditation.obedience.remove' => 'Xóa',
+			'meditation.obedience.removeTitle' => 'Xóa điều này?',
+			'meditation.passage.choose' => 'Chọn đoạn Kinh Thánh',
+			'meditation.passage.back' => 'Trở lại câu Kinh Thánh trong ngày',
+			'meditation.passage.unavailable' => 'Chương này không có trên điện thoại của bạn. Hãy kết nối mạng hoặc tải Kinh Thánh về.',
+			'meditation.passage.pickHint' => 'Chạm vào câu đầu tiên, rồi đến câu cuối.',
+			'meditation.passage.meditate' => 'Suy ngẫm',
 			'memorize.title' => 'Học thuộc lòng',
 			'memorize.subtitle' => 'Giấu Lời Chúa trong lòng',
 			'memorize.toReview' => 'Cần ôn lại',
@@ -8668,6 +8848,8 @@ extension on TranslationsVi {
 			'finances.report.debtsDown' => 'đang giảm',
 			'finances.report.debtsSame' => 'tháng này chưa trả',
 			'finances.report.noDebt' => 'không có nợ',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Thu nhập',
 			'finances.report.tithe' => 'Phần mười',
 			'finances.report.saved' => 'Đã để dành',
@@ -8732,8 +8914,6 @@ extension on TranslationsVi {
 			'finances.wisdom.verses.1' => '“Hãy lấy tài vật và huê lợi đầu mùa của con, Mà tôn vinh Đức Giê-hô-va…”',
 			'finances.wisdom.verses.2' => '“Mỗi người nên tùy theo lòng mình đã định mà quyên ra, không phải phàn nàn hay là vì ép uổng; vì Đức Chúa Trời yêu kẻ dâng của cách vui lòng.”',
 			'finances.wisdom.verses.3' => '“Có bửu vật và dầu trong nhà người khôn ngoan; còn kẻ ngu muội nuốt nó đi.”',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“Con kiến dầu là loại không có sức, Lo sắm sửa vật thực mình trong mùa hạ…”',
 			'finances.wisdom.verses.5' => '“Hoạnh tài ắt sẽ hao bớt; Còn ai lấy tay thâu góp sẽ được thêm của nhiều lên.”',
 			'finances.wisdom.verses.6' => '“Vả, trong các ngươi có ai là người muốn xây một cái tháp, mà trước không ngồi tính phí tổn cho biết mình có đủ của đặng làm xong việc cùng chăng?”',
@@ -9182,6 +9362,8 @@ extension on TranslationsVi {
 			'reading.mine' => 'Các cuốn sách tôi đang đọc',
 			'reading.choose' => 'Chọn cuốn sách đang đọc',
 			'reading.change' => 'Thay đổi',
+			_ => null,
+		} ?? switch (path) {
 			'reading.current' => 'Cuốn sách hiện tại',
 			'reading.readUpTo' => ({required Object page}) => 'Đã đọc đến trang ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Bạn sẽ đến trang ${page}/${total}',
@@ -9246,8 +9428,6 @@ extension on TranslationsVi {
 			'games.streakLabel' => 'Chuỗi ngày chơi',
 			'games.sending' => 'Đang gửi bài học của bạn…',
 			'games.sendFailed' => 'Không gửi được bài học của bạn. Bài học không bị mất: hãy thử lại khi có mạng.',
-			_ => null,
-		} ?? switch (path) {
 			'games.sendRetry' => 'Thử lại',
 			'games.lessonDone' => 'Đã xong bài học',
 			'games.lessonLocked' => 'Bài học bị khóa',

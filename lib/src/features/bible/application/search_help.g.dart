@@ -341,7 +341,7 @@ final class ThemeSearchProvider
   }
 }
 
-String _$themeSearchHash() => r'89f32b7a07ea672ffa3f91715016a019340c9be2';
+String _$themeSearchHash() => r'1c034f8513cf590130aa8f3617f476a767953a77';
 
 /// The answer of the platform on the theme of [query] in the language of
 /// [version]; null without its key, without network, or when it does not

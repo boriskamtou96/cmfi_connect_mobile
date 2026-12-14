@@ -1817,6 +1817,11 @@ class _Translations$meditation$ko extends Translations$meditation$fr {
 	@override String get undone => '보고서에서 뺐어요';
 	@override String get empty => '묵상 기록이 여기에 나타나요.';
 	@override String get openInBible => '성경에서 열기';
+	@override String get short => '짧게';
+	@override String get deep => '깊이';
+	@override late final _Translations$meditation$fire$ko fire = _Translations$meditation$fire$ko._(_root);
+	@override late final _Translations$meditation$obedience$ko obedience = _Translations$meditation$obedience$ko._(_root);
+	@override late final _Translations$meditation$passage$ko passage = _Translations$meditation$passage$ko._(_root);
 }
 
 // Path: memorize
@@ -4268,6 +4273,74 @@ class _Translations$documents$admin$ko extends Translations$documents$admin$fr {
 	@override String get deleteText => '모든 멤버에게서 사라져요. 되돌릴 수 없어요.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$ko extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => '원하는 문으로 들어오세요.';
+	@override String lit({required Object count}) => '불 켜진 문: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$ko doors = _Translations$meditation$fire$doors$ko._(_root);
+	@override String get prepareText => '멈추세요. 살아 계신 하나님께서 지금 당신에게 말씀하고 싶어 하십니다.';
+	@override String get prayer => '아버지, 제 눈과 마음을 열어 주세요. 성령님, 말씀이 제 안에서 불타오르게 하시고 순종할 수 있도록 도와주세요. 예수님의 이름으로 기도합니다. 아멘.';
+	@override String get readHint => '두세 번 읽으세요. 할 수 있다면 소리 내어 읽으세요.';
+	@override String get observeHint => '탐정이 되어 보세요. 말씀이 나에게 무엇이라 하는지 찾기 전에, 본문이 무엇을 말하는지 살펴보세요.';
+	@override String get savourHint => '서두르지 마세요. 한 마디 한 마디를 맛보세요.';
+	@override String get tapWord => '구절의 단어를 눌러 그 말씀에 머물러 보세요.';
+	@override String get sieve => '말씀 체질하기';
+	@override String get obeyHint => '하나님께서 말씀하셨어요. 무엇을 하겠어요? 나의 것으로, 실천할 수 있고, 확인할 수 있는 한 가지를 정하세요.';
+	@override String get addToObey => '내 순종 목록에 추가';
+	@override String get prayHint => '방금 주신 말씀으로 하나님께 응답하세요. 마음 깊은 곳에서 아뢰세요.';
+	@override String get memorize => '이 구절 암송하기';
+	@override String get memorized => '암송 목록에 추가했어요';
+	@override String get alreadyMemorized => '이미 암송 목록에 있어요';
+	@override String followUp({required Object decision}) => '당신의 결단: “${decision}”. 실천했나요?';
+	@override String get yes => '네';
+	@override String get notYet => '아직이요';
+	@override String get close => '문 닫기';
+	@override String get partyTitle => '불이 붙었어요!';
+	@override String get partyText => '이제 가서 실천하세요.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(count,
+		other: '순종할 것 ${count}개',
+	);
+	@override String get amen => '아멘';
+	@override late final _Translations$meditation$fire$fields$ko fields = _Translations$meditation$fire$fields$ko._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$ko extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '내 순종 목록';
+	@override String get todo => '순종할 것';
+	@override String get done => '순종함';
+	@override String doneOn({required Object date}) => '${date}에 순종함';
+	@override String get empty => '하나님께서 순종하라고 부르시는 것들이 여기에 나타나요.';
+	@override String get add => '오늘 나는…';
+	@override String get addButton => '추가';
+	@override String get remove => '삭제';
+	@override String get removeTitle => '이 항목을 삭제할까요?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$ko extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => '본문 선택';
+	@override String get back => '오늘의 말씀으로 돌아가기';
+	@override String get unavailable => '이 장은 휴대폰에 없어요. 인터넷에 연결하거나 성경을 내려받으세요.';
+	@override String get pickHint => '첫 절을 누른 다음 마지막 절을 누르세요.';
+	@override String get meditate => '묵상하기';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$ko extends Translations$souls$csv$fr {
 	_Translations$souls$csv$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -5494,6 +5567,49 @@ class _Translations$bible$v2$aroundPage$ko extends Translations$bible$v2$aroundP
 	);
 	@override String get review => '복습';
 	@override String get learn => '외우기';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$ko extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => '잠잠하기';
+	@override String get read => '말씀 삼키기';
+	@override String get observe => '탐구하기';
+	@override String get savour => '음미하기';
+	@override String get obey => '순종하기';
+	@override String get answer => '하나님께 응답하기';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$ko extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => '이 본문은 무엇에 대한 말씀인가요?';
+	@override String get observeWho => '누가 누구에게 말하고 있나요?';
+	@override String get observeSituation => '어떤 상황인가요?';
+	@override String get observeWords => '반복되는 단어나 생각은 무엇인가요?';
+	@override String get meditateWords => '말씀이 나에게 하는 말';
+	@override String get meditateOwn => '구절을 나의 말로 다시 말하기';
+	@override String get meditateName => '내 이름을 넣어 말하기';
+	@override String get sin => '자백해야 할 죄';
+	@override String get promise => '붙들어야 할 약속';
+	@override String get attitude => '바꿔야 할 태도';
+	@override String get command => '순종해야 할 명령';
+	@override String get example => '따라야 할 본보기';
+	@override String get error => '피해야 할 잘못';
+	@override String get truth => '믿어야 할 진리';
+	@override String get thanks => '감사할 제목';
+	@override String get adore => '하나님을 경배합니다…';
+	@override String get confess => '자백합니다…';
+	@override String get gratitude => '감사드립니다…';
+	@override String get ask => '구합니다…';
 }
 
 // Path: finances.wisdom.themes
@@ -8391,6 +8507,70 @@ extension on TranslationsKo {
 			'meditation.undone' => '보고서에서 뺐어요',
 			'meditation.empty' => '묵상 기록이 여기에 나타나요.',
 			'meditation.openInBible' => '성경에서 열기',
+			'meditation.short' => '짧게',
+			'meditation.deep' => '깊이',
+			'meditation.fire.hint' => '원하는 문으로 들어오세요.',
+			'meditation.fire.lit' => ({required Object count}) => '불 켜진 문: ${count}/6',
+			'meditation.fire.doors.silence' => '잠잠하기',
+			'meditation.fire.doors.read' => '말씀 삼키기',
+			'meditation.fire.doors.observe' => '탐구하기',
+			'meditation.fire.doors.savour' => '음미하기',
+			'meditation.fire.doors.obey' => '순종하기',
+			'meditation.fire.doors.answer' => '하나님께 응답하기',
+			'meditation.fire.prepareText' => '멈추세요. 살아 계신 하나님께서 지금 당신에게 말씀하고 싶어 하십니다.',
+			'meditation.fire.prayer' => '아버지, 제 눈과 마음을 열어 주세요. 성령님, 말씀이 제 안에서 불타오르게 하시고 순종할 수 있도록 도와주세요. 예수님의 이름으로 기도합니다. 아멘.',
+			'meditation.fire.readHint' => '두세 번 읽으세요. 할 수 있다면 소리 내어 읽으세요.',
+			'meditation.fire.observeHint' => '탐정이 되어 보세요. 말씀이 나에게 무엇이라 하는지 찾기 전에, 본문이 무엇을 말하는지 살펴보세요.',
+			'meditation.fire.savourHint' => '서두르지 마세요. 한 마디 한 마디를 맛보세요.',
+			'meditation.fire.tapWord' => '구절의 단어를 눌러 그 말씀에 머물러 보세요.',
+			'meditation.fire.sieve' => '말씀 체질하기',
+			'meditation.fire.obeyHint' => '하나님께서 말씀하셨어요. 무엇을 하겠어요? 나의 것으로, 실천할 수 있고, 확인할 수 있는 한 가지를 정하세요.',
+			'meditation.fire.addToObey' => '내 순종 목록에 추가',
+			'meditation.fire.prayHint' => '방금 주신 말씀으로 하나님께 응답하세요. 마음 깊은 곳에서 아뢰세요.',
+			'meditation.fire.memorize' => '이 구절 암송하기',
+			'meditation.fire.memorized' => '암송 목록에 추가했어요',
+			'meditation.fire.alreadyMemorized' => '이미 암송 목록에 있어요',
+			'meditation.fire.followUp' => ({required Object decision}) => '당신의 결단: “${decision}”. 실천했나요?',
+			'meditation.fire.yes' => '네',
+			'meditation.fire.notYet' => '아직이요',
+			'meditation.fire.close' => '문 닫기',
+			'meditation.fire.partyTitle' => '불이 붙었어요!',
+			'meditation.fire.partyText' => '이제 가서 실천하세요.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(count, other: '순종할 것 ${count}개', ), 
+			'meditation.fire.amen' => '아멘',
+			'meditation.fire.fields.passage' => '이 본문은 무엇에 대한 말씀인가요?',
+			'meditation.fire.fields.observeWho' => '누가 누구에게 말하고 있나요?',
+			'meditation.fire.fields.observeSituation' => '어떤 상황인가요?',
+			'meditation.fire.fields.observeWords' => '반복되는 단어나 생각은 무엇인가요?',
+			'meditation.fire.fields.meditateWords' => '말씀이 나에게 하는 말',
+			'meditation.fire.fields.meditateOwn' => '구절을 나의 말로 다시 말하기',
+			'meditation.fire.fields.meditateName' => '내 이름을 넣어 말하기',
+			'meditation.fire.fields.sin' => '자백해야 할 죄',
+			'meditation.fire.fields.promise' => '붙들어야 할 약속',
+			'meditation.fire.fields.attitude' => '바꿔야 할 태도',
+			'meditation.fire.fields.command' => '순종해야 할 명령',
+			'meditation.fire.fields.example' => '따라야 할 본보기',
+			'meditation.fire.fields.error' => '피해야 할 잘못',
+			'meditation.fire.fields.truth' => '믿어야 할 진리',
+			'meditation.fire.fields.thanks' => '감사할 제목',
+			'meditation.fire.fields.adore' => '하나님을 경배합니다…',
+			'meditation.fire.fields.confess' => '자백합니다…',
+			'meditation.fire.fields.gratitude' => '감사드립니다…',
+			'meditation.fire.fields.ask' => '구합니다…',
+			'meditation.obedience.title' => '내 순종 목록',
+			'meditation.obedience.todo' => '순종할 것',
+			'meditation.obedience.done' => '순종함',
+			'meditation.obedience.doneOn' => ({required Object date}) => '${date}에 순종함',
+			'meditation.obedience.empty' => '하나님께서 순종하라고 부르시는 것들이 여기에 나타나요.',
+			'meditation.obedience.add' => '오늘 나는…',
+			'meditation.obedience.addButton' => '추가',
+			'meditation.obedience.remove' => '삭제',
+			'meditation.obedience.removeTitle' => '이 항목을 삭제할까요?',
+			'meditation.passage.choose' => '본문 선택',
+			'meditation.passage.back' => '오늘의 말씀으로 돌아가기',
+			'meditation.passage.unavailable' => '이 장은 휴대폰에 없어요. 인터넷에 연결하거나 성경을 내려받으세요.',
+			'meditation.passage.pickHint' => '첫 절을 누른 다음 마지막 절을 누르세요.',
+			'meditation.passage.meditate' => '묵상하기',
 			'memorize.title' => '말씀 암송',
 			'memorize.subtitle' => '말씀을 마음에 새겨요',
 			'memorize.toReview' => '복습할 것',
@@ -8671,6 +8851,8 @@ extension on TranslationsKo {
 			'finances.report.debtsDown' => '줄어드는 중',
 			'finances.report.debtsSame' => '이번 달 상환 없음',
 			'finances.report.noDebt' => '빚 없음',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => '수입',
 			'finances.report.tithe' => '십일조',
 			'finances.report.saved' => '저축',
@@ -8735,8 +8917,6 @@ extension on TranslationsKo {
 			'finances.wisdom.verses.1' => '“네 재물과 네 소산물의 처음 익은 열매로 여호와를 공경하라…”',
 			'finances.wisdom.verses.2' => '“각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라”',
 			'finances.wisdom.verses.3' => '“지혜 있는 자의 집에는 귀한 보배와 기름이 있으나 미련한 자는 이것을 다 삼켜 버리느니라”',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“곧 힘이 없는 종류로되 먹을 것을 여름에 예비하는 개미와…”',
 			'finances.wisdom.verses.5' => '“망령되이 얻은 재물은 줄어가고 손으로 모은 것은 늘어가느니라”',
 			'finances.wisdom.verses.6' => '“너희 중에 누가 망대를 세우고자 할진대 자기의 가진 것이 준공하기까지에 족할는지 먼저 앉아 그 비용을 예산하지 아니하겠느냐”',
@@ -9185,6 +9365,8 @@ extension on TranslationsKo {
 			'reading.chart' => ({required Object year}) => '${year}년 월별 완독 도서',
 			'reading.chartMonth' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${month}: ${n}권', ), 
 			'reading.pick' => '어떤 책을 읽고 있나요?',
+			_ => null,
+		} ?? switch (path) {
 			'reading.mine' => '읽는 중인 내 책',
 			'reading.choose' => '읽은 책 선택',
 			'reading.change' => '바꾸기',
@@ -9249,8 +9431,6 @@ extension on TranslationsKo {
 			'games.goal' => ({required Object goal, required Object done}) => '${goal} 중 ${done}',
 			'games.goalLabel' => ({required Object goal, required Object done}) => '오늘의 목표: ${goal}점 중 ${done}점',
 			'games.pointsLabel' => ({required Object n}) => '${n}점',
-			_ => null,
-		} ?? switch (path) {
 			'games.streakLabel' => '게임 연속 기록',
 			'games.sending' => '레슨을 보내는 중…',
 			'games.sendFailed' => '레슨을 보내지 못했어요. 사라지지 않았으니 연결이 돌아오면 다시 시도해 주세요.',

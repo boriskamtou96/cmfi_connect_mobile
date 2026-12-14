@@ -18,6 +18,15 @@ abstract final class AppIcons {
   static const prayer = PhosphorIconsRegular.handsPraying;
   static const meditation = PhosphorIconsRegular.lightbulbFilament;
 
+  /// « Mes obéissances » and the six doors of « Le feu ».
+  static const obedience = PhosphorIconsRegular.listChecks;
+  static const doorSilence = PhosphorIconsRegular.moonStars;
+  static const doorRead = PhosphorIconsRegular.bookOpenText;
+  static const doorObserve = PhosphorIconsRegular.magnifyingGlass;
+  static const doorSavour = PhosphorIconsRegular.heart;
+  static const doorObey = PhosphorIconsRegular.footprints;
+  static const doorAnswer = PhosphorIconsRegular.handsPraying;
+
   /// The meditations of the past days (the notebook of the member).
   static const meditations = PhosphorIconsRegular.notebook;
   static const prayerActive = PhosphorIconsFill.handsPraying;

@@ -50,9 +50,13 @@ class MeditationsScreen extends ConsumerWidget {
               separatorBuilder: (_, _) => const Divider(height: 1),
               itemBuilder: (context, index) {
                 final meditation = list[index];
-                final kept = meditation.answers
-                    .where((answer) => answer.trim().isNotEmpty)
-                    .firstOrNull;
+                // the first answer, else the first point to obey, else the
+                // first thing written in a door
+                final kept = [
+                  ...meditation.answers,
+                  for (final point in meditation.obediences) point.text,
+                  ...meditation.study.values,
+                ].where((text) => text.trim().isNotEmpty).firstOrNull;
                 return ListTile(
                   title: Text(
                     context

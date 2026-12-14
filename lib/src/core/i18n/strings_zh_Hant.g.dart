@@ -1818,6 +1818,11 @@ class _Translations$meditation$zh_Hant extends Translations$meditation$zh {
 	@override String get undone => '已從你的報告中移除';
 	@override String get empty => '你的默想會顯示在這裡。';
 	@override String get openInBible => '在聖經中開啟';
+	@override String get short => '簡短';
+	@override String get deep => '深入';
+	@override late final _Translations$meditation$fire$zh_Hant fire = _Translations$meditation$fire$zh_Hant._(_root);
+	@override late final _Translations$meditation$obedience$zh_Hant obedience = _Translations$meditation$obedience$zh_Hant._(_root);
+	@override late final _Translations$meditation$passage$zh_Hant passage = _Translations$meditation$passage$zh_Hant._(_root);
 }
 
 // Path: memorize
@@ -4269,6 +4274,74 @@ class _Translations$documents$admin$zh_Hant extends Translations$documents$admin
 	@override String get deleteText => '所有成員都將看不到它，且無法復原。';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$zh_Hant extends Translations$meditation$fire$zh {
+	_Translations$meditation$fire$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => '想從哪扇門進去都可以。';
+	@override String lit({required Object count}) => '已點亮的門：${count}/6';
+	@override late final _Translations$meditation$fire$doors$zh_Hant doors = _Translations$meditation$fire$doors$zh_Hant._(_root);
+	@override String get prepareText => '停下來。永活的神現在要對你說話。';
+	@override String get prayer => '父啊，求祢開我的眼睛和我的心。聖靈啊，求祢使神的話在我裡面燃燒，幫助我順服。奉耶穌的名，阿們。';
+	@override String get readHint => '讀兩三遍，可以的話讀出聲來。';
+	@override String get observeHint => '做一個偵探：先看經文說了什麼，再找它對你說什麼。';
+	@override String get savourHint => '不要急。細細品味每一個字。';
+	@override String get tapWord => '點一下經節中的某個詞，在上面多停留。';
+	@override String get sieve => '篩查經文';
+	@override String get obeyHint => '神已經說話了：你要怎麼做？定一件屬於你自己、做得到、可以檢查的事。';
+	@override String get addToObey => '加入我的順服清單';
+	@override String get prayHint => '用祂剛剛對你說的話回應祂。從心底向祂傾訴。';
+	@override String get memorize => '背誦這節經文';
+	@override String get memorized => '已加入你的背誦';
+	@override String get alreadyMemorized => '已在你的背誦中';
+	@override String followUp({required Object decision}) => '你決定了：「${decision}」。你做到了嗎？';
+	@override String get yes => '做到了';
+	@override String get notYet => '還沒有';
+	@override String get close => '關上這扇門';
+	@override String get partyTitle => '火點燃了！';
+	@override String get partyText => '現在就去行出來。';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(count,
+		other: '${count} 項要順服',
+	);
+	@override String get amen => '阿們';
+	@override late final _Translations$meditation$fire$fields$zh_Hant fields = _Translations$meditation$fire$fields$zh_Hant._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$zh_Hant extends Translations$meditation$obedience$zh {
+	_Translations$meditation$obedience$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '我的順服清單';
+	@override String get todo => '待順服';
+	@override String get done => '已順服';
+	@override String doneOn({required Object date}) => '${date} 已順服';
+	@override String get empty => '神呼召你順服的事項會顯示在這裡。';
+	@override String get add => '今天，我要……';
+	@override String get addButton => '新增';
+	@override String get remove => '移除';
+	@override String get removeTitle => '要移除這一項嗎？';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$zh_Hant extends Translations$meditation$passage$zh {
+	_Translations$meditation$passage$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => '選擇經文';
+	@override String get back => '返回每日經文';
+	@override String get unavailable => '你的手機上沒有這一章。請連接網路或下載你的聖經。';
+	@override String get pickHint => '先點第一節，再點最後一節。';
+	@override String get meditate => '默想';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$zh_Hant extends Translations$souls$csv$zh {
 	_Translations$souls$csv$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -5492,6 +5565,49 @@ class _Translations$bible$v2$aroundPage$zh_Hant extends Translations$bible$v2$ar
 	);
 	@override String get review => '複習';
 	@override String get learn => '背下來';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$zh_Hant extends Translations$meditation$fire$doors$zh {
+	_Translations$meditation$fire$doors$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => '安靜';
+	@override String get read => '吞吃經文';
+	@override String get observe => '查考';
+	@override String get savour => '品嘗';
+	@override String get obey => '順服';
+	@override String get answer => '回應神';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$zh_Hant extends Translations$meditation$fire$fields$zh {
+	_Translations$meditation$fire$fields$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => '這段經文講的是什麼？';
+	@override String get observeWho => '誰在說話，對誰說？';
+	@override String get observeSituation => '在什麼處境中？';
+	@override String get observeWords => '哪些詞語或意思反覆出現？';
+	@override String get meditateWords => '這些話對你說什麼';
+	@override String get meditateOwn => '用你自己的話複述這節經文';
+	@override String get meditateName => '帶上你的名字來讀';
+	@override String get sin => '需要承認的罪';
+	@override String get promise => '可以抓住的應許';
+	@override String get attitude => '需要改變的態度';
+	@override String get command => '需要順服的命令';
+	@override String get example => '可以效法的榜樣';
+	@override String get error => '需要避免的錯誤';
+	@override String get truth => '需要相信的真理';
+	@override String get thanks => '值得感恩的事';
+	@override String get adore => '我敬拜神，因為……';
+	@override String get confess => '我認罪……';
+	@override String get gratitude => '我感謝……';
+	@override String get ask => '我祈求……';
 }
 
 // Path: finances.wisdom.themes
@@ -8389,6 +8505,70 @@ extension on TranslationsZhHant {
 			'meditation.undone' => '已從你的報告中移除',
 			'meditation.empty' => '你的默想會顯示在這裡。',
 			'meditation.openInBible' => '在聖經中開啟',
+			'meditation.short' => '簡短',
+			'meditation.deep' => '深入',
+			'meditation.fire.hint' => '想從哪扇門進去都可以。',
+			'meditation.fire.lit' => ({required Object count}) => '已點亮的門：${count}/6',
+			'meditation.fire.doors.silence' => '安靜',
+			'meditation.fire.doors.read' => '吞吃經文',
+			'meditation.fire.doors.observe' => '查考',
+			'meditation.fire.doors.savour' => '品嘗',
+			'meditation.fire.doors.obey' => '順服',
+			'meditation.fire.doors.answer' => '回應神',
+			'meditation.fire.prepareText' => '停下來。永活的神現在要對你說話。',
+			'meditation.fire.prayer' => '父啊，求祢開我的眼睛和我的心。聖靈啊，求祢使神的話在我裡面燃燒，幫助我順服。奉耶穌的名，阿們。',
+			'meditation.fire.readHint' => '讀兩三遍，可以的話讀出聲來。',
+			'meditation.fire.observeHint' => '做一個偵探：先看經文說了什麼，再找它對你說什麼。',
+			'meditation.fire.savourHint' => '不要急。細細品味每一個字。',
+			'meditation.fire.tapWord' => '點一下經節中的某個詞，在上面多停留。',
+			'meditation.fire.sieve' => '篩查經文',
+			'meditation.fire.obeyHint' => '神已經說話了：你要怎麼做？定一件屬於你自己、做得到、可以檢查的事。',
+			'meditation.fire.addToObey' => '加入我的順服清單',
+			'meditation.fire.prayHint' => '用祂剛剛對你說的話回應祂。從心底向祂傾訴。',
+			'meditation.fire.memorize' => '背誦這節經文',
+			'meditation.fire.memorized' => '已加入你的背誦',
+			'meditation.fire.alreadyMemorized' => '已在你的背誦中',
+			'meditation.fire.followUp' => ({required Object decision}) => '你決定了：「${decision}」。你做到了嗎？',
+			'meditation.fire.yes' => '做到了',
+			'meditation.fire.notYet' => '還沒有',
+			'meditation.fire.close' => '關上這扇門',
+			'meditation.fire.partyTitle' => '火點燃了！',
+			'meditation.fire.partyText' => '現在就去行出來。',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(count, other: '${count} 項要順服', ), 
+			'meditation.fire.amen' => '阿們',
+			'meditation.fire.fields.passage' => '這段經文講的是什麼？',
+			'meditation.fire.fields.observeWho' => '誰在說話，對誰說？',
+			'meditation.fire.fields.observeSituation' => '在什麼處境中？',
+			'meditation.fire.fields.observeWords' => '哪些詞語或意思反覆出現？',
+			'meditation.fire.fields.meditateWords' => '這些話對你說什麼',
+			'meditation.fire.fields.meditateOwn' => '用你自己的話複述這節經文',
+			'meditation.fire.fields.meditateName' => '帶上你的名字來讀',
+			'meditation.fire.fields.sin' => '需要承認的罪',
+			'meditation.fire.fields.promise' => '可以抓住的應許',
+			'meditation.fire.fields.attitude' => '需要改變的態度',
+			'meditation.fire.fields.command' => '需要順服的命令',
+			'meditation.fire.fields.example' => '可以效法的榜樣',
+			'meditation.fire.fields.error' => '需要避免的錯誤',
+			'meditation.fire.fields.truth' => '需要相信的真理',
+			'meditation.fire.fields.thanks' => '值得感恩的事',
+			'meditation.fire.fields.adore' => '我敬拜神，因為……',
+			'meditation.fire.fields.confess' => '我認罪……',
+			'meditation.fire.fields.gratitude' => '我感謝……',
+			'meditation.fire.fields.ask' => '我祈求……',
+			'meditation.obedience.title' => '我的順服清單',
+			'meditation.obedience.todo' => '待順服',
+			'meditation.obedience.done' => '已順服',
+			'meditation.obedience.doneOn' => ({required Object date}) => '${date} 已順服',
+			'meditation.obedience.empty' => '神呼召你順服的事項會顯示在這裡。',
+			'meditation.obedience.add' => '今天，我要……',
+			'meditation.obedience.addButton' => '新增',
+			'meditation.obedience.remove' => '移除',
+			'meditation.obedience.removeTitle' => '要移除這一項嗎？',
+			'meditation.passage.choose' => '選擇經文',
+			'meditation.passage.back' => '返回每日經文',
+			'meditation.passage.unavailable' => '你的手機上沒有這一章。請連接網路或下載你的聖經。',
+			'meditation.passage.pickHint' => '先點第一節，再點最後一節。',
+			'meditation.passage.meditate' => '默想',
 			'memorize.title' => '背誦經文',
 			'memorize.subtitle' => '把神的話藏在心裡',
 			'memorize.toReview' => '待複習',
@@ -8669,6 +8849,8 @@ extension on TranslationsZhHant {
 			'finances.report.debtsDown' => '正在減少',
 			'finances.report.debtsSame' => '本月沒有還款',
 			'finances.report.noDebt' => '沒有債務',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => '收入',
 			'finances.report.tithe' => '十一奉獻',
 			'finances.report.saved' => '已存下',
@@ -8733,8 +8915,6 @@ extension on TranslationsZhHant {
 			'finances.wisdom.verses.1' => '「你要以財物和一切初熟的土產尊榮耶和華……」',
 			'finances.wisdom.verses.2' => '「各人要隨本心所酌定的，不要作難，不要勉強，因為捐得樂意的人是神所喜愛的。」',
 			'finances.wisdom.verses.3' => '「智慧人家中積蓄寶物膏油；愚昧人隨得來隨吞下。」',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '「螞蟻是無力之類，卻在夏天預備糧食……」',
 			'finances.wisdom.verses.5' => '「不勞而得之財必然消耗；勤勞積蓄的，必見加增。」',
 			'finances.wisdom.verses.6' => '「你們哪一個要蓋一座樓，不先坐下算計花費，能蓋成不能呢？」',
@@ -9183,6 +9363,8 @@ extension on TranslationsZhHant {
 			'reading.mine' => '我閱讀中的書',
 			'reading.choose' => '選擇所讀的書',
 			'reading.change' => '更換',
+			_ => null,
+		} ?? switch (path) {
 			'reading.current' => '目前的書',
 			'reading.readUpTo' => ({required Object page}) => '已讀到第 ${page} 頁',
 			'reading.willReach' => ({required Object page, required Object total}) => '你會讀到第 ${page} 頁，共 ${total} 頁',
@@ -9247,8 +9429,6 @@ extension on TranslationsZhHant {
 			'games.streakLabel' => '遊戲連續天數',
 			'games.sending' => '正在傳送你的課程…',
 			'games.sendFailed' => '無法傳送你的課程。它不會遺失：等網路恢復後再試一次。',
-			_ => null,
-		} ?? switch (path) {
 			'games.sendRetry' => '再試一次',
 			'games.lessonDone' => '課程已完成',
 			'games.lessonLocked' => '課程未解鎖',

@@ -55,7 +55,12 @@ void main() {
     WidgetTester tester, {
     List<ActivityType> activities = _withMeditation,
   }) async {
-    final app = await pumpApp(tester, token: 't', activities: activities);
+    final app = await pumpApp(
+      tester,
+      token: 't',
+      activities: activities,
+      initialPreferences: const {'meditation_depth': 'short'},
+    );
     unawaited(app.container.read(appRouterProvider).push(MeditationRoute()));
     await tester.pumpAndSettle();
     return app;
@@ -100,6 +105,7 @@ void main() {
       initialPreferences: {
         'bible_tap_hint_seen': true,
         'bible_position': 'JHN.3',
+        'meditation_depth': 'short',
       },
       overrides: [
         bibleReaderV2Provider.overrideWithBuild((ref, _) => true),
@@ -141,7 +147,10 @@ void main() {
     final app = await pumpApp(
       tester,
       token: 't',
-      initialPreferences: {'bible_tap_hint_seen': true},
+      initialPreferences: {
+        'bible_tap_hint_seen': true,
+        'meditation_depth': 'short',
+      },
     );
     unawaited(app.container.read(appRouterProvider).push(MeditationRoute()));
     await tester.pumpAndSettle();

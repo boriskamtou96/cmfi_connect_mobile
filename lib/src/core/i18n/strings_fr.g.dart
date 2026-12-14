@@ -4023,6 +4023,16 @@ class Translations$meditation$fr {
 
 	/// fr: 'Ouvrir dans la Bible'
 	String get openInBible => 'Ouvrir dans la Bible';
+
+	/// fr: 'Courte'
+	String get short => 'Courte';
+
+	/// fr: 'Approfondie'
+	String get deep => 'Approfondie';
+
+	late final Translations$meditation$fire$fr fire = Translations$meditation$fire$fr.internal(_root);
+	late final Translations$meditation$obedience$fr obedience = Translations$meditation$obedience$fr.internal(_root);
+	late final Translations$meditation$passage$fr passage = Translations$meditation$passage$fr.internal(_root);
 }
 
 // Path: memorize
@@ -9369,6 +9379,151 @@ class Translations$documents$admin$fr {
 	String get deleteText => 'Il disparaît pour tous les membres. Cette action est définitive.';
 }
 
+// Path: meditation.fire
+class Translations$meditation$fire$fr {
+	Translations$meditation$fire$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Entre par la porte que tu veux.'
+	String get hint => 'Entre par la porte que tu veux.';
+
+	/// fr: 'Portes allumées : {count}/6'
+	String lit({required Object count}) => 'Portes allumées : ${count}/6';
+
+	late final Translations$meditation$fire$doors$fr doors = Translations$meditation$fire$doors$fr.internal(_root);
+
+	/// fr: 'Arrête-toi. Le Dieu vivant veut te parler, maintenant.'
+	String get prepareText => 'Arrête-toi. Le Dieu vivant veut te parler, maintenant.';
+
+	/// fr: 'Père, ouvre mes yeux et mon cœur. Saint-Esprit, mets le feu à ta Parole en moi et donne-moi de lui obéir. Au nom de Jésus, amen.'
+	String get prayer => 'Père, ouvre mes yeux et mon cœur. Saint-Esprit, mets le feu à ta Parole en moi et donne-moi de lui obéir. Au nom de Jésus, amen.';
+
+	/// fr: 'Lis-le deux ou trois fois, à voix haute si tu le peux.'
+	String get readHint => 'Lis-le deux ou trois fois, à voix haute si tu le peux.';
+
+	/// fr: 'Sois un enquêteur : regarde ce que dit le texte avant de chercher ce qu'il te dit.'
+	String get observeHint => 'Sois un enquêteur : regarde ce que dit le texte avant de chercher ce qu\'il te dit.';
+
+	/// fr: 'Ne te presse pas. Goûte chaque mot.'
+	String get savourHint => 'Ne te presse pas. Goûte chaque mot.';
+
+	/// fr: 'Touche un mot du verset et insiste dessus.'
+	String get tapWord => 'Touche un mot du verset et insiste dessus.';
+
+	/// fr: 'Passer au crible'
+	String get sieve => 'Passer au crible';
+
+	/// fr: 'Dieu a parlé : que vas-tu faire ? Un point à toi, faisable, que tu pourras vérifier.'
+	String get obeyHint => 'Dieu a parlé : que vas-tu faire ? Un point à toi, faisable, que tu pourras vérifier.';
+
+	/// fr: 'Ajouter à mes obéissances'
+	String get addToObey => 'Ajouter à mes obéissances';
+
+	/// fr: 'Réponds-lui avec ce qu'il vient de te dire. Parle-lui du fond du cœur.'
+	String get prayHint => 'Réponds-lui avec ce qu\'il vient de te dire. Parle-lui du fond du cœur.';
+
+	/// fr: 'Mémoriser ce verset'
+	String get memorize => 'Mémoriser ce verset';
+
+	/// fr: 'Ajouté à ta mémorisation'
+	String get memorized => 'Ajouté à ta mémorisation';
+
+	/// fr: 'Déjà dans ta mémorisation'
+	String get alreadyMemorized => 'Déjà dans ta mémorisation';
+
+	/// fr: 'Tu as décidé : « {decision} ». L'as-tu fait ?'
+	String followUp({required Object decision}) => 'Tu as décidé : « ${decision} ». L\'as-tu fait ?';
+
+	/// fr: 'Oui'
+	String get yes => 'Oui';
+
+	/// fr: 'Pas encore'
+	String get notYet => 'Pas encore';
+
+	/// fr: 'Refermer la porte'
+	String get close => 'Refermer la porte';
+
+	/// fr: 'Le feu est allumé !'
+	String get partyTitle => 'Le feu est allumé !';
+
+	/// fr: 'Maintenant, va et mets-le en pratique.'
+	String get partyText => 'Maintenant, va et mets-le en pratique.';
+
+	/// fr: '(one) {{count} point à obéir} (other) {{count} points à obéir}'
+	String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(count,
+		one: '${count} point à obéir',
+		other: '${count} points à obéir',
+	);
+
+	/// fr: 'Amen'
+	String get amen => 'Amen';
+
+	late final Translations$meditation$fire$fields$fr fields = Translations$meditation$fire$fields$fr.internal(_root);
+}
+
+// Path: meditation.obedience
+class Translations$meditation$obedience$fr {
+	Translations$meditation$obedience$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Mes obéissances'
+	String get title => 'Mes obéissances';
+
+	/// fr: 'À obéir'
+	String get todo => 'À obéir';
+
+	/// fr: 'Obéi'
+	String get done => 'Obéi';
+
+	/// fr: 'Obéi le {date}'
+	String doneOn({required Object date}) => 'Obéi le ${date}';
+
+	/// fr: 'Les points sur lesquels Dieu t'appelle à obéir apparaîtront ici.'
+	String get empty => 'Les points sur lesquels Dieu t\'appelle à obéir apparaîtront ici.';
+
+	/// fr: 'Aujourd'hui, je vais…'
+	String get add => 'Aujourd\'hui, je vais…';
+
+	/// fr: 'Ajouter'
+	String get addButton => 'Ajouter';
+
+	/// fr: 'Retirer'
+	String get remove => 'Retirer';
+
+	/// fr: 'Retirer ce point ?'
+	String get removeTitle => 'Retirer ce point ?';
+}
+
+// Path: meditation.passage
+class Translations$meditation$passage$fr {
+	Translations$meditation$passage$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Choisir un passage'
+	String get choose => 'Choisir un passage';
+
+	/// fr: 'Revenir au verset du jour'
+	String get back => 'Revenir au verset du jour';
+
+	/// fr: 'Ce chapitre n'est pas sur ton téléphone. Connecte-toi ou télécharge ta Bible.'
+	String get unavailable => 'Ce chapitre n\'est pas sur ton téléphone. Connecte-toi ou télécharge ta Bible.';
+
+	/// fr: 'Touche le premier verset, puis le dernier.'
+	String get pickHint => 'Touche le premier verset, puis le dernier.';
+
+	/// fr: 'Méditer'
+	String get meditate => 'Méditer';
+}
+
 // Path: souls.csv
 class Translations$souls$csv$fr {
 	Translations$souls$csv$fr.internal(this._root);
@@ -11525,6 +11680,99 @@ class Translations$bible$v2$aroundPage$fr {
 
 	/// fr: 'Apprendre par cœur'
 	String get learn => 'Apprendre par cœur';
+}
+
+// Path: meditation.fire.doors
+class Translations$meditation$fire$doors$fr {
+	Translations$meditation$fire$doors$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Fais silence'
+	String get silence => 'Fais silence';
+
+	/// fr: 'Dévore le texte'
+	String get read => 'Dévore le texte';
+
+	/// fr: 'Mène l'enquête'
+	String get observe => 'Mène l\'enquête';
+
+	/// fr: 'Savoure'
+	String get savour => 'Savoure';
+
+	/// fr: 'Obéis'
+	String get obey => 'Obéis';
+
+	/// fr: 'Réponds à Dieu'
+	String get answer => 'Réponds à Dieu';
+}
+
+// Path: meditation.fire.fields
+class Translations$meditation$fire$fields$fr {
+	Translations$meditation$fire$fields$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'De quoi parle ce passage ?'
+	String get passage => 'De quoi parle ce passage ?';
+
+	/// fr: 'Qui parle, et à qui ?'
+	String get observeWho => 'Qui parle, et à qui ?';
+
+	/// fr: 'Dans quelle situation ?'
+	String get observeSituation => 'Dans quelle situation ?';
+
+	/// fr: 'Quels mots ou idées se répètent ?'
+	String get observeWords => 'Quels mots ou idées se répètent ?';
+
+	/// fr: 'Ce que les mots te disent'
+	String get meditateWords => 'Ce que les mots te disent';
+
+	/// fr: 'Redis le verset avec tes mots'
+	String get meditateOwn => 'Redis le verset avec tes mots';
+
+	/// fr: 'Redis-le avec ton prénom'
+	String get meditateName => 'Redis-le avec ton prénom';
+
+	/// fr: 'Un péché à confesser'
+	String get sin => 'Un péché à confesser';
+
+	/// fr: 'Une promesse à saisir'
+	String get promise => 'Une promesse à saisir';
+
+	/// fr: 'Une attitude à changer'
+	String get attitude => 'Une attitude à changer';
+
+	/// fr: 'Un ordre à obéir'
+	String get command => 'Un ordre à obéir';
+
+	/// fr: 'Un exemple à suivre'
+	String get example => 'Un exemple à suivre';
+
+	/// fr: 'Une erreur à éviter'
+	String get error => 'Une erreur à éviter';
+
+	/// fr: 'Une vérité à croire'
+	String get truth => 'Une vérité à croire';
+
+	/// fr: 'Un sujet de reconnaissance'
+	String get thanks => 'Un sujet de reconnaissance';
+
+	/// fr: 'J'adore Dieu pour…'
+	String get adore => 'J\'adore Dieu pour…';
+
+	/// fr: 'Je confesse…'
+	String get confess => 'Je confesse…';
+
+	/// fr: 'Je remercie pour…'
+	String get gratitude => 'Je remercie pour…';
+
+	/// fr: 'Je demande…'
+	String get ask => 'Je demande…';
 }
 
 // Path: finances.wisdom.themes
@@ -14686,6 +14934,70 @@ extension on Translations {
 			'meditation.undone' => 'Retirée de ton compte rendu',
 			'meditation.empty' => 'Tes méditations apparaîtront ici.',
 			'meditation.openInBible' => 'Ouvrir dans la Bible',
+			'meditation.short' => 'Courte',
+			'meditation.deep' => 'Approfondie',
+			'meditation.fire.hint' => 'Entre par la porte que tu veux.',
+			'meditation.fire.lit' => ({required Object count}) => 'Portes allumées : ${count}/6',
+			'meditation.fire.doors.silence' => 'Fais silence',
+			'meditation.fire.doors.read' => 'Dévore le texte',
+			'meditation.fire.doors.observe' => 'Mène l\'enquête',
+			'meditation.fire.doors.savour' => 'Savoure',
+			'meditation.fire.doors.obey' => 'Obéis',
+			'meditation.fire.doors.answer' => 'Réponds à Dieu',
+			'meditation.fire.prepareText' => 'Arrête-toi. Le Dieu vivant veut te parler, maintenant.',
+			'meditation.fire.prayer' => 'Père, ouvre mes yeux et mon cœur. Saint-Esprit, mets le feu à ta Parole en moi et donne-moi de lui obéir. Au nom de Jésus, amen.',
+			'meditation.fire.readHint' => 'Lis-le deux ou trois fois, à voix haute si tu le peux.',
+			'meditation.fire.observeHint' => 'Sois un enquêteur : regarde ce que dit le texte avant de chercher ce qu\'il te dit.',
+			'meditation.fire.savourHint' => 'Ne te presse pas. Goûte chaque mot.',
+			'meditation.fire.tapWord' => 'Touche un mot du verset et insiste dessus.',
+			'meditation.fire.sieve' => 'Passer au crible',
+			'meditation.fire.obeyHint' => 'Dieu a parlé : que vas-tu faire ? Un point à toi, faisable, que tu pourras vérifier.',
+			'meditation.fire.addToObey' => 'Ajouter à mes obéissances',
+			'meditation.fire.prayHint' => 'Réponds-lui avec ce qu\'il vient de te dire. Parle-lui du fond du cœur.',
+			'meditation.fire.memorize' => 'Mémoriser ce verset',
+			'meditation.fire.memorized' => 'Ajouté à ta mémorisation',
+			'meditation.fire.alreadyMemorized' => 'Déjà dans ta mémorisation',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Tu as décidé : « ${decision} ». L\'as-tu fait ?',
+			'meditation.fire.yes' => 'Oui',
+			'meditation.fire.notYet' => 'Pas encore',
+			'meditation.fire.close' => 'Refermer la porte',
+			'meditation.fire.partyTitle' => 'Le feu est allumé !',
+			'meditation.fire.partyText' => 'Maintenant, va et mets-le en pratique.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(count, one: '${count} point à obéir', other: '${count} points à obéir', ), 
+			'meditation.fire.amen' => 'Amen',
+			'meditation.fire.fields.passage' => 'De quoi parle ce passage ?',
+			'meditation.fire.fields.observeWho' => 'Qui parle, et à qui ?',
+			'meditation.fire.fields.observeSituation' => 'Dans quelle situation ?',
+			'meditation.fire.fields.observeWords' => 'Quels mots ou idées se répètent ?',
+			'meditation.fire.fields.meditateWords' => 'Ce que les mots te disent',
+			'meditation.fire.fields.meditateOwn' => 'Redis le verset avec tes mots',
+			'meditation.fire.fields.meditateName' => 'Redis-le avec ton prénom',
+			'meditation.fire.fields.sin' => 'Un péché à confesser',
+			'meditation.fire.fields.promise' => 'Une promesse à saisir',
+			'meditation.fire.fields.attitude' => 'Une attitude à changer',
+			'meditation.fire.fields.command' => 'Un ordre à obéir',
+			'meditation.fire.fields.example' => 'Un exemple à suivre',
+			'meditation.fire.fields.error' => 'Une erreur à éviter',
+			'meditation.fire.fields.truth' => 'Une vérité à croire',
+			'meditation.fire.fields.thanks' => 'Un sujet de reconnaissance',
+			'meditation.fire.fields.adore' => 'J\'adore Dieu pour…',
+			'meditation.fire.fields.confess' => 'Je confesse…',
+			'meditation.fire.fields.gratitude' => 'Je remercie pour…',
+			'meditation.fire.fields.ask' => 'Je demande…',
+			'meditation.obedience.title' => 'Mes obéissances',
+			'meditation.obedience.todo' => 'À obéir',
+			'meditation.obedience.done' => 'Obéi',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Obéi le ${date}',
+			'meditation.obedience.empty' => 'Les points sur lesquels Dieu t\'appelle à obéir apparaîtront ici.',
+			'meditation.obedience.add' => 'Aujourd\'hui, je vais…',
+			'meditation.obedience.addButton' => 'Ajouter',
+			'meditation.obedience.remove' => 'Retirer',
+			'meditation.obedience.removeTitle' => 'Retirer ce point ?',
+			'meditation.passage.choose' => 'Choisir un passage',
+			'meditation.passage.back' => 'Revenir au verset du jour',
+			'meditation.passage.unavailable' => 'Ce chapitre n\'est pas sur ton téléphone. Connecte-toi ou télécharge ta Bible.',
+			'meditation.passage.pickHint' => 'Touche le premier verset, puis le dernier.',
+			'meditation.passage.meditate' => 'Méditer',
 			'memorize.title' => 'Mémorisation',
 			'memorize.subtitle' => 'Cache la Parole dans ton cœur',
 			'memorize.toReview' => 'À réviser',
@@ -14966,6 +15278,8 @@ extension on Translations {
 			'finances.report.debtsDown' => 'en baisse',
 			'finances.report.debtsSame' => 'pas de remboursement ce mois',
 			'finances.report.noDebt' => 'aucune dette',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Revenus',
 			'finances.report.tithe' => 'Dîme',
 			'finances.report.saved' => 'Épargné',
@@ -15030,8 +15344,6 @@ extension on Translations {
 			'finances.wisdom.verses.1' => '« Honore l’Éternel avec tes biens, Et avec les prémices de tout ton revenu… »',
 			'finances.wisdom.verses.2' => '« Que chacun donne comme il l’a résolu en son cœur, sans tristesse ni contrainte; car Dieu aime celui qui donne avec joie. »',
 			'finances.wisdom.verses.3' => '« De précieux trésors et de l’huile sont dans la demeure du sage; Mais l’homme insensé les engloutit. »',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '« Les fourmis, peuple sans force, Préparent en été leur nourriture… »',
 			'finances.wisdom.verses.5' => '« La richesse mal acquise diminue, Mais celui qui amasse peu à peu l’augmente. »',
 			'finances.wisdom.verses.6' => '« Car, lequel de vous, s’il veut bâtir une tour, ne s’assied d’abord pour calculer la dépense et voir s’il a de quoi la terminer… »',
@@ -15480,6 +15792,8 @@ extension on Translations {
 			'reading.choose' => 'Choisir le livre lu',
 			'reading.change' => 'Changer',
 			'reading.current' => 'Livre en cours',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Déjà lu jusqu\'à la page ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Tu passes à la page ${page} sur ${total}',
 			'reading.searchHint' => 'Titre ou auteur',
@@ -15544,8 +15858,6 @@ extension on Translations {
 			'games.sending' => 'Envoi de ta leçon…',
 			'games.sendFailed' => 'Ta leçon n\'a pas pu être envoyée. Elle n\'est pas perdue : réessaie quand la connexion revient.',
 			'games.sendRetry' => 'Réessayer',
-			_ => null,
-		} ?? switch (path) {
 			'games.lessonDone' => 'Leçon terminée',
 			'games.lessonLocked' => 'Leçon fermée',
 			'games.leaderboard' => 'Classement',

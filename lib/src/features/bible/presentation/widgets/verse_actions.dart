@@ -54,6 +54,11 @@ class MemorizeVerses extends VerseAction {
   const MemorizeVerses();
 }
 
+/// Meditate the verses (« Le feu »).
+class MeditateVerses extends VerseAction {
+  const MeditateVerses();
+}
+
 /// A note on the verses.
 class NoteVerses extends VerseAction {
   const NoteVerses();

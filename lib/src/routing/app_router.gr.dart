@@ -1892,13 +1892,17 @@ class LoginRoute extends PageRouteInfo<void> {
 /// generated route for
 /// [MeditationScreen]
 class MeditationRoute extends PageRouteInfo<MeditationRouteArgs> {
-  MeditationRoute({String day = '', Key? key, List<PageRouteInfo>? children})
-    : super(
-        MeditationRoute.name,
-        args: MeditationRouteArgs(day: day, key: key),
-        rawQueryParams: {'day': day},
-        initialChildren: children,
-      );
+  MeditationRoute({
+    String day = '',
+    String passage = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         MeditationRoute.name,
+         args: MeditationRouteArgs(day: day, passage: passage, key: key),
+         rawQueryParams: {'day': day, 'passage': passage},
+         initialChildren: children,
+       );
 
   static const String name = 'MeditationRoute';
 
@@ -1907,35 +1911,43 @@ class MeditationRoute extends PageRouteInfo<MeditationRouteArgs> {
     builder: (data) {
       final queryParams = data.queryParams;
       final args = data.argsAs<MeditationRouteArgs>(
-        orElse: () =>
-            MeditationRouteArgs(day: queryParams.getString('day', '')),
+        orElse: () => MeditationRouteArgs(
+          day: queryParams.getString('day', ''),
+          passage: queryParams.getString('passage', ''),
+        ),
       );
-      return MeditationScreen(day: args.day, key: args.key);
+      return MeditationScreen(
+        day: args.day,
+        passage: args.passage,
+        key: args.key,
+      );
     },
   );
 }
 
 class MeditationRouteArgs {
-  const MeditationRouteArgs({this.day = '', this.key});
+  const MeditationRouteArgs({this.day = '', this.passage = '', this.key});
 
   final String day;
+
+  final String passage;
 
   final Key? key;
 
   @override
   String toString() {
-    return 'MeditationRouteArgs{day: $day, key: $key}';
+    return 'MeditationRouteArgs{day: $day, passage: $passage, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! MeditationRouteArgs) return false;
-    return day == other.day && key == other.key;
+    return day == other.day && passage == other.passage && key == other.key;
   }
 
   @override
-  int get hashCode => day.hashCode ^ key.hashCode;
+  int get hashCode => day.hashCode ^ passage.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -2417,6 +2429,22 @@ class NotificationsRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const NotificationsScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [ObediencesScreen]
+class ObediencesRoute extends PageRouteInfo<void> {
+  const ObediencesRoute({List<PageRouteInfo>? children})
+    : super(ObediencesRoute.name, initialChildren: children);
+
+  static const String name = 'ObediencesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const ObediencesScreen();
     },
   );
 }

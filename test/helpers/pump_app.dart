@@ -1,4 +1,5 @@
 import 'package:cmfi_connect/app.dart';
+import 'package:cmfi_connect/bible_passages.dart';
 import 'package:cmfi_connect/src/core/config/flavor.dart';
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/ambient_player.dart';
@@ -8,6 +9,7 @@ import 'package:cmfi_connect/src/core/services/app_shortcuts.dart';
 import 'package:cmfi_connect/src/core/services/app_update.dart';
 import 'package:cmfi_connect/src/core/services/audio_playback.dart';
 import 'package:cmfi_connect/src/core/services/background_music.dart';
+import 'package:cmfi_connect/src/core/services/bible_passages.dart';
 import 'package:cmfi_connect/src/core/services/biometrics.dart';
 import 'package:cmfi_connect/src/core/services/calendar_service.dart';
 import 'package:cmfi_connect/src/core/services/crash_reporting.dart';
@@ -290,6 +292,7 @@ Future<TestApp> pumpApp(
   FakeDisciplesApi? disciplesApi,
   FakeReportSendingsApi? reportSendingsApi,
   FakeBibleApi? bibleApi,
+  BiblePassages? biblePassages,
   FakeUpdateRules? updateRules,
   FakeAppInstaller? installer,
   FakePaymentsApi? paymentsApi,
@@ -465,6 +468,10 @@ Future<TestApp> pumpApp(
       soulsApiProvider.overrideWithValue(soulsServer),
       syncApiProvider.overrideWithValue(syncServer),
       syncedCollectionsProvider.overrideWith(appSyncedCollections),
+      if (biblePassages != null)
+        biblePassagesProvider.overrideWithValue(biblePassages)
+      else
+        biblePassagesProvider.overrideWith(appBiblePassages),
       financesApiProvider.overrideWithValue(financesServer),
       financesStorageProvider.overrideWithValue(financesKept),
       if (localStore != null) localStoreProvider.overrideWithValue(localStore),

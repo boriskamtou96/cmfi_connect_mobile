@@ -1901,6 +1901,11 @@ class _Translations$meditation$ca extends Translations$meditation$fr {
 	@override String get undone => 'Tret del teu informe';
 	@override String get empty => 'Les teves meditacions apareixeran aquí.';
 	@override String get openInBible => 'Obre a la Bíblia';
+	@override String get short => 'Curta';
+	@override String get deep => 'Aprofundida';
+	@override late final _Translations$meditation$fire$ca fire = _Translations$meditation$fire$ca._(_root);
+	@override late final _Translations$meditation$obedience$ca obedience = _Translations$meditation$obedience$ca._(_root);
+	@override late final _Translations$meditation$passage$ca passage = _Translations$meditation$passage$ca._(_root);
 }
 
 // Path: memorize
@@ -4408,6 +4413,75 @@ class _Translations$documents$admin$ca extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Desapareix per a tots els membres. Això no es pot desfer.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$ca extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Entra per la porta que vulguis.';
+	@override String lit({required Object count}) => 'Portes enceses: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$ca doors = _Translations$meditation$fire$doors$ca._(_root);
+	@override String get prepareText => 'Atura\'t. El Déu viu et vol parlar, ara.';
+	@override String get prayer => 'Pare, obre\'m els ulls i el cor. Esperit Sant, encén en mi la teva Paraula i fes que l\'obeeixi. En nom de Jesús, amén.';
+	@override String get readHint => 'Llegeix-lo dues o tres vegades, en veu alta si pots.';
+	@override String get observeHint => 'Fes de detectiu: mira què diu el text abans de buscar què et diu a tu.';
+	@override String get savourHint => 'No tinguis pressa. Assaboreix cada paraula.';
+	@override String get tapWord => 'Toca una paraula del vers i insisteix-hi.';
+	@override String get sieve => 'Garbella el text';
+	@override String get obeyHint => 'Déu ha parlat: què faràs? Un punt teu, factible, que puguis comprovar.';
+	@override String get addToObey => 'Afegeix a les meves obediències';
+	@override String get prayHint => 'Respon-li amb allò que t\'acaba de dir. Parla-li des del fons del cor.';
+	@override String get memorize => 'Memoritza aquest vers';
+	@override String get memorized => 'Afegit a la teva memorització';
+	@override String get alreadyMemorized => 'Ja és a la teva memorització';
+	@override String followUp({required Object decision}) => 'Vas decidir: «${decision}». Ho has fet?';
+	@override String get yes => 'Sí';
+	@override String get notYet => 'Encara no';
+	@override String get close => 'Tanca la porta';
+	@override String get partyTitle => 'El foc és encès!';
+	@override String get partyText => 'Ara ves i posa-ho en pràctica.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(count,
+		one: '${count} punt a obeir',
+		other: '${count} punts a obeir',
+	);
+	@override String get amen => 'Amén';
+	@override late final _Translations$meditation$fire$fields$ca fields = _Translations$meditation$fire$fields$ca._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$ca extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Les meves obediències';
+	@override String get todo => 'Per obeir';
+	@override String get done => 'Obeït';
+	@override String doneOn({required Object date}) => 'Obeït el ${date}';
+	@override String get empty => 'Aquí apareixeran els punts en què Déu et crida a obeir.';
+	@override String get add => 'Avui faré…';
+	@override String get addButton => 'Afegeix';
+	@override String get remove => 'Treu';
+	@override String get removeTitle => 'Treure aquest punt?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$ca extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Tria un passatge';
+	@override String get back => 'Torna al vers del dia';
+	@override String get unavailable => 'Aquest capítol no és al teu telèfon. Connecta\'t o descarrega la teva Bíblia.';
+	@override String get pickHint => 'Toca el primer vers i després l\'últim.';
+	@override String get meditate => 'Medita';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$ca extends Translations$souls$csv$fr {
 	_Translations$souls$csv$ca._(TranslationsCa root) : this._root = root, super.internal(root);
@@ -5658,6 +5732,49 @@ class _Translations$bible$v2$aroundPage$ca extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Repassa';
 	@override String get learn => 'Aprèn de memòria';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$ca extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Fes silenci';
+	@override String get read => 'Devora el text';
+	@override String get observe => 'Investiga';
+	@override String get savour => 'Assaboreix';
+	@override String get obey => 'Obeeix';
+	@override String get answer => 'Respon a Déu';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$ca extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'De què parla aquest passatge?';
+	@override String get observeWho => 'Qui parla, i a qui?';
+	@override String get observeSituation => 'En quina situació?';
+	@override String get observeWords => 'Quines paraules o idees es repeteixen?';
+	@override String get meditateWords => 'El que et diuen les paraules';
+	@override String get meditateOwn => 'Torna a dir el vers amb les teves paraules';
+	@override String get meditateName => 'Digues-lo amb el teu nom';
+	@override String get sin => 'Un pecat a confessar';
+	@override String get promise => 'Una promesa a abraçar';
+	@override String get attitude => 'Una actitud a canviar';
+	@override String get command => 'Un manament a obeir';
+	@override String get example => 'Un exemple a seguir';
+	@override String get error => 'Un error a evitar';
+	@override String get truth => 'Una veritat a creure';
+	@override String get thanks => 'Un motiu d\'agraïment';
+	@override String get adore => 'Adoro Déu per…';
+	@override String get confess => 'Confesso…';
+	@override String get gratitude => 'Dono gràcies per…';
+	@override String get ask => 'Demano…';
 }
 
 // Path: finances.wisdom.themes
@@ -8555,6 +8672,70 @@ extension on TranslationsCa {
 			'meditation.undone' => 'Tret del teu informe',
 			'meditation.empty' => 'Les teves meditacions apareixeran aquí.',
 			'meditation.openInBible' => 'Obre a la Bíblia',
+			'meditation.short' => 'Curta',
+			'meditation.deep' => 'Aprofundida',
+			'meditation.fire.hint' => 'Entra per la porta que vulguis.',
+			'meditation.fire.lit' => ({required Object count}) => 'Portes enceses: ${count}/6',
+			'meditation.fire.doors.silence' => 'Fes silenci',
+			'meditation.fire.doors.read' => 'Devora el text',
+			'meditation.fire.doors.observe' => 'Investiga',
+			'meditation.fire.doors.savour' => 'Assaboreix',
+			'meditation.fire.doors.obey' => 'Obeeix',
+			'meditation.fire.doors.answer' => 'Respon a Déu',
+			'meditation.fire.prepareText' => 'Atura\'t. El Déu viu et vol parlar, ara.',
+			'meditation.fire.prayer' => 'Pare, obre\'m els ulls i el cor. Esperit Sant, encén en mi la teva Paraula i fes que l\'obeeixi. En nom de Jesús, amén.',
+			'meditation.fire.readHint' => 'Llegeix-lo dues o tres vegades, en veu alta si pots.',
+			'meditation.fire.observeHint' => 'Fes de detectiu: mira què diu el text abans de buscar què et diu a tu.',
+			'meditation.fire.savourHint' => 'No tinguis pressa. Assaboreix cada paraula.',
+			'meditation.fire.tapWord' => 'Toca una paraula del vers i insisteix-hi.',
+			'meditation.fire.sieve' => 'Garbella el text',
+			'meditation.fire.obeyHint' => 'Déu ha parlat: què faràs? Un punt teu, factible, que puguis comprovar.',
+			'meditation.fire.addToObey' => 'Afegeix a les meves obediències',
+			'meditation.fire.prayHint' => 'Respon-li amb allò que t\'acaba de dir. Parla-li des del fons del cor.',
+			'meditation.fire.memorize' => 'Memoritza aquest vers',
+			'meditation.fire.memorized' => 'Afegit a la teva memorització',
+			'meditation.fire.alreadyMemorized' => 'Ja és a la teva memorització',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Vas decidir: «${decision}». Ho has fet?',
+			'meditation.fire.yes' => 'Sí',
+			'meditation.fire.notYet' => 'Encara no',
+			'meditation.fire.close' => 'Tanca la porta',
+			'meditation.fire.partyTitle' => 'El foc és encès!',
+			'meditation.fire.partyText' => 'Ara ves i posa-ho en pràctica.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(count, one: '${count} punt a obeir', other: '${count} punts a obeir', ), 
+			'meditation.fire.amen' => 'Amén',
+			'meditation.fire.fields.passage' => 'De què parla aquest passatge?',
+			'meditation.fire.fields.observeWho' => 'Qui parla, i a qui?',
+			'meditation.fire.fields.observeSituation' => 'En quina situació?',
+			'meditation.fire.fields.observeWords' => 'Quines paraules o idees es repeteixen?',
+			'meditation.fire.fields.meditateWords' => 'El que et diuen les paraules',
+			'meditation.fire.fields.meditateOwn' => 'Torna a dir el vers amb les teves paraules',
+			'meditation.fire.fields.meditateName' => 'Digues-lo amb el teu nom',
+			'meditation.fire.fields.sin' => 'Un pecat a confessar',
+			'meditation.fire.fields.promise' => 'Una promesa a abraçar',
+			'meditation.fire.fields.attitude' => 'Una actitud a canviar',
+			'meditation.fire.fields.command' => 'Un manament a obeir',
+			'meditation.fire.fields.example' => 'Un exemple a seguir',
+			'meditation.fire.fields.error' => 'Un error a evitar',
+			'meditation.fire.fields.truth' => 'Una veritat a creure',
+			'meditation.fire.fields.thanks' => 'Un motiu d\'agraïment',
+			'meditation.fire.fields.adore' => 'Adoro Déu per…',
+			'meditation.fire.fields.confess' => 'Confesso…',
+			'meditation.fire.fields.gratitude' => 'Dono gràcies per…',
+			'meditation.fire.fields.ask' => 'Demano…',
+			'meditation.obedience.title' => 'Les meves obediències',
+			'meditation.obedience.todo' => 'Per obeir',
+			'meditation.obedience.done' => 'Obeït',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Obeït el ${date}',
+			'meditation.obedience.empty' => 'Aquí apareixeran els punts en què Déu et crida a obeir.',
+			'meditation.obedience.add' => 'Avui faré…',
+			'meditation.obedience.addButton' => 'Afegeix',
+			'meditation.obedience.remove' => 'Treu',
+			'meditation.obedience.removeTitle' => 'Treure aquest punt?',
+			'meditation.passage.choose' => 'Tria un passatge',
+			'meditation.passage.back' => 'Torna al vers del dia',
+			'meditation.passage.unavailable' => 'Aquest capítol no és al teu telèfon. Connecta\'t o descarrega la teva Bíblia.',
+			'meditation.passage.pickHint' => 'Toca el primer vers i després l\'últim.',
+			'meditation.passage.meditate' => 'Medita',
 			'memorize.title' => 'Memorització',
 			'memorize.subtitle' => 'Guarda la Paraula al cor',
 			'memorize.toReview' => 'Per repassar',
@@ -8835,6 +9016,8 @@ extension on TranslationsCa {
 			'finances.report.debtsDown' => 'disminueixen',
 			'finances.report.debtsSame' => 'cap retorn aquest mes',
 			'finances.report.noDebt' => 'sense deutes',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Ingressos',
 			'finances.report.tithe' => 'Delme',
 			'finances.report.saved' => 'Estalviat',
@@ -8899,8 +9082,6 @@ extension on TranslationsCa {
 			'finances.wisdom.verses.1' => '«Honora el Senyor amb els teus béns, amb les primícies de totes les teves collites…»',
 			'finances.wisdom.verses.2' => '«Que cadascú doni el que ha decidit en el seu cor, no de mala gana ni per força, perquè Déu estima el qui dona amb alegria.»',
 			'finances.wisdom.verses.3' => '«A casa del savi hi ha tresors preciosos i oli, però l\'home insensat els malbarata.»',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '«Les formigues, poble sense força, a l\'estiu es preparen el menjar…»',
 			'finances.wisdom.verses.5' => '«La riquesa mal adquirida minva, però qui reuneix a poc a poc l\'augmenta.»',
 			'finances.wisdom.verses.6' => '«Qui de vosaltres, si vol construir una torre, no s\'asseu primer a calcular-ne les despeses per veure si té prou per acabar-la?»',
@@ -9349,6 +9530,8 @@ extension on TranslationsCa {
 			'reading.choose' => 'Tria el llibre llegit',
 			'reading.change' => 'Canvia',
 			'reading.current' => 'Llibre actual',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Ja llegit fins a la pàgina ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Arribes a la pàgina ${page} de ${total}',
 			'reading.searchHint' => 'Títol o autor',
@@ -9413,8 +9596,6 @@ extension on TranslationsCa {
 			'games.sending' => 'Enviant la teva lliçó…',
 			'games.sendFailed' => 'No s\'ha pogut enviar la teva lliçó. No s\'ha perdut: torna-ho a provar quan hi hagi connexió.',
 			'games.sendRetry' => 'Torna-ho a provar',
-			_ => null,
-		} ?? switch (path) {
 			'games.lessonDone' => 'Lliçó feta',
 			'games.lessonLocked' => 'Lliçó bloquejada',
 			'games.leaderboard' => 'Classificació',

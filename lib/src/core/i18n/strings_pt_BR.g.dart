@@ -1902,6 +1902,11 @@ class _Translations$meditation$pt_BR extends Translations$meditation$pt {
 	@override String get undone => 'Removido do seu relatório';
 	@override String get empty => 'Suas meditações aparecerão aqui.';
 	@override String get openInBible => 'Abrir na Bíblia';
+	@override String get short => 'Curta';
+	@override String get deep => 'Aprofundada';
+	@override late final _Translations$meditation$fire$pt_BR fire = _Translations$meditation$fire$pt_BR._(_root);
+	@override late final _Translations$meditation$obedience$pt_BR obedience = _Translations$meditation$obedience$pt_BR._(_root);
+	@override late final _Translations$meditation$passage$pt_BR passage = _Translations$meditation$passage$pt_BR._(_root);
 }
 
 // Path: memorize
@@ -4409,6 +4414,75 @@ class _Translations$documents$admin$pt_BR extends Translations$documents$admin$p
 	@override String get deleteText => 'Ele desaparece para todos os membros. Não é possível desfazer.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$pt_BR extends Translations$meditation$fire$pt {
+	_Translations$meditation$fire$pt_BR._(TranslationsPtBr root) : this._root = root, super.internal(root);
+
+	final TranslationsPtBr _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Entre pela porta que quiser.';
+	@override String lit({required Object count}) => 'Portas acesas: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$pt_BR doors = _Translations$meditation$fire$doors$pt_BR._(_root);
+	@override String get prepareText => 'Pare. O Deus vivo quer falar com você, agora.';
+	@override String get prayer => 'Pai, abre os meus olhos e o meu coração. Espírito Santo, incendeia a tua Palavra em mim e ajuda-me a obedecê-la. Em nome de Jesus, amém.';
+	@override String get readHint => 'Leia duas ou três vezes, em voz alta se puder.';
+	@override String get observeHint => 'Seja um detetive: veja o que o texto diz antes de procurar o que ele diz a você.';
+	@override String get savourHint => 'Não tenha pressa. Saboreie cada palavra.';
+	@override String get tapWord => 'Toque em uma palavra do versículo e detenha-se nela.';
+	@override String get sieve => 'Passar o texto pela peneira';
+	@override String get obeyHint => 'Deus falou: o que você vai fazer? Algo seu, possível, que dê para conferir.';
+	@override String get addToObey => 'Adicionar às minhas obediências';
+	@override String get prayHint => 'Responda a ele com o que ele acabou de lhe dizer. Fale com ele do fundo do coração.';
+	@override String get memorize => 'Memorizar este versículo';
+	@override String get memorized => 'Adicionado à sua memorização';
+	@override String get alreadyMemorized => 'Já está na sua memorização';
+	@override String followUp({required Object decision}) => 'Você decidiu: “${decision}”. Você fez?';
+	@override String get yes => 'Sim';
+	@override String get notYet => 'Ainda não';
+	@override String get close => 'Fechar a porta';
+	@override String get partyTitle => 'O fogo está aceso!';
+	@override String get partyText => 'Agora vá e coloque em prática.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(count,
+		one: '${count} ponto a obedecer',
+		other: '${count} pontos a obedecer',
+	);
+	@override String get amen => 'Amém';
+	@override late final _Translations$meditation$fire$fields$pt_BR fields = _Translations$meditation$fire$fields$pt_BR._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$pt_BR extends Translations$meditation$obedience$pt {
+	_Translations$meditation$obedience$pt_BR._(TranslationsPtBr root) : this._root = root, super.internal(root);
+
+	final TranslationsPtBr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Minhas obediências';
+	@override String get todo => 'A obedecer';
+	@override String get done => 'Obedecido';
+	@override String doneOn({required Object date}) => 'Obedecido em ${date}';
+	@override String get empty => 'Os pontos em que Deus chama você a obedecer aparecerão aqui.';
+	@override String get add => 'Hoje, eu vou…';
+	@override String get addButton => 'Adicionar';
+	@override String get remove => 'Remover';
+	@override String get removeTitle => 'Remover este ponto?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$pt_BR extends Translations$meditation$passage$pt {
+	_Translations$meditation$passage$pt_BR._(TranslationsPtBr root) : this._root = root, super.internal(root);
+
+	final TranslationsPtBr _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Escolher uma passagem';
+	@override String get back => 'Voltar ao versículo do dia';
+	@override String get unavailable => 'Este capítulo não está no seu celular. Conecte-se ou baixe a sua Bíblia.';
+	@override String get pickHint => 'Toque no primeiro versículo e depois no último.';
+	@override String get meditate => 'Meditar';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$pt_BR extends Translations$souls$csv$pt {
 	_Translations$souls$csv$pt_BR._(TranslationsPtBr root) : this._root = root, super.internal(root);
@@ -5662,6 +5736,49 @@ class _Translations$bible$v2$aroundPage$pt_BR extends Translations$bible$v2$arou
 	);
 	@override String get review => 'Revisar';
 	@override String get learn => 'Decorar';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$pt_BR extends Translations$meditation$fire$doors$pt {
+	_Translations$meditation$fire$doors$pt_BR._(TranslationsPtBr root) : this._root = root, super.internal(root);
+
+	final TranslationsPtBr _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Faça silêncio';
+	@override String get read => 'Devore o texto';
+	@override String get observe => 'Investigue';
+	@override String get savour => 'Saboreie';
+	@override String get obey => 'Obedeça';
+	@override String get answer => 'Responda a Deus';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$pt_BR extends Translations$meditation$fire$fields$pt {
+	_Translations$meditation$fire$fields$pt_BR._(TranslationsPtBr root) : this._root = root, super.internal(root);
+
+	final TranslationsPtBr _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'De que fala esta passagem?';
+	@override String get observeWho => 'Quem fala, e a quem?';
+	@override String get observeSituation => 'Em que situação?';
+	@override String get observeWords => 'Que palavras ou ideias se repetem?';
+	@override String get meditateWords => 'O que as palavras lhe dizem';
+	@override String get meditateOwn => 'Diga o versículo com suas palavras';
+	@override String get meditateName => 'Diga com o seu nome';
+	@override String get sin => 'Um pecado a confessar';
+	@override String get promise => 'Uma promessa a tomar para si';
+	@override String get attitude => 'Uma atitude a mudar';
+	@override String get command => 'Uma ordem a obedecer';
+	@override String get example => 'Um exemplo a seguir';
+	@override String get error => 'Um erro a evitar';
+	@override String get truth => 'Uma verdade em que crer';
+	@override String get thanks => 'Um motivo de gratidão';
+	@override String get adore => 'Adoro a Deus por…';
+	@override String get confess => 'Confesso…';
+	@override String get gratitude => 'Dou graças por…';
+	@override String get ask => 'Peço…';
 }
 
 // Path: finances.wisdom.themes
@@ -8559,6 +8676,70 @@ extension on TranslationsPtBr {
 			'meditation.undone' => 'Removido do seu relatório',
 			'meditation.empty' => 'Suas meditações aparecerão aqui.',
 			'meditation.openInBible' => 'Abrir na Bíblia',
+			'meditation.short' => 'Curta',
+			'meditation.deep' => 'Aprofundada',
+			'meditation.fire.hint' => 'Entre pela porta que quiser.',
+			'meditation.fire.lit' => ({required Object count}) => 'Portas acesas: ${count}/6',
+			'meditation.fire.doors.silence' => 'Faça silêncio',
+			'meditation.fire.doors.read' => 'Devore o texto',
+			'meditation.fire.doors.observe' => 'Investigue',
+			'meditation.fire.doors.savour' => 'Saboreie',
+			'meditation.fire.doors.obey' => 'Obedeça',
+			'meditation.fire.doors.answer' => 'Responda a Deus',
+			'meditation.fire.prepareText' => 'Pare. O Deus vivo quer falar com você, agora.',
+			'meditation.fire.prayer' => 'Pai, abre os meus olhos e o meu coração. Espírito Santo, incendeia a tua Palavra em mim e ajuda-me a obedecê-la. Em nome de Jesus, amém.',
+			'meditation.fire.readHint' => 'Leia duas ou três vezes, em voz alta se puder.',
+			'meditation.fire.observeHint' => 'Seja um detetive: veja o que o texto diz antes de procurar o que ele diz a você.',
+			'meditation.fire.savourHint' => 'Não tenha pressa. Saboreie cada palavra.',
+			'meditation.fire.tapWord' => 'Toque em uma palavra do versículo e detenha-se nela.',
+			'meditation.fire.sieve' => 'Passar o texto pela peneira',
+			'meditation.fire.obeyHint' => 'Deus falou: o que você vai fazer? Algo seu, possível, que dê para conferir.',
+			'meditation.fire.addToObey' => 'Adicionar às minhas obediências',
+			'meditation.fire.prayHint' => 'Responda a ele com o que ele acabou de lhe dizer. Fale com ele do fundo do coração.',
+			'meditation.fire.memorize' => 'Memorizar este versículo',
+			'meditation.fire.memorized' => 'Adicionado à sua memorização',
+			'meditation.fire.alreadyMemorized' => 'Já está na sua memorização',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Você decidiu: “${decision}”. Você fez?',
+			'meditation.fire.yes' => 'Sim',
+			'meditation.fire.notYet' => 'Ainda não',
+			'meditation.fire.close' => 'Fechar a porta',
+			'meditation.fire.partyTitle' => 'O fogo está aceso!',
+			'meditation.fire.partyText' => 'Agora vá e coloque em prática.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(count, one: '${count} ponto a obedecer', other: '${count} pontos a obedecer', ), 
+			'meditation.fire.amen' => 'Amém',
+			'meditation.fire.fields.passage' => 'De que fala esta passagem?',
+			'meditation.fire.fields.observeWho' => 'Quem fala, e a quem?',
+			'meditation.fire.fields.observeSituation' => 'Em que situação?',
+			'meditation.fire.fields.observeWords' => 'Que palavras ou ideias se repetem?',
+			'meditation.fire.fields.meditateWords' => 'O que as palavras lhe dizem',
+			'meditation.fire.fields.meditateOwn' => 'Diga o versículo com suas palavras',
+			'meditation.fire.fields.meditateName' => 'Diga com o seu nome',
+			'meditation.fire.fields.sin' => 'Um pecado a confessar',
+			'meditation.fire.fields.promise' => 'Uma promessa a tomar para si',
+			'meditation.fire.fields.attitude' => 'Uma atitude a mudar',
+			'meditation.fire.fields.command' => 'Uma ordem a obedecer',
+			'meditation.fire.fields.example' => 'Um exemplo a seguir',
+			'meditation.fire.fields.error' => 'Um erro a evitar',
+			'meditation.fire.fields.truth' => 'Uma verdade em que crer',
+			'meditation.fire.fields.thanks' => 'Um motivo de gratidão',
+			'meditation.fire.fields.adore' => 'Adoro a Deus por…',
+			'meditation.fire.fields.confess' => 'Confesso…',
+			'meditation.fire.fields.gratitude' => 'Dou graças por…',
+			'meditation.fire.fields.ask' => 'Peço…',
+			'meditation.obedience.title' => 'Minhas obediências',
+			'meditation.obedience.todo' => 'A obedecer',
+			'meditation.obedience.done' => 'Obedecido',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Obedecido em ${date}',
+			'meditation.obedience.empty' => 'Os pontos em que Deus chama você a obedecer aparecerão aqui.',
+			'meditation.obedience.add' => 'Hoje, eu vou…',
+			'meditation.obedience.addButton' => 'Adicionar',
+			'meditation.obedience.remove' => 'Remover',
+			'meditation.obedience.removeTitle' => 'Remover este ponto?',
+			'meditation.passage.choose' => 'Escolher uma passagem',
+			'meditation.passage.back' => 'Voltar ao versículo do dia',
+			'meditation.passage.unavailable' => 'Este capítulo não está no seu celular. Conecte-se ou baixe a sua Bíblia.',
+			'meditation.passage.pickHint' => 'Toque no primeiro versículo e depois no último.',
+			'meditation.passage.meditate' => 'Meditar',
 			'memorize.title' => 'Memorização',
 			'memorize.subtitle' => 'Guarde a Palavra no coração',
 			'memorize.toReview' => 'A revisar',
@@ -8839,6 +9020,8 @@ extension on TranslationsPtBr {
 			'finances.report.debtsDown' => 'diminuindo',
 			'finances.report.debtsSame' => 'nenhum pagamento este mês',
 			'finances.report.noDebt' => 'sem dívidas',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Renda',
 			'finances.report.tithe' => 'Dízimo',
 			'finances.report.saved' => 'Poupado',
@@ -8903,8 +9086,6 @@ extension on TranslationsPtBr {
 			'finances.wisdom.verses.1' => '“Honra ao Senhor com a tua fazenda e com as primícias de toda a tua renda…”',
 			'finances.wisdom.verses.2' => '“Cada um contribua segundo propôs no seu coração, não com tristeza ou por necessidade; porque Deus ama ao que dá com alegria.”',
 			'finances.wisdom.verses.3' => '“Tesouro desejável e azeite há na casa do sábio, mas o homem insensato o devora.”',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“As formigas são um povo impotente; todavia, no verão preparam a sua comida…”',
 			'finances.wisdom.verses.5' => '“A fazenda que procede da vaidade diminuirá, mas quem a ajunta pelo trabalho terá aumento.”',
 			'finances.wisdom.verses.6' => '“Pois qual de vós, querendo edificar uma torre, não se assenta primeiro a fazer as contas dos gastos, para ver se tem com que a acabar?”',
@@ -9353,6 +9534,8 @@ extension on TranslationsPtBr {
 			'reading.chartMonth' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${month}: ${n} livro', other: '${month}: ${n} livros', ), 
 			'reading.pick' => 'Que livro você está lendo?',
 			'reading.mine' => 'Meus livros em andamento',
+			_ => null,
+		} ?? switch (path) {
 			'reading.choose' => 'Escolha o livro lido',
 			'reading.change' => 'Mudar',
 			'reading.current' => 'Livro atual',
@@ -9417,8 +9600,6 @@ extension on TranslationsPtBr {
 			'games.goalLabel' => ({required Object done, required Object goal}) => 'Meta do dia: ${done} pontos de ${goal}',
 			'games.pointsLabel' => ({required Object n}) => '${n} pontos',
 			'games.streakLabel' => 'Sequência de jogos',
-			_ => null,
-		} ?? switch (path) {
 			'games.sending' => 'Enviando sua lição…',
 			'games.sendFailed' => 'Não foi possível enviar sua lição. Ela não está perdida: tente de novo quando a conexão voltar.',
 			'games.sendRetry' => 'Tentar de novo',

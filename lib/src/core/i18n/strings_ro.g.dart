@@ -1985,6 +1985,11 @@ class _Translations$meditation$ro extends Translations$meditation$fr {
 	@override String get undone => 'Eliminat din raportul tău';
 	@override String get empty => 'Meditațiile tale vor apărea aici.';
 	@override String get openInBible => 'Deschide în Biblie';
+	@override String get short => 'Scurtă';
+	@override String get deep => 'Aprofundată';
+	@override late final _Translations$meditation$fire$ro fire = _Translations$meditation$fire$ro._(_root);
+	@override late final _Translations$meditation$obedience$ro obedience = _Translations$meditation$obedience$ro._(_root);
+	@override late final _Translations$meditation$passage$ro passage = _Translations$meditation$passage$ro._(_root);
 }
 
 // Path: memorize
@@ -4548,6 +4553,76 @@ class _Translations$documents$admin$ro extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Dispare pentru toți membrii. Nu se poate anula.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$ro extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Intră pe ușa pe care o vrei.';
+	@override String lit({required Object count}) => 'Uși aprinse: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$ro doors = _Translations$meditation$fire$doors$ro._(_root);
+	@override String get prepareText => 'Oprește-te. Dumnezeul cel viu vrea să-ți vorbească acum.';
+	@override String get prayer => 'Tată, deschide-mi ochii și inima. Duhule Sfânt, aprinde Cuvântul Tău în mine și ajută-mă să-l ascult. În Numele lui Isus, amin.';
+	@override String get readHint => 'Citește-l de două sau trei ori, cu voce tare dacă poți.';
+	@override String get observeHint => 'Fii un detectiv: vezi ce spune textul înainte să cauți ce îți spune ție.';
+	@override String get savourHint => 'Nu te grăbi. Gustă fiecare cuvânt.';
+	@override String get tapWord => 'Atinge un cuvânt din verset și stăruie asupra lui.';
+	@override String get sieve => 'Cerne textul';
+	@override String get obeyHint => 'Dumnezeu a vorbit: ce vei face? Un lucru al tău, realizabil, pe care îl poți verifica.';
+	@override String get addToObey => 'Adaugă la ascultările mele';
+	@override String get prayHint => 'Răspunde-I cu ceea ce tocmai ți-a spus. Vorbește-I din adâncul inimii.';
+	@override String get memorize => 'Memorează acest verset';
+	@override String get memorized => 'Adăugat la memorare';
+	@override String get alreadyMemorized => 'Este deja în memorarea ta';
+	@override String followUp({required Object decision}) => 'Ai hotărât: „${decision}”. Ai făcut-o?';
+	@override String get yes => 'Da';
+	@override String get notYet => 'Încă nu';
+	@override String get close => 'Închide ușa';
+	@override String get partyTitle => 'Focul este aprins!';
+	@override String get partyText => 'Acum du-te și pune-l în practică.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(count,
+		one: '${count} punct de ascultat',
+		few: '${count} puncte de ascultat',
+		other: '${count} de puncte de ascultat',
+	);
+	@override String get amen => 'Amin';
+	@override late final _Translations$meditation$fire$fields$ro fields = _Translations$meditation$fire$fields$ro._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$ro extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ascultările mele';
+	@override String get todo => 'De ascultat';
+	@override String get done => 'Ascultat';
+	@override String doneOn({required Object date}) => 'Ascultat la ${date}';
+	@override String get empty => 'Aici vor apărea lucrurile în care Dumnezeu te cheamă să asculți.';
+	@override String get add => 'Astăzi voi…';
+	@override String get addButton => 'Adaugă';
+	@override String get remove => 'Elimină';
+	@override String get removeTitle => 'Elimini acest punct?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$ro extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Alege un pasaj';
+	@override String get back => 'Înapoi la versetul zilei';
+	@override String get unavailable => 'Acest capitol nu este pe telefonul tău. Conectează-te sau descarcă-ți Biblia.';
+	@override String get pickHint => 'Atinge primul verset, apoi ultimul.';
+	@override String get meditate => 'Meditează';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$ro extends Translations$souls$csv$fr {
 	_Translations$souls$csv$ro._(TranslationsRo root) : this._root = root, super.internal(root);
@@ -5828,6 +5903,49 @@ class _Translations$bible$v2$aroundPage$ro extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Recapitulează';
 	@override String get learn => 'Învață pe de rost';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$ro extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Fă liniște';
+	@override String get read => 'Devorează textul';
+	@override String get observe => 'Cercetează';
+	@override String get savour => 'Savurează';
+	@override String get obey => 'Ascultă';
+	@override String get answer => 'Răspunde-I lui Dumnezeu';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$ro extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Despre ce vorbește acest pasaj?';
+	@override String get observeWho => 'Cine vorbește și cui?';
+	@override String get observeSituation => 'În ce situație?';
+	@override String get observeWords => 'Ce cuvinte sau idei se repetă?';
+	@override String get meditateWords => 'Ce îți spun cuvintele';
+	@override String get meditateOwn => 'Spune versetul cu cuvintele tale';
+	@override String get meditateName => 'Spune-l cu prenumele tău';
+	@override String get sin => 'Un păcat de mărturisit';
+	@override String get promise => 'O promisiune de apucat';
+	@override String get attitude => 'O atitudine de schimbat';
+	@override String get command => 'O poruncă de ascultat';
+	@override String get example => 'Un exemplu de urmat';
+	@override String get error => 'O greșeală de evitat';
+	@override String get truth => 'Un adevăr de crezut';
+	@override String get thanks => 'Un motiv de recunoștință';
+	@override String get adore => 'Îl ador pe Dumnezeu pentru…';
+	@override String get confess => 'Mărturisesc…';
+	@override String get gratitude => 'Mulțumesc pentru…';
+	@override String get ask => 'Cer…';
 }
 
 // Path: finances.wisdom.themes
@@ -8725,6 +8843,70 @@ extension on TranslationsRo {
 			'meditation.undone' => 'Eliminat din raportul tău',
 			'meditation.empty' => 'Meditațiile tale vor apărea aici.',
 			'meditation.openInBible' => 'Deschide în Biblie',
+			'meditation.short' => 'Scurtă',
+			'meditation.deep' => 'Aprofundată',
+			'meditation.fire.hint' => 'Intră pe ușa pe care o vrei.',
+			'meditation.fire.lit' => ({required Object count}) => 'Uși aprinse: ${count}/6',
+			'meditation.fire.doors.silence' => 'Fă liniște',
+			'meditation.fire.doors.read' => 'Devorează textul',
+			'meditation.fire.doors.observe' => 'Cercetează',
+			'meditation.fire.doors.savour' => 'Savurează',
+			'meditation.fire.doors.obey' => 'Ascultă',
+			'meditation.fire.doors.answer' => 'Răspunde-I lui Dumnezeu',
+			'meditation.fire.prepareText' => 'Oprește-te. Dumnezeul cel viu vrea să-ți vorbească acum.',
+			'meditation.fire.prayer' => 'Tată, deschide-mi ochii și inima. Duhule Sfânt, aprinde Cuvântul Tău în mine și ajută-mă să-l ascult. În Numele lui Isus, amin.',
+			'meditation.fire.readHint' => 'Citește-l de două sau trei ori, cu voce tare dacă poți.',
+			'meditation.fire.observeHint' => 'Fii un detectiv: vezi ce spune textul înainte să cauți ce îți spune ție.',
+			'meditation.fire.savourHint' => 'Nu te grăbi. Gustă fiecare cuvânt.',
+			'meditation.fire.tapWord' => 'Atinge un cuvânt din verset și stăruie asupra lui.',
+			'meditation.fire.sieve' => 'Cerne textul',
+			'meditation.fire.obeyHint' => 'Dumnezeu a vorbit: ce vei face? Un lucru al tău, realizabil, pe care îl poți verifica.',
+			'meditation.fire.addToObey' => 'Adaugă la ascultările mele',
+			'meditation.fire.prayHint' => 'Răspunde-I cu ceea ce tocmai ți-a spus. Vorbește-I din adâncul inimii.',
+			'meditation.fire.memorize' => 'Memorează acest verset',
+			'meditation.fire.memorized' => 'Adăugat la memorare',
+			'meditation.fire.alreadyMemorized' => 'Este deja în memorarea ta',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Ai hotărât: „${decision}”. Ai făcut-o?',
+			'meditation.fire.yes' => 'Da',
+			'meditation.fire.notYet' => 'Încă nu',
+			'meditation.fire.close' => 'Închide ușa',
+			'meditation.fire.partyTitle' => 'Focul este aprins!',
+			'meditation.fire.partyText' => 'Acum du-te și pune-l în practică.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(count, one: '${count} punct de ascultat', few: '${count} puncte de ascultat', other: '${count} de puncte de ascultat', ), 
+			'meditation.fire.amen' => 'Amin',
+			'meditation.fire.fields.passage' => 'Despre ce vorbește acest pasaj?',
+			'meditation.fire.fields.observeWho' => 'Cine vorbește și cui?',
+			'meditation.fire.fields.observeSituation' => 'În ce situație?',
+			'meditation.fire.fields.observeWords' => 'Ce cuvinte sau idei se repetă?',
+			'meditation.fire.fields.meditateWords' => 'Ce îți spun cuvintele',
+			'meditation.fire.fields.meditateOwn' => 'Spune versetul cu cuvintele tale',
+			'meditation.fire.fields.meditateName' => 'Spune-l cu prenumele tău',
+			'meditation.fire.fields.sin' => 'Un păcat de mărturisit',
+			'meditation.fire.fields.promise' => 'O promisiune de apucat',
+			'meditation.fire.fields.attitude' => 'O atitudine de schimbat',
+			'meditation.fire.fields.command' => 'O poruncă de ascultat',
+			'meditation.fire.fields.example' => 'Un exemplu de urmat',
+			'meditation.fire.fields.error' => 'O greșeală de evitat',
+			'meditation.fire.fields.truth' => 'Un adevăr de crezut',
+			'meditation.fire.fields.thanks' => 'Un motiv de recunoștință',
+			'meditation.fire.fields.adore' => 'Îl ador pe Dumnezeu pentru…',
+			'meditation.fire.fields.confess' => 'Mărturisesc…',
+			'meditation.fire.fields.gratitude' => 'Mulțumesc pentru…',
+			'meditation.fire.fields.ask' => 'Cer…',
+			'meditation.obedience.title' => 'Ascultările mele',
+			'meditation.obedience.todo' => 'De ascultat',
+			'meditation.obedience.done' => 'Ascultat',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Ascultat la ${date}',
+			'meditation.obedience.empty' => 'Aici vor apărea lucrurile în care Dumnezeu te cheamă să asculți.',
+			'meditation.obedience.add' => 'Astăzi voi…',
+			'meditation.obedience.addButton' => 'Adaugă',
+			'meditation.obedience.remove' => 'Elimină',
+			'meditation.obedience.removeTitle' => 'Elimini acest punct?',
+			'meditation.passage.choose' => 'Alege un pasaj',
+			'meditation.passage.back' => 'Înapoi la versetul zilei',
+			'meditation.passage.unavailable' => 'Acest capitol nu este pe telefonul tău. Conectează-te sau descarcă-ți Biblia.',
+			'meditation.passage.pickHint' => 'Atinge primul verset, apoi ultimul.',
+			'meditation.passage.meditate' => 'Meditează',
 			'memorize.title' => 'Memorizare',
 			'memorize.subtitle' => 'Ascunde Cuvântul în inima ta',
 			'memorize.toReview' => 'De recapitulat',
@@ -9005,6 +9187,8 @@ extension on TranslationsRo {
 			'finances.report.debtsDown' => 'în scădere',
 			'finances.report.debtsSame' => 'nicio rambursare luna aceasta',
 			'finances.report.noDebt' => 'fără datorii',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Venituri',
 			'finances.report.tithe' => 'Zeciuială',
 			'finances.report.saved' => 'Economisit',
@@ -9069,8 +9253,6 @@ extension on TranslationsRo {
 			'finances.wisdom.verses.1' => '„Cinstește pe Domnul cu averile tale și cu cele dintâi roade din tot venitul tău…”',
 			'finances.wisdom.verses.2' => '„Fiecare să dea după cum a hotărât în inima lui: nu cu părere de rău sau de silă, căci pe cine dă cu bucurie îl iubește Dumnezeu.”',
 			'finances.wisdom.verses.3' => '„Comori de preț și untdelemn sunt în locuința celui înțelept, dar omul nechibzuit le risipește.”',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '„Furnicile, un popor fără putere, dar își pregătesc hrana vara…”',
 			'finances.wisdom.verses.5' => '„Bogăția câștigată fără muncă se împuținează, dar ce se strânge treptat se mărește.”',
 			'finances.wisdom.verses.6' => '„Căci cine dintre voi, dacă vrea să zidească un turn, nu stă mai întâi să-și facă socoteala cheltuielilor, ca să vadă dacă are cu ce să-l isprăvească?”',
@@ -9519,6 +9701,8 @@ extension on TranslationsRo {
 			'reading.pick' => 'Ce carte citești?',
 			'reading.mine' => 'Cărțile mele în curs',
 			'reading.choose' => 'Alege cartea citită',
+			_ => null,
+		} ?? switch (path) {
 			'reading.change' => 'Schimbă',
 			'reading.current' => 'Cartea curentă',
 			'reading.readUpTo' => ({required Object page}) => 'Citită deja până la pagina ${page}',
@@ -9583,8 +9767,6 @@ extension on TranslationsRo {
 			'games.pointsLabel' => ({required Object n}) => '${n} puncte',
 			'games.streakLabel' => 'Seria de joc',
 			'games.sending' => 'Se trimite lecția ta…',
-			_ => null,
-		} ?? switch (path) {
 			'games.sendFailed' => 'Lecția ta nu a putut fi trimisă. Nu este pierdută: încearcă din nou când revine conexiunea.',
 			'games.sendRetry' => 'Încearcă din nou',
 			'games.lessonDone' => 'Lecție terminată',

@@ -3,9 +3,11 @@ import 'dart:convert';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/services/analytics.dart';
+import '../../../core/services/bible_passages.dart';
 import '../../../core/storage/local_store.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/sync/account_sync.dart';
+import '../../../core/utils/date_extensions.dart';
 import '../../reports/application/report_counts.dart';
 import '../domain/meditation.dart';
 
@@ -60,12 +62,17 @@ class Meditations extends _$Meditations {
   /// (once).
   Future<void> open(DateTime day, String reference) async {
     final meditation = of(day);
-    if (meditation.openedAt != null || meditation.done) {
+    if (meditation.done ||
+        (meditation.openedAt != null && meditation.reference != null)) {
       return;
     }
     final now = DateTime.now();
     await _save(
-      meditation.copyWith(openedAt: now, reference: reference, updatedAt: now),
+      meditation.copyWith(
+        openedAt: meditation.openedAt ?? now,
+        reference: meditation.reference ?? reference,
+        updatedAt: now,
+      ),
     );
   }
 
@@ -80,6 +87,82 @@ class Meditations extends _$Meditations {
       meditation.copyWith(answers: answers, updatedAt: DateTime.now()),
     );
   }
+
+  /// A field of the deep meditation, kept as it is typed.
+  Future<void> write(DateTime day, StudyField field, String text) {
+    final meditation = of(day);
+    return _save(
+      meditation.copyWith(
+        study: {...meditation.study, field: text},
+        updatedAt: DateTime.now(),
+      ),
+    );
+  }
+
+  /// A door of « Le feu » is opened.
+  Future<void> visit(DateTime day, MeditationDoor door) async {
+    final meditation = of(day);
+    if (meditation.visited.contains(door)) {
+      return;
+    }
+    await _save(
+      meditation.copyWith(
+        visited: {...meditation.visited, door},
+        updatedAt: DateTime.now(),
+      ),
+    );
+  }
+
+  /// [day] meditates [passage] instead of its verse (null: the verse again);
+  /// what was written stays.
+  Future<void> choosePassage(
+    DateTime day,
+    ChosenPassage? passage, {
+    String? verseReference,
+  }) {
+    final next = of(day).withPassage(passage, DateTime.now());
+    return _save(
+      passage == null ? next.copyWith(reference: verseReference) : next,
+    );
+  }
+
+  /// A point to obey; nothing when empty or already there.
+  Future<void> addObedience(DateTime day, String text) async {
+    final meditation = of(day);
+    final written = text.trim();
+    if (written.isEmpty ||
+        meditation.obediences.any((point) => point.text == written)) {
+      return;
+    }
+    await _saveObediences(meditation, [
+      ...meditation.obediences,
+      Obedience(text: written),
+    ]);
+  }
+
+  Future<void> removeObedience(DateTime day, int index) {
+    final meditation = of(day);
+    return _saveObediences(
+      meditation,
+      [...meditation.obediences]..removeAt(index),
+    );
+  }
+
+  /// Checks (or not) a point as obeyed today; either way it isn't asked about
+  /// again.
+  Future<void> obey(DateTime day, int index, {required bool done}) {
+    final meditation = of(day);
+    final points = [...meditation.obediences];
+    points[index] = Obedience(
+      text: points[index].text,
+      obeyedOn: done ? today() : null,
+      asked: true,
+    );
+    return _saveObediences(meditation, points);
+  }
+
+  Future<void> _saveObediences(Meditation meditation, List<Obedience> points) =>
+      _save(meditation.copyWith(obediences: points, updatedAt: DateTime.now()));
 
   /// Finishes [day]'s meditation: whether it was counted in the report
   /// (false without the item « Méditation »).

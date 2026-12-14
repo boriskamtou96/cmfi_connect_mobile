@@ -1901,6 +1901,11 @@ class _Translations$meditation$af extends Translations$meditation$fr {
 	@override String get undone => 'Uit jou verslag verwyder';
 	@override String get empty => 'Jou meditasies sal hier verskyn.';
 	@override String get openInBible => 'Maak oop in die Bybel';
+	@override String get short => 'Kort';
+	@override String get deep => 'Diepgaande';
+	@override late final _Translations$meditation$fire$af fire = _Translations$meditation$fire$af._(_root);
+	@override late final _Translations$meditation$obedience$af obedience = _Translations$meditation$obedience$af._(_root);
+	@override late final _Translations$meditation$passage$af passage = _Translations$meditation$passage$af._(_root);
 }
 
 // Path: memorize
@@ -4408,6 +4413,75 @@ class _Translations$documents$admin$af extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Dit verdwyn vir elke lid. Dit kan nie ongedaan gemaak word nie.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$af extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Gaan in by watter deur jy wil.';
+	@override String lit({required Object count}) => 'Deure wat brand: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$af doors = _Translations$meditation$fire$doors$af._(_root);
+	@override String get prepareText => 'Hou stil. Die lewende God wil nou met jou praat.';
+	@override String get prayer => 'Vader, maak my oë en my hart oop. Heilige Gees, steek u Woord in my aan die brand en help my om dit te gehoorsaam. In Jesus se Naam, amen.';
+	@override String get readHint => 'Lees dit twee of drie keer, hardop as jy kan.';
+	@override String get observeHint => 'Wees \'n speurder: kyk wat die teks sê voordat jy vra wat dit vir jou sê.';
+	@override String get savourHint => 'Moenie haastig wees nie. Proe elke woord.';
+	@override String get tapWord => 'Raak aan \'n woord in die vers en bly daarby.';
+	@override String get sieve => 'Sif die teks';
+	@override String get obeyHint => 'God het gepraat: wat gaan jy doen? Iets van jou eie, haalbaar, wat jy kan nagaan.';
+	@override String get addToObey => 'Voeg by my gehoorsaamheidslys';
+	@override String get prayHint => 'Antwoord Hom met wat Hy pas vir jou gesê het. Praat uit jou hart.';
+	@override String get memorize => 'Memoriseer hierdie vers';
+	@override String get memorized => 'By jou memorisering gevoeg';
+	@override String get alreadyMemorized => 'Reeds in jou memorisering';
+	@override String followUp({required Object decision}) => 'Jy het besluit: “${decision}”. Het jy dit gedoen?';
+	@override String get yes => 'Ja';
+	@override String get notYet => 'Nog nie';
+	@override String get close => 'Maak die deur toe';
+	@override String get partyTitle => 'Die vuur brand!';
+	@override String get partyText => 'Gaan nou en doen dit.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(count,
+		one: '${count} punt om te gehoorsaam',
+		other: '${count} punte om te gehoorsaam',
+	);
+	@override String get amen => 'Amen';
+	@override late final _Translations$meditation$fire$fields$af fields = _Translations$meditation$fire$fields$af._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$af extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'My gehoorsaamheidslys';
+	@override String get todo => 'Om te gehoorsaam';
+	@override String get done => 'Gehoorsaam';
+	@override String doneOn({required Object date}) => 'Gehoorsaam op ${date}';
+	@override String get empty => 'Die punte waarin God jou roep om te gehoorsaam, sal hier verskyn.';
+	@override String get add => 'Vandag gaan ek…';
+	@override String get addButton => 'Voeg by';
+	@override String get remove => 'Verwyder';
+	@override String get removeTitle => 'Verwyder hierdie punt?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$af extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Kies \'n gedeelte';
+	@override String get back => 'Terug na die vers van die dag';
+	@override String get unavailable => 'Hierdie hoofstuk is nie op jou foon nie. Koppel aan die internet of laai jou Bybel af.';
+	@override String get pickHint => 'Raak aan die eerste vers, dan die laaste.';
+	@override String get meditate => 'Mediteer';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$af extends Translations$souls$csv$fr {
 	_Translations$souls$csv$af._(TranslationsAf root) : this._root = root, super.internal(root);
@@ -5658,6 +5732,49 @@ class _Translations$bible$v2$aroundPage$af extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Hersien';
 	@override String get learn => 'Leer uit jou kop';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$af extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Word stil';
+	@override String get read => 'Verslind die teks';
+	@override String get observe => 'Ondersoek';
+	@override String get savour => 'Geniet';
+	@override String get obey => 'Gehoorsaam';
+	@override String get answer => 'Antwoord God';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$af extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Waaroor gaan hierdie gedeelte?';
+	@override String get observeWho => 'Wie praat, en met wie?';
+	@override String get observeSituation => 'In watter situasie?';
+	@override String get observeWords => 'Watter woorde of gedagtes kom terug?';
+	@override String get meditateWords => 'Wat die woorde vir jou sê';
+	@override String get meditateOwn => 'Sê die vers in jou eie woorde';
+	@override String get meditateName => 'Sê dit met jou voornaam';
+	@override String get sin => '\'n Sonde om te bely';
+	@override String get promise => '\'n Belofte om aan te gryp';
+	@override String get attitude => '\'n Houding om te verander';
+	@override String get command => '\'n Bevel om te gehoorsaam';
+	@override String get example => '\'n Voorbeeld om te volg';
+	@override String get error => '\'n Fout om te vermy';
+	@override String get truth => '\'n Waarheid om te glo';
+	@override String get thanks => '\'n Rede tot dankbaarheid';
+	@override String get adore => 'Ek aanbid God vir…';
+	@override String get confess => 'Ek bely…';
+	@override String get gratitude => 'Ek dank U vir…';
+	@override String get ask => 'Ek vra…';
 }
 
 // Path: finances.wisdom.themes
@@ -8555,6 +8672,70 @@ extension on TranslationsAf {
 			'meditation.undone' => 'Uit jou verslag verwyder',
 			'meditation.empty' => 'Jou meditasies sal hier verskyn.',
 			'meditation.openInBible' => 'Maak oop in die Bybel',
+			'meditation.short' => 'Kort',
+			'meditation.deep' => 'Diepgaande',
+			'meditation.fire.hint' => 'Gaan in by watter deur jy wil.',
+			'meditation.fire.lit' => ({required Object count}) => 'Deure wat brand: ${count}/6',
+			'meditation.fire.doors.silence' => 'Word stil',
+			'meditation.fire.doors.read' => 'Verslind die teks',
+			'meditation.fire.doors.observe' => 'Ondersoek',
+			'meditation.fire.doors.savour' => 'Geniet',
+			'meditation.fire.doors.obey' => 'Gehoorsaam',
+			'meditation.fire.doors.answer' => 'Antwoord God',
+			'meditation.fire.prepareText' => 'Hou stil. Die lewende God wil nou met jou praat.',
+			'meditation.fire.prayer' => 'Vader, maak my oë en my hart oop. Heilige Gees, steek u Woord in my aan die brand en help my om dit te gehoorsaam. In Jesus se Naam, amen.',
+			'meditation.fire.readHint' => 'Lees dit twee of drie keer, hardop as jy kan.',
+			'meditation.fire.observeHint' => 'Wees \'n speurder: kyk wat die teks sê voordat jy vra wat dit vir jou sê.',
+			'meditation.fire.savourHint' => 'Moenie haastig wees nie. Proe elke woord.',
+			'meditation.fire.tapWord' => 'Raak aan \'n woord in die vers en bly daarby.',
+			'meditation.fire.sieve' => 'Sif die teks',
+			'meditation.fire.obeyHint' => 'God het gepraat: wat gaan jy doen? Iets van jou eie, haalbaar, wat jy kan nagaan.',
+			'meditation.fire.addToObey' => 'Voeg by my gehoorsaamheidslys',
+			'meditation.fire.prayHint' => 'Antwoord Hom met wat Hy pas vir jou gesê het. Praat uit jou hart.',
+			'meditation.fire.memorize' => 'Memoriseer hierdie vers',
+			'meditation.fire.memorized' => 'By jou memorisering gevoeg',
+			'meditation.fire.alreadyMemorized' => 'Reeds in jou memorisering',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Jy het besluit: “${decision}”. Het jy dit gedoen?',
+			'meditation.fire.yes' => 'Ja',
+			'meditation.fire.notYet' => 'Nog nie',
+			'meditation.fire.close' => 'Maak die deur toe',
+			'meditation.fire.partyTitle' => 'Die vuur brand!',
+			'meditation.fire.partyText' => 'Gaan nou en doen dit.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(count, one: '${count} punt om te gehoorsaam', other: '${count} punte om te gehoorsaam', ), 
+			'meditation.fire.amen' => 'Amen',
+			'meditation.fire.fields.passage' => 'Waaroor gaan hierdie gedeelte?',
+			'meditation.fire.fields.observeWho' => 'Wie praat, en met wie?',
+			'meditation.fire.fields.observeSituation' => 'In watter situasie?',
+			'meditation.fire.fields.observeWords' => 'Watter woorde of gedagtes kom terug?',
+			'meditation.fire.fields.meditateWords' => 'Wat die woorde vir jou sê',
+			'meditation.fire.fields.meditateOwn' => 'Sê die vers in jou eie woorde',
+			'meditation.fire.fields.meditateName' => 'Sê dit met jou voornaam',
+			'meditation.fire.fields.sin' => '\'n Sonde om te bely',
+			'meditation.fire.fields.promise' => '\'n Belofte om aan te gryp',
+			'meditation.fire.fields.attitude' => '\'n Houding om te verander',
+			'meditation.fire.fields.command' => '\'n Bevel om te gehoorsaam',
+			'meditation.fire.fields.example' => '\'n Voorbeeld om te volg',
+			'meditation.fire.fields.error' => '\'n Fout om te vermy',
+			'meditation.fire.fields.truth' => '\'n Waarheid om te glo',
+			'meditation.fire.fields.thanks' => '\'n Rede tot dankbaarheid',
+			'meditation.fire.fields.adore' => 'Ek aanbid God vir…',
+			'meditation.fire.fields.confess' => 'Ek bely…',
+			'meditation.fire.fields.gratitude' => 'Ek dank U vir…',
+			'meditation.fire.fields.ask' => 'Ek vra…',
+			'meditation.obedience.title' => 'My gehoorsaamheidslys',
+			'meditation.obedience.todo' => 'Om te gehoorsaam',
+			'meditation.obedience.done' => 'Gehoorsaam',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Gehoorsaam op ${date}',
+			'meditation.obedience.empty' => 'Die punte waarin God jou roep om te gehoorsaam, sal hier verskyn.',
+			'meditation.obedience.add' => 'Vandag gaan ek…',
+			'meditation.obedience.addButton' => 'Voeg by',
+			'meditation.obedience.remove' => 'Verwyder',
+			'meditation.obedience.removeTitle' => 'Verwyder hierdie punt?',
+			'meditation.passage.choose' => 'Kies \'n gedeelte',
+			'meditation.passage.back' => 'Terug na die vers van die dag',
+			'meditation.passage.unavailable' => 'Hierdie hoofstuk is nie op jou foon nie. Koppel aan die internet of laai jou Bybel af.',
+			'meditation.passage.pickHint' => 'Raak aan die eerste vers, dan die laaste.',
+			'meditation.passage.meditate' => 'Mediteer',
 			'memorize.title' => 'Memorisering',
 			'memorize.subtitle' => 'Bêre die Woord in jou hart',
 			'memorize.toReview' => 'Om te hersien',
@@ -8835,6 +9016,8 @@ extension on TranslationsAf {
 			'finances.report.debtsDown' => 'besig om te daal',
 			'finances.report.debtsSame' => 'geen terugbetaling hierdie maand',
 			'finances.report.noDebt' => 'geen skuld',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Inkomste',
 			'finances.report.tithe' => 'Tiende',
 			'finances.report.saved' => 'Gespaar',
@@ -8899,8 +9082,6 @@ extension on TranslationsAf {
 			'finances.wisdom.verses.1' => '“Eer die HERE met jou besitting en met die eerstelinge van al jou inkomste…”',
 			'finances.wisdom.verses.2' => '“Elkeen moet gee soos hy in sy hart besluit het, nie met teësin of uit dwang nie; want God het \'n blymoedige gewer lief.”',
 			'finances.wisdom.verses.3' => '“\'n Kosbare skat en olie is in die woning van die wyse, maar \'n dwase mens verkwis dit.”',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“Die miere is \'n volk sonder krag, en tog berei hulle in die somer hul voedsel…”',
 			'finances.wisdom.verses.5' => '“Rykdom wat vinnig verkry is, word minder; maar wie geleidelik versamel, vermeerder dit.”',
 			'finances.wisdom.verses.6' => '“Want wie van julle wat \'n toring wil bou, gaan nie eers sit en die koste bereken of hy genoeg het om dit klaar te maak nie?”',
@@ -9349,6 +9530,8 @@ extension on TranslationsAf {
 			'reading.choose' => 'Kies die boek wat gelees is',
 			'reading.change' => 'Verander',
 			'reading.current' => 'Huidige boek',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Reeds gelees tot bladsy ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Jy bereik bladsy ${page} van ${total}',
 			'reading.searchHint' => 'Titel of skrywer',
@@ -9413,8 +9596,6 @@ extension on TranslationsAf {
 			'games.sending' => 'Stuur tans jou les…',
 			'games.sendFailed' => 'Jou les kon nie gestuur word nie. Dit is nie verlore nie: probeer weer wanneer die verbinding terug is.',
 			'games.sendRetry' => 'Probeer weer',
-			_ => null,
-		} ?? switch (path) {
 			'games.lessonDone' => 'Les gedoen',
 			'games.lessonLocked' => 'Les gesluit',
 			'games.leaderboard' => 'Ranglys',

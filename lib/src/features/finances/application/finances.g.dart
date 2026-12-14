@@ -124,7 +124,7 @@ final class FinanceMonthControllerProvider
 }
 
 String _$financeMonthControllerHash() =>
-    r'0f2b763c24071e461b9893146e88d75fe5c10596';
+    r'da9cdf39e5f67c4d5a34bf6d83063c1b985e1798';
 
 /// One month of accounts (pass its first day), read on the phone first
 /// ([FinanceLedger]: the copy, with the changes that wait), from the
@@ -218,7 +218,7 @@ final class FinanceDebtsProvider
   FinanceDebts create() => FinanceDebts();
 }
 
-String _$financeDebtsHash() => r'e84f0530209d29baa3110aa7f27661391f3843dc';
+String _$financeDebtsHash() => r'ae42148ee51517a4eb6b52ff91ed3ef2d566eb3c';
 
 /// The member's debts: the open ones first, the smallest left first. Read
 /// on the phone first ([FinanceLedger]), from the server behind it.

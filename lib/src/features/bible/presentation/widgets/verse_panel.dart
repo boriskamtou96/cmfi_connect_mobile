@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -155,6 +156,11 @@ class VersePanel extends HookWidget {
         _Item(AppIcons.copy, t.bible.v2.copy, const CopyVerses()),
       ],
       [
+        _Item(
+          AppIcons.meditation,
+          t.meditation.passage.meditate,
+          const MeditateVerses(),
+        ),
         _Item(AppIcons.aroundVerse, t.bible.v2.around, const AroundVerses()),
         _Item(
           AppIcons.compareVersions,
@@ -449,7 +455,8 @@ class _ActionRow extends StatelessWidget {
     // five to a row (a tab of four keeps the same rhythm), a label on two
     // lines at most; a bigger text widens them, and the row scrolls
     final grow = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 3.0);
-    final each = (width - AppSpacing.sm * 2) / 5 * grow;
+    // a tab of six narrows them
+    final each = (width - AppSpacing.sm * 2) / math.max(5, items.length) * grow;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       // all in view: a horizontal drag is the tabs' swipe

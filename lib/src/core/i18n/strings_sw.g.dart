@@ -1901,6 +1901,11 @@ class _Translations$meditation$sw extends Translations$meditation$fr {
 	@override String get undone => 'Imeondolewa kwenye ripoti yako';
 	@override String get empty => 'Tafakari zako zitaonekana hapa.';
 	@override String get openInBible => 'Fungua kwenye Biblia';
+	@override String get short => 'Fupi';
+	@override String get deep => 'Ya kina';
+	@override late final _Translations$meditation$fire$sw fire = _Translations$meditation$fire$sw._(_root);
+	@override late final _Translations$meditation$obedience$sw obedience = _Translations$meditation$obedience$sw._(_root);
+	@override late final _Translations$meditation$passage$sw passage = _Translations$meditation$passage$sw._(_root);
 }
 
 // Path: memorize
@@ -4408,6 +4413,75 @@ class _Translations$documents$admin$sw extends Translations$documents$admin$fr {
 	@override String get deleteText => 'Itatoweka kwa washirika wote. Kitendo hiki ni cha kudumu.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$sw extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'Ingia kupitia mlango wowote unaotaka.';
+	@override String lit({required Object count}) => 'Milango iliyowaka: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$sw doors = _Translations$meditation$fire$doors$sw._(_root);
+	@override String get prepareText => 'Simama. Mungu aliye hai anataka kusema nawe sasa.';
+	@override String get prayer => 'Baba, fungua macho yangu na moyo wangu. Roho Mtakatifu, washa Neno lako liwe moto ndani yangu na unisaidie kulitii. Katika jina la Yesu, amina.';
+	@override String get readHint => 'Lisome mara mbili au tatu, kwa sauti ukiweza.';
+	@override String get observeHint => 'Kuwa mpelelezi: angalia andiko linasema nini kabla ya kutafuta linakuambia nini wewe.';
+	@override String get savourHint => 'Usiwe na haraka. Onja kila neno.';
+	@override String get tapWord => 'Gusa neno katika mstari na ulikazie.';
+	@override String get sieve => 'Chekecha andiko';
+	@override String get obeyHint => 'Mungu amesema: utafanya nini? Jambo lako mwenyewe, linalowezekana, ambalo unaweza kulihakiki.';
+	@override String get addToObey => 'Ongeza kwenye utiifu wangu';
+	@override String get prayHint => 'Mjibu kwa yale aliyokuambia sasa hivi. Ongea naye kutoka moyoni.';
+	@override String get memorize => 'Kariri mstari huu';
+	@override String get memorized => 'Umeongezwa kwenye kukariri kwako';
+	@override String get alreadyMemorized => 'Tayari uko kwenye kukariri kwako';
+	@override String followUp({required Object decision}) => 'Uliamua: “${decision}”. Je, umefanya?';
+	@override String get yes => 'Ndiyo';
+	@override String get notYet => 'Bado';
+	@override String get close => 'Funga mlango';
+	@override String get partyTitle => 'Moto umewaka!';
+	@override String get partyText => 'Sasa nenda ukalitende.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(count,
+		one: 'Jambo ${count} la kutii',
+		other: 'Mambo ${count} ya kutii',
+	);
+	@override String get amen => 'Amina';
+	@override late final _Translations$meditation$fire$fields$sw fields = _Translations$meditation$fire$fields$sw._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$sw extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Utiifu wangu';
+	@override String get todo => 'Ya kutii';
+	@override String get done => 'Nimetii';
+	@override String doneOn({required Object date}) => 'Ulitii tarehe ${date}';
+	@override String get empty => 'Mambo ambayo Mungu anakuita uyatii yataonekana hapa.';
+	@override String get add => 'Leo, nita…';
+	@override String get addButton => 'Ongeza';
+	@override String get remove => 'Ondoa';
+	@override String get removeTitle => 'Uondoe jambo hili?';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$sw extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'Chagua kifungu';
+	@override String get back => 'Rudi kwenye mstari wa siku';
+	@override String get unavailable => 'Sura hii haipo kwenye simu yako. Unganisha mtandao au pakua Biblia yako.';
+	@override String get pickHint => 'Gusa mstari wa kwanza, kisha wa mwisho.';
+	@override String get meditate => 'Tafakari';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$sw extends Translations$souls$csv$fr {
 	_Translations$souls$csv$sw._(TranslationsSw root) : this._root = root, super.internal(root);
@@ -5658,6 +5732,49 @@ class _Translations$bible$v2$aroundPage$sw extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'Rudia';
 	@override String get learn => 'Kariri kwa moyo';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$sw extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'Nyamaza';
+	@override String get read => 'Lila andiko';
+	@override String get observe => 'Chunguza';
+	@override String get savour => 'Onja';
+	@override String get obey => 'Tii';
+	@override String get answer => 'Mjibu Mungu';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$sw extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'Kifungu hiki kinahusu nini?';
+	@override String get observeWho => 'Nani anazungumza, na kwa nani?';
+	@override String get observeSituation => 'Katika hali gani?';
+	@override String get observeWords => 'Ni maneno au mawazo gani yanajirudia?';
+	@override String get meditateWords => 'Maneno yanakuambia nini';
+	@override String get meditateOwn => 'Sema mstari huu kwa maneno yako';
+	@override String get meditateName => 'Useme ukitaja jina lako';
+	@override String get sin => 'Dhambi ya kuungama';
+	@override String get promise => 'Ahadi ya kushikilia';
+	@override String get attitude => 'Mtazamo wa kubadilisha';
+	@override String get command => 'Amri ya kutii';
+	@override String get example => 'Mfano wa kufuata';
+	@override String get error => 'Kosa la kuepuka';
+	@override String get truth => 'Kweli ya kuamini';
+	@override String get thanks => 'Sababu ya kushukuru';
+	@override String get adore => 'Namwabudu Mungu kwa…';
+	@override String get confess => 'Naungama…';
+	@override String get gratitude => 'Nashukuru kwa…';
+	@override String get ask => 'Naomba…';
 }
 
 // Path: finances.wisdom.themes
@@ -8555,6 +8672,70 @@ extension on TranslationsSw {
 			'meditation.undone' => 'Imeondolewa kwenye ripoti yako',
 			'meditation.empty' => 'Tafakari zako zitaonekana hapa.',
 			'meditation.openInBible' => 'Fungua kwenye Biblia',
+			'meditation.short' => 'Fupi',
+			'meditation.deep' => 'Ya kina',
+			'meditation.fire.hint' => 'Ingia kupitia mlango wowote unaotaka.',
+			'meditation.fire.lit' => ({required Object count}) => 'Milango iliyowaka: ${count}/6',
+			'meditation.fire.doors.silence' => 'Nyamaza',
+			'meditation.fire.doors.read' => 'Lila andiko',
+			'meditation.fire.doors.observe' => 'Chunguza',
+			'meditation.fire.doors.savour' => 'Onja',
+			'meditation.fire.doors.obey' => 'Tii',
+			'meditation.fire.doors.answer' => 'Mjibu Mungu',
+			'meditation.fire.prepareText' => 'Simama. Mungu aliye hai anataka kusema nawe sasa.',
+			'meditation.fire.prayer' => 'Baba, fungua macho yangu na moyo wangu. Roho Mtakatifu, washa Neno lako liwe moto ndani yangu na unisaidie kulitii. Katika jina la Yesu, amina.',
+			'meditation.fire.readHint' => 'Lisome mara mbili au tatu, kwa sauti ukiweza.',
+			'meditation.fire.observeHint' => 'Kuwa mpelelezi: angalia andiko linasema nini kabla ya kutafuta linakuambia nini wewe.',
+			'meditation.fire.savourHint' => 'Usiwe na haraka. Onja kila neno.',
+			'meditation.fire.tapWord' => 'Gusa neno katika mstari na ulikazie.',
+			'meditation.fire.sieve' => 'Chekecha andiko',
+			'meditation.fire.obeyHint' => 'Mungu amesema: utafanya nini? Jambo lako mwenyewe, linalowezekana, ambalo unaweza kulihakiki.',
+			'meditation.fire.addToObey' => 'Ongeza kwenye utiifu wangu',
+			'meditation.fire.prayHint' => 'Mjibu kwa yale aliyokuambia sasa hivi. Ongea naye kutoka moyoni.',
+			'meditation.fire.memorize' => 'Kariri mstari huu',
+			'meditation.fire.memorized' => 'Umeongezwa kwenye kukariri kwako',
+			'meditation.fire.alreadyMemorized' => 'Tayari uko kwenye kukariri kwako',
+			'meditation.fire.followUp' => ({required Object decision}) => 'Uliamua: “${decision}”. Je, umefanya?',
+			'meditation.fire.yes' => 'Ndiyo',
+			'meditation.fire.notYet' => 'Bado',
+			'meditation.fire.close' => 'Funga mlango',
+			'meditation.fire.partyTitle' => 'Moto umewaka!',
+			'meditation.fire.partyText' => 'Sasa nenda ukalitende.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(count, one: 'Jambo ${count} la kutii', other: 'Mambo ${count} ya kutii', ), 
+			'meditation.fire.amen' => 'Amina',
+			'meditation.fire.fields.passage' => 'Kifungu hiki kinahusu nini?',
+			'meditation.fire.fields.observeWho' => 'Nani anazungumza, na kwa nani?',
+			'meditation.fire.fields.observeSituation' => 'Katika hali gani?',
+			'meditation.fire.fields.observeWords' => 'Ni maneno au mawazo gani yanajirudia?',
+			'meditation.fire.fields.meditateWords' => 'Maneno yanakuambia nini',
+			'meditation.fire.fields.meditateOwn' => 'Sema mstari huu kwa maneno yako',
+			'meditation.fire.fields.meditateName' => 'Useme ukitaja jina lako',
+			'meditation.fire.fields.sin' => 'Dhambi ya kuungama',
+			'meditation.fire.fields.promise' => 'Ahadi ya kushikilia',
+			'meditation.fire.fields.attitude' => 'Mtazamo wa kubadilisha',
+			'meditation.fire.fields.command' => 'Amri ya kutii',
+			'meditation.fire.fields.example' => 'Mfano wa kufuata',
+			'meditation.fire.fields.error' => 'Kosa la kuepuka',
+			'meditation.fire.fields.truth' => 'Kweli ya kuamini',
+			'meditation.fire.fields.thanks' => 'Sababu ya kushukuru',
+			'meditation.fire.fields.adore' => 'Namwabudu Mungu kwa…',
+			'meditation.fire.fields.confess' => 'Naungama…',
+			'meditation.fire.fields.gratitude' => 'Nashukuru kwa…',
+			'meditation.fire.fields.ask' => 'Naomba…',
+			'meditation.obedience.title' => 'Utiifu wangu',
+			'meditation.obedience.todo' => 'Ya kutii',
+			'meditation.obedience.done' => 'Nimetii',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'Ulitii tarehe ${date}',
+			'meditation.obedience.empty' => 'Mambo ambayo Mungu anakuita uyatii yataonekana hapa.',
+			'meditation.obedience.add' => 'Leo, nita…',
+			'meditation.obedience.addButton' => 'Ongeza',
+			'meditation.obedience.remove' => 'Ondoa',
+			'meditation.obedience.removeTitle' => 'Uondoe jambo hili?',
+			'meditation.passage.choose' => 'Chagua kifungu',
+			'meditation.passage.back' => 'Rudi kwenye mstari wa siku',
+			'meditation.passage.unavailable' => 'Sura hii haipo kwenye simu yako. Unganisha mtandao au pakua Biblia yako.',
+			'meditation.passage.pickHint' => 'Gusa mstari wa kwanza, kisha wa mwisho.',
+			'meditation.passage.meditate' => 'Tafakari',
 			'memorize.title' => 'Kukariri',
 			'memorize.subtitle' => 'Lificha Neno moyoni mwako',
 			'memorize.toReview' => 'Za kurudia',
@@ -8835,6 +9016,8 @@ extension on TranslationsSw {
 			'finances.report.debtsDown' => 'yanapungua',
 			'finances.report.debtsSame' => 'hakuna malipo mwezi huu',
 			'finances.report.noDebt' => 'hakuna deni',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Mapato',
 			'finances.report.tithe' => 'Zaka',
 			'finances.report.saved' => 'Akiba',
@@ -8899,8 +9082,6 @@ extension on TranslationsSw {
 			'finances.wisdom.verses.1' => '“Mheshimu BWANA kwa mali yako, Na kwa malimbuko ya mazao yako yote…”',
 			'finances.wisdom.verses.2' => '“Kila mtu na atoe kama alivyokusudia moyoni mwake; si kwa huzuni, wala si kwa lazima; maana Mungu humpenda yeye atoaye kwa moyo wa ukunjufu.”',
 			'finances.wisdom.verses.3' => '“Kuna akiba ya thamani na mafuta katika makao ya mwenye hekima; bali mpumbavu huvitumia vyote.”',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“Chungu ni watu wasio na nguvu, lakini hujiwekea akiba ya chakula wakati wa hari…”',
 			'finances.wisdom.verses.5' => '“Mali iliyopatikana kwa ubatili itapunguka; bali yeye akusanyaye kwa kazi atazidishiwa.”',
 			'finances.wisdom.verses.6' => '“Maana ni nani katika ninyi, akitaka kujenga mnara, asiyeketi kwanza na kuhesabu gharama, kwamba anavyo vya kuumalizia?”',
@@ -9349,6 +9530,8 @@ extension on TranslationsSw {
 			'reading.choose' => 'Chagua kitabu ulichosoma',
 			'reading.change' => 'Badilisha',
 			'reading.current' => 'Kitabu kinachosomwa',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Umeshasoma hadi ukurasa ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Unafika ukurasa ${page} kati ya ${total}',
 			'reading.searchHint' => 'Kichwa au mwandishi',
@@ -9413,8 +9596,6 @@ extension on TranslationsSw {
 			'games.sending' => 'Inatuma somo lako…',
 			'games.sendFailed' => 'Somo lako halikuweza kutumwa. Halijapotea: jaribu tena mtandao ukirudi.',
 			'games.sendRetry' => 'Jaribu tena',
-			_ => null,
-		} ?? switch (path) {
 			'games.lessonDone' => 'Somo limekamilika',
 			'games.lessonLocked' => 'Somo limefungwa',
 			'games.leaderboard' => 'Msimamo',

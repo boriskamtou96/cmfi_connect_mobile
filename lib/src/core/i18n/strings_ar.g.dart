@@ -2187,6 +2187,11 @@ class _Translations$meditation$ar extends Translations$meditation$fr {
 	@override String get undone => 'أُزيل من تقريرك';
 	@override String get empty => 'ستظهر تأملاتك هنا.';
 	@override String get openInBible => 'افتحه في الكتاب المقدس';
+	@override String get short => 'قصير';
+	@override String get deep => 'معمّق';
+	@override late final _Translations$meditation$fire$ar fire = _Translations$meditation$fire$ar._(_root);
+	@override late final _Translations$meditation$obedience$ar obedience = _Translations$meditation$obedience$ar._(_root);
+	@override late final _Translations$meditation$passage$ar passage = _Translations$meditation$passage$ar._(_root);
 }
 
 // Path: memorize
@@ -4867,6 +4872,79 @@ class _Translations$documents$admin$ar extends Translations$documents$admin$fr {
 	@override String get deleteText => 'سيختفي لدى جميع الأعضاء. لا يمكن التراجع.';
 }
 
+// Path: meditation.fire
+class _Translations$meditation$fire$ar extends Translations$meditation$fire$fr {
+	_Translations$meditation$fire$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get hint => 'ادخل من الباب الذي تريده.';
+	@override String lit({required Object count}) => 'الأبواب المشتعلة: ${count}/6';
+	@override late final _Translations$meditation$fire$doors$ar doors = _Translations$meditation$fire$doors$ar._(_root);
+	@override String get prepareText => 'توقّف. الله الحي يريد أن يكلّمك الآن.';
+	@override String get prayer => 'أيها الآب، افتح عينيّ وقلبي. أيها الروح القدس، أشعل كلمتك نارًا فيّ وأعنّي على طاعتها. باسم يسوع، آمين.';
+	@override String get readHint => 'اقرأه مرتين أو ثلاثًا، بصوت عالٍ إن استطعت.';
+	@override String get observeHint => 'كن محقّقًا: انظر ماذا يقول النص قبل أن تسأل ماذا يقول لك.';
+	@override String get savourHint => 'لا تستعجل. تذوّق كل كلمة.';
+	@override String get tapWord => 'المس كلمة من الآية وتوقّف عندها.';
+	@override String get sieve => 'غربِل النص';
+	@override String get obeyHint => 'لقد تكلّم الله: ماذا ستفعل؟ أمر يخصّك، ممكن التنفيذ، ويمكنك التحقق منه.';
+	@override String get addToObey => 'أضف إلى قائمة طاعتي';
+	@override String get prayHint => 'أجبه بما قاله لك للتو. كلّمه من أعماق قلبك.';
+	@override String get memorize => 'احفظ هذه الآية';
+	@override String get memorized => 'أُضيفت إلى محفوظاتك';
+	@override String get alreadyMemorized => 'موجودة في محفوظاتك';
+	@override String followUp({required Object decision}) => 'لقد قررت: «${decision}». هل فعلت ذلك؟';
+	@override String get yes => 'نعم';
+	@override String get notYet => 'ليس بعد';
+	@override String get close => 'أغلق الباب';
+	@override String get partyTitle => 'اشتعلت النار!';
+	@override String get partyText => 'الآن اذهب واعمل به.';
+	@override String partyPoints({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(count,
+		zero: 'لا أمور للطاعة',
+		one: 'أمر واحد للطاعة',
+		two: 'أمران للطاعة',
+		few: '${count} أمور للطاعة',
+		many: '${count} أمرًا للطاعة',
+		other: '${count} أمر للطاعة',
+	);
+	@override String get amen => 'آمين';
+	@override late final _Translations$meditation$fire$fields$ar fields = _Translations$meditation$fire$fields$ar._(_root);
+}
+
+// Path: meditation.obedience
+class _Translations$meditation$obedience$ar extends Translations$meditation$obedience$fr {
+	_Translations$meditation$obedience$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'قائمة طاعتي';
+	@override String get todo => 'للطاعة';
+	@override String get done => 'تمت طاعتها';
+	@override String doneOn({required Object date}) => 'تمت الطاعة في ${date}';
+	@override String get empty => 'ستظهر هنا الأمور التي يدعوك الله إلى طاعته فيها.';
+	@override String get add => 'اليوم سوف…';
+	@override String get addButton => 'أضف';
+	@override String get remove => 'احذف';
+	@override String get removeTitle => 'هل تحذف هذا الأمر؟';
+}
+
+// Path: meditation.passage
+class _Translations$meditation$passage$ar extends Translations$meditation$passage$fr {
+	_Translations$meditation$passage$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get choose => 'اختر مقطعًا';
+	@override String get back => 'العودة إلى آية اليوم';
+	@override String get unavailable => 'هذا الأصحاح غير موجود على هاتفك. اتصل بالإنترنت أو نزّل كتابك المقدس.';
+	@override String get pickHint => 'المس الآية الأولى ثم الأخيرة.';
+	@override String get meditate => 'تأمّل';
+}
+
 // Path: souls.csv
 class _Translations$souls$csv$ar extends Translations$souls$csv$fr {
 	_Translations$souls$csv$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -6220,6 +6298,49 @@ class _Translations$bible$v2$aroundPage$ar extends Translations$bible$v2$aroundP
 	);
 	@override String get review => 'راجِع';
 	@override String get learn => 'احفظها عن ظهر قلب';
+}
+
+// Path: meditation.fire.doors
+class _Translations$meditation$fire$doors$ar extends Translations$meditation$fire$doors$fr {
+	_Translations$meditation$fire$doors$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get silence => 'اهدأ';
+	@override String get read => 'التهم النص';
+	@override String get observe => 'تحقّق';
+	@override String get savour => 'تذوّق';
+	@override String get obey => 'أطِع';
+	@override String get answer => 'أجِب الله';
+}
+
+// Path: meditation.fire.fields
+class _Translations$meditation$fire$fields$ar extends Translations$meditation$fire$fields$fr {
+	_Translations$meditation$fire$fields$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get passage => 'عمّ يتحدث هذا المقطع؟';
+	@override String get observeWho => 'من يتكلم، ولمن؟';
+	@override String get observeSituation => 'في أي ظرف؟';
+	@override String get observeWords => 'ما الكلمات أو الأفكار التي تتكرر؟';
+	@override String get meditateWords => 'ماذا تقول لك الكلمات';
+	@override String get meditateOwn => 'أعد قول الآية بكلماتك';
+	@override String get meditateName => 'قلها باسمك';
+	@override String get sin => 'خطية تعترف بها';
+	@override String get promise => 'وعد تتمسك به';
+	@override String get attitude => 'موقف تغيّره';
+	@override String get command => 'وصية تطيعها';
+	@override String get example => 'مثال تقتدي به';
+	@override String get error => 'خطأ تتجنبه';
+	@override String get truth => 'حق تؤمن به';
+	@override String get thanks => 'سبب للشكر';
+	@override String get adore => 'أعبد الله من أجل…';
+	@override String get confess => 'أعترف…';
+	@override String get gratitude => 'أشكرك من أجل…';
+	@override String get ask => 'أطلب…';
 }
 
 // Path: finances.wisdom.themes
@@ -9117,6 +9238,70 @@ extension on TranslationsAr {
 			'meditation.undone' => 'أُزيل من تقريرك',
 			'meditation.empty' => 'ستظهر تأملاتك هنا.',
 			'meditation.openInBible' => 'افتحه في الكتاب المقدس',
+			'meditation.short' => 'قصير',
+			'meditation.deep' => 'معمّق',
+			'meditation.fire.hint' => 'ادخل من الباب الذي تريده.',
+			'meditation.fire.lit' => ({required Object count}) => 'الأبواب المشتعلة: ${count}/6',
+			'meditation.fire.doors.silence' => 'اهدأ',
+			'meditation.fire.doors.read' => 'التهم النص',
+			'meditation.fire.doors.observe' => 'تحقّق',
+			'meditation.fire.doors.savour' => 'تذوّق',
+			'meditation.fire.doors.obey' => 'أطِع',
+			'meditation.fire.doors.answer' => 'أجِب الله',
+			'meditation.fire.prepareText' => 'توقّف. الله الحي يريد أن يكلّمك الآن.',
+			'meditation.fire.prayer' => 'أيها الآب، افتح عينيّ وقلبي. أيها الروح القدس، أشعل كلمتك نارًا فيّ وأعنّي على طاعتها. باسم يسوع، آمين.',
+			'meditation.fire.readHint' => 'اقرأه مرتين أو ثلاثًا، بصوت عالٍ إن استطعت.',
+			'meditation.fire.observeHint' => 'كن محقّقًا: انظر ماذا يقول النص قبل أن تسأل ماذا يقول لك.',
+			'meditation.fire.savourHint' => 'لا تستعجل. تذوّق كل كلمة.',
+			'meditation.fire.tapWord' => 'المس كلمة من الآية وتوقّف عندها.',
+			'meditation.fire.sieve' => 'غربِل النص',
+			'meditation.fire.obeyHint' => 'لقد تكلّم الله: ماذا ستفعل؟ أمر يخصّك، ممكن التنفيذ، ويمكنك التحقق منه.',
+			'meditation.fire.addToObey' => 'أضف إلى قائمة طاعتي',
+			'meditation.fire.prayHint' => 'أجبه بما قاله لك للتو. كلّمه من أعماق قلبك.',
+			'meditation.fire.memorize' => 'احفظ هذه الآية',
+			'meditation.fire.memorized' => 'أُضيفت إلى محفوظاتك',
+			'meditation.fire.alreadyMemorized' => 'موجودة في محفوظاتك',
+			'meditation.fire.followUp' => ({required Object decision}) => 'لقد قررت: «${decision}». هل فعلت ذلك؟',
+			'meditation.fire.yes' => 'نعم',
+			'meditation.fire.notYet' => 'ليس بعد',
+			'meditation.fire.close' => 'أغلق الباب',
+			'meditation.fire.partyTitle' => 'اشتعلت النار!',
+			'meditation.fire.partyText' => 'الآن اذهب واعمل به.',
+			'meditation.fire.partyPoints' => ({required num count}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(count, zero: 'لا أمور للطاعة', one: 'أمر واحد للطاعة', two: 'أمران للطاعة', few: '${count} أمور للطاعة', many: '${count} أمرًا للطاعة', other: '${count} أمر للطاعة', ), 
+			'meditation.fire.amen' => 'آمين',
+			'meditation.fire.fields.passage' => 'عمّ يتحدث هذا المقطع؟',
+			'meditation.fire.fields.observeWho' => 'من يتكلم، ولمن؟',
+			'meditation.fire.fields.observeSituation' => 'في أي ظرف؟',
+			'meditation.fire.fields.observeWords' => 'ما الكلمات أو الأفكار التي تتكرر؟',
+			'meditation.fire.fields.meditateWords' => 'ماذا تقول لك الكلمات',
+			'meditation.fire.fields.meditateOwn' => 'أعد قول الآية بكلماتك',
+			'meditation.fire.fields.meditateName' => 'قلها باسمك',
+			'meditation.fire.fields.sin' => 'خطية تعترف بها',
+			'meditation.fire.fields.promise' => 'وعد تتمسك به',
+			'meditation.fire.fields.attitude' => 'موقف تغيّره',
+			'meditation.fire.fields.command' => 'وصية تطيعها',
+			'meditation.fire.fields.example' => 'مثال تقتدي به',
+			'meditation.fire.fields.error' => 'خطأ تتجنبه',
+			'meditation.fire.fields.truth' => 'حق تؤمن به',
+			'meditation.fire.fields.thanks' => 'سبب للشكر',
+			'meditation.fire.fields.adore' => 'أعبد الله من أجل…',
+			'meditation.fire.fields.confess' => 'أعترف…',
+			'meditation.fire.fields.gratitude' => 'أشكرك من أجل…',
+			'meditation.fire.fields.ask' => 'أطلب…',
+			'meditation.obedience.title' => 'قائمة طاعتي',
+			'meditation.obedience.todo' => 'للطاعة',
+			'meditation.obedience.done' => 'تمت طاعتها',
+			'meditation.obedience.doneOn' => ({required Object date}) => 'تمت الطاعة في ${date}',
+			'meditation.obedience.empty' => 'ستظهر هنا الأمور التي يدعوك الله إلى طاعته فيها.',
+			'meditation.obedience.add' => 'اليوم سوف…',
+			'meditation.obedience.addButton' => 'أضف',
+			'meditation.obedience.remove' => 'احذف',
+			'meditation.obedience.removeTitle' => 'هل تحذف هذا الأمر؟',
+			'meditation.passage.choose' => 'اختر مقطعًا',
+			'meditation.passage.back' => 'العودة إلى آية اليوم',
+			'meditation.passage.unavailable' => 'هذا الأصحاح غير موجود على هاتفك. اتصل بالإنترنت أو نزّل كتابك المقدس.',
+			'meditation.passage.pickHint' => 'المس الآية الأولى ثم الأخيرة.',
+			'meditation.passage.meditate' => 'تأمّل',
 			'memorize.title' => 'الحفظ',
 			'memorize.subtitle' => 'اخبأ الكلمة في قلبك',
 			'memorize.toReview' => 'للمراجعة',
@@ -9397,6 +9582,8 @@ extension on TranslationsAr {
 			'finances.report.debtsDown' => 'في انخفاض',
 			'finances.report.debtsSame' => 'لا تسديد هذا الشهر',
 			'finances.report.noDebt' => 'لا ديون',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'المداخيل',
 			'finances.report.tithe' => 'العُشر',
 			'finances.report.saved' => 'المدّخر',
@@ -9461,8 +9648,6 @@ extension on TranslationsAr {
 			'finances.wisdom.verses.1' => '«أَكْرِمِ ٱلرَّبَّ مِنْ مَالِكَ وَمِنْ كُلِّ بَاكُورَاتِ غَلَّتِكَ…»',
 			'finances.wisdom.verses.2' => '«كُلُّ وَاحِدٍ كَمَا يَنْوِي بِقَلْبِهِ، لَيْسَ عَنْ حُزْنٍ أَوِ ٱضْطِرَارٍ. لِأَنَّ ٱلْمُعْطِيَ ٱلْمَسْرُورَ يُحِبُّهُ ٱللهُ.»',
 			'finances.wisdom.verses.3' => '«كَنْزٌ مُشْتَهًى وَزَيْتٌ فِي بَيْتِ ٱلْحَكِيمِ، أَمَّا ٱلرَّجُلُ ٱلْجَاهِلُ فَيُتْلِفُهُ.»',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '«ٱلنَّمْلُ طَائِفَةٌ غَيْرُ قَوِيَّةٍ، وَلَكِنَّهُ يُعِدُّ طَعَامَهُ فِي ٱلصَّيْفِ.»',
 			'finances.wisdom.verses.5' => '«غِنَى ٱلْبُطْلِ يَقِلُّ، وَٱلْجَامِعُ بِيَدِهِ يَزْدَادُ.»',
 			'finances.wisdom.verses.6' => '«وَمَنْ مِنْكُمْ وَهُوَ يُرِيدُ أَنْ يَبْنِيَ بُرْجًا لَا يَجْلِسُ أَوَّلًا وَيَحْسِبُ ٱلنَّفَقَةَ، هَلْ عِنْدَهُ مَا يَلْزَمُ لِكَمَالِهِ؟»',
@@ -9911,6 +10096,8 @@ extension on TranslationsAr {
 			'reading.willReach' => ({required Object page, required Object total}) => 'ستصل إلى الصفحة ${page} من ${total}',
 			'reading.searchHint' => 'العنوان أو المؤلف',
 			'reading.searchUnavailable' => 'البحث لا يستجيب حاليًا. أدخل الكتاب يدويًا.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.noResult' => 'لم يُعثر على أي كتاب. أدخله يدويًا.',
 			'reading.manual' => 'لم تجده؟ أدخل العنوان والمؤلف والصفحات',
 			'reading.fieldTitle' => 'العنوان',
@@ -9975,8 +10162,6 @@ extension on TranslationsAr {
 			'games.lessonLocked' => 'درس مغلق',
 			'games.leaderboard' => 'الترتيب',
 			'games.week' => 'هذا الأسبوع',
-			_ => null,
-		} ?? switch (path) {
 			'games.ever' => 'منذ البداية',
 			'games.scopeAll' => 'الجميع',
 			'games.scopeCircle' => 'دائرتي',

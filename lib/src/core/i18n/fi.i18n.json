@@ -5,7 +5,8 @@
     "languageName": "Suomi",
     "shareInvite": "Lataa CMFI Connect -sovellus",
     "shareOnApp": "{what} CMFI Connectissa",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersionin Bible App on ilmainen. CMFI Connect ei ole sidoksissa YouVersioniin."
   },
   "common": {
     "retry": "Yritä uudelleen",
@@ -2052,6 +2053,9 @@
       "pause": "Tauko",
       "creditHint": "Avaa Trésorsonoren verkkosivusto",
       "creditHintBsb": "Avaa OpenBible.com-sivusto",
+      "creditHintStreamed": "Näytä tämän äänitteen oikeudet",
+      "streamedOnly": "Tämän Raamatun kuuntelu vaatii verkon: sitä ei voi tallentaa puhelimeen.",
+      "readHeard": "Lue kuulemasi teksti · {version}",
       "progress": "Luvun edistyminen",
       "progressValue": "{position} / {duration}",
       "minutes": "{m} min {s} s",
@@ -3868,6 +3872,7 @@
     "contact": "Ota yhteyttä",
     "privacy": "Tietosuoja",
     "terms": "Käyttöehdot",
+    "bibleApp": "YouVersionin Bible App",
     "storage": "Tallennustila",
     "bibleAudio": "Ladattu äänite-Raamattu"
   },

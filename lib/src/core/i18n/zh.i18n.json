@@ -5,7 +5,8 @@
     "languageName": "中文",
     "shareInvite": "下载 CMFI Connect 应用",
     "shareOnApp": "CMFI Connect 上的{what}",
-    "shareStores": "Android：{android}\niPhone：{ios}"
+    "shareStores": "Android：{android}\niPhone：{ios}",
+    "bibleAppFree": "YouVersion 的 Bible App 是免费的。CMFI Connect 与 YouVersion 没有隶属关系。"
   },
   "common": {
     "retry": "重试",
@@ -1993,6 +1994,9 @@
       "pause": "暂停",
       "creditHint": "打开 Trésorsonore 网站",
       "creditHintBsb": "打开 OpenBible.com 网站",
+      "creditHintStreamed": "查看此录音的版权信息",
+      "streamedOnly": "这本圣经需要联网收听，无法保存在手机上。",
+      "readHeard": "阅读正在听的经文 · {version}",
       "progress": "本章进度",
       "progressValue": "{position}，共 {duration}",
       "minutes": "{m} 分 {s} 秒",
@@ -3730,6 +3734,7 @@
     "contact": "联系我们",
     "privacy": "隐私",
     "terms": "使用条款",
+    "bibleApp": "YouVersion 的 Bible App",
     "storage": "存储",
     "bibleAudio": "已下载的有声圣经"
   },

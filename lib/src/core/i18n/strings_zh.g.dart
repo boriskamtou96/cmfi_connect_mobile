@@ -115,6 +115,7 @@ class Translations$app$zh extends Translations$app$fr {
 	@override String get shareInvite => '下载 CMFI Connect 应用';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect 上的${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}';
+	@override String get bibleAppFree => 'YouVersion 的 Bible App 是免费的。CMFI Connect 与 YouVersion 没有隶属关系。';
 }
 
 // Path: common
@@ -2341,6 +2342,7 @@ class Translations$settings$zh extends Translations$settings$fr {
 	@override String get contact => '联系我们';
 	@override String get privacy => '隐私';
 	@override String get terms => '使用条款';
+	@override String get bibleApp => 'YouVersion 的 Bible App';
 	@override String get storage => '存储';
 	@override String get bibleAudio => '已下载的有声圣经';
 }
@@ -4006,6 +4008,9 @@ class Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get pause => '暂停';
 	@override String get creditHint => '打开 Trésorsonore 网站';
 	@override String get creditHintBsb => '打开 OpenBible.com 网站';
+	@override String get creditHintStreamed => '查看此录音的版权信息';
+	@override String get streamedOnly => '这本圣经需要联网收听，无法保存在手机上。';
+	@override String readHeard({required Object version}) => '阅读正在听的经文 · ${version}';
 	@override String get progress => '本章进度';
 	@override String progressValue({required Object position, required Object duration}) => '${position}，共 ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
@@ -6136,6 +6141,7 @@ extension on TranslationsZh {
 			'app.shareInvite' => '下载 CMFI Connect 应用',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect 上的${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}',
+			'app.bibleAppFree' => 'YouVersion 的 Bible App 是免费的。CMFI Connect 与 YouVersion 没有隶属关系。',
 			'common.retry' => '重试',
 			'common.cancel' => '取消',
 			'common.save' => '保存',
@@ -6641,9 +6647,9 @@ extension on TranslationsZh {
 			'newItem.codeTaken' => '此代码已被使用，可能是标准项目，也可能是你自己的某个项目（包括已归档的）。',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '传福音',
-			'newItem.editTitle' => '编辑项目',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => '编辑项目',
 			'newItem.save' => '保存',
 			'newItem.saved' => ({required Object code}) => '${code} 已更新',
 			'newItem.measuresKept' => '记录方式不会改变：已填写的日子会保留它。',
@@ -7155,9 +7161,9 @@ extension on TranslationsZh {
 			'premium.yearTitle' => '“你与神同行的一年”',
 			'premium.yearText' => '你一年的故事：你的忠心、祷告时间、精彩时刻，可保存也可分享。',
 			'premium.freeForAll' => '圣经、祷告、退修、报告和诗歌对所有人始终免费。',
-			'premium.includes' => 'Premium 包含',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premium 包含',
 			'premium.end.channel' => 'Premium 到期',
 			'premium.end.weekTitle' => '你的 Premium 即将到期',
 			'premium.end.weekBody' => ({required Object date}) => '还剩 7 天，到 ${date} 为止。续期即可保留你的年度回顾和小组件。',
@@ -7669,9 +7675,9 @@ extension on TranslationsZh {
 			'bible.downloadDone' => ({required Object version}) => '${version} 已在你的手机上',
 			'bible.removeDownload' => '从手机移除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '从手机移除 ${version}？',
-			'bible.removeDownloadText' => '你已读过的章节仍可离线阅读。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => '你已读过的章节仍可离线阅读。',
 			'bible.offline' => '这一章还不在你的手机上。请重新联网，或下载这本圣经以便离线阅读。',
 			'bible.notInVersion' => '这个译本中没有这段经文。',
 			'bible.marks' => '我的经文',
@@ -7743,6 +7749,9 @@ extension on TranslationsZh {
 			'bible.listen.pause' => '暂停',
 			'bible.listen.creditHint' => '打开 Trésorsonore 网站',
 			'bible.listen.creditHintBsb' => '打开 OpenBible.com 网站',
+			'bible.listen.creditHintStreamed' => '查看此录音的版权信息',
+			'bible.listen.streamedOnly' => '这本圣经需要联网收听，无法保存在手机上。',
+			'bible.listen.readHeard' => ({required Object version}) => '阅读正在听的经文 · ${version}',
 			'bible.listen.progress' => '本章进度',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position}，共 ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',
@@ -8180,12 +8189,12 @@ extension on TranslationsZh {
 			'biblePlan.scopes.oldTestament' => '旧约',
 			'biblePlan.scopes.psalmsProverbs' => '诗篇和箴言',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => '旧约',
 			'biblePlan.newTestament' => '新约',
 			'biblePlan.order' => '顺序',
 			'biblePlan.orders.canonical' => '按书卷顺序',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '新旧约每天',
 			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒时间',
@@ -8694,12 +8703,12 @@ extension on TranslationsZh {
 			'finances.categories.health' => '健康',
 			'finances.categories.education' => '教育与孩子',
 			'finances.categories.family' => '家庭与互助',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => '衣着',
 			'finances.categories.leisure' => '外出与休闲',
 			'finances.categories.other' => '其他',
 			'finances.plan.title' => '我的本月计划',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => '记下你的收入：计划会自动填好。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => '待奉献：${amount}',
@@ -9090,6 +9099,7 @@ extension on TranslationsZh {
 			'settings.contact' => '联系我们',
 			'settings.privacy' => '隐私',
 			'settings.terms' => '使用条款',
+			'settings.bibleApp' => 'YouVersion 的 Bible App',
 			'settings.storage' => '存储',
 			'settings.bibleAudio' => '已下载的有声圣经',
 			'reading.title' => '我的阅读',
@@ -9207,13 +9217,13 @@ extension on TranslationsZh {
 			'games.orderHint' => '按正确的顺序点击各项。点击某个位置可将其清空。',
 			'games.matchHint' => '先点左边的一项，再点右边与之对应的一项。',
 			'games.offlineTitle' => '离线游玩',
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下载本课程的 ${n} 节课', ), 
 			'games.offlineKept' => '课程已保存在手机上',
 			'games.offlineLoading' => '正在下载…',
 			'games.offlineUpdate' => '更新',
 			'games.offlineRemove' => '从手机移除',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineDone' => '课程已保存：没有网络也能玩。',
 			'games.offlineBanner' => '离线：网络恢复后会立即发送你的课程。',
 			'games.flightShort' => '额外',

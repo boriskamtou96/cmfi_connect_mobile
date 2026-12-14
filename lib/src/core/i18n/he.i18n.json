@@ -5,7 +5,8 @@
     "languageName": "עברית",
     "shareInvite": "הורד/י את אפליקציית CMFI Connect",
     "shareOnApp": "{what} ב-CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "אפליקציית Bible App של YouVersion חינמית. CMFI Connect אינה קשורה ל-YouVersion."
   },
   "common": {
     "retry": "נסה שוב",
@@ -2112,6 +2113,9 @@
       "pause": "השהה",
       "creditHint": "פתח את אתר Trésorsonore",
       "creditHintBsb": "פתיחת האתר OpenBible.com",
+      "creditHintStreamed": "הצגת הזכויות של ההקלטה",
+      "streamedOnly": "האזנה לתנ\"ך הזה דורשת רשת: הוא לא נשמר בטלפון.",
+      "readHeard": "לקרוא את הטקסט המושמע · {version}",
       "progress": "התקדמות הפרק",
       "progressValue": "{position} מתוך {duration}",
       "minutes": "{m} דק׳ {s} שנ׳",
@@ -4020,6 +4024,7 @@
     "contact": "צור קשר",
     "privacy": "פרטיות",
     "terms": "תנאי שימוש",
+    "bibleApp": "Bible App של YouVersion",
     "storage": "אחסון",
     "bibleAudio": "מקרא קולי שהורד"
   },

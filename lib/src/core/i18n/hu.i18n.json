@@ -5,7 +5,8 @@
     "languageName": "Magyar",
     "shareInvite": "Töltsd le a CMFI Connect alkalmazást",
     "shareOnApp": "{what} a CMFI Connectben",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "A YouVersion Bible App ingyenes. A CMFI Connect nem áll kapcsolatban a YouVersionnel."
   },
   "common": {
     "retry": "Újra",
@@ -2052,6 +2053,9 @@
       "pause": "Szünet",
       "creditHint": "A Trésorsonore weboldalának megnyitása",
       "creditHintBsb": "Az OpenBible.com webhely megnyitása",
+      "creditHintStreamed": "A felvétel jogainak megtekintése",
+      "streamedOnly": "Ez a Biblia hálózattal hallgatható: nem menthető a telefonra.",
+      "readHeard": "A hallott szöveg olvasása · {version}",
       "progress": "A fejezet előrehaladása",
       "progressValue": "{position} / {duration}",
       "minutes": "{m} p {s} mp",
@@ -3870,6 +3874,7 @@
     "contact": "Kapcsolat",
     "privacy": "Adatvédelem",
     "terms": "Felhasználási feltételek",
+    "bibleApp": "YouVersion Bible App",
     "storage": "Tárhely",
     "bibleAudio": "Letöltött hangoskönyv-Biblia"
   },

@@ -5,7 +5,8 @@
     "languageName": "Čeština",
     "shareInvite": "Stáhni si aplikaci CMFI Connect",
     "shareOnApp": "{what} v CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Aplikace Bible App od YouVersion je zdarma. CMFI Connect není s YouVersion nijak spojena."
   },
   "common": {
     "retry": "Zkusit znovu",
@@ -2112,6 +2113,9 @@
       "pause": "Pozastavit",
       "creditHint": "Otevřít web Trésorsonore",
       "creditHintBsb": "Otevřít web OpenBible.com",
+      "creditHintStreamed": "Zobrazit práva k této nahrávce",
+      "streamedOnly": "Tuto Bibli lze poslouchat jen se sítí: do telefonu se neukládá.",
+      "readHeard": "Číst slyšený text · {version}",
       "progress": "Průběh kapitoly",
       "progressValue": "{position} z {duration}",
       "minutes": "{m} min {s} s",
@@ -4018,6 +4022,7 @@
     "contact": "Kontaktovat nás",
     "privacy": "Ochrana soukromí",
     "terms": "Podmínky použití",
+    "bibleApp": "Bible App od YouVersion",
     "storage": "Úložiště",
     "bibleAudio": "Stažená audio Bible"
   },

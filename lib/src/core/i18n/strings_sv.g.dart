@@ -115,6 +115,7 @@ class _Translations$app$sv extends Translations$app$fr {
 	@override String get shareInvite => 'Ladda ner appen CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} på CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'YouVersions Bible App är gratis. CMFI Connect är inte knutet till YouVersion.';
 }
 
 // Path: common
@@ -2424,6 +2425,7 @@ class _Translations$settings$sv extends Translations$settings$fr {
 	@override String get contact => 'Kontakta oss';
 	@override String get privacy => 'Integritet';
 	@override String get terms => 'Användarvillkor';
+	@override String get bibleApp => 'YouVersions Bible App';
 	@override String get storage => 'Lagring';
 	@override String get bibleAudio => 'Nedladdad ljudbibel';
 }
@@ -4131,6 +4133,9 @@ class _Translations$bible$listen$sv extends Translations$bible$listen$fr {
 	@override String get pause => 'Pausa';
 	@override String get creditHint => 'Öppna webbplatsen Trésorsonore';
 	@override String get creditHintBsb => 'Öppna webbplatsen OpenBible.com';
+	@override String get creditHintStreamed => 'Se rättigheterna för inspelningen';
+	@override String get streamedOnly => 'Den här Bibeln kräver nätverk: den kan inte sparas på telefonen.';
+	@override String readHeard({required Object version}) => 'Läs texten du hör · ${version}';
 	@override String get progress => 'Kapitlets förlopp';
 	@override String progressValue({required Object position, required Object duration}) => '${position} av ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -6293,6 +6298,7 @@ extension on TranslationsSv {
 			'app.shareInvite' => 'Ladda ner appen CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} på CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'YouVersions Bible App är gratis. CMFI Connect är inte knutet till YouVersion.',
 			'common.retry' => 'Försök igen',
 			'common.cancel' => 'Avbryt',
 			'common.save' => 'Spara',
@@ -6798,9 +6804,9 @@ extension on TranslationsSv {
 			'newItem.codeTaken' => 'Koden används redan, av en standardpunkt eller av en av dina punkter (även arkiverad).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelisation',
-			'newItem.editTitle' => 'Redigera punkten',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Redigera punkten',
 			'newItem.save' => 'Spara',
 			'newItem.saved' => ({required Object code}) => '${code} har uppdaterats.',
 			'newItem.measuresKept' => 'Det den mäter ändras inte: de dagar som redan är ifyllda behåller det.',
@@ -7312,9 +7318,9 @@ extension on TranslationsSv {
 			'premium.yearTitle' => '”Ditt år med Gud”',
 			'premium.yearText' => 'Berättelsen om ditt år: din trofasthet, din bönetid, dina höjdpunkter, att spara och dela.',
 			'premium.freeForAll' => 'Bibeln, bönen, retreaterna, rapporten och psalmerna förblir gratis för alla.',
-			'premium.includes' => 'Med Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Med Premium',
 			'premium.end.channel' => 'Slut på Premium',
 			'premium.end.weekTitle' => 'Ditt Premium tar snart slut',
 			'premium.end.weekBody' => ({required Object date}) => '7 dagar kvar, till och med ${date}. Förläng det för att behålla ditt år och din widget.',
@@ -7826,9 +7832,9 @@ extension on TranslationsSv {
 			'bible.downloadDone' => ({required Object version}) => '${version} finns nu på din telefon',
 			'bible.removeDownload' => 'Ta bort från telefonen',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Ta bort ${version} från din telefon?',
-			'bible.removeDownloadText' => 'De kapitel du redan har läst finns kvar offline.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'De kapitel du redan har läst finns kvar offline.',
 			'bible.offline' => 'Det här kapitlet finns inte på din telefon ännu. Gå online igen, eller ladda ner den här Bibeln för att läsa den utan nätverk.',
 			'bible.notInVersion' => 'Det här textstället finns inte i den här översättningen.',
 			'bible.marks' => 'Mina verser',
@@ -7900,6 +7906,9 @@ extension on TranslationsSv {
 			'bible.listen.pause' => 'Pausa',
 			'bible.listen.creditHint' => 'Öppna webbplatsen Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Öppna webbplatsen OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Se rättigheterna för inspelningen',
+			'bible.listen.streamedOnly' => 'Den här Bibeln kräver nätverk: den kan inte sparas på telefonen.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Läs texten du hör · ${version}',
 			'bible.listen.progress' => 'Kapitlets förlopp',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} av ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8337,12 +8346,12 @@ extension on TranslationsSv {
 			'biblePlan.scopes.oldTestament' => 'Gamla testamentet',
 			'biblePlan.scopes.psalmsProverbs' => 'Psaltaren och Ordspråksboken',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} kap.', other: '${n} kap.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Gamla testamentet',
 			'biblePlan.newTestament' => 'Nya testamentet',
 			'biblePlan.order' => 'Ordning',
 			'biblePlan.orders.canonical' => 'Bok för bok',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'GT + NT varje dag',
 			'biblePlan.reminder' => 'Daglig påminnelse',
 			'biblePlan.reminderAt' => 'Tid för påminnelsen',
@@ -8851,12 +8860,12 @@ extension on TranslationsSv {
 			'finances.categories.health' => 'Hälsa',
 			'finances.categories.education' => 'Utbildning och barn',
 			'finances.categories.family' => 'Familj och stöd',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Kläder',
 			'finances.categories.leisure' => 'Nöjen och fritid',
 			'finances.categories.other' => 'Övrigt',
 			'finances.plan.title' => 'Min plan för månaden',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Anteckna dina inkomster: din plan fylls i av sig själv.',
 			'finances.plan.fixed' => 'fast',
 			'finances.plan.toGive' => ({required Object amount}) => 'Att ge: ${amount}',
@@ -9250,6 +9259,7 @@ extension on TranslationsSv {
 			'settings.contact' => 'Kontakta oss',
 			'settings.privacy' => 'Integritet',
 			'settings.terms' => 'Användarvillkor',
+			'settings.bibleApp' => 'YouVersions Bible App',
 			'settings.storage' => 'Lagring',
 			'settings.bibleAudio' => 'Nedladdad ljudbibel',
 			'reading.title' => 'Min läsning',
@@ -9364,13 +9374,13 @@ extension on TranslationsSv {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Stjärnor: ${stars} av ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} i rad!', other: '${n} i rad!', ), 
 			'games.letters' => 'ABCD',
+			_ => null,
+		} ?? switch (path) {
 			'games.orderHint' => 'Tryck på delarna i rätt ordning. Tryck på en plats för att tömma den.',
 			'games.matchHint' => 'Tryck på en del till vänster och sedan på den som hör ihop med den till höger.',
 			'games.offlineTitle' => 'Spela offline',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: 'Ladda ner lektionen i den här kursen', other: 'Ladda ner de ${n} lektionerna i den här kursen', ), 
 			'games.offlineKept' => 'Kursen finns på din telefon',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'Laddar ner…',
 			'games.offlineUpdate' => 'Uppdatera',
 			'games.offlineRemove' => 'Ta bort från telefonen',

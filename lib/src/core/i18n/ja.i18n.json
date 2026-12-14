@@ -5,7 +5,8 @@
     "languageName": "日本語",
     "shareInvite": "CMFI Connectアプリをダウンロードしよう",
     "shareOnApp": "CMFI Connectの{what}",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersionのBible Appは無料です。CMFI ConnectはYouVersionと提携していません。"
   },
   "common": {
     "retry": "もう一度",
@@ -1992,6 +1993,9 @@
       "pause": "一時停止",
       "creditHint": "Trésorsonoreのウェブサイトを開く",
       "creditHintBsb": "OpenBible.com のサイトを開く",
+      "creditHintStreamed": "この録音の権利表示を見る",
+      "streamedOnly": "この聖書を聴くにはネットワークが必要です。端末には保存できません。",
+      "readHeard": "聴いている本文を読む · {version}",
       "progress": "章の進み具合",
       "progressValue": "{duration}中{position}",
       "minutes": "{m}分{s}秒",
@@ -3723,6 +3727,7 @@
     "contact": "お問い合わせ",
     "privacy": "プライバシー",
     "terms": "利用規約",
+    "bibleApp": "YouVersionのBible App",
     "storage": "ストレージ",
     "bibleAudio": "ダウンロードした音声聖書"
   },

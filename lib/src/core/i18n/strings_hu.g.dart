@@ -115,6 +115,7 @@ class _Translations$app$hu extends Translations$app$fr {
 	@override String get shareInvite => 'Töltsd le a CMFI Connect alkalmazást';
 	@override String shareOnApp({required Object what}) => '${what} a CMFI Connectben';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'A YouVersion Bible App ingyenes. A CMFI Connect nem áll kapcsolatban a YouVersionnel.';
 }
 
 // Path: common
@@ -2424,6 +2425,7 @@ class _Translations$settings$hu extends Translations$settings$fr {
 	@override String get contact => 'Kapcsolat';
 	@override String get privacy => 'Adatvédelem';
 	@override String get terms => 'Felhasználási feltételek';
+	@override String get bibleApp => 'YouVersion Bible App';
 	@override String get storage => 'Tárhely';
 	@override String get bibleAudio => 'Letöltött hangoskönyv-Biblia';
 }
@@ -4131,6 +4133,9 @@ class _Translations$bible$listen$hu extends Translations$bible$listen$fr {
 	@override String get pause => 'Szünet';
 	@override String get creditHint => 'A Trésorsonore weboldalának megnyitása';
 	@override String get creditHintBsb => 'Az OpenBible.com webhely megnyitása';
+	@override String get creditHintStreamed => 'A felvétel jogainak megtekintése';
+	@override String get streamedOnly => 'Ez a Biblia hálózattal hallgatható: nem menthető a telefonra.';
+	@override String readHeard({required Object version}) => 'A hallott szöveg olvasása · ${version}';
 	@override String get progress => 'A fejezet előrehaladása';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} p ${s} mp';
@@ -6295,6 +6300,7 @@ extension on TranslationsHu {
 			'app.shareInvite' => 'Töltsd le a CMFI Connect alkalmazást',
 			'app.shareOnApp' => ({required Object what}) => '${what} a CMFI Connectben',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'A YouVersion Bible App ingyenes. A CMFI Connect nem áll kapcsolatban a YouVersionnel.',
 			'common.retry' => 'Újra',
 			'common.cancel' => 'Mégse',
 			'common.save' => 'Mentés',
@@ -6800,9 +6806,9 @@ extension on TranslationsHu {
 			'newItem.codeTaken' => 'Ezt a kódot már használja egy alap elem vagy valamelyik elemed (akár archivált is).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelizáció',
-			'newItem.editTitle' => 'Elem szerkesztése',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Elem szerkesztése',
 			'newItem.save' => 'Mentés',
 			'newItem.saved' => ({required Object code}) => '${code} frissítve.',
 			'newItem.measuresKept' => 'Az, hogy mit mér, nem változik: a már kitöltött napok megtartják.',
@@ -7314,9 +7320,9 @@ extension on TranslationsHu {
 			'premium.yearTitle' => '„Az évem Istennel”',
 			'premium.yearText' => 'Az éved története: a hűséged, az imaidőd, a kiemelkedő pillanataid, megtartásra és megosztásra.',
 			'premium.freeForAll' => 'A Biblia, az ima, a lelkigyakorlatok, a jelentés és az énekek mindenki számára ingyenesek maradnak.',
-			'premium.includes' => 'A Premiummal',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'A Premiummal',
 			'premium.end.channel' => 'A Premium vége',
 			'premium.end.weekTitle' => 'A Premiumod hamarosan lejár',
 			'premium.end.weekBody' => ({required Object date}) => 'Még 7 nap van hátra, eddig: ${date}. Hosszabbítsd meg, hogy megtartsd az évedet és a widgetedet.',
@@ -7828,9 +7834,9 @@ extension on TranslationsHu {
 			'bible.downloadDone' => ({required Object version}) => '${version} a telefonodon van',
 			'bible.removeDownload' => 'Eltávolítás a telefonról',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Eltávolítod a(z) ${version} fordítást a telefonodról?',
-			'bible.removeDownloadText' => 'A már elolvasott fejezetek offline is elérhetők maradnak.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'A már elolvasott fejezetek offline is elérhetők maradnak.',
 			'bible.offline' => 'Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.',
 			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
 			'bible.marks' => 'Verseim',
@@ -7902,6 +7908,9 @@ extension on TranslationsHu {
 			'bible.listen.pause' => 'Szünet',
 			'bible.listen.creditHint' => 'A Trésorsonore weboldalának megnyitása',
 			'bible.listen.creditHintBsb' => 'Az OpenBible.com webhely megnyitása',
+			'bible.listen.creditHintStreamed' => 'A felvétel jogainak megtekintése',
+			'bible.listen.streamedOnly' => 'Ez a Biblia hálózattal hallgatható: nem menthető a telefonra.',
+			'bible.listen.readHeard' => ({required Object version}) => 'A hallott szöveg olvasása · ${version}',
 			'bible.listen.progress' => 'A fejezet előrehaladása',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} p ${s} mp',
@@ -8339,12 +8348,12 @@ extension on TranslationsHu {
 			'biblePlan.scopes.oldTestament' => 'Az Ószövetség',
 			'biblePlan.scopes.psalmsProverbs' => 'Zsoltárok és Példabeszédek',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} fej.', other: '${n} fej.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Ószövetség',
 			'biblePlan.newTestament' => 'Újszövetség',
 			'biblePlan.order' => 'Sorrend',
 			'biblePlan.orders.canonical' => 'Könyvről könyvre',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Ó- + Újszövetség naponta',
 			'biblePlan.reminder' => 'Napi emlékeztető',
 			'biblePlan.reminderAt' => 'Emlékeztető ideje',
@@ -8853,12 +8862,12 @@ extension on TranslationsHu {
 			'finances.categories.health' => 'Egészség',
 			'finances.categories.education' => 'Oktatás és gyerekek',
 			'finances.categories.family' => 'Család és támogatás',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Ruházat',
 			'finances.categories.leisure' => 'Kikapcsolódás és szabadidő',
 			'finances.categories.other' => 'Egyéb',
 			'finances.plan.title' => 'Havi tervem',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Rögzítsd a jövedelmedet: a terved magától kitöltődik.',
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'Adandó: ${amount}',
@@ -9254,6 +9263,7 @@ extension on TranslationsHu {
 			'settings.contact' => 'Kapcsolat',
 			'settings.privacy' => 'Adatvédelem',
 			'settings.terms' => 'Felhasználási feltételek',
+			'settings.bibleApp' => 'YouVersion Bible App',
 			'settings.storage' => 'Tárhely',
 			'settings.bibleAudio' => 'Letöltött hangoskönyv-Biblia',
 			'reading.title' => 'Olvasmányaim',
@@ -9366,13 +9376,13 @@ extension on TranslationsHu {
 			'games.sendLater' => 'Kiléphetsz: magától elküldődik, amint visszatér a kapcsolat.',
 			'games.readIn' => ({required Object place}) => 'Olvasás itt: „${place}”',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Csillagok: ${stars} / ${total}',
+			_ => null,
+		} ?? switch (path) {
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} egymás után!', other: '${n} egymás után!', ), 
 			'games.letters' => 'ABCD',
 			'games.orderHint' => 'Koppints az elemekre a helyes sorrendben. Koppints egy helyre a kiürítéséhez.',
 			'games.matchHint' => 'Koppints egy elemre a bal oldalon, majd a hozzá illőre a jobb oldalon.',
 			'games.offlineTitle' => 'Játék offline',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'A kurzus leckéjének letöltése', other: 'A kurzus ${n} leckéjének letöltése', ), 
 			'games.offlineKept' => 'A kurzus a telefonodon van',
 			'games.offlineLoading' => 'Letöltés…',

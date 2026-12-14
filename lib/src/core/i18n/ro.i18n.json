@@ -5,7 +5,8 @@
     "languageName": "Română",
     "shareInvite": "Descarcă aplicația CMFI Connect",
     "shareOnApp": "{what} pe CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Bible App de la YouVersion este gratuită. CMFI Connect nu este afiliată cu YouVersion."
   },
   "common": {
     "retry": "Încearcă din nou",
@@ -2112,6 +2113,9 @@
       "pause": "Pauză",
       "creditHint": "Deschide site-ul Trésorsonore",
       "creditHintBsb": "Deschide site-ul OpenBible.com",
+      "creditHintStreamed": "Vezi drepturile acestei înregistrări",
+      "streamedOnly": "Această Biblie se ascultă cu internet: nu se păstrează pe telefon.",
+      "readHeard": "Citește textul pe care îl auzi · {version}",
       "progress": "Progresul capitolului",
       "progressValue": "{position} din {duration}",
       "minutes": "{m} min {s} s",
@@ -4020,6 +4024,7 @@
     "contact": "Contactează-ne",
     "privacy": "Confidențialitate",
     "terms": "Condiții de utilizare",
+    "bibleApp": "Bible App de la YouVersion",
     "storage": "Stocare",
     "bibleAudio": "Biblia audio descărcată"
   },

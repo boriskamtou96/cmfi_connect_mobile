@@ -5,7 +5,8 @@
     "languageName": "Català",
     "shareInvite": "Descarrega l'app CMFI Connect",
     "shareOnApp": "{what} a CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "La Bible App de YouVersion és gratuïta. CMFI Connect no està afiliada a YouVersion."
   },
   "common": {
     "retry": "Torna-ho a provar",
@@ -2052,6 +2053,9 @@
       "pause": "Pausa",
       "creditHint": "Obre el web de Trésorsonore",
       "creditHintBsb": "Obre el lloc OpenBible.com",
+      "creditHintStreamed": "Veure els drets d'aquest enregistrament",
+      "streamedOnly": "Aquesta Bíblia s'escolta amb connexió: no es desa al telèfon.",
+      "readHeard": "Llegeix el text que escoltes · {version}",
       "progress": "Progrés del capítol",
       "progressValue": "{position} de {duration}",
       "minutes": "{m} min {s} s",
@@ -3868,6 +3872,7 @@
     "contact": "Contacta amb nosaltres",
     "privacy": "Privadesa",
     "terms": "Condicions d'ús",
+    "bibleApp": "Bible App de YouVersion",
     "storage": "Emmagatzematge",
     "bibleAudio": "Bíblia en àudio descarregada"
   },

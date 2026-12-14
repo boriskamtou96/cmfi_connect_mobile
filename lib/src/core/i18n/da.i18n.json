@@ -5,7 +5,8 @@
     "languageName": "Dansk",
     "shareInvite": "Download appen CMFI Connect",
     "shareOnApp": "{what} på CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersions Bible App er gratis. CMFI Connect er ikke tilknyttet YouVersion."
   },
   "common": {
     "retry": "Prøv igen",
@@ -2052,6 +2053,9 @@
       "pause": "Pause",
       "creditHint": "Åbn Trésorsonores hjemmeside",
       "creditHintBsb": "Åbn webstedet OpenBible.com",
+      "creditHintStreamed": "Se rettighederne til denne optagelse",
+      "streamedOnly": "Denne Bibel kræver netværk: den kan ikke gemmes på telefonen.",
+      "readHeard": "Læs teksten, du hører · {version}",
       "progress": "Kapitlets fremdrift",
       "progressValue": "{position} af {duration}",
       "minutes": "{m} min {s} s",
@@ -3868,6 +3872,7 @@
     "contact": "Kontakt os",
     "privacy": "Privatliv",
     "terms": "Brugsvilkår",
+    "bibleApp": "YouVersions Bible App",
     "storage": "Lager",
     "bibleAudio": "Downloadet lydbibel"
   },

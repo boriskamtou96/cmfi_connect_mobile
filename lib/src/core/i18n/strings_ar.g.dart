@@ -115,6 +115,7 @@ class _Translations$app$ar extends Translations$app$fr {
 	@override String get shareInvite => 'حمّل تطبيق CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} على CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'أندرويد: ${android}\nآيفون: ${ios}';
+	@override String get bibleAppFree => 'تطبيق Bible App من YouVersion مجاني. CMFI Connect غير تابع لـ YouVersion.';
 }
 
 // Path: common
@@ -2718,6 +2719,7 @@ class _Translations$settings$ar extends Translations$settings$fr {
 	@override String get contact => 'تواصل معنا';
 	@override String get privacy => 'الخصوصية';
 	@override String get terms => 'شروط الاستخدام';
+	@override String get bibleApp => 'تطبيق Bible App من YouVersion';
 	@override String get storage => 'التخزين';
 	@override String get bibleAudio => 'الكتاب المقدس الصوتي المنزَّل';
 }
@@ -4586,6 +4588,9 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get pause => 'إيقاف مؤقت';
 	@override String get creditHint => 'فتح موقع Trésorsonore';
 	@override String get creditHintBsb => 'فتح موقع OpenBible.com';
+	@override String get creditHintStreamed => 'عرض حقوق هذا التسجيل';
+	@override String get streamedOnly => 'الاستماع إلى هذا الكتاب المقدس يحتاج إلى شبكة: لا يُحفظ على الهاتف.';
+	@override String readHeard({required Object version}) => 'اقرأ النص المسموع · ${version}';
 	@override String get progress => 'التقدّم في الأصحاح';
 	@override String progressValue({required Object position, required Object duration}) => '${position} من ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} د ${s} ث';
@@ -6855,6 +6860,7 @@ extension on TranslationsAr {
 			'app.shareInvite' => 'حمّل تطبيق CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} على CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'أندرويد: ${android}\nآيفون: ${ios}',
+			'app.bibleAppFree' => 'تطبيق Bible App من YouVersion مجاني. CMFI Connect غير تابع لـ YouVersion.',
 			'common.retry' => 'إعادة المحاولة',
 			'common.cancel' => 'إلغاء',
 			'common.save' => 'حفظ',
@@ -7360,9 +7366,9 @@ extension on TranslationsAr {
 			'newItem.codeTaken' => 'هذا الرمز مستخدم بالفعل، لعنصر أساسي أو لأحد عناصرك (حتى المؤرشفة).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'التبشير',
-			'newItem.editTitle' => 'تعديل العنصر',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'تعديل العنصر',
 			'newItem.save' => 'حفظ',
 			'newItem.saved' => ({required Object code}) => 'تم تعديل ${code}',
 			'newItem.measuresKept' => 'ما يقيسه لا يتغير: الأيام المملوءة سابقًا تحتفظ به.',
@@ -7874,9 +7880,9 @@ extension on TranslationsAr {
 			'premium.yearTitle' => '«سنتك مع الله»',
 			'premium.yearText' => 'قصة سنتك: أمانتك، وأوقات صلاتك، ولحظاتك المميزة، لتحتفظ بها وتشاركها.',
 			'premium.freeForAll' => 'الكتاب المقدس والصلاة والخلوات والتقرير والترانيم تبقى مجانية للجميع.',
-			'premium.includes' => 'مع Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'مع Premium',
 			'premium.end.channel' => 'انتهاء Premium',
 			'premium.end.weekTitle' => 'ينتهي Premium قريبًا',
 			'premium.end.weekBody' => ({required Object date}) => 'بقيت 7 أيام، حتى ${date}. مدِّده لتحتفظ بسنتك وأداتك.',
@@ -8388,9 +8394,9 @@ extension on TranslationsAr {
 			'bible.downloadDone' => ({required Object version}) => '${version} على هاتفك',
 			'bible.removeDownload' => 'إزالة من الهاتف',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'إزالة ${version} من الهاتف؟',
-			'bible.removeDownloadText' => 'الأصحاحات التي قرأتها تبقى متاحة دون اتصال.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'الأصحاحات التي قرأتها تبقى متاحة دون اتصال.',
 			'bible.offline' => 'هذا الأصحاح ليس على هاتفك بعد. أعد الاتصال، أو نزّل هذا الكتاب المقدس لقراءته دون اتصال.',
 			'bible.notInVersion' => 'هذا المقطع غير موجود في هذه الترجمة.',
 			'bible.marks' => 'آياتي',
@@ -8462,6 +8468,9 @@ extension on TranslationsAr {
 			'bible.listen.pause' => 'إيقاف مؤقت',
 			'bible.listen.creditHint' => 'فتح موقع Trésorsonore',
 			'bible.listen.creditHintBsb' => 'فتح موقع OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'عرض حقوق هذا التسجيل',
+			'bible.listen.streamedOnly' => 'الاستماع إلى هذا الكتاب المقدس يحتاج إلى شبكة: لا يُحفظ على الهاتف.',
+			'bible.listen.readHeard' => ({required Object version}) => 'اقرأ النص المسموع · ${version}',
 			'bible.listen.progress' => 'التقدّم في الأصحاح',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} من ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} د ${s} ث',
@@ -8899,12 +8908,12 @@ extension on TranslationsAr {
 			'biblePlan.scopes.oldTestament' => 'العهد القديم',
 			'biblePlan.scopes.psalmsProverbs' => 'المزامير والأمثال',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} أصحاح', one: 'أصحاح واحد', two: 'أصحاحان', few: '${n} أصحاحات', many: '${n} أصحاحًا', other: '${n} أصحاح', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'العهد القديم',
 			'biblePlan.newTestament' => 'العهد الجديد',
 			'biblePlan.order' => 'الترتيب',
 			'biblePlan.orders.canonical' => 'سفرًا بعد سفر',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'العهدان كل يوم',
 			'biblePlan.reminder' => 'تذكير يومي',
 			'biblePlan.reminderAt' => 'وقت التذكير',
@@ -9413,12 +9422,12 @@ extension on TranslationsAr {
 			'finances.categories.health' => 'الصحة',
 			'finances.categories.education' => 'التعليم والأولاد',
 			'finances.categories.family' => 'العائلة والمساعدة',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'الملابس',
 			'finances.categories.leisure' => 'النزهات والترفيه',
 			'finances.categories.other' => 'أخرى',
 			'finances.plan.title' => 'خطتي لهذا الشهر',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'سجِّل دخلك: خطتك تمتلئ وحدها.',
 			'finances.plan.fixed' => 'ثابت',
 			'finances.plan.toGive' => ({required Object amount}) => 'للعطاء: ${amount}',
@@ -9808,6 +9817,7 @@ extension on TranslationsAr {
 			'settings.contact' => 'تواصل معنا',
 			'settings.privacy' => 'الخصوصية',
 			'settings.terms' => 'شروط الاستخدام',
+			'settings.bibleApp' => 'تطبيق Bible App من YouVersion',
 			'settings.storage' => 'التخزين',
 			'settings.bibleAudio' => 'الكتاب المقدس الصوتي المنزَّل',
 			'reading.title' => 'قراءاتي',
@@ -9926,13 +9936,13 @@ extension on TranslationsAr {
 			'games.matchHint' => 'المس عنصرًا من جهة، ثم ما يناسبه من الجهة الأخرى.',
 			'games.offlineTitle' => 'العب دون اتصال',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'نزّل دروس هذا المسار', one: 'نزّل درس هذا المسار', two: 'نزّل درسَي هذا المسار', few: 'نزّل دروس هذا المسار الـ${n}', many: 'نزّل دروس هذا المسار الـ${n}', other: 'نزّل دروس هذا المسار الـ${n}', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.offlineKept' => 'المسار محفوظ على هاتفك',
 			'games.offlineLoading' => 'جارٍ التنزيل…',
 			'games.offlineUpdate' => 'تحديث',
 			'games.offlineRemove' => 'إزالة من الهاتف',
 			'games.offlineDone' => 'تم حفظ المسار: يمكنك اللعب دون اتصال.',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineBanner' => 'دون اتصال: ستُرسل دروسك فور عودة الشبكة.',
 			'games.flightShort' => 'مكافأة',
 			'games.offlineKeptShort' => 'محفوظ',

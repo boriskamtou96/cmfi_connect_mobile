@@ -115,6 +115,7 @@ class _Translations$app$sw extends Translations$app$fr {
 	@override String get shareInvite => 'Pakua programu ya CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} kwenye CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Bible App ya YouVersion ni ya bure. CMFI Connect haihusiani na YouVersion.';
 }
 
 // Path: common
@@ -2424,6 +2425,7 @@ class _Translations$settings$sw extends Translations$settings$fr {
 	@override String get contact => 'Wasiliana nasi';
 	@override String get privacy => 'Faragha';
 	@override String get terms => 'Masharti ya matumizi';
+	@override String get bibleApp => 'Bible App ya YouVersion';
 	@override String get storage => 'Hifadhi';
 	@override String get bibleAudio => 'Biblia ya sauti iliyopakuliwa';
 }
@@ -4131,6 +4133,9 @@ class _Translations$bible$listen$sw extends Translations$bible$listen$fr {
 	@override String get pause => 'Sitisha';
 	@override String get creditHint => 'Fungua tovuti ya Trésorsonore';
 	@override String get creditHintBsb => 'Fungua tovuti ya OpenBible.com';
+	@override String get creditHintStreamed => 'Tazama haki za rekodi hii';
+	@override String get streamedOnly => 'Biblia hii husikilizwa kwa mtandao: haihifadhiwi kwenye simu.';
+	@override String readHeard({required Object version}) => 'Soma maandishi unayosikia · ${version}';
 	@override String get progress => 'Maendeleo ya sura';
 	@override String progressValue({required Object position, required Object duration}) => '${position} kati ya ${duration}';
 	@override String minutes({required Object m, required Object s}) => 'dak ${m} sek ${s}';
@@ -6293,6 +6298,7 @@ extension on TranslationsSw {
 			'app.shareInvite' => 'Pakua programu ya CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} kwenye CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Bible App ya YouVersion ni ya bure. CMFI Connect haihusiani na YouVersion.',
 			'common.retry' => 'Jaribu tena',
 			'common.cancel' => 'Ghairi',
 			'common.save' => 'Hifadhi',
@@ -6798,9 +6804,9 @@ extension on TranslationsSw {
 			'newItem.codeTaken' => 'Msimbo huu tayari unatumika, na kipengele cha kawaida au na mojawapo ya vipengele vyako (hata kilichohifadhiwa kwenye kumbukumbu).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Uinjilisti',
-			'newItem.editTitle' => 'Hariri kipengele',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Hariri kipengele',
 			'newItem.save' => 'Hifadhi',
 			'newItem.saved' => ({required Object code}) => '${code} kimehaririwa.',
 			'newItem.measuresKept' => 'Kile kinachopima hakibadiliki: siku zilizokwisha jazwa zinabaki nacho kama kilivyo.',
@@ -7312,9 +7318,9 @@ extension on TranslationsSw {
 			'premium.yearTitle' => '« Mwaka wako na Mungu »',
 			'premium.yearText' => 'Simulizi ya mwaka wako: uaminifu wako, nyakati zako za maombi, matukio yako makuu, ya kuhifadhi na kushiriki.',
 			'premium.freeForAll' => 'Biblia, maombi, mafungo, ripoti na nyimbo zinabaki bure kwa wote.',
-			'premium.includes' => 'Ukiwa na Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Ukiwa na Premium',
 			'premium.end.channel' => 'Mwisho wa Premium',
 			'premium.end.weekTitle' => 'Premium yako inaisha hivi karibuni',
 			'premium.end.weekBody' => ({required Object date}) => 'Zimebaki siku 7, hadi ${date}. Iongeze ili uhifadhi mwaka wako na wijeti yako.',
@@ -7826,9 +7832,9 @@ extension on TranslationsSw {
 			'bible.downloadDone' => ({required Object version}) => '${version} iko kwenye simu yako',
 			'bible.removeDownload' => 'Ondoa kwenye simu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Ondoa ${version} kwenye simu?',
-			'bible.removeDownloadText' => 'Sura ulizokwisha kusoma zinabaki kupatikana bila mtandao.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Sura ulizokwisha kusoma zinabaki kupatikana bila mtandao.',
 			'bible.offline' => 'Sura hii bado haiko kwenye simu yako. Unganisha tena, au pakua Biblia hii ili uisome bila mtandao.',
 			'bible.notInVersion' => 'Kifungu hiki hakimo katika toleo hili.',
 			'bible.marks' => 'Mistari yangu',
@@ -7900,6 +7906,9 @@ extension on TranslationsSw {
 			'bible.listen.pause' => 'Sitisha',
 			'bible.listen.creditHint' => 'Fungua tovuti ya Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Fungua tovuti ya OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Tazama haki za rekodi hii',
+			'bible.listen.streamedOnly' => 'Biblia hii husikilizwa kwa mtandao: haihifadhiwi kwenye simu.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Soma maandishi unayosikia · ${version}',
 			'bible.listen.progress' => 'Maendeleo ya sura',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} kati ya ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => 'dak ${m} sek ${s}',
@@ -8337,12 +8346,12 @@ extension on TranslationsSw {
 			'biblePlan.scopes.oldTestament' => 'Agano la Kale',
 			'biblePlan.scopes.psalmsProverbs' => 'Zaburi na Mithali',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'sura ${n}', other: 'sura ${n}', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Agano la Kale',
 			'biblePlan.newTestament' => 'Agano Jipya',
 			'biblePlan.order' => 'Mpangilio',
 			'biblePlan.orders.canonical' => 'Kitabu baada ya kitabu',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AK + AJ kila siku',
 			'biblePlan.reminder' => 'Kikumbusho kila siku',
 			'biblePlan.reminderAt' => 'Saa ya kikumbusho',
@@ -8851,12 +8860,12 @@ extension on TranslationsSw {
 			'finances.categories.health' => 'Afya',
 			'finances.categories.education' => 'Elimu na watoto',
 			'finances.categories.family' => 'Familia na msaada',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Mavazi',
 			'finances.categories.leisure' => 'Matembezi na burudani',
 			'finances.categories.other' => 'Mengineyo',
 			'finances.plan.title' => 'Mpango wangu wa mwezi',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Andika mapato yako: mpango wako utajijaza wenyewe.',
 			'finances.plan.fixed' => 'kiasi maalum',
 			'finances.plan.toGive' => ({required Object amount}) => 'Ya kutoa: ${amount}',
@@ -9250,6 +9259,7 @@ extension on TranslationsSw {
 			'settings.contact' => 'Wasiliana nasi',
 			'settings.privacy' => 'Faragha',
 			'settings.terms' => 'Masharti ya matumizi',
+			'settings.bibleApp' => 'Bible App ya YouVersion',
 			'settings.storage' => 'Hifadhi',
 			'settings.bibleAudio' => 'Biblia ya sauti iliyopakuliwa',
 			'reading.title' => 'Usomaji wangu',
@@ -9364,13 +9374,13 @@ extension on TranslationsSw {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Nyota: ${stars} kati ya ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: '${n} mfululizo!', other: '${n} mfululizo!', ), 
 			'games.letters' => 'ABCD',
+			_ => null,
+		} ?? switch (path) {
 			'games.orderHint' => 'Gusa vipengele kwa mpangilio sahihi. Gusa nafasi ili kuiacha wazi.',
 			'games.matchHint' => 'Gusa kipengele upande wa kushoto, kisha kile kinachoendana nacho upande wa kulia.',
 			'games.offlineTitle' => 'Cheza nje ya mtandao',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Pakua somo la njia hii', other: 'Pakua masomo ${n} ya njia hii', ), 
 			'games.offlineKept' => 'Njia imehifadhiwa kwenye simu yako',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'Inapakua…',
 			'games.offlineUpdate' => 'Sasisha',
 			'games.offlineRemove' => 'Ondoa kwenye simu',

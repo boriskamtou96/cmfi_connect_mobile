@@ -115,6 +115,7 @@ class _Translations$app$ko extends Translations$app$fr {
 	@override String get shareInvite => 'CMFI Connect 앱을 내려받으세요';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect의 ${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'YouVersion의 Bible App은 무료입니다. CMFI Connect는 YouVersion과 제휴 관계가 아닙니다.';
 }
 
 // Path: common
@@ -2327,6 +2328,7 @@ class _Translations$settings$ko extends Translations$settings$fr {
 	@override String get contact => '문의하기';
 	@override String get privacy => '개인정보 처리방침';
 	@override String get terms => '이용 약관';
+	@override String get bibleApp => 'YouVersion의 Bible App';
 	@override String get storage => '저장 공간';
 	@override String get bibleAudio => '내려받은 오디오 성경';
 }
@@ -3992,6 +3994,9 @@ class _Translations$bible$listen$ko extends Translations$bible$listen$fr {
 	@override String get pause => '일시정지';
 	@override String get creditHint => 'Trésorsonore 웹사이트 열기';
 	@override String get creditHintBsb => 'OpenBible.com 사이트 열기';
+	@override String get creditHintStreamed => '이 녹음의 저작권 보기';
+	@override String get streamedOnly => '이 성경은 네트워크가 있어야 들을 수 있으며 휴대폰에 저장되지 않습니다.';
+	@override String readHeard({required Object version}) => '듣고 있는 본문 읽기 · ${version}';
 	@override String get progress => '장 진행 상황';
 	@override String progressValue({required Object duration, required Object position}) => '${duration} 중 ${position}';
 	@override String minutes({required Object m, required Object s}) => '${m}분 ${s}초';
@@ -6129,6 +6134,7 @@ extension on TranslationsKo {
 			'app.shareInvite' => 'CMFI Connect 앱을 내려받으세요',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect의 ${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'YouVersion의 Bible App은 무료입니다. CMFI Connect는 YouVersion과 제휴 관계가 아닙니다.',
 			'common.retry' => '다시 시도',
 			'common.cancel' => '취소',
 			'common.save' => '저장',
@@ -6634,9 +6640,9 @@ extension on TranslationsKo {
 			'newItem.codeTaken' => '이 코드는 이미 쓰고 있어요. 기본 항목이나 내 항목(보관한 것 포함)에서 쓰고 있어요.',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '전도',
-			'newItem.editTitle' => '항목 수정',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => '항목 수정',
 			'newItem.save' => '저장',
 			'newItem.saved' => ({required Object code}) => '${code}을(를) 수정했어요.',
 			'newItem.measuresKept' => '측정 대상은 바꿀 수 없어요. 이미 작성한 날들의 기록이 그대로 유지돼요.',
@@ -7148,9 +7154,9 @@ extension on TranslationsKo {
 			'premium.yearTitle' => '“하나님과 함께한 한 해”',
 			'premium.yearText' => '한 해의 이야기를 간직하고 나눠 보세요. 꾸준함, 기도 시간, 소중한 순간들이 담겨 있어요.',
 			'premium.freeForAll' => '성경, 기도, 수양회, 보고서, 찬송가는 모두에게 계속 무료예요.',
-			'premium.includes' => 'Premium에서는',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premium에서는',
 			'premium.end.channel' => 'Premium 종료',
 			'premium.end.weekTitle' => 'Premium이 곧 끝나요',
 			'premium.end.weekBody' => ({required Object date}) => '${date}까지 7일 남았어요. 연장하면 한 해 돌아보기와 위젯을 계속 쓸 수 있어요.',
@@ -7662,9 +7668,9 @@ extension on TranslationsKo {
 			'bible.downloadDone' => ({required Object version}) => '${version}을(를) 휴대폰에 저장했어요',
 			'bible.removeDownload' => '휴대폰에서 삭제',
 			'bible.removeDownloadTitle' => ({required Object version}) => '휴대폰에서 ${version}을(를) 삭제할까요?',
-			'bible.removeDownloadText' => '이미 읽은 장은 오프라인에서도 계속 볼 수 있어요.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => '이미 읽은 장은 오프라인에서도 계속 볼 수 있어요.',
 			'bible.offline' => '이 장은 아직 휴대폰에 없어요. 다시 온라인에 연결하거나, 이 성경을 내려받아 네트워크 없이 읽어 보세요.',
 			'bible.notInVersion' => '이 구절은 이 번역본에 없어요.',
 			'bible.marks' => '내 구절',
@@ -7736,6 +7742,9 @@ extension on TranslationsKo {
 			'bible.listen.pause' => '일시정지',
 			'bible.listen.creditHint' => 'Trésorsonore 웹사이트 열기',
 			'bible.listen.creditHintBsb' => 'OpenBible.com 사이트 열기',
+			'bible.listen.creditHintStreamed' => '이 녹음의 저작권 보기',
+			'bible.listen.streamedOnly' => '이 성경은 네트워크가 있어야 들을 수 있으며 휴대폰에 저장되지 않습니다.',
+			'bible.listen.readHeard' => ({required Object version}) => '듣고 있는 본문 읽기 · ${version}',
 			'bible.listen.progress' => '장 진행 상황',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} 중 ${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m}분 ${s}초',
@@ -8173,12 +8182,12 @@ extension on TranslationsKo {
 			'biblePlan.scopes.oldTestament' => '구약',
 			'biblePlan.scopes.psalmsProverbs' => '시편과 잠언',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => '구약',
 			'biblePlan.newTestament' => '신약',
 			'biblePlan.order' => '순서',
 			'biblePlan.orders.canonical' => '책 순서대로',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '매일 구약 + 신약',
 			'biblePlan.reminder' => '매일 알림',
 			'biblePlan.reminderAt' => '알림 시간',
@@ -8687,12 +8696,12 @@ extension on TranslationsKo {
 			'finances.categories.health' => '건강',
 			'finances.categories.education' => '교육과 자녀',
 			'finances.categories.family' => '가족과 부양',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => '의류',
 			'finances.categories.leisure' => '외출과 여가',
 			'finances.categories.other' => '기타',
 			'finances.plan.title' => '이번 달 계획',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => '수입을 기록하면 계획이 저절로 채워져요.',
 			'finances.plan.fixed' => '고정',
 			'finances.plan.toGive' => ({required Object amount}) => '드릴 금액: ${amount}',
@@ -9090,6 +9099,7 @@ extension on TranslationsKo {
 			'settings.contact' => '문의하기',
 			'settings.privacy' => '개인정보 처리방침',
 			'settings.terms' => '이용 약관',
+			'settings.bibleApp' => 'YouVersion의 Bible App',
 			'settings.storage' => '저장 공간',
 			'settings.bibleAudio' => '내려받은 오디오 성경',
 			'reading.title' => '나의 독서',
@@ -9200,13 +9210,13 @@ extension on TranslationsKo {
 			'games.seeBoard' => '순위표 보기',
 			'games.rank' => ({required Object n}) => '${n}위',
 			'games.sendLater' => '나가도 괜찮아요. 연결이 돌아오면 자동으로 보내져요.',
+			_ => null,
+		} ?? switch (path) {
 			'games.readIn' => ({required Object place}) => '“${place}”에서 읽기',
 			'games.levelStars' => ({required Object total, required Object stars}) => '별: ${total}개 중 ${stars}개',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}연속!', ), 
 			'games.letters' => 'ABCD',
 			'games.orderHint' => '알맞은 순서대로 항목을 누르세요. 칸을 누르면 비워져요.',
-			_ => null,
-		} ?? switch (path) {
 			'games.matchHint' => '왼쪽 항목을 누른 뒤, 오른쪽에서 짝이 되는 항목을 누르세요.',
 			'games.offlineTitle' => '오프라인으로 하기',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '이 과정의 레슨 ${n}개 내려받기', ), 

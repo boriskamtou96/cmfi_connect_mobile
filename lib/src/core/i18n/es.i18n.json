@@ -5,7 +5,8 @@
     "languageName": "Español",
     "shareInvite": "Descarga la app CMFI Connect",
     "shareOnApp": "{what} en CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "La Bible App de YouVersion es gratuita. CMFI Connect no está afiliada a YouVersion."
   },
   "common": {
     "retry": "Reintentar",
@@ -2051,6 +2052,9 @@
       "pause": "Pausa",
       "creditHint": "Abrir el sitio de Trésorsonore",
       "creditHintBsb": "Abrir el sitio OpenBible.com",
+      "creditHintStreamed": "Ver los derechos de esta grabación",
+      "streamedOnly": "Esta Biblia se escucha con conexión: no se guarda en el teléfono.",
+      "readHeard": "Leer el texto que escuchas · {version}",
       "progress": "Progreso del capítulo",
       "progressValue": "{position} de {duration}",
       "minutes": "{m} min {s} s",
@@ -3863,6 +3867,7 @@
     "contact": "Contáctanos",
     "privacy": "Privacidad",
     "terms": "Condiciones de uso",
+    "bibleApp": "Bible App de YouVersion",
     "storage": "Almacenamiento",
     "bibleAudio": "Biblia en audio descargada"
   },

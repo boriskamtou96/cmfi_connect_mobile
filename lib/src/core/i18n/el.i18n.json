@@ -5,7 +5,8 @@
     "languageName": "Ελληνικά",
     "shareInvite": "Κατέβασε την εφαρμογή CMFI Connect",
     "shareOnApp": "{what} στο CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Η εφαρμογή Bible App της YouVersion είναι δωρεάν. Το CMFI Connect δεν συνδέεται με τη YouVersion."
   },
   "common": {
     "retry": "Δοκίμασε ξανά",
@@ -2052,6 +2053,9 @@
       "pause": "Παύση",
       "creditHint": "Άνοιγμα της ιστοσελίδας Trésorsonore",
       "creditHintBsb": "Άνοιγμα του ιστότοπου OpenBible.com",
+      "creditHintStreamed": "Δες τα δικαιώματα αυτής της ηχογράφησης",
+      "streamedOnly": "Αυτή η Βίβλος ακούγεται με δίκτυο: δεν αποθηκεύεται στο τηλέφωνο.",
+      "readHeard": "Διάβασε το κείμενο που ακούς · {version}",
       "progress": "Πρόοδος του κεφαλαίου",
       "progressValue": "{position} από {duration}",
       "minutes": "{m} λ {s} δ",
@@ -3868,6 +3872,7 @@
     "contact": "Επικοινωνία",
     "privacy": "Απόρρητο",
     "terms": "Όροι χρήσης",
+    "bibleApp": "Bible App της YouVersion",
     "storage": "Αποθηκευτικός χώρος",
     "bibleAudio": "Βίβλος σε ήχο που έχει κατέβει"
   },

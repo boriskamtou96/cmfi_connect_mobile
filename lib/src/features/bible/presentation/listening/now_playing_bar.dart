@@ -174,6 +174,7 @@ class _VoiceBar extends HookConsumerWidget {
                 familyLabel: bookFamilyLabel(t, familyOf(chapter.book)),
                 size: 40,
                 withSeal: false,
+                version: recording.abbreviation,
               ),
             ),
           ),

@@ -5,7 +5,8 @@
     "languageName": "Kiswahili",
     "shareInvite": "Pakua programu ya CMFI Connect",
     "shareOnApp": "{what} kwenye CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Bible App ya YouVersion ni ya bure. CMFI Connect haihusiani na YouVersion."
   },
   "common": {
     "retry": "Jaribu tena",
@@ -2052,6 +2053,9 @@
       "pause": "Sitisha",
       "creditHint": "Fungua tovuti ya Trésorsonore",
       "creditHintBsb": "Fungua tovuti ya OpenBible.com",
+      "creditHintStreamed": "Tazama haki za rekodi hii",
+      "streamedOnly": "Biblia hii husikilizwa kwa mtandao: haihifadhiwi kwenye simu.",
+      "readHeard": "Soma maandishi unayosikia · {version}",
       "progress": "Maendeleo ya sura",
       "progressValue": "{position} kati ya {duration}",
       "minutes": "dak {m} sek {s}",
@@ -3868,6 +3872,7 @@
     "contact": "Wasiliana nasi",
     "privacy": "Faragha",
     "terms": "Masharti ya matumizi",
+    "bibleApp": "Bible App ya YouVersion",
     "storage": "Hifadhi",
     "bibleAudio": "Biblia ya sauti iliyopakuliwa"
   },

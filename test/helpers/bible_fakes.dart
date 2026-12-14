@@ -7,6 +7,7 @@ import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_api.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_audio_files.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_storage.dart';
+import 'package:cmfi_connect/src/features/bible/infrastructure/youversion_audio.dart';
 import 'package:dio/dio.dart';
 
 /// A few books, as the API lists them (French names, as Louis Segond).
@@ -371,3 +372,51 @@ const sampleLexicon = <String, Map<String, dynamic>>{
     ],
   },
 };
+
+/// The streamed recordings: each verse of a chapter lasts 10 s, after 5 s of
+/// title ([verses]: those that are read); [offline] answers as without
+/// network.
+class FakeYouVersionAudio implements YouVersionAudio {
+  FakeYouVersionAudio({this.verses = const [1, 2, 3, 16, 17]});
+
+  final List<int> verses;
+  bool offline = false;
+
+  /// "luther1912:JHN.3", in the order asked.
+  final asked = <String>[];
+
+  /// When verse [index] of [verses] begins.
+  static Duration startOf(int index) => Duration(seconds: 5 + index * 10);
+
+  @override
+  Future<StreamedChapter> chapter(
+    BibleRecording recording,
+    String book,
+    int number,
+  ) async {
+    asked.add('${recording.name}:$book.$number');
+    if (offline) {
+      throw const NetworkException();
+    }
+    return (
+      url: Uri.parse('https://cdn.example/${recording.name}/$book.$number.mp3'),
+      notice: 'The whole notice of ${recording.name}',
+      audio: ChapterAudio(
+        book: book,
+        chapter: number,
+        variant: recording.variants.first,
+        duration: startOf(verses.length),
+        timings: [
+          for (final (index, verse) in verses.indexed)
+            VerseTiming(verse, startOf(index), startOf(index + 1)),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Future<String> noticeOf(BibleRecording recording, String book) async =>
+      offline
+      ? throw const NetworkException()
+      : 'The whole notice of ${recording.name}';
+}

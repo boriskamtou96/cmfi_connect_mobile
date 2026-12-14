@@ -115,6 +115,7 @@ class _Translations$app$ca extends Translations$app$fr {
 	@override String get shareInvite => 'Descarrega l\'app CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} a CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'La Bible App de YouVersion és gratuïta. CMFI Connect no està afiliada a YouVersion.';
 }
 
 // Path: common
@@ -2424,6 +2425,7 @@ class _Translations$settings$ca extends Translations$settings$fr {
 	@override String get contact => 'Contacta amb nosaltres';
 	@override String get privacy => 'Privadesa';
 	@override String get terms => 'Condicions d\'ús';
+	@override String get bibleApp => 'Bible App de YouVersion';
 	@override String get storage => 'Emmagatzematge';
 	@override String get bibleAudio => 'Bíblia en àudio descarregada';
 }
@@ -4131,6 +4133,9 @@ class _Translations$bible$listen$ca extends Translations$bible$listen$fr {
 	@override String get pause => 'Pausa';
 	@override String get creditHint => 'Obre el web de Trésorsonore';
 	@override String get creditHintBsb => 'Obre el lloc OpenBible.com';
+	@override String get creditHintStreamed => 'Veure els drets d\'aquest enregistrament';
+	@override String get streamedOnly => 'Aquesta Bíblia s\'escolta amb connexió: no es desa al telèfon.';
+	@override String readHeard({required Object version}) => 'Llegeix el text que escoltes · ${version}';
 	@override String get progress => 'Progrés del capítol';
 	@override String progressValue({required Object position, required Object duration}) => '${position} de ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -6293,6 +6298,7 @@ extension on TranslationsCa {
 			'app.shareInvite' => 'Descarrega l\'app CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} a CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'La Bible App de YouVersion és gratuïta. CMFI Connect no està afiliada a YouVersion.',
 			'common.retry' => 'Torna-ho a provar',
 			'common.cancel' => 'Cancel·la',
 			'common.save' => 'Desa',
@@ -6798,9 +6804,9 @@ extension on TranslationsCa {
 			'newItem.codeTaken' => 'Aquest codi ja s\'utilitza, en un element estàndard o en un dels teus elements (fins i tot arxivat).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelització',
-			'newItem.editTitle' => 'Edita l\'element',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Edita l\'element',
 			'newItem.save' => 'Desa',
 			'newItem.saved' => ({required Object code}) => '${code} actualitzat.',
 			'newItem.measuresKept' => 'El que mesura no canvia: els dies ja omplerts el mantenen.',
@@ -7312,9 +7318,9 @@ extension on TranslationsCa {
 			'premium.yearTitle' => '«El teu any amb Déu»',
 			'premium.yearText' => 'La història del teu any: la teva fidelitat, el teu temps d\'oració, els teus moments destacats, per guardar i compartir.',
 			'premium.freeForAll' => 'La Bíblia, l\'oració, els retirs, l\'informe i els cants continuen sent gratuïts per a tothom.',
-			'premium.includes' => 'Amb Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Amb Premium',
 			'premium.end.channel' => 'Final de Premium',
 			'premium.end.weekTitle' => 'El teu Premium s\'acaba aviat',
 			'premium.end.weekBody' => ({required Object date}) => 'Queden 7 dies, fins al ${date}. Allarga\'l per conservar el teu any i el teu widget.',
@@ -7826,9 +7832,9 @@ extension on TranslationsCa {
 			'bible.downloadDone' => ({required Object version}) => '${version} és al teu telèfon',
 			'bible.removeDownload' => 'Treu del telèfon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Vols treure ${version} del teu telèfon?',
-			'bible.removeDownloadText' => 'Els capítols que ja has llegit continuaran disponibles sense connexió.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Els capítols que ja has llegit continuaran disponibles sense connexió.',
 			'bible.offline' => 'Aquest capítol encara no és al teu telèfon. Torna a connectar-te o descarrega aquesta Bíblia per llegir-la sense xarxa.',
 			'bible.notInVersion' => 'Aquest passatge no és en aquesta versió.',
 			'bible.marks' => 'Els meus versos',
@@ -7900,6 +7906,9 @@ extension on TranslationsCa {
 			'bible.listen.pause' => 'Pausa',
 			'bible.listen.creditHint' => 'Obre el web de Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Obre el lloc OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Veure els drets d\'aquest enregistrament',
+			'bible.listen.streamedOnly' => 'Aquesta Bíblia s\'escolta amb connexió: no es desa al telèfon.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Llegeix el text que escoltes · ${version}',
 			'bible.listen.progress' => 'Progrés del capítol',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} de ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8337,12 +8346,12 @@ extension on TranslationsCa {
 			'biblePlan.scopes.oldTestament' => 'L\'Antic Testament',
 			'biblePlan.scopes.psalmsProverbs' => 'Salms i Proverbis',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} cap.', other: '${n} cap.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Antic Testament',
 			'biblePlan.newTestament' => 'Nou Testament',
 			'biblePlan.order' => 'Ordre',
 			'biblePlan.orders.canonical' => 'Llibre per llibre',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AT + NT cada dia',
 			'biblePlan.reminder' => 'Recordatori diari',
 			'biblePlan.reminderAt' => 'Hora del recordatori',
@@ -8851,12 +8860,12 @@ extension on TranslationsCa {
 			'finances.categories.health' => 'Salut',
 			'finances.categories.education' => 'Educació i fills',
 			'finances.categories.family' => 'Família i ajuda',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Roba',
 			'finances.categories.leisure' => 'Sortides i lleure',
 			'finances.categories.other' => 'Altres',
 			'finances.plan.title' => 'El meu pla del mes',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Anota els teus ingressos: el pla s\'omple sol.',
 			'finances.plan.fixed' => 'fix',
 			'finances.plan.toGive' => ({required Object amount}) => 'A donar: ${amount}',
@@ -9250,6 +9259,7 @@ extension on TranslationsCa {
 			'settings.contact' => 'Contacta amb nosaltres',
 			'settings.privacy' => 'Privadesa',
 			'settings.terms' => 'Condicions d\'ús',
+			'settings.bibleApp' => 'Bible App de YouVersion',
 			'settings.storage' => 'Emmagatzematge',
 			'settings.bibleAudio' => 'Bíblia en àudio descarregada',
 			'reading.title' => 'La meva lectura',
@@ -9364,13 +9374,13 @@ extension on TranslationsCa {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Estrelles: ${stars} de ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} seguits!', other: '${n} seguits!', ), 
 			'games.letters' => 'ABCD',
+			_ => null,
+		} ?? switch (path) {
 			'games.orderHint' => 'Toca els elements en l\'ordre correcte. Toca una casella per buidar-la.',
 			'games.matchHint' => 'Toca un element de l\'esquerra i després el que li correspon a la dreta.',
 			'games.offlineTitle' => 'Juga sense connexió',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Descarrega la lliçó d\'aquest curs', other: 'Descarrega les ${n} lliçons d\'aquest curs', ), 
 			'games.offlineKept' => 'Curs guardat al teu telèfon',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'Descarregant…',
 			'games.offlineUpdate' => 'Actualitza',
 			'games.offlineRemove' => 'Treu del telèfon',

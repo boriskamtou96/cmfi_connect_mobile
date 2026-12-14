@@ -26,7 +26,8 @@ class BibleAudioDownloads extends _$BibleAudioDownloads {
   /// [cancel] stops it at once, silently. True when the whole book is on
   /// the phone at the end.
   Future<bool> downloadBook(String book, AudioVariant variant) async {
-    if (state.containsKey(book)) {
+    // a streamed recording is never kept (the terms of the platform)
+    if (variant.streamed || state.containsKey(book)) {
       return false;
     }
     final token = CancelToken();
@@ -146,7 +147,7 @@ class BibleAudioDownloads extends _$BibleAudioDownloads {
 Future<Map<String, int>> keptAudioBooks(Ref ref) async {
   final files = ref.watch(bibleAudioFilesProvider);
   final kept = <String, int>{};
-  for (final variant in AudioVariant.values) {
+  for (final variant in AudioVariant.downloadable) {
     (await files.keptBooks(variant)).forEach((book, bytes) {
       kept[book] = (kept[book] ?? 0) + bytes;
     });
@@ -181,7 +182,7 @@ Future<Map<String, AudioVariant>> unfinishedAudioBooks(Ref ref) async {
   final manifest = await ref.watch(bibleRecordingsProvider.future);
   final files = ref.watch(bibleAudioFilesProvider);
   final unfinished = <String, AudioVariant>{};
-  for (final variant in AudioVariant.values) {
+  for (final variant in AudioVariant.downloadable) {
     for (final book in (await files.keptBooks(variant)).keys) {
       if (unfinished.containsKey(book)) continue;
       for (final audio in manifest.chaptersOf(book, variant)) {

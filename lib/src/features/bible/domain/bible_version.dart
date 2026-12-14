@@ -129,6 +129,19 @@ const bibleVersions = [
     megabytes: 9,
     rtl: true,
   ),
+  // the words of the Arabic recording (its open edition, not the one of
+  // `biblicaVersions`)
+  BibleVersion(
+    id: 'ARBNAV',
+    abbreviation: 'NAV',
+    name: 'كتاب الحياة (نسخة مفتوحة)',
+    language: 'ar',
+    megabytes: 10,
+    rtl: true,
+    attribution:
+        'Biblica® Open New Arabic Version 2012, © 1988, 1997, 2012 '
+        'Biblica, Inc., CC BY-SA 4.0',
+  ),
   BibleVersion(
     id: 'cmn_cu1',
     abbreviation: '和合本',
@@ -179,6 +192,17 @@ const bibleVersions = [
     megabytes: 7,
     attribution:
         'Neno: Maandiko Matakatifu, © 2018, 2024 Biblica, Inc., CC BY-SA 4.0',
+  ),
+  // the words of the Swahili recording
+  BibleVersion(
+    id: 'swh_bib',
+    abbreviation: 'NEN',
+    name: 'Toleo Wazi Neno: Bibilia Takatifu',
+    language: 'sw',
+    megabytes: 7,
+    attribution:
+        'Biblica® Toleo Wazi Neno: Bibilia Takatifu™, © 1984, 1989, 2009, '
+        '2015 Biblica, Inc., CC BY-SA 4.0',
   ),
   BibleVersion(
     id: 'swh_ulb',

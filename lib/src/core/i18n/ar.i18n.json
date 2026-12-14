@@ -5,7 +5,8 @@
     "languageName": "العربية",
     "shareInvite": "حمّل تطبيق CMFI Connect",
     "shareOnApp": "{what} على CMFI Connect",
-    "shareStores": "أندرويد: {android}\nآيفون: {ios}"
+    "shareStores": "أندرويد: {android}\nآيفون: {ios}",
+    "bibleAppFree": "تطبيق Bible App من YouVersion مجاني. CMFI Connect غير تابع لـ YouVersion."
   },
   "common": {
     "retry": "إعادة المحاولة",
@@ -2282,6 +2283,9 @@
       "pause": "إيقاف مؤقت",
       "creditHint": "فتح موقع Trésorsonore",
       "creditHintBsb": "فتح موقع OpenBible.com",
+      "creditHintStreamed": "عرض حقوق هذا التسجيل",
+      "streamedOnly": "الاستماع إلى هذا الكتاب المقدس يحتاج إلى شبكة: لا يُحفظ على الهاتف.",
+      "readHeard": "اقرأ النص المسموع · {version}",
       "progress": "التقدّم في الأصحاح",
       "progressValue": "{position} من {duration}",
       "minutes": "{m} د {s} ث",
@@ -4359,6 +4363,7 @@
     "contact": "تواصل معنا",
     "privacy": "الخصوصية",
     "terms": "شروط الاستخدام",
+    "bibleApp": "تطبيق Bible App من YouVersion",
     "storage": "التخزين",
     "bibleAudio": "الكتاب المقدس الصوتي المنزَّل"
   },

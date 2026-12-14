@@ -115,6 +115,7 @@ class _Translations$app$fi extends Translations$app$fr {
 	@override String get shareInvite => 'Lataa CMFI Connect -sovellus';
 	@override String shareOnApp({required Object what}) => '${what} CMFI Connectissa';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'YouVersionin Bible App on ilmainen. CMFI Connect ei ole sidoksissa YouVersioniin.';
 }
 
 // Path: common
@@ -2424,6 +2425,7 @@ class _Translations$settings$fi extends Translations$settings$fr {
 	@override String get contact => 'Ota yhteyttä';
 	@override String get privacy => 'Tietosuoja';
 	@override String get terms => 'Käyttöehdot';
+	@override String get bibleApp => 'YouVersionin Bible App';
 	@override String get storage => 'Tallennustila';
 	@override String get bibleAudio => 'Ladattu äänite-Raamattu';
 }
@@ -4131,6 +4133,9 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get pause => 'Tauko';
 	@override String get creditHint => 'Avaa Trésorsonoren verkkosivusto';
 	@override String get creditHintBsb => 'Avaa OpenBible.com-sivusto';
+	@override String get creditHintStreamed => 'Näytä tämän äänitteen oikeudet';
+	@override String get streamedOnly => 'Tämän Raamatun kuuntelu vaatii verkon: sitä ei voi tallentaa puhelimeen.';
+	@override String readHeard({required Object version}) => 'Lue kuulemasi teksti · ${version}';
 	@override String get progress => 'Luvun edistyminen';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -6293,6 +6298,7 @@ extension on TranslationsFi {
 			'app.shareInvite' => 'Lataa CMFI Connect -sovellus',
 			'app.shareOnApp' => ({required Object what}) => '${what} CMFI Connectissa',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'YouVersionin Bible App on ilmainen. CMFI Connect ei ole sidoksissa YouVersioniin.',
 			'common.retry' => 'Yritä uudelleen',
 			'common.cancel' => 'Peruuta',
 			'common.save' => 'Tallenna',
@@ -6798,9 +6804,9 @@ extension on TranslationsFi {
 			'newItem.codeTaken' => 'Tämä koodi on jo käytössä vakiokohdalla tai jollakin omista kohdistasi (myös arkistoidulla).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evankeliointi',
-			'newItem.editTitle' => 'Muokkaa kohtaa',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Muokkaa kohtaa',
 			'newItem.save' => 'Tallenna',
 			'newItem.saved' => ({required Object code}) => '${code} päivitetty.',
 			'newItem.measuresKept' => 'Mitattava asia ei muutu: jo täytetyt päivät säilyttävät sen.',
@@ -7312,9 +7318,9 @@ extension on TranslationsFi {
 			'premium.yearTitle' => '“Vuotesi Jumalan kanssa”',
 			'premium.yearText' => 'Vuotesi tarina: uskollisuutesi, rukousaikasi ja kohokohtasi, talteen ja jaettavaksi.',
 			'premium.freeForAll' => 'Raamattu, rukous, retriitit, raportti ja virret pysyvät ilmaisina kaikille.',
-			'premium.includes' => 'Premiumin mukana',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premiumin mukana',
 			'premium.end.channel' => 'Premiumin päättyminen',
 			'premium.end.weekTitle' => 'Premiumisi päättyy pian',
 			'premium.end.weekBody' => ({required Object date}) => '7 päivää jäljellä, ${date} asti. Jatka sitä säilyttääksesi vuotesi ja widgetisi.',
@@ -7826,9 +7832,9 @@ extension on TranslationsFi {
 			'bible.downloadDone' => ({required Object version}) => '${version} on puhelimessasi',
 			'bible.removeDownload' => 'Poista puhelimesta',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Poistetaanko ${version} puhelimestasi?',
-			'bible.removeDownloadText' => 'Jo lukemasi luvut pysyvät käytettävissä offline-tilassa.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Jo lukemasi luvut pysyvät käytettävissä offline-tilassa.',
 			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
 			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
 			'bible.marks' => 'Jakeeni',
@@ -7900,6 +7906,9 @@ extension on TranslationsFi {
 			'bible.listen.pause' => 'Tauko',
 			'bible.listen.creditHint' => 'Avaa Trésorsonoren verkkosivusto',
 			'bible.listen.creditHintBsb' => 'Avaa OpenBible.com-sivusto',
+			'bible.listen.creditHintStreamed' => 'Näytä tämän äänitteen oikeudet',
+			'bible.listen.streamedOnly' => 'Tämän Raamatun kuuntelu vaatii verkon: sitä ei voi tallentaa puhelimeen.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Lue kuulemasi teksti · ${version}',
 			'bible.listen.progress' => 'Luvun edistyminen',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8337,12 +8346,12 @@ extension on TranslationsFi {
 			'biblePlan.scopes.oldTestament' => 'Vanha testamentti',
 			'biblePlan.scopes.psalmsProverbs' => 'Psalmit ja Sananlaskut',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Vanha testamentti',
 			'biblePlan.newTestament' => 'Uusi testamentti',
 			'biblePlan.order' => 'Järjestys',
 			'biblePlan.orders.canonical' => 'Kirja kirjalta',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'VT + UT joka päivä',
 			'biblePlan.reminder' => 'Päivittäinen muistutus',
 			'biblePlan.reminderAt' => 'Muistutuksen aika',
@@ -8851,12 +8860,12 @@ extension on TranslationsFi {
 			'finances.categories.health' => 'Terveys',
 			'finances.categories.education' => 'Koulutus ja lapset',
 			'finances.categories.family' => 'Perhe ja tuki',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Vaatteet',
 			'finances.categories.leisure' => 'Vapaa-aika ja harrastukset',
 			'finances.categories.other' => 'Muut',
 			'finances.plan.title' => 'Kuukauden suunnitelmani',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Kirjaa tulosi: suunnitelmasi täyttyy itsestään.',
 			'finances.plan.fixed' => 'kiinteä',
 			'finances.plan.toGive' => ({required Object amount}) => 'Annettavaa: ${amount}',
@@ -9250,6 +9259,7 @@ extension on TranslationsFi {
 			'settings.contact' => 'Ota yhteyttä',
 			'settings.privacy' => 'Tietosuoja',
 			'settings.terms' => 'Käyttöehdot',
+			'settings.bibleApp' => 'YouVersionin Bible App',
 			'settings.storage' => 'Tallennustila',
 			'settings.bibleAudio' => 'Ladattu äänite-Raamattu',
 			'reading.title' => 'Lukemiseni',
@@ -9364,13 +9374,13 @@ extension on TranslationsFi {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Tähdet: ${stars}/${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} peräkkäin!', other: '${n} peräkkäin!', ), 
 			'games.letters' => 'ABCD',
+			_ => null,
+		} ?? switch (path) {
 			'games.orderHint' => 'Napauta kohdat oikeaan järjestykseen. Napauta paikkaa tyhjentääksesi sen.',
 			'games.matchHint' => 'Napauta kohtaa vasemmalta ja sitten siihen sopivaa oikealta.',
 			'games.offlineTitle' => 'Pelaa offline-tilassa',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'Lataa tämän kurssin oppitunti', other: 'Lataa tämän kurssin ${n} oppituntia', ), 
 			'games.offlineKept' => 'Kurssi tallennettu puhelimeesi',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineLoading' => 'Ladataan…',
 			'games.offlineUpdate' => 'Päivitä',
 			'games.offlineRemove' => 'Poista puhelimesta',

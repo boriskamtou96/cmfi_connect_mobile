@@ -68,8 +68,8 @@ class AmbientState {
 }
 
 /// The background music: null while none is chosen. Lower under the voice
-/// (a chapter or a teaching), and paused under the main recording if that
-/// one carries music already.
+/// (a chapter or a teaching), paused under the main recording if that one
+/// carries music already, and always under a streamed one.
 @Riverpod(keepAlive: true)
 class AmbientMusic extends _$AmbientMusic {
   bool _voice = false;
@@ -120,8 +120,10 @@ class AmbientMusic extends _$AmbientMusic {
     final underMain =
         playing &&
         payload is ChapterAudio &&
-        payload.variant == AudioVariant.main &&
-        ref.read(mainHasMusicProvider);
+        // nothing is laid over a recording of the YouVersion Platform
+        (payload.variant.streamed ||
+            payload.variant == AudioVariant.main &&
+                ref.read(mainHasMusicProvider));
     // the position ticks often: only a change of voice touches the music
     final changed = playing != _voice || underMain != _underMain;
     _voice = playing;

@@ -116,6 +116,7 @@ class _Translations$app$zh_Hant extends Translations$app$zh {
 	@override String get shareInvite => '下載 CMFI Connect 應用程式';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect 上的${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}';
+	@override String get bibleAppFree => 'YouVersion 的 Bible App 是免費的。CMFI Connect 與 YouVersion 沒有隸屬關係。';
 }
 
 // Path: common
@@ -2328,6 +2329,7 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get contact => '聯絡我們';
 	@override String get privacy => '隱私權';
 	@override String get terms => '使用條款';
+	@override String get bibleApp => 'YouVersion 的 Bible App';
 	@override String get storage => '儲存空間';
 	@override String get bibleAudio => '已下載的有聲聖經';
 }
@@ -3993,6 +3995,9 @@ class _Translations$bible$listen$zh_Hant extends Translations$bible$listen$zh {
 	@override String get pause => '暫停';
 	@override String get creditHint => '打開 Trésorsonore 網站';
 	@override String get creditHintBsb => '開啟 OpenBible.com 網站';
+	@override String get creditHintStreamed => '查看此錄音的版權資訊';
+	@override String get streamedOnly => '這本聖經需要連線收聽，無法保存在手機上。';
+	@override String readHeard({required Object version}) => '閱讀正在聽的經文 · ${version}';
 	@override String get progress => '本章進度';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
@@ -6127,6 +6132,7 @@ extension on TranslationsZhHant {
 			'app.shareInvite' => '下載 CMFI Connect 應用程式',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect 上的${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}',
+			'app.bibleAppFree' => 'YouVersion 的 Bible App 是免費的。CMFI Connect 與 YouVersion 沒有隸屬關係。',
 			'common.retry' => '再試一次',
 			'common.cancel' => '取消',
 			'common.save' => '儲存',
@@ -6632,9 +6638,9 @@ extension on TranslationsZhHant {
 			'newItem.codeTaken' => '這個代碼已被使用，可能是標準項目或你的其他項目（包括已封存的）。',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '傳福音',
-			'newItem.editTitle' => '編輯項目',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => '編輯項目',
 			'newItem.save' => '儲存',
 			'newItem.saved' => ({required Object code}) => '${code} 已更新。',
 			'newItem.measuresKept' => '衡量的內容不能更改：已填寫的日子會保留原樣。',
@@ -7146,9 +7152,9 @@ extension on TranslationsZhHant {
 			'premium.yearTitle' => '「你與神同在的一年」',
 			'premium.yearText' => '你這一年的故事：你的忠心、禱告時間和亮點，可以留念也可以分享。',
 			'premium.freeForAll' => '聖經、禱告、退修、報告和詩歌，人人都能免費使用。',
-			'premium.includes' => 'Premium 包含',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premium 包含',
 			'premium.end.channel' => 'Premium 到期',
 			'premium.end.weekTitle' => '你的 Premium 即將到期',
 			'premium.end.weekBody' => ({required Object date}) => '剩下 7 天，到 ${date} 為止。請延長，以保留你的年度回顧和小工具。',
@@ -7660,9 +7666,9 @@ extension on TranslationsZhHant {
 			'bible.downloadDone' => ({required Object version}) => '${version} 已在你的手機上',
 			'bible.removeDownload' => '從手機移除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '要從手機移除 ${version} 嗎？',
-			'bible.removeDownloadText' => '你已經讀過的章節仍可離線閱讀。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => '你已經讀過的章節仍可離線閱讀。',
 			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
 			'bible.notInVersion' => '這個譯本中沒有這段經文。',
 			'bible.marks' => '我的經文',
@@ -7734,6 +7740,9 @@ extension on TranslationsZhHant {
 			'bible.listen.pause' => '暫停',
 			'bible.listen.creditHint' => '打開 Trésorsonore 網站',
 			'bible.listen.creditHintBsb' => '開啟 OpenBible.com 網站',
+			'bible.listen.creditHintStreamed' => '查看此錄音的版權資訊',
+			'bible.listen.streamedOnly' => '這本聖經需要連線收聽，無法保存在手機上。',
+			'bible.listen.readHeard' => ({required Object version}) => '閱讀正在聽的經文 · ${version}',
 			'bible.listen.progress' => '本章進度',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',
@@ -8171,12 +8180,12 @@ extension on TranslationsZhHant {
 			'biblePlan.scopes.oldTestament' => '舊約',
 			'biblePlan.scopes.psalmsProverbs' => '詩篇和箴言',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => '舊約',
 			'biblePlan.newTestament' => '新約',
 			'biblePlan.order' => '順序',
 			'biblePlan.orders.canonical' => '按書卷順序',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '每天新舊約並讀',
 			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒時間',
@@ -8685,12 +8694,12 @@ extension on TranslationsZhHant {
 			'finances.categories.health' => '健康',
 			'finances.categories.education' => '教育與孩子',
 			'finances.categories.family' => '家庭與支援',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => '服飾',
 			'finances.categories.leisure' => '外出與休閒',
 			'finances.categories.other' => '其他',
 			'finances.plan.title' => '我的本月計畫',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => '記下你的收入：計畫會自動填好。',
 			'finances.plan.fixed' => '固定',
 			'finances.plan.toGive' => ({required Object amount}) => '應奉獻：${amount}',
@@ -9085,6 +9094,7 @@ extension on TranslationsZhHant {
 			'settings.contact' => '聯絡我們',
 			'settings.privacy' => '隱私權',
 			'settings.terms' => '使用條款',
+			'settings.bibleApp' => 'YouVersion 的 Bible App',
 			'settings.storage' => '儲存空間',
 			'settings.bibleAudio' => '已下載的有聲聖經',
 			'reading.title' => '我的閱讀',
@@ -9198,13 +9208,13 @@ extension on TranslationsZhHant {
 			'games.readIn' => ({required Object place}) => '在「${place}」閱讀',
 			'games.levelStars' => ({required Object total, required Object stars}) => '星星：${total} 顆中有 ${stars} 顆',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '連續答對 ${n} 題！', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.letters' => 'ABCD',
 			'games.orderHint' => '依正確的順序點選項目。點一個位置可以清空它。',
 			'games.matchHint' => '先點左邊的一個項目，再點右邊與它配對的項目。',
 			'games.offlineTitle' => '離線遊玩',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '下載這個課程的 ${n} 堂課', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineKept' => '課程已保存在你的手機上',
 			'games.offlineLoading' => '下載中…',
 			'games.offlineUpdate' => '更新',

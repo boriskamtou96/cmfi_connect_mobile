@@ -5,7 +5,8 @@
     "languageName": "Türkçe",
     "shareInvite": "CMFI Connect uygulamasını indir",
     "shareOnApp": "CMFI Connect'te {what}",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersion'ın Bible App uygulaması ücretsizdir. CMFI Connect, YouVersion'a bağlı değildir."
   },
   "common": {
     "retry": "Tekrar dene",
@@ -2052,6 +2053,9 @@
       "pause": "Duraklat",
       "creditHint": "Trésorsonore sitesini aç",
       "creditHintBsb": "OpenBible.com sitesini aç",
+      "creditHintStreamed": "Bu kaydın haklarını gör",
+      "streamedOnly": "Bu Kutsal Kitap internetle dinlenir: telefonda saklanamaz.",
+      "readHeard": "Duyduğun metni oku · {version}",
       "progress": "Bölüm ilerlemesi",
       "progressValue": "{position} / {duration}",
       "minutes": "{m} dk {s} sn",
@@ -3869,6 +3873,7 @@
     "contact": "Bize ulaş",
     "privacy": "Gizlilik",
     "terms": "Kullanım koşulları",
+    "bibleApp": "YouVersion Bible App",
     "storage": "Depolama",
     "bibleAudio": "İndirilen sesli Kutsal Kitap"
   },

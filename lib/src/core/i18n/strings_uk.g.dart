@@ -115,6 +115,7 @@ class _Translations$app$uk extends Translations$app$fr {
 	@override String get shareInvite => 'Завантаж застосунок CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} у CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Застосунок Bible App від YouVersion безкоштовний. CMFI Connect не пов\'язаний з YouVersion.';
 }
 
 // Path: common
@@ -2618,6 +2619,7 @@ class _Translations$settings$uk extends Translations$settings$fr {
 	@override String get contact => 'Зв\'язатися з нами';
 	@override String get privacy => 'Конфіденційність';
 	@override String get terms => 'Умови користування';
+	@override String get bibleApp => 'Bible App від YouVersion';
 	@override String get storage => 'Сховище';
 	@override String get bibleAudio => 'Завантажена аудіобіблія';
 }
@@ -4409,6 +4411,9 @@ class _Translations$bible$listen$uk extends Translations$bible$listen$fr {
 	@override String get pause => 'Пауза';
 	@override String get creditHint => 'Відкрити сайт Trésorsonore';
 	@override String get creditHintBsb => 'Відкрити сайт OpenBible.com';
+	@override String get creditHintStreamed => 'Переглянути права на цей запис';
+	@override String get streamedOnly => 'Цю Біблію можна слухати лише з мережею: вона не зберігається на телефоні.';
+	@override String readHeard({required Object version}) => 'Читати текст, що звучить · ${version}';
 	@override String get progress => 'Прогрес розділу';
 	@override String progressValue({required Object position, required Object duration}) => '${position} з ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} хв ${s} с';
@@ -6630,6 +6635,7 @@ extension on TranslationsUk {
 			'app.shareInvite' => 'Завантаж застосунок CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} у CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Застосунок Bible App від YouVersion безкоштовний. CMFI Connect не пов\'язаний з YouVersion.',
 			'common.retry' => 'Спробувати ще раз',
 			'common.cancel' => 'Скасувати',
 			'common.save' => 'Зберегти',
@@ -7135,9 +7141,9 @@ extension on TranslationsUk {
 			'newItem.codeTaken' => 'Цей код уже використовується стандартним пунктом або одним із твоїх (навіть архівованим).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Євангелізація',
-			'newItem.editTitle' => 'Редагувати пункт',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Редагувати пункт',
 			'newItem.save' => 'Зберегти',
 			'newItem.saved' => ({required Object code}) => '${code} оновлено.',
 			'newItem.measuresKept' => 'Те, що вимірюється, не змінюється: уже заповнені дні його зберігають.',
@@ -7649,9 +7655,9 @@ extension on TranslationsUk {
 			'premium.yearTitle' => '«Твій рік з Богом»',
 			'premium.yearText' => 'Історія твого року: твоя вірність, твій час молитви, твої найкращі моменти, щоб зберегти й поділитися.',
 			'premium.freeForAll' => 'Біблія, молитва, ретрити, звіт і гімни залишаються безкоштовними для всіх.',
-			'premium.includes' => 'З Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'З Premium',
 			'premium.end.channel' => 'Завершення Premium',
 			'premium.end.weekTitle' => 'Твій Premium скоро завершиться',
 			'premium.end.weekBody' => ({required Object date}) => 'Залишилось 7 днів, до ${date}. Продовж його, щоб зберегти свій рік і віджет.',
@@ -8163,9 +8169,9 @@ extension on TranslationsUk {
 			'bible.downloadDone' => ({required Object version}) => '${version} на твоєму телефоні',
 			'bible.removeDownload' => 'Видалити з телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Видалити ${version} з телефона?',
-			'bible.removeDownloadText' => 'Розділи, які ти вже читав(ла), залишаться доступними офлайн.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Розділи, які ти вже читав(ла), залишаться доступними офлайн.',
 			'bible.offline' => 'Цього розділу ще немає на твоєму телефоні. Підключись до мережі або завантаж цю Біблію, щоб читати без мережі.',
 			'bible.notInVersion' => 'Цього уривка немає в цьому перекладі.',
 			'bible.marks' => 'Мої вірші',
@@ -8237,6 +8243,9 @@ extension on TranslationsUk {
 			'bible.listen.pause' => 'Пауза',
 			'bible.listen.creditHint' => 'Відкрити сайт Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Відкрити сайт OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Переглянути права на цей запис',
+			'bible.listen.streamedOnly' => 'Цю Біблію можна слухати лише з мережею: вона не зберігається на телефоні.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Читати текст, що звучить · ${version}',
 			'bible.listen.progress' => 'Прогрес розділу',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} з ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} хв ${s} с',
@@ -8674,12 +8683,12 @@ extension on TranslationsUk {
 			'biblePlan.scopes.oldTestament' => 'Старий Заповіт',
 			'biblePlan.scopes.psalmsProverbs' => 'Псалми й Приповісті',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} розд.', few: '${n} розд.', many: '${n} розд.', other: '${n} розд.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Старий Заповіт',
 			'biblePlan.newTestament' => 'Новий Заповіт',
 			'biblePlan.order' => 'Порядок',
 			'biblePlan.orders.canonical' => 'Книга за книгою',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'СЗ + НЗ щодня',
 			'biblePlan.reminder' => 'Щоденне нагадування',
 			'biblePlan.reminderAt' => 'Час нагадування',
@@ -9188,12 +9197,12 @@ extension on TranslationsUk {
 			'finances.categories.health' => 'Здоров\'я',
 			'finances.categories.education' => 'Освіта й діти',
 			'finances.categories.family' => 'Сім\'я і підтримка',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Одяг',
 			'finances.categories.leisure' => 'Дозвілля й розваги',
 			'finances.categories.other' => 'Інше',
 			'finances.plan.title' => 'Мій план на місяць',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Запиши свій дохід: план заповниться сам.',
 			'finances.plan.fixed' => 'фіксовано',
 			'finances.plan.toGive' => ({required Object amount}) => 'Віддати: ${amount}',
@@ -9588,6 +9597,7 @@ extension on TranslationsUk {
 			'settings.contact' => 'Зв\'язатися з нами',
 			'settings.privacy' => 'Конфіденційність',
 			'settings.terms' => 'Умови користування',
+			'settings.bibleApp' => 'Bible App від YouVersion',
 			'settings.storage' => 'Сховище',
 			'settings.bibleAudio' => 'Завантажена аудіобіблія',
 			'reading.title' => 'Моє читання',
@@ -9701,13 +9711,13 @@ extension on TranslationsUk {
 			'games.readIn' => ({required Object place}) => 'Читати в «${place}»',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Зірки: ${stars} з ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} поспіль!', few: '${n} поспіль!', many: '${n} поспіль!', other: '${n} поспіль!', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.letters' => 'АБВГ',
 			'games.orderHint' => 'Торкайся пунктів у правильному порядку. Торкнись місця, щоб звільнити його.',
 			'games.matchHint' => 'Торкнись пункту ліворуч, потім відповідного праворуч.',
 			'games.offlineTitle' => 'Грати офлайн',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Завантажити урок цього курсу', few: 'Завантажити ${n} уроки цього курсу', many: 'Завантажити ${n} уроків цього курсу', other: 'Завантажити ${n} уроку цього курсу', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineKept' => 'Курс збережено на твоєму телефоні',
 			'games.offlineLoading' => 'Завантаження…',
 			'games.offlineUpdate' => 'Оновити',

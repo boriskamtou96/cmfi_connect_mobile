@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
+import 'package:cmfi_connect/src/features/bible/domain/bible_version.dart';
 import 'package:cmfi_connect/src/features/bible/domain/reading_plan.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -144,6 +145,78 @@ void main() {
       ]);
       expect(BibleRecording.bsb.variants, [AudioVariant.bsb]);
     });
+
+    test('streamed ones: the words read first, then the language', () {
+      final open = {
+        for (final recording in BibleRecording.values)
+          if (recording.streamed?.licence != AudioLicence.reserved) recording,
+      };
+      final all = BibleRecording.values.toSet();
+      expect(recordingFor('de', among: open), BibleRecording.luther1912);
+      expect(recordingFor('ar', among: open), BibleRecording.ketabElHayat);
+      expect(recordingFor('sw', among: open), BibleRecording.neno);
+      expect(recordingFor('hi', among: open), BibleRecording.irv);
+      expect(recordingFor('es', among: open), isNull);
+      // French and English stay as they are
+      expect(recordingFor('fr', among: all), BibleRecording.lsg1910);
+      expect(recordingFor('en', among: all), BibleRecording.bsb);
+      // Biblica's switched on: for its own words only, when a free one exists
+      expect(
+        recordingFor('de', among: all, version: 'deu_l12'),
+        BibleRecording.luther1912,
+      );
+      expect(
+        recordingFor('de', among: all, version: 'deu_hfa'),
+        BibleRecording.hoffnung,
+      );
+      expect(recordingFor('es', among: all), BibleRecording.nvi);
+    });
+
+    test('a streamed recording is never among the files kept', () {
+      expect(AudioVariant.downloadable, [
+        AudioVariant.main,
+        AudioVariant.voice,
+        AudioVariant.bsb,
+      ]);
+      for (final recording in BibleRecording.values) {
+        expect(
+          recording.asset == null,
+          recording.streamed != null,
+          reason: recording.name,
+        );
+        expect(recording.variants, isNotEmpty, reason: recording.name);
+        if (recording.streamed case final streamed?) {
+          expect(streamed.notice, isNotEmpty);
+          // the version whose words are read is one of the app's
+          expect(streamed.texts, contains(recording.version));
+          expect(
+            bibleVersionOf(recording.version, semeur: true, biblica: true),
+            isNotNull,
+            reason: recording.version,
+          );
+        }
+      }
+    });
+  });
+
+  test('the verse heard is the last one begun', () {
+    const audio = ChapterAudio(
+      book: 'JHN',
+      chapter: 3,
+      variant: AudioVariant.luther1912,
+      duration: Duration(seconds: 30),
+      timings: [
+        VerseTiming(1, Duration(seconds: 4), Duration(seconds: 9)),
+        VerseTiming(2, Duration(seconds: 10), Duration(seconds: 20)),
+      ],
+    );
+    expect(audio.verseAt(Duration.zero), isNull);
+    expect(audio.verseAt(const Duration(seconds: 4)), 1);
+    // the silence between two verses still belongs to the first
+    expect(audio.verseAt(const Duration(milliseconds: 9500)), 1);
+    expect(audio.verseAt(const Duration(seconds: 29)), 2);
+    expect(audio.startOf(2), const Duration(seconds: 10));
+    expect(audio.startOf(16), isNull);
   });
 
   test('families', () {

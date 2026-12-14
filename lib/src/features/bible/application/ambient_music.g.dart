@@ -56,20 +56,20 @@ final class AmbiencesProvider
 String _$ambiencesHash() => r'f06ec2cee845872edd91e106378b3527a78eefcf';
 
 /// The background music: null while none is chosen. Lower under the voice
-/// (a chapter or a teaching), and paused under the main recording if that
-/// one carries music already.
+/// (a chapter or a teaching), paused under the main recording if that one
+/// carries music already, and always under a streamed one.
 
 @ProviderFor(AmbientMusic)
 final ambientMusicProvider = AmbientMusicProvider._();
 
 /// The background music: null while none is chosen. Lower under the voice
-/// (a chapter or a teaching), and paused under the main recording if that
-/// one carries music already.
+/// (a chapter or a teaching), paused under the main recording if that one
+/// carries music already, and always under a streamed one.
 final class AmbientMusicProvider
     extends $NotifierProvider<AmbientMusic, AmbientState?> {
   /// The background music: null while none is chosen. Lower under the voice
-  /// (a chapter or a teaching), and paused under the main recording if that
-  /// one carries music already.
+  /// (a chapter or a teaching), paused under the main recording if that one
+  /// carries music already, and always under a streamed one.
   AmbientMusicProvider._()
     : super(
         from: null,
@@ -97,11 +97,11 @@ final class AmbientMusicProvider
   }
 }
 
-String _$ambientMusicHash() => r'e58092812320aea1b6753b7f481cae469ebf42ea';
+String _$ambientMusicHash() => r'8e81cec1d88fe883d985844c26a6c1f77130825b';
 
 /// The background music: null while none is chosen. Lower under the voice
-/// (a chapter or a teaching), and paused under the main recording if that
-/// one carries music already.
+/// (a chapter or a teaching), paused under the main recording if that one
+/// carries music already, and always under a streamed one.
 
 abstract class _$AmbientMusic extends $Notifier<AmbientState?> {
   AmbientState? build();

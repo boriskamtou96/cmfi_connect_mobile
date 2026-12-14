@@ -115,6 +115,7 @@ class _Translations$app$ru extends Translations$app$fr {
 	@override String get shareInvite => 'Скачай приложение CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} в CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Приложение Bible App от YouVersion бесплатное. CMFI Connect не связано с YouVersion.';
 }
 
 // Path: common
@@ -2618,6 +2619,7 @@ class _Translations$settings$ru extends Translations$settings$fr {
 	@override String get contact => 'Связаться с нами';
 	@override String get privacy => 'Конфиденциальность';
 	@override String get terms => 'Условия использования';
+	@override String get bibleApp => 'Bible App от YouVersion';
 	@override String get storage => 'Хранилище';
 	@override String get bibleAudio => 'Скачанная аудиобиблия';
 }
@@ -4409,6 +4411,9 @@ class _Translations$bible$listen$ru extends Translations$bible$listen$fr {
 	@override String get pause => 'Пауза';
 	@override String get creditHint => 'Открыть сайт Trésorsonore';
 	@override String get creditHintBsb => 'Открыть сайт OpenBible.com';
+	@override String get creditHintStreamed => 'Посмотреть права на эту запись';
+	@override String get streamedOnly => 'Эту Библию можно слушать только с сетью: она не сохраняется на телефоне.';
+	@override String readHeard({required Object version}) => 'Читать звучащий текст · ${version}';
 	@override String get progress => 'Ход главы';
 	@override String progressValue({required Object position, required Object duration}) => '${position} из ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} мин ${s} с';
@@ -6630,6 +6635,7 @@ extension on TranslationsRu {
 			'app.shareInvite' => 'Скачай приложение CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} в CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Приложение Bible App от YouVersion бесплатное. CMFI Connect не связано с YouVersion.',
 			'common.retry' => 'Повторить',
 			'common.cancel' => 'Отмена',
 			'common.save' => 'Сохранить',
@@ -7135,9 +7141,9 @@ extension on TranslationsRu {
 			'newItem.codeTaken' => 'Этот код уже занят стандартным пунктом или одним из твоих (даже в архиве).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Евангелизация',
-			'newItem.editTitle' => 'Изменить пункт',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Изменить пункт',
 			'newItem.save' => 'Сохранить',
 			'newItem.saved' => ({required Object code}) => '${code} изменён.',
 			'newItem.measuresKept' => 'То, что он измеряет, не меняется: уже заполненные дни это сохраняют.',
@@ -7649,9 +7655,9 @@ extension on TranslationsRu {
 			'premium.yearTitle' => '«Твой год с Богом»',
 			'premium.yearText' => 'История твоего года: верность, время молитвы, яркие моменты — чтобы сохранить и поделиться.',
 			'premium.freeForAll' => 'Библия, молитва, уединения, отчёт и гимны остаются бесплатными для всех.',
-			'premium.includes' => 'С Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'С Premium',
 			'premium.end.channel' => 'Окончание Premium',
 			'premium.end.weekTitle' => 'Твой Premium скоро закончится',
 			'premium.end.weekBody' => ({required Object date}) => 'Осталось 7 дней, до ${date}. Продли его, чтобы сохранить свой год и виджет.',
@@ -8163,9 +8169,9 @@ extension on TranslationsRu {
 			'bible.downloadDone' => ({required Object version}) => '${version} теперь на твоём телефоне',
 			'bible.removeDownload' => 'Удалить с телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Удалить ${version} с телефона?',
-			'bible.removeDownloadText' => 'Уже прочитанные главы останутся доступны без сети.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Уже прочитанные главы останутся доступны без сети.',
 			'bible.offline' => 'Этой главы ещё нет на твоём телефоне. Подключись к сети или скачай эту Библию, чтобы читать без сети.',
 			'bible.notInVersion' => 'Этого отрывка нет в этом переводе.',
 			'bible.marks' => 'Мои стихи',
@@ -8237,6 +8243,9 @@ extension on TranslationsRu {
 			'bible.listen.pause' => 'Пауза',
 			'bible.listen.creditHint' => 'Открыть сайт Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Открыть сайт OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Посмотреть права на эту запись',
+			'bible.listen.streamedOnly' => 'Эту Библию можно слушать только с сетью: она не сохраняется на телефоне.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Читать звучащий текст · ${version}',
 			'bible.listen.progress' => 'Ход главы',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} из ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} мин ${s} с',
@@ -8674,12 +8683,12 @@ extension on TranslationsRu {
 			'biblePlan.scopes.oldTestament' => 'Ветхий Завет',
 			'biblePlan.scopes.psalmsProverbs' => 'Псалтирь и Притчи',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} гл.', few: '${n} гл.', many: '${n} гл.', other: '${n} гл.', ), 
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Ветхий Завет',
 			'biblePlan.newTestament' => 'Новый Завет',
 			'biblePlan.order' => 'Порядок',
 			'biblePlan.orders.canonical' => 'Книга за книгой',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'ВЗ + НЗ каждый день',
 			'biblePlan.reminder' => 'Ежедневное напоминание',
 			'biblePlan.reminderAt' => 'Время напоминания',
@@ -9188,12 +9197,12 @@ extension on TranslationsRu {
 			'finances.categories.health' => 'Здоровье',
 			'finances.categories.education' => 'Образование и дети',
 			'finances.categories.family' => 'Семья и помощь',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categories.clothing' => 'Одежда',
 			'finances.categories.leisure' => 'Досуг и отдых',
 			'finances.categories.other' => 'Другое',
 			'finances.plan.title' => 'Мой план на месяц',
-			_ => null,
-		} ?? switch (path) {
 			'finances.plan.noIncome' => 'Запиши свои доходы: план заполнится сам.',
 			'finances.plan.fixed' => 'фикс.',
 			'finances.plan.toGive' => ({required Object amount}) => 'Отдать: ${amount}',
@@ -9588,6 +9597,7 @@ extension on TranslationsRu {
 			'settings.contact' => 'Связаться с нами',
 			'settings.privacy' => 'Конфиденциальность',
 			'settings.terms' => 'Условия использования',
+			'settings.bibleApp' => 'Bible App от YouVersion',
 			'settings.storage' => 'Хранилище',
 			'settings.bibleAudio' => 'Скачанная аудиобиблия',
 			'reading.title' => 'Мои книги',
@@ -9701,13 +9711,13 @@ extension on TranslationsRu {
 			'games.readIn' => ({required Object place}) => 'Читать: «${place}»',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Звёзды: ${stars} из ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} подряд!', few: '${n} подряд!', many: '${n} подряд!', other: '${n} подряд!', ), 
+			_ => null,
+		} ?? switch (path) {
 			'games.letters' => 'АБВГ',
 			'games.orderHint' => 'Нажимай на элементы в правильном порядке. Нажми на место, чтобы очистить его.',
 			'games.matchHint' => 'Нажми на элемент слева, затем на подходящий справа.',
 			'games.offlineTitle' => 'Играть офлайн',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Скачай ${n} урок этого курса', few: 'Скачай ${n} урока этого курса', many: 'Скачай ${n} уроков этого курса', other: 'Скачай ${n} урока этого курса', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineKept' => 'Курс сохранён на телефоне',
 			'games.offlineLoading' => 'Загрузка…',
 			'games.offlineUpdate' => 'Обновить',

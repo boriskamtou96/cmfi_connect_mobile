@@ -5,7 +5,8 @@
     "languageName": "Українська",
     "shareInvite": "Завантаж застосунок CMFI Connect",
     "shareOnApp": "{what} у CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Застосунок Bible App від YouVersion безкоштовний. CMFI Connect не пов'язаний з YouVersion."
   },
   "common": {
     "retry": "Спробувати ще раз",
@@ -2172,6 +2173,9 @@
       "pause": "Пауза",
       "creditHint": "Відкрити сайт Trésorsonore",
       "creditHintBsb": "Відкрити сайт OpenBible.com",
+      "creditHintStreamed": "Переглянути права на цей запис",
+      "streamedOnly": "Цю Біблію можна слухати лише з мережею: вона не зберігається на телефоні.",
+      "readHeard": "Читати текст, що звучить · {version}",
       "progress": "Прогрес розділу",
       "progressValue": "{position} з {duration}",
       "minutes": "{m} хв {s} с",
@@ -2379,6 +2383,37 @@
         },
         "review": "Повторити",
         "learn": "Вивчити напам'ять"
+      }
+    },
+    "find": {
+      "ideas": "Ідеї для пошуку",
+      "tryWith": "Спробуй",
+      "resultsFor": "Результати для «{word}»",
+      "related": "Близькі теми",
+      "images": "Зображення з віршами",
+      "imagesText": "Одне слово — зображення, щоб поділитися",
+      "imagesHint": "Одне слово: мир, любов…",
+      "imagesNone": "Немає зображень для «{word}». Спробуй інше слово.",
+      "shareImage": "Поділитися зображенням",
+      "readVerse": "Читати вірш",
+      "imageOf": "Зображення: {passage}",
+      "themes(map)": {
+        "peace": "мир",
+        "love": "любов",
+        "faith": "віра",
+        "hope": "надія",
+        "forgiveness": "прощення",
+        "fear": "страх",
+        "joy": "радість",
+        "patience": "терпіння",
+        "strength": "сила",
+        "healing": "зцілення",
+        "prayer": "молитва",
+        "grace": "благодать",
+        "wisdom": "мудрість",
+        "gratitude": "вдячність",
+        "marriage": "шлюб",
+        "family": "родина"
       }
     }
   },
@@ -4248,6 +4283,7 @@
     "contact": "Зв'язатися з нами",
     "privacy": "Конфіденційність",
     "terms": "Умови користування",
+    "bibleApp": "Bible App від YouVersion",
     "storage": "Сховище",
     "bibleAudio": "Завантажена аудіобіблія"
   },

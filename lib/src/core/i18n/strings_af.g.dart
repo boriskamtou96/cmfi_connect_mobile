@@ -115,6 +115,7 @@ class _Translations$app$af extends Translations$app$fr {
 	@override String get shareInvite => 'Laai die CMFI Connect-toep af';
 	@override String shareOnApp({required Object what}) => '${what} op CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Die YouVersion Bible App is gratis. CMFI Connect is nie met YouVersion verbind nie.';
 }
 
 // Path: common
@@ -1304,6 +1305,7 @@ class _Translations$bible$af extends Translations$bible$fr {
 	@override String get noteOpen => 'Wys die nota';
 	@override late final _Translations$bible$studyHome$af studyHome = _Translations$bible$studyHome$af._(_root);
 	@override late final _Translations$bible$v2$af v2 = _Translations$bible$v2$af._(_root);
+	@override late final _Translations$bible$find$af find = _Translations$bible$find$af._(_root);
 }
 
 // Path: profilePhoto
@@ -2429,6 +2431,7 @@ class _Translations$settings$af extends Translations$settings$fr {
 	@override String get contact => 'Kontak ons';
 	@override String get privacy => 'Privaatheid';
 	@override String get terms => 'Gebruiksvoorwaardes';
+	@override String get bibleApp => 'YouVersion Bible App';
 	@override String get storage => 'Berging';
 	@override String get bibleAudio => 'Afgelaaide oudio-Bybel';
 }
@@ -4136,6 +4139,9 @@ class _Translations$bible$listen$af extends Translations$bible$listen$fr {
 	@override String get pause => 'Onderbreek';
 	@override String get creditHint => 'Maak die Trésorsonore-webwerf oop';
 	@override String get creditHintBsb => 'Maak die OpenBible.com-webwerf oop';
+	@override String get creditHintStreamed => 'Sien die regte van hierdie opname';
+	@override String get streamedOnly => 'Hierdie Bybel het \'n netwerk nodig: dit kan nie op die foon gehou word nie.';
+	@override String readHeard({required Object version}) => 'Lees die teks wat jy hoor · ${version}';
 	@override String get progress => 'Vordering van die hoofstuk';
 	@override String progressValue({required Object position, required Object duration}) => '${position} van ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4279,6 +4285,44 @@ class _Translations$bible$v2$af extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$af compareSheet = _Translations$bible$v2$compareSheet$af._(_root);
 	@override late final _Translations$bible$v2$tags$af tags = _Translations$bible$v2$tags$af._(_root);
 	@override late final _Translations$bible$v2$aroundPage$af aroundPage = _Translations$bible$v2$aroundPage$af._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$af extends Translations$bible$find$fr {
+	_Translations$bible$find$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Soekidees';
+	@override String get tryWith => 'Probeer';
+	@override String resultsFor({required Object word}) => 'Resultate vir “${word}”';
+	@override String get related => 'Verwante temas';
+	@override String get images => 'Versbeelde';
+	@override String get imagesText => 'Een woord, beelde om te deel';
+	@override String get imagesHint => 'Een woord: vrede, liefde…';
+	@override String imagesNone({required Object word}) => 'Geen beeld vir “${word}” nie. Probeer \'n ander woord.';
+	@override String get shareImage => 'Deel die beeld';
+	@override String get readVerse => 'Lees die vers';
+	@override String imageOf({required Object passage}) => 'Beeld van ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'vrede',
+		'love': 'liefde',
+		'faith': 'geloof',
+		'hope': 'hoop',
+		'forgiveness': 'vergifnis',
+		'fear': 'vrees',
+		'joy': 'vreugde',
+		'patience': 'geduld',
+		'strength': 'krag',
+		'healing': 'genesing',
+		'prayer': 'gebed',
+		'grace': 'genade',
+		'wisdom': 'wysheid',
+		'gratitude': 'dankbaarheid',
+		'marriage': 'huwelik',
+		'family': 'familie',
+	};
 }
 
 // Path: disciples.finances
@@ -6410,6 +6454,7 @@ extension on TranslationsAf {
 			'app.shareInvite' => 'Laai die CMFI Connect-toep af',
 			'app.shareOnApp' => ({required Object what}) => '${what} op CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Die YouVersion Bible App is gratis. CMFI Connect is nie met YouVersion verbind nie.',
 			'common.retry' => 'Probeer weer',
 			'common.cancel' => 'Kanselleer',
 			'common.save' => 'Stoor',
@@ -6915,9 +6960,9 @@ extension on TranslationsAf {
 			'newItem.codeTaken' => 'Hierdie kode word reeds gebruik, deur \'n standaarditem of een van jou items (selfs geargiveer).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelisasie',
-			'newItem.editTitle' => 'Wysig die item',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Wysig die item',
 			'newItem.save' => 'Stoor',
 			'newItem.saved' => ({required Object code}) => '${code} is bygewerk.',
 			'newItem.measuresKept' => 'Wat dit meet, verander nie: die dae wat reeds ingevul is, behou dit.',
@@ -7429,9 +7474,9 @@ extension on TranslationsAf {
 			'premium.yearTitle' => '“Jou jaar met God”',
 			'premium.yearText' => 'Die storie van jou jaar: jou getrouheid, jou gebedstyd, jou hoogtepunte, om te bewaar en te deel.',
 			'premium.freeForAll' => 'Die Bybel, gebed, retraites, die verslag en die liedere bly gratis vir almal.',
-			'premium.includes' => 'Met Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Met Premium',
 			'premium.end.channel' => 'Einde van Premium',
 			'premium.end.weekTitle' => 'Jou Premium eindig binnekort',
 			'premium.end.weekBody' => ({required Object date}) => 'Nog 7 dae, tot ${date}. Verleng dit om jou jaar en jou legstuk te behou.',
@@ -7943,9 +7988,9 @@ extension on TranslationsAf {
 			'bible.downloadDone' => ({required Object version}) => '${version} is op jou foon',
 			'bible.removeDownload' => 'Verwyder van foon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Verwyder ${version} van jou foon?',
-			'bible.removeDownloadText' => 'Die hoofstukke wat jy reeds gelees het, bly sonder internet beskikbaar.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Die hoofstukke wat jy reeds gelees het, bly sonder internet beskikbaar.',
 			'bible.offline' => 'Hierdie hoofstuk is nog nie op jou foon nie. Gaan weer aanlyn, of laai hierdie Bybel af om dit sonder netwerk te lees.',
 			'bible.notInVersion' => 'Hierdie gedeelte is nie in hierdie vertaling nie.',
 			'bible.marks' => 'My verse',
@@ -8017,6 +8062,9 @@ extension on TranslationsAf {
 			'bible.listen.pause' => 'Onderbreek',
 			'bible.listen.creditHint' => 'Maak die Trésorsonore-webwerf oop',
 			'bible.listen.creditHintBsb' => 'Maak die OpenBible.com-webwerf oop',
+			'bible.listen.creditHintStreamed' => 'Sien die regte van hierdie opname',
+			'bible.listen.streamedOnly' => 'Hierdie Bybel het \'n netwerk nodig: dit kan nie op die foon gehou word nie.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Lees die teks wat jy hoor · ${version}',
 			'bible.listen.progress' => 'Vordering van die hoofstuk',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} van ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8201,6 +8249,33 @@ extension on TranslationsAf {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'Sien ${n} verwysing', other: 'Sien al ${n} verwysings', ), 
 			'bible.v2.aroundPage.review' => 'Hersien',
 			'bible.v2.aroundPage.learn' => 'Leer uit jou kop',
+			'bible.find.ideas' => 'Soekidees',
+			'bible.find.tryWith' => 'Probeer',
+			'bible.find.resultsFor' => ({required Object word}) => 'Resultate vir “${word}”',
+			'bible.find.related' => 'Verwante temas',
+			'bible.find.images' => 'Versbeelde',
+			'bible.find.imagesText' => 'Een woord, beelde om te deel',
+			'bible.find.imagesHint' => 'Een woord: vrede, liefde…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Geen beeld vir “${word}” nie. Probeer \'n ander woord.',
+			'bible.find.shareImage' => 'Deel die beeld',
+			'bible.find.readVerse' => 'Lees die vers',
+			'bible.find.imageOf' => ({required Object passage}) => 'Beeld van ${passage}',
+			'bible.find.themes.peace' => 'vrede',
+			'bible.find.themes.love' => 'liefde',
+			'bible.find.themes.faith' => 'geloof',
+			'bible.find.themes.hope' => 'hoop',
+			'bible.find.themes.forgiveness' => 'vergifnis',
+			'bible.find.themes.fear' => 'vrees',
+			'bible.find.themes.joy' => 'vreugde',
+			'bible.find.themes.patience' => 'geduld',
+			'bible.find.themes.strength' => 'krag',
+			'bible.find.themes.healing' => 'genesing',
+			'bible.find.themes.prayer' => 'gebed',
+			'bible.find.themes.grace' => 'genade',
+			'bible.find.themes.wisdom' => 'wysheid',
+			'bible.find.themes.gratitude' => 'dankbaarheid',
+			'bible.find.themes.marriage' => 'huwelik',
+			'bible.find.themes.family' => 'familie',
 			'profilePhoto.title' => 'Profielfoto',
 			'profilePhoto.add' => 'Voeg \'n profielfoto by',
 			'profilePhoto.change' => 'Verander die profielfoto',
@@ -8427,6 +8502,8 @@ extension on TranslationsAf {
 			'documents.admin.category' => 'Kategorie',
 			'documents.admin.noCategory' => 'Geen',
 			'documents.admin.newCategory' => 'Nuwe kategorie',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Kategorienaam',
 			'documents.admin.visibility' => 'Publikasie',
 			'documents.admin.published' => 'Publiseer nou',
@@ -8458,8 +8535,6 @@ extension on TranslationsAf {
 			'biblePlan.newTestament' => 'Nuwe Testament',
 			'biblePlan.order' => 'Volgorde',
 			'biblePlan.orders.canonical' => 'Boek vir boek',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'OT + NT elke dag',
 			'biblePlan.reminder' => 'Daaglikse herinnering',
 			'biblePlan.reminderAt' => 'Herinneringstyd',
@@ -8941,6 +9016,8 @@ extension on TranslationsAf {
 			'finances.report.debtsDown' => 'besig om te daal',
 			'finances.report.debtsSame' => 'geen terugbetaling hierdie maand',
 			'finances.report.noDebt' => 'geen skuld',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Inkomste',
 			'finances.report.tithe' => 'Tiende',
 			'finances.report.saved' => 'Gespaar',
@@ -8972,8 +9049,6 @@ extension on TranslationsAf {
 			'finances.wisdom.titles.4' => '\'n Kussing vir die onverwagte',
 			'finances.wisdom.titles.5' => 'Klein bedrae tel op',
 			'finances.wisdom.titles.6' => 'Gee elke muntstuk \'n taak',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Leef onder jou vermoë',
 			'finances.wisdom.titles.8' => 'Geen nuwe skuld nie',
 			'finances.wisdom.titles.9' => 'Die sneeubal',
@@ -9431,6 +9506,7 @@ extension on TranslationsAf {
 			'settings.contact' => 'Kontak ons',
 			'settings.privacy' => 'Privaatheid',
 			'settings.terms' => 'Gebruiksvoorwaardes',
+			'settings.bibleApp' => 'YouVersion Bible App',
 			'settings.storage' => 'Berging',
 			'settings.bibleAudio' => 'Afgelaaide oudio-Bybel',
 			'reading.title' => 'My lees',
@@ -9454,6 +9530,8 @@ extension on TranslationsAf {
 			'reading.choose' => 'Kies die boek wat gelees is',
 			'reading.change' => 'Verander',
 			'reading.current' => 'Huidige boek',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Reeds gelees tot bladsy ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Jy bereik bladsy ${page} van ${total}',
 			'reading.searchHint' => 'Titel of skrywer',
@@ -9486,8 +9564,6 @@ extension on TranslationsAf {
 			'reading.editTitle' => 'Wysig die boek',
 			'reading.save' => 'Stoor',
 			'reading.saved' => 'Boek bygewerk.',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => 'Speletjies kom binnekort',
 			'games.soonText' => 'Leer die Woord terwyl jy speel: vlakke, punte en \'n ranglys onder lede. Net \'n bietjie meer geduld!',
 			'games.start' => 'Begin',

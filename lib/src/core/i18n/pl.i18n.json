@@ -5,7 +5,8 @@
     "languageName": "Polski",
     "shareInvite": "Pobierz aplikację CMFI Connect",
     "shareOnApp": "{what} w CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Aplikacja Bible App od YouVersion jest bezpłatna. CMFI Connect nie jest powiązana z YouVersion."
   },
   "common": {
     "retry": "Spróbuj ponownie",
@@ -2172,6 +2173,9 @@
       "pause": "Pauza",
       "creditHint": "Otwórz stronę Trésorsonore",
       "creditHintBsb": "Otwórz stronę OpenBible.com",
+      "creditHintStreamed": "Zobacz prawa do tego nagrania",
+      "streamedOnly": "Tej Biblii słucha się z siecią: nie można jej zachować w telefonie.",
+      "readHeard": "Czytaj słyszany tekst · {version}",
       "progress": "Postęp rozdziału",
       "progressValue": "{position} z {duration}",
       "minutes": "{m} min {s} s",
@@ -2379,6 +2383,37 @@
         },
         "review": "Powtórz",
         "learn": "Ucz się na pamięć"
+      }
+    },
+    "find": {
+      "ideas": "Pomysły na wyszukiwanie",
+      "tryWith": "Spróbuj",
+      "resultsFor": "Wyniki dla „{word}”",
+      "related": "Pokrewne tematy",
+      "images": "Obrazy z wersetami",
+      "imagesText": "Jedno słowo, obrazy do udostępnienia",
+      "imagesHint": "Jedno słowo: pokój, miłość…",
+      "imagesNone": "Brak obrazu dla „{word}”. Spróbuj innego słowa.",
+      "shareImage": "Udostępnij obraz",
+      "readVerse": "Czytaj werset",
+      "imageOf": "Obraz: {passage}",
+      "themes(map)": {
+        "peace": "pokój",
+        "love": "miłość",
+        "faith": "wiara",
+        "hope": "nadzieja",
+        "forgiveness": "przebaczenie",
+        "fear": "strach",
+        "joy": "radość",
+        "patience": "cierpliwość",
+        "strength": "siła",
+        "healing": "uzdrowienie",
+        "prayer": "modlitwa",
+        "grace": "łaska",
+        "wisdom": "mądrość",
+        "gratitude": "wdzięczność",
+        "marriage": "małżeństwo",
+        "family": "rodzina"
       }
     }
   },
@@ -4248,6 +4283,7 @@
     "contact": "Skontaktuj się z nami",
     "privacy": "Prywatność",
     "terms": "Warunki korzystania",
+    "bibleApp": "Bible App od YouVersion",
     "storage": "Pamięć",
     "bibleAudio": "Pobrana Biblia audio"
   },

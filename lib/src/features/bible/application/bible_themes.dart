@@ -1,9 +1,8 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../domain/bible.dart';
-import '../domain/bible_version.dart';
-import '../infrastructure/youversion_bible.dart';
 import 'bible_library.dart';
+import 'search_help.dart';
 
 part 'bible_themes.g.dart';
 
@@ -21,21 +20,8 @@ Future<List<BibleThemeVerse>> bibleThemes(
   String version,
   String query,
 ) async {
-  final platform = ref.watch(youVersionBibleProvider);
-  if (!platform.searchable || query.trim().length < 2) {
-    return const [];
-  }
-  final language =
-      (bibleVersionOf(version) ??
-              (version == semeurVersion.id ? semeurVersion : null))
-          ?.language ??
-      'fr';
-  final List<BiblePassage> passages;
-  try {
-    passages = await platform.searchVerses(query.trim(), language);
-  } on Object {
-    return const [];
-  }
+  final found = await ref.watch(themeSearchProvider(version, query).future);
+  final passages = found?.passages ?? const [];
   // each chapter read once, all together
   final chapters = <String, Future<BibleChapter?>>{};
   Future<BibleChapter?> chapterOf(BibleRef place) =>

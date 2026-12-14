@@ -115,6 +115,7 @@ class _Translations$app$ru extends Translations$app$fr {
 	@override String get shareInvite => 'Скачай приложение CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} в CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Приложение Bible App от YouVersion бесплатное. CMFI Connect не связано с YouVersion.';
 }
 
 // Path: common
@@ -1366,6 +1367,7 @@ class _Translations$bible$ru extends Translations$bible$fr {
 	@override String get noteOpen => 'Открыть заметку';
 	@override late final _Translations$bible$studyHome$ru studyHome = _Translations$bible$studyHome$ru._(_root);
 	@override late final _Translations$bible$v2$ru v2 = _Translations$bible$v2$ru._(_root);
+	@override late final _Translations$bible$find$ru find = _Translations$bible$find$ru._(_root);
 }
 
 // Path: profilePhoto
@@ -2623,6 +2625,7 @@ class _Translations$settings$ru extends Translations$settings$fr {
 	@override String get contact => 'Связаться с нами';
 	@override String get privacy => 'Конфиденциальность';
 	@override String get terms => 'Условия использования';
+	@override String get bibleApp => 'Bible App от YouVersion';
 	@override String get storage => 'Хранилище';
 	@override String get bibleAudio => 'Скачанная аудиобиблия';
 }
@@ -4414,6 +4417,9 @@ class _Translations$bible$listen$ru extends Translations$bible$listen$fr {
 	@override String get pause => 'Пауза';
 	@override String get creditHint => 'Открыть сайт Trésorsonore';
 	@override String get creditHintBsb => 'Открыть сайт OpenBible.com';
+	@override String get creditHintStreamed => 'Посмотреть права на эту запись';
+	@override String get streamedOnly => 'Эту Библию можно слушать только с сетью: она не сохраняется на телефоне.';
+	@override String readHeard({required Object version}) => 'Читать звучащий текст · ${version}';
 	@override String get progress => 'Ход главы';
 	@override String progressValue({required Object position, required Object duration}) => '${position} из ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} мин ${s} с';
@@ -4559,6 +4565,44 @@ class _Translations$bible$v2$ru extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ru compareSheet = _Translations$bible$v2$compareSheet$ru._(_root);
 	@override late final _Translations$bible$v2$tags$ru tags = _Translations$bible$v2$tags$ru._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ru aroundPage = _Translations$bible$v2$aroundPage$ru._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ru extends Translations$bible$find$fr {
+	_Translations$bible$find$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Идеи для поиска';
+	@override String get tryWith => 'Попробуй';
+	@override String resultsFor({required Object word}) => 'Результаты для «${word}»';
+	@override String get related => 'Близкие темы';
+	@override String get images => 'Картинки со стихами';
+	@override String get imagesText => 'Одно слово — картинки, чтобы поделиться';
+	@override String get imagesHint => 'Одно слово: мир, любовь…';
+	@override String imagesNone({required Object word}) => 'Нет картинок для «${word}». Попробуй другое слово.';
+	@override String get shareImage => 'Поделиться картинкой';
+	@override String get readVerse => 'Читать стих';
+	@override String imageOf({required Object passage}) => 'Картинка: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'мир',
+		'love': 'любовь',
+		'faith': 'вера',
+		'hope': 'надежда',
+		'forgiveness': 'прощение',
+		'fear': 'страх',
+		'joy': 'радость',
+		'patience': 'терпение',
+		'strength': 'сила',
+		'healing': 'исцеление',
+		'prayer': 'молитва',
+		'grace': 'благодать',
+		'wisdom': 'мудрость',
+		'gratitude': 'благодарность',
+		'marriage': 'брак',
+		'family': 'семья',
+	};
 }
 
 // Path: disciples.finances
@@ -6749,6 +6793,7 @@ extension on TranslationsRu {
 			'app.shareInvite' => 'Скачай приложение CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} в CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Приложение Bible App от YouVersion бесплатное. CMFI Connect не связано с YouVersion.',
 			'common.retry' => 'Повторить',
 			'common.cancel' => 'Отмена',
 			'common.save' => 'Сохранить',
@@ -7254,9 +7299,9 @@ extension on TranslationsRu {
 			'newItem.codeTaken' => 'Этот код уже занят стандартным пунктом или одним из твоих (даже в архиве).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Евангелизация',
-			'newItem.editTitle' => 'Изменить пункт',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Изменить пункт',
 			'newItem.save' => 'Сохранить',
 			'newItem.saved' => ({required Object code}) => '${code} изменён.',
 			'newItem.measuresKept' => 'То, что он измеряет, не меняется: уже заполненные дни это сохраняют.',
@@ -7768,9 +7813,9 @@ extension on TranslationsRu {
 			'premium.yearTitle' => '«Твой год с Богом»',
 			'premium.yearText' => 'История твоего года: верность, время молитвы, яркие моменты — чтобы сохранить и поделиться.',
 			'premium.freeForAll' => 'Библия, молитва, уединения, отчёт и гимны остаются бесплатными для всех.',
-			'premium.includes' => 'С Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'С Premium',
 			'premium.end.channel' => 'Окончание Premium',
 			'premium.end.weekTitle' => 'Твой Premium скоро закончится',
 			'premium.end.weekBody' => ({required Object date}) => 'Осталось 7 дней, до ${date}. Продли его, чтобы сохранить свой год и виджет.',
@@ -8282,9 +8327,9 @@ extension on TranslationsRu {
 			'bible.downloadDone' => ({required Object version}) => '${version} теперь на твоём телефоне',
 			'bible.removeDownload' => 'Удалить с телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Удалить ${version} с телефона?',
-			'bible.removeDownloadText' => 'Уже прочитанные главы останутся доступны без сети.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Уже прочитанные главы останутся доступны без сети.',
 			'bible.offline' => 'Этой главы ещё нет на твоём телефоне. Подключись к сети или скачай эту Библию, чтобы читать без сети.',
 			'bible.notInVersion' => 'Этого отрывка нет в этом переводе.',
 			'bible.marks' => 'Мои стихи',
@@ -8356,6 +8401,9 @@ extension on TranslationsRu {
 			'bible.listen.pause' => 'Пауза',
 			'bible.listen.creditHint' => 'Открыть сайт Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Открыть сайт OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Посмотреть права на эту запись',
+			'bible.listen.streamedOnly' => 'Эту Библию можно слушать только с сетью: она не сохраняется на телефоне.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Читать звучащий текст · ${version}',
 			'bible.listen.progress' => 'Ход главы',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} из ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} мин ${s} с',
@@ -8540,6 +8588,33 @@ extension on TranslationsRu {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Показать ${n} ссылку', few: 'Показать ${n} ссылки', many: 'Показать ${n} ссылок', other: 'Показать ${n} ссылки', ), 
 			'bible.v2.aroundPage.review' => 'Повторить',
 			'bible.v2.aroundPage.learn' => 'Выучить наизусть',
+			'bible.find.ideas' => 'Идеи для поиска',
+			'bible.find.tryWith' => 'Попробуй',
+			'bible.find.resultsFor' => ({required Object word}) => 'Результаты для «${word}»',
+			'bible.find.related' => 'Близкие темы',
+			'bible.find.images' => 'Картинки со стихами',
+			'bible.find.imagesText' => 'Одно слово — картинки, чтобы поделиться',
+			'bible.find.imagesHint' => 'Одно слово: мир, любовь…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Нет картинок для «${word}». Попробуй другое слово.',
+			'bible.find.shareImage' => 'Поделиться картинкой',
+			'bible.find.readVerse' => 'Читать стих',
+			'bible.find.imageOf' => ({required Object passage}) => 'Картинка: ${passage}',
+			'bible.find.themes.peace' => 'мир',
+			'bible.find.themes.love' => 'любовь',
+			'bible.find.themes.faith' => 'вера',
+			'bible.find.themes.hope' => 'надежда',
+			'bible.find.themes.forgiveness' => 'прощение',
+			'bible.find.themes.fear' => 'страх',
+			'bible.find.themes.joy' => 'радость',
+			'bible.find.themes.patience' => 'терпение',
+			'bible.find.themes.strength' => 'сила',
+			'bible.find.themes.healing' => 'исцеление',
+			'bible.find.themes.prayer' => 'молитва',
+			'bible.find.themes.grace' => 'благодать',
+			'bible.find.themes.wisdom' => 'мудрость',
+			'bible.find.themes.gratitude' => 'благодарность',
+			'bible.find.themes.marriage' => 'брак',
+			'bible.find.themes.family' => 'семья',
 			'profilePhoto.title' => 'Фото профиля',
 			'profilePhoto.add' => 'Добавить фото профиля',
 			'profilePhoto.change' => 'Сменить фото профиля',
@@ -8766,6 +8841,8 @@ extension on TranslationsRu {
 			'documents.admin.category' => 'Категория',
 			'documents.admin.noCategory' => 'Нет',
 			'documents.admin.newCategory' => 'Новая категория',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Название категории',
 			'documents.admin.visibility' => 'Публикация',
 			'documents.admin.published' => 'Опубликовать сейчас',
@@ -8797,8 +8874,6 @@ extension on TranslationsRu {
 			'biblePlan.newTestament' => 'Новый Завет',
 			'biblePlan.order' => 'Порядок',
 			'biblePlan.orders.canonical' => 'Книга за книгой',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'ВЗ + НЗ каждый день',
 			'biblePlan.reminder' => 'Ежедневное напоминание',
 			'biblePlan.reminderAt' => 'Время напоминания',
@@ -9280,6 +9355,8 @@ extension on TranslationsRu {
 			'finances.report.debtsDown' => 'уменьшаются',
 			'finances.report.debtsSame' => 'в этом месяце погашений не было',
 			'finances.report.noDebt' => 'нет долгов',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Доходы',
 			'finances.report.tithe' => 'Десятина',
 			'finances.report.saved' => 'Отложено',
@@ -9311,8 +9388,6 @@ extension on TranslationsRu {
 			'finances.wisdom.titles.4' => 'Подушка на непредвиденное',
 			'finances.wisdom.titles.5' => 'Маленькие суммы складываются',
 			'finances.wisdom.titles.6' => 'У каждой монеты своя задача',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Жить скромнее своих возможностей',
 			'finances.wisdom.titles.8' => 'Никаких новых долгов',
 			'finances.wisdom.titles.9' => 'Снежный ком',
@@ -9771,6 +9846,7 @@ extension on TranslationsRu {
 			'settings.contact' => 'Связаться с нами',
 			'settings.privacy' => 'Конфиденциальность',
 			'settings.terms' => 'Условия использования',
+			'settings.bibleApp' => 'Bible App от YouVersion',
 			'settings.storage' => 'Хранилище',
 			'settings.bibleAudio' => 'Скачанная аудиобиблия',
 			'reading.title' => 'Мои книги',
@@ -9793,6 +9869,8 @@ extension on TranslationsRu {
 			'reading.mine' => 'Мои текущие книги',
 			'reading.choose' => 'Выбрать книгу',
 			'reading.change' => 'Изменить',
+			_ => null,
+		} ?? switch (path) {
 			'reading.current' => 'Текущая книга',
 			'reading.readUpTo' => ({required Object page}) => 'Уже прочитано до страницы ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Ты дойдёшь до страницы ${page} из ${total}',
@@ -9825,8 +9903,6 @@ extension on TranslationsRu {
 			'reading.edit' => 'Изменить',
 			'reading.editTitle' => 'Изменить книгу',
 			'reading.save' => 'Сохранить',
-			_ => null,
-		} ?? switch (path) {
 			'reading.saved' => 'Книга изменена.',
 			'games.soonTitle' => 'Игры скоро появятся',
 			'games.soonText' => 'Изучай Слово, играя: уровни, очки и рейтинг среди участников. Ещё немного терпения!',

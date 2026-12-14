@@ -115,6 +115,7 @@ class _Translations$app$hu extends Translations$app$fr {
 	@override String get shareInvite => 'Töltsd le a CMFI Connect alkalmazást';
 	@override String shareOnApp({required Object what}) => '${what} a CMFI Connectben';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'A YouVersion Bible App ingyenes. A CMFI Connect nem áll kapcsolatban a YouVersionnel.';
 }
 
 // Path: common
@@ -1304,6 +1305,7 @@ class _Translations$bible$hu extends Translations$bible$fr {
 	@override String get noteOpen => 'Jegyzet megjelenítése';
 	@override late final _Translations$bible$studyHome$hu studyHome = _Translations$bible$studyHome$hu._(_root);
 	@override late final _Translations$bible$v2$hu v2 = _Translations$bible$v2$hu._(_root);
+	@override late final _Translations$bible$find$hu find = _Translations$bible$find$hu._(_root);
 }
 
 // Path: profilePhoto
@@ -2429,6 +2431,7 @@ class _Translations$settings$hu extends Translations$settings$fr {
 	@override String get contact => 'Kapcsolat';
 	@override String get privacy => 'Adatvédelem';
 	@override String get terms => 'Felhasználási feltételek';
+	@override String get bibleApp => 'YouVersion Bible App';
 	@override String get storage => 'Tárhely';
 	@override String get bibleAudio => 'Letöltött hangoskönyv-Biblia';
 }
@@ -4136,6 +4139,9 @@ class _Translations$bible$listen$hu extends Translations$bible$listen$fr {
 	@override String get pause => 'Szünet';
 	@override String get creditHint => 'A Trésorsonore weboldalának megnyitása';
 	@override String get creditHintBsb => 'Az OpenBible.com webhely megnyitása';
+	@override String get creditHintStreamed => 'A felvétel jogainak megtekintése';
+	@override String get streamedOnly => 'Ez a Biblia hálózattal hallgatható: nem menthető a telefonra.';
+	@override String readHeard({required Object version}) => 'A hallott szöveg olvasása · ${version}';
 	@override String get progress => 'A fejezet előrehaladása';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} p ${s} mp';
@@ -4279,6 +4285,44 @@ class _Translations$bible$v2$hu extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$hu compareSheet = _Translations$bible$v2$compareSheet$hu._(_root);
 	@override late final _Translations$bible$v2$tags$hu tags = _Translations$bible$v2$tags$hu._(_root);
 	@override late final _Translations$bible$v2$aroundPage$hu aroundPage = _Translations$bible$v2$aroundPage$hu._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$hu extends Translations$bible$find$fr {
+	_Translations$bible$find$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Keresési ötletek';
+	@override String get tryWith => 'Próbáld ezzel';
+	@override String resultsFor({required Object word}) => 'Találatok erre: „${word}”';
+	@override String get related => 'Rokon témák';
+	@override String get images => 'Igevers-képek';
+	@override String get imagesText => 'Egy szó, megosztható képek';
+	@override String get imagesHint => 'Egy szó: béke, szeretet…';
+	@override String imagesNone({required Object word}) => 'Nincs kép erre: „${word}”. Próbálj másik szót.';
+	@override String get shareImage => 'Kép megosztása';
+	@override String get readVerse => 'Az igevers olvasása';
+	@override String imageOf({required Object passage}) => 'Kép: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'béke',
+		'love': 'szeretet',
+		'faith': 'hit',
+		'hope': 'remény',
+		'forgiveness': 'megbocsátás',
+		'fear': 'félelem',
+		'joy': 'öröm',
+		'patience': 'türelem',
+		'strength': 'erő',
+		'healing': 'gyógyulás',
+		'prayer': 'ima',
+		'grace': 'kegyelem',
+		'wisdom': 'bölcsesség',
+		'gratitude': 'hála',
+		'marriage': 'házasság',
+		'family': 'család',
+	};
 }
 
 // Path: disciples.finances
@@ -6412,6 +6456,7 @@ extension on TranslationsHu {
 			'app.shareInvite' => 'Töltsd le a CMFI Connect alkalmazást',
 			'app.shareOnApp' => ({required Object what}) => '${what} a CMFI Connectben',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'A YouVersion Bible App ingyenes. A CMFI Connect nem áll kapcsolatban a YouVersionnel.',
 			'common.retry' => 'Újra',
 			'common.cancel' => 'Mégse',
 			'common.save' => 'Mentés',
@@ -6917,9 +6962,9 @@ extension on TranslationsHu {
 			'newItem.codeTaken' => 'Ezt a kódot már használja egy alap elem vagy valamelyik elemed (akár archivált is).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelizáció',
-			'newItem.editTitle' => 'Elem szerkesztése',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Elem szerkesztése',
 			'newItem.save' => 'Mentés',
 			'newItem.saved' => ({required Object code}) => '${code} frissítve.',
 			'newItem.measuresKept' => 'Az, hogy mit mér, nem változik: a már kitöltött napok megtartják.',
@@ -7431,9 +7476,9 @@ extension on TranslationsHu {
 			'premium.yearTitle' => '„Az évem Istennel”',
 			'premium.yearText' => 'Az éved története: a hűséged, az imaidőd, a kiemelkedő pillanataid, megtartásra és megosztásra.',
 			'premium.freeForAll' => 'A Biblia, az ima, a lelkigyakorlatok, a jelentés és az énekek mindenki számára ingyenesek maradnak.',
-			'premium.includes' => 'A Premiummal',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'A Premiummal',
 			'premium.end.channel' => 'A Premium vége',
 			'premium.end.weekTitle' => 'A Premiumod hamarosan lejár',
 			'premium.end.weekBody' => ({required Object date}) => 'Még 7 nap van hátra, eddig: ${date}. Hosszabbítsd meg, hogy megtartsd az évedet és a widgetedet.',
@@ -7945,9 +7990,9 @@ extension on TranslationsHu {
 			'bible.downloadDone' => ({required Object version}) => '${version} a telefonodon van',
 			'bible.removeDownload' => 'Eltávolítás a telefonról',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Eltávolítod a(z) ${version} fordítást a telefonodról?',
-			'bible.removeDownloadText' => 'A már elolvasott fejezetek offline is elérhetők maradnak.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'A már elolvasott fejezetek offline is elérhetők maradnak.',
 			'bible.offline' => 'Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.',
 			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
 			'bible.marks' => 'Verseim',
@@ -8019,6 +8064,9 @@ extension on TranslationsHu {
 			'bible.listen.pause' => 'Szünet',
 			'bible.listen.creditHint' => 'A Trésorsonore weboldalának megnyitása',
 			'bible.listen.creditHintBsb' => 'Az OpenBible.com webhely megnyitása',
+			'bible.listen.creditHintStreamed' => 'A felvétel jogainak megtekintése',
+			'bible.listen.streamedOnly' => 'Ez a Biblia hálózattal hallgatható: nem menthető a telefonra.',
+			'bible.listen.readHeard' => ({required Object version}) => 'A hallott szöveg olvasása · ${version}',
 			'bible.listen.progress' => 'A fejezet előrehaladása',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} p ${s} mp',
@@ -8203,6 +8251,33 @@ extension on TranslationsHu {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} hivatkozás megtekintése', other: 'Mind a(z) ${n} hivatkozás megtekintése', ), 
 			'bible.v2.aroundPage.review' => 'Átismétlés',
 			'bible.v2.aroundPage.learn' => 'Kívülről tanulás',
+			'bible.find.ideas' => 'Keresési ötletek',
+			'bible.find.tryWith' => 'Próbáld ezzel',
+			'bible.find.resultsFor' => ({required Object word}) => 'Találatok erre: „${word}”',
+			'bible.find.related' => 'Rokon témák',
+			'bible.find.images' => 'Igevers-képek',
+			'bible.find.imagesText' => 'Egy szó, megosztható képek',
+			'bible.find.imagesHint' => 'Egy szó: béke, szeretet…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Nincs kép erre: „${word}”. Próbálj másik szót.',
+			'bible.find.shareImage' => 'Kép megosztása',
+			'bible.find.readVerse' => 'Az igevers olvasása',
+			'bible.find.imageOf' => ({required Object passage}) => 'Kép: ${passage}',
+			'bible.find.themes.peace' => 'béke',
+			'bible.find.themes.love' => 'szeretet',
+			'bible.find.themes.faith' => 'hit',
+			'bible.find.themes.hope' => 'remény',
+			'bible.find.themes.forgiveness' => 'megbocsátás',
+			'bible.find.themes.fear' => 'félelem',
+			'bible.find.themes.joy' => 'öröm',
+			'bible.find.themes.patience' => 'türelem',
+			'bible.find.themes.strength' => 'erő',
+			'bible.find.themes.healing' => 'gyógyulás',
+			'bible.find.themes.prayer' => 'ima',
+			'bible.find.themes.grace' => 'kegyelem',
+			'bible.find.themes.wisdom' => 'bölcsesség',
+			'bible.find.themes.gratitude' => 'hála',
+			'bible.find.themes.marriage' => 'házasság',
+			'bible.find.themes.family' => 'család',
 			'profilePhoto.title' => 'Profilkép',
 			'profilePhoto.add' => 'Profilkép hozzáadása',
 			'profilePhoto.change' => 'Profilkép cseréje',
@@ -8429,6 +8504,8 @@ extension on TranslationsHu {
 			'documents.admin.category' => 'Kategória',
 			'documents.admin.noCategory' => 'Nincs',
 			'documents.admin.newCategory' => 'Új kategória',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'A kategória neve',
 			'documents.admin.visibility' => 'Közzététel',
 			'documents.admin.published' => 'Közzététel most',
@@ -8460,8 +8537,6 @@ extension on TranslationsHu {
 			'biblePlan.newTestament' => 'Újszövetség',
 			'biblePlan.order' => 'Sorrend',
 			'biblePlan.orders.canonical' => 'Könyvről könyvre',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Ó- + Újszövetség naponta',
 			'biblePlan.reminder' => 'Napi emlékeztető',
 			'biblePlan.reminderAt' => 'Emlékeztető ideje',
@@ -8943,6 +9018,8 @@ extension on TranslationsHu {
 			'finances.report.debtsDown' => 'csökken',
 			'finances.report.debtsSame' => 'ebben a hónapban nem volt törlesztés',
 			'finances.report.noDebt' => 'nincs adósság',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Jövedelem',
 			'finances.report.tithe' => 'Tized',
 			'finances.report.saved' => 'Megtakarítva',
@@ -8974,8 +9051,6 @@ extension on TranslationsHu {
 			'finances.wisdom.titles.4' => 'Tartalék a váratlanra',
 			'finances.wisdom.titles.5' => 'A kis összegek összeadódnak',
 			'finances.wisdom.titles.6' => 'Minden pénzérmének adj feladatot',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Élj a lehetőségeid alatt',
 			'finances.wisdom.titles.8' => 'Nincs új adósság',
 			'finances.wisdom.titles.9' => 'A hógolyó',
@@ -9435,6 +9510,7 @@ extension on TranslationsHu {
 			'settings.contact' => 'Kapcsolat',
 			'settings.privacy' => 'Adatvédelem',
 			'settings.terms' => 'Felhasználási feltételek',
+			'settings.bibleApp' => 'YouVersion Bible App',
 			'settings.storage' => 'Tárhely',
 			'settings.bibleAudio' => 'Letöltött hangoskönyv-Biblia',
 			'reading.title' => 'Olvasmányaim',
@@ -9456,6 +9532,8 @@ extension on TranslationsHu {
 			'reading.pick' => 'Melyik könyvet olvasod?',
 			'reading.mine' => 'Folyamatban lévő könyveim',
 			'reading.choose' => 'Válaszd ki az olvasott könyvet',
+			_ => null,
+		} ?? switch (path) {
 			'reading.change' => 'Módosítás',
 			'reading.current' => 'Jelenlegi könyv',
 			'reading.readUpTo' => ({required Object page}) => 'Már elolvasva a(z) ${page}. oldalig',
@@ -9488,8 +9566,6 @@ extension on TranslationsHu {
 			'reading.bookOf' => ({required Object title}) => 'Könyv: ${title}',
 			'reading.edit' => 'Szerkesztés',
 			'reading.editTitle' => 'Könyv szerkesztése',
-			_ => null,
-		} ?? switch (path) {
 			'reading.save' => 'Mentés',
 			'reading.saved' => 'Könyv frissítve.',
 			'games.soonTitle' => 'A játékok hamarosan érkeznek',

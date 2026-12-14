@@ -115,6 +115,7 @@ class _Translations$app$cs extends Translations$app$fr {
 	@override String get shareInvite => 'Stáhni si aplikaci CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} v CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Aplikace Bible App od YouVersion je zdarma. CMFI Connect není s YouVersion nijak spojena.';
 }
 
 // Path: common
@@ -1335,6 +1336,7 @@ class _Translations$bible$cs extends Translations$bible$fr {
 	@override String get noteOpen => 'Zobrazit poznámku';
 	@override late final _Translations$bible$studyHome$cs studyHome = _Translations$bible$studyHome$cs._(_root);
 	@override late final _Translations$bible$v2$cs v2 = _Translations$bible$v2$cs._(_root);
+	@override late final _Translations$bible$find$cs find = _Translations$bible$find$cs._(_root);
 }
 
 // Path: profilePhoto
@@ -2526,6 +2528,7 @@ class _Translations$settings$cs extends Translations$settings$fr {
 	@override String get contact => 'Kontaktovat nás';
 	@override String get privacy => 'Ochrana soukromí';
 	@override String get terms => 'Podmínky použití';
+	@override String get bibleApp => 'Bible App od YouVersion';
 	@override String get storage => 'Úložiště';
 	@override String get bibleAudio => 'Stažená audio Bible';
 }
@@ -4275,6 +4278,9 @@ class _Translations$bible$listen$cs extends Translations$bible$listen$fr {
 	@override String get pause => 'Pozastavit';
 	@override String get creditHint => 'Otevřít web Trésorsonore';
 	@override String get creditHintBsb => 'Otevřít web OpenBible.com';
+	@override String get creditHintStreamed => 'Zobrazit práva k této nahrávce';
+	@override String get streamedOnly => 'Tuto Bibli lze poslouchat jen se sítí: do telefonu se neukládá.';
+	@override String readHeard({required Object version}) => 'Číst slyšený text · ${version}';
 	@override String get progress => 'Průběh kapitoly';
 	@override String progressValue({required Object position, required Object duration}) => '${position} z ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4419,6 +4425,44 @@ class _Translations$bible$v2$cs extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$cs compareSheet = _Translations$bible$v2$compareSheet$cs._(_root);
 	@override late final _Translations$bible$v2$tags$cs tags = _Translations$bible$v2$tags$cs._(_root);
 	@override late final _Translations$bible$v2$aroundPage$cs aroundPage = _Translations$bible$v2$aroundPage$cs._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$cs extends Translations$bible$find$fr {
+	_Translations$bible$find$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Nápady na hledání';
+	@override String get tryWith => 'Zkus';
+	@override String resultsFor({required Object word}) => 'Výsledky pro „${word}“';
+	@override String get related => 'Příbuzná témata';
+	@override String get images => 'Obrázky s verši';
+	@override String get imagesText => 'Jedno slovo, obrázky ke sdílení';
+	@override String get imagesHint => 'Jedno slovo: pokoj, láska…';
+	@override String imagesNone({required Object word}) => 'Žádný obrázek pro „${word}“. Zkus jiné slovo.';
+	@override String get shareImage => 'Sdílet obrázek';
+	@override String get readVerse => 'Číst verš';
+	@override String imageOf({required Object passage}) => 'Obrázek: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'pokoj',
+		'love': 'láska',
+		'faith': 'víra',
+		'hope': 'naděje',
+		'forgiveness': 'odpuštění',
+		'fear': 'strach',
+		'joy': 'radost',
+		'patience': 'trpělivost',
+		'strength': 'síla',
+		'healing': 'uzdravení',
+		'prayer': 'modlitba',
+		'grace': 'milost',
+		'wisdom': 'moudrost',
+		'gratitude': 'vděčnost',
+		'marriage': 'manželství',
+		'family': 'rodina',
+	};
 }
 
 // Path: disciples.finances
@@ -6579,6 +6623,7 @@ extension on TranslationsCs {
 			'app.shareInvite' => 'Stáhni si aplikaci CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} v CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Aplikace Bible App od YouVersion je zdarma. CMFI Connect není s YouVersion nijak spojena.',
 			'common.retry' => 'Zkusit znovu',
 			'common.cancel' => 'Zrušit',
 			'common.save' => 'Uložit',
@@ -7084,9 +7129,9 @@ extension on TranslationsCs {
 			'newItem.codeTaken' => 'Tento kód už používá standardní položka nebo jedna z tvých položek (i archivovaná).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelizace',
-			'newItem.editTitle' => 'Upravit položku',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Upravit položku',
 			'newItem.save' => 'Uložit',
 			'newItem.saved' => ({required Object code}) => '${code} je upraveno.',
 			'newItem.measuresKept' => 'Co se měří, se nemění: už vyplněné dny si to zachovají.',
@@ -7598,9 +7643,9 @@ extension on TranslationsCs {
 			'premium.yearTitle' => '„Tvůj rok s Bohem“',
 			'premium.yearText' => 'Příběh tvého roku: tvá věrnost, tvůj čas modlitby, tvé nejlepší okamžiky, které si uchováš a podělíš se o ně.',
 			'premium.freeForAll' => 'Bible, modlitba, chvíle modlitby, hlášení a písně zůstávají zdarma pro všechny.',
-			'premium.includes' => 'S Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'S Premium',
 			'premium.end.channel' => 'Konec Premium',
 			'premium.end.weekTitle' => 'Tvé Premium brzy skončí',
 			'premium.end.weekBody' => ({required Object date}) => 'Zbývá 7 dní, do ${date}. Prodluž ho, abys zachoval svůj rok a widget.',
@@ -8112,9 +8157,9 @@ extension on TranslationsCs {
 			'bible.downloadDone' => ({required Object version}) => '${version} je v tvém telefonu',
 			'bible.removeDownload' => 'Odebrat z telefonu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Odebrat ${version} z telefonu?',
-			'bible.removeDownloadText' => 'Kapitoly, které jsi už četl, zůstanou k dispozici offline.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Kapitoly, které jsi už četl, zůstanou k dispozici offline.',
 			'bible.offline' => 'Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.',
 			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
 			'bible.marks' => 'Mé verše',
@@ -8186,6 +8231,9 @@ extension on TranslationsCs {
 			'bible.listen.pause' => 'Pozastavit',
 			'bible.listen.creditHint' => 'Otevřít web Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Otevřít web OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Zobrazit práva k této nahrávce',
+			'bible.listen.streamedOnly' => 'Tuto Bibli lze poslouchat jen se sítí: do telefonu se neukládá.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Číst slyšený text · ${version}',
 			'bible.listen.progress' => 'Průběh kapitoly',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} z ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8370,6 +8418,33 @@ extension on TranslationsCs {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zobrazit ${n} odkaz', few: 'Zobrazit všechny ${n} odkazy', other: 'Zobrazit všech ${n} odkazů', ), 
 			'bible.v2.aroundPage.review' => 'Opakovat',
 			'bible.v2.aroundPage.learn' => 'Naučit se zpaměti',
+			'bible.find.ideas' => 'Nápady na hledání',
+			'bible.find.tryWith' => 'Zkus',
+			'bible.find.resultsFor' => ({required Object word}) => 'Výsledky pro „${word}“',
+			'bible.find.related' => 'Příbuzná témata',
+			'bible.find.images' => 'Obrázky s verši',
+			'bible.find.imagesText' => 'Jedno slovo, obrázky ke sdílení',
+			'bible.find.imagesHint' => 'Jedno slovo: pokoj, láska…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Žádný obrázek pro „${word}“. Zkus jiné slovo.',
+			'bible.find.shareImage' => 'Sdílet obrázek',
+			'bible.find.readVerse' => 'Číst verš',
+			'bible.find.imageOf' => ({required Object passage}) => 'Obrázek: ${passage}',
+			'bible.find.themes.peace' => 'pokoj',
+			'bible.find.themes.love' => 'láska',
+			'bible.find.themes.faith' => 'víra',
+			'bible.find.themes.hope' => 'naděje',
+			'bible.find.themes.forgiveness' => 'odpuštění',
+			'bible.find.themes.fear' => 'strach',
+			'bible.find.themes.joy' => 'radost',
+			'bible.find.themes.patience' => 'trpělivost',
+			'bible.find.themes.strength' => 'síla',
+			'bible.find.themes.healing' => 'uzdravení',
+			'bible.find.themes.prayer' => 'modlitba',
+			'bible.find.themes.grace' => 'milost',
+			'bible.find.themes.wisdom' => 'moudrost',
+			'bible.find.themes.gratitude' => 'vděčnost',
+			'bible.find.themes.marriage' => 'manželství',
+			'bible.find.themes.family' => 'rodina',
 			'profilePhoto.title' => 'Profilová fotka',
 			'profilePhoto.add' => 'Přidat profilovou fotku',
 			'profilePhoto.change' => 'Změnit profilovou fotku',
@@ -8596,6 +8671,8 @@ extension on TranslationsCs {
 			'documents.admin.category' => 'Kategorie',
 			'documents.admin.noCategory' => 'Žádná',
 			'documents.admin.newCategory' => 'Nová kategorie',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Název kategorie',
 			'documents.admin.visibility' => 'Zveřejnění',
 			'documents.admin.published' => 'Zveřejnit hned',
@@ -8627,8 +8704,6 @@ extension on TranslationsCs {
 			'biblePlan.newTestament' => 'Nový zákon',
 			'biblePlan.order' => 'Pořadí',
 			'biblePlan.orders.canonical' => 'Kniha po knize',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'SZ + NZ každý den',
 			'biblePlan.reminder' => 'Denní připomínka',
 			'biblePlan.reminderAt' => 'Čas připomínky',
@@ -9110,6 +9185,8 @@ extension on TranslationsCs {
 			'finances.report.debtsDown' => 'klesají',
 			'finances.report.debtsSame' => 'tento měsíc žádná splátka',
 			'finances.report.noDebt' => 'bez dluhů',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Příjmy',
 			'finances.report.tithe' => 'Desátek',
 			'finances.report.saved' => 'Ušetřeno',
@@ -9141,8 +9218,6 @@ extension on TranslationsCs {
 			'finances.wisdom.titles.4' => 'Polštář na nečekané',
 			'finances.wisdom.titles.5' => 'Malé částky se sčítají',
 			'finances.wisdom.titles.6' => 'Dej každé minci úkol',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Žít pod svými možnostmi',
 			'finances.wisdom.titles.8' => 'Žádný nový dluh',
 			'finances.wisdom.titles.9' => 'Sněhová koule',
@@ -9600,6 +9675,7 @@ extension on TranslationsCs {
 			'settings.contact' => 'Kontaktovat nás',
 			'settings.privacy' => 'Ochrana soukromí',
 			'settings.terms' => 'Podmínky použití',
+			'settings.bibleApp' => 'Bible App od YouVersion',
 			'settings.storage' => 'Úložiště',
 			'settings.bibleAudio' => 'Stažená audio Bible',
 			'reading.title' => 'Mé čtení',
@@ -9623,6 +9699,8 @@ extension on TranslationsCs {
 			'reading.choose' => 'Vyber čtenou knihu',
 			'reading.change' => 'Změnit',
 			'reading.current' => 'Aktuální kniha',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Už přečteno do strany ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Dostaneš se na stranu ${page} z ${total}',
 			'reading.searchHint' => 'Název nebo autor',
@@ -9655,8 +9733,6 @@ extension on TranslationsCs {
 			'reading.editTitle' => 'Upravit knihu',
 			'reading.save' => 'Uložit',
 			'reading.saved' => 'Kniha upravena.',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => 'Hry už brzy',
 			'games.soonText' => 'Uč se Slovo při hře: úrovně, body a žebříček mezi členy. Ještě chvilku strpení!',
 			'games.start' => 'Začít',

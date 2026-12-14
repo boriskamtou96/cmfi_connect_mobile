@@ -5,7 +5,8 @@
     "languageName": "Русский",
     "shareInvite": "Скачай приложение CMFI Connect",
     "shareOnApp": "{what} в CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Приложение Bible App от YouVersion бесплатное. CMFI Connect не связано с YouVersion."
   },
   "common": {
     "retry": "Повторить",
@@ -2172,6 +2173,9 @@
       "pause": "Пауза",
       "creditHint": "Открыть сайт Trésorsonore",
       "creditHintBsb": "Открыть сайт OpenBible.com",
+      "creditHintStreamed": "Посмотреть права на эту запись",
+      "streamedOnly": "Эту Библию можно слушать только с сетью: она не сохраняется на телефоне.",
+      "readHeard": "Читать звучащий текст · {version}",
       "progress": "Ход главы",
       "progressValue": "{position} из {duration}",
       "minutes": "{m} мин {s} с",
@@ -2379,6 +2383,37 @@
         },
         "review": "Повторить",
         "learn": "Выучить наизусть"
+      }
+    },
+    "find": {
+      "ideas": "Идеи для поиска",
+      "tryWith": "Попробуй",
+      "resultsFor": "Результаты для «{word}»",
+      "related": "Близкие темы",
+      "images": "Картинки со стихами",
+      "imagesText": "Одно слово — картинки, чтобы поделиться",
+      "imagesHint": "Одно слово: мир, любовь…",
+      "imagesNone": "Нет картинок для «{word}». Попробуй другое слово.",
+      "shareImage": "Поделиться картинкой",
+      "readVerse": "Читать стих",
+      "imageOf": "Картинка: {passage}",
+      "themes(map)": {
+        "peace": "мир",
+        "love": "любовь",
+        "faith": "вера",
+        "hope": "надежда",
+        "forgiveness": "прощение",
+        "fear": "страх",
+        "joy": "радость",
+        "patience": "терпение",
+        "strength": "сила",
+        "healing": "исцеление",
+        "prayer": "молитва",
+        "grace": "благодать",
+        "wisdom": "мудрость",
+        "gratitude": "благодарность",
+        "marriage": "брак",
+        "family": "семья"
       }
     }
   },
@@ -4248,6 +4283,7 @@
     "contact": "Связаться с нами",
     "privacy": "Конфиденциальность",
     "terms": "Условия использования",
+    "bibleApp": "Bible App от YouVersion",
     "storage": "Хранилище",
     "bibleAudio": "Скачанная аудиобиблия"
   },

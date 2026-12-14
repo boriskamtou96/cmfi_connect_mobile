@@ -116,6 +116,7 @@ class _Translations$app$pt_BR extends Translations$app$pt {
 	@override String get shareInvite => 'Baixe o aplicativo CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} no CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'O Bible App da YouVersion é gratuito. O CMFI Connect não é afiliado à YouVersion.';
 }
 
 // Path: common
@@ -1305,6 +1306,7 @@ class _Translations$bible$pt_BR extends Translations$bible$pt {
 	@override String get noteOpen => 'Mostrar a nota';
 	@override late final _Translations$bible$studyHome$pt_BR studyHome = _Translations$bible$studyHome$pt_BR._(_root);
 	@override late final _Translations$bible$v2$pt_BR v2 = _Translations$bible$v2$pt_BR._(_root);
+	@override late final _Translations$bible$find$pt_BR find = _Translations$bible$find$pt_BR._(_root);
 }
 
 // Path: profilePhoto
@@ -2430,6 +2432,7 @@ class _Translations$settings$pt_BR extends Translations$settings$pt {
 	@override String get contact => 'Fale conosco';
 	@override String get privacy => 'Privacidade';
 	@override String get terms => 'Termos de uso';
+	@override String get bibleApp => 'Bible App da YouVersion';
 	@override String get storage => 'Armazenamento';
 	@override String get bibleAudio => 'Bíblia em áudio baixada';
 }
@@ -4137,6 +4140,9 @@ class _Translations$bible$listen$pt_BR extends Translations$bible$listen$pt {
 	@override String get pause => 'Pausar';
 	@override String get creditHint => 'Abrir o site Trésorsonore';
 	@override String get creditHintBsb => 'Abrir o site OpenBible.com';
+	@override String get creditHintStreamed => 'Ver os direitos desta gravação';
+	@override String get streamedOnly => 'Esta Bíblia é ouvida com internet: ela não fica salva no celular.';
+	@override String readHeard({required Object version}) => 'Ler o texto que você ouve · ${version}';
 	@override String get progress => 'Progresso do capítulo';
 	@override String progressValue({required Object position, required Object duration}) => '${position} de ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4280,6 +4286,44 @@ class _Translations$bible$v2$pt_BR extends Translations$bible$v2$pt {
 	@override late final _Translations$bible$v2$compareSheet$pt_BR compareSheet = _Translations$bible$v2$compareSheet$pt_BR._(_root);
 	@override late final _Translations$bible$v2$tags$pt_BR tags = _Translations$bible$v2$tags$pt_BR._(_root);
 	@override late final _Translations$bible$v2$aroundPage$pt_BR aroundPage = _Translations$bible$v2$aroundPage$pt_BR._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$pt_BR extends Translations$bible$find$pt {
+	_Translations$bible$find$pt_BR._(TranslationsPtBr root) : this._root = root, super.internal(root);
+
+	final TranslationsPtBr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Ideias de busca';
+	@override String get tryWith => 'Tente com';
+	@override String resultsFor({required Object word}) => 'Resultados para “${word}”';
+	@override String get related => 'Temas próximos';
+	@override String get images => 'Imagens de versículos';
+	@override String get imagesText => 'Uma palavra, imagens para compartilhar';
+	@override String get imagesHint => 'Uma palavra: paz, amor…';
+	@override String imagesNone({required Object word}) => 'Nenhuma imagem para “${word}”. Tente outra palavra.';
+	@override String get shareImage => 'Compartilhar a imagem';
+	@override String get readVerse => 'Ler o versículo';
+	@override String imageOf({required Object passage}) => 'Imagem de ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'paz',
+		'love': 'amor',
+		'faith': 'fé',
+		'hope': 'esperança',
+		'forgiveness': 'perdão',
+		'fear': 'medo',
+		'joy': 'alegria',
+		'patience': 'paciência',
+		'strength': 'força',
+		'healing': 'cura',
+		'prayer': 'oração',
+		'grace': 'graça',
+		'wisdom': 'sabedoria',
+		'gratitude': 'gratidão',
+		'marriage': 'casamento',
+		'family': 'família',
+	};
 }
 
 // Path: disciples.finances
@@ -6414,6 +6458,7 @@ extension on TranslationsPtBr {
 			'app.shareInvite' => 'Baixe o aplicativo CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} no CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'O Bible App da YouVersion é gratuito. O CMFI Connect não é afiliado à YouVersion.',
 			'common.retry' => 'Tentar de novo',
 			'common.cancel' => 'Cancelar',
 			'common.save' => 'Salvar',
@@ -6919,9 +6964,9 @@ extension on TranslationsPtBr {
 			'newItem.codeTaken' => 'Este código já está em uso, por um item padrão ou por um dos seus itens (mesmo arquivado).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelismo',
-			'newItem.editTitle' => 'Editar o item',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Editar o item',
 			'newItem.save' => 'Salvar',
 			'newItem.saved' => ({required Object code}) => '${code} foi atualizado.',
 			'newItem.measuresKept' => 'O que ele mede não muda: os dias já preenchidos o mantêm.',
@@ -7433,9 +7478,9 @@ extension on TranslationsPtBr {
 			'premium.yearTitle' => '“Seu ano com Deus”',
 			'premium.yearText' => 'A história do seu ano: sua fidelidade, seu tempo de oração, seus destaques, para guardar e compartilhar.',
 			'premium.freeForAll' => 'A Bíblia, a oração, os retiros, o relatório e os hinos continuam gratuitos para todos.',
-			'premium.includes' => 'Com o Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Com o Premium',
 			'premium.end.channel' => 'Fim do Premium',
 			'premium.end.weekTitle' => 'Seu Premium termina em breve',
 			'premium.end.weekBody' => ({required Object date}) => 'Faltam 7 dias, até ${date}. Prolongue-o para manter seu ano e seu widget.',
@@ -7947,9 +7992,9 @@ extension on TranslationsPtBr {
 			'bible.downloadDone' => ({required Object version}) => '${version} está no seu telefone',
 			'bible.removeDownload' => 'Remover do telefone',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Remover ${version} do seu telefone?',
-			'bible.removeDownloadText' => 'Os capítulos que você já leu continuam disponíveis offline.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Os capítulos que você já leu continuam disponíveis offline.',
 			'bible.offline' => 'Este capítulo ainda não está no seu telefone. Volte a ficar online ou baixe esta Bíblia para lê-la sem rede.',
 			'bible.notInVersion' => 'Esta passagem não está nesta versão.',
 			'bible.marks' => 'Meus versículos',
@@ -8021,6 +8066,9 @@ extension on TranslationsPtBr {
 			'bible.listen.pause' => 'Pausar',
 			'bible.listen.creditHint' => 'Abrir o site Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Abrir o site OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Ver os direitos desta gravação',
+			'bible.listen.streamedOnly' => 'Esta Bíblia é ouvida com internet: ela não fica salva no celular.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Ler o texto que você ouve · ${version}',
 			'bible.listen.progress' => 'Progresso do capítulo',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} de ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8205,6 +8253,33 @@ extension on TranslationsPtBr {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Ver ${n} referência', other: 'Ver as ${n} referências', ), 
 			'bible.v2.aroundPage.review' => 'Revisar',
 			'bible.v2.aroundPage.learn' => 'Decorar',
+			'bible.find.ideas' => 'Ideias de busca',
+			'bible.find.tryWith' => 'Tente com',
+			'bible.find.resultsFor' => ({required Object word}) => 'Resultados para “${word}”',
+			'bible.find.related' => 'Temas próximos',
+			'bible.find.images' => 'Imagens de versículos',
+			'bible.find.imagesText' => 'Uma palavra, imagens para compartilhar',
+			'bible.find.imagesHint' => 'Uma palavra: paz, amor…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Nenhuma imagem para “${word}”. Tente outra palavra.',
+			'bible.find.shareImage' => 'Compartilhar a imagem',
+			'bible.find.readVerse' => 'Ler o versículo',
+			'bible.find.imageOf' => ({required Object passage}) => 'Imagem de ${passage}',
+			'bible.find.themes.peace' => 'paz',
+			'bible.find.themes.love' => 'amor',
+			'bible.find.themes.faith' => 'fé',
+			'bible.find.themes.hope' => 'esperança',
+			'bible.find.themes.forgiveness' => 'perdão',
+			'bible.find.themes.fear' => 'medo',
+			'bible.find.themes.joy' => 'alegria',
+			'bible.find.themes.patience' => 'paciência',
+			'bible.find.themes.strength' => 'força',
+			'bible.find.themes.healing' => 'cura',
+			'bible.find.themes.prayer' => 'oração',
+			'bible.find.themes.grace' => 'graça',
+			'bible.find.themes.wisdom' => 'sabedoria',
+			'bible.find.themes.gratitude' => 'gratidão',
+			'bible.find.themes.marriage' => 'casamento',
+			'bible.find.themes.family' => 'família',
 			'profilePhoto.title' => 'Foto de perfil',
 			'profilePhoto.add' => 'Adicionar uma foto de perfil',
 			'profilePhoto.change' => 'Trocar a foto de perfil',
@@ -8431,6 +8506,8 @@ extension on TranslationsPtBr {
 			'documents.admin.category' => 'Categoria',
 			'documents.admin.noCategory' => 'Nenhuma',
 			'documents.admin.newCategory' => 'Nova categoria',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Nome da categoria',
 			'documents.admin.visibility' => 'Publicação',
 			'documents.admin.published' => 'Publicar agora',
@@ -8462,8 +8539,6 @@ extension on TranslationsPtBr {
 			'biblePlan.newTestament' => 'Novo Testamento',
 			'biblePlan.order' => 'Ordem',
 			'biblePlan.orders.canonical' => 'Livro por livro',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AT + NT a cada dia',
 			'biblePlan.reminder' => 'Lembrete diário',
 			'biblePlan.reminderAt' => 'Hora do lembrete',
@@ -8945,6 +9020,8 @@ extension on TranslationsPtBr {
 			'finances.report.debtsDown' => 'diminuindo',
 			'finances.report.debtsSame' => 'nenhum pagamento este mês',
 			'finances.report.noDebt' => 'sem dívidas',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Renda',
 			'finances.report.tithe' => 'Dízimo',
 			'finances.report.saved' => 'Poupado',
@@ -8976,8 +9053,6 @@ extension on TranslationsPtBr {
 			'finances.wisdom.titles.4' => 'Uma reserva para imprevistos',
 			'finances.wisdom.titles.5' => 'Pequenos valores se somam',
 			'finances.wisdom.titles.6' => 'Dar uma função a cada moeda',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Viver abaixo das suas possibilidades',
 			'finances.wisdom.titles.8' => 'Nenhuma dívida nova',
 			'finances.wisdom.titles.9' => 'A bola de neve',
@@ -9438,6 +9513,7 @@ extension on TranslationsPtBr {
 			'settings.contact' => 'Fale conosco',
 			'settings.privacy' => 'Privacidade',
 			'settings.terms' => 'Termos de uso',
+			'settings.bibleApp' => 'Bible App da YouVersion',
 			'settings.storage' => 'Armazenamento',
 			'settings.bibleAudio' => 'Bíblia em áudio baixada',
 			'reading.title' => 'Minha leitura',
@@ -9458,6 +9534,8 @@ extension on TranslationsPtBr {
 			'reading.chartMonth' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${month}: ${n} livro', other: '${month}: ${n} livros', ), 
 			'reading.pick' => 'Que livro você está lendo?',
 			'reading.mine' => 'Meus livros em andamento',
+			_ => null,
+		} ?? switch (path) {
 			'reading.choose' => 'Escolha o livro lido',
 			'reading.change' => 'Mudar',
 			'reading.current' => 'Livro atual',
@@ -9490,8 +9568,6 @@ extension on TranslationsPtBr {
 			'reading.booksFinished' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, zero: 'Nenhum livro concluído no período', one: '${n} livro concluído no período', other: '${n} livros concluídos no período', ), 
 			'reading.bookOf' => ({required Object title}) => 'Livro: ${title}',
 			'reading.edit' => 'Editar',
-			_ => null,
-		} ?? switch (path) {
 			'reading.editTitle' => 'Editar o livro',
 			'reading.save' => 'Salvar',
 			'reading.saved' => 'Livro atualizado.',

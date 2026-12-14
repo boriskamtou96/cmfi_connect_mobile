@@ -116,6 +116,7 @@ class _Translations$app$zh_Hant extends Translations$app$zh {
 	@override String get shareInvite => '下載 CMFI Connect 應用程式';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect 上的${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}';
+	@override String get bibleAppFree => 'YouVersion 的 Bible App 是免費的。CMFI Connect 與 YouVersion 沒有隸屬關係。';
 }
 
 // Path: common
@@ -1274,6 +1275,7 @@ class _Translations$bible$zh_Hant extends Translations$bible$zh {
 	@override String get noteOpen => '顯示筆記';
 	@override late final _Translations$bible$studyHome$zh_Hant studyHome = _Translations$bible$studyHome$zh_Hant._(_root);
 	@override late final _Translations$bible$v2$zh_Hant v2 = _Translations$bible$v2$zh_Hant._(_root);
+	@override late final _Translations$bible$find$zh_Hant find = _Translations$bible$find$zh_Hant._(_root);
 }
 
 // Path: profilePhoto
@@ -2333,6 +2335,7 @@ class _Translations$settings$zh_Hant extends Translations$settings$zh {
 	@override String get contact => '聯絡我們';
 	@override String get privacy => '隱私權';
 	@override String get terms => '使用條款';
+	@override String get bibleApp => 'YouVersion 的 Bible App';
 	@override String get storage => '儲存空間';
 	@override String get bibleAudio => '已下載的有聲聖經';
 }
@@ -3998,6 +4001,9 @@ class _Translations$bible$listen$zh_Hant extends Translations$bible$listen$zh {
 	@override String get pause => '暫停';
 	@override String get creditHint => '打開 Trésorsonore 網站';
 	@override String get creditHintBsb => '開啟 OpenBible.com 網站';
+	@override String get creditHintStreamed => '查看此錄音的版權資訊';
+	@override String get streamedOnly => '這本聖經需要連線收聽，無法保存在手機上。';
+	@override String readHeard({required Object version}) => '閱讀正在聽的經文 · ${version}';
 	@override String get progress => '本章進度';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
@@ -4140,6 +4146,44 @@ class _Translations$bible$v2$zh_Hant extends Translations$bible$v2$zh {
 	@override late final _Translations$bible$v2$compareSheet$zh_Hant compareSheet = _Translations$bible$v2$compareSheet$zh_Hant._(_root);
 	@override late final _Translations$bible$v2$tags$zh_Hant tags = _Translations$bible$v2$tags$zh_Hant._(_root);
 	@override late final _Translations$bible$v2$aroundPage$zh_Hant aroundPage = _Translations$bible$v2$aroundPage$zh_Hant._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$zh_Hant extends Translations$bible$find$zh {
+	_Translations$bible$find$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => '搜尋靈感';
+	@override String get tryWith => '試試';
+	@override String resultsFor({required Object word}) => '「${word}」的結果';
+	@override String get related => '相近主題';
+	@override String get images => '經文圖片';
+	@override String get imagesText => '一個詞，可分享的圖片';
+	@override String get imagesHint => '一個詞：平安、愛…';
+	@override String imagesNone({required Object word}) => '沒有「${word}」的圖片，換個詞試試。';
+	@override String get shareImage => '分享圖片';
+	@override String get readVerse => '閱讀經文';
+	@override String imageOf({required Object passage}) => '${passage}的圖片';
+	@override Map<String, String> get themes => {
+		'peace': '平安',
+		'love': '愛',
+		'faith': '信心',
+		'hope': '盼望',
+		'forgiveness': '饒恕',
+		'fear': '懼怕',
+		'joy': '喜樂',
+		'patience': '忍耐',
+		'strength': '力量',
+		'healing': '醫治',
+		'prayer': '禱告',
+		'grace': '恩典',
+		'wisdom': '智慧',
+		'gratitude': '感恩',
+		'marriage': '婚姻',
+		'family': '家庭',
+	};
 }
 
 // Path: disciples.finances
@@ -6243,6 +6287,7 @@ extension on TranslationsZhHant {
 			'app.shareInvite' => '下載 CMFI Connect 應用程式',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect 上的${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}',
+			'app.bibleAppFree' => 'YouVersion 的 Bible App 是免費的。CMFI Connect 與 YouVersion 沒有隸屬關係。',
 			'common.retry' => '再試一次',
 			'common.cancel' => '取消',
 			'common.save' => '儲存',
@@ -6748,9 +6793,9 @@ extension on TranslationsZhHant {
 			'newItem.codeTaken' => '這個代碼已被使用，可能是標準項目或你的其他項目（包括已封存的）。',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '傳福音',
-			'newItem.editTitle' => '編輯項目',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => '編輯項目',
 			'newItem.save' => '儲存',
 			'newItem.saved' => ({required Object code}) => '${code} 已更新。',
 			'newItem.measuresKept' => '衡量的內容不能更改：已填寫的日子會保留原樣。',
@@ -7262,9 +7307,9 @@ extension on TranslationsZhHant {
 			'premium.yearTitle' => '「你與神同在的一年」',
 			'premium.yearText' => '你這一年的故事：你的忠心、禱告時間和亮點，可以留念也可以分享。',
 			'premium.freeForAll' => '聖經、禱告、退修、報告和詩歌，人人都能免費使用。',
-			'premium.includes' => 'Premium 包含',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premium 包含',
 			'premium.end.channel' => 'Premium 到期',
 			'premium.end.weekTitle' => '你的 Premium 即將到期',
 			'premium.end.weekBody' => ({required Object date}) => '剩下 7 天，到 ${date} 為止。請延長，以保留你的年度回顧和小工具。',
@@ -7776,9 +7821,9 @@ extension on TranslationsZhHant {
 			'bible.downloadDone' => ({required Object version}) => '${version} 已在你的手機上',
 			'bible.removeDownload' => '從手機移除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '要從手機移除 ${version} 嗎？',
-			'bible.removeDownloadText' => '你已經讀過的章節仍可離線閱讀。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => '你已經讀過的章節仍可離線閱讀。',
 			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
 			'bible.notInVersion' => '這個譯本中沒有這段經文。',
 			'bible.marks' => '我的經文',
@@ -7850,6 +7895,9 @@ extension on TranslationsZhHant {
 			'bible.listen.pause' => '暫停',
 			'bible.listen.creditHint' => '打開 Trésorsonore 網站',
 			'bible.listen.creditHintBsb' => '開啟 OpenBible.com 網站',
+			'bible.listen.creditHintStreamed' => '查看此錄音的版權資訊',
+			'bible.listen.streamedOnly' => '這本聖經需要連線收聽，無法保存在手機上。',
+			'bible.listen.readHeard' => ({required Object version}) => '閱讀正在聽的經文 · ${version}',
 			'bible.listen.progress' => '本章進度',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',
@@ -8034,6 +8082,33 @@ extension on TranslationsZhHant {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看全部 ${n} 處串珠', ), 
 			'bible.v2.aroundPage.review' => '複習',
 			'bible.v2.aroundPage.learn' => '背下來',
+			'bible.find.ideas' => '搜尋靈感',
+			'bible.find.tryWith' => '試試',
+			'bible.find.resultsFor' => ({required Object word}) => '「${word}」的結果',
+			'bible.find.related' => '相近主題',
+			'bible.find.images' => '經文圖片',
+			'bible.find.imagesText' => '一個詞，可分享的圖片',
+			'bible.find.imagesHint' => '一個詞：平安、愛…',
+			'bible.find.imagesNone' => ({required Object word}) => '沒有「${word}」的圖片，換個詞試試。',
+			'bible.find.shareImage' => '分享圖片',
+			'bible.find.readVerse' => '閱讀經文',
+			'bible.find.imageOf' => ({required Object passage}) => '${passage}的圖片',
+			'bible.find.themes.peace' => '平安',
+			'bible.find.themes.love' => '愛',
+			'bible.find.themes.faith' => '信心',
+			'bible.find.themes.hope' => '盼望',
+			'bible.find.themes.forgiveness' => '饒恕',
+			'bible.find.themes.fear' => '懼怕',
+			'bible.find.themes.joy' => '喜樂',
+			'bible.find.themes.patience' => '忍耐',
+			'bible.find.themes.strength' => '力量',
+			'bible.find.themes.healing' => '醫治',
+			'bible.find.themes.prayer' => '禱告',
+			'bible.find.themes.grace' => '恩典',
+			'bible.find.themes.wisdom' => '智慧',
+			'bible.find.themes.gratitude' => '感恩',
+			'bible.find.themes.marriage' => '婚姻',
+			'bible.find.themes.family' => '家庭',
 			'profilePhoto.title' => '大頭照',
 			'profilePhoto.add' => '新增大頭照',
 			'profilePhoto.change' => '更換大頭照',
@@ -8260,6 +8335,8 @@ extension on TranslationsZhHant {
 			'documents.admin.category' => '類別',
 			'documents.admin.noCategory' => '無',
 			'documents.admin.newCategory' => '新類別',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => '類別名稱',
 			'documents.admin.visibility' => '發佈',
 			'documents.admin.published' => '立即發佈',
@@ -8291,8 +8368,6 @@ extension on TranslationsZhHant {
 			'biblePlan.newTestament' => '新約',
 			'biblePlan.order' => '順序',
 			'biblePlan.orders.canonical' => '按書卷順序',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '每天新舊約並讀',
 			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒時間',
@@ -8774,6 +8849,8 @@ extension on TranslationsZhHant {
 			'finances.report.debtsDown' => '正在減少',
 			'finances.report.debtsSame' => '本月沒有還款',
 			'finances.report.noDebt' => '沒有債務',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => '收入',
 			'finances.report.tithe' => '十一奉獻',
 			'finances.report.saved' => '已存下',
@@ -8805,8 +8882,6 @@ extension on TranslationsZhHant {
 			'finances.wisdom.titles.4' => '應急的緩衝',
 			'finances.wisdom.titles.5' => '積少成多',
 			'finances.wisdom.titles.6' => '讓每一塊錢都有任務',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => '量入為出',
 			'finances.wisdom.titles.8' => '不再借新債',
 			'finances.wisdom.titles.9' => '雪球法',
@@ -9265,6 +9340,7 @@ extension on TranslationsZhHant {
 			'settings.contact' => '聯絡我們',
 			'settings.privacy' => '隱私權',
 			'settings.terms' => '使用條款',
+			'settings.bibleApp' => 'YouVersion 的 Bible App',
 			'settings.storage' => '儲存空間',
 			'settings.bibleAudio' => '已下載的有聲聖經',
 			'reading.title' => '我的閱讀',
@@ -9287,6 +9363,8 @@ extension on TranslationsZhHant {
 			'reading.mine' => '我閱讀中的書',
 			'reading.choose' => '選擇所讀的書',
 			'reading.change' => '更換',
+			_ => null,
+		} ?? switch (path) {
 			'reading.current' => '目前的書',
 			'reading.readUpTo' => ({required Object page}) => '已讀到第 ${page} 頁',
 			'reading.willReach' => ({required Object page, required Object total}) => '你會讀到第 ${page} 頁，共 ${total} 頁',
@@ -9319,8 +9397,6 @@ extension on TranslationsZhHant {
 			'reading.edit' => '編輯',
 			'reading.editTitle' => '編輯這本書',
 			'reading.save' => '儲存',
-			_ => null,
-		} ?? switch (path) {
 			'reading.saved' => '書籍資料已更新。',
 			'games.soonTitle' => '遊戲即將推出',
 			'games.soonText' => '邊玩邊學神的話語：關卡、積分，還有成員之間的排行榜。再耐心等一下！',

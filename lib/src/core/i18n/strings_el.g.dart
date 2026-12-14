@@ -115,6 +115,7 @@ class _Translations$app$el extends Translations$app$fr {
 	@override String get shareInvite => 'Κατέβασε την εφαρμογή CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} στο CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Η εφαρμογή Bible App της YouVersion είναι δωρεάν. Το CMFI Connect δεν συνδέεται με τη YouVersion.';
 }
 
 // Path: common
@@ -1304,6 +1305,7 @@ class _Translations$bible$el extends Translations$bible$fr {
 	@override String get noteOpen => 'Εμφάνιση της σημείωσης';
 	@override late final _Translations$bible$studyHome$el studyHome = _Translations$bible$studyHome$el._(_root);
 	@override late final _Translations$bible$v2$el v2 = _Translations$bible$v2$el._(_root);
+	@override late final _Translations$bible$find$el find = _Translations$bible$find$el._(_root);
 }
 
 // Path: profilePhoto
@@ -2429,6 +2431,7 @@ class _Translations$settings$el extends Translations$settings$fr {
 	@override String get contact => 'Επικοινωνία';
 	@override String get privacy => 'Απόρρητο';
 	@override String get terms => 'Όροι χρήσης';
+	@override String get bibleApp => 'Bible App της YouVersion';
 	@override String get storage => 'Αποθηκευτικός χώρος';
 	@override String get bibleAudio => 'Βίβλος σε ήχο που έχει κατέβει';
 }
@@ -4136,6 +4139,9 @@ class _Translations$bible$listen$el extends Translations$bible$listen$fr {
 	@override String get pause => 'Παύση';
 	@override String get creditHint => 'Άνοιγμα της ιστοσελίδας Trésorsonore';
 	@override String get creditHintBsb => 'Άνοιγμα του ιστότοπου OpenBible.com';
+	@override String get creditHintStreamed => 'Δες τα δικαιώματα αυτής της ηχογράφησης';
+	@override String get streamedOnly => 'Αυτή η Βίβλος ακούγεται με δίκτυο: δεν αποθηκεύεται στο τηλέφωνο.';
+	@override String readHeard({required Object version}) => 'Διάβασε το κείμενο που ακούς · ${version}';
 	@override String get progress => 'Πρόοδος του κεφαλαίου';
 	@override String progressValue({required Object position, required Object duration}) => '${position} από ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} λ ${s} δ';
@@ -4279,6 +4285,44 @@ class _Translations$bible$v2$el extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$el compareSheet = _Translations$bible$v2$compareSheet$el._(_root);
 	@override late final _Translations$bible$v2$tags$el tags = _Translations$bible$v2$tags$el._(_root);
 	@override late final _Translations$bible$v2$aroundPage$el aroundPage = _Translations$bible$v2$aroundPage$el._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$el extends Translations$bible$find$fr {
+	_Translations$bible$find$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Ιδέες αναζήτησης';
+	@override String get tryWith => 'Δοκίμασε';
+	@override String resultsFor({required Object word}) => 'Αποτελέσματα για «${word}»';
+	@override String get related => 'Συναφή θέματα';
+	@override String get images => 'Εικόνες εδαφίων';
+	@override String get imagesText => 'Μία λέξη, εικόνες για κοινοποίηση';
+	@override String get imagesHint => 'Μία λέξη: ειρήνη, αγάπη…';
+	@override String imagesNone({required Object word}) => 'Καμία εικόνα για «${word}». Δοκίμασε άλλη λέξη.';
+	@override String get shareImage => 'Κοινοποίηση εικόνας';
+	@override String get readVerse => 'Διάβασε το εδάφιο';
+	@override String imageOf({required Object passage}) => 'Εικόνα: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'ειρήνη',
+		'love': 'αγάπη',
+		'faith': 'πίστη',
+		'hope': 'ελπίδα',
+		'forgiveness': 'συγχώρεση',
+		'fear': 'φόβος',
+		'joy': 'χαρά',
+		'patience': 'υπομονή',
+		'strength': 'δύναμη',
+		'healing': 'θεραπεία',
+		'prayer': 'προσευχή',
+		'grace': 'χάρη',
+		'wisdom': 'σοφία',
+		'gratitude': 'ευγνωμοσύνη',
+		'marriage': 'γάμος',
+		'family': 'οικογένεια',
+	};
 }
 
 // Path: disciples.finances
@@ -6410,6 +6454,7 @@ extension on TranslationsEl {
 			'app.shareInvite' => 'Κατέβασε την εφαρμογή CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} στο CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Η εφαρμογή Bible App της YouVersion είναι δωρεάν. Το CMFI Connect δεν συνδέεται με τη YouVersion.',
 			'common.retry' => 'Δοκίμασε ξανά',
 			'common.cancel' => 'Ακύρωση',
 			'common.save' => 'Αποθήκευση',
@@ -6915,9 +6960,9 @@ extension on TranslationsEl {
 			'newItem.codeTaken' => 'Αυτός ο κωδικός χρησιμοποιείται ήδη, από ένα βασικό στοιχείο ή από ένα δικό σου (ακόμη και αρχειοθετημένο).',
 			'newItem.codeHint' => 'ΕΥΑΓ',
 			'newItem.labelHint' => 'Ευαγγελισμός',
-			'newItem.editTitle' => 'Επεξεργασία στοιχείου',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Επεξεργασία στοιχείου',
 			'newItem.save' => 'Αποθήκευση',
 			'newItem.saved' => ({required Object code}) => 'Το ${code} ενημερώθηκε.',
 			'newItem.measuresKept' => 'Αυτό που μετράει δεν αλλάζει: οι ημέρες που έχουν ήδη συμπληρωθεί το κρατούν.',
@@ -7429,9 +7474,9 @@ extension on TranslationsEl {
 			'premium.yearTitle' => '«Η χρονιά σου με τον Θεό»',
 			'premium.yearText' => 'Η ιστορία της χρονιάς σου: η πιστότητά σου, ο χρόνος προσευχής σου, οι κορυφαίες στιγμές σου, για να τα κρατήσεις και να τα μοιραστείς.',
 			'premium.freeForAll' => 'Η Βίβλος, η προσευχή, οι αναχωρήσεις, η αναφορά και οι ύμνοι μένουν δωρεάν για όλους.',
-			'premium.includes' => 'Με το Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Με το Premium',
 			'premium.end.channel' => 'Λήξη του Premium',
 			'premium.end.weekTitle' => 'Το Premium σου λήγει σύντομα',
 			'premium.end.weekBody' => ({required Object date}) => 'Απομένουν 7 ημέρες, έως τις ${date}. Παράτεινέ το για να κρατήσεις τη χρονιά σου και το widget σου.',
@@ -7943,9 +7988,9 @@ extension on TranslationsEl {
 			'bible.downloadDone' => ({required Object version}) => 'Η μετάφραση ${version} είναι στο τηλέφωνό σου',
 			'bible.removeDownload' => 'Αφαίρεση από το τηλέφωνο',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Αφαίρεση της μετάφρασης ${version} από το τηλέφωνό σου;',
-			'bible.removeDownloadText' => 'Τα κεφάλαια που έχεις ήδη διαβάσει μένουν διαθέσιμα εκτός σύνδεσης.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Τα κεφάλαια που έχεις ήδη διαβάσει μένουν διαθέσιμα εκτός σύνδεσης.',
 			'bible.offline' => 'Αυτό το κεφάλαιο δεν είναι ακόμη στο τηλέφωνό σου. Συνδέσου ξανά ή κατέβασε αυτή τη Βίβλο για να το διαβάσεις χωρίς δίκτυο.',
 			'bible.notInVersion' => 'Αυτό το χωρίο δεν υπάρχει σε αυτή τη μετάφραση.',
 			'bible.marks' => 'Οι στίχοι μου',
@@ -8017,6 +8062,9 @@ extension on TranslationsEl {
 			'bible.listen.pause' => 'Παύση',
 			'bible.listen.creditHint' => 'Άνοιγμα της ιστοσελίδας Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Άνοιγμα του ιστότοπου OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Δες τα δικαιώματα αυτής της ηχογράφησης',
+			'bible.listen.streamedOnly' => 'Αυτή η Βίβλος ακούγεται με δίκτυο: δεν αποθηκεύεται στο τηλέφωνο.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Διάβασε το κείμενο που ακούς · ${version}',
 			'bible.listen.progress' => 'Πρόοδος του κεφαλαίου',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} από ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} λ ${s} δ',
@@ -8201,6 +8249,33 @@ extension on TranslationsEl {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Δες ${n} παραπομπή', other: 'Δες και τις ${n} παραπομπές', ), 
 			'bible.v2.aroundPage.review' => 'Επανάληψη',
 			'bible.v2.aroundPage.learn' => 'Μάθε απέξω',
+			'bible.find.ideas' => 'Ιδέες αναζήτησης',
+			'bible.find.tryWith' => 'Δοκίμασε',
+			'bible.find.resultsFor' => ({required Object word}) => 'Αποτελέσματα για «${word}»',
+			'bible.find.related' => 'Συναφή θέματα',
+			'bible.find.images' => 'Εικόνες εδαφίων',
+			'bible.find.imagesText' => 'Μία λέξη, εικόνες για κοινοποίηση',
+			'bible.find.imagesHint' => 'Μία λέξη: ειρήνη, αγάπη…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Καμία εικόνα για «${word}». Δοκίμασε άλλη λέξη.',
+			'bible.find.shareImage' => 'Κοινοποίηση εικόνας',
+			'bible.find.readVerse' => 'Διάβασε το εδάφιο',
+			'bible.find.imageOf' => ({required Object passage}) => 'Εικόνα: ${passage}',
+			'bible.find.themes.peace' => 'ειρήνη',
+			'bible.find.themes.love' => 'αγάπη',
+			'bible.find.themes.faith' => 'πίστη',
+			'bible.find.themes.hope' => 'ελπίδα',
+			'bible.find.themes.forgiveness' => 'συγχώρεση',
+			'bible.find.themes.fear' => 'φόβος',
+			'bible.find.themes.joy' => 'χαρά',
+			'bible.find.themes.patience' => 'υπομονή',
+			'bible.find.themes.strength' => 'δύναμη',
+			'bible.find.themes.healing' => 'θεραπεία',
+			'bible.find.themes.prayer' => 'προσευχή',
+			'bible.find.themes.grace' => 'χάρη',
+			'bible.find.themes.wisdom' => 'σοφία',
+			'bible.find.themes.gratitude' => 'ευγνωμοσύνη',
+			'bible.find.themes.marriage' => 'γάμος',
+			'bible.find.themes.family' => 'οικογένεια',
 			'profilePhoto.title' => 'Φωτογραφία προφίλ',
 			'profilePhoto.add' => 'Πρόσθεσε φωτογραφία προφίλ',
 			'profilePhoto.change' => 'Άλλαξε τη φωτογραφία προφίλ',
@@ -8427,6 +8502,8 @@ extension on TranslationsEl {
 			'documents.admin.category' => 'Κατηγορία',
 			'documents.admin.noCategory' => 'Καμία',
 			'documents.admin.newCategory' => 'Νέα κατηγορία',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Όνομα κατηγορίας',
 			'documents.admin.visibility' => 'Δημοσίευση',
 			'documents.admin.published' => 'Δημοσίευση τώρα',
@@ -8458,8 +8535,6 @@ extension on TranslationsEl {
 			'biblePlan.newTestament' => 'Καινή Διαθήκη',
 			'biblePlan.order' => 'Σειρά',
 			'biblePlan.orders.canonical' => 'Βιβλίο προς βιβλίο',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'ΠΔ + ΚΔ κάθε ημέρα',
 			'biblePlan.reminder' => 'Ημερήσια υπενθύμιση',
 			'biblePlan.reminderAt' => 'Ώρα υπενθύμισης',
@@ -8941,6 +9016,8 @@ extension on TranslationsEl {
 			'finances.report.debtsDown' => 'μειώνονται',
 			'finances.report.debtsSame' => 'καμία αποπληρωμή αυτόν τον μήνα',
 			'finances.report.noDebt' => 'χωρίς χρέη',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Εισόδημα',
 			'finances.report.tithe' => 'Δέκατο',
 			'finances.report.saved' => 'Αποταμιεύτηκαν',
@@ -8972,8 +9049,6 @@ extension on TranslationsEl {
 			'finances.wisdom.titles.4' => 'Ένα μαξιλάρι για τα απρόοπτα',
 			'finances.wisdom.titles.5' => 'Τα μικρά ποσά αθροίζονται',
 			'finances.wisdom.titles.6' => 'Δώσε σε κάθε νόμισμα μια δουλειά',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Ζήσε κάτω από τις δυνατότητές σου',
 			'finances.wisdom.titles.8' => 'Κανένα νέο χρέος',
 			'finances.wisdom.titles.9' => 'Η χιονόμπαλα',
@@ -9431,6 +9506,7 @@ extension on TranslationsEl {
 			'settings.contact' => 'Επικοινωνία',
 			'settings.privacy' => 'Απόρρητο',
 			'settings.terms' => 'Όροι χρήσης',
+			'settings.bibleApp' => 'Bible App της YouVersion',
 			'settings.storage' => 'Αποθηκευτικός χώρος',
 			'settings.bibleAudio' => 'Βίβλος σε ήχο που έχει κατέβει',
 			'reading.title' => 'Η ανάγνωσή μου',
@@ -9454,6 +9530,8 @@ extension on TranslationsEl {
 			'reading.choose' => 'Διάλεξε το βιβλίο που διαβάστηκε',
 			'reading.change' => 'Αλλαγή',
 			'reading.current' => 'Τρέχον βιβλίο',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Έχεις ήδη διαβάσει έως τη σελίδα ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Φτάνεις στη σελίδα ${page} από ${total}',
 			'reading.searchHint' => 'Τίτλος ή συγγραφέας',
@@ -9486,8 +9564,6 @@ extension on TranslationsEl {
 			'reading.editTitle' => 'Επεξεργασία του βιβλίου',
 			'reading.save' => 'Αποθήκευση',
 			'reading.saved' => 'Το βιβλίο ενημερώθηκε.',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => 'Τα παιχνίδια έρχονται σύντομα',
 			'games.soonText' => 'Μάθε τον Λόγο παίζοντας: επίπεδα, πόντοι και πίνακας κατάταξης μεταξύ των μελών. Λίγη υπομονή ακόμη!',
 			'games.start' => 'Έναρξη',

@@ -5,7 +5,8 @@
     "languageName": "Türkçe",
     "shareInvite": "CMFI Connect uygulamasını indir",
     "shareOnApp": "CMFI Connect'te {what}",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersion'ın Bible App uygulaması ücretsizdir. CMFI Connect, YouVersion'a bağlı değildir."
   },
   "common": {
     "retry": "Tekrar dene",
@@ -2052,6 +2053,9 @@
       "pause": "Duraklat",
       "creditHint": "Trésorsonore sitesini aç",
       "creditHintBsb": "OpenBible.com sitesini aç",
+      "creditHintStreamed": "Bu kaydın haklarını gör",
+      "streamedOnly": "Bu Kutsal Kitap internetle dinlenir: telefonda saklanamaz.",
+      "readHeard": "Duyduğun metni oku · {version}",
       "progress": "Bölüm ilerlemesi",
       "progressValue": "{position} / {duration}",
       "minutes": "{m} dk {s} sn",
@@ -2255,6 +2259,37 @@
         },
         "review": "Tekrar et",
         "learn": "Ezberle"
+      }
+    },
+    "find": {
+      "ideas": "Arama fikirleri",
+      "tryWith": "Şunu dene",
+      "resultsFor": "“{word}” için sonuçlar",
+      "related": "Yakın konular",
+      "images": "Ayet görselleri",
+      "imagesText": "Bir kelime, paylaşılacak görseller",
+      "imagesHint": "Bir kelime: esenlik, sevgi…",
+      "imagesNone": "“{word}” için görsel yok. Başka bir kelime dene.",
+      "shareImage": "Görseli paylaş",
+      "readVerse": "Ayeti oku",
+      "imageOf": "Görsel: {passage}",
+      "themes(map)": {
+        "peace": "esenlik",
+        "love": "sevgi",
+        "faith": "iman",
+        "hope": "umut",
+        "forgiveness": "bağışlama",
+        "fear": "korku",
+        "joy": "sevinç",
+        "patience": "sabır",
+        "strength": "güç",
+        "healing": "şifa",
+        "prayer": "dua",
+        "grace": "lütuf",
+        "wisdom": "bilgelik",
+        "gratitude": "şükran",
+        "marriage": "evlilik",
+        "family": "aile"
       }
     }
   },
@@ -3946,6 +3981,7 @@
     "contact": "Bize ulaş",
     "privacy": "Gizlilik",
     "terms": "Kullanım koşulları",
+    "bibleApp": "YouVersion Bible App",
     "storage": "Depolama",
     "bibleAudio": "İndirilen sesli Kutsal Kitap"
   },

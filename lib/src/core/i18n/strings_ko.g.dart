@@ -115,6 +115,7 @@ class _Translations$app$ko extends Translations$app$fr {
 	@override String get shareInvite => 'CMFI Connect 앱을 내려받으세요';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect의 ${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'YouVersion의 Bible App은 무료입니다. CMFI Connect는 YouVersion과 제휴 관계가 아닙니다.';
 }
 
 // Path: common
@@ -1273,6 +1274,7 @@ class _Translations$bible$ko extends Translations$bible$fr {
 	@override String get noteOpen => '메모 보기';
 	@override late final _Translations$bible$studyHome$ko studyHome = _Translations$bible$studyHome$ko._(_root);
 	@override late final _Translations$bible$v2$ko v2 = _Translations$bible$v2$ko._(_root);
+	@override late final _Translations$bible$find$ko find = _Translations$bible$find$ko._(_root);
 }
 
 // Path: profilePhoto
@@ -2332,6 +2334,7 @@ class _Translations$settings$ko extends Translations$settings$fr {
 	@override String get contact => '문의하기';
 	@override String get privacy => '개인정보 처리방침';
 	@override String get terms => '이용 약관';
+	@override String get bibleApp => 'YouVersion의 Bible App';
 	@override String get storage => '저장 공간';
 	@override String get bibleAudio => '내려받은 오디오 성경';
 }
@@ -3997,6 +4000,9 @@ class _Translations$bible$listen$ko extends Translations$bible$listen$fr {
 	@override String get pause => '일시정지';
 	@override String get creditHint => 'Trésorsonore 웹사이트 열기';
 	@override String get creditHintBsb => 'OpenBible.com 사이트 열기';
+	@override String get creditHintStreamed => '이 녹음의 저작권 보기';
+	@override String get streamedOnly => '이 성경은 네트워크가 있어야 들을 수 있으며 휴대폰에 저장되지 않습니다.';
+	@override String readHeard({required Object version}) => '듣고 있는 본문 읽기 · ${version}';
 	@override String get progress => '장 진행 상황';
 	@override String progressValue({required Object duration, required Object position}) => '${duration} 중 ${position}';
 	@override String minutes({required Object m, required Object s}) => '${m}분 ${s}초';
@@ -4139,6 +4145,44 @@ class _Translations$bible$v2$ko extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ko compareSheet = _Translations$bible$v2$compareSheet$ko._(_root);
 	@override late final _Translations$bible$v2$tags$ko tags = _Translations$bible$v2$tags$ko._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ko aroundPage = _Translations$bible$v2$aroundPage$ko._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ko extends Translations$bible$find$fr {
+	_Translations$bible$find$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => '검색 아이디어';
+	@override String get tryWith => '이렇게 찾아봐';
+	@override String resultsFor({required Object word}) => '“${word}” 검색 결과';
+	@override String get related => '비슷한 주제';
+	@override String get images => '말씀 이미지';
+	@override String get imagesText => '한 단어로 찾는 나눔 이미지';
+	@override String get imagesHint => '한 단어: 평안, 사랑…';
+	@override String imagesNone({required Object word}) => '“${word}” 이미지가 없어. 다른 단어로 찾아봐.';
+	@override String get shareImage => '이미지 공유';
+	@override String get readVerse => '말씀 읽기';
+	@override String imageOf({required Object passage}) => '${passage} 이미지';
+	@override Map<String, String> get themes => {
+		'peace': '평안',
+		'love': '사랑',
+		'faith': '믿음',
+		'hope': '소망',
+		'forgiveness': '용서',
+		'fear': '두려움',
+		'joy': '기쁨',
+		'patience': '인내',
+		'strength': '능력',
+		'healing': '치유',
+		'prayer': '기도',
+		'grace': '은혜',
+		'wisdom': '지혜',
+		'gratitude': '감사',
+		'marriage': '결혼',
+		'family': '가족',
+	};
 }
 
 // Path: disciples.finances
@@ -6245,6 +6289,7 @@ extension on TranslationsKo {
 			'app.shareInvite' => 'CMFI Connect 앱을 내려받으세요',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect의 ${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'YouVersion의 Bible App은 무료입니다. CMFI Connect는 YouVersion과 제휴 관계가 아닙니다.',
 			'common.retry' => '다시 시도',
 			'common.cancel' => '취소',
 			'common.save' => '저장',
@@ -6750,9 +6795,9 @@ extension on TranslationsKo {
 			'newItem.codeTaken' => '이 코드는 이미 쓰고 있어요. 기본 항목이나 내 항목(보관한 것 포함)에서 쓰고 있어요.',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '전도',
-			'newItem.editTitle' => '항목 수정',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => '항목 수정',
 			'newItem.save' => '저장',
 			'newItem.saved' => ({required Object code}) => '${code}을(를) 수정했어요.',
 			'newItem.measuresKept' => '측정 대상은 바꿀 수 없어요. 이미 작성한 날들의 기록이 그대로 유지돼요.',
@@ -7264,9 +7309,9 @@ extension on TranslationsKo {
 			'premium.yearTitle' => '“하나님과 함께한 한 해”',
 			'premium.yearText' => '한 해의 이야기를 간직하고 나눠 보세요. 꾸준함, 기도 시간, 소중한 순간들이 담겨 있어요.',
 			'premium.freeForAll' => '성경, 기도, 수양회, 보고서, 찬송가는 모두에게 계속 무료예요.',
-			'premium.includes' => 'Premium에서는',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premium에서는',
 			'premium.end.channel' => 'Premium 종료',
 			'premium.end.weekTitle' => 'Premium이 곧 끝나요',
 			'premium.end.weekBody' => ({required Object date}) => '${date}까지 7일 남았어요. 연장하면 한 해 돌아보기와 위젯을 계속 쓸 수 있어요.',
@@ -7778,9 +7823,9 @@ extension on TranslationsKo {
 			'bible.downloadDone' => ({required Object version}) => '${version}을(를) 휴대폰에 저장했어요',
 			'bible.removeDownload' => '휴대폰에서 삭제',
 			'bible.removeDownloadTitle' => ({required Object version}) => '휴대폰에서 ${version}을(를) 삭제할까요?',
-			'bible.removeDownloadText' => '이미 읽은 장은 오프라인에서도 계속 볼 수 있어요.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => '이미 읽은 장은 오프라인에서도 계속 볼 수 있어요.',
 			'bible.offline' => '이 장은 아직 휴대폰에 없어요. 다시 온라인에 연결하거나, 이 성경을 내려받아 네트워크 없이 읽어 보세요.',
 			'bible.notInVersion' => '이 구절은 이 번역본에 없어요.',
 			'bible.marks' => '내 구절',
@@ -7852,6 +7897,9 @@ extension on TranslationsKo {
 			'bible.listen.pause' => '일시정지',
 			'bible.listen.creditHint' => 'Trésorsonore 웹사이트 열기',
 			'bible.listen.creditHintBsb' => 'OpenBible.com 사이트 열기',
+			'bible.listen.creditHintStreamed' => '이 녹음의 저작권 보기',
+			'bible.listen.streamedOnly' => '이 성경은 네트워크가 있어야 들을 수 있으며 휴대폰에 저장되지 않습니다.',
+			'bible.listen.readHeard' => ({required Object version}) => '듣고 있는 본문 읽기 · ${version}',
 			'bible.listen.progress' => '장 진행 상황',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} 중 ${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m}분 ${s}초',
@@ -8036,6 +8084,33 @@ extension on TranslationsKo {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '관련 구절 ${n}개 모두 보기', ), 
 			'bible.v2.aroundPage.review' => '복습',
 			'bible.v2.aroundPage.learn' => '외우기',
+			'bible.find.ideas' => '검색 아이디어',
+			'bible.find.tryWith' => '이렇게 찾아봐',
+			'bible.find.resultsFor' => ({required Object word}) => '“${word}” 검색 결과',
+			'bible.find.related' => '비슷한 주제',
+			'bible.find.images' => '말씀 이미지',
+			'bible.find.imagesText' => '한 단어로 찾는 나눔 이미지',
+			'bible.find.imagesHint' => '한 단어: 평안, 사랑…',
+			'bible.find.imagesNone' => ({required Object word}) => '“${word}” 이미지가 없어. 다른 단어로 찾아봐.',
+			'bible.find.shareImage' => '이미지 공유',
+			'bible.find.readVerse' => '말씀 읽기',
+			'bible.find.imageOf' => ({required Object passage}) => '${passage} 이미지',
+			'bible.find.themes.peace' => '평안',
+			'bible.find.themes.love' => '사랑',
+			'bible.find.themes.faith' => '믿음',
+			'bible.find.themes.hope' => '소망',
+			'bible.find.themes.forgiveness' => '용서',
+			'bible.find.themes.fear' => '두려움',
+			'bible.find.themes.joy' => '기쁨',
+			'bible.find.themes.patience' => '인내',
+			'bible.find.themes.strength' => '능력',
+			'bible.find.themes.healing' => '치유',
+			'bible.find.themes.prayer' => '기도',
+			'bible.find.themes.grace' => '은혜',
+			'bible.find.themes.wisdom' => '지혜',
+			'bible.find.themes.gratitude' => '감사',
+			'bible.find.themes.marriage' => '결혼',
+			'bible.find.themes.family' => '가족',
 			'profilePhoto.title' => '프로필 사진',
 			'profilePhoto.add' => '프로필 사진 추가',
 			'profilePhoto.change' => '프로필 사진 바꾸기',
@@ -8262,6 +8337,8 @@ extension on TranslationsKo {
 			'documents.admin.category' => '분류',
 			'documents.admin.noCategory' => '없음',
 			'documents.admin.newCategory' => '새 분류',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => '분류 이름',
 			'documents.admin.visibility' => '게시',
 			'documents.admin.published' => '지금 게시',
@@ -8293,8 +8370,6 @@ extension on TranslationsKo {
 			'biblePlan.newTestament' => '신약',
 			'biblePlan.order' => '순서',
 			'biblePlan.orders.canonical' => '책 순서대로',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '매일 구약 + 신약',
 			'biblePlan.reminder' => '매일 알림',
 			'biblePlan.reminderAt' => '알림 시간',
@@ -8776,6 +8851,8 @@ extension on TranslationsKo {
 			'finances.report.debtsDown' => '줄어드는 중',
 			'finances.report.debtsSame' => '이번 달 상환 없음',
 			'finances.report.noDebt' => '빚 없음',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => '수입',
 			'finances.report.tithe' => '십일조',
 			'finances.report.saved' => '저축',
@@ -8807,8 +8884,6 @@ extension on TranslationsKo {
 			'finances.wisdom.titles.4' => '뜻밖의 일을 위한 비상금',
 			'finances.wisdom.titles.5' => '작은 돈이 쌓여요',
 			'finances.wisdom.titles.6' => '모든 돈에 할 일을 주기',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => '형편보다 낮게 살기',
 			'finances.wisdom.titles.8' => '새 빚은 그만',
 			'finances.wisdom.titles.9' => '눈덩이 방식',
@@ -9270,6 +9345,7 @@ extension on TranslationsKo {
 			'settings.contact' => '문의하기',
 			'settings.privacy' => '개인정보 처리방침',
 			'settings.terms' => '이용 약관',
+			'settings.bibleApp' => 'YouVersion의 Bible App',
 			'settings.storage' => '저장 공간',
 			'settings.bibleAudio' => '내려받은 오디오 성경',
 			'reading.title' => '나의 독서',
@@ -9289,6 +9365,8 @@ extension on TranslationsKo {
 			'reading.chart' => ({required Object year}) => '${year}년 월별 완독 도서',
 			'reading.chartMonth' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${month}: ${n}권', ), 
 			'reading.pick' => '어떤 책을 읽고 있나요?',
+			_ => null,
+		} ?? switch (path) {
 			'reading.mine' => '읽는 중인 내 책',
 			'reading.choose' => '읽은 책 선택',
 			'reading.change' => '바꾸기',
@@ -9321,8 +9399,6 @@ extension on TranslationsKo {
 			'reading.removeText' => ({required Object title}) => '“${title}”이(가) 독서 목록에서 빠져요. 보고서에 적은 쪽수는 그대로 남아요.',
 			'reading.booksFinished' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, zero: '이 기간에 완독한 책이 없어요', other: '이 기간에 완독한 책 ${n}권', ), 
 			'reading.bookOf' => ({required Object title}) => '책: ${title}',
-			_ => null,
-		} ?? switch (path) {
 			'reading.edit' => '수정',
 			'reading.editTitle' => '책 수정',
 			'reading.save' => '저장',

@@ -30,12 +30,14 @@ import '../application/bible_library.dart';
 import '../application/bible_listening.dart';
 import '../application/bible_position.dart';
 import '../application/bible_recordings.dart';
+import '../application/heard_verse.dart';
 import '../domain/bible.dart';
 import '../domain/bible_audio.dart';
 import 'listening/ambient_sheet.dart';
 import 'listening/audio_book_download.dart';
 import 'listening/chapter_cover.dart';
 import 'listening/credit_badge.dart';
+import 'listening/credit_sheet.dart';
 import 'listening/listen_sheets.dart';
 import 'listening/progress_scrubber.dart';
 import 'listening/source_chip.dart';
@@ -218,7 +220,11 @@ class BibleListenScreen extends HookConsumerWidget {
                       _Header(
                         collapse: collapse,
                         family: bookFamilyLabel(t, family),
-                        onDownload: kept || downloading != null
+                        // a streamed recording is never kept on the phone
+                        onDownload:
+                            audio.variant.streamed ||
+                                kept ||
+                                downloading != null
                             ? null
                             : () => downloadAudioBook(
                                 context,
@@ -254,6 +260,7 @@ class BibleListenScreen extends HookConsumerWidget {
                           chapter: chapter.chapter,
                           familyLabel: bookFamilyLabel(t, family),
                           size: cover,
+                          version: recording.abbreviation,
                         ),
                       ),
                       const SizedBox(height: AppSpacing.md),
@@ -262,9 +269,13 @@ class BibleListenScreen extends HookConsumerWidget {
                         audio: audio,
                         onRead: () async {
                           closing.value = true;
+                          // on the verse heard, where it is lit
+                          final lit = ref.read(litVerseProvider);
                           await ref
                               .read(bibleFocusProvider.notifier)
-                              .show(chapter);
+                              .show(
+                                lit?.chapterRef == chapter ? lit! : chapter,
+                              );
                           if (context.mounted) {
                             context.router.root.popUntilRouteWithName(
                               AppShellRoute.name,
@@ -286,6 +297,7 @@ class BibleListenScreen extends HookConsumerWidget {
                       const SizedBox(height: AppSpacing.sm),
                       if (audio.offline)
                         _Offline(
+                          streamed: audio.variant.streamed,
                           onPhoneVoice: () async {
                             final listening = ref.read(
                               bibleListeningProvider.notifier,
@@ -476,7 +488,7 @@ class _Title extends ConsumerWidget {
     final source = Text(switch (audio.variant) {
       AudioVariant.main => t.source,
       AudioVariant.voice => t.sourceVoice,
-      AudioVariant.bsb => recording.source,
+      _ => recording.source,
     }, style: text.bodyMedium?.copyWith(color: muted));
 
     return Row(
@@ -578,9 +590,16 @@ class _Controls extends ConsumerWidget {
     final ambient = ref.watch(ambientMusicProvider);
     final language = TranslationProvider.of(context).locale.languageCode;
     final payload = snapshot.item?.payload;
-    final duration =
-        snapshot.duration ??
-        (payload is ChapterAudio ? payload.duration : null);
+    // a streamed chapter is asked for first: the one before is not its time
+    final asking =
+        audio.variant.streamed &&
+        !(payload is ChapterAudio &&
+            payload.variant == audio.variant &&
+            payload.key == audio.chapter.key);
+    final duration = asking
+        ? null
+        : snapshot.duration ??
+              (payload is ChapterAudio ? payload.duration : null);
     final speed = speedNumber(context, snapshot.speed);
     final sleeping = audio.sleepAt != null || audio.sleepAtEnd;
     const white = Colors.white;
@@ -602,7 +621,7 @@ class _Controls extends ConsumerWidget {
     return Column(
       children: [
         ProgressScrubber(
-          position: snapshot.position,
+          position: asking ? Duration.zero : snapshot.position,
           duration: duration,
           onSeek: ref.read(audioPlaybackProvider).seek,
           color: white,
@@ -617,16 +636,19 @@ class _Controls extends ConsumerWidget {
               icon: AppIcons.narrator,
               label: audio.variant.recording.voice,
               color: white,
-              onTap: () => ref
-                  .read(toasterProvider)
-                  .of(context)
-                  .info(
-                    audio.variant.recording == BibleRecording.bsb
-                        ? t.voiceInfoBsb
-                        : t.voiceInfo,
-                  ),
+              onTap: () => audio.variant.streamed
+                  ? unawaited(showAudioCredit(context, audio.variant.recording))
+                  : ref
+                        .read(toasterProvider)
+                        .of(context)
+                        .info(
+                          audio.variant.recording == BibleRecording.bsb
+                              ? t.voiceInfoBsb
+                              : t.voiceInfo,
+                        ),
             ),
-            if (ambiences.isNotEmpty)
+            // nothing is laid over a streamed recording
+            if (ambiences.isNotEmpty && !audio.variant.streamed)
               SourceChip(
                 compact: true,
                 icon: AppIcons.ambience,
@@ -639,7 +661,7 @@ class _Controls extends ConsumerWidget {
         const SizedBox(height: AppSpacing.xs),
         TransportControls(
           playing: snapshot.playing,
-          loading: snapshot.loading && !snapshot.playing,
+          loading: asking || snapshot.loading && !snapshot.playing,
           onToggle: notifier.toggle,
           onBack15: () => notifier.skip(-bibleAudioSkip),
           onForward15: () => notifier.skip(bibleAudioSkip),
@@ -756,8 +778,14 @@ class _BookDownload extends StatelessWidget {
 
 /// No network for a chapter not kept: the phone's voice, or try again.
 class _Offline extends StatelessWidget {
-  const _Offline({required this.onPhoneVoice, required this.onRetry});
+  const _Offline({
+    required this.streamed,
+    required this.onPhoneVoice,
+    required this.onRetry,
+  });
 
+  /// A recording that needs the network, always.
+  final bool streamed;
   final VoidCallback onPhoneVoice;
   final VoidCallback onRetry;
 
@@ -779,7 +807,7 @@ class _Offline extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          t.bible.listen.offlineText,
+          streamed ? t.bible.listen.streamedOnly : t.bible.listen.offlineText,
           textAlign: TextAlign.center,
           style: text.bodyMedium?.copyWith(
             color: Colors.white.withValues(alpha: 0.78),

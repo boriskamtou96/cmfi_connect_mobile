@@ -5,7 +5,8 @@
     "languageName": "Tiếng Việt",
     "shareInvite": "Tải ứng dụng CMFI Connect nhé",
     "shareOnApp": "{what} trên CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Bible App của YouVersion miễn phí. CMFI Connect không liên kết với YouVersion."
   },
   "common": {
     "retry": "Thử lại",
@@ -1992,6 +1993,9 @@
       "pause": "Tạm dừng",
       "creditHint": "Mở trang web Trésorsonore",
       "creditHintBsb": "Mở trang OpenBible.com",
+      "creditHintStreamed": "Xem bản quyền của bản ghi âm này",
+      "streamedOnly": "Bản Kinh Thánh này cần mạng để nghe: không thể lưu trên điện thoại.",
+      "readHeard": "Đọc bản văn đang nghe · {version}",
       "progress": "Tiến độ chương",
       "progressValue": "{position} / {duration}",
       "minutes": "{m} phút {s} giây",
@@ -2193,6 +2197,37 @@
         },
         "review": "Ôn lại",
         "learn": "Học thuộc lòng"
+      }
+    },
+    "find": {
+      "ideas": "Gợi ý tìm kiếm",
+      "tryWith": "Thử với",
+      "resultsFor": "Kết quả cho “{word}”",
+      "related": "Chủ đề gần",
+      "images": "Hình ảnh câu Kinh Thánh",
+      "imagesText": "Một từ, những hình ảnh để chia sẻ",
+      "imagesHint": "Một từ: bình an, yêu thương…",
+      "imagesNone": "Không có hình ảnh cho “{word}”. Hãy thử từ khác.",
+      "shareImage": "Chia sẻ hình ảnh",
+      "readVerse": "Đọc câu Kinh Thánh",
+      "imageOf": "Hình ảnh {passage}",
+      "themes(map)": {
+        "peace": "bình an",
+        "love": "yêu thương",
+        "faith": "đức tin",
+        "hope": "hy vọng",
+        "forgiveness": "tha thứ",
+        "fear": "sợ hãi",
+        "joy": "vui mừng",
+        "patience": "kiên nhẫn",
+        "strength": "sức mạnh",
+        "healing": "chữa lành",
+        "prayer": "cầu nguyện",
+        "grace": "ân điển",
+        "wisdom": "khôn ngoan",
+        "gratitude": "biết ơn",
+        "marriage": "hôn nhân",
+        "family": "gia đình"
       }
     }
   },
@@ -3795,6 +3830,7 @@
     "contact": "Liên hệ với chúng tôi",
     "privacy": "Quyền riêng tư",
     "terms": "Điều khoản sử dụng",
+    "bibleApp": "Bible App của YouVersion",
     "storage": "Bộ nhớ",
     "bibleAudio": "Kinh Thánh nói đã tải"
   },

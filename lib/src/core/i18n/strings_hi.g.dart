@@ -115,6 +115,7 @@ class _Translations$app$hi extends Translations$app$fr {
 	@override String get shareInvite => 'CMFI Connect ऐप डाउनलोड करो';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect पर ${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'YouVersion का Bible App मुफ़्त है। CMFI Connect, YouVersion से संबद्ध नहीं है।';
 }
 
 // Path: common
@@ -1303,6 +1304,7 @@ class _Translations$bible$hi extends Translations$bible$fr {
 	@override String get noteOpen => 'टिप्पणी देखें';
 	@override late final _Translations$bible$studyHome$hi studyHome = _Translations$bible$studyHome$hi._(_root);
 	@override late final _Translations$bible$v2$hi v2 = _Translations$bible$v2$hi._(_root);
+	@override late final _Translations$bible$find$hi find = _Translations$bible$find$hi._(_root);
 }
 
 // Path: profilePhoto
@@ -2425,6 +2427,7 @@ class _Translations$settings$hi extends Translations$settings$fr {
 	@override String get contact => 'हमसे संपर्क करो';
 	@override String get privacy => 'गोपनीयता';
 	@override String get terms => 'उपयोग की शर्तें';
+	@override String get bibleApp => 'YouVersion का Bible App';
 	@override String get storage => 'स्टोरेज';
 	@override String get bibleAudio => 'डाउनलोड की गई ऑडियो बाइबल';
 }
@@ -4132,6 +4135,9 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get pause => 'रोकें';
 	@override String get creditHint => 'Trésorsonore की वेबसाइट खोलें';
 	@override String get creditHintBsb => 'OpenBible.com वेबसाइट खोलें';
+	@override String get creditHintStreamed => 'इस रिकॉर्डिंग के अधिकार देखें';
+	@override String get streamedOnly => 'यह बाइबल नेटवर्क के साथ ही सुनी जाती है: इसे फ़ोन पर नहीं रखा जा सकता।';
+	@override String readHeard({required Object version}) => 'सुना जा रहा पाठ पढ़ें · ${version}';
 	@override String get progress => 'अध्याय की प्रगति';
 	@override String progressValue({required Object duration, required Object position}) => '${duration} में से ${position}';
 	@override String minutes({required Object m, required Object s}) => '${m} मि. ${s} से.';
@@ -4275,6 +4281,44 @@ class _Translations$bible$v2$hi extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$hi compareSheet = _Translations$bible$v2$compareSheet$hi._(_root);
 	@override late final _Translations$bible$v2$tags$hi tags = _Translations$bible$v2$tags$hi._(_root);
 	@override late final _Translations$bible$v2$aroundPage$hi aroundPage = _Translations$bible$v2$aroundPage$hi._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$hi extends Translations$bible$find$fr {
+	_Translations$bible$find$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'खोज के सुझाव';
+	@override String get tryWith => 'यह आज़माओ';
+	@override String resultsFor({required Object word}) => '“${word}” के परिणाम';
+	@override String get related => 'मिलते-जुलते विषय';
+	@override String get images => 'वचनों की तस्वीरें';
+	@override String get imagesText => 'एक शब्द, साझा करने के लिए तस्वीरें';
+	@override String get imagesHint => 'एक शब्द: शांति, प्रेम…';
+	@override String imagesNone({required Object word}) => '“${word}” के लिए कोई तस्वीर नहीं। दूसरा शब्द आज़माओ।';
+	@override String get shareImage => 'तस्वीर साझा करो';
+	@override String get readVerse => 'वचन पढ़ो';
+	@override String imageOf({required Object passage}) => '${passage} की तस्वीर';
+	@override Map<String, String> get themes => {
+		'peace': 'शांति',
+		'love': 'प्रेम',
+		'faith': 'विश्वास',
+		'hope': 'आशा',
+		'forgiveness': 'क्षमा',
+		'fear': 'डर',
+		'joy': 'आनंद',
+		'patience': 'धीरज',
+		'strength': 'सामर्थ्य',
+		'healing': 'चंगाई',
+		'prayer': 'प्रार्थना',
+		'grace': 'अनुग्रह',
+		'wisdom': 'बुद्धि',
+		'gratitude': 'धन्यवाद',
+		'marriage': 'विवाह',
+		'family': 'परिवार',
+	};
 }
 
 // Path: disciples.finances
@@ -6396,6 +6440,7 @@ extension on TranslationsHi {
 			'app.shareInvite' => 'CMFI Connect ऐप डाउनलोड करो',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect पर ${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'YouVersion का Bible App मुफ़्त है। CMFI Connect, YouVersion से संबद्ध नहीं है।',
 			'common.retry' => 'फिर से कोशिश करो',
 			'common.cancel' => 'रद्द करो',
 			'common.save' => 'सेव करो',
@@ -6901,9 +6946,9 @@ extension on TranslationsHi {
 			'newItem.codeTaken' => 'यह कोड पहले से इस्तेमाल हो रहा है, किसी मानक आइटम में या तुम्हारे किसी आइटम में (आर्काइव किए गए आइटम भी)।',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'सुसमाचार प्रचार',
-			'newItem.editTitle' => 'आइटम बदलें',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'आइटम बदलें',
 			'newItem.save' => 'सहेजें',
 			'newItem.saved' => ({required Object code}) => '${code} बदला गया',
 			'newItem.measuresKept' => 'यह क्या मापता है, वह नहीं बदलता: पहले भरे गए दिन उसे रखते हैं।',
@@ -7415,9 +7460,9 @@ extension on TranslationsHi {
 			'premium.yearTitle' => '“परमेश्वर के साथ आपका साल”',
 			'premium.yearText' => 'आपके साल की कहानी: आपकी विश्वासयोग्यता, प्रार्थना का समय, खास पल — सहेजने और बाँटने के लिए।',
 			'premium.freeForAll' => 'बाइबल, प्रार्थना, रिट्रीट, रिपोर्ट और भजन सभी के लिए हमेशा मुफ़्त हैं।',
-			'premium.includes' => 'Premium के साथ',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premium के साथ',
 			'premium.end.channel' => 'Premium की समाप्ति',
 			'premium.end.weekTitle' => 'तुम्हारा Premium जल्द ख़त्म होगा',
 			'premium.end.weekBody' => ({required Object date}) => '7 दिन बाक़ी हैं, ${date} तक। अपना साल और विजेट बनाए रखने के लिए इसे आगे बढ़ाओ।',
@@ -7929,9 +7974,9 @@ extension on TranslationsHi {
 			'bible.downloadDone' => ({required Object version}) => '${version} आपके फ़ोन पर है',
 			'bible.removeDownload' => 'फ़ोन से हटाएँ',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
-			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
 			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
 			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			'bible.marks' => 'मेरे पद',
@@ -8003,6 +8048,9 @@ extension on TranslationsHi {
 			'bible.listen.pause' => 'रोकें',
 			'bible.listen.creditHint' => 'Trésorsonore की वेबसाइट खोलें',
 			'bible.listen.creditHintBsb' => 'OpenBible.com वेबसाइट खोलें',
+			'bible.listen.creditHintStreamed' => 'इस रिकॉर्डिंग के अधिकार देखें',
+			'bible.listen.streamedOnly' => 'यह बाइबल नेटवर्क के साथ ही सुनी जाती है: इसे फ़ोन पर नहीं रखा जा सकता।',
+			'bible.listen.readHeard' => ({required Object version}) => 'सुना जा रहा पाठ पढ़ें · ${version}',
 			'bible.listen.progress' => 'अध्याय की प्रगति',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} में से ${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} मि. ${s} से.',
@@ -8187,6 +8235,33 @@ extension on TranslationsHi {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} संदर्भ देखो', other: 'सभी ${n} संदर्भ देखो', ), 
 			'bible.v2.aroundPage.review' => 'दोहराओ',
 			'bible.v2.aroundPage.learn' => 'कंठस्थ करो',
+			'bible.find.ideas' => 'खोज के सुझाव',
+			'bible.find.tryWith' => 'यह आज़माओ',
+			'bible.find.resultsFor' => ({required Object word}) => '“${word}” के परिणाम',
+			'bible.find.related' => 'मिलते-जुलते विषय',
+			'bible.find.images' => 'वचनों की तस्वीरें',
+			'bible.find.imagesText' => 'एक शब्द, साझा करने के लिए तस्वीरें',
+			'bible.find.imagesHint' => 'एक शब्द: शांति, प्रेम…',
+			'bible.find.imagesNone' => ({required Object word}) => '“${word}” के लिए कोई तस्वीर नहीं। दूसरा शब्द आज़माओ।',
+			'bible.find.shareImage' => 'तस्वीर साझा करो',
+			'bible.find.readVerse' => 'वचन पढ़ो',
+			'bible.find.imageOf' => ({required Object passage}) => '${passage} की तस्वीर',
+			'bible.find.themes.peace' => 'शांति',
+			'bible.find.themes.love' => 'प्रेम',
+			'bible.find.themes.faith' => 'विश्वास',
+			'bible.find.themes.hope' => 'आशा',
+			'bible.find.themes.forgiveness' => 'क्षमा',
+			'bible.find.themes.fear' => 'डर',
+			'bible.find.themes.joy' => 'आनंद',
+			'bible.find.themes.patience' => 'धीरज',
+			'bible.find.themes.strength' => 'सामर्थ्य',
+			'bible.find.themes.healing' => 'चंगाई',
+			'bible.find.themes.prayer' => 'प्रार्थना',
+			'bible.find.themes.grace' => 'अनुग्रह',
+			'bible.find.themes.wisdom' => 'बुद्धि',
+			'bible.find.themes.gratitude' => 'धन्यवाद',
+			'bible.find.themes.marriage' => 'विवाह',
+			'bible.find.themes.family' => 'परिवार',
 			'profilePhoto.title' => 'प्रोफ़ाइल फ़ोटो',
 			'profilePhoto.add' => 'प्रोफ़ाइल फ़ोटो जोड़ें',
 			'profilePhoto.change' => 'प्रोफ़ाइल फ़ोटो बदलें',
@@ -8413,6 +8488,8 @@ extension on TranslationsHi {
 			'documents.admin.category' => 'श्रेणी',
 			'documents.admin.noCategory' => 'कोई नहीं',
 			'documents.admin.newCategory' => 'नई श्रेणी',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'श्रेणी का नाम',
 			'documents.admin.visibility' => 'प्रकाशन',
 			'documents.admin.published' => 'अभी प्रकाशित करें',
@@ -8444,8 +8521,6 @@ extension on TranslationsHi {
 			'biblePlan.newTestament' => 'नया नियम',
 			'biblePlan.order' => 'क्रम',
 			'biblePlan.orders.canonical' => 'पुस्तक दर पुस्तक',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'पुराना + नया हर दिन',
 			'biblePlan.reminder' => 'रोज़ का रिमाइंडर',
 			'biblePlan.reminderAt' => 'रिमाइंडर का समय',
@@ -8927,6 +9002,8 @@ extension on TranslationsHi {
 			'finances.report.debtsDown' => 'घट रहा है',
 			'finances.report.debtsSame' => 'इस महीने कोई भुगतान नहीं',
 			'finances.report.noDebt' => 'कोई कर्ज़ नहीं',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'आमद',
 			'finances.report.tithe' => 'दशमांश',
 			'finances.report.saved' => 'बचाया',
@@ -8958,8 +9035,6 @@ extension on TranslationsHi {
 			'finances.wisdom.titles.4' => 'अनपेक्षित के लिए एक सहारा',
 			'finances.wisdom.titles.5' => 'छोटी रकमें गिनती में आती हैं',
 			'finances.wisdom.titles.6' => 'हर सिक्के का एक काम',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'अपनी हैसियत से कम में जियो',
 			'finances.wisdom.titles.8' => 'कोई नया कर्ज़ नहीं',
 			'finances.wisdom.titles.9' => 'बर्फ़ का गोला',
@@ -9407,6 +9482,7 @@ extension on TranslationsHi {
 			'settings.contact' => 'हमसे संपर्क करो',
 			'settings.privacy' => 'गोपनीयता',
 			'settings.terms' => 'उपयोग की शर्तें',
+			'settings.bibleApp' => 'YouVersion का Bible App',
 			'settings.storage' => 'स्टोरेज',
 			'settings.bibleAudio' => 'डाउनलोड की गई ऑडियो बाइबल',
 			'reading.title' => 'मेरा पठन',
@@ -9440,6 +9516,8 @@ extension on TranslationsHi {
 			'reading.fieldAuthor' => 'लेखक',
 			'reading.fieldPages' => 'पन्नों की संख्या',
 			'reading.titleRequired' => 'शीर्षक बताओ।',
+			_ => null,
+		} ?? switch (path) {
 			'reading.pagesRequired' => 'पन्नों की संख्या बताओ (1 से 20 000)।',
 			'reading.pages' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पन्ना', other: '${n} पन्ने', ), 
 			'reading.pagesUnknown' => 'पन्ने बताने हैं',
@@ -9472,8 +9550,6 @@ extension on TranslationsHi {
 			'games.right' => 'बहुत बढ़िया!',
 			'games.wrong' => 'पूरी तरह नहीं',
 			'games.rightAnswer' => ({required Object answer}) => 'सही उत्तर: ${answer}',
-			_ => null,
-		} ?? switch (path) {
 			'games.retry' => 'इसे फिर देखते हैं',
 			'games.quit' => 'पाठ छोड़ो',
 			'games.quitTitle' => 'पाठ छोड़ना है?',

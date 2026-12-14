@@ -5,7 +5,8 @@
     "languageName": "Suomi",
     "shareInvite": "Lataa CMFI Connect -sovellus",
     "shareOnApp": "{what} CMFI Connectissa",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersionin Bible App on ilmainen. CMFI Connect ei ole sidoksissa YouVersioniin."
   },
   "common": {
     "retry": "Yritä uudelleen",
@@ -2052,6 +2053,9 @@
       "pause": "Tauko",
       "creditHint": "Avaa Trésorsonoren verkkosivusto",
       "creditHintBsb": "Avaa OpenBible.com-sivusto",
+      "creditHintStreamed": "Näytä tämän äänitteen oikeudet",
+      "streamedOnly": "Tämän Raamatun kuuntelu vaatii verkon: sitä ei voi tallentaa puhelimeen.",
+      "readHeard": "Lue kuulemasi teksti · {version}",
       "progress": "Luvun edistyminen",
       "progressValue": "{position} / {duration}",
       "minutes": "{m} min {s} s",
@@ -2255,6 +2259,37 @@
         },
         "review": "Kertaa",
         "learn": "Opettele ulkoa"
+      }
+    },
+    "find": {
+      "ideas": "Hakuideoita",
+      "tryWith": "Kokeile",
+      "resultsFor": "Tulokset haulle ”{word}”",
+      "related": "Läheisiä teemoja",
+      "images": "Jaekuvat",
+      "imagesText": "Yksi sana, kuvia jaettavaksi",
+      "imagesHint": "Yksi sana: rauha, rakkaus…",
+      "imagesNone": "Ei kuvaa haulle ”{word}”. Kokeile toista sanaa.",
+      "shareImage": "Jaa kuva",
+      "readVerse": "Lue jae",
+      "imageOf": "Kuva: {passage}",
+      "themes(map)": {
+        "peace": "rauha",
+        "love": "rakkaus",
+        "faith": "usko",
+        "hope": "toivo",
+        "forgiveness": "anteeksianto",
+        "fear": "pelko",
+        "joy": "ilo",
+        "patience": "kärsivällisyys",
+        "strength": "voima",
+        "healing": "paraneminen",
+        "prayer": "rukous",
+        "grace": "armo",
+        "wisdom": "viisaus",
+        "gratitude": "kiitollisuus",
+        "marriage": "avioliitto",
+        "family": "perhe"
       }
     }
   },
@@ -3945,6 +3980,7 @@
     "contact": "Ota yhteyttä",
     "privacy": "Tietosuoja",
     "terms": "Käyttöehdot",
+    "bibleApp": "YouVersionin Bible App",
     "storage": "Tallennustila",
     "bibleAudio": "Ladattu äänite-Raamattu"
   },

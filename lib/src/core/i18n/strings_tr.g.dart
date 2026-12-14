@@ -115,6 +115,7 @@ class _Translations$app$tr extends Translations$app$fr {
 	@override String get shareInvite => 'CMFI Connect uygulamasını indir';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect\'te ${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'YouVersion\'ın Bible App uygulaması ücretsizdir. CMFI Connect, YouVersion\'a bağlı değildir.';
 }
 
 // Path: common
@@ -1304,6 +1305,7 @@ class _Translations$bible$tr extends Translations$bible$fr {
 	@override String get noteOpen => 'Notu göster';
 	@override late final _Translations$bible$studyHome$tr studyHome = _Translations$bible$studyHome$tr._(_root);
 	@override late final _Translations$bible$v2$tr v2 = _Translations$bible$v2$tr._(_root);
+	@override late final _Translations$bible$find$tr find = _Translations$bible$find$tr._(_root);
 }
 
 // Path: profilePhoto
@@ -2429,6 +2431,7 @@ class _Translations$settings$tr extends Translations$settings$fr {
 	@override String get contact => 'Bize ulaş';
 	@override String get privacy => 'Gizlilik';
 	@override String get terms => 'Kullanım koşulları';
+	@override String get bibleApp => 'YouVersion Bible App';
 	@override String get storage => 'Depolama';
 	@override String get bibleAudio => 'İndirilen sesli Kutsal Kitap';
 }
@@ -4136,6 +4139,9 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get pause => 'Duraklat';
 	@override String get creditHint => 'Trésorsonore sitesini aç';
 	@override String get creditHintBsb => 'OpenBible.com sitesini aç';
+	@override String get creditHintStreamed => 'Bu kaydın haklarını gör';
+	@override String get streamedOnly => 'Bu Kutsal Kitap internetle dinlenir: telefonda saklanamaz.';
+	@override String readHeard({required Object version}) => 'Duyduğun metni oku · ${version}';
 	@override String get progress => 'Bölüm ilerlemesi';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} dk ${s} sn';
@@ -4279,6 +4285,44 @@ class _Translations$bible$v2$tr extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$tr compareSheet = _Translations$bible$v2$compareSheet$tr._(_root);
 	@override late final _Translations$bible$v2$tags$tr tags = _Translations$bible$v2$tags$tr._(_root);
 	@override late final _Translations$bible$v2$aroundPage$tr aroundPage = _Translations$bible$v2$aroundPage$tr._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$tr extends Translations$bible$find$fr {
+	_Translations$bible$find$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Arama fikirleri';
+	@override String get tryWith => 'Şunu dene';
+	@override String resultsFor({required Object word}) => '“${word}” için sonuçlar';
+	@override String get related => 'Yakın konular';
+	@override String get images => 'Ayet görselleri';
+	@override String get imagesText => 'Bir kelime, paylaşılacak görseller';
+	@override String get imagesHint => 'Bir kelime: esenlik, sevgi…';
+	@override String imagesNone({required Object word}) => '“${word}” için görsel yok. Başka bir kelime dene.';
+	@override String get shareImage => 'Görseli paylaş';
+	@override String get readVerse => 'Ayeti oku';
+	@override String imageOf({required Object passage}) => 'Görsel: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'esenlik',
+		'love': 'sevgi',
+		'faith': 'iman',
+		'hope': 'umut',
+		'forgiveness': 'bağışlama',
+		'fear': 'korku',
+		'joy': 'sevinç',
+		'patience': 'sabır',
+		'strength': 'güç',
+		'healing': 'şifa',
+		'prayer': 'dua',
+		'grace': 'lütuf',
+		'wisdom': 'bilgelik',
+		'gratitude': 'şükran',
+		'marriage': 'evlilik',
+		'family': 'aile',
+	};
 }
 
 // Path: disciples.finances
@@ -6411,6 +6455,7 @@ extension on TranslationsTr {
 			'app.shareInvite' => 'CMFI Connect uygulamasını indir',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect\'te ${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'YouVersion\'ın Bible App uygulaması ücretsizdir. CMFI Connect, YouVersion\'a bağlı değildir.',
 			'common.retry' => 'Tekrar dene',
 			'common.cancel' => 'Vazgeç',
 			'common.save' => 'Kaydet',
@@ -6916,9 +6961,9 @@ extension on TranslationsTr {
 			'newItem.codeTaken' => 'Bu kodu bir standart öğe ya da öğelerinden biri (arşivlenmiş olsa bile) zaten kullanıyor.',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Müjdecilik',
-			'newItem.editTitle' => 'Öğeyi düzenle',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Öğeyi düzenle',
 			'newItem.save' => 'Kaydet',
 			'newItem.saved' => ({required Object code}) => '${code} güncellendi.',
 			'newItem.measuresKept' => 'Ölçtüğü şey değişmez: önceden doldurulan günler onu korur.',
@@ -7430,9 +7475,9 @@ extension on TranslationsTr {
 			'premium.yearTitle' => '“Tanrı ile bir yılın”',
 			'premium.yearText' => 'Yılının hikâyesi: bağlılığın, dua sürelerin, öne çıkan anların; saklaman ve paylaşman için.',
 			'premium.freeForAll' => 'Kutsal Kitap, dua, inziva zamanları, rapor ve ilahiler herkes için ücretsiz kalır.',
-			'premium.includes' => 'Premium ile',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premium ile',
 			'premium.end.channel' => 'Premium\'un sonu',
 			'premium.end.weekTitle' => 'Premium\'un yakında bitiyor',
 			'premium.end.weekBody' => ({required Object date}) => '${date} tarihine kadar 7 gün kaldı. Yılını ve widget\'ını korumak için uzat.',
@@ -7944,9 +7989,9 @@ extension on TranslationsTr {
 			'bible.downloadDone' => ({required Object version}) => '${version} telefonunda',
 			'bible.removeDownload' => 'Telefondan kaldır',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} telefonundan kaldırılsın mı?',
-			'bible.removeDownloadText' => 'Daha önce okuduğun bölümler çevrimdışı erişilebilir kalır.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Daha önce okuduğun bölümler çevrimdışı erişilebilir kalır.',
 			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
 			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
 			'bible.marks' => 'Ayetlerim',
@@ -8018,6 +8063,9 @@ extension on TranslationsTr {
 			'bible.listen.pause' => 'Duraklat',
 			'bible.listen.creditHint' => 'Trésorsonore sitesini aç',
 			'bible.listen.creditHintBsb' => 'OpenBible.com sitesini aç',
+			'bible.listen.creditHintStreamed' => 'Bu kaydın haklarını gör',
+			'bible.listen.streamedOnly' => 'Bu Kutsal Kitap internetle dinlenir: telefonda saklanamaz.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Duyduğun metni oku · ${version}',
 			'bible.listen.progress' => 'Bölüm ilerlemesi',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} dk ${s} sn',
@@ -8202,6 +8250,33 @@ extension on TranslationsTr {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} referansı gör', other: '${n} referansın tümünü gör', ), 
 			'bible.v2.aroundPage.review' => 'Tekrar et',
 			'bible.v2.aroundPage.learn' => 'Ezberle',
+			'bible.find.ideas' => 'Arama fikirleri',
+			'bible.find.tryWith' => 'Şunu dene',
+			'bible.find.resultsFor' => ({required Object word}) => '“${word}” için sonuçlar',
+			'bible.find.related' => 'Yakın konular',
+			'bible.find.images' => 'Ayet görselleri',
+			'bible.find.imagesText' => 'Bir kelime, paylaşılacak görseller',
+			'bible.find.imagesHint' => 'Bir kelime: esenlik, sevgi…',
+			'bible.find.imagesNone' => ({required Object word}) => '“${word}” için görsel yok. Başka bir kelime dene.',
+			'bible.find.shareImage' => 'Görseli paylaş',
+			'bible.find.readVerse' => 'Ayeti oku',
+			'bible.find.imageOf' => ({required Object passage}) => 'Görsel: ${passage}',
+			'bible.find.themes.peace' => 'esenlik',
+			'bible.find.themes.love' => 'sevgi',
+			'bible.find.themes.faith' => 'iman',
+			'bible.find.themes.hope' => 'umut',
+			'bible.find.themes.forgiveness' => 'bağışlama',
+			'bible.find.themes.fear' => 'korku',
+			'bible.find.themes.joy' => 'sevinç',
+			'bible.find.themes.patience' => 'sabır',
+			'bible.find.themes.strength' => 'güç',
+			'bible.find.themes.healing' => 'şifa',
+			'bible.find.themes.prayer' => 'dua',
+			'bible.find.themes.grace' => 'lütuf',
+			'bible.find.themes.wisdom' => 'bilgelik',
+			'bible.find.themes.gratitude' => 'şükran',
+			'bible.find.themes.marriage' => 'evlilik',
+			'bible.find.themes.family' => 'aile',
 			'profilePhoto.title' => 'Profil fotoğrafı',
 			'profilePhoto.add' => 'Profil fotoğrafı ekle',
 			'profilePhoto.change' => 'Profil fotoğrafını değiştir',
@@ -8428,6 +8503,8 @@ extension on TranslationsTr {
 			'documents.admin.category' => 'Kategori',
 			'documents.admin.noCategory' => 'Yok',
 			'documents.admin.newCategory' => 'Yeni kategori',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Kategori adı',
 			'documents.admin.visibility' => 'Yayın',
 			'documents.admin.published' => 'Şimdi yayımla',
@@ -8459,8 +8536,6 @@ extension on TranslationsTr {
 			'biblePlan.newTestament' => 'Yeni Antlaşma',
 			'biblePlan.order' => 'Sıra',
 			'biblePlan.orders.canonical' => 'Kitap kitap',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Her gün EA + YA',
 			'biblePlan.reminder' => 'Günlük hatırlatma',
 			'biblePlan.reminderAt' => 'Hatırlatma saati',
@@ -8942,6 +9017,8 @@ extension on TranslationsTr {
 			'finances.report.debtsDown' => 'azalıyor',
 			'finances.report.debtsSame' => 'bu ay ödeme yok',
 			'finances.report.noDebt' => 'borç yok',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Gelir',
 			'finances.report.tithe' => 'Ondalık',
 			'finances.report.saved' => 'Biriktirilen',
@@ -8973,8 +9050,6 @@ extension on TranslationsTr {
 			'finances.wisdom.titles.4' => 'Beklenmedik durumlar için yastık',
 			'finances.wisdom.titles.5' => 'Küçük tutarlar birikir',
 			'finances.wisdom.titles.6' => 'Her kuruşa bir görev ver',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'İmkânlarının altında yaşa',
 			'finances.wisdom.titles.8' => 'Yeni borç yok',
 			'finances.wisdom.titles.9' => 'Kartopu',
@@ -9433,6 +9508,7 @@ extension on TranslationsTr {
 			'settings.contact' => 'Bize ulaş',
 			'settings.privacy' => 'Gizlilik',
 			'settings.terms' => 'Kullanım koşulları',
+			'settings.bibleApp' => 'YouVersion Bible App',
 			'settings.storage' => 'Depolama',
 			'settings.bibleAudio' => 'İndirilen sesli Kutsal Kitap',
 			'reading.title' => 'Okumam',
@@ -9455,6 +9531,8 @@ extension on TranslationsTr {
 			'reading.mine' => 'Devam eden kitaplarım',
 			'reading.choose' => 'Okunan kitabı seç',
 			'reading.change' => 'Değiştir',
+			_ => null,
+		} ?? switch (path) {
 			'reading.current' => 'Şimdiki kitap',
 			'reading.readUpTo' => ({required Object page}) => '${page}. sayfaya kadar okundu',
 			'reading.willReach' => ({required Object total, required Object page}) => '${total} sayfanın ${page}. sayfasına ulaşırsın',
@@ -9487,8 +9565,6 @@ extension on TranslationsTr {
 			'reading.edit' => 'Düzenle',
 			'reading.editTitle' => 'Kitabı düzenle',
 			'reading.save' => 'Kaydet',
-			_ => null,
-		} ?? switch (path) {
 			'reading.saved' => 'Kitap güncellendi.',
 			'games.soonTitle' => 'Oyunlar yakında geliyor',
 			'games.soonText' => 'Sözü oynayarak öğren: seviyeler, puanlar ve üyeler arasında bir sıralama. Biraz daha sabır!',

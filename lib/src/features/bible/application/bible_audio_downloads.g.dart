@@ -48,7 +48,7 @@ final class BibleAudioDownloadsProvider
 }
 
 String _$bibleAudioDownloadsHash() =>
-    r'7035186cf488e644002b97ab751fb11756facabc';
+    r'21abab28ead0d448a107e7681f1df7b39be4a0b7';
 
 /// The Trésorsonore books downloaded to listen without network (spec §5.6),
 /// always free. State: each book downloading → its progress, 0 to 1.
@@ -113,7 +113,7 @@ final class KeptAudioBooksProvider
   }
 }
 
-String _$keptAudioBooksHash() => r'40e4183e862e0bbde5088535556abe8e5d1b9520';
+String _$keptAudioBooksHash() => r'e50e00d7f8a0db40b2d714ef38b997f238c35d4c';
 
 /// Every chapter of [book] in [variant] is on the phone.
 
@@ -238,4 +238,4 @@ final class UnfinishedAudioBooksProvider
 }
 
 String _$unfinishedAudioBooksHash() =>
-    r'2bbc0dc842f8668158abdc897fcf2e8d34cb125c';
+    r'c74fb6494a037fff7f2d1a5024b0c26070eded8c';

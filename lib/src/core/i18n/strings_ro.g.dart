@@ -115,6 +115,7 @@ class _Translations$app$ro extends Translations$app$fr {
 	@override String get shareInvite => 'Descarcă aplicația CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} pe CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Bible App de la YouVersion este gratuită. CMFI Connect nu este afiliată cu YouVersion.';
 }
 
 // Path: common
@@ -1335,6 +1336,7 @@ class _Translations$bible$ro extends Translations$bible$fr {
 	@override String get noteOpen => 'Arată nota';
 	@override late final _Translations$bible$studyHome$ro studyHome = _Translations$bible$studyHome$ro._(_root);
 	@override late final _Translations$bible$v2$ro v2 = _Translations$bible$v2$ro._(_root);
+	@override late final _Translations$bible$find$ro find = _Translations$bible$find$ro._(_root);
 }
 
 // Path: profilePhoto
@@ -2526,6 +2528,7 @@ class _Translations$settings$ro extends Translations$settings$fr {
 	@override String get contact => 'Contactează-ne';
 	@override String get privacy => 'Confidențialitate';
 	@override String get terms => 'Condiții de utilizare';
+	@override String get bibleApp => 'Bible App de la YouVersion';
 	@override String get storage => 'Stocare';
 	@override String get bibleAudio => 'Biblia audio descărcată';
 }
@@ -4275,6 +4278,9 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get pause => 'Pauză';
 	@override String get creditHint => 'Deschide site-ul Trésorsonore';
 	@override String get creditHintBsb => 'Deschide site-ul OpenBible.com';
+	@override String get creditHintStreamed => 'Vezi drepturile acestei înregistrări';
+	@override String get streamedOnly => 'Această Biblie se ascultă cu internet: nu se păstrează pe telefon.';
+	@override String readHeard({required Object version}) => 'Citește textul pe care îl auzi · ${version}';
 	@override String get progress => 'Progresul capitolului';
 	@override String progressValue({required Object position, required Object duration}) => '${position} din ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4419,6 +4425,44 @@ class _Translations$bible$v2$ro extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ro compareSheet = _Translations$bible$v2$compareSheet$ro._(_root);
 	@override late final _Translations$bible$v2$tags$ro tags = _Translations$bible$v2$tags$ro._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ro aroundPage = _Translations$bible$v2$aroundPage$ro._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ro extends Translations$bible$find$fr {
+	_Translations$bible$find$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Idei de căutare';
+	@override String get tryWith => 'Încearcă';
+	@override String resultsFor({required Object word}) => 'Rezultate pentru „${word}”';
+	@override String get related => 'Teme apropiate';
+	@override String get images => 'Imagini cu versete';
+	@override String get imagesText => 'Un cuvânt, imagini de distribuit';
+	@override String get imagesHint => 'Un cuvânt: pace, iubire…';
+	@override String imagesNone({required Object word}) => 'Nicio imagine pentru „${word}”. Încearcă alt cuvânt.';
+	@override String get shareImage => 'Distribuie imaginea';
+	@override String get readVerse => 'Citește versetul';
+	@override String imageOf({required Object passage}) => 'Imagine din ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'pace',
+		'love': 'iubire',
+		'faith': 'credință',
+		'hope': 'speranță',
+		'forgiveness': 'iertare',
+		'fear': 'frică',
+		'joy': 'bucurie',
+		'patience': 'răbdare',
+		'strength': 'putere',
+		'healing': 'vindecare',
+		'prayer': 'rugăciune',
+		'grace': 'har',
+		'wisdom': 'înțelepciune',
+		'gratitude': 'recunoștință',
+		'marriage': 'căsătorie',
+		'family': 'familie',
+	};
 }
 
 // Path: disciples.finances
@@ -6581,6 +6625,7 @@ extension on TranslationsRo {
 			'app.shareInvite' => 'Descarcă aplicația CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} pe CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Bible App de la YouVersion este gratuită. CMFI Connect nu este afiliată cu YouVersion.',
 			'common.retry' => 'Încearcă din nou',
 			'common.cancel' => 'Anulează',
 			'common.save' => 'Salvează',
@@ -7086,9 +7131,9 @@ extension on TranslationsRo {
 			'newItem.codeTaken' => 'Acest cod este deja folosit, de un element standard sau de unul dintre elementele tale (chiar arhivat).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evanghelizare',
-			'newItem.editTitle' => 'Modifică elementul',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Modifică elementul',
 			'newItem.save' => 'Salvează',
 			'newItem.saved' => ({required Object code}) => '${code} a fost actualizat.',
 			'newItem.measuresKept' => 'Ce măsoară nu se schimbă: zilele deja completate îl păstrează.',
@@ -7600,9 +7645,9 @@ extension on TranslationsRo {
 			'premium.yearTitle' => '„Anul tău cu Dumnezeu”',
 			'premium.yearText' => 'Povestea anului tău: credincioșia ta, timpul tău de rugăciune, momentele tale de vârf, de păstrat și de împărtășit.',
 			'premium.freeForAll' => 'Biblia, rugăciunea, retragerile, raportul și cântările rămân gratuite pentru toți.',
-			'premium.includes' => 'Cu Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Cu Premium',
 			'premium.end.channel' => 'Sfârșitul Premium',
 			'premium.end.weekTitle' => 'Premium se termină în curând',
 			'premium.end.weekBody' => ({required Object date}) => 'Au mai rămas 7 zile, până pe ${date}. Prelungește-l ca să-ți păstrezi anul și widgetul.',
@@ -8114,9 +8159,9 @@ extension on TranslationsRo {
 			'bible.downloadDone' => ({required Object version}) => '${version} este pe telefonul tău',
 			'bible.removeDownload' => 'Elimină de pe telefon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Elimini ${version} de pe telefon?',
-			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
 			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
 			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
 			'bible.marks' => 'Versetele mele',
@@ -8188,6 +8233,9 @@ extension on TranslationsRo {
 			'bible.listen.pause' => 'Pauză',
 			'bible.listen.creditHint' => 'Deschide site-ul Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Deschide site-ul OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Vezi drepturile acestei înregistrări',
+			'bible.listen.streamedOnly' => 'Această Biblie se ascultă cu internet: nu se păstrează pe telefon.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Citește textul pe care îl auzi · ${version}',
 			'bible.listen.progress' => 'Progresul capitolului',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} din ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8372,6 +8420,33 @@ extension on TranslationsRo {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Vezi o referință', few: 'Vezi toate cele ${n} referințe', other: 'Vezi toate cele ${n} de referințe', ), 
 			'bible.v2.aroundPage.review' => 'Recapitulează',
 			'bible.v2.aroundPage.learn' => 'Învață pe de rost',
+			'bible.find.ideas' => 'Idei de căutare',
+			'bible.find.tryWith' => 'Încearcă',
+			'bible.find.resultsFor' => ({required Object word}) => 'Rezultate pentru „${word}”',
+			'bible.find.related' => 'Teme apropiate',
+			'bible.find.images' => 'Imagini cu versete',
+			'bible.find.imagesText' => 'Un cuvânt, imagini de distribuit',
+			'bible.find.imagesHint' => 'Un cuvânt: pace, iubire…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Nicio imagine pentru „${word}”. Încearcă alt cuvânt.',
+			'bible.find.shareImage' => 'Distribuie imaginea',
+			'bible.find.readVerse' => 'Citește versetul',
+			'bible.find.imageOf' => ({required Object passage}) => 'Imagine din ${passage}',
+			'bible.find.themes.peace' => 'pace',
+			'bible.find.themes.love' => 'iubire',
+			'bible.find.themes.faith' => 'credință',
+			'bible.find.themes.hope' => 'speranță',
+			'bible.find.themes.forgiveness' => 'iertare',
+			'bible.find.themes.fear' => 'frică',
+			'bible.find.themes.joy' => 'bucurie',
+			'bible.find.themes.patience' => 'răbdare',
+			'bible.find.themes.strength' => 'putere',
+			'bible.find.themes.healing' => 'vindecare',
+			'bible.find.themes.prayer' => 'rugăciune',
+			'bible.find.themes.grace' => 'har',
+			'bible.find.themes.wisdom' => 'înțelepciune',
+			'bible.find.themes.gratitude' => 'recunoștință',
+			'bible.find.themes.marriage' => 'căsătorie',
+			'bible.find.themes.family' => 'familie',
 			'profilePhoto.title' => 'Fotografie de profil',
 			'profilePhoto.add' => 'Adaugă o fotografie de profil',
 			'profilePhoto.change' => 'Schimbă fotografia de profil',
@@ -8598,6 +8673,8 @@ extension on TranslationsRo {
 			'documents.admin.category' => 'Categorie',
 			'documents.admin.noCategory' => 'Niciuna',
 			'documents.admin.newCategory' => 'Categorie nouă',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Numele categoriei',
 			'documents.admin.visibility' => 'Publicare',
 			'documents.admin.published' => 'Publică acum',
@@ -8629,8 +8706,6 @@ extension on TranslationsRo {
 			'biblePlan.newTestament' => 'Noul Testament',
 			'biblePlan.order' => 'Ordine',
 			'biblePlan.orders.canonical' => 'Carte după carte',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'VT + NT în fiecare zi',
 			'biblePlan.reminder' => 'Memento zilnic',
 			'biblePlan.reminderAt' => 'Ora mementoului',
@@ -9112,6 +9187,8 @@ extension on TranslationsRo {
 			'finances.report.debtsDown' => 'în scădere',
 			'finances.report.debtsSame' => 'nicio rambursare luna aceasta',
 			'finances.report.noDebt' => 'fără datorii',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Venituri',
 			'finances.report.tithe' => 'Zeciuială',
 			'finances.report.saved' => 'Economisit',
@@ -9143,8 +9220,6 @@ extension on TranslationsRo {
 			'finances.wisdom.titles.4' => 'O rezervă pentru neprevăzut',
 			'finances.wisdom.titles.5' => 'Sumele mici se adună',
 			'finances.wisdom.titles.6' => 'Dă fiecărui ban o misiune',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Trăiește sub posibilitățile tale',
 			'finances.wisdom.titles.8' => 'Nicio datorie nouă',
 			'finances.wisdom.titles.9' => 'Bulgărele de zăpadă',
@@ -9604,6 +9679,7 @@ extension on TranslationsRo {
 			'settings.contact' => 'Contactează-ne',
 			'settings.privacy' => 'Confidențialitate',
 			'settings.terms' => 'Condiții de utilizare',
+			'settings.bibleApp' => 'Bible App de la YouVersion',
 			'settings.storage' => 'Stocare',
 			'settings.bibleAudio' => 'Biblia audio descărcată',
 			'reading.title' => 'Lectura mea',
@@ -9625,6 +9701,8 @@ extension on TranslationsRo {
 			'reading.pick' => 'Ce carte citești?',
 			'reading.mine' => 'Cărțile mele în curs',
 			'reading.choose' => 'Alege cartea citită',
+			_ => null,
+		} ?? switch (path) {
 			'reading.change' => 'Schimbă',
 			'reading.current' => 'Cartea curentă',
 			'reading.readUpTo' => ({required Object page}) => 'Citită deja până la pagina ${page}',
@@ -9657,8 +9735,6 @@ extension on TranslationsRo {
 			'reading.bookOf' => ({required Object title}) => 'Carte: ${title}',
 			'reading.edit' => 'Modifică',
 			'reading.editTitle' => 'Modifică cartea',
-			_ => null,
-		} ?? switch (path) {
 			'reading.save' => 'Salvează',
 			'reading.saved' => 'Carte actualizată.',
 			'games.soonTitle' => 'Jocurile vin în curând',

@@ -115,6 +115,7 @@ class _Translations$app$vi extends Translations$app$fr {
 	@override String get shareInvite => 'Tải ứng dụng CMFI Connect nhé';
 	@override String shareOnApp({required Object what}) => '${what} trên CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Bible App của YouVersion miễn phí. CMFI Connect không liên kết với YouVersion.';
 }
 
 // Path: common
@@ -1273,6 +1274,7 @@ class _Translations$bible$vi extends Translations$bible$fr {
 	@override String get noteOpen => 'Xem ghi chú';
 	@override late final _Translations$bible$studyHome$vi studyHome = _Translations$bible$studyHome$vi._(_root);
 	@override late final _Translations$bible$v2$vi v2 = _Translations$bible$v2$vi._(_root);
+	@override late final _Translations$bible$find$vi find = _Translations$bible$find$vi._(_root);
 }
 
 // Path: profilePhoto
@@ -2332,6 +2334,7 @@ class _Translations$settings$vi extends Translations$settings$fr {
 	@override String get contact => 'Liên hệ với chúng tôi';
 	@override String get privacy => 'Quyền riêng tư';
 	@override String get terms => 'Điều khoản sử dụng';
+	@override String get bibleApp => 'Bible App của YouVersion';
 	@override String get storage => 'Bộ nhớ';
 	@override String get bibleAudio => 'Kinh Thánh nói đã tải';
 }
@@ -3997,6 +4000,9 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get pause => 'Tạm dừng';
 	@override String get creditHint => 'Mở trang web Trésorsonore';
 	@override String get creditHintBsb => 'Mở trang OpenBible.com';
+	@override String get creditHintStreamed => 'Xem bản quyền của bản ghi âm này';
+	@override String get streamedOnly => 'Bản Kinh Thánh này cần mạng để nghe: không thể lưu trên điện thoại.';
+	@override String readHeard({required Object version}) => 'Đọc bản văn đang nghe · ${version}';
 	@override String get progress => 'Tiến độ chương';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} phút ${s} giây';
@@ -4139,6 +4145,44 @@ class _Translations$bible$v2$vi extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$vi compareSheet = _Translations$bible$v2$compareSheet$vi._(_root);
 	@override late final _Translations$bible$v2$tags$vi tags = _Translations$bible$v2$tags$vi._(_root);
 	@override late final _Translations$bible$v2$aroundPage$vi aroundPage = _Translations$bible$v2$aroundPage$vi._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$vi extends Translations$bible$find$fr {
+	_Translations$bible$find$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Gợi ý tìm kiếm';
+	@override String get tryWith => 'Thử với';
+	@override String resultsFor({required Object word}) => 'Kết quả cho “${word}”';
+	@override String get related => 'Chủ đề gần';
+	@override String get images => 'Hình ảnh câu Kinh Thánh';
+	@override String get imagesText => 'Một từ, những hình ảnh để chia sẻ';
+	@override String get imagesHint => 'Một từ: bình an, yêu thương…';
+	@override String imagesNone({required Object word}) => 'Không có hình ảnh cho “${word}”. Hãy thử từ khác.';
+	@override String get shareImage => 'Chia sẻ hình ảnh';
+	@override String get readVerse => 'Đọc câu Kinh Thánh';
+	@override String imageOf({required Object passage}) => 'Hình ảnh ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'bình an',
+		'love': 'yêu thương',
+		'faith': 'đức tin',
+		'hope': 'hy vọng',
+		'forgiveness': 'tha thứ',
+		'fear': 'sợ hãi',
+		'joy': 'vui mừng',
+		'patience': 'kiên nhẫn',
+		'strength': 'sức mạnh',
+		'healing': 'chữa lành',
+		'prayer': 'cầu nguyện',
+		'grace': 'ân điển',
+		'wisdom': 'khôn ngoan',
+		'gratitude': 'biết ơn',
+		'marriage': 'hôn nhân',
+		'family': 'gia đình',
+	};
 }
 
 // Path: disciples.finances
@@ -6242,6 +6286,7 @@ extension on TranslationsVi {
 			'app.shareInvite' => 'Tải ứng dụng CMFI Connect nhé',
 			'app.shareOnApp' => ({required Object what}) => '${what} trên CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Bible App của YouVersion miễn phí. CMFI Connect không liên kết với YouVersion.',
 			'common.retry' => 'Thử lại',
 			'common.cancel' => 'Hủy',
 			'common.save' => 'Lưu',
@@ -6747,9 +6792,9 @@ extension on TranslationsVi {
 			'newItem.codeTaken' => 'Mã này đã được dùng, bởi một mục mặc định hoặc một mục của bạn (kể cả mục đã lưu trữ).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Truyền giảng',
-			'newItem.editTitle' => 'Sửa mục',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Sửa mục',
 			'newItem.save' => 'Lưu',
 			'newItem.saved' => ({required Object code}) => 'Đã cập nhật ${code}.',
 			'newItem.measuresKept' => 'Cách đo không thay đổi: những ngày đã điền vẫn giữ nguyên.',
@@ -7261,9 +7306,9 @@ extension on TranslationsVi {
 			'premium.yearTitle' => '“Năm của bạn với Đức Chúa Trời”',
 			'premium.yearText' => 'Câu chuyện về năm của bạn: sự thành tín, thời gian cầu nguyện, những điểm nổi bật, để lưu giữ và chia sẻ.',
 			'premium.freeForAll' => 'Kinh Thánh, cầu nguyện, giờ tĩnh nguyện, báo cáo và thánh ca vẫn miễn phí cho mọi người.',
-			'premium.includes' => 'Với Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Với Premium',
 			'premium.end.channel' => 'Premium sắp hết hạn',
 			'premium.end.weekTitle' => 'Premium của bạn sắp hết hạn',
 			'premium.end.weekBody' => ({required Object date}) => 'Còn 7 ngày, đến ${date}. Hãy gia hạn để giữ năm của bạn và tiện ích.',
@@ -7775,9 +7820,9 @@ extension on TranslationsVi {
 			'bible.downloadDone' => ({required Object version}) => '${version} đã có trên điện thoại của bạn',
 			'bible.removeDownload' => 'Xóa khỏi điện thoại',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Xóa ${version} khỏi điện thoại?',
-			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
 			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
 			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
 			'bible.marks' => 'Các câu của tôi',
@@ -7849,6 +7894,9 @@ extension on TranslationsVi {
 			'bible.listen.pause' => 'Tạm dừng',
 			'bible.listen.creditHint' => 'Mở trang web Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Mở trang OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Xem bản quyền của bản ghi âm này',
+			'bible.listen.streamedOnly' => 'Bản Kinh Thánh này cần mạng để nghe: không thể lưu trên điện thoại.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Đọc bản văn đang nghe · ${version}',
 			'bible.listen.progress' => 'Tiến độ chương',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} phút ${s} giây',
@@ -8033,6 +8081,33 @@ extension on TranslationsVi {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Xem tất cả ${n} tham chiếu', ), 
 			'bible.v2.aroundPage.review' => 'Ôn lại',
 			'bible.v2.aroundPage.learn' => 'Học thuộc lòng',
+			'bible.find.ideas' => 'Gợi ý tìm kiếm',
+			'bible.find.tryWith' => 'Thử với',
+			'bible.find.resultsFor' => ({required Object word}) => 'Kết quả cho “${word}”',
+			'bible.find.related' => 'Chủ đề gần',
+			'bible.find.images' => 'Hình ảnh câu Kinh Thánh',
+			'bible.find.imagesText' => 'Một từ, những hình ảnh để chia sẻ',
+			'bible.find.imagesHint' => 'Một từ: bình an, yêu thương…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Không có hình ảnh cho “${word}”. Hãy thử từ khác.',
+			'bible.find.shareImage' => 'Chia sẻ hình ảnh',
+			'bible.find.readVerse' => 'Đọc câu Kinh Thánh',
+			'bible.find.imageOf' => ({required Object passage}) => 'Hình ảnh ${passage}',
+			'bible.find.themes.peace' => 'bình an',
+			'bible.find.themes.love' => 'yêu thương',
+			'bible.find.themes.faith' => 'đức tin',
+			'bible.find.themes.hope' => 'hy vọng',
+			'bible.find.themes.forgiveness' => 'tha thứ',
+			'bible.find.themes.fear' => 'sợ hãi',
+			'bible.find.themes.joy' => 'vui mừng',
+			'bible.find.themes.patience' => 'kiên nhẫn',
+			'bible.find.themes.strength' => 'sức mạnh',
+			'bible.find.themes.healing' => 'chữa lành',
+			'bible.find.themes.prayer' => 'cầu nguyện',
+			'bible.find.themes.grace' => 'ân điển',
+			'bible.find.themes.wisdom' => 'khôn ngoan',
+			'bible.find.themes.gratitude' => 'biết ơn',
+			'bible.find.themes.marriage' => 'hôn nhân',
+			'bible.find.themes.family' => 'gia đình',
 			'profilePhoto.title' => 'Ảnh đại diện',
 			'profilePhoto.add' => 'Thêm ảnh đại diện',
 			'profilePhoto.change' => 'Đổi ảnh đại diện',
@@ -8259,6 +8334,8 @@ extension on TranslationsVi {
 			'documents.admin.category' => 'Danh mục',
 			'documents.admin.noCategory' => 'Không có',
 			'documents.admin.newCategory' => 'Danh mục mới',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Tên danh mục',
 			'documents.admin.visibility' => 'Đăng tải',
 			'documents.admin.published' => 'Đăng ngay',
@@ -8290,8 +8367,6 @@ extension on TranslationsVi {
 			'biblePlan.newTestament' => 'Tân Ước',
 			'biblePlan.order' => 'Thứ tự',
 			'biblePlan.orders.canonical' => 'Từng sách một',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Cựu Ước + Tân Ước mỗi ngày',
 			'biblePlan.reminder' => 'Nhắc nhở hằng ngày',
 			'biblePlan.reminderAt' => 'Giờ nhắc',
@@ -8773,6 +8848,8 @@ extension on TranslationsVi {
 			'finances.report.debtsDown' => 'đang giảm',
 			'finances.report.debtsSame' => 'tháng này chưa trả',
 			'finances.report.noDebt' => 'không có nợ',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Thu nhập',
 			'finances.report.tithe' => 'Phần mười',
 			'finances.report.saved' => 'Đã để dành',
@@ -8804,8 +8881,6 @@ extension on TranslationsVi {
 			'finances.wisdom.titles.4' => 'Quỹ dự phòng',
 			'finances.wisdom.titles.5' => 'Tích tiểu thành đại',
 			'finances.wisdom.titles.6' => 'Giao việc cho từng đồng',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Sống dưới mức thu nhập',
 			'finances.wisdom.titles.8' => 'Không thêm nợ mới',
 			'finances.wisdom.titles.9' => 'Quả cầu tuyết',
@@ -9264,6 +9339,7 @@ extension on TranslationsVi {
 			'settings.contact' => 'Liên hệ với chúng tôi',
 			'settings.privacy' => 'Quyền riêng tư',
 			'settings.terms' => 'Điều khoản sử dụng',
+			'settings.bibleApp' => 'Bible App của YouVersion',
 			'settings.storage' => 'Bộ nhớ',
 			'settings.bibleAudio' => 'Kinh Thánh nói đã tải',
 			'reading.title' => 'Việc đọc sách của tôi',
@@ -9286,6 +9362,8 @@ extension on TranslationsVi {
 			'reading.mine' => 'Các cuốn sách tôi đang đọc',
 			'reading.choose' => 'Chọn cuốn sách đang đọc',
 			'reading.change' => 'Thay đổi',
+			_ => null,
+		} ?? switch (path) {
 			'reading.current' => 'Cuốn sách hiện tại',
 			'reading.readUpTo' => ({required Object page}) => 'Đã đọc đến trang ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Bạn sẽ đến trang ${page}/${total}',
@@ -9318,8 +9396,6 @@ extension on TranslationsVi {
 			'reading.edit' => 'Sửa',
 			'reading.editTitle' => 'Sửa thông tin sách',
 			'reading.save' => 'Lưu',
-			_ => null,
-		} ?? switch (path) {
 			'reading.saved' => 'Đã cập nhật sách.',
 			'games.soonTitle' => 'Trò chơi sắp ra mắt',
 			'games.soonText' => 'Học Lời Chúa trong lúc chơi: các cấp độ, điểm số và bảng xếp hạng giữa các thành viên. Chỉ cần kiên nhẫn thêm một chút!',

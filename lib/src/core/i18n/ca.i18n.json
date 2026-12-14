@@ -5,7 +5,8 @@
     "languageName": "Català",
     "shareInvite": "Descarrega l'app CMFI Connect",
     "shareOnApp": "{what} a CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "La Bible App de YouVersion és gratuïta. CMFI Connect no està afiliada a YouVersion."
   },
   "common": {
     "retry": "Torna-ho a provar",
@@ -2052,6 +2053,9 @@
       "pause": "Pausa",
       "creditHint": "Obre el web de Trésorsonore",
       "creditHintBsb": "Obre el lloc OpenBible.com",
+      "creditHintStreamed": "Veure els drets d'aquest enregistrament",
+      "streamedOnly": "Aquesta Bíblia s'escolta amb connexió: no es desa al telèfon.",
+      "readHeard": "Llegeix el text que escoltes · {version}",
       "progress": "Progrés del capítol",
       "progressValue": "{position} de {duration}",
       "minutes": "{m} min {s} s",
@@ -2255,6 +2259,37 @@
         },
         "review": "Repassa",
         "learn": "Aprèn de memòria"
+      }
+    },
+    "find": {
+      "ideas": "Idees de cerca",
+      "tryWith": "Prova amb",
+      "resultsFor": "Resultats per a «{word}»",
+      "related": "Temes propers",
+      "images": "Imatges de versicles",
+      "imagesText": "Una paraula, imatges per compartir",
+      "imagesHint": "Una paraula: pau, amor…",
+      "imagesNone": "Cap imatge per a «{word}». Prova una altra paraula.",
+      "shareImage": "Comparteix la imatge",
+      "readVerse": "Llegeix el versicle",
+      "imageOf": "Imatge de {passage}",
+      "themes(map)": {
+        "peace": "pau",
+        "love": "amor",
+        "faith": "fe",
+        "hope": "esperança",
+        "forgiveness": "perdó",
+        "fear": "por",
+        "joy": "alegria",
+        "patience": "paciència",
+        "strength": "força",
+        "healing": "guarició",
+        "prayer": "pregària",
+        "grace": "gràcia",
+        "wisdom": "saviesa",
+        "gratitude": "gratitud",
+        "marriage": "matrimoni",
+        "family": "família"
       }
     }
   },
@@ -3945,6 +3980,7 @@
     "contact": "Contacta amb nosaltres",
     "privacy": "Privadesa",
     "terms": "Condicions d'ús",
+    "bibleApp": "Bible App de YouVersion",
     "storage": "Emmagatzematge",
     "bibleAudio": "Bíblia en àudio descarregada"
   },

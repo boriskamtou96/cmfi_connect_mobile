@@ -5,7 +5,8 @@
     "languageName": "Português",
     "shareInvite": "Descarrega a app CMFI Connect",
     "shareOnApp": "{what} no CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "A Bible App da YouVersion é gratuita. A CMFI Connect não é afiliada à YouVersion."
   },
   "common": {
     "retry": "Tentar novamente",
@@ -2052,6 +2053,9 @@
       "pause": "Pausa",
       "creditHint": "Abrir o site de Trésorsonore",
       "creditHintBsb": "Abrir o site OpenBible.com",
+      "creditHintStreamed": "Ver os direitos desta gravação",
+      "streamedOnly": "Esta Bíblia ouve-se com rede: não fica guardada no telemóvel.",
+      "readHeard": "Ler o texto que ouves · {version}",
       "progress": "Progresso do capítulo",
       "progressValue": "{position} de {duration}",
       "minutes": "{m} min {s} s",
@@ -2255,6 +2259,37 @@
         },
         "review": "Rever",
         "learn": "Decorar"
+      }
+    },
+    "find": {
+      "ideas": "Ideias de pesquisa",
+      "tryWith": "Experimenta",
+      "resultsFor": "Resultados para «{word}»",
+      "related": "Temas próximos",
+      "images": "Imagens de versículos",
+      "imagesText": "Uma palavra, imagens para partilhar",
+      "imagesHint": "Uma palavra: paz, amor…",
+      "imagesNone": "Nenhuma imagem para «{word}». Tenta outra palavra.",
+      "shareImage": "Partilhar a imagem",
+      "readVerse": "Ler o versículo",
+      "imageOf": "Imagem de {passage}",
+      "themes(map)": {
+        "peace": "paz",
+        "love": "amor",
+        "faith": "fé",
+        "hope": "esperança",
+        "forgiveness": "perdão",
+        "fear": "medo",
+        "joy": "alegria",
+        "patience": "paciência",
+        "strength": "força",
+        "healing": "cura",
+        "prayer": "oração",
+        "grace": "graça",
+        "wisdom": "sabedoria",
+        "gratitude": "gratidão",
+        "marriage": "casamento",
+        "family": "família"
       }
     }
   },
@@ -3947,6 +3982,7 @@
     "contact": "Contactar-nos",
     "privacy": "Privacidade",
     "terms": "Termos de utilização",
+    "bibleApp": "Bible App da YouVersion",
     "storage": "Armazenamento",
     "bibleAudio": "Bíblia áudio descarregada"
   },

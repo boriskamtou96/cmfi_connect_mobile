@@ -5,7 +5,8 @@
     "languageName": "Dansk",
     "shareInvite": "Download appen CMFI Connect",
     "shareOnApp": "{what} på CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersions Bible App er gratis. CMFI Connect er ikke tilknyttet YouVersion."
   },
   "common": {
     "retry": "Prøv igen",
@@ -2052,6 +2053,9 @@
       "pause": "Pause",
       "creditHint": "Åbn Trésorsonores hjemmeside",
       "creditHintBsb": "Åbn webstedet OpenBible.com",
+      "creditHintStreamed": "Se rettighederne til denne optagelse",
+      "streamedOnly": "Denne Bibel kræver netværk: den kan ikke gemmes på telefonen.",
+      "readHeard": "Læs teksten, du hører · {version}",
       "progress": "Kapitlets fremdrift",
       "progressValue": "{position} af {duration}",
       "minutes": "{m} min {s} s",
@@ -2255,6 +2259,37 @@
         },
         "review": "Repetér",
         "learn": "Lær udenad"
+      }
+    },
+    "find": {
+      "ideas": "Søgeidéer",
+      "tryWith": "Prøv",
+      "resultsFor": "Resultater for »{word}«",
+      "related": "Beslægtede temaer",
+      "images": "Versbilleder",
+      "imagesText": "Ét ord, billeder at dele",
+      "imagesHint": "Ét ord: fred, kærlighed…",
+      "imagesNone": "Intet billede til »{word}«. Prøv et andet ord.",
+      "shareImage": "Del billedet",
+      "readVerse": "Læs verset",
+      "imageOf": "Billede af {passage}",
+      "themes(map)": {
+        "peace": "fred",
+        "love": "kærlighed",
+        "faith": "tro",
+        "hope": "håb",
+        "forgiveness": "tilgivelse",
+        "fear": "frygt",
+        "joy": "glæde",
+        "patience": "tålmodighed",
+        "strength": "styrke",
+        "healing": "helbredelse",
+        "prayer": "bøn",
+        "grace": "nåde",
+        "wisdom": "visdom",
+        "gratitude": "taknemmelighed",
+        "marriage": "ægteskab",
+        "family": "familie"
       }
     }
   },
@@ -3945,6 +3980,7 @@
     "contact": "Kontakt os",
     "privacy": "Privatliv",
     "terms": "Brugsvilkår",
+    "bibleApp": "YouVersions Bible App",
     "storage": "Lager",
     "bibleAudio": "Downloadet lydbibel"
   },

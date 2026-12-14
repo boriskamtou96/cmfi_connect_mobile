@@ -5,7 +5,8 @@
     "languageName": "English",
     "shareInvite": "Download the CMFI Connect app",
     "shareOnApp": "{what} on CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "The YouVersion Bible App is free. CMFI Connect is not affiliated with YouVersion."
   },
   "common": {
     "retry": "Try again",
@@ -2052,6 +2053,9 @@
       "pause": "Pause",
       "creditHint": "Open the Trésorsonore website",
       "creditHintBsb": "Open the OpenBible.com website",
+      "creditHintStreamed": "See the credits of this recording",
+      "streamedOnly": "This Bible needs a network to listen to: it can't be kept on the phone.",
+      "readHeard": "Read the text you hear · {version}",
       "progress": "Chapter progress",
       "progressValue": "{position} of {duration}",
       "minutes": "{m} min {s} s",
@@ -2255,6 +2259,37 @@
         },
         "review": "Review",
         "learn": "Learn by heart"
+      }
+    },
+    "find": {
+      "ideas": "Search ideas",
+      "tryWith": "Try",
+      "resultsFor": "Results for “{word}”",
+      "related": "Related themes",
+      "images": "Verse images",
+      "imagesText": "One word, images to share",
+      "imagesHint": "One word: peace, love…",
+      "imagesNone": "No image for “{word}”. Try another word.",
+      "shareImage": "Share the image",
+      "readVerse": "Read the verse",
+      "imageOf": "Image of {passage}",
+      "themes(map)": {
+        "peace": "peace",
+        "love": "love",
+        "faith": "faith",
+        "hope": "hope",
+        "forgiveness": "forgiveness",
+        "fear": "fear",
+        "joy": "joy",
+        "patience": "patience",
+        "strength": "strength",
+        "healing": "healing",
+        "prayer": "prayer",
+        "grace": "grace",
+        "wisdom": "wisdom",
+        "gratitude": "gratitude",
+        "marriage": "marriage",
+        "family": "family"
       }
     }
   },
@@ -3945,6 +3980,7 @@
     "contact": "Contact us",
     "privacy": "Privacy",
     "terms": "Terms of use",
+    "bibleApp": "YouVersion Bible App",
     "storage": "Storage",
     "bibleAudio": "Downloaded audio Bible"
   },

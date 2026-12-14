@@ -5,7 +5,8 @@
     "languageName": "中文",
     "shareInvite": "下载 CMFI Connect 应用",
     "shareOnApp": "CMFI Connect 上的{what}",
-    "shareStores": "Android：{android}\niPhone：{ios}"
+    "shareStores": "Android：{android}\niPhone：{ios}",
+    "bibleAppFree": "YouVersion 的 Bible App 是免费的。CMFI Connect 与 YouVersion 没有隶属关系。"
   },
   "common": {
     "retry": "重试",
@@ -1993,6 +1994,9 @@
       "pause": "暂停",
       "creditHint": "打开 Trésorsonore 网站",
       "creditHintBsb": "打开 OpenBible.com 网站",
+      "creditHintStreamed": "查看此录音的版权信息",
+      "streamedOnly": "这本圣经需要联网收听，无法保存在手机上。",
+      "readHeard": "阅读正在听的经文 · {version}",
       "progress": "本章进度",
       "progressValue": "{position}，共 {duration}",
       "minutes": "{m} 分 {s} 秒",
@@ -2194,6 +2198,37 @@
         },
         "review": "复习",
         "learn": "背下来"
+      }
+    },
+    "find": {
+      "ideas": "搜索灵感",
+      "tryWith": "试试",
+      "resultsFor": "“{word}”的结果",
+      "related": "相近主题",
+      "images": "经文图片",
+      "imagesText": "一个词，可分享的图片",
+      "imagesHint": "一个词：平安、爱…",
+      "imagesNone": "没有“{word}”的图片，换个词试试。",
+      "shareImage": "分享图片",
+      "readVerse": "阅读经文",
+      "imageOf": "{passage}的图片",
+      "themes(map)": {
+        "peace": "平安",
+        "love": "爱",
+        "faith": "信心",
+        "hope": "盼望",
+        "forgiveness": "饶恕",
+        "fear": "惧怕",
+        "joy": "喜乐",
+        "patience": "忍耐",
+        "strength": "力量",
+        "healing": "医治",
+        "prayer": "祷告",
+        "grace": "恩典",
+        "wisdom": "智慧",
+        "gratitude": "感恩",
+        "marriage": "婚姻",
+        "family": "家庭"
       }
     }
   },
@@ -3806,6 +3841,7 @@
     "contact": "联系我们",
     "privacy": "隐私",
     "terms": "使用条款",
+    "bibleApp": "YouVersion 的 Bible App",
     "storage": "存储",
     "bibleAudio": "已下载的有声圣经"
   },

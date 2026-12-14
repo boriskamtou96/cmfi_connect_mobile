@@ -5,7 +5,8 @@
     "languageName": "Română",
     "shareInvite": "Descarcă aplicația CMFI Connect",
     "shareOnApp": "{what} pe CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Bible App de la YouVersion este gratuită. CMFI Connect nu este afiliată cu YouVersion."
   },
   "common": {
     "retry": "Încearcă din nou",
@@ -2112,6 +2113,9 @@
       "pause": "Pauză",
       "creditHint": "Deschide site-ul Trésorsonore",
       "creditHintBsb": "Deschide site-ul OpenBible.com",
+      "creditHintStreamed": "Vezi drepturile acestei înregistrări",
+      "streamedOnly": "Această Biblie se ascultă cu internet: nu se păstrează pe telefon.",
+      "readHeard": "Citește textul pe care îl auzi · {version}",
       "progress": "Progresul capitolului",
       "progressValue": "{position} din {duration}",
       "minutes": "{m} min {s} s",
@@ -2317,6 +2321,37 @@
         },
         "review": "Recapitulează",
         "learn": "Învață pe de rost"
+      }
+    },
+    "find": {
+      "ideas": "Idei de căutare",
+      "tryWith": "Încearcă",
+      "resultsFor": "Rezultate pentru „{word}”",
+      "related": "Teme apropiate",
+      "images": "Imagini cu versete",
+      "imagesText": "Un cuvânt, imagini de distribuit",
+      "imagesHint": "Un cuvânt: pace, iubire…",
+      "imagesNone": "Nicio imagine pentru „{word}”. Încearcă alt cuvânt.",
+      "shareImage": "Distribuie imaginea",
+      "readVerse": "Citește versetul",
+      "imageOf": "Imagine din {passage}",
+      "themes(map)": {
+        "peace": "pace",
+        "love": "iubire",
+        "faith": "credință",
+        "hope": "speranță",
+        "forgiveness": "iertare",
+        "fear": "frică",
+        "joy": "bucurie",
+        "patience": "răbdare",
+        "strength": "putere",
+        "healing": "vindecare",
+        "prayer": "rugăciune",
+        "grace": "har",
+        "wisdom": "înțelepciune",
+        "gratitude": "recunoștință",
+        "marriage": "căsătorie",
+        "family": "familie"
       }
     }
   },
@@ -4098,6 +4133,7 @@
     "contact": "Contactează-ne",
     "privacy": "Confidențialitate",
     "terms": "Condiții de utilizare",
+    "bibleApp": "Bible App de la YouVersion",
     "storage": "Stocare",
     "bibleAudio": "Biblia audio descărcată"
   },

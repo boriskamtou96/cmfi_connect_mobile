@@ -115,6 +115,7 @@ class _Translations$app$ar extends Translations$app$fr {
 	@override String get shareInvite => 'حمّل تطبيق CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} على CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'أندرويد: ${android}\nآيفون: ${ios}';
+	@override String get bibleAppFree => 'تطبيق Bible App من YouVersion مجاني. CMFI Connect غير تابع لـ YouVersion.';
 }
 
 // Path: common
@@ -1425,6 +1426,7 @@ class _Translations$bible$ar extends Translations$bible$fr {
 	@override String get noteOpen => 'عرض الملاحظة';
 	@override late final _Translations$bible$studyHome$ar studyHome = _Translations$bible$studyHome$ar._(_root);
 	@override late final _Translations$bible$v2$ar v2 = _Translations$bible$v2$ar._(_root);
+	@override late final _Translations$bible$find$ar find = _Translations$bible$find$ar._(_root);
 }
 
 // Path: profilePhoto
@@ -2723,6 +2725,7 @@ class _Translations$settings$ar extends Translations$settings$fr {
 	@override String get contact => 'تواصل معنا';
 	@override String get privacy => 'الخصوصية';
 	@override String get terms => 'شروط الاستخدام';
+	@override String get bibleApp => 'تطبيق Bible App من YouVersion';
 	@override String get storage => 'التخزين';
 	@override String get bibleAudio => 'الكتاب المقدس الصوتي المنزَّل';
 }
@@ -4591,6 +4594,9 @@ class _Translations$bible$listen$ar extends Translations$bible$listen$fr {
 	@override String get pause => 'إيقاف مؤقت';
 	@override String get creditHint => 'فتح موقع Trésorsonore';
 	@override String get creditHintBsb => 'فتح موقع OpenBible.com';
+	@override String get creditHintStreamed => 'عرض حقوق هذا التسجيل';
+	@override String get streamedOnly => 'الاستماع إلى هذا الكتاب المقدس يحتاج إلى شبكة: لا يُحفظ على الهاتف.';
+	@override String readHeard({required Object version}) => 'اقرأ النص المسموع · ${version}';
 	@override String get progress => 'التقدّم في الأصحاح';
 	@override String progressValue({required Object position, required Object duration}) => '${position} من ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} د ${s} ث';
@@ -4738,6 +4744,44 @@ class _Translations$bible$v2$ar extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ar compareSheet = _Translations$bible$v2$compareSheet$ar._(_root);
 	@override late final _Translations$bible$v2$tags$ar tags = _Translations$bible$v2$tags$ar._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ar aroundPage = _Translations$bible$v2$aroundPage$ar._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ar extends Translations$bible$find$fr {
+	_Translations$bible$find$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'أفكار للبحث';
+	@override String get tryWith => 'جرّب';
+	@override String resultsFor({required Object word}) => 'نتائج «${word}»';
+	@override String get related => 'مواضيع قريبة';
+	@override String get images => 'صور آيات';
+	@override String get imagesText => 'كلمة واحدة وصور للمشاركة';
+	@override String get imagesHint => 'كلمة واحدة: سلام، محبة…';
+	@override String imagesNone({required Object word}) => 'لا توجد صورة لـ «${word}». جرّب كلمة أخرى.';
+	@override String get shareImage => 'مشاركة الصورة';
+	@override String get readVerse => 'اقرأ الآية';
+	@override String imageOf({required Object passage}) => 'صورة ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'سلام',
+		'love': 'محبة',
+		'faith': 'إيمان',
+		'hope': 'رجاء',
+		'forgiveness': 'غفران',
+		'fear': 'خوف',
+		'joy': 'فرح',
+		'patience': 'صبر',
+		'strength': 'قوة',
+		'healing': 'شفاء',
+		'prayer': 'صلاة',
+		'grace': 'نعمة',
+		'wisdom': 'حكمة',
+		'gratitude': 'شكر',
+		'marriage': 'زواج',
+		'family': 'عائلة',
+	};
 }
 
 // Path: disciples.finances
@@ -6976,6 +7020,7 @@ extension on TranslationsAr {
 			'app.shareInvite' => 'حمّل تطبيق CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} على CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'أندرويد: ${android}\nآيفون: ${ios}',
+			'app.bibleAppFree' => 'تطبيق Bible App من YouVersion مجاني. CMFI Connect غير تابع لـ YouVersion.',
 			'common.retry' => 'إعادة المحاولة',
 			'common.cancel' => 'إلغاء',
 			'common.save' => 'حفظ',
@@ -7481,9 +7526,9 @@ extension on TranslationsAr {
 			'newItem.codeTaken' => 'هذا الرمز مستخدم بالفعل، لعنصر أساسي أو لأحد عناصرك (حتى المؤرشفة).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'التبشير',
-			'newItem.editTitle' => 'تعديل العنصر',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'تعديل العنصر',
 			'newItem.save' => 'حفظ',
 			'newItem.saved' => ({required Object code}) => 'تم تعديل ${code}',
 			'newItem.measuresKept' => 'ما يقيسه لا يتغير: الأيام المملوءة سابقًا تحتفظ به.',
@@ -7995,9 +8040,9 @@ extension on TranslationsAr {
 			'premium.yearTitle' => '«سنتك مع الله»',
 			'premium.yearText' => 'قصة سنتك: أمانتك، وأوقات صلاتك، ولحظاتك المميزة، لتحتفظ بها وتشاركها.',
 			'premium.freeForAll' => 'الكتاب المقدس والصلاة والخلوات والتقرير والترانيم تبقى مجانية للجميع.',
-			'premium.includes' => 'مع Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'مع Premium',
 			'premium.end.channel' => 'انتهاء Premium',
 			'premium.end.weekTitle' => 'ينتهي Premium قريبًا',
 			'premium.end.weekBody' => ({required Object date}) => 'بقيت 7 أيام، حتى ${date}. مدِّده لتحتفظ بسنتك وأداتك.',
@@ -8509,9 +8554,9 @@ extension on TranslationsAr {
 			'bible.downloadDone' => ({required Object version}) => '${version} على هاتفك',
 			'bible.removeDownload' => 'إزالة من الهاتف',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'إزالة ${version} من الهاتف؟',
-			'bible.removeDownloadText' => 'الأصحاحات التي قرأتها تبقى متاحة دون اتصال.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'الأصحاحات التي قرأتها تبقى متاحة دون اتصال.',
 			'bible.offline' => 'هذا الأصحاح ليس على هاتفك بعد. أعد الاتصال، أو نزّل هذا الكتاب المقدس لقراءته دون اتصال.',
 			'bible.notInVersion' => 'هذا المقطع غير موجود في هذه الترجمة.',
 			'bible.marks' => 'آياتي',
@@ -8583,6 +8628,9 @@ extension on TranslationsAr {
 			'bible.listen.pause' => 'إيقاف مؤقت',
 			'bible.listen.creditHint' => 'فتح موقع Trésorsonore',
 			'bible.listen.creditHintBsb' => 'فتح موقع OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'عرض حقوق هذا التسجيل',
+			'bible.listen.streamedOnly' => 'الاستماع إلى هذا الكتاب المقدس يحتاج إلى شبكة: لا يُحفظ على الهاتف.',
+			'bible.listen.readHeard' => ({required Object version}) => 'اقرأ النص المسموع · ${version}',
 			'bible.listen.progress' => 'التقدّم في الأصحاح',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} من ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} د ${s} ث',
@@ -8767,6 +8815,33 @@ extension on TranslationsAr {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'اعرض الشاهد', other: 'اعرض الشواهد (${n})', ), 
 			'bible.v2.aroundPage.review' => 'راجِع',
 			'bible.v2.aroundPage.learn' => 'احفظها عن ظهر قلب',
+			'bible.find.ideas' => 'أفكار للبحث',
+			'bible.find.tryWith' => 'جرّب',
+			'bible.find.resultsFor' => ({required Object word}) => 'نتائج «${word}»',
+			'bible.find.related' => 'مواضيع قريبة',
+			'bible.find.images' => 'صور آيات',
+			'bible.find.imagesText' => 'كلمة واحدة وصور للمشاركة',
+			'bible.find.imagesHint' => 'كلمة واحدة: سلام، محبة…',
+			'bible.find.imagesNone' => ({required Object word}) => 'لا توجد صورة لـ «${word}». جرّب كلمة أخرى.',
+			'bible.find.shareImage' => 'مشاركة الصورة',
+			'bible.find.readVerse' => 'اقرأ الآية',
+			'bible.find.imageOf' => ({required Object passage}) => 'صورة ${passage}',
+			'bible.find.themes.peace' => 'سلام',
+			'bible.find.themes.love' => 'محبة',
+			'bible.find.themes.faith' => 'إيمان',
+			'bible.find.themes.hope' => 'رجاء',
+			'bible.find.themes.forgiveness' => 'غفران',
+			'bible.find.themes.fear' => 'خوف',
+			'bible.find.themes.joy' => 'فرح',
+			'bible.find.themes.patience' => 'صبر',
+			'bible.find.themes.strength' => 'قوة',
+			'bible.find.themes.healing' => 'شفاء',
+			'bible.find.themes.prayer' => 'صلاة',
+			'bible.find.themes.grace' => 'نعمة',
+			'bible.find.themes.wisdom' => 'حكمة',
+			'bible.find.themes.gratitude' => 'شكر',
+			'bible.find.themes.marriage' => 'زواج',
+			'bible.find.themes.family' => 'عائلة',
 			'profilePhoto.title' => 'صورة الملف الشخصي',
 			'profilePhoto.add' => 'إضافة صورة للملف الشخصي',
 			'profilePhoto.change' => 'تغيير صورة الملف الشخصي',
@@ -8993,6 +9068,8 @@ extension on TranslationsAr {
 			'documents.admin.category' => 'الفئة',
 			'documents.admin.noCategory' => 'بلا',
 			'documents.admin.newCategory' => 'فئة جديدة',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'اسم الفئة',
 			'documents.admin.visibility' => 'النشر',
 			'documents.admin.published' => 'انشر الآن',
@@ -9024,8 +9101,6 @@ extension on TranslationsAr {
 			'biblePlan.newTestament' => 'العهد الجديد',
 			'biblePlan.order' => 'الترتيب',
 			'biblePlan.orders.canonical' => 'سفرًا بعد سفر',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'العهدان كل يوم',
 			'biblePlan.reminder' => 'تذكير يومي',
 			'biblePlan.reminderAt' => 'وقت التذكير',
@@ -9507,6 +9582,8 @@ extension on TranslationsAr {
 			'finances.report.debtsDown' => 'في انخفاض',
 			'finances.report.debtsSame' => 'لا تسديد هذا الشهر',
 			'finances.report.noDebt' => 'لا ديون',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'المداخيل',
 			'finances.report.tithe' => 'العُشر',
 			'finances.report.saved' => 'المدّخر',
@@ -9538,8 +9615,6 @@ extension on TranslationsAr {
 			'finances.wisdom.titles.4' => 'وسادة لما لا يُتوقَّع',
 			'finances.wisdom.titles.5' => 'المبالغ الصغيرة تُحسب',
 			'finances.wisdom.titles.6' => 'لكل قطعة نقود مهمة',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'عِش بأقل من إمكانياتك',
 			'finances.wisdom.titles.8' => 'لا ديون جديدة',
 			'finances.wisdom.titles.9' => 'كرة الثلج',
@@ -9993,6 +10068,7 @@ extension on TranslationsAr {
 			'settings.contact' => 'تواصل معنا',
 			'settings.privacy' => 'الخصوصية',
 			'settings.terms' => 'شروط الاستخدام',
+			'settings.bibleApp' => 'تطبيق Bible App من YouVersion',
 			'settings.storage' => 'التخزين',
 			'settings.bibleAudio' => 'الكتاب المقدس الصوتي المنزَّل',
 			'reading.title' => 'قراءاتي',
@@ -10020,6 +10096,8 @@ extension on TranslationsAr {
 			'reading.willReach' => ({required Object page, required Object total}) => 'ستصل إلى الصفحة ${page} من ${total}',
 			'reading.searchHint' => 'العنوان أو المؤلف',
 			'reading.searchUnavailable' => 'البحث لا يستجيب حاليًا. أدخل الكتاب يدويًا.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.noResult' => 'لم يُعثر على أي كتاب. أدخله يدويًا.',
 			'reading.manual' => 'لم تجده؟ أدخل العنوان والمؤلف والصفحات',
 			'reading.fieldTitle' => 'العنوان',
@@ -10052,8 +10130,6 @@ extension on TranslationsAr {
 			'games.soonText' => 'تعلَّم الكلمة وأنت تلعب: مستويات ونقاط وترتيب بين الأعضاء. قليلًا من الصبر!',
 			'games.start' => 'ابدأ',
 			'games.replay' => 'العب مجددًا',
-			_ => null,
-		} ?? switch (path) {
 			'games.check' => 'تحقَّق',
 			'games.next' => 'تابِع',
 			'games.locked' => 'أنهِ الدرس السابق أولًا.',

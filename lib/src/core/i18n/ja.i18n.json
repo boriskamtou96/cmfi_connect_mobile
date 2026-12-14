@@ -5,7 +5,8 @@
     "languageName": "日本語",
     "shareInvite": "CMFI Connectアプリをダウンロードしよう",
     "shareOnApp": "CMFI Connectの{what}",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersionのBible Appは無料です。CMFI ConnectはYouVersionと提携していません。"
   },
   "common": {
     "retry": "もう一度",
@@ -1992,6 +1993,9 @@
       "pause": "一時停止",
       "creditHint": "Trésorsonoreのウェブサイトを開く",
       "creditHintBsb": "OpenBible.com のサイトを開く",
+      "creditHintStreamed": "この録音の権利表示を見る",
+      "streamedOnly": "この聖書を聴くにはネットワークが必要です。端末には保存できません。",
+      "readHeard": "聴いている本文を読む · {version}",
       "progress": "章の進み具合",
       "progressValue": "{duration}中{position}",
       "minutes": "{m}分{s}秒",
@@ -2193,6 +2197,37 @@
         },
         "review": "復習",
         "learn": "暗記する"
+      }
+    },
+    "find": {
+      "ideas": "検索のヒント",
+      "tryWith": "こちらで試す",
+      "resultsFor": "「{word}」の結果",
+      "related": "近いテーマ",
+      "images": "聖句の画像",
+      "imagesText": "一つの言葉から、シェアできる画像を",
+      "imagesHint": "一つの言葉:平和、愛…",
+      "imagesNone": "「{word}」の画像はありません。別の言葉を試してね。",
+      "shareImage": "画像をシェア",
+      "readVerse": "聖句を読む",
+      "imageOf": "{passage}の画像",
+      "themes(map)": {
+        "peace": "平和",
+        "love": "愛",
+        "faith": "信仰",
+        "hope": "希望",
+        "forgiveness": "赦し",
+        "fear": "恐れ",
+        "joy": "喜び",
+        "patience": "忍耐",
+        "strength": "力",
+        "healing": "癒し",
+        "prayer": "祈り",
+        "grace": "恵み",
+        "wisdom": "知恵",
+        "gratitude": "感謝",
+        "marriage": "結婚",
+        "family": "家族"
       }
     }
   },
@@ -3799,6 +3834,7 @@
     "contact": "お問い合わせ",
     "privacy": "プライバシー",
     "terms": "利用規約",
+    "bibleApp": "YouVersionのBible App",
     "storage": "ストレージ",
     "bibleAudio": "ダウンロードした音声聖書"
   },

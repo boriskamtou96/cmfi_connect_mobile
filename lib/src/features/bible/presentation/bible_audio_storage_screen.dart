@@ -161,7 +161,7 @@ class _BookRow extends ConsumerWidget {
         return;
       }
       final downloads = ref.read(bibleAudioDownloadsProvider.notifier);
-      for (final variant in AudioVariant.values) {
+      for (final variant in AudioVariant.downloadable) {
         await downloads.deleteBook(book, variant);
       }
     }

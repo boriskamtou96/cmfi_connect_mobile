@@ -161,6 +161,7 @@ abstract final class AppIcons {
   static const contactTile = PhosphorIconsDuotone.envelopeSimple;
   static const privacyTile = PhosphorIconsDuotone.lockSimple;
   static const termsTile = PhosphorIconsDuotone.fileText;
+  static const bibleAppTile = PhosphorIconsDuotone.bookOpenText;
   // the tours of the spaces (Réglages › Revoir la présentation des espaces)
   static const tourTile = PhosphorIconsDuotone.compass;
   static const signOut = PhosphorIconsRegular.signOut;

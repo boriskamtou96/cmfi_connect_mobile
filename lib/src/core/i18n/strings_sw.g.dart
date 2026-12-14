@@ -115,6 +115,7 @@ class _Translations$app$sw extends Translations$app$fr {
 	@override String get shareInvite => 'Pakua programu ya CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} kwenye CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Bible App ya YouVersion ni ya bure. CMFI Connect haihusiani na YouVersion.';
 }
 
 // Path: common
@@ -1304,6 +1305,7 @@ class _Translations$bible$sw extends Translations$bible$fr {
 	@override String get noteOpen => 'Tazama dokezo';
 	@override late final _Translations$bible$studyHome$sw studyHome = _Translations$bible$studyHome$sw._(_root);
 	@override late final _Translations$bible$v2$sw v2 = _Translations$bible$v2$sw._(_root);
+	@override late final _Translations$bible$find$sw find = _Translations$bible$find$sw._(_root);
 }
 
 // Path: profilePhoto
@@ -2429,6 +2431,7 @@ class _Translations$settings$sw extends Translations$settings$fr {
 	@override String get contact => 'Wasiliana nasi';
 	@override String get privacy => 'Faragha';
 	@override String get terms => 'Masharti ya matumizi';
+	@override String get bibleApp => 'Bible App ya YouVersion';
 	@override String get storage => 'Hifadhi';
 	@override String get bibleAudio => 'Biblia ya sauti iliyopakuliwa';
 }
@@ -4136,6 +4139,9 @@ class _Translations$bible$listen$sw extends Translations$bible$listen$fr {
 	@override String get pause => 'Sitisha';
 	@override String get creditHint => 'Fungua tovuti ya Trésorsonore';
 	@override String get creditHintBsb => 'Fungua tovuti ya OpenBible.com';
+	@override String get creditHintStreamed => 'Tazama haki za rekodi hii';
+	@override String get streamedOnly => 'Biblia hii husikilizwa kwa mtandao: haihifadhiwi kwenye simu.';
+	@override String readHeard({required Object version}) => 'Soma maandishi unayosikia · ${version}';
 	@override String get progress => 'Maendeleo ya sura';
 	@override String progressValue({required Object position, required Object duration}) => '${position} kati ya ${duration}';
 	@override String minutes({required Object m, required Object s}) => 'dak ${m} sek ${s}';
@@ -4279,6 +4285,44 @@ class _Translations$bible$v2$sw extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$sw compareSheet = _Translations$bible$v2$compareSheet$sw._(_root);
 	@override late final _Translations$bible$v2$tags$sw tags = _Translations$bible$v2$tags$sw._(_root);
 	@override late final _Translations$bible$v2$aroundPage$sw aroundPage = _Translations$bible$v2$aroundPage$sw._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$sw extends Translations$bible$find$fr {
+	_Translations$bible$find$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Mawazo ya kutafuta';
+	@override String get tryWith => 'Jaribu';
+	@override String resultsFor({required Object word}) => 'Matokeo ya “${word}”';
+	@override String get related => 'Mada zinazokaribiana';
+	@override String get images => 'Picha za mistari';
+	@override String get imagesText => 'Neno moja, picha za kushiriki';
+	@override String get imagesHint => 'Neno moja: amani, upendo…';
+	@override String imagesNone({required Object word}) => 'Hakuna picha ya “${word}”. Jaribu neno lingine.';
+	@override String get shareImage => 'Shiriki picha';
+	@override String get readVerse => 'Soma mstari';
+	@override String imageOf({required Object passage}) => 'Picha ya ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'amani',
+		'love': 'upendo',
+		'faith': 'imani',
+		'hope': 'tumaini',
+		'forgiveness': 'msamaha',
+		'fear': 'hofu',
+		'joy': 'furaha',
+		'patience': 'uvumilivu',
+		'strength': 'nguvu',
+		'healing': 'uponyaji',
+		'prayer': 'maombi',
+		'grace': 'neema',
+		'wisdom': 'hekima',
+		'gratitude': 'shukrani',
+		'marriage': 'ndoa',
+		'family': 'familia',
+	};
 }
 
 // Path: disciples.finances
@@ -6410,6 +6454,7 @@ extension on TranslationsSw {
 			'app.shareInvite' => 'Pakua programu ya CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} kwenye CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Bible App ya YouVersion ni ya bure. CMFI Connect haihusiani na YouVersion.',
 			'common.retry' => 'Jaribu tena',
 			'common.cancel' => 'Ghairi',
 			'common.save' => 'Hifadhi',
@@ -6915,9 +6960,9 @@ extension on TranslationsSw {
 			'newItem.codeTaken' => 'Msimbo huu tayari unatumika, na kipengele cha kawaida au na mojawapo ya vipengele vyako (hata kilichohifadhiwa kwenye kumbukumbu).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Uinjilisti',
-			'newItem.editTitle' => 'Hariri kipengele',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Hariri kipengele',
 			'newItem.save' => 'Hifadhi',
 			'newItem.saved' => ({required Object code}) => '${code} kimehaririwa.',
 			'newItem.measuresKept' => 'Kile kinachopima hakibadiliki: siku zilizokwisha jazwa zinabaki nacho kama kilivyo.',
@@ -7429,9 +7474,9 @@ extension on TranslationsSw {
 			'premium.yearTitle' => '« Mwaka wako na Mungu »',
 			'premium.yearText' => 'Simulizi ya mwaka wako: uaminifu wako, nyakati zako za maombi, matukio yako makuu, ya kuhifadhi na kushiriki.',
 			'premium.freeForAll' => 'Biblia, maombi, mafungo, ripoti na nyimbo zinabaki bure kwa wote.',
-			'premium.includes' => 'Ukiwa na Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Ukiwa na Premium',
 			'premium.end.channel' => 'Mwisho wa Premium',
 			'premium.end.weekTitle' => 'Premium yako inaisha hivi karibuni',
 			'premium.end.weekBody' => ({required Object date}) => 'Zimebaki siku 7, hadi ${date}. Iongeze ili uhifadhi mwaka wako na wijeti yako.',
@@ -7943,9 +7988,9 @@ extension on TranslationsSw {
 			'bible.downloadDone' => ({required Object version}) => '${version} iko kwenye simu yako',
 			'bible.removeDownload' => 'Ondoa kwenye simu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Ondoa ${version} kwenye simu?',
-			'bible.removeDownloadText' => 'Sura ulizokwisha kusoma zinabaki kupatikana bila mtandao.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Sura ulizokwisha kusoma zinabaki kupatikana bila mtandao.',
 			'bible.offline' => 'Sura hii bado haiko kwenye simu yako. Unganisha tena, au pakua Biblia hii ili uisome bila mtandao.',
 			'bible.notInVersion' => 'Kifungu hiki hakimo katika toleo hili.',
 			'bible.marks' => 'Mistari yangu',
@@ -8017,6 +8062,9 @@ extension on TranslationsSw {
 			'bible.listen.pause' => 'Sitisha',
 			'bible.listen.creditHint' => 'Fungua tovuti ya Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Fungua tovuti ya OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Tazama haki za rekodi hii',
+			'bible.listen.streamedOnly' => 'Biblia hii husikilizwa kwa mtandao: haihifadhiwi kwenye simu.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Soma maandishi unayosikia · ${version}',
 			'bible.listen.progress' => 'Maendeleo ya sura',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} kati ya ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => 'dak ${m} sek ${s}',
@@ -8201,6 +8249,33 @@ extension on TranslationsSw {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Tazama rejeo ${n}', other: 'Tazama marejeo yote ${n}', ), 
 			'bible.v2.aroundPage.review' => 'Rudia',
 			'bible.v2.aroundPage.learn' => 'Kariri kwa moyo',
+			'bible.find.ideas' => 'Mawazo ya kutafuta',
+			'bible.find.tryWith' => 'Jaribu',
+			'bible.find.resultsFor' => ({required Object word}) => 'Matokeo ya “${word}”',
+			'bible.find.related' => 'Mada zinazokaribiana',
+			'bible.find.images' => 'Picha za mistari',
+			'bible.find.imagesText' => 'Neno moja, picha za kushiriki',
+			'bible.find.imagesHint' => 'Neno moja: amani, upendo…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Hakuna picha ya “${word}”. Jaribu neno lingine.',
+			'bible.find.shareImage' => 'Shiriki picha',
+			'bible.find.readVerse' => 'Soma mstari',
+			'bible.find.imageOf' => ({required Object passage}) => 'Picha ya ${passage}',
+			'bible.find.themes.peace' => 'amani',
+			'bible.find.themes.love' => 'upendo',
+			'bible.find.themes.faith' => 'imani',
+			'bible.find.themes.hope' => 'tumaini',
+			'bible.find.themes.forgiveness' => 'msamaha',
+			'bible.find.themes.fear' => 'hofu',
+			'bible.find.themes.joy' => 'furaha',
+			'bible.find.themes.patience' => 'uvumilivu',
+			'bible.find.themes.strength' => 'nguvu',
+			'bible.find.themes.healing' => 'uponyaji',
+			'bible.find.themes.prayer' => 'maombi',
+			'bible.find.themes.grace' => 'neema',
+			'bible.find.themes.wisdom' => 'hekima',
+			'bible.find.themes.gratitude' => 'shukrani',
+			'bible.find.themes.marriage' => 'ndoa',
+			'bible.find.themes.family' => 'familia',
 			'profilePhoto.title' => 'Picha ya wasifu',
 			'profilePhoto.add' => 'Ongeza picha ya wasifu',
 			'profilePhoto.change' => 'Badilisha picha ya wasifu',
@@ -8427,6 +8502,8 @@ extension on TranslationsSw {
 			'documents.admin.category' => 'Aina',
 			'documents.admin.noCategory' => 'Hakuna',
 			'documents.admin.newCategory' => 'Aina mpya',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Jina la aina',
 			'documents.admin.visibility' => 'Uchapishaji',
 			'documents.admin.published' => 'Chapisha sasa',
@@ -8458,8 +8535,6 @@ extension on TranslationsSw {
 			'biblePlan.newTestament' => 'Agano Jipya',
 			'biblePlan.order' => 'Mpangilio',
 			'biblePlan.orders.canonical' => 'Kitabu baada ya kitabu',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AK + AJ kila siku',
 			'biblePlan.reminder' => 'Kikumbusho kila siku',
 			'biblePlan.reminderAt' => 'Saa ya kikumbusho',
@@ -8941,6 +9016,8 @@ extension on TranslationsSw {
 			'finances.report.debtsDown' => 'yanapungua',
 			'finances.report.debtsSame' => 'hakuna malipo mwezi huu',
 			'finances.report.noDebt' => 'hakuna deni',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Mapato',
 			'finances.report.tithe' => 'Zaka',
 			'finances.report.saved' => 'Akiba',
@@ -8972,8 +9049,6 @@ extension on TranslationsSw {
 			'finances.wisdom.titles.4' => 'Akiba ya dharura',
 			'finances.wisdom.titles.5' => 'Vidogo huongezeka',
 			'finances.wisdom.titles.6' => 'Kila shilingi na kazi yake',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Ishi chini ya uwezo wako',
 			'finances.wisdom.titles.8' => 'Hakuna deni jipya',
 			'finances.wisdom.titles.9' => 'Mpira wa theluji',
@@ -9431,6 +9506,7 @@ extension on TranslationsSw {
 			'settings.contact' => 'Wasiliana nasi',
 			'settings.privacy' => 'Faragha',
 			'settings.terms' => 'Masharti ya matumizi',
+			'settings.bibleApp' => 'Bible App ya YouVersion',
 			'settings.storage' => 'Hifadhi',
 			'settings.bibleAudio' => 'Biblia ya sauti iliyopakuliwa',
 			'reading.title' => 'Usomaji wangu',
@@ -9454,6 +9530,8 @@ extension on TranslationsSw {
 			'reading.choose' => 'Chagua kitabu ulichosoma',
 			'reading.change' => 'Badilisha',
 			'reading.current' => 'Kitabu kinachosomwa',
+			_ => null,
+		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Umeshasoma hadi ukurasa ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Unafika ukurasa ${page} kati ya ${total}',
 			'reading.searchHint' => 'Kichwa au mwandishi',
@@ -9486,8 +9564,6 @@ extension on TranslationsSw {
 			'reading.editTitle' => 'Hariri kitabu',
 			'reading.save' => 'Hifadhi',
 			'reading.saved' => 'Kitabu kimehaririwa.',
-			_ => null,
-		} ?? switch (path) {
 			'games.soonTitle' => 'Michezo inakuja hivi karibuni',
 			'games.soonText' => 'Jifunze Neno kwa kucheza: viwango, pointi na msimamo kati ya washirika. Subiri kidogo tu!',
 			'games.start' => 'Anza',

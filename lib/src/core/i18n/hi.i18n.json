@@ -5,7 +5,8 @@
     "languageName": "हिन्दी",
     "shareInvite": "CMFI Connect ऐप डाउनलोड करो",
     "shareOnApp": "CMFI Connect पर {what}",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersion का Bible App मुफ़्त है। CMFI Connect, YouVersion से संबद्ध नहीं है।"
   },
   "common": {
     "retry": "फिर से कोशिश करो",
@@ -2051,6 +2052,9 @@
       "pause": "रोकें",
       "creditHint": "Trésorsonore की वेबसाइट खोलें",
       "creditHintBsb": "OpenBible.com वेबसाइट खोलें",
+      "creditHintStreamed": "इस रिकॉर्डिंग के अधिकार देखें",
+      "streamedOnly": "यह बाइबल नेटवर्क के साथ ही सुनी जाती है: इसे फ़ोन पर नहीं रखा जा सकता।",
+      "readHeard": "सुना जा रहा पाठ पढ़ें · {version}",
       "progress": "अध्याय की प्रगति",
       "progressValue": "{duration} में से {position}",
       "minutes": "{m} मि. {s} से.",
@@ -2254,6 +2258,37 @@
         },
         "review": "दोहराओ",
         "learn": "कंठस्थ करो"
+      }
+    },
+    "find": {
+      "ideas": "खोज के सुझाव",
+      "tryWith": "यह आज़माओ",
+      "resultsFor": "“{word}” के परिणाम",
+      "related": "मिलते-जुलते विषय",
+      "images": "वचनों की तस्वीरें",
+      "imagesText": "एक शब्द, साझा करने के लिए तस्वीरें",
+      "imagesHint": "एक शब्द: शांति, प्रेम…",
+      "imagesNone": "“{word}” के लिए कोई तस्वीर नहीं। दूसरा शब्द आज़माओ।",
+      "shareImage": "तस्वीर साझा करो",
+      "readVerse": "वचन पढ़ो",
+      "imageOf": "{passage} की तस्वीर",
+      "themes(map)": {
+        "peace": "शांति",
+        "love": "प्रेम",
+        "faith": "विश्वास",
+        "hope": "आशा",
+        "forgiveness": "क्षमा",
+        "fear": "डर",
+        "joy": "आनंद",
+        "patience": "धीरज",
+        "strength": "सामर्थ्य",
+        "healing": "चंगाई",
+        "prayer": "प्रार्थना",
+        "grace": "अनुग्रह",
+        "wisdom": "बुद्धि",
+        "gratitude": "धन्यवाद",
+        "marriage": "विवाह",
+        "family": "परिवार"
       }
     }
   },
@@ -3931,6 +3966,7 @@
     "contact": "हमसे संपर्क करो",
     "privacy": "गोपनीयता",
     "terms": "उपयोग की शर्तें",
+    "bibleApp": "YouVersion का Bible App",
     "storage": "स्टोरेज",
     "bibleAudio": "डाउनलोड की गई ऑडियो बाइबल"
   },

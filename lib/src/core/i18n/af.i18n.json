@@ -5,7 +5,8 @@
     "languageName": "Afrikaans",
     "shareInvite": "Laai die CMFI Connect-toep af",
     "shareOnApp": "{what} op CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Die YouVersion Bible App is gratis. CMFI Connect is nie met YouVersion verbind nie."
   },
   "common": {
     "retry": "Probeer weer",
@@ -2052,6 +2053,9 @@
       "pause": "Onderbreek",
       "creditHint": "Maak die Trésorsonore-webwerf oop",
       "creditHintBsb": "Maak die OpenBible.com-webwerf oop",
+      "creditHintStreamed": "Sien die regte van hierdie opname",
+      "streamedOnly": "Hierdie Bybel het 'n netwerk nodig: dit kan nie op die foon gehou word nie.",
+      "readHeard": "Lees die teks wat jy hoor · {version}",
       "progress": "Vordering van die hoofstuk",
       "progressValue": "{position} van {duration}",
       "minutes": "{m} min {s} s",
@@ -2255,6 +2259,37 @@
         },
         "review": "Hersien",
         "learn": "Leer uit jou kop"
+      }
+    },
+    "find": {
+      "ideas": "Soekidees",
+      "tryWith": "Probeer",
+      "resultsFor": "Resultate vir “{word}”",
+      "related": "Verwante temas",
+      "images": "Versbeelde",
+      "imagesText": "Een woord, beelde om te deel",
+      "imagesHint": "Een woord: vrede, liefde…",
+      "imagesNone": "Geen beeld vir “{word}” nie. Probeer 'n ander woord.",
+      "shareImage": "Deel die beeld",
+      "readVerse": "Lees die vers",
+      "imageOf": "Beeld van {passage}",
+      "themes(map)": {
+        "peace": "vrede",
+        "love": "liefde",
+        "faith": "geloof",
+        "hope": "hoop",
+        "forgiveness": "vergifnis",
+        "fear": "vrees",
+        "joy": "vreugde",
+        "patience": "geduld",
+        "strength": "krag",
+        "healing": "genesing",
+        "prayer": "gebed",
+        "grace": "genade",
+        "wisdom": "wysheid",
+        "gratitude": "dankbaarheid",
+        "marriage": "huwelik",
+        "family": "familie"
       }
     }
   },
@@ -3945,6 +3980,7 @@
     "contact": "Kontak ons",
     "privacy": "Privaatheid",
     "terms": "Gebruiksvoorwaardes",
+    "bibleApp": "YouVersion Bible App",
     "storage": "Berging",
     "bibleAudio": "Afgelaaide oudio-Bybel"
   },

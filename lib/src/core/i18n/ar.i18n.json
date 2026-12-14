@@ -5,7 +5,8 @@
     "languageName": "العربية",
     "shareInvite": "حمّل تطبيق CMFI Connect",
     "shareOnApp": "{what} على CMFI Connect",
-    "shareStores": "أندرويد: {android}\nآيفون: {ios}"
+    "shareStores": "أندرويد: {android}\nآيفون: {ios}",
+    "bibleAppFree": "تطبيق Bible App من YouVersion مجاني. CMFI Connect غير تابع لـ YouVersion."
   },
   "common": {
     "retry": "إعادة المحاولة",
@@ -2282,6 +2283,9 @@
       "pause": "إيقاف مؤقت",
       "creditHint": "فتح موقع Trésorsonore",
       "creditHintBsb": "فتح موقع OpenBible.com",
+      "creditHintStreamed": "عرض حقوق هذا التسجيل",
+      "streamedOnly": "الاستماع إلى هذا الكتاب المقدس يحتاج إلى شبكة: لا يُحفظ على الهاتف.",
+      "readHeard": "اقرأ النص المسموع · {version}",
       "progress": "التقدّم في الأصحاح",
       "progressValue": "{position} من {duration}",
       "minutes": "{m} د {s} ث",
@@ -2489,6 +2493,37 @@
         },
         "review": "راجِع",
         "learn": "احفظها عن ظهر قلب"
+      }
+    },
+    "find": {
+      "ideas": "أفكار للبحث",
+      "tryWith": "جرّب",
+      "resultsFor": "نتائج «{word}»",
+      "related": "مواضيع قريبة",
+      "images": "صور آيات",
+      "imagesText": "كلمة واحدة وصور للمشاركة",
+      "imagesHint": "كلمة واحدة: سلام، محبة…",
+      "imagesNone": "لا توجد صورة لـ «{word}». جرّب كلمة أخرى.",
+      "shareImage": "مشاركة الصورة",
+      "readVerse": "اقرأ الآية",
+      "imageOf": "صورة {passage}",
+      "themes(map)": {
+        "peace": "سلام",
+        "love": "محبة",
+        "faith": "إيمان",
+        "hope": "رجاء",
+        "forgiveness": "غفران",
+        "fear": "خوف",
+        "joy": "فرح",
+        "patience": "صبر",
+        "strength": "قوة",
+        "healing": "شفاء",
+        "prayer": "صلاة",
+        "grace": "نعمة",
+        "wisdom": "حكمة",
+        "gratitude": "شكر",
+        "marriage": "زواج",
+        "family": "عائلة"
       }
     }
   },
@@ -4440,6 +4475,7 @@
     "contact": "تواصل معنا",
     "privacy": "الخصوصية",
     "terms": "شروط الاستخدام",
+    "bibleApp": "تطبيق Bible App من YouVersion",
     "storage": "التخزين",
     "bibleAudio": "الكتاب المقدس الصوتي المنزَّل"
   },

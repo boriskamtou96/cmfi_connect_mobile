@@ -115,6 +115,7 @@ class Translations$app$pt extends Translations$app$fr {
 	@override String get shareInvite => 'Descarrega a app CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} no CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'A Bible App da YouVersion é gratuita. A CMFI Connect não é afiliada à YouVersion.';
 }
 
 // Path: common
@@ -1304,6 +1305,7 @@ class Translations$bible$pt extends Translations$bible$fr {
 	@override String get noteOpen => 'Ver a nota';
 	@override late final Translations$bible$studyHome$pt studyHome = Translations$bible$studyHome$pt.internal(_root);
 	@override late final Translations$bible$v2$pt v2 = Translations$bible$v2$pt.internal(_root);
+	@override late final Translations$bible$find$pt find = Translations$bible$find$pt.internal(_root);
 }
 
 // Path: profilePhoto
@@ -2429,6 +2431,7 @@ class Translations$settings$pt extends Translations$settings$fr {
 	@override String get contact => 'Contactar-nos';
 	@override String get privacy => 'Privacidade';
 	@override String get terms => 'Termos de utilização';
+	@override String get bibleApp => 'Bible App da YouVersion';
 	@override String get storage => 'Armazenamento';
 	@override String get bibleAudio => 'Bíblia áudio descarregada';
 }
@@ -4136,6 +4139,9 @@ class Translations$bible$listen$pt extends Translations$bible$listen$fr {
 	@override String get pause => 'Pausa';
 	@override String get creditHint => 'Abrir o site de Trésorsonore';
 	@override String get creditHintBsb => 'Abrir o site OpenBible.com';
+	@override String get creditHintStreamed => 'Ver os direitos desta gravação';
+	@override String get streamedOnly => 'Esta Bíblia ouve-se com rede: não fica guardada no telemóvel.';
+	@override String readHeard({required Object version}) => 'Ler o texto que ouves · ${version}';
 	@override String get progress => 'Progresso do capítulo';
 	@override String progressValue({required Object position, required Object duration}) => '${position} de ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4279,6 +4285,44 @@ class Translations$bible$v2$pt extends Translations$bible$v2$fr {
 	@override late final Translations$bible$v2$compareSheet$pt compareSheet = Translations$bible$v2$compareSheet$pt.internal(_root);
 	@override late final Translations$bible$v2$tags$pt tags = Translations$bible$v2$tags$pt.internal(_root);
 	@override late final Translations$bible$v2$aroundPage$pt aroundPage = Translations$bible$v2$aroundPage$pt.internal(_root);
+}
+
+// Path: bible.find
+class Translations$bible$find$pt extends Translations$bible$find$fr {
+	Translations$bible$find$pt.internal(TranslationsPt root) : this._root = root, super.internal(root);
+
+	final TranslationsPt _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Ideias de pesquisa';
+	@override String get tryWith => 'Experimenta';
+	@override String resultsFor({required Object word}) => 'Resultados para «${word}»';
+	@override String get related => 'Temas próximos';
+	@override String get images => 'Imagens de versículos';
+	@override String get imagesText => 'Uma palavra, imagens para partilhar';
+	@override String get imagesHint => 'Uma palavra: paz, amor…';
+	@override String imagesNone({required Object word}) => 'Nenhuma imagem para «${word}». Tenta outra palavra.';
+	@override String get shareImage => 'Partilhar a imagem';
+	@override String get readVerse => 'Ler o versículo';
+	@override String imageOf({required Object passage}) => 'Imagem de ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'paz',
+		'love': 'amor',
+		'faith': 'fé',
+		'hope': 'esperança',
+		'forgiveness': 'perdão',
+		'fear': 'medo',
+		'joy': 'alegria',
+		'patience': 'paciência',
+		'strength': 'força',
+		'healing': 'cura',
+		'prayer': 'oração',
+		'grace': 'graça',
+		'wisdom': 'sabedoria',
+		'gratitude': 'gratidão',
+		'marriage': 'casamento',
+		'family': 'família',
+	};
 }
 
 // Path: disciples.finances
@@ -6412,6 +6456,7 @@ extension on TranslationsPt {
 			'app.shareInvite' => 'Descarrega a app CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} no CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'A Bible App da YouVersion é gratuita. A CMFI Connect não é afiliada à YouVersion.',
 			'common.retry' => 'Tentar novamente',
 			'common.cancel' => 'Cancelar',
 			'common.save' => 'Guardar',
@@ -6917,9 +6962,9 @@ extension on TranslationsPt {
 			'newItem.codeTaken' => 'Este código já está a ser usado, por um elemento padrão ou por um dos teus elementos (mesmo arquivado).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelização',
-			'newItem.editTitle' => 'Editar o elemento',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Editar o elemento',
 			'newItem.save' => 'Guardar',
 			'newItem.saved' => ({required Object code}) => '${code} foi alterado.',
 			'newItem.measuresKept' => 'O que ele mede não muda: os dias já preenchidos mantêm-no.',
@@ -7431,9 +7476,9 @@ extension on TranslationsPt {
 			'premium.yearTitle' => '«O teu ano com Deus»',
 			'premium.yearText' => 'A história do teu ano: a tua fidelidade, os teus tempos de oração, os teus momentos marcantes, para guardar e partilhar.',
 			'premium.freeForAll' => 'A Bíblia, a oração, os retiros, o relatório e os cânticos continuam gratuitos para todos.',
-			'premium.includes' => 'Com o Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Com o Premium',
 			'premium.end.channel' => 'Fim do Premium',
 			'premium.end.weekTitle' => 'O teu Premium termina em breve',
 			'premium.end.weekBody' => ({required Object date}) => 'Faltam 7 dias, até ${date}. Prolonga-o para manteres o teu ano e o teu widget.',
@@ -7945,9 +7990,9 @@ extension on TranslationsPt {
 			'bible.downloadDone' => ({required Object version}) => '${version} está no teu telemóvel',
 			'bible.removeDownload' => 'Remover do telemóvel',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Remover ${version} do telemóvel?',
-			'bible.removeDownloadText' => 'Os capítulos que já leste continuam disponíveis sem rede.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Os capítulos que já leste continuam disponíveis sem rede.',
 			'bible.offline' => 'Este capítulo ainda não está no teu telemóvel. Liga-te à internet, ou descarrega esta Bíblia para a leres sem rede.',
 			'bible.notInVersion' => 'Esta passagem não existe nesta versão.',
 			'bible.marks' => 'Os meus versículos',
@@ -8019,6 +8064,9 @@ extension on TranslationsPt {
 			'bible.listen.pause' => 'Pausa',
 			'bible.listen.creditHint' => 'Abrir o site de Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Abrir o site OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Ver os direitos desta gravação',
+			'bible.listen.streamedOnly' => 'Esta Bíblia ouve-se com rede: não fica guardada no telemóvel.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Ler o texto que ouves · ${version}',
 			'bible.listen.progress' => 'Progresso do capítulo',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} de ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8203,6 +8251,33 @@ extension on TranslationsPt {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Ver ${n} referência', other: 'Ver as ${n} referências', ), 
 			'bible.v2.aroundPage.review' => 'Rever',
 			'bible.v2.aroundPage.learn' => 'Decorar',
+			'bible.find.ideas' => 'Ideias de pesquisa',
+			'bible.find.tryWith' => 'Experimenta',
+			'bible.find.resultsFor' => ({required Object word}) => 'Resultados para «${word}»',
+			'bible.find.related' => 'Temas próximos',
+			'bible.find.images' => 'Imagens de versículos',
+			'bible.find.imagesText' => 'Uma palavra, imagens para partilhar',
+			'bible.find.imagesHint' => 'Uma palavra: paz, amor…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Nenhuma imagem para «${word}». Tenta outra palavra.',
+			'bible.find.shareImage' => 'Partilhar a imagem',
+			'bible.find.readVerse' => 'Ler o versículo',
+			'bible.find.imageOf' => ({required Object passage}) => 'Imagem de ${passage}',
+			'bible.find.themes.peace' => 'paz',
+			'bible.find.themes.love' => 'amor',
+			'bible.find.themes.faith' => 'fé',
+			'bible.find.themes.hope' => 'esperança',
+			'bible.find.themes.forgiveness' => 'perdão',
+			'bible.find.themes.fear' => 'medo',
+			'bible.find.themes.joy' => 'alegria',
+			'bible.find.themes.patience' => 'paciência',
+			'bible.find.themes.strength' => 'força',
+			'bible.find.themes.healing' => 'cura',
+			'bible.find.themes.prayer' => 'oração',
+			'bible.find.themes.grace' => 'graça',
+			'bible.find.themes.wisdom' => 'sabedoria',
+			'bible.find.themes.gratitude' => 'gratidão',
+			'bible.find.themes.marriage' => 'casamento',
+			'bible.find.themes.family' => 'família',
 			'profilePhoto.title' => 'Foto de perfil',
 			'profilePhoto.add' => 'Adicionar uma foto de perfil',
 			'profilePhoto.change' => 'Mudar a foto de perfil',
@@ -8429,6 +8504,8 @@ extension on TranslationsPt {
 			'documents.admin.category' => 'Categoria',
 			'documents.admin.noCategory' => 'Nenhuma',
 			'documents.admin.newCategory' => 'Nova categoria',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Nome da categoria',
 			'documents.admin.visibility' => 'Publicação',
 			'documents.admin.published' => 'Publicar agora',
@@ -8460,8 +8537,6 @@ extension on TranslationsPt {
 			'biblePlan.newTestament' => 'Novo Testamento',
 			'biblePlan.order' => 'Ordem',
 			'biblePlan.orders.canonical' => 'Livro após livro',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AT + NT todos os dias',
 			'biblePlan.reminder' => 'Lembrete diário',
 			'biblePlan.reminderAt' => 'Hora do lembrete',
@@ -8943,6 +9018,8 @@ extension on TranslationsPt {
 			'finances.report.debtsDown' => 'a diminuir',
 			'finances.report.debtsSame' => 'nenhum pagamento este mês',
 			'finances.report.noDebt' => 'sem dívidas',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Rendimentos',
 			'finances.report.tithe' => 'Dízimo',
 			'finances.report.saved' => 'Poupado',
@@ -8974,8 +9051,6 @@ extension on TranslationsPt {
 			'finances.wisdom.titles.4' => 'Uma reserva para os imprevistos',
 			'finances.wisdom.titles.5' => 'Os pequenos montantes somam-se',
 			'finances.wisdom.titles.6' => 'Dar uma missão a cada moeda',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Viver abaixo das tuas possibilidades',
 			'finances.wisdom.titles.8' => 'Nenhuma dívida nova',
 			'finances.wisdom.titles.9' => 'A bola de neve',
@@ -9435,6 +9510,7 @@ extension on TranslationsPt {
 			'settings.contact' => 'Contactar-nos',
 			'settings.privacy' => 'Privacidade',
 			'settings.terms' => 'Termos de utilização',
+			'settings.bibleApp' => 'Bible App da YouVersion',
 			'settings.storage' => 'Armazenamento',
 			'settings.bibleAudio' => 'Bíblia áudio descarregada',
 			'reading.title' => 'As minhas leituras',
@@ -9456,6 +9532,8 @@ extension on TranslationsPt {
 			'reading.pick' => 'Que livro estás a ler?',
 			'reading.mine' => 'Os meus livros em curso',
 			'reading.choose' => 'Escolher o livro lido',
+			_ => null,
+		} ?? switch (path) {
 			'reading.change' => 'Mudar',
 			'reading.current' => 'Livro em curso',
 			'reading.readUpTo' => ({required Object page}) => 'Já lido até à página ${page}',
@@ -9488,8 +9566,6 @@ extension on TranslationsPt {
 			'reading.bookOf' => ({required Object title}) => 'Livro: ${title}',
 			'reading.edit' => 'Editar',
 			'reading.editTitle' => 'Editar o livro',
-			_ => null,
-		} ?? switch (path) {
 			'reading.save' => 'Guardar',
 			'reading.saved' => 'Livro alterado.',
 			'games.soonTitle' => 'Os jogos chegam em breve',

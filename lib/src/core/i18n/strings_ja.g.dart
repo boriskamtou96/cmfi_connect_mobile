@@ -115,6 +115,7 @@ class _Translations$app$ja extends Translations$app$fr {
 	@override String get shareInvite => 'CMFI Connectアプリをダウンロードしよう';
 	@override String shareOnApp({required Object what}) => 'CMFI Connectの${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'YouVersionのBible Appは無料です。CMFI ConnectはYouVersionと提携していません。';
 }
 
 // Path: common
@@ -1273,6 +1274,7 @@ class _Translations$bible$ja extends Translations$bible$fr {
 	@override String get noteOpen => 'メモを表示';
 	@override late final _Translations$bible$studyHome$ja studyHome = _Translations$bible$studyHome$ja._(_root);
 	@override late final _Translations$bible$v2$ja v2 = _Translations$bible$v2$ja._(_root);
+	@override late final _Translations$bible$find$ja find = _Translations$bible$find$ja._(_root);
 }
 
 // Path: profilePhoto
@@ -2332,6 +2334,7 @@ class _Translations$settings$ja extends Translations$settings$fr {
 	@override String get contact => 'お問い合わせ';
 	@override String get privacy => 'プライバシー';
 	@override String get terms => '利用規約';
+	@override String get bibleApp => 'YouVersionのBible App';
 	@override String get storage => 'ストレージ';
 	@override String get bibleAudio => 'ダウンロードした音声聖書';
 }
@@ -3997,6 +4000,9 @@ class _Translations$bible$listen$ja extends Translations$bible$listen$fr {
 	@override String get pause => '一時停止';
 	@override String get creditHint => 'Trésorsonoreのウェブサイトを開く';
 	@override String get creditHintBsb => 'OpenBible.com のサイトを開く';
+	@override String get creditHintStreamed => 'この録音の権利表示を見る';
+	@override String get streamedOnly => 'この聖書を聴くにはネットワークが必要です。端末には保存できません。';
+	@override String readHeard({required Object version}) => '聴いている本文を読む · ${version}';
 	@override String get progress => '章の進み具合';
 	@override String progressValue({required Object duration, required Object position}) => '${duration}中${position}';
 	@override String minutes({required Object m, required Object s}) => '${m}分${s}秒';
@@ -4139,6 +4145,44 @@ class _Translations$bible$v2$ja extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ja compareSheet = _Translations$bible$v2$compareSheet$ja._(_root);
 	@override late final _Translations$bible$v2$tags$ja tags = _Translations$bible$v2$tags$ja._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ja aroundPage = _Translations$bible$v2$aroundPage$ja._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ja extends Translations$bible$find$fr {
+	_Translations$bible$find$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => '検索のヒント';
+	@override String get tryWith => 'こちらで試す';
+	@override String resultsFor({required Object word}) => '「${word}」の結果';
+	@override String get related => '近いテーマ';
+	@override String get images => '聖句の画像';
+	@override String get imagesText => '一つの言葉から、シェアできる画像を';
+	@override String get imagesHint => '一つの言葉:平和、愛…';
+	@override String imagesNone({required Object word}) => '「${word}」の画像はありません。別の言葉を試してね。';
+	@override String get shareImage => '画像をシェア';
+	@override String get readVerse => '聖句を読む';
+	@override String imageOf({required Object passage}) => '${passage}の画像';
+	@override Map<String, String> get themes => {
+		'peace': '平和',
+		'love': '愛',
+		'faith': '信仰',
+		'hope': '希望',
+		'forgiveness': '赦し',
+		'fear': '恐れ',
+		'joy': '喜び',
+		'patience': '忍耐',
+		'strength': '力',
+		'healing': '癒し',
+		'prayer': '祈り',
+		'grace': '恵み',
+		'wisdom': '知恵',
+		'gratitude': '感謝',
+		'marriage': '結婚',
+		'family': '家族',
+	};
 }
 
 // Path: disciples.finances
@@ -6246,6 +6290,7 @@ extension on TranslationsJa {
 			'app.shareInvite' => 'CMFI Connectアプリをダウンロードしよう',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connectの${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'YouVersionのBible Appは無料です。CMFI ConnectはYouVersionと提携していません。',
 			'common.retry' => 'もう一度',
 			'common.cancel' => 'キャンセル',
 			'common.save' => '保存',
@@ -6751,9 +6796,9 @@ extension on TranslationsJa {
 			'newItem.codeTaken' => 'このコードはすでに使われています(標準項目か、アーカイブ済みを含むあなたの項目)。',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '伝道',
-			'newItem.editTitle' => '項目を編集',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => '項目を編集',
 			'newItem.save' => '保存',
 			'newItem.saved' => ({required Object code}) => '${code}を更新しました。',
 			'newItem.measuresKept' => '記録するものは変更できません。記入済みの日はそのまま残ります。',
@@ -7265,9 +7310,9 @@ extension on TranslationsJa {
 			'premium.yearTitle' => '「神とともに歩んだ1年」',
 			'premium.yearText' => 'あなたの1年の物語。忠実さ、祈りの時間、ハイライトを、残して分かち合えます。',
 			'premium.freeForAll' => '聖書、祈り、リトリート、報告、賛美歌は、これからもみんな無料です。',
-			'premium.includes' => 'Premiumの内容',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premiumの内容',
 			'premium.end.channel' => 'Premiumの終了',
 			'premium.end.weekTitle' => 'まもなくPremiumが終了します',
 			'premium.end.weekBody' => ({required Object date}) => '${date}まで、あと7日です。1年の振り返りとウィジェットを使い続けるには延長してね。',
@@ -7779,9 +7824,9 @@ extension on TranslationsJa {
 			'bible.downloadDone' => ({required Object version}) => '${version}をスマホに保存しました',
 			'bible.removeDownload' => 'スマホから削除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version}をスマホから削除しますか?',
-			'bible.removeDownloadText' => 'すでに読んだ章は、オフラインでも読めます。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'すでに読んだ章は、オフラインでも読めます。',
 			'bible.offline' => 'この章はまだスマホにありません。オンラインに戻るか、この聖書をダウンロードしてネットワークなしで読んでね。',
 			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
 			'bible.marks' => '私の御言葉',
@@ -7853,6 +7898,9 @@ extension on TranslationsJa {
 			'bible.listen.pause' => '一時停止',
 			'bible.listen.creditHint' => 'Trésorsonoreのウェブサイトを開く',
 			'bible.listen.creditHintBsb' => 'OpenBible.com のサイトを開く',
+			'bible.listen.creditHintStreamed' => 'この録音の権利表示を見る',
+			'bible.listen.streamedOnly' => 'この聖書を聴くにはネットワークが必要です。端末には保存できません。',
+			'bible.listen.readHeard' => ({required Object version}) => '聴いている本文を読む · ${version}',
 			'bible.listen.progress' => '章の進み具合',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration}中${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m}分${s}秒',
@@ -8037,6 +8085,33 @@ extension on TranslationsJa {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '参照箇所${n}件をすべて見る', ), 
 			'bible.v2.aroundPage.review' => '復習',
 			'bible.v2.aroundPage.learn' => '暗記する',
+			'bible.find.ideas' => '検索のヒント',
+			'bible.find.tryWith' => 'こちらで試す',
+			'bible.find.resultsFor' => ({required Object word}) => '「${word}」の結果',
+			'bible.find.related' => '近いテーマ',
+			'bible.find.images' => '聖句の画像',
+			'bible.find.imagesText' => '一つの言葉から、シェアできる画像を',
+			'bible.find.imagesHint' => '一つの言葉:平和、愛…',
+			'bible.find.imagesNone' => ({required Object word}) => '「${word}」の画像はありません。別の言葉を試してね。',
+			'bible.find.shareImage' => '画像をシェア',
+			'bible.find.readVerse' => '聖句を読む',
+			'bible.find.imageOf' => ({required Object passage}) => '${passage}の画像',
+			'bible.find.themes.peace' => '平和',
+			'bible.find.themes.love' => '愛',
+			'bible.find.themes.faith' => '信仰',
+			'bible.find.themes.hope' => '希望',
+			'bible.find.themes.forgiveness' => '赦し',
+			'bible.find.themes.fear' => '恐れ',
+			'bible.find.themes.joy' => '喜び',
+			'bible.find.themes.patience' => '忍耐',
+			'bible.find.themes.strength' => '力',
+			'bible.find.themes.healing' => '癒し',
+			'bible.find.themes.prayer' => '祈り',
+			'bible.find.themes.grace' => '恵み',
+			'bible.find.themes.wisdom' => '知恵',
+			'bible.find.themes.gratitude' => '感謝',
+			'bible.find.themes.marriage' => '結婚',
+			'bible.find.themes.family' => '家族',
 			'profilePhoto.title' => 'プロフィール写真',
 			'profilePhoto.add' => 'プロフィール写真を追加',
 			'profilePhoto.change' => 'プロフィール写真を変更',
@@ -8263,6 +8338,8 @@ extension on TranslationsJa {
 			'documents.admin.category' => 'カテゴリ',
 			'documents.admin.noCategory' => 'なし',
 			'documents.admin.newCategory' => '新しいカテゴリ',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'カテゴリ名',
 			'documents.admin.visibility' => '公開',
 			'documents.admin.published' => '今すぐ公開',
@@ -8294,8 +8371,6 @@ extension on TranslationsJa {
 			'biblePlan.newTestament' => '新約聖書',
 			'biblePlan.order' => '順番',
 			'biblePlan.orders.canonical' => '書の順に',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '毎日 旧約+新約',
 			'biblePlan.reminder' => '毎日のリマインダー',
 			'biblePlan.reminderAt' => 'リマインダーの時刻',
@@ -8777,6 +8852,8 @@ extension on TranslationsJa {
 			'finances.report.debtsDown' => '減っている',
 			'finances.report.debtsSame' => '今月は返済なし',
 			'finances.report.noDebt' => '借金なし',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => '収入',
 			'finances.report.tithe' => '十分の一献金',
 			'finances.report.saved' => '貯金',
@@ -8808,8 +8885,6 @@ extension on TranslationsJa {
 			'finances.wisdom.titles.4' => '思わぬ出費へのクッション',
 			'finances.wisdom.titles.5' => '小さな金額が積み重なる',
 			'finances.wisdom.titles.6' => 'すべてのお金に役割を',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => '収入より低い生活を',
 			'finances.wisdom.titles.8' => '新しい借金をしない',
 			'finances.wisdom.titles.9' => '雪だるま式',
@@ -9272,6 +9347,7 @@ extension on TranslationsJa {
 			'settings.contact' => 'お問い合わせ',
 			'settings.privacy' => 'プライバシー',
 			'settings.terms' => '利用規約',
+			'settings.bibleApp' => 'YouVersionのBible App',
 			'settings.storage' => 'ストレージ',
 			'settings.bibleAudio' => 'ダウンロードした音声聖書',
 			'reading.title' => '私の読書',
@@ -9290,6 +9366,8 @@ extension on TranslationsJa {
 			'reading.pagesRead' => '読んだページ',
 			'reading.chart' => ({required Object year}) => '${year}年、月ごとの読了冊数',
 			'reading.chartMonth' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${month}: ${n}冊', ), 
+			_ => null,
+		} ?? switch (path) {
 			'reading.pick' => 'どの本を読んでいますか?',
 			'reading.mine' => '読書中の本',
 			'reading.choose' => '読んだ本を選ぶ',
@@ -9322,8 +9400,6 @@ extension on TranslationsJa {
 			'reading.removeTitle' => 'この本を削除しますか?',
 			'reading.removeText' => ({required Object title}) => '「${title}」は読書から外れます。報告のページ数は残ります。',
 			'reading.booksFinished' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, zero: 'この期間に読了した本はありません', other: 'この期間の読了: ${n}冊', ), 
-			_ => null,
-		} ?? switch (path) {
 			'reading.bookOf' => ({required Object title}) => '本: ${title}',
 			'reading.edit' => '編集',
 			'reading.editTitle' => '本を編集',

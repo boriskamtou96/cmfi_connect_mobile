@@ -5,7 +5,8 @@
     "languageName": "한국어",
     "shareInvite": "CMFI Connect 앱을 내려받으세요",
     "shareOnApp": "CMFI Connect의 {what}",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "YouVersion의 Bible App은 무료입니다. CMFI Connect는 YouVersion과 제휴 관계가 아닙니다."
   },
   "common": {
     "retry": "다시 시도",
@@ -1992,6 +1993,9 @@
       "pause": "일시정지",
       "creditHint": "Trésorsonore 웹사이트 열기",
       "creditHintBsb": "OpenBible.com 사이트 열기",
+      "creditHintStreamed": "이 녹음의 저작권 보기",
+      "streamedOnly": "이 성경은 네트워크가 있어야 들을 수 있으며 휴대폰에 저장되지 않습니다.",
+      "readHeard": "듣고 있는 본문 읽기 · {version}",
       "progress": "장 진행 상황",
       "progressValue": "{duration} 중 {position}",
       "minutes": "{m}분 {s}초",
@@ -2193,6 +2197,37 @@
         },
         "review": "복습",
         "learn": "외우기"
+      }
+    },
+    "find": {
+      "ideas": "검색 아이디어",
+      "tryWith": "이렇게 찾아봐",
+      "resultsFor": "“{word}” 검색 결과",
+      "related": "비슷한 주제",
+      "images": "말씀 이미지",
+      "imagesText": "한 단어로 찾는 나눔 이미지",
+      "imagesHint": "한 단어: 평안, 사랑…",
+      "imagesNone": "“{word}” 이미지가 없어. 다른 단어로 찾아봐.",
+      "shareImage": "이미지 공유",
+      "readVerse": "말씀 읽기",
+      "imageOf": "{passage} 이미지",
+      "themes(map)": {
+        "peace": "평안",
+        "love": "사랑",
+        "faith": "믿음",
+        "hope": "소망",
+        "forgiveness": "용서",
+        "fear": "두려움",
+        "joy": "기쁨",
+        "patience": "인내",
+        "strength": "능력",
+        "healing": "치유",
+        "prayer": "기도",
+        "grace": "은혜",
+        "wisdom": "지혜",
+        "gratitude": "감사",
+        "marriage": "결혼",
+        "family": "가족"
       }
     }
   },
@@ -3798,6 +3833,7 @@
     "contact": "문의하기",
     "privacy": "개인정보 처리방침",
     "terms": "이용 약관",
+    "bibleApp": "YouVersion의 Bible App",
     "storage": "저장 공간",
     "bibleAudio": "내려받은 오디오 성경"
   },

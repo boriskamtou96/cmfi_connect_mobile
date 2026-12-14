@@ -11,6 +11,7 @@ import '../domain/bible.dart';
 import '../domain/bible_audio.dart';
 import '../domain/reading_plan.dart';
 import '../infrastructure/bible_audio_files.dart';
+import '../infrastructure/youversion_audio.dart';
 import 'bible_audio_downloads.dart';
 import 'bible_library.dart';
 import 'bible_listening.dart';
@@ -18,24 +19,42 @@ import 'bible_reading.dart';
 import 'bible_recordings.dart';
 import 'bible_settings.dart';
 import 'reader_v2.dart';
+import 'streamed_recordings.dart';
 
 part 'bible_audio.g.dart';
 
 /// The recorded Bible « Écouter » plays (spec §5.2): with the new reader
 /// on, the one of the language of the version read (Trésorsonore reads the
 /// Louis Segond 1910 whatever French Bible is shown, Barry Hays the BSB
-/// whatever English one). Null: the phone's voice, as before. Watched:
-/// call it in a build.
-BibleRecording? recordingOf(WidgetRef ref) => ref.watch(bibleReaderV2Provider)
-    ? recordingFor(ref.watch(bibleVersionProvider).language)
-    : null;
+/// whatever English one; the streamed ones that are switched on elsewhere).
+/// Null: the phone's voice, as before; so too for a streamed one while the
+/// phone has no network and nothing is heard yet. Watched: call it in a
+/// build.
+BibleRecording? recordingOf(WidgetRef ref) {
+  if (!ref.watch(bibleReaderV2Provider)) {
+    return null;
+  }
+  final version = ref.watch(bibleVersionProvider);
+  final recording = recordingFor(
+    version.language,
+    among: ref.watch(offeredRecordingsProvider),
+    version: version.id,
+  );
+  if (recording?.streamed != null &&
+      !ref.watch(phoneOnlineProvider) &&
+      ref.watch(bibleAudioProvider) == null) {
+    return null;
+  }
+  return recording;
+}
 
 /// Whether « Écouter » plays a recorded Bible ([recordingOf]).
 bool recordedBibleFor(WidgetRef ref) => recordingOf(ref) != null;
 
-/// The recorded Bible of the version read plays [chapter] from its start, then [queue] (else the
-/// Bible in order); the phone's voice stops if it was reading. Not awaited:
-/// an error is logged.
+/// The recorded Bible of the version read plays [chapter] from its start
+/// (or from its verse, where the recording has its time), then [queue] (else
+/// the Bible in order); the phone's voice stops if it was reading. Not
+/// awaited: an error is logged.
 void playRecordedBible(
   WidgetRef ref,
   BibleRef chapter, {
@@ -47,7 +66,7 @@ void playRecordedBible(
   unawaited(
     ref
         .read(bibleAudioProvider.notifier)
-        .play(chapter.chapterRef, queue: queue)
+        .play(chapter, queue: queue)
         .catchError((Object error, StackTrace stack) {
           AppLog.error(error, stack, reason: 'bible audio: not played');
         }),
@@ -92,6 +111,11 @@ class BibleAudioState {
 
   /// …or: at the end of the chapter heard, nothing follows.
   final bool sleepAtEnd;
+
+  /// Whether [version] is, word for word and verse by verse, what a recording
+  /// with the time of its verses reads: only there is the verse heard lit.
+  bool reads(String version) =>
+      variant.recording.streamed?.texts.contains(version) ?? false;
 
   BibleAudioState copyWith({
     BibleRef? chapter,
@@ -152,6 +176,12 @@ class BibleAudio extends _$BibleAudio {
     ref.onDispose(() {
       unawaited(subscription.cancel());
       _sleep?.cancel();
+    });
+    // a recording switched off from the console is no longer heard
+    ref.listen(offeredRecordingsProvider, (_, offered) {
+      if (state case final now? when !offered.contains(now.variant.recording)) {
+        unawaited(stop());
+      }
     });
     return null;
   }
@@ -242,17 +272,24 @@ class BibleAudio extends _$BibleAudio {
   }
 
   /// Plays [chapter] from its start, in the recorded Bible of the version
-  /// read (Trésorsonore if none has one); [queue]: the chapters that follow
-  /// it (it is one of them), else the Bible in order.
+  /// read (Trésorsonore if none has one); from its verse when it names one
+  /// and the recording has its time. [queue]: the chapters that follow it
+  /// (it is one of them), else the Bible in order.
   Future<void> play(BibleRef chapter, {List<BibleRef>? queue}) {
     final one = chapter.chapterRef;
+    final version = ref.read(bibleVersionProvider);
     final recording =
-        recordingFor(ref.read(bibleVersionProvider).language) ??
+        recordingFor(
+          version.language,
+          among: ref.read(offeredRecordingsProvider),
+          version: version.id,
+        ) ??
         BibleRecording.lsg1910;
     return _open(
       one,
       queue: queue != null && queue.contains(one) ? queue : null,
       variant: _variantOf(recording),
+      from: chapter.verse,
     );
   }
 
@@ -270,9 +307,13 @@ class BibleAudio extends _$BibleAudio {
     BibleRef chapter, {
     List<BibleRef>? queue,
     AudioVariant? variant,
+    int? from,
   }) async {
     final turn = ++_turn;
     final recording = (variant ?? state?.variant)?.recording;
+    if (recording?.streamed != null) {
+      return _stream(chapter, recording!, turn: turn, queue: queue, from: from);
+    }
     final manifest = await ref.read(bibleRecordingsProvider.future);
     if (!ref.mounted || turn != _turn) {
       return;
@@ -364,6 +405,86 @@ class BibleAudio extends _$BibleAudio {
         return;
       }
       unawaited(_cache(audio, url));
+    } finally {
+      if (_opening == turn) {
+        _opening = null;
+        _heldBefore = null;
+      }
+    }
+  }
+
+  /// Opens [chapter] of a streamed [recording], from verse [from]: from the
+  /// network only, nothing of it is kept on the phone.
+  Future<void> _stream(
+    BibleRef chapter,
+    BibleRecording recording, {
+    required int turn,
+    List<BibleRef>? queue,
+    int? from,
+  }) async {
+    final before = state;
+    final variant = recording.variants.first;
+    state = BibleAudioState(
+      chapter: chapter,
+      variant: variant,
+      queue: queue,
+      repeat: before?.repeat ?? false,
+      sleepAt: before?.sleepAt,
+      sleepAtEnd: before?.sleepAtEnd ?? false,
+    );
+    final player = _player;
+    _opening = turn;
+    _heldBefore = player.snapshot.item?.id;
+    try {
+      player.setSkips(
+        next: _after(chapter, queue) == null ? null : nextChapter,
+        previous: previousChapter,
+      );
+      // the chapter before must not go on under the name of this one
+      if (player.snapshot.playing) {
+        await player.pause();
+      }
+      final found = await ref
+          .read(youVersionAudioProvider)
+          .chapter(recording, chapter.book, chapter.chapter);
+      final name = await _bookName(chapter.book, recording);
+      if (!ref.mounted || turn != _turn) {
+        return;
+      }
+      final audio = found.audio;
+      await player.open(
+        AudioItem(
+          id: 'bible:${variant.name}:${audio.key}',
+          title: '$name ${chapter.chapter}',
+          artist: recording.streamed!.notice,
+          album: recording.album,
+          duration: audio.duration,
+          payload: audio,
+        ),
+        source: found.url,
+        start: from == null
+            ? Duration.zero
+            : audio.startOf(from) ?? Duration.zero,
+        speed: _speed,
+        skipBy: bibleAudioSkip,
+      );
+      // the address of the next chapter, asked now: no silence between the
+      // two, when iOS could put the app to sleep behind the locked screen
+      if (_after(chapter, queue) case final next?) {
+        unawaited(
+          ref
+              .read(youVersionAudioProvider)
+              .chapter(recording, next.book, next.chapter)
+              .then<void>((_) {}, onError: (_) {}),
+        );
+      }
+    } on AudioInterrupted {
+      return;
+    } on Object {
+      AppLog.info('bible audio: ${variant.name} ${chapter.key} not streamed');
+      if (ref.mounted && turn == _turn && state != null) {
+        state = state!.copyWith(offline: true);
+      }
     } finally {
       if (_opening == turn) {
         _opening = null;

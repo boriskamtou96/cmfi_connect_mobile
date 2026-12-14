@@ -115,6 +115,7 @@ class _Translations$app$uk extends Translations$app$fr {
 	@override String get shareInvite => 'Завантаж застосунок CMFI Connect';
 	@override String shareOnApp({required Object what}) => '${what} у CMFI Connect';
 	@override String shareStores({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}';
+	@override String get bibleAppFree => 'Застосунок Bible App від YouVersion безкоштовний. CMFI Connect не пов\'язаний з YouVersion.';
 }
 
 // Path: common
@@ -1366,6 +1367,7 @@ class _Translations$bible$uk extends Translations$bible$fr {
 	@override String get noteOpen => 'Показати нотатку';
 	@override late final _Translations$bible$studyHome$uk studyHome = _Translations$bible$studyHome$uk._(_root);
 	@override late final _Translations$bible$v2$uk v2 = _Translations$bible$v2$uk._(_root);
+	@override late final _Translations$bible$find$uk find = _Translations$bible$find$uk._(_root);
 }
 
 // Path: profilePhoto
@@ -2623,6 +2625,7 @@ class _Translations$settings$uk extends Translations$settings$fr {
 	@override String get contact => 'Зв\'язатися з нами';
 	@override String get privacy => 'Конфіденційність';
 	@override String get terms => 'Умови користування';
+	@override String get bibleApp => 'Bible App від YouVersion';
 	@override String get storage => 'Сховище';
 	@override String get bibleAudio => 'Завантажена аудіобіблія';
 }
@@ -4414,6 +4417,9 @@ class _Translations$bible$listen$uk extends Translations$bible$listen$fr {
 	@override String get pause => 'Пауза';
 	@override String get creditHint => 'Відкрити сайт Trésorsonore';
 	@override String get creditHintBsb => 'Відкрити сайт OpenBible.com';
+	@override String get creditHintStreamed => 'Переглянути права на цей запис';
+	@override String get streamedOnly => 'Цю Біблію можна слухати лише з мережею: вона не зберігається на телефоні.';
+	@override String readHeard({required Object version}) => 'Читати текст, що звучить · ${version}';
 	@override String get progress => 'Прогрес розділу';
 	@override String progressValue({required Object position, required Object duration}) => '${position} з ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} хв ${s} с';
@@ -4559,6 +4565,44 @@ class _Translations$bible$v2$uk extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$uk compareSheet = _Translations$bible$v2$compareSheet$uk._(_root);
 	@override late final _Translations$bible$v2$tags$uk tags = _Translations$bible$v2$tags$uk._(_root);
 	@override late final _Translations$bible$v2$aroundPage$uk aroundPage = _Translations$bible$v2$aroundPage$uk._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$uk extends Translations$bible$find$fr {
+	_Translations$bible$find$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Ідеї для пошуку';
+	@override String get tryWith => 'Спробуй';
+	@override String resultsFor({required Object word}) => 'Результати для «${word}»';
+	@override String get related => 'Близькі теми';
+	@override String get images => 'Зображення з віршами';
+	@override String get imagesText => 'Одне слово — зображення, щоб поділитися';
+	@override String get imagesHint => 'Одне слово: мир, любов…';
+	@override String imagesNone({required Object word}) => 'Немає зображень для «${word}». Спробуй інше слово.';
+	@override String get shareImage => 'Поділитися зображенням';
+	@override String get readVerse => 'Читати вірш';
+	@override String imageOf({required Object passage}) => 'Зображення: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'мир',
+		'love': 'любов',
+		'faith': 'віра',
+		'hope': 'надія',
+		'forgiveness': 'прощення',
+		'fear': 'страх',
+		'joy': 'радість',
+		'patience': 'терпіння',
+		'strength': 'сила',
+		'healing': 'зцілення',
+		'prayer': 'молитва',
+		'grace': 'благодать',
+		'wisdom': 'мудрість',
+		'gratitude': 'вдячність',
+		'marriage': 'шлюб',
+		'family': 'родина',
+	};
 }
 
 // Path: disciples.finances
@@ -6749,6 +6793,7 @@ extension on TranslationsUk {
 			'app.shareInvite' => 'Завантаж застосунок CMFI Connect',
 			'app.shareOnApp' => ({required Object what}) => '${what} у CMFI Connect',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android: ${android}\niPhone: ${ios}',
+			'app.bibleAppFree' => 'Застосунок Bible App від YouVersion безкоштовний. CMFI Connect не пов\'язаний з YouVersion.',
 			'common.retry' => 'Спробувати ще раз',
 			'common.cancel' => 'Скасувати',
 			'common.save' => 'Зберегти',
@@ -7254,9 +7299,9 @@ extension on TranslationsUk {
 			'newItem.codeTaken' => 'Цей код уже використовується стандартним пунктом або одним із твоїх (навіть архівованим).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Євангелізація',
-			'newItem.editTitle' => 'Редагувати пункт',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => 'Редагувати пункт',
 			'newItem.save' => 'Зберегти',
 			'newItem.saved' => ({required Object code}) => '${code} оновлено.',
 			'newItem.measuresKept' => 'Те, що вимірюється, не змінюється: уже заповнені дні його зберігають.',
@@ -7768,9 +7813,9 @@ extension on TranslationsUk {
 			'premium.yearTitle' => '«Твій рік з Богом»',
 			'premium.yearText' => 'Історія твого року: твоя вірність, твій час молитви, твої найкращі моменти, щоб зберегти й поділитися.',
 			'premium.freeForAll' => 'Біблія, молитва, ретрити, звіт і гімни залишаються безкоштовними для всіх.',
-			'premium.includes' => 'З Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'З Premium',
 			'premium.end.channel' => 'Завершення Premium',
 			'premium.end.weekTitle' => 'Твій Premium скоро завершиться',
 			'premium.end.weekBody' => ({required Object date}) => 'Залишилось 7 днів, до ${date}. Продовж його, щоб зберегти свій рік і віджет.',
@@ -8282,9 +8327,9 @@ extension on TranslationsUk {
 			'bible.downloadDone' => ({required Object version}) => '${version} на твоєму телефоні',
 			'bible.removeDownload' => 'Видалити з телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Видалити ${version} з телефона?',
-			'bible.removeDownloadText' => 'Розділи, які ти вже читав(ла), залишаться доступними офлайн.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => 'Розділи, які ти вже читав(ла), залишаться доступними офлайн.',
 			'bible.offline' => 'Цього розділу ще немає на твоєму телефоні. Підключись до мережі або завантаж цю Біблію, щоб читати без мережі.',
 			'bible.notInVersion' => 'Цього уривка немає в цьому перекладі.',
 			'bible.marks' => 'Мої вірші',
@@ -8356,6 +8401,9 @@ extension on TranslationsUk {
 			'bible.listen.pause' => 'Пауза',
 			'bible.listen.creditHint' => 'Відкрити сайт Trésorsonore',
 			'bible.listen.creditHintBsb' => 'Відкрити сайт OpenBible.com',
+			'bible.listen.creditHintStreamed' => 'Переглянути права на цей запис',
+			'bible.listen.streamedOnly' => 'Цю Біблію можна слухати лише з мережею: вона не зберігається на телефоні.',
+			'bible.listen.readHeard' => ({required Object version}) => 'Читати текст, що звучить · ${version}',
 			'bible.listen.progress' => 'Прогрес розділу',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} з ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} хв ${s} с',
@@ -8540,6 +8588,33 @@ extension on TranslationsUk {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Переглянути ${n} посилання', few: 'Переглянути всі ${n} посилання', many: 'Переглянути всі ${n} посилань', other: 'Переглянути всі ${n} посилання', ), 
 			'bible.v2.aroundPage.review' => 'Повторити',
 			'bible.v2.aroundPage.learn' => 'Вивчити напам\'ять',
+			'bible.find.ideas' => 'Ідеї для пошуку',
+			'bible.find.tryWith' => 'Спробуй',
+			'bible.find.resultsFor' => ({required Object word}) => 'Результати для «${word}»',
+			'bible.find.related' => 'Близькі теми',
+			'bible.find.images' => 'Зображення з віршами',
+			'bible.find.imagesText' => 'Одне слово — зображення, щоб поділитися',
+			'bible.find.imagesHint' => 'Одне слово: мир, любов…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Немає зображень для «${word}». Спробуй інше слово.',
+			'bible.find.shareImage' => 'Поділитися зображенням',
+			'bible.find.readVerse' => 'Читати вірш',
+			'bible.find.imageOf' => ({required Object passage}) => 'Зображення: ${passage}',
+			'bible.find.themes.peace' => 'мир',
+			'bible.find.themes.love' => 'любов',
+			'bible.find.themes.faith' => 'віра',
+			'bible.find.themes.hope' => 'надія',
+			'bible.find.themes.forgiveness' => 'прощення',
+			'bible.find.themes.fear' => 'страх',
+			'bible.find.themes.joy' => 'радість',
+			'bible.find.themes.patience' => 'терпіння',
+			'bible.find.themes.strength' => 'сила',
+			'bible.find.themes.healing' => 'зцілення',
+			'bible.find.themes.prayer' => 'молитва',
+			'bible.find.themes.grace' => 'благодать',
+			'bible.find.themes.wisdom' => 'мудрість',
+			'bible.find.themes.gratitude' => 'вдячність',
+			'bible.find.themes.marriage' => 'шлюб',
+			'bible.find.themes.family' => 'родина',
 			'profilePhoto.title' => 'Фото профілю',
 			'profilePhoto.add' => 'Додати фото профілю',
 			'profilePhoto.change' => 'Змінити фото профілю',
@@ -8766,6 +8841,8 @@ extension on TranslationsUk {
 			'documents.admin.category' => 'Категорія',
 			'documents.admin.noCategory' => 'Немає',
 			'documents.admin.newCategory' => 'Нова категорія',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Назва категорії',
 			'documents.admin.visibility' => 'Публікація',
 			'documents.admin.published' => 'Опублікувати зараз',
@@ -8797,8 +8874,6 @@ extension on TranslationsUk {
 			'biblePlan.newTestament' => 'Новий Заповіт',
 			'biblePlan.order' => 'Порядок',
 			'biblePlan.orders.canonical' => 'Книга за книгою',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'СЗ + НЗ щодня',
 			'biblePlan.reminder' => 'Щоденне нагадування',
 			'biblePlan.reminderAt' => 'Час нагадування',
@@ -9280,6 +9355,8 @@ extension on TranslationsUk {
 			'finances.report.debtsDown' => 'зменшуються',
 			'finances.report.debtsSame' => 'цього місяця виплат немає',
 			'finances.report.noDebt' => 'немає боргів',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => 'Дохід',
 			'finances.report.tithe' => 'Десятина',
 			'finances.report.saved' => 'Відкладено',
@@ -9311,8 +9388,6 @@ extension on TranslationsUk {
 			'finances.wisdom.titles.4' => 'Подушка на непередбачене',
 			'finances.wisdom.titles.5' => 'Дрібні суми складаються',
 			'finances.wisdom.titles.6' => 'Кожній монеті — своє завдання',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Живи нижче своїх можливостей',
 			'finances.wisdom.titles.8' => 'Жодних нових боргів',
 			'finances.wisdom.titles.9' => 'Сніжна куля',
@@ -9771,6 +9846,7 @@ extension on TranslationsUk {
 			'settings.contact' => 'Зв\'язатися з нами',
 			'settings.privacy' => 'Конфіденційність',
 			'settings.terms' => 'Умови користування',
+			'settings.bibleApp' => 'Bible App від YouVersion',
 			'settings.storage' => 'Сховище',
 			'settings.bibleAudio' => 'Завантажена аудіобіблія',
 			'reading.title' => 'Моє читання',
@@ -9793,6 +9869,8 @@ extension on TranslationsUk {
 			'reading.mine' => 'Мої книги в процесі',
 			'reading.choose' => 'Вибери прочитану книгу',
 			'reading.change' => 'Змінити',
+			_ => null,
+		} ?? switch (path) {
 			'reading.current' => 'Поточна книга',
 			'reading.readUpTo' => ({required Object page}) => 'Уже прочитано до сторінки ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Ти дійдеш до сторінки ${page} з ${total}',
@@ -9825,8 +9903,6 @@ extension on TranslationsUk {
 			'reading.edit' => 'Змінити',
 			'reading.editTitle' => 'Редагувати книгу',
 			'reading.save' => 'Зберегти',
-			_ => null,
-		} ?? switch (path) {
 			'reading.saved' => 'Книгу оновлено.',
 			'games.soonTitle' => 'Ігри скоро з\'являться',
 			'games.soonText' => 'Вивчай Слово, граючи: рівні, бали й рейтинг серед учасників. Ще трохи терпіння!',

@@ -5,7 +5,8 @@
     "languageName": "Српски",
     "shareInvite": "Преузми апликацију CMFI Connect",
     "shareOnApp": "{what} на CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Апликација Bible App компаније YouVersion је бесплатна. CMFI Connect није повезан са YouVersion."
   },
   "common": {
     "retry": "Покушај поново",
@@ -2112,6 +2113,9 @@
       "pause": "Паузирај",
       "creditHint": "Отвори сајт Trésorsonore",
       "creditHintBsb": "Отвори сајт OpenBible.com",
+      "creditHintStreamed": "Погледај права на овај снимак",
+      "streamedOnly": "Ова Библија се слуша уз мрежу: не чува се на телефону.",
+      "readHeard": "Читај текст који слушаш · {version}",
       "progress": "Напредак поглавља",
       "progressValue": "{position} од {duration}",
       "minutes": "{m} мин {s} с",
@@ -2317,6 +2321,37 @@
         },
         "review": "Понови",
         "learn": "Научи напамет"
+      }
+    },
+    "find": {
+      "ideas": "Идеје за претрагу",
+      "tryWith": "Пробај",
+      "resultsFor": "Резултати за „{word}“",
+      "related": "Сродне теме",
+      "images": "Слике са стиховима",
+      "imagesText": "Једна реч, слике за дељење",
+      "imagesHint": "Једна реч: мир, љубав…",
+      "imagesNone": "Нема слике за „{word}“. Пробај другу реч.",
+      "shareImage": "Подели слику",
+      "readVerse": "Читај стих",
+      "imageOf": "Слика: {passage}",
+      "themes(map)": {
+        "peace": "мир",
+        "love": "љубав",
+        "faith": "вера",
+        "hope": "нада",
+        "forgiveness": "опроштај",
+        "fear": "страх",
+        "joy": "радост",
+        "patience": "стрпљење",
+        "strength": "снага",
+        "healing": "исцељење",
+        "prayer": "молитва",
+        "grace": "благодат",
+        "wisdom": "мудрост",
+        "gratitude": "захвалност",
+        "marriage": "брак",
+        "family": "породица"
       }
     }
   },
@@ -4097,6 +4132,7 @@
     "contact": "Контактирај нас",
     "privacy": "Приватност",
     "terms": "Услови коришћења",
+    "bibleApp": "Bible App компаније YouVersion",
     "storage": "Меморија",
     "bibleAudio": "Преузета аудио Библија"
   },

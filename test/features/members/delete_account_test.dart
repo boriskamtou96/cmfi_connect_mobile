@@ -13,7 +13,12 @@ const welcomeTitle = "J'ai déjà un compte";
 Future<void> openAndConfirm(WidgetTester tester, String password) async {
   await openSettings(tester);
   await tester.pumpAndSettle();
-  await scrollToEnd(tester);
+  await tester.scrollUntilVisible(
+    find.text('Supprimer mon compte'),
+    300,
+    scrollable: find.byType(Scrollable).last,
+  );
+  await tester.pumpAndSettle();
   await tester.tap(find.text('Supprimer mon compte'));
   await tester.pumpAndSettle();
 

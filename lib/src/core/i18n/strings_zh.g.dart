@@ -115,6 +115,7 @@ class Translations$app$zh extends Translations$app$fr {
 	@override String get shareInvite => '下载 CMFI Connect 应用';
 	@override String shareOnApp({required Object what}) => 'CMFI Connect 上的${what}';
 	@override String shareStores({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}';
+	@override String get bibleAppFree => 'YouVersion 的 Bible App 是免费的。CMFI Connect 与 YouVersion 没有隶属关系。';
 }
 
 // Path: common
@@ -1273,6 +1274,7 @@ class Translations$bible$zh extends Translations$bible$fr {
 	@override String get noteOpen => '查看注释';
 	@override late final Translations$bible$studyHome$zh studyHome = Translations$bible$studyHome$zh.internal(_root);
 	@override late final Translations$bible$v2$zh v2 = Translations$bible$v2$zh.internal(_root);
+	@override late final Translations$bible$find$zh find = Translations$bible$find$zh.internal(_root);
 }
 
 // Path: profilePhoto
@@ -2346,6 +2348,7 @@ class Translations$settings$zh extends Translations$settings$fr {
 	@override String get contact => '联系我们';
 	@override String get privacy => '隐私';
 	@override String get terms => '使用条款';
+	@override String get bibleApp => 'YouVersion 的 Bible App';
 	@override String get storage => '存储';
 	@override String get bibleAudio => '已下载的有声圣经';
 }
@@ -4011,6 +4014,9 @@ class Translations$bible$listen$zh extends Translations$bible$listen$fr {
 	@override String get pause => '暂停';
 	@override String get creditHint => '打开 Trésorsonore 网站';
 	@override String get creditHintBsb => '打开 OpenBible.com 网站';
+	@override String get creditHintStreamed => '查看此录音的版权信息';
+	@override String get streamedOnly => '这本圣经需要联网收听，无法保存在手机上。';
+	@override String readHeard({required Object version}) => '阅读正在听的经文 · ${version}';
 	@override String get progress => '本章进度';
 	@override String progressValue({required Object position, required Object duration}) => '${position}，共 ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
@@ -4153,6 +4159,44 @@ class Translations$bible$v2$zh extends Translations$bible$v2$fr {
 	@override late final Translations$bible$v2$compareSheet$zh compareSheet = Translations$bible$v2$compareSheet$zh.internal(_root);
 	@override late final Translations$bible$v2$tags$zh tags = Translations$bible$v2$tags$zh.internal(_root);
 	@override late final Translations$bible$v2$aroundPage$zh aroundPage = Translations$bible$v2$aroundPage$zh.internal(_root);
+}
+
+// Path: bible.find
+class Translations$bible$find$zh extends Translations$bible$find$fr {
+	Translations$bible$find$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => '搜索灵感';
+	@override String get tryWith => '试试';
+	@override String resultsFor({required Object word}) => '“${word}”的结果';
+	@override String get related => '相近主题';
+	@override String get images => '经文图片';
+	@override String get imagesText => '一个词，可分享的图片';
+	@override String get imagesHint => '一个词：平安、爱…';
+	@override String imagesNone({required Object word}) => '没有“${word}”的图片，换个词试试。';
+	@override String get shareImage => '分享图片';
+	@override String get readVerse => '阅读经文';
+	@override String imageOf({required Object passage}) => '${passage}的图片';
+	@override Map<String, String> get themes => {
+		'peace': '平安',
+		'love': '爱',
+		'faith': '信心',
+		'hope': '盼望',
+		'forgiveness': '饶恕',
+		'fear': '惧怕',
+		'joy': '喜乐',
+		'patience': '忍耐',
+		'strength': '力量',
+		'healing': '医治',
+		'prayer': '祷告',
+		'grace': '恩典',
+		'wisdom': '智慧',
+		'gratitude': '感恩',
+		'marriage': '婚姻',
+		'family': '家庭',
+	};
 }
 
 // Path: disciples.finances
@@ -6252,6 +6296,7 @@ extension on TranslationsZh {
 			'app.shareInvite' => '下载 CMFI Connect 应用',
 			'app.shareOnApp' => ({required Object what}) => 'CMFI Connect 上的${what}',
 			'app.shareStores' => ({required Object android, required Object ios}) => 'Android：${android}\niPhone：${ios}',
+			'app.bibleAppFree' => 'YouVersion 的 Bible App 是免费的。CMFI Connect 与 YouVersion 没有隶属关系。',
 			'common.retry' => '重试',
 			'common.cancel' => '取消',
 			'common.save' => '保存',
@@ -6757,9 +6802,9 @@ extension on TranslationsZh {
 			'newItem.codeTaken' => '此代码已被使用，可能是标准项目，也可能是你自己的某个项目（包括已归档的）。',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '传福音',
-			'newItem.editTitle' => '编辑项目',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.editTitle' => '编辑项目',
 			'newItem.save' => '保存',
 			'newItem.saved' => ({required Object code}) => '${code} 已更新',
 			'newItem.measuresKept' => '记录方式不会改变：已填写的日子会保留它。',
@@ -7271,9 +7316,9 @@ extension on TranslationsZh {
 			'premium.yearTitle' => '“你与神同行的一年”',
 			'premium.yearText' => '你一年的故事：你的忠心、祷告时间、精彩时刻，可保存也可分享。',
 			'premium.freeForAll' => '圣经、祷告、退修、报告和诗歌对所有人始终免费。',
-			'premium.includes' => 'Premium 包含',
 			_ => null,
 		} ?? switch (path) {
+			'premium.includes' => 'Premium 包含',
 			'premium.end.channel' => 'Premium 到期',
 			'premium.end.weekTitle' => '你的 Premium 即将到期',
 			'premium.end.weekBody' => ({required Object date}) => '还剩 7 天，到 ${date} 为止。续期即可保留你的年度回顾和小组件。',
@@ -7785,9 +7830,9 @@ extension on TranslationsZh {
 			'bible.downloadDone' => ({required Object version}) => '${version} 已在你的手机上',
 			'bible.removeDownload' => '从手机移除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '从手机移除 ${version}？',
-			'bible.removeDownloadText' => '你已读过的章节仍可离线阅读。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.removeDownloadText' => '你已读过的章节仍可离线阅读。',
 			'bible.offline' => '这一章还不在你的手机上。请重新联网，或下载这本圣经以便离线阅读。',
 			'bible.notInVersion' => '这个译本中没有这段经文。',
 			'bible.marks' => '我的经文',
@@ -7859,6 +7904,9 @@ extension on TranslationsZh {
 			'bible.listen.pause' => '暂停',
 			'bible.listen.creditHint' => '打开 Trésorsonore 网站',
 			'bible.listen.creditHintBsb' => '打开 OpenBible.com 网站',
+			'bible.listen.creditHintStreamed' => '查看此录音的版权信息',
+			'bible.listen.streamedOnly' => '这本圣经需要联网收听，无法保存在手机上。',
+			'bible.listen.readHeard' => ({required Object version}) => '阅读正在听的经文 · ${version}',
 			'bible.listen.progress' => '本章进度',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position}，共 ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',
@@ -8043,6 +8091,33 @@ extension on TranslationsZh {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看全部 ${n} 处串珠经文', ), 
 			'bible.v2.aroundPage.review' => '复习',
 			'bible.v2.aroundPage.learn' => '背下来',
+			'bible.find.ideas' => '搜索灵感',
+			'bible.find.tryWith' => '试试',
+			'bible.find.resultsFor' => ({required Object word}) => '“${word}”的结果',
+			'bible.find.related' => '相近主题',
+			'bible.find.images' => '经文图片',
+			'bible.find.imagesText' => '一个词，可分享的图片',
+			'bible.find.imagesHint' => '一个词：平安、爱…',
+			'bible.find.imagesNone' => ({required Object word}) => '没有“${word}”的图片，换个词试试。',
+			'bible.find.shareImage' => '分享图片',
+			'bible.find.readVerse' => '阅读经文',
+			'bible.find.imageOf' => ({required Object passage}) => '${passage}的图片',
+			'bible.find.themes.peace' => '平安',
+			'bible.find.themes.love' => '爱',
+			'bible.find.themes.faith' => '信心',
+			'bible.find.themes.hope' => '盼望',
+			'bible.find.themes.forgiveness' => '饶恕',
+			'bible.find.themes.fear' => '惧怕',
+			'bible.find.themes.joy' => '喜乐',
+			'bible.find.themes.patience' => '忍耐',
+			'bible.find.themes.strength' => '力量',
+			'bible.find.themes.healing' => '医治',
+			'bible.find.themes.prayer' => '祷告',
+			'bible.find.themes.grace' => '恩典',
+			'bible.find.themes.wisdom' => '智慧',
+			'bible.find.themes.gratitude' => '感恩',
+			'bible.find.themes.marriage' => '婚姻',
+			'bible.find.themes.family' => '家庭',
 			'profilePhoto.title' => '头像',
 			'profilePhoto.add' => '添加头像',
 			'profilePhoto.change' => '更换头像',
@@ -8269,6 +8344,8 @@ extension on TranslationsZh {
 			'documents.admin.category' => '类别',
 			'documents.admin.noCategory' => '无',
 			'documents.admin.newCategory' => '新类别',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => '类别名称',
 			'documents.admin.visibility' => '发布',
 			'documents.admin.published' => '立即发布',
@@ -8300,8 +8377,6 @@ extension on TranslationsZh {
 			'biblePlan.newTestament' => '新约',
 			'biblePlan.order' => '顺序',
 			'biblePlan.orders.canonical' => '按书卷顺序',
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '新旧约每天',
 			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒时间',
@@ -8783,6 +8858,8 @@ extension on TranslationsZh {
 			'finances.report.debtsDown' => '在减少',
 			'finances.report.debtsSame' => '本月未还款',
 			'finances.report.noDebt' => '无债务',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.income' => '收入',
 			'finances.report.tithe' => '什一',
 			'finances.report.saved' => '已存',
@@ -8814,8 +8891,6 @@ extension on TranslationsZh {
 			'finances.wisdom.titles.4' => '为意外准备一个缓冲',
 			'finances.wisdom.titles.5' => '小钱也重要',
 			'finances.wisdom.titles.6' => '每一块钱都有任务',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.titles.7' => '量入为出，低于所能',
 			'finances.wisdom.titles.8' => '不再借新债',
 			'finances.wisdom.titles.9' => '滚雪球',
@@ -9270,6 +9345,7 @@ extension on TranslationsZh {
 			'settings.contact' => '联系我们',
 			'settings.privacy' => '隐私',
 			'settings.terms' => '使用条款',
+			'settings.bibleApp' => 'YouVersion 的 Bible App',
 			'settings.storage' => '存储',
 			'settings.bibleAudio' => '已下载的有声圣经',
 			'reading.title' => '我的阅读',
@@ -9296,6 +9372,8 @@ extension on TranslationsZh {
 			'reading.readUpTo' => ({required Object page}) => '已读到第 ${page} 页',
 			'reading.willReach' => ({required Object page, required Object total}) => '你将读到第 ${page} 页，共 ${total} 页',
 			'reading.searchHint' => '书名或作者',
+			_ => null,
+		} ?? switch (path) {
 			'reading.searchUnavailable' => '搜索暂时没有响应。请手动输入书籍。',
 			'reading.noResult' => '没有找到书。请手动输入。',
 			'reading.manual' => '没找到？输入书名、作者和页数',
@@ -9328,8 +9406,6 @@ extension on TranslationsZh {
 			'games.soonTitle' => '游戏即将上线',
 			'games.soonText' => '在游戏中学习神的话语：关卡、积分和成员排行榜。请再耐心等一等！',
 			'games.start' => '开始',
-			_ => null,
-		} ?? switch (path) {
 			'games.replay' => '再玩一次',
 			'games.check' => '检查',
 			'games.next' => '继续',

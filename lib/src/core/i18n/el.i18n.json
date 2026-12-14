@@ -5,7 +5,8 @@
     "languageName": "Ελληνικά",
     "shareInvite": "Κατέβασε την εφαρμογή CMFI Connect",
     "shareOnApp": "{what} στο CMFI Connect",
-    "shareStores": "Android: {android}\niPhone: {ios}"
+    "shareStores": "Android: {android}\niPhone: {ios}",
+    "bibleAppFree": "Η εφαρμογή Bible App της YouVersion είναι δωρεάν. Το CMFI Connect δεν συνδέεται με τη YouVersion."
   },
   "common": {
     "retry": "Δοκίμασε ξανά",
@@ -2052,6 +2053,9 @@
       "pause": "Παύση",
       "creditHint": "Άνοιγμα της ιστοσελίδας Trésorsonore",
       "creditHintBsb": "Άνοιγμα του ιστότοπου OpenBible.com",
+      "creditHintStreamed": "Δες τα δικαιώματα αυτής της ηχογράφησης",
+      "streamedOnly": "Αυτή η Βίβλος ακούγεται με δίκτυο: δεν αποθηκεύεται στο τηλέφωνο.",
+      "readHeard": "Διάβασε το κείμενο που ακούς · {version}",
       "progress": "Πρόοδος του κεφαλαίου",
       "progressValue": "{position} από {duration}",
       "minutes": "{m} λ {s} δ",
@@ -2255,6 +2259,37 @@
         },
         "review": "Επανάληψη",
         "learn": "Μάθε απέξω"
+      }
+    },
+    "find": {
+      "ideas": "Ιδέες αναζήτησης",
+      "tryWith": "Δοκίμασε",
+      "resultsFor": "Αποτελέσματα για «{word}»",
+      "related": "Συναφή θέματα",
+      "images": "Εικόνες εδαφίων",
+      "imagesText": "Μία λέξη, εικόνες για κοινοποίηση",
+      "imagesHint": "Μία λέξη: ειρήνη, αγάπη…",
+      "imagesNone": "Καμία εικόνα για «{word}». Δοκίμασε άλλη λέξη.",
+      "shareImage": "Κοινοποίηση εικόνας",
+      "readVerse": "Διάβασε το εδάφιο",
+      "imageOf": "Εικόνα: {passage}",
+      "themes(map)": {
+        "peace": "ειρήνη",
+        "love": "αγάπη",
+        "faith": "πίστη",
+        "hope": "ελπίδα",
+        "forgiveness": "συγχώρεση",
+        "fear": "φόβος",
+        "joy": "χαρά",
+        "patience": "υπομονή",
+        "strength": "δύναμη",
+        "healing": "θεραπεία",
+        "prayer": "προσευχή",
+        "grace": "χάρη",
+        "wisdom": "σοφία",
+        "gratitude": "ευγνωμοσύνη",
+        "marriage": "γάμος",
+        "family": "οικογένεια"
       }
     }
   },
@@ -3945,6 +3980,7 @@
     "contact": "Επικοινωνία",
     "privacy": "Απόρρητο",
     "terms": "Όροι χρήσης",
+    "bibleApp": "Bible App της YouVersion",
     "storage": "Αποθηκευτικός χώρος",
     "bibleAudio": "Βίβλος σε ήχο που έχει κατέβει"
   },

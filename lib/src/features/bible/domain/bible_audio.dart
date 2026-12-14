@@ -1,3 +1,5 @@
+import 'bible_version.dart';
+
 // The recorded Bibles: Trésorsonore reading the Louis Segond 1910, Barry
 // Hays reading the Berean Standard Bible, and the recordings streamed from
 // the YouVersion Platform (pure Dart).
@@ -205,6 +207,10 @@ enum BibleRecording {
 
   /// The id of the version read, among `bibleVersions` ("fra_lsg").
   final String version;
+
+  /// « L12 », on the cover.
+  String get abbreviation =>
+      bibleVersionOf(version, semeur: true, biblica: true)!.abbreviation;
   final String album;
 
   /// Who reads: « Trésorsonore lit le chapitre depuis le début ».

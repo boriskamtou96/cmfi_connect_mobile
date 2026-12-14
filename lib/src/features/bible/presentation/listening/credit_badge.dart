@@ -119,6 +119,7 @@ class CreditBadge extends ConsumerWidget {
                   child: Text(
                     label,
                     style: style,
+                    textAlign: compact ? null : TextAlign.center,
                     // a long ℗/© line: whole on the listening screen and in
                     // its sheet
                     maxLines: compact && streamed != null ? 1 : null,

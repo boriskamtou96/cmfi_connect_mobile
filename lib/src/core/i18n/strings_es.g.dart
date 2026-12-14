@@ -1304,6 +1304,7 @@ class _Translations$bible$es extends Translations$bible$fr {
 	@override String get noteOpen => 'Ver la nota';
 	@override late final _Translations$bible$studyHome$es studyHome = _Translations$bible$studyHome$es._(_root);
 	@override late final _Translations$bible$v2$es v2 = _Translations$bible$v2$es._(_root);
+	@override late final _Translations$bible$find$es find = _Translations$bible$find$es._(_root);
 }
 
 // Path: profilePhoto
@@ -4278,6 +4279,44 @@ class _Translations$bible$v2$es extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$es compareSheet = _Translations$bible$v2$compareSheet$es._(_root);
 	@override late final _Translations$bible$v2$tags$es tags = _Translations$bible$v2$tags$es._(_root);
 	@override late final _Translations$bible$v2$aroundPage$es aroundPage = _Translations$bible$v2$aroundPage$es._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$es extends Translations$bible$find$fr {
+	_Translations$bible$find$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Ideas de búsqueda';
+	@override String get tryWith => 'Prueba con';
+	@override String resultsFor({required Object word}) => 'Resultados para «${word}»';
+	@override String get related => 'Temas cercanos';
+	@override String get images => 'Imágenes de versículos';
+	@override String get imagesText => 'Una palabra, imágenes para compartir';
+	@override String get imagesHint => 'Una palabra: paz, amor…';
+	@override String imagesNone({required Object word}) => 'Ninguna imagen para «${word}». Prueba otra palabra.';
+	@override String get shareImage => 'Compartir la imagen';
+	@override String get readVerse => 'Leer el versículo';
+	@override String imageOf({required Object passage}) => 'Imagen de ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'paz',
+		'love': 'amor',
+		'faith': 'fe',
+		'hope': 'esperanza',
+		'forgiveness': 'perdón',
+		'fear': 'miedo',
+		'joy': 'alegría',
+		'patience': 'paciencia',
+		'strength': 'fuerza',
+		'healing': 'sanidad',
+		'prayer': 'oración',
+		'grace': 'gracia',
+		'wisdom': 'sabiduría',
+		'gratitude': 'gratitud',
+		'marriage': 'matrimonio',
+		'family': 'familia',
+	};
 }
 
 // Path: disciples.finances
@@ -8088,6 +8127,33 @@ extension on TranslationsEs {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Ver ${n} referencia', other: 'Ver las ${n} referencias', ), 
 			'bible.v2.aroundPage.review' => 'Repasar',
 			'bible.v2.aroundPage.learn' => 'Aprender de memoria',
+			'bible.find.ideas' => 'Ideas de búsqueda',
+			'bible.find.tryWith' => 'Prueba con',
+			'bible.find.resultsFor' => ({required Object word}) => 'Resultados para «${word}»',
+			'bible.find.related' => 'Temas cercanos',
+			'bible.find.images' => 'Imágenes de versículos',
+			'bible.find.imagesText' => 'Una palabra, imágenes para compartir',
+			'bible.find.imagesHint' => 'Una palabra: paz, amor…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Ninguna imagen para «${word}». Prueba otra palabra.',
+			'bible.find.shareImage' => 'Compartir la imagen',
+			'bible.find.readVerse' => 'Leer el versículo',
+			'bible.find.imageOf' => ({required Object passage}) => 'Imagen de ${passage}',
+			'bible.find.themes.peace' => 'paz',
+			'bible.find.themes.love' => 'amor',
+			'bible.find.themes.faith' => 'fe',
+			'bible.find.themes.hope' => 'esperanza',
+			'bible.find.themes.forgiveness' => 'perdón',
+			'bible.find.themes.fear' => 'miedo',
+			'bible.find.themes.joy' => 'alegría',
+			'bible.find.themes.patience' => 'paciencia',
+			'bible.find.themes.strength' => 'fuerza',
+			'bible.find.themes.healing' => 'sanidad',
+			'bible.find.themes.prayer' => 'oración',
+			'bible.find.themes.grace' => 'gracia',
+			'bible.find.themes.wisdom' => 'sabiduría',
+			'bible.find.themes.gratitude' => 'gratitud',
+			'bible.find.themes.marriage' => 'matrimonio',
+			'bible.find.themes.family' => 'familia',
 			'profilePhoto.title' => 'Foto de perfil',
 			'profilePhoto.add' => 'Añadir una foto de perfil',
 			'profilePhoto.change' => 'Cambiar la foto de perfil',
@@ -8314,6 +8380,8 @@ extension on TranslationsEs {
 			'documents.admin.category' => 'Categoría',
 			'documents.admin.noCategory' => 'Ninguna',
 			'documents.admin.newCategory' => 'Nueva categoría',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Nombre de la categoría',
 			'documents.admin.visibility' => 'Publicación',
 			'documents.admin.published' => 'Publicar ahora',
@@ -8341,8 +8409,6 @@ extension on TranslationsEs {
 			'biblePlan.scopes.oldTestament' => 'El Antiguo Testamento',
 			'biblePlan.scopes.psalmsProverbs' => 'Salmos y Proverbios',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} cap.', other: '${n} cap.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Antiguo Testamento',
 			'biblePlan.newTestament' => 'Nuevo Testamento',
 			'biblePlan.order' => 'Orden',
@@ -8828,6 +8894,8 @@ extension on TranslationsEs {
 			'finances.wisdom.verses.1' => '«Honra á Jehová de tu sustancia, y de las primicias de todos tus frutos…»',
 			'finances.wisdom.verses.2' => '«Cada uno dé como propuso en su corazón: no con tristeza, ó por necesidad; porque Dios ama el dador alegre.»',
 			'finances.wisdom.verses.3' => '«Tesoro codiciable y pingüe hay en la casa del sabio; mas el hombre insensato lo disipará.»',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '«Las hormigas, pueblo no fuerte, y en el verano preparan su comida…»',
 			'finances.wisdom.verses.5' => '«Disminuiránse las riquezas de vanidad: empero multiplicará el que allega con su mano.»',
 			'finances.wisdom.verses.6' => '«Porque ¿cuál de vosotros, queriendo edificar una torre, no cuenta primero sentado los gastos, si tiene lo que necesita para acabarla?»',
@@ -8855,8 +8923,6 @@ extension on TranslationsEs {
 			'finances.categories.health' => 'Salud',
 			'finances.categories.education' => 'Educación e hijos',
 			'finances.categories.family' => 'Familia y ayuda',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Ropa',
 			'finances.categories.leisure' => 'Salidas y ocio',
 			'finances.categories.other' => 'Otro',
@@ -9342,6 +9408,8 @@ extension on TranslationsEs {
 			'games.lessonLocked' => 'Lección cerrada',
 			'games.leaderboard' => 'Clasificación',
 			'games.week' => 'Esta semana',
+			_ => null,
+		} ?? switch (path) {
 			'games.ever' => 'Desde siempre',
 			'games.scopeAll' => 'Todos',
 			'games.scopeCircle' => 'Mi círculo',
@@ -9369,8 +9437,6 @@ extension on TranslationsEs {
 			'games.matchHint' => 'Toca un elemento a la izquierda y luego el que le corresponde a la derecha.',
 			'games.offlineTitle' => 'Jugar sin conexión',
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Descarga la lección de este curso', other: 'Descarga las ${n} lecciones de este curso', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineKept' => 'Curso guardado en tu teléfono',
 			'games.offlineLoading' => 'Descargando…',
 			'games.offlineUpdate' => 'Actualizar',

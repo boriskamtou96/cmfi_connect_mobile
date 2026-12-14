@@ -2260,6 +2260,37 @@
         "review": "Átismétlés",
         "learn": "Kívülről tanulás"
       }
+    },
+    "find": {
+      "ideas": "Keresési ötletek",
+      "tryWith": "Próbáld ezzel",
+      "resultsFor": "Találatok erre: „{word}”",
+      "related": "Rokon témák",
+      "images": "Igevers-képek",
+      "imagesText": "Egy szó, megosztható képek",
+      "imagesHint": "Egy szó: béke, szeretet…",
+      "imagesNone": "Nincs kép erre: „{word}”. Próbálj másik szót.",
+      "shareImage": "Kép megosztása",
+      "readVerse": "Az igevers olvasása",
+      "imageOf": "Kép: {passage}",
+      "themes(map)": {
+        "peace": "béke",
+        "love": "szeretet",
+        "faith": "hit",
+        "hope": "remény",
+        "forgiveness": "megbocsátás",
+        "fear": "félelem",
+        "joy": "öröm",
+        "patience": "türelem",
+        "strength": "erő",
+        "healing": "gyógyulás",
+        "prayer": "ima",
+        "grace": "kegyelem",
+        "wisdom": "bölcsesség",
+        "gratitude": "hála",
+        "marriage": "házasság",
+        "family": "család"
+      }
     }
   },
   "profilePhoto": {

@@ -2322,6 +2322,37 @@
         "review": "Понови",
         "learn": "Научи напамет"
       }
+    },
+    "find": {
+      "ideas": "Идеје за претрагу",
+      "tryWith": "Пробај",
+      "resultsFor": "Резултати за „{word}“",
+      "related": "Сродне теме",
+      "images": "Слике са стиховима",
+      "imagesText": "Једна реч, слике за дељење",
+      "imagesHint": "Једна реч: мир, љубав…",
+      "imagesNone": "Нема слике за „{word}“. Пробај другу реч.",
+      "shareImage": "Подели слику",
+      "readVerse": "Читај стих",
+      "imageOf": "Слика: {passage}",
+      "themes(map)": {
+        "peace": "мир",
+        "love": "љубав",
+        "faith": "вера",
+        "hope": "нада",
+        "forgiveness": "опроштај",
+        "fear": "страх",
+        "joy": "радост",
+        "patience": "стрпљење",
+        "strength": "снага",
+        "healing": "исцељење",
+        "prayer": "молитва",
+        "grace": "благодат",
+        "wisdom": "мудрост",
+        "gratitude": "захвалност",
+        "marriage": "брак",
+        "family": "породица"
+      }
     }
   },
   "profilePhoto": {

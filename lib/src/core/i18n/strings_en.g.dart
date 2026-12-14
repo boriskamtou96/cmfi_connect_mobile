@@ -1305,6 +1305,7 @@ class _Translations$bible$en extends Translations$bible$fr {
 	@override String get noteOpen => 'Show the note';
 	@override late final _Translations$bible$studyHome$en studyHome = _Translations$bible$studyHome$en._(_root);
 	@override late final _Translations$bible$v2$en v2 = _Translations$bible$v2$en._(_root);
+	@override late final _Translations$bible$find$en find = _Translations$bible$find$en._(_root);
 }
 
 // Path: profilePhoto
@@ -4279,6 +4280,44 @@ class _Translations$bible$v2$en extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$en compareSheet = _Translations$bible$v2$compareSheet$en._(_root);
 	@override late final _Translations$bible$v2$tags$en tags = _Translations$bible$v2$tags$en._(_root);
 	@override late final _Translations$bible$v2$aroundPage$en aroundPage = _Translations$bible$v2$aroundPage$en._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$en extends Translations$bible$find$fr {
+	_Translations$bible$find$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Search ideas';
+	@override String get tryWith => 'Try';
+	@override String resultsFor({required Object word}) => 'Results for “${word}”';
+	@override String get related => 'Related themes';
+	@override String get images => 'Verse images';
+	@override String get imagesText => 'One word, images to share';
+	@override String get imagesHint => 'One word: peace, love…';
+	@override String imagesNone({required Object word}) => 'No image for “${word}”. Try another word.';
+	@override String get shareImage => 'Share the image';
+	@override String get readVerse => 'Read the verse';
+	@override String imageOf({required Object passage}) => 'Image of ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'peace',
+		'love': 'love',
+		'faith': 'faith',
+		'hope': 'hope',
+		'forgiveness': 'forgiveness',
+		'fear': 'fear',
+		'joy': 'joy',
+		'patience': 'patience',
+		'strength': 'strength',
+		'healing': 'healing',
+		'prayer': 'prayer',
+		'grace': 'grace',
+		'wisdom': 'wisdom',
+		'gratitude': 'gratitude',
+		'marriage': 'marriage',
+		'family': 'family',
+	};
 }
 
 // Path: disciples.finances
@@ -8093,6 +8132,33 @@ extension on TranslationsEn {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'See ${n} reference', other: 'See all ${n} references', ), 
 			'bible.v2.aroundPage.review' => 'Review',
 			'bible.v2.aroundPage.learn' => 'Learn by heart',
+			'bible.find.ideas' => 'Search ideas',
+			'bible.find.tryWith' => 'Try',
+			'bible.find.resultsFor' => ({required Object word}) => 'Results for “${word}”',
+			'bible.find.related' => 'Related themes',
+			'bible.find.images' => 'Verse images',
+			'bible.find.imagesText' => 'One word, images to share',
+			'bible.find.imagesHint' => 'One word: peace, love…',
+			'bible.find.imagesNone' => ({required Object word}) => 'No image for “${word}”. Try another word.',
+			'bible.find.shareImage' => 'Share the image',
+			'bible.find.readVerse' => 'Read the verse',
+			'bible.find.imageOf' => ({required Object passage}) => 'Image of ${passage}',
+			'bible.find.themes.peace' => 'peace',
+			'bible.find.themes.love' => 'love',
+			'bible.find.themes.faith' => 'faith',
+			'bible.find.themes.hope' => 'hope',
+			'bible.find.themes.forgiveness' => 'forgiveness',
+			'bible.find.themes.fear' => 'fear',
+			'bible.find.themes.joy' => 'joy',
+			'bible.find.themes.patience' => 'patience',
+			'bible.find.themes.strength' => 'strength',
+			'bible.find.themes.healing' => 'healing',
+			'bible.find.themes.prayer' => 'prayer',
+			'bible.find.themes.grace' => 'grace',
+			'bible.find.themes.wisdom' => 'wisdom',
+			'bible.find.themes.gratitude' => 'gratitude',
+			'bible.find.themes.marriage' => 'marriage',
+			'bible.find.themes.family' => 'family',
 			'profilePhoto.title' => 'Profile photo',
 			'profilePhoto.add' => 'Add a profile photo',
 			'profilePhoto.change' => 'Change the profile photo',
@@ -8319,6 +8385,8 @@ extension on TranslationsEn {
 			'documents.admin.category' => 'Category',
 			'documents.admin.noCategory' => 'None',
 			'documents.admin.newCategory' => 'New category',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Category name',
 			'documents.admin.visibility' => 'Publishing',
 			'documents.admin.published' => 'Publish now',
@@ -8346,8 +8414,6 @@ extension on TranslationsEn {
 			'biblePlan.scopes.oldTestament' => 'The Old Testament',
 			'biblePlan.scopes.psalmsProverbs' => 'Psalms and Proverbs',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} ch.', other: '${n} ch.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Old Testament',
 			'biblePlan.newTestament' => 'New Testament',
 			'biblePlan.order' => 'Order',
@@ -8833,6 +8899,8 @@ extension on TranslationsEn {
 			'finances.wisdom.verses.1' => '“Honour the LORD with thy substance, and with the firstfruits of all thine increase…”',
 			'finances.wisdom.verses.2' => '“Every man according as he purposeth in his heart, so let him give; not grudgingly, or of necessity: for God loveth a cheerful giver.”',
 			'finances.wisdom.verses.3' => '“There is treasure to be desired and oil in the dwelling of the wise; but a foolish man spendeth it up.”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“The ants are a people not strong, yet they prepare their meat in the summer…”',
 			'finances.wisdom.verses.5' => '“Wealth gotten by vanity shall be diminished: but he that gathereth by labour shall increase.”',
 			'finances.wisdom.verses.6' => '“For which of you, intending to build a tower, sitteth not down first, and counteth the cost, whether he have sufficient to finish it?”',
@@ -8860,8 +8928,6 @@ extension on TranslationsEn {
 			'finances.categories.health' => 'Health',
 			'finances.categories.education' => 'Education and children',
 			'finances.categories.family' => 'Family and support',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Clothing',
 			'finances.categories.leisure' => 'Outings and leisure',
 			'finances.categories.other' => 'Other',
@@ -9347,6 +9413,8 @@ extension on TranslationsEn {
 			'games.sending' => 'Sending your lesson…',
 			'games.sendFailed' => 'Your lesson could not be sent. It is not lost: try again when the connection is back.',
 			'games.sendRetry' => 'Try again',
+			_ => null,
+		} ?? switch (path) {
 			'games.lessonDone' => 'Lesson done',
 			'games.lessonLocked' => 'Lesson locked',
 			'games.leaderboard' => 'Leaderboard',
@@ -9374,8 +9442,6 @@ extension on TranslationsEn {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Stars: ${stars} of ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} in a row!', other: '${n} in a row!', ), 
 			'games.letters' => 'ABCD',
-			_ => null,
-		} ?? switch (path) {
 			'games.orderHint' => 'Tap the items in the right order. Tap a place to empty it.',
 			'games.matchHint' => 'Tap an item on the left, then the one that goes with it on the right.',
 			'games.offlineTitle' => 'Play offline',

@@ -2322,6 +2322,37 @@
         "review": "חזרה",
         "learn": "למד בעל פה"
       }
+    },
+    "find": {
+      "ideas": "רעיונות לחיפוש",
+      "tryWith": "כדאי לנסות",
+      "resultsFor": "תוצאות עבור „{word}”",
+      "related": "נושאים קרובים",
+      "images": "תמונות של פסוקים",
+      "imagesText": "מילה אחת, תמונות לשיתוף",
+      "imagesHint": "מילה אחת: שלום, אהבה…",
+      "imagesNone": "אין תמונה עבור „{word}”. אפשר לנסות מילה אחרת.",
+      "shareImage": "שיתוף התמונה",
+      "readVerse": "קריאת הפסוק",
+      "imageOf": "תמונה של {passage}",
+      "themes(map)": {
+        "peace": "שלום",
+        "love": "אהבה",
+        "faith": "אמונה",
+        "hope": "תקווה",
+        "forgiveness": "סליחה",
+        "fear": "פחד",
+        "joy": "שמחה",
+        "patience": "סבלנות",
+        "strength": "כוח",
+        "healing": "ריפוי",
+        "prayer": "תפילה",
+        "grace": "חסד",
+        "wisdom": "חוכמה",
+        "gratitude": "תודה",
+        "marriage": "נישואין",
+        "family": "משפחה"
+      }
     }
   },
   "profilePhoto": {

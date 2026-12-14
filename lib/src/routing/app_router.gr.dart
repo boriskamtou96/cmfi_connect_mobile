@@ -3137,6 +3137,69 @@ class VerseFlightRouteArgs {
 }
 
 /// generated route for
+/// [VerseImagesScreen]
+class VerseImagesRoute extends PageRouteInfo<VerseImagesRouteArgs> {
+  VerseImagesRoute({
+    String query = '',
+    String language = 'en',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         VerseImagesRoute.name,
+         args: VerseImagesRouteArgs(query: query, language: language, key: key),
+         rawQueryParams: {'query': query, 'language': language},
+         initialChildren: children,
+       );
+
+  static const String name = 'VerseImagesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<VerseImagesRouteArgs>(
+        orElse: () => VerseImagesRouteArgs(
+          query: queryParams.getString('query', ''),
+          language: queryParams.getString('language', 'en'),
+        ),
+      );
+      return VerseImagesScreen(
+        query: args.query,
+        language: args.language,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class VerseImagesRouteArgs {
+  const VerseImagesRouteArgs({this.query = '', this.language = 'en', this.key});
+
+  final String query;
+
+  final String language;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'VerseImagesRouteArgs{query: $query, language: $language, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! VerseImagesRouteArgs) return false;
+    return query == other.query &&
+        language == other.language &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode => query.hashCode ^ language.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [WeekStoryScreen]
 class WeekStoryRoute extends PageRouteInfo<WeekStoryRouteArgs> {
   WeekStoryRoute({

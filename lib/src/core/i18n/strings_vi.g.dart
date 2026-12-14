@@ -1274,6 +1274,7 @@ class _Translations$bible$vi extends Translations$bible$fr {
 	@override String get noteOpen => 'Xem ghi chú';
 	@override late final _Translations$bible$studyHome$vi studyHome = _Translations$bible$studyHome$vi._(_root);
 	@override late final _Translations$bible$v2$vi v2 = _Translations$bible$v2$vi._(_root);
+	@override late final _Translations$bible$find$vi find = _Translations$bible$find$vi._(_root);
 }
 
 // Path: profilePhoto
@@ -4139,6 +4140,44 @@ class _Translations$bible$v2$vi extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$vi compareSheet = _Translations$bible$v2$compareSheet$vi._(_root);
 	@override late final _Translations$bible$v2$tags$vi tags = _Translations$bible$v2$tags$vi._(_root);
 	@override late final _Translations$bible$v2$aroundPage$vi aroundPage = _Translations$bible$v2$aroundPage$vi._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$vi extends Translations$bible$find$fr {
+	_Translations$bible$find$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Gợi ý tìm kiếm';
+	@override String get tryWith => 'Thử với';
+	@override String resultsFor({required Object word}) => 'Kết quả cho “${word}”';
+	@override String get related => 'Chủ đề gần';
+	@override String get images => 'Hình ảnh câu Kinh Thánh';
+	@override String get imagesText => 'Một từ, những hình ảnh để chia sẻ';
+	@override String get imagesHint => 'Một từ: bình an, yêu thương…';
+	@override String imagesNone({required Object word}) => 'Không có hình ảnh cho “${word}”. Hãy thử từ khác.';
+	@override String get shareImage => 'Chia sẻ hình ảnh';
+	@override String get readVerse => 'Đọc câu Kinh Thánh';
+	@override String imageOf({required Object passage}) => 'Hình ảnh ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'bình an',
+		'love': 'yêu thương',
+		'faith': 'đức tin',
+		'hope': 'hy vọng',
+		'forgiveness': 'tha thứ',
+		'fear': 'sợ hãi',
+		'joy': 'vui mừng',
+		'patience': 'kiên nhẫn',
+		'strength': 'sức mạnh',
+		'healing': 'chữa lành',
+		'prayer': 'cầu nguyện',
+		'grace': 'ân điển',
+		'wisdom': 'khôn ngoan',
+		'gratitude': 'biết ơn',
+		'marriage': 'hôn nhân',
+		'family': 'gia đình',
+	};
 }
 
 // Path: disciples.finances
@@ -7926,6 +7965,33 @@ extension on TranslationsVi {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Xem tất cả ${n} tham chiếu', ), 
 			'bible.v2.aroundPage.review' => 'Ôn lại',
 			'bible.v2.aroundPage.learn' => 'Học thuộc lòng',
+			'bible.find.ideas' => 'Gợi ý tìm kiếm',
+			'bible.find.tryWith' => 'Thử với',
+			'bible.find.resultsFor' => ({required Object word}) => 'Kết quả cho “${word}”',
+			'bible.find.related' => 'Chủ đề gần',
+			'bible.find.images' => 'Hình ảnh câu Kinh Thánh',
+			'bible.find.imagesText' => 'Một từ, những hình ảnh để chia sẻ',
+			'bible.find.imagesHint' => 'Một từ: bình an, yêu thương…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Không có hình ảnh cho “${word}”. Hãy thử từ khác.',
+			'bible.find.shareImage' => 'Chia sẻ hình ảnh',
+			'bible.find.readVerse' => 'Đọc câu Kinh Thánh',
+			'bible.find.imageOf' => ({required Object passage}) => 'Hình ảnh ${passage}',
+			'bible.find.themes.peace' => 'bình an',
+			'bible.find.themes.love' => 'yêu thương',
+			'bible.find.themes.faith' => 'đức tin',
+			'bible.find.themes.hope' => 'hy vọng',
+			'bible.find.themes.forgiveness' => 'tha thứ',
+			'bible.find.themes.fear' => 'sợ hãi',
+			'bible.find.themes.joy' => 'vui mừng',
+			'bible.find.themes.patience' => 'kiên nhẫn',
+			'bible.find.themes.strength' => 'sức mạnh',
+			'bible.find.themes.healing' => 'chữa lành',
+			'bible.find.themes.prayer' => 'cầu nguyện',
+			'bible.find.themes.grace' => 'ân điển',
+			'bible.find.themes.wisdom' => 'khôn ngoan',
+			'bible.find.themes.gratitude' => 'biết ơn',
+			'bible.find.themes.marriage' => 'hôn nhân',
+			'bible.find.themes.family' => 'gia đình',
 			'profilePhoto.title' => 'Ảnh đại diện',
 			'profilePhoto.add' => 'Thêm ảnh đại diện',
 			'profilePhoto.change' => 'Đổi ảnh đại diện',
@@ -8152,6 +8218,8 @@ extension on TranslationsVi {
 			'documents.admin.category' => 'Danh mục',
 			'documents.admin.noCategory' => 'Không có',
 			'documents.admin.newCategory' => 'Danh mục mới',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Tên danh mục',
 			'documents.admin.visibility' => 'Đăng tải',
 			'documents.admin.published' => 'Đăng ngay',
@@ -8179,8 +8247,6 @@ extension on TranslationsVi {
 			'biblePlan.scopes.oldTestament' => 'Cựu Ước',
 			'biblePlan.scopes.psalmsProverbs' => 'Thi Thiên và Châm Ngôn',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} chương', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Cựu Ước',
 			'biblePlan.newTestament' => 'Tân Ước',
 			'biblePlan.order' => 'Thứ tự',
@@ -8666,6 +8732,8 @@ extension on TranslationsVi {
 			'finances.wisdom.verses.1' => '“Hãy lấy tài vật và huê lợi đầu mùa của con, Mà tôn vinh Đức Giê-hô-va…”',
 			'finances.wisdom.verses.2' => '“Mỗi người nên tùy theo lòng mình đã định mà quyên ra, không phải phàn nàn hay là vì ép uổng; vì Đức Chúa Trời yêu kẻ dâng của cách vui lòng.”',
 			'finances.wisdom.verses.3' => '“Có bửu vật và dầu trong nhà người khôn ngoan; còn kẻ ngu muội nuốt nó đi.”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“Con kiến dầu là loại không có sức, Lo sắm sửa vật thực mình trong mùa hạ…”',
 			'finances.wisdom.verses.5' => '“Hoạnh tài ắt sẽ hao bớt; Còn ai lấy tay thâu góp sẽ được thêm của nhiều lên.”',
 			'finances.wisdom.verses.6' => '“Vả, trong các ngươi có ai là người muốn xây một cái tháp, mà trước không ngồi tính phí tổn cho biết mình có đủ của đặng làm xong việc cùng chăng?”',
@@ -8693,8 +8761,6 @@ extension on TranslationsVi {
 			'finances.categories.health' => 'Sức khỏe',
 			'finances.categories.education' => 'Học hành và con cái',
 			'finances.categories.family' => 'Gia đình và hỗ trợ',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Quần áo',
 			'finances.categories.leisure' => 'Đi chơi và giải trí',
 			'finances.categories.other' => 'Khác',
@@ -9180,6 +9246,8 @@ extension on TranslationsVi {
 			'games.streakLabel' => 'Chuỗi ngày chơi',
 			'games.sending' => 'Đang gửi bài học của bạn…',
 			'games.sendFailed' => 'Không gửi được bài học của bạn. Bài học không bị mất: hãy thử lại khi có mạng.',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendRetry' => 'Thử lại',
 			'games.lessonDone' => 'Đã xong bài học',
 			'games.lessonLocked' => 'Bài học bị khóa',
@@ -9207,8 +9275,6 @@ extension on TranslationsVi {
 			'games.readIn' => ({required Object place}) => 'Đọc trong “${place}”',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Sao: ${stars}/${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} liên tiếp!', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.letters' => 'ABCD',
 			'games.orderHint' => 'Chạm vào các mục theo đúng thứ tự. Chạm vào một ô để làm trống.',
 			'games.matchHint' => 'Chạm vào một mục bên trái, rồi chạm vào mục ghép với nó bên phải.',

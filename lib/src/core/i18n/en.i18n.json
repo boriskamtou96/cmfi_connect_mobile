@@ -2260,6 +2260,37 @@
         "review": "Review",
         "learn": "Learn by heart"
       }
+    },
+    "find": {
+      "ideas": "Search ideas",
+      "tryWith": "Try",
+      "resultsFor": "Results for “{word}”",
+      "related": "Related themes",
+      "images": "Verse images",
+      "imagesText": "One word, images to share",
+      "imagesHint": "One word: peace, love…",
+      "imagesNone": "No image for “{word}”. Try another word.",
+      "shareImage": "Share the image",
+      "readVerse": "Read the verse",
+      "imageOf": "Image of {passage}",
+      "themes(map)": {
+        "peace": "peace",
+        "love": "love",
+        "faith": "faith",
+        "hope": "hope",
+        "forgiveness": "forgiveness",
+        "fear": "fear",
+        "joy": "joy",
+        "patience": "patience",
+        "strength": "strength",
+        "healing": "healing",
+        "prayer": "prayer",
+        "grace": "grace",
+        "wisdom": "wisdom",
+        "gratitude": "gratitude",
+        "marriage": "marriage",
+        "family": "family"
+      }
     }
   },
   "profilePhoto": {

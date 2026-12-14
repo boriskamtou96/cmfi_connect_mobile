@@ -2199,6 +2199,37 @@
         "review": "复习",
         "learn": "背下来"
       }
+    },
+    "find": {
+      "ideas": "搜索灵感",
+      "tryWith": "试试",
+      "resultsFor": "“{word}”的结果",
+      "related": "相近主题",
+      "images": "经文图片",
+      "imagesText": "一个词，可分享的图片",
+      "imagesHint": "一个词：平安、爱…",
+      "imagesNone": "没有“{word}”的图片，换个词试试。",
+      "shareImage": "分享图片",
+      "readVerse": "阅读经文",
+      "imageOf": "{passage}的图片",
+      "themes(map)": {
+        "peace": "平安",
+        "love": "爱",
+        "faith": "信心",
+        "hope": "盼望",
+        "forgiveness": "饶恕",
+        "fear": "惧怕",
+        "joy": "喜乐",
+        "patience": "忍耐",
+        "strength": "力量",
+        "healing": "医治",
+        "prayer": "祷告",
+        "grace": "恩典",
+        "wisdom": "智慧",
+        "gratitude": "感恩",
+        "marriage": "婚姻",
+        "family": "家庭"
+      }
     }
   },
   "profilePhoto": {

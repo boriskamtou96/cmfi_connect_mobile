@@ -2259,6 +2259,37 @@
         "review": "Réviser",
         "learn": "Apprendre par cœur"
       }
+    },
+    "find": {
+      "ideas": "Idées de recherche",
+      "tryWith": "Essaie avec",
+      "resultsFor": "Résultats pour « {word} »",
+      "related": "Thèmes voisins",
+      "images": "Images de versets",
+      "imagesText": "Un mot, des images à partager",
+      "imagesHint": "Un mot : paix, amour…",
+      "imagesNone": "Aucune image pour « {word} ». Essaie un autre mot.",
+      "shareImage": "Partager l'image",
+      "readVerse": "Lire le verset",
+      "imageOf": "Image de {passage}",
+      "themes(map)": {
+        "peace": "paix",
+        "love": "amour",
+        "faith": "foi",
+        "hope": "espérance",
+        "forgiveness": "pardon",
+        "fear": "peur",
+        "joy": "joie",
+        "patience": "patience",
+        "strength": "force",
+        "healing": "guérison",
+        "prayer": "prière",
+        "grace": "grâce",
+        "wisdom": "sagesse",
+        "gratitude": "gratitude",
+        "marriage": "mariage",
+        "family": "famille"
+      }
     }
   },
   "profilePhoto": {

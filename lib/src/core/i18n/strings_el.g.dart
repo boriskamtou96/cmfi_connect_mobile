@@ -1305,6 +1305,7 @@ class _Translations$bible$el extends Translations$bible$fr {
 	@override String get noteOpen => 'Εμφάνιση της σημείωσης';
 	@override late final _Translations$bible$studyHome$el studyHome = _Translations$bible$studyHome$el._(_root);
 	@override late final _Translations$bible$v2$el v2 = _Translations$bible$v2$el._(_root);
+	@override late final _Translations$bible$find$el find = _Translations$bible$find$el._(_root);
 }
 
 // Path: profilePhoto
@@ -4279,6 +4280,44 @@ class _Translations$bible$v2$el extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$el compareSheet = _Translations$bible$v2$compareSheet$el._(_root);
 	@override late final _Translations$bible$v2$tags$el tags = _Translations$bible$v2$tags$el._(_root);
 	@override late final _Translations$bible$v2$aroundPage$el aroundPage = _Translations$bible$v2$aroundPage$el._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$el extends Translations$bible$find$fr {
+	_Translations$bible$find$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Ιδέες αναζήτησης';
+	@override String get tryWith => 'Δοκίμασε';
+	@override String resultsFor({required Object word}) => 'Αποτελέσματα για «${word}»';
+	@override String get related => 'Συναφή θέματα';
+	@override String get images => 'Εικόνες εδαφίων';
+	@override String get imagesText => 'Μία λέξη, εικόνες για κοινοποίηση';
+	@override String get imagesHint => 'Μία λέξη: ειρήνη, αγάπη…';
+	@override String imagesNone({required Object word}) => 'Καμία εικόνα για «${word}». Δοκίμασε άλλη λέξη.';
+	@override String get shareImage => 'Κοινοποίηση εικόνας';
+	@override String get readVerse => 'Διάβασε το εδάφιο';
+	@override String imageOf({required Object passage}) => 'Εικόνα: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'ειρήνη',
+		'love': 'αγάπη',
+		'faith': 'πίστη',
+		'hope': 'ελπίδα',
+		'forgiveness': 'συγχώρεση',
+		'fear': 'φόβος',
+		'joy': 'χαρά',
+		'patience': 'υπομονή',
+		'strength': 'δύναμη',
+		'healing': 'θεραπεία',
+		'prayer': 'προσευχή',
+		'grace': 'χάρη',
+		'wisdom': 'σοφία',
+		'gratitude': 'ευγνωμοσύνη',
+		'marriage': 'γάμος',
+		'family': 'οικογένεια',
+	};
 }
 
 // Path: disciples.finances
@@ -8093,6 +8132,33 @@ extension on TranslationsEl {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Δες ${n} παραπομπή', other: 'Δες και τις ${n} παραπομπές', ), 
 			'bible.v2.aroundPage.review' => 'Επανάληψη',
 			'bible.v2.aroundPage.learn' => 'Μάθε απέξω',
+			'bible.find.ideas' => 'Ιδέες αναζήτησης',
+			'bible.find.tryWith' => 'Δοκίμασε',
+			'bible.find.resultsFor' => ({required Object word}) => 'Αποτελέσματα για «${word}»',
+			'bible.find.related' => 'Συναφή θέματα',
+			'bible.find.images' => 'Εικόνες εδαφίων',
+			'bible.find.imagesText' => 'Μία λέξη, εικόνες για κοινοποίηση',
+			'bible.find.imagesHint' => 'Μία λέξη: ειρήνη, αγάπη…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Καμία εικόνα για «${word}». Δοκίμασε άλλη λέξη.',
+			'bible.find.shareImage' => 'Κοινοποίηση εικόνας',
+			'bible.find.readVerse' => 'Διάβασε το εδάφιο',
+			'bible.find.imageOf' => ({required Object passage}) => 'Εικόνα: ${passage}',
+			'bible.find.themes.peace' => 'ειρήνη',
+			'bible.find.themes.love' => 'αγάπη',
+			'bible.find.themes.faith' => 'πίστη',
+			'bible.find.themes.hope' => 'ελπίδα',
+			'bible.find.themes.forgiveness' => 'συγχώρεση',
+			'bible.find.themes.fear' => 'φόβος',
+			'bible.find.themes.joy' => 'χαρά',
+			'bible.find.themes.patience' => 'υπομονή',
+			'bible.find.themes.strength' => 'δύναμη',
+			'bible.find.themes.healing' => 'θεραπεία',
+			'bible.find.themes.prayer' => 'προσευχή',
+			'bible.find.themes.grace' => 'χάρη',
+			'bible.find.themes.wisdom' => 'σοφία',
+			'bible.find.themes.gratitude' => 'ευγνωμοσύνη',
+			'bible.find.themes.marriage' => 'γάμος',
+			'bible.find.themes.family' => 'οικογένεια',
 			'profilePhoto.title' => 'Φωτογραφία προφίλ',
 			'profilePhoto.add' => 'Πρόσθεσε φωτογραφία προφίλ',
 			'profilePhoto.change' => 'Άλλαξε τη φωτογραφία προφίλ',
@@ -8319,6 +8385,8 @@ extension on TranslationsEl {
 			'documents.admin.category' => 'Κατηγορία',
 			'documents.admin.noCategory' => 'Καμία',
 			'documents.admin.newCategory' => 'Νέα κατηγορία',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Όνομα κατηγορίας',
 			'documents.admin.visibility' => 'Δημοσίευση',
 			'documents.admin.published' => 'Δημοσίευση τώρα',
@@ -8346,8 +8414,6 @@ extension on TranslationsEl {
 			'biblePlan.scopes.oldTestament' => 'Η Παλαιά Διαθήκη',
 			'biblePlan.scopes.psalmsProverbs' => 'Ψαλμοί και Παροιμίες',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} κεφ.', other: '${n} κεφ.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Παλαιά Διαθήκη',
 			'biblePlan.newTestament' => 'Καινή Διαθήκη',
 			'biblePlan.order' => 'Σειρά',
@@ -8833,6 +8899,8 @@ extension on TranslationsEl {
 			'finances.wisdom.verses.1' => '«Τίμα τον Κύριο από τα υπάρχοντά σου και από τις απαρχές όλων των εισοδημάτων σου…»',
 			'finances.wisdom.verses.2' => '«Ο καθένας ας δίνει όπως αποφάσισε στην καρδιά του, όχι με λύπη ή από ανάγκη· επειδή, ο Θεός αγαπάει αυτόν που δίνει με χαρά.»',
 			'finances.wisdom.verses.3' => '«Πολύτιμος θησαυρός και λάδι βρίσκονται στην κατοικία του σοφού· ο άφρων όμως άνθρωπος τα σπαταλά.»',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '«Τα μυρμήγκια είναι λαός χωρίς δύναμη, κι όμως ετοιμάζουν την τροφή τους το καλοκαίρι…»',
 			'finances.wisdom.verses.5' => '«Ο πλούτος που αποκτήθηκε με ματαιότητα θα ελαττωθεί· όποιος όμως μαζεύει με κόπο θα αυξηθεί.»',
 			'finances.wisdom.verses.6' => '«Επειδή, ποιος από σας, θέλοντας να χτίσει έναν πύργο, δεν κάθεται πρώτα να λογαριάσει τη δαπάνη, αν έχει αρκετά για να τον τελειώσει;»',
@@ -8860,8 +8928,6 @@ extension on TranslationsEl {
 			'finances.categories.health' => 'Υγεία',
 			'finances.categories.education' => 'Εκπαίδευση και παιδιά',
 			'finances.categories.family' => 'Οικογένεια και στήριξη',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Ρουχισμός',
 			'finances.categories.leisure' => 'Έξοδοι και ψυχαγωγία',
 			'finances.categories.other' => 'Άλλα',
@@ -9347,6 +9413,8 @@ extension on TranslationsEl {
 			'games.sending' => 'Αποστολή του μαθήματός σου…',
 			'games.sendFailed' => 'Το μάθημά σου δεν μπόρεσε να σταλεί. Δεν χάθηκε: δοκίμασε ξανά όταν επανέλθει η σύνδεση.',
 			'games.sendRetry' => 'Δοκίμασε ξανά',
+			_ => null,
+		} ?? switch (path) {
 			'games.lessonDone' => 'Μάθημα ολοκληρωμένο',
 			'games.lessonLocked' => 'Μάθημα κλειδωμένο',
 			'games.leaderboard' => 'Πίνακας κατάταξης',
@@ -9374,8 +9442,6 @@ extension on TranslationsEl {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Αστέρια: ${stars} από ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} στη σειρά!', other: '${n} στη σειρά!', ), 
 			'games.letters' => 'ΑΒΓΔ',
-			_ => null,
-		} ?? switch (path) {
 			'games.orderHint' => 'Πάτησε τα στοιχεία με τη σωστή σειρά. Πάτησε μια θέση για να την αδειάσεις.',
 			'games.matchHint' => 'Πάτησε ένα στοιχείο αριστερά και μετά αυτό που ταιριάζει δεξιά.',
 			'games.offlineTitle' => 'Παίξε εκτός σύνδεσης',

@@ -1306,6 +1306,7 @@ class _Translations$bible$pt_BR extends Translations$bible$pt {
 	@override String get noteOpen => 'Mostrar a nota';
 	@override late final _Translations$bible$studyHome$pt_BR studyHome = _Translations$bible$studyHome$pt_BR._(_root);
 	@override late final _Translations$bible$v2$pt_BR v2 = _Translations$bible$v2$pt_BR._(_root);
+	@override late final _Translations$bible$find$pt_BR find = _Translations$bible$find$pt_BR._(_root);
 }
 
 // Path: profilePhoto
@@ -4280,6 +4281,44 @@ class _Translations$bible$v2$pt_BR extends Translations$bible$v2$pt {
 	@override late final _Translations$bible$v2$compareSheet$pt_BR compareSheet = _Translations$bible$v2$compareSheet$pt_BR._(_root);
 	@override late final _Translations$bible$v2$tags$pt_BR tags = _Translations$bible$v2$tags$pt_BR._(_root);
 	@override late final _Translations$bible$v2$aroundPage$pt_BR aroundPage = _Translations$bible$v2$aroundPage$pt_BR._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$pt_BR extends Translations$bible$find$pt {
+	_Translations$bible$find$pt_BR._(TranslationsPtBr root) : this._root = root, super.internal(root);
+
+	final TranslationsPtBr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Ideias de busca';
+	@override String get tryWith => 'Tente com';
+	@override String resultsFor({required Object word}) => 'Resultados para “${word}”';
+	@override String get related => 'Temas próximos';
+	@override String get images => 'Imagens de versículos';
+	@override String get imagesText => 'Uma palavra, imagens para compartilhar';
+	@override String get imagesHint => 'Uma palavra: paz, amor…';
+	@override String imagesNone({required Object word}) => 'Nenhuma imagem para “${word}”. Tente outra palavra.';
+	@override String get shareImage => 'Compartilhar a imagem';
+	@override String get readVerse => 'Ler o versículo';
+	@override String imageOf({required Object passage}) => 'Imagem de ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'paz',
+		'love': 'amor',
+		'faith': 'fé',
+		'hope': 'esperança',
+		'forgiveness': 'perdão',
+		'fear': 'medo',
+		'joy': 'alegria',
+		'patience': 'paciência',
+		'strength': 'força',
+		'healing': 'cura',
+		'prayer': 'oração',
+		'grace': 'graça',
+		'wisdom': 'sabedoria',
+		'gratitude': 'gratidão',
+		'marriage': 'casamento',
+		'family': 'família',
+	};
 }
 
 // Path: disciples.finances
@@ -8097,6 +8136,33 @@ extension on TranslationsPtBr {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: 'Ver ${n} referência', other: 'Ver as ${n} referências', ), 
 			'bible.v2.aroundPage.review' => 'Revisar',
 			'bible.v2.aroundPage.learn' => 'Decorar',
+			'bible.find.ideas' => 'Ideias de busca',
+			'bible.find.tryWith' => 'Tente com',
+			'bible.find.resultsFor' => ({required Object word}) => 'Resultados para “${word}”',
+			'bible.find.related' => 'Temas próximos',
+			'bible.find.images' => 'Imagens de versículos',
+			'bible.find.imagesText' => 'Uma palavra, imagens para compartilhar',
+			'bible.find.imagesHint' => 'Uma palavra: paz, amor…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Nenhuma imagem para “${word}”. Tente outra palavra.',
+			'bible.find.shareImage' => 'Compartilhar a imagem',
+			'bible.find.readVerse' => 'Ler o versículo',
+			'bible.find.imageOf' => ({required Object passage}) => 'Imagem de ${passage}',
+			'bible.find.themes.peace' => 'paz',
+			'bible.find.themes.love' => 'amor',
+			'bible.find.themes.faith' => 'fé',
+			'bible.find.themes.hope' => 'esperança',
+			'bible.find.themes.forgiveness' => 'perdão',
+			'bible.find.themes.fear' => 'medo',
+			'bible.find.themes.joy' => 'alegria',
+			'bible.find.themes.patience' => 'paciência',
+			'bible.find.themes.strength' => 'força',
+			'bible.find.themes.healing' => 'cura',
+			'bible.find.themes.prayer' => 'oração',
+			'bible.find.themes.grace' => 'graça',
+			'bible.find.themes.wisdom' => 'sabedoria',
+			'bible.find.themes.gratitude' => 'gratidão',
+			'bible.find.themes.marriage' => 'casamento',
+			'bible.find.themes.family' => 'família',
 			'profilePhoto.title' => 'Foto de perfil',
 			'profilePhoto.add' => 'Adicionar uma foto de perfil',
 			'profilePhoto.change' => 'Trocar a foto de perfil',
@@ -8323,6 +8389,8 @@ extension on TranslationsPtBr {
 			'documents.admin.category' => 'Categoria',
 			'documents.admin.noCategory' => 'Nenhuma',
 			'documents.admin.newCategory' => 'Nova categoria',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Nome da categoria',
 			'documents.admin.visibility' => 'Publicação',
 			'documents.admin.published' => 'Publicar agora',
@@ -8350,8 +8418,6 @@ extension on TranslationsPtBr {
 			'biblePlan.scopes.oldTestament' => 'O Antigo Testamento',
 			'biblePlan.scopes.psalmsProverbs' => 'Salmos e Provérbios',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} cap.', other: '${n} cap.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Antigo Testamento',
 			'biblePlan.newTestament' => 'Novo Testamento',
 			'biblePlan.order' => 'Ordem',
@@ -8837,6 +8903,8 @@ extension on TranslationsPtBr {
 			'finances.wisdom.verses.1' => '“Honra ao Senhor com a tua fazenda e com as primícias de toda a tua renda…”',
 			'finances.wisdom.verses.2' => '“Cada um contribua segundo propôs no seu coração, não com tristeza ou por necessidade; porque Deus ama ao que dá com alegria.”',
 			'finances.wisdom.verses.3' => '“Tesouro desejável e azeite há na casa do sábio, mas o homem insensato o devora.”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“As formigas são um povo impotente; todavia, no verão preparam a sua comida…”',
 			'finances.wisdom.verses.5' => '“A fazenda que procede da vaidade diminuirá, mas quem a ajunta pelo trabalho terá aumento.”',
 			'finances.wisdom.verses.6' => '“Pois qual de vós, querendo edificar uma torre, não se assenta primeiro a fazer as contas dos gastos, para ver se tem com que a acabar?”',
@@ -8864,8 +8932,6 @@ extension on TranslationsPtBr {
 			'finances.categories.health' => 'Saúde',
 			'finances.categories.education' => 'Educação e filhos',
 			'finances.categories.family' => 'Família e ajuda',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Roupas',
 			'finances.categories.leisure' => 'Passeios e lazer',
 			'finances.categories.other' => 'Outros',
@@ -9351,6 +9417,8 @@ extension on TranslationsPtBr {
 			'games.goalLabel' => ({required Object done, required Object goal}) => 'Meta do dia: ${done} pontos de ${goal}',
 			'games.pointsLabel' => ({required Object n}) => '${n} pontos',
 			'games.streakLabel' => 'Sequência de jogos',
+			_ => null,
+		} ?? switch (path) {
 			'games.sending' => 'Enviando sua lição…',
 			'games.sendFailed' => 'Não foi possível enviar sua lição. Ela não está perdida: tente de novo quando a conexão voltar.',
 			'games.sendRetry' => 'Tentar de novo',
@@ -9378,8 +9446,6 @@ extension on TranslationsPtBr {
 			'games.rank' => ({required Object n}) => '${n}.º lugar',
 			'games.sendLater' => 'Você pode sair: ela será enviada sozinha assim que a conexão voltar.',
 			'games.readIn' => ({required Object place}) => 'Ler em “${place}”',
-			_ => null,
-		} ?? switch (path) {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Estrelas: ${stars} de ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} seguido!', other: '${n} seguidos!', ), 
 			'games.letters' => 'ABCD',

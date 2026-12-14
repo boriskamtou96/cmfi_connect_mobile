@@ -2260,6 +2260,37 @@
         "review": "Repetér",
         "learn": "Lær udenad"
       }
+    },
+    "find": {
+      "ideas": "Søgeidéer",
+      "tryWith": "Prøv",
+      "resultsFor": "Resultater for »{word}«",
+      "related": "Beslægtede temaer",
+      "images": "Versbilleder",
+      "imagesText": "Ét ord, billeder at dele",
+      "imagesHint": "Ét ord: fred, kærlighed…",
+      "imagesNone": "Intet billede til »{word}«. Prøv et andet ord.",
+      "shareImage": "Del billedet",
+      "readVerse": "Læs verset",
+      "imageOf": "Billede af {passage}",
+      "themes(map)": {
+        "peace": "fred",
+        "love": "kærlighed",
+        "faith": "tro",
+        "hope": "håb",
+        "forgiveness": "tilgivelse",
+        "fear": "frygt",
+        "joy": "glæde",
+        "patience": "tålmodighed",
+        "strength": "styrke",
+        "healing": "helbredelse",
+        "prayer": "bøn",
+        "grace": "nåde",
+        "wisdom": "visdom",
+        "gratitude": "taknemmelighed",
+        "marriage": "ægteskab",
+        "family": "familie"
+      }
     }
   },
   "profilePhoto": {

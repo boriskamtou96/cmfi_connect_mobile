@@ -4,7 +4,7 @@ import 'package:cmfi_connect/src/features/bible/application/bible_themes.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_api.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_storage.dart';
-import 'package:cmfi_connect/src/features/bible/infrastructure/youversion_bible.dart';
+import 'package:cmfi_connect/src/features/bible/infrastructure/youversion_search.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -12,7 +12,6 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import '../../helpers/bible_fakes.dart';
 import '../../helpers/pump_app.dart';
-import 'youversion_bible_test.dart' show FakeYouVersionBible;
 
 void main() {
   setUpAll(initializeDateFormatting);
@@ -39,16 +38,16 @@ void main() {
   });
 
   group('verses on a theme', () {
-    late FakeYouVersionBible platform;
+    late FakeYouVersionSearch platform;
     late FakeBibleApi free;
     late ProviderContainer container;
 
     setUp(() {
-      platform = FakeYouVersionBible();
+      platform = FakeYouVersionSearch();
       free = FakeBibleApi();
       container = ProviderContainer(
         overrides: [
-          youVersionBibleProvider.overrideWithValue(platform),
+          youVersionSearchProvider.overrideWithValue(platform),
           bibleApiProvider.overrideWithValue(free),
           bibleStorageProvider.overrideWithValue(FakeBibleStorage()),
         ],
@@ -97,7 +96,7 @@ void main() {
       final failing = _FailingPlatform();
       final other = ProviderContainer(
         overrides: [
-          youVersionBibleProvider.overrideWithValue(failing),
+          youVersionSearchProvider.overrideWithValue(failing),
           bibleApiProvider.overrideWithValue(free),
           bibleStorageProvider.overrideWithValue(FakeBibleStorage()),
         ],
@@ -113,13 +112,13 @@ void main() {
   group('the search screen', () {
     Future<TestApp> openSearch(
       WidgetTester tester,
-      FakeYouVersionBible platform,
+      FakeYouVersionSearch platform,
     ) async {
       final app = await pumpApp(
         tester,
         token: 't',
         initialPreferences: {'bible_tap_hint_seen': true},
-        overrides: [youVersionBibleProvider.overrideWithValue(platform)],
+        overrides: [youVersionSearchProvider.overrideWithValue(platform)],
       );
       await tester.tap(
         find.descendant(
@@ -143,7 +142,7 @@ void main() {
     testWidgets('a theme shows its verses before downloading the Bible', (
       tester,
     ) async {
-      final platform = FakeYouVersionBible()
+      final platform = FakeYouVersionSearch()
         ..themes = [
           for (var verse = 1; verse <= 5; verse++)
             BiblePassage.parse('JHN.1.$verse')!,
@@ -180,7 +179,7 @@ void main() {
     });
 
     testWidgets('a passage typed is not searched as a theme', (tester) async {
-      final platform = FakeYouVersionBible()
+      final platform = FakeYouVersionSearch()
         ..themes = [BiblePassage.parse('JHN.1.1')!];
       await openSearch(tester, platform);
 
@@ -192,7 +191,7 @@ void main() {
     });
 
     testWidgets('no theme found: as before', (tester) async {
-      await openSearch(tester, FakeYouVersionBible());
+      await openSearch(tester, FakeYouVersionSearch());
 
       await search(tester, 'amour');
 
@@ -202,8 +201,8 @@ void main() {
   });
 }
 
-class _FailingPlatform extends FakeYouVersionBible {
+class _FailingPlatform extends FakeYouVersionSearch {
   @override
-  Future<List<BiblePassage>> searchVerses(String query, String language) =>
+  Future<ThemeSearch> find(String query, String language) =>
       Future.error(Exception('no search in this language'));
 }

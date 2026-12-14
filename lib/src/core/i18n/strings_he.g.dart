@@ -1336,6 +1336,7 @@ class _Translations$bible$he extends Translations$bible$fr {
 	@override String get noteOpen => 'הצג את ההערה';
 	@override late final _Translations$bible$studyHome$he studyHome = _Translations$bible$studyHome$he._(_root);
 	@override late final _Translations$bible$v2$he v2 = _Translations$bible$v2$he._(_root);
+	@override late final _Translations$bible$find$he find = _Translations$bible$find$he._(_root);
 }
 
 // Path: profilePhoto
@@ -4419,6 +4420,44 @@ class _Translations$bible$v2$he extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$he compareSheet = _Translations$bible$v2$compareSheet$he._(_root);
 	@override late final _Translations$bible$v2$tags$he tags = _Translations$bible$v2$tags$he._(_root);
 	@override late final _Translations$bible$v2$aroundPage$he aroundPage = _Translations$bible$v2$aroundPage$he._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$he extends Translations$bible$find$fr {
+	_Translations$bible$find$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'רעיונות לחיפוש';
+	@override String get tryWith => 'כדאי לנסות';
+	@override String resultsFor({required Object word}) => 'תוצאות עבור „${word}”';
+	@override String get related => 'נושאים קרובים';
+	@override String get images => 'תמונות של פסוקים';
+	@override String get imagesText => 'מילה אחת, תמונות לשיתוף';
+	@override String get imagesHint => 'מילה אחת: שלום, אהבה…';
+	@override String imagesNone({required Object word}) => 'אין תמונה עבור „${word}”. אפשר לנסות מילה אחרת.';
+	@override String get shareImage => 'שיתוף התמונה';
+	@override String get readVerse => 'קריאת הפסוק';
+	@override String imageOf({required Object passage}) => 'תמונה של ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'שלום',
+		'love': 'אהבה',
+		'faith': 'אמונה',
+		'hope': 'תקווה',
+		'forgiveness': 'סליחה',
+		'fear': 'פחד',
+		'joy': 'שמחה',
+		'patience': 'סבלנות',
+		'strength': 'כוח',
+		'healing': 'ריפוי',
+		'prayer': 'תפילה',
+		'grace': 'חסד',
+		'wisdom': 'חוכמה',
+		'gratitude': 'תודה',
+		'marriage': 'נישואין',
+		'family': 'משפחה',
+	};
 }
 
 // Path: disciples.finances
@@ -8263,6 +8302,33 @@ extension on TranslationsHe {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'הצג הפניה אחת', two: 'הצג את שתי ההפניות', other: 'הצג את כל ${n} ההפניות', ), 
 			'bible.v2.aroundPage.review' => 'חזרה',
 			'bible.v2.aroundPage.learn' => 'למד בעל פה',
+			'bible.find.ideas' => 'רעיונות לחיפוש',
+			'bible.find.tryWith' => 'כדאי לנסות',
+			'bible.find.resultsFor' => ({required Object word}) => 'תוצאות עבור „${word}”',
+			'bible.find.related' => 'נושאים קרובים',
+			'bible.find.images' => 'תמונות של פסוקים',
+			'bible.find.imagesText' => 'מילה אחת, תמונות לשיתוף',
+			'bible.find.imagesHint' => 'מילה אחת: שלום, אהבה…',
+			'bible.find.imagesNone' => ({required Object word}) => 'אין תמונה עבור „${word}”. אפשר לנסות מילה אחרת.',
+			'bible.find.shareImage' => 'שיתוף התמונה',
+			'bible.find.readVerse' => 'קריאת הפסוק',
+			'bible.find.imageOf' => ({required Object passage}) => 'תמונה של ${passage}',
+			'bible.find.themes.peace' => 'שלום',
+			'bible.find.themes.love' => 'אהבה',
+			'bible.find.themes.faith' => 'אמונה',
+			'bible.find.themes.hope' => 'תקווה',
+			'bible.find.themes.forgiveness' => 'סליחה',
+			'bible.find.themes.fear' => 'פחד',
+			'bible.find.themes.joy' => 'שמחה',
+			'bible.find.themes.patience' => 'סבלנות',
+			'bible.find.themes.strength' => 'כוח',
+			'bible.find.themes.healing' => 'ריפוי',
+			'bible.find.themes.prayer' => 'תפילה',
+			'bible.find.themes.grace' => 'חסד',
+			'bible.find.themes.wisdom' => 'חוכמה',
+			'bible.find.themes.gratitude' => 'תודה',
+			'bible.find.themes.marriage' => 'נישואין',
+			'bible.find.themes.family' => 'משפחה',
 			'profilePhoto.title' => 'תמונת פרופיל',
 			'profilePhoto.add' => 'הוסף תמונת פרופיל',
 			'profilePhoto.change' => 'החלף את תמונת הפרופיל',
@@ -8489,6 +8555,8 @@ extension on TranslationsHe {
 			'documents.admin.category' => 'קטגוריה',
 			'documents.admin.noCategory' => 'ללא',
 			'documents.admin.newCategory' => 'קטגוריה חדשה',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'שם הקטגוריה',
 			'documents.admin.visibility' => 'פרסום',
 			'documents.admin.published' => 'פרסם עכשיו',
@@ -8516,8 +8584,6 @@ extension on TranslationsHe {
 			'biblePlan.scopes.oldTestament' => 'הברית הישנה',
 			'biblePlan.scopes.psalmsProverbs' => 'תהלים ומשלי',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: '${n} פרק׳', two: '${n} פרק׳', other: '${n} פרק׳', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'הברית הישנה',
 			'biblePlan.newTestament' => 'הברית החדשה',
 			'biblePlan.order' => 'סדר',
@@ -9003,6 +9069,8 @@ extension on TranslationsHe {
 			'finances.wisdom.verses.1' => '״כבד את יהוה מהונך, ומראשית כל תבואתך…״',
 			'finances.wisdom.verses.2' => '״איש איש כאשר נדב לבו, לא בעצב ולא באונס, כי נותן בשמחה אהב האלהים.״',
 			'finances.wisdom.verses.3' => '״אוצר נחמד ושמן בנוה חכם, וכסיל אדם יבלענו.״',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '״הנמלים עם לא עז, ויכינו בקיץ לחמם…״',
 			'finances.wisdom.verses.5' => '״הון מהבל ימעט, וקבץ על יד ירבה.״',
 			'finances.wisdom.verses.6' => '״כי מי מכם החפץ לבנות מגדל ולא ישב בראשונה לחשב את ההוצאה, אם יש לו די להשלימו?״',
@@ -9030,8 +9098,6 @@ extension on TranslationsHe {
 			'finances.categories.health' => 'בריאות',
 			'finances.categories.education' => 'חינוך וילדים',
 			'finances.categories.family' => 'משפחה ותמיכה',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'ביגוד',
 			'finances.categories.leisure' => 'בילויים ופנאי',
 			'finances.categories.other' => 'אחר',
@@ -9517,6 +9583,8 @@ extension on TranslationsHe {
 			'games.pointsLabel' => ({required Object n}) => '${n} נקודות',
 			'games.streakLabel' => 'רצף משחק',
 			'games.sending' => 'שולח את השיעור שלך…',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendFailed' => 'לא ניתן היה לשלוח את השיעור שלך. הוא לא אבד: נסה שוב כשהחיבור יחזור.',
 			'games.sendRetry' => 'נסה שוב',
 			'games.lessonDone' => 'השיעור הושלם',
@@ -9544,8 +9612,6 @@ extension on TranslationsHe {
 			'games.sendLater' => 'אפשר לצאת: השיעור יישלח מעצמו ברגע שהחיבור יחזור.',
 			'games.readIn' => ({required Object place}) => 'קרא ב“${place}”',
 			'games.levelStars' => ({required Object stars, required Object total}) => 'כוכבים: ${stars} מתוך ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: '${n} ברצף!', two: '${n} ברצף!', other: '${n} ברצף!', ), 
 			'games.letters' => 'אבגד',
 			'games.orderHint' => 'הקש על הפריטים בסדר הנכון. הקש על מקום כדי לרוקן אותו.',

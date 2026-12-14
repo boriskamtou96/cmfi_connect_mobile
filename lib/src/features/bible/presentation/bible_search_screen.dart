@@ -17,13 +17,20 @@ import '../application/bible_position.dart';
 import '../application/bible_settings.dart';
 import '../application/bible_study.dart';
 import '../application/bible_themes.dart';
+import '../application/search_help.dart';
+import '../application/theme_images.dart';
 import '../domain/bible.dart';
+import '../domain/bible_version.dart';
 import 'widgets/bible_versions_sheet.dart';
+import 'widgets/search_words.dart';
+import 'widgets/theme_images_row.dart';
 
 /// Searches the version read: a passage ("Jean 3:16", "Psaume 23") opens
 /// it; anything else finds the verses on its theme (the YouVersion
 /// Platform, with network) and the verses that hold all its words (once
 /// the version is on the phone). A result opens the Bible on its verse.
+/// Ideas before anything is typed, suggestions while typing, « Essaie
+/// avec… » for a word mistyped, themes nearby and pictures after.
 @RoutePage()
 class BibleSearchScreen extends HookConsumerWidget {
   const BibleSearchScreen({super.key});
@@ -47,6 +54,27 @@ class BibleSearchScreen extends HookConsumerWidget {
       ),
       _ => null,
     };
+
+    // the ends proposed while typing, until one is chosen: the last ones stay
+    // while the next come, the row does not blink
+    final chosen = useState<String?>(null);
+    final proposed = useRef(const <String>[]);
+    final typing = themes != null && text != chosen.value && text.isNotEmpty;
+    if (typing) {
+      final next = ref.watch(searchSuggestionsProvider(version.id, query));
+      proposed.value = next.value ?? proposed.value;
+    } else {
+      proposed.value = const [];
+    }
+
+    void searchFor(String words) {
+      chosen.value = words;
+      controller.value = TextEditingValue(
+        text: words,
+        selection: TextSelection.collapsed(offset: words.length),
+      );
+      FocusScope.of(context).unfocus();
+    }
 
     Future<void> open(BibleRef place) async {
       FocusScope.of(context).unfocus();
@@ -76,6 +104,7 @@ class BibleSearchScreen extends HookConsumerWidget {
                       controller: controller,
                       autofocus: true,
                       textInputAction: TextInputAction.search,
+                      onSubmitted: (words) => chosen.value = words.trim(),
                       decoration: InputDecoration(
                         hintText: t.bible.searchHint,
                         prefixIcon: const Icon(AppIcons.search),
@@ -94,17 +123,21 @@ class BibleSearchScreen extends HookConsumerWidget {
                 ],
               ),
             ),
+            if (proposed.value.isNotEmpty)
+              SearchWords(proposed.value, onChosen: searchFor, oneLine: true),
             if (query.isNotEmpty && text.isNotEmpty)
               _DictionaryLink(query: query, books: books),
             Expanded(
               child: switch (results) {
-                null => _Tip(text: t.bible.searchTip),
+                null => _Start(version: version.id, onChosen: searchFor),
                 AsyncValue(value: final found?) => _Results(
                   found: found,
                   themes: themes,
+                  version: version,
                   query: query,
                   books: books,
                   onOpen: open,
+                  onSearch: searchFor,
                 ),
                 AsyncError(:final error) => ErrorView(error: error),
                 _ => const LoadingList(count: 6, card: false),
@@ -217,26 +250,57 @@ class _Tip extends StatelessWidget {
   }
 }
 
-class _Results extends StatelessWidget {
+/// Nothing typed yet: what the search finds, and ideas to start from.
+class _Start extends ConsumerWidget {
+  const _Start({required this.version, required this.onChosen});
+
+  final String version;
+  final ValueChanged<String> onChosen;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t;
+    final ideas = ref.watch(searchIdeasProvider(version)).value ?? const [];
+    if (ideas.isEmpty) {
+      return _Tip(text: t.bible.searchTip);
+    }
+    return ListView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      children: [
+        _SectionTitle(t.bible.find.ideas),
+        SearchWords(ideas, onChosen: onChosen),
+        _Tip(text: t.bible.searchTip),
+      ],
+    );
+  }
+}
+
+class _Results extends ConsumerWidget {
   const _Results({
     required this.found,
     required this.themes,
+    required this.version,
     required this.query,
     required this.books,
     required this.onOpen,
+    required this.onSearch,
   });
 
   final BibleSearch found;
 
   /// The verses on the theme of [query]; null for a passage typed.
   final AsyncValue<List<BibleThemeVerse>>? themes;
+  final BibleVersion version;
   final String query;
   final List<BibleBook> books;
 
   final ValueChanged<BibleRef> onOpen;
 
+  /// Other words to search (« Essaie avec », a theme nearby).
+  final ValueChanged<String> onSearch;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t;
     final scheme = Theme.of(context).colorScheme;
     final tone = AppModule.bible.tone(context);
@@ -244,6 +308,35 @@ class _Results extends StatelessWidget {
     final verses = found.verses;
     final onTheme = themes?.value ?? const <BibleThemeVerse>[];
     final themesLoading = themes != null && !themes!.hasValue;
+
+    final answer = themes == null
+        ? null
+        : ref.watch(themeSearchProvider(version.id, query)).value;
+    final related = themes == null
+        ? const <String>[]
+        : ref.watch(relatedThemesProvider(version.id, query)).value ??
+              const <String>[];
+    // « Essaie avec… » for a word mistyped, or what was searched instead
+    final help = <Widget>[
+      if (answer?.insteadOf case final word?)
+        Padding(
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 8, 24, 4),
+          child: Text(
+            t.bible.find.resultsFor(word: word),
+            style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant),
+          ),
+        )
+      else if (answer?.didYouMean case final words? when words.isNotEmpty) ...[
+        _SectionTitle(t.bible.find.tryWith),
+        SearchWords(words, onChosen: onSearch),
+      ],
+    ];
+    final nearby = <Widget>[
+      if (related.isNotEmpty) ...[
+        _SectionTitle(t.bible.find.related),
+        SearchWords(related, onChosen: onSearch),
+      ],
+    ];
 
     Widget downloadButton() => FilledButton.icon(
       onPressed: () => showBibleVersions(context),
@@ -259,9 +352,12 @@ class _Results extends StatelessWidget {
         verses.isEmpty &&
         onTheme.isEmpty &&
         !themesLoading) {
-      return found.downloaded
+      final tip = found.downloaded
           ? _Tip(text: t.bible.searchNone)
           : _Tip(text: t.bible.searchNeedsDownload, action: downloadButton());
+      return help.isEmpty && nearby.isEmpty
+          ? tip
+          : ListView(children: [...help, tip, ...nearby]);
     }
 
     final word = query.trim();
@@ -277,6 +373,7 @@ class _Results extends StatelessWidget {
           onTap: () => onOpen(reference),
         )
       else ...[
+        ...help,
         if (themesLoading) ...[
           _SectionTitle(t.bible.searchThemes),
           const Shimmer(
@@ -289,6 +386,13 @@ class _Results extends StatelessWidget {
           ),
         ] else if (onTheme.isNotEmpty)
           _ThemeSection(verses: onTheme, books: books, onOpen: onOpen),
+        if (onTheme.isNotEmpty)
+          ThemeImagesRow(
+            query: answer?.insteadOf ?? query,
+            language: imageLanguageOf(version),
+            books: books,
+          ),
+        ...nearby,
         if (verses.isNotEmpty) ...[
           if (onTheme.isNotEmpty || themesLoading)
             _SectionTitle(t.bible.searchWords),

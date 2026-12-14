@@ -2260,6 +2260,37 @@
         "review": "Επανάληψη",
         "learn": "Μάθε απέξω"
       }
+    },
+    "find": {
+      "ideas": "Ιδέες αναζήτησης",
+      "tryWith": "Δοκίμασε",
+      "resultsFor": "Αποτελέσματα για «{word}»",
+      "related": "Συναφή θέματα",
+      "images": "Εικόνες εδαφίων",
+      "imagesText": "Μία λέξη, εικόνες για κοινοποίηση",
+      "imagesHint": "Μία λέξη: ειρήνη, αγάπη…",
+      "imagesNone": "Καμία εικόνα για «{word}». Δοκίμασε άλλη λέξη.",
+      "shareImage": "Κοινοποίηση εικόνας",
+      "readVerse": "Διάβασε το εδάφιο",
+      "imageOf": "Εικόνα: {passage}",
+      "themes(map)": {
+        "peace": "ειρήνη",
+        "love": "αγάπη",
+        "faith": "πίστη",
+        "hope": "ελπίδα",
+        "forgiveness": "συγχώρεση",
+        "fear": "φόβος",
+        "joy": "χαρά",
+        "patience": "υπομονή",
+        "strength": "δύναμη",
+        "healing": "θεραπεία",
+        "prayer": "προσευχή",
+        "grace": "χάρη",
+        "wisdom": "σοφία",
+        "gratitude": "ευγνωμοσύνη",
+        "marriage": "γάμος",
+        "family": "οικογένεια"
+      }
     }
   },
   "profilePhoto": {

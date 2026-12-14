@@ -2384,6 +2384,37 @@
         "review": "Powtórz",
         "learn": "Ucz się na pamięć"
       }
+    },
+    "find": {
+      "ideas": "Pomysły na wyszukiwanie",
+      "tryWith": "Spróbuj",
+      "resultsFor": "Wyniki dla „{word}”",
+      "related": "Pokrewne tematy",
+      "images": "Obrazy z wersetami",
+      "imagesText": "Jedno słowo, obrazy do udostępnienia",
+      "imagesHint": "Jedno słowo: pokój, miłość…",
+      "imagesNone": "Brak obrazu dla „{word}”. Spróbuj innego słowa.",
+      "shareImage": "Udostępnij obraz",
+      "readVerse": "Czytaj werset",
+      "imageOf": "Obraz: {passage}",
+      "themes(map)": {
+        "peace": "pokój",
+        "love": "miłość",
+        "faith": "wiara",
+        "hope": "nadzieja",
+        "forgiveness": "przebaczenie",
+        "fear": "strach",
+        "joy": "radość",
+        "patience": "cierpliwość",
+        "strength": "siła",
+        "healing": "uzdrowienie",
+        "prayer": "modlitwa",
+        "grace": "łaska",
+        "wisdom": "mądrość",
+        "gratitude": "wdzięczność",
+        "marriage": "małżeństwo",
+        "family": "rodzina"
+      }
     }
   },
   "profilePhoto": {

@@ -1305,6 +1305,7 @@ class _Translations$bible$ca extends Translations$bible$fr {
 	@override String get noteOpen => 'Mostra la nota';
 	@override late final _Translations$bible$studyHome$ca studyHome = _Translations$bible$studyHome$ca._(_root);
 	@override late final _Translations$bible$v2$ca v2 = _Translations$bible$v2$ca._(_root);
+	@override late final _Translations$bible$find$ca find = _Translations$bible$find$ca._(_root);
 }
 
 // Path: profilePhoto
@@ -4279,6 +4280,44 @@ class _Translations$bible$v2$ca extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ca compareSheet = _Translations$bible$v2$compareSheet$ca._(_root);
 	@override late final _Translations$bible$v2$tags$ca tags = _Translations$bible$v2$tags$ca._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ca aroundPage = _Translations$bible$v2$aroundPage$ca._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ca extends Translations$bible$find$fr {
+	_Translations$bible$find$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Idees de cerca';
+	@override String get tryWith => 'Prova amb';
+	@override String resultsFor({required Object word}) => 'Resultats per a «${word}»';
+	@override String get related => 'Temes propers';
+	@override String get images => 'Imatges de versicles';
+	@override String get imagesText => 'Una paraula, imatges per compartir';
+	@override String get imagesHint => 'Una paraula: pau, amor…';
+	@override String imagesNone({required Object word}) => 'Cap imatge per a «${word}». Prova una altra paraula.';
+	@override String get shareImage => 'Comparteix la imatge';
+	@override String get readVerse => 'Llegeix el versicle';
+	@override String imageOf({required Object passage}) => 'Imatge de ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'pau',
+		'love': 'amor',
+		'faith': 'fe',
+		'hope': 'esperança',
+		'forgiveness': 'perdó',
+		'fear': 'por',
+		'joy': 'alegria',
+		'patience': 'paciència',
+		'strength': 'força',
+		'healing': 'guarició',
+		'prayer': 'pregària',
+		'grace': 'gràcia',
+		'wisdom': 'saviesa',
+		'gratitude': 'gratitud',
+		'marriage': 'matrimoni',
+		'family': 'família',
+	};
 }
 
 // Path: disciples.finances
@@ -8093,6 +8132,33 @@ extension on TranslationsCa {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Mostra ${n} referència', other: 'Mostra les ${n} referències', ), 
 			'bible.v2.aroundPage.review' => 'Repassa',
 			'bible.v2.aroundPage.learn' => 'Aprèn de memòria',
+			'bible.find.ideas' => 'Idees de cerca',
+			'bible.find.tryWith' => 'Prova amb',
+			'bible.find.resultsFor' => ({required Object word}) => 'Resultats per a «${word}»',
+			'bible.find.related' => 'Temes propers',
+			'bible.find.images' => 'Imatges de versicles',
+			'bible.find.imagesText' => 'Una paraula, imatges per compartir',
+			'bible.find.imagesHint' => 'Una paraula: pau, amor…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Cap imatge per a «${word}». Prova una altra paraula.',
+			'bible.find.shareImage' => 'Comparteix la imatge',
+			'bible.find.readVerse' => 'Llegeix el versicle',
+			'bible.find.imageOf' => ({required Object passage}) => 'Imatge de ${passage}',
+			'bible.find.themes.peace' => 'pau',
+			'bible.find.themes.love' => 'amor',
+			'bible.find.themes.faith' => 'fe',
+			'bible.find.themes.hope' => 'esperança',
+			'bible.find.themes.forgiveness' => 'perdó',
+			'bible.find.themes.fear' => 'por',
+			'bible.find.themes.joy' => 'alegria',
+			'bible.find.themes.patience' => 'paciència',
+			'bible.find.themes.strength' => 'força',
+			'bible.find.themes.healing' => 'guarició',
+			'bible.find.themes.prayer' => 'pregària',
+			'bible.find.themes.grace' => 'gràcia',
+			'bible.find.themes.wisdom' => 'saviesa',
+			'bible.find.themes.gratitude' => 'gratitud',
+			'bible.find.themes.marriage' => 'matrimoni',
+			'bible.find.themes.family' => 'família',
 			'profilePhoto.title' => 'Foto de perfil',
 			'profilePhoto.add' => 'Afegeix una foto de perfil',
 			'profilePhoto.change' => 'Canvia la foto de perfil',
@@ -8319,6 +8385,8 @@ extension on TranslationsCa {
 			'documents.admin.category' => 'Categoria',
 			'documents.admin.noCategory' => 'Cap',
 			'documents.admin.newCategory' => 'Categoria nova',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Nom de la categoria',
 			'documents.admin.visibility' => 'Publicació',
 			'documents.admin.published' => 'Publica ara',
@@ -8346,8 +8414,6 @@ extension on TranslationsCa {
 			'biblePlan.scopes.oldTestament' => 'L\'Antic Testament',
 			'biblePlan.scopes.psalmsProverbs' => 'Salms i Proverbis',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} cap.', other: '${n} cap.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Antic Testament',
 			'biblePlan.newTestament' => 'Nou Testament',
 			'biblePlan.order' => 'Ordre',
@@ -8833,6 +8899,8 @@ extension on TranslationsCa {
 			'finances.wisdom.verses.1' => '«Honora el Senyor amb els teus béns, amb les primícies de totes les teves collites…»',
 			'finances.wisdom.verses.2' => '«Que cadascú doni el que ha decidit en el seu cor, no de mala gana ni per força, perquè Déu estima el qui dona amb alegria.»',
 			'finances.wisdom.verses.3' => '«A casa del savi hi ha tresors preciosos i oli, però l\'home insensat els malbarata.»',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '«Les formigues, poble sense força, a l\'estiu es preparen el menjar…»',
 			'finances.wisdom.verses.5' => '«La riquesa mal adquirida minva, però qui reuneix a poc a poc l\'augmenta.»',
 			'finances.wisdom.verses.6' => '«Qui de vosaltres, si vol construir una torre, no s\'asseu primer a calcular-ne les despeses per veure si té prou per acabar-la?»',
@@ -8860,8 +8928,6 @@ extension on TranslationsCa {
 			'finances.categories.health' => 'Salut',
 			'finances.categories.education' => 'Educació i fills',
 			'finances.categories.family' => 'Família i ajuda',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Roba',
 			'finances.categories.leisure' => 'Sortides i lleure',
 			'finances.categories.other' => 'Altres',
@@ -9347,6 +9413,8 @@ extension on TranslationsCa {
 			'games.sending' => 'Enviant la teva lliçó…',
 			'games.sendFailed' => 'No s\'ha pogut enviar la teva lliçó. No s\'ha perdut: torna-ho a provar quan hi hagi connexió.',
 			'games.sendRetry' => 'Torna-ho a provar',
+			_ => null,
+		} ?? switch (path) {
 			'games.lessonDone' => 'Lliçó feta',
 			'games.lessonLocked' => 'Lliçó bloquejada',
 			'games.leaderboard' => 'Classificació',
@@ -9374,8 +9442,6 @@ extension on TranslationsCa {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Estrelles: ${stars} de ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} seguits!', other: '${n} seguits!', ), 
 			'games.letters' => 'ABCD',
-			_ => null,
-		} ?? switch (path) {
 			'games.orderHint' => 'Toca els elements en l\'ordre correcte. Toca una casella per buidar-la.',
 			'games.matchHint' => 'Toca un element de l\'esquerra i després el que li correspon a la dreta.',
 			'games.offlineTitle' => 'Juga sense connexió',

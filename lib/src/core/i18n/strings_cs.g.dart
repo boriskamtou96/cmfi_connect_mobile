@@ -1336,6 +1336,7 @@ class _Translations$bible$cs extends Translations$bible$fr {
 	@override String get noteOpen => 'Zobrazit poznámku';
 	@override late final _Translations$bible$studyHome$cs studyHome = _Translations$bible$studyHome$cs._(_root);
 	@override late final _Translations$bible$v2$cs v2 = _Translations$bible$v2$cs._(_root);
+	@override late final _Translations$bible$find$cs find = _Translations$bible$find$cs._(_root);
 }
 
 // Path: profilePhoto
@@ -4419,6 +4420,44 @@ class _Translations$bible$v2$cs extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$cs compareSheet = _Translations$bible$v2$compareSheet$cs._(_root);
 	@override late final _Translations$bible$v2$tags$cs tags = _Translations$bible$v2$tags$cs._(_root);
 	@override late final _Translations$bible$v2$aroundPage$cs aroundPage = _Translations$bible$v2$aroundPage$cs._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$cs extends Translations$bible$find$fr {
+	_Translations$bible$find$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Nápady na hledání';
+	@override String get tryWith => 'Zkus';
+	@override String resultsFor({required Object word}) => 'Výsledky pro „${word}“';
+	@override String get related => 'Příbuzná témata';
+	@override String get images => 'Obrázky s verši';
+	@override String get imagesText => 'Jedno slovo, obrázky ke sdílení';
+	@override String get imagesHint => 'Jedno slovo: pokoj, láska…';
+	@override String imagesNone({required Object word}) => 'Žádný obrázek pro „${word}“. Zkus jiné slovo.';
+	@override String get shareImage => 'Sdílet obrázek';
+	@override String get readVerse => 'Číst verš';
+	@override String imageOf({required Object passage}) => 'Obrázek: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'pokoj',
+		'love': 'láska',
+		'faith': 'víra',
+		'hope': 'naděje',
+		'forgiveness': 'odpuštění',
+		'fear': 'strach',
+		'joy': 'radost',
+		'patience': 'trpělivost',
+		'strength': 'síla',
+		'healing': 'uzdravení',
+		'prayer': 'modlitba',
+		'grace': 'milost',
+		'wisdom': 'moudrost',
+		'gratitude': 'vděčnost',
+		'marriage': 'manželství',
+		'family': 'rodina',
+	};
 }
 
 // Path: disciples.finances
@@ -8261,6 +8300,33 @@ extension on TranslationsCs {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zobrazit ${n} odkaz', few: 'Zobrazit všechny ${n} odkazy', other: 'Zobrazit všech ${n} odkazů', ), 
 			'bible.v2.aroundPage.review' => 'Opakovat',
 			'bible.v2.aroundPage.learn' => 'Naučit se zpaměti',
+			'bible.find.ideas' => 'Nápady na hledání',
+			'bible.find.tryWith' => 'Zkus',
+			'bible.find.resultsFor' => ({required Object word}) => 'Výsledky pro „${word}“',
+			'bible.find.related' => 'Příbuzná témata',
+			'bible.find.images' => 'Obrázky s verši',
+			'bible.find.imagesText' => 'Jedno slovo, obrázky ke sdílení',
+			'bible.find.imagesHint' => 'Jedno slovo: pokoj, láska…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Žádný obrázek pro „${word}“. Zkus jiné slovo.',
+			'bible.find.shareImage' => 'Sdílet obrázek',
+			'bible.find.readVerse' => 'Číst verš',
+			'bible.find.imageOf' => ({required Object passage}) => 'Obrázek: ${passage}',
+			'bible.find.themes.peace' => 'pokoj',
+			'bible.find.themes.love' => 'láska',
+			'bible.find.themes.faith' => 'víra',
+			'bible.find.themes.hope' => 'naděje',
+			'bible.find.themes.forgiveness' => 'odpuštění',
+			'bible.find.themes.fear' => 'strach',
+			'bible.find.themes.joy' => 'radost',
+			'bible.find.themes.patience' => 'trpělivost',
+			'bible.find.themes.strength' => 'síla',
+			'bible.find.themes.healing' => 'uzdravení',
+			'bible.find.themes.prayer' => 'modlitba',
+			'bible.find.themes.grace' => 'milost',
+			'bible.find.themes.wisdom' => 'moudrost',
+			'bible.find.themes.gratitude' => 'vděčnost',
+			'bible.find.themes.marriage' => 'manželství',
+			'bible.find.themes.family' => 'rodina',
 			'profilePhoto.title' => 'Profilová fotka',
 			'profilePhoto.add' => 'Přidat profilovou fotku',
 			'profilePhoto.change' => 'Změnit profilovou fotku',
@@ -8487,6 +8553,8 @@ extension on TranslationsCs {
 			'documents.admin.category' => 'Kategorie',
 			'documents.admin.noCategory' => 'Žádná',
 			'documents.admin.newCategory' => 'Nová kategorie',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Název kategorie',
 			'documents.admin.visibility' => 'Zveřejnění',
 			'documents.admin.published' => 'Zveřejnit hned',
@@ -8514,8 +8582,6 @@ extension on TranslationsCs {
 			'biblePlan.scopes.oldTestament' => 'Starý zákon',
 			'biblePlan.scopes.psalmsProverbs' => 'Žalmy a Přísloví',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kap.', few: '${n} kap.', other: '${n} kap.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Starý zákon',
 			'biblePlan.newTestament' => 'Nový zákon',
 			'biblePlan.order' => 'Pořadí',
@@ -9001,6 +9067,8 @@ extension on TranslationsCs {
 			'finances.wisdom.verses.1' => '„Cti Hospodina ze svého majetku a z prvotin veškeré své úrody…“',
 			'finances.wisdom.verses.2' => '„Každý ať dává podle toho, jak se ve svém srdci rozhodl, ne s nechutí nebo z donucení, neboť Bůh miluje toho, kdo dává s radostí.“',
 			'finances.wisdom.verses.3' => '„Vzácný poklad a olej je v příbytku moudrého, ale hloupý člověk to promrhá.“',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '„Mravenci jsou lid bez síly, a přece si v létě připravují potravu…“',
 			'finances.wisdom.verses.5' => '„Snadno nabyté jmění se ztenčí, kdo však shromažďuje postupně, ten je rozmnoží.“',
 			'finances.wisdom.verses.6' => '„Kdo z vás, když chce postavit věž, si nejprve nesedne a nespočítá náklady, má-li na dokončení?“',
@@ -9028,8 +9096,6 @@ extension on TranslationsCs {
 			'finances.categories.health' => 'Zdraví',
 			'finances.categories.education' => 'Vzdělání a děti',
 			'finances.categories.family' => 'Rodina a podpora',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Oblečení',
 			'finances.categories.leisure' => 'Výlety a volný čas',
 			'finances.categories.other' => 'Ostatní',
@@ -9515,6 +9581,8 @@ extension on TranslationsCs {
 			'games.sending' => 'Odesílání tvé lekce…',
 			'games.sendFailed' => 'Tvou lekci se nepodařilo odeslat. Nepřijdeš o ni: zkus to znovu, až se vrátí připojení.',
 			'games.sendRetry' => 'Zkusit znovu',
+			_ => null,
+		} ?? switch (path) {
 			'games.lessonDone' => 'Lekce hotová',
 			'games.lessonLocked' => 'Lekce zamčená',
 			'games.leaderboard' => 'Žebříček',
@@ -9542,8 +9610,6 @@ extension on TranslationsCs {
 			'games.levelStars' => ({required Object stars, required Object total}) => 'Hvězdy: ${stars} z ${total}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} v řadě!', few: '${n} v řadě!', other: '${n} v řadě!', ), 
 			'games.letters' => 'ABCD',
-			_ => null,
-		} ?? switch (path) {
 			'games.orderHint' => 'Klepej na položky ve správném pořadí. Klepnutím na místo ho vyprázdníš.',
 			'games.matchHint' => 'Klepni na položku vlevo a pak na tu, která k ní patří, vpravo.',
 			'games.offlineTitle' => 'Hrát offline',

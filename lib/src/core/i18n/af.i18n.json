@@ -2260,6 +2260,37 @@
         "review": "Hersien",
         "learn": "Leer uit jou kop"
       }
+    },
+    "find": {
+      "ideas": "Soekidees",
+      "tryWith": "Probeer",
+      "resultsFor": "Resultate vir “{word}”",
+      "related": "Verwante temas",
+      "images": "Versbeelde",
+      "imagesText": "Een woord, beelde om te deel",
+      "imagesHint": "Een woord: vrede, liefde…",
+      "imagesNone": "Geen beeld vir “{word}” nie. Probeer 'n ander woord.",
+      "shareImage": "Deel die beeld",
+      "readVerse": "Lees die vers",
+      "imageOf": "Beeld van {passage}",
+      "themes(map)": {
+        "peace": "vrede",
+        "love": "liefde",
+        "faith": "geloof",
+        "hope": "hoop",
+        "forgiveness": "vergifnis",
+        "fear": "vrees",
+        "joy": "vreugde",
+        "patience": "geduld",
+        "strength": "krag",
+        "healing": "genesing",
+        "prayer": "gebed",
+        "grace": "genade",
+        "wisdom": "wysheid",
+        "gratitude": "dankbaarheid",
+        "marriage": "huwelik",
+        "family": "familie"
+      }
     }
   },
   "profilePhoto": {

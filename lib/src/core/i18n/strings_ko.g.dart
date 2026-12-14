@@ -1274,6 +1274,7 @@ class _Translations$bible$ko extends Translations$bible$fr {
 	@override String get noteOpen => '메모 보기';
 	@override late final _Translations$bible$studyHome$ko studyHome = _Translations$bible$studyHome$ko._(_root);
 	@override late final _Translations$bible$v2$ko v2 = _Translations$bible$v2$ko._(_root);
+	@override late final _Translations$bible$find$ko find = _Translations$bible$find$ko._(_root);
 }
 
 // Path: profilePhoto
@@ -4139,6 +4140,44 @@ class _Translations$bible$v2$ko extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$ko compareSheet = _Translations$bible$v2$compareSheet$ko._(_root);
 	@override late final _Translations$bible$v2$tags$ko tags = _Translations$bible$v2$tags$ko._(_root);
 	@override late final _Translations$bible$v2$aroundPage$ko aroundPage = _Translations$bible$v2$aroundPage$ko._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$ko extends Translations$bible$find$fr {
+	_Translations$bible$find$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => '검색 아이디어';
+	@override String get tryWith => '이렇게 찾아봐';
+	@override String resultsFor({required Object word}) => '“${word}” 검색 결과';
+	@override String get related => '비슷한 주제';
+	@override String get images => '말씀 이미지';
+	@override String get imagesText => '한 단어로 찾는 나눔 이미지';
+	@override String get imagesHint => '한 단어: 평안, 사랑…';
+	@override String imagesNone({required Object word}) => '“${word}” 이미지가 없어. 다른 단어로 찾아봐.';
+	@override String get shareImage => '이미지 공유';
+	@override String get readVerse => '말씀 읽기';
+	@override String imageOf({required Object passage}) => '${passage} 이미지';
+	@override Map<String, String> get themes => {
+		'peace': '평안',
+		'love': '사랑',
+		'faith': '믿음',
+		'hope': '소망',
+		'forgiveness': '용서',
+		'fear': '두려움',
+		'joy': '기쁨',
+		'patience': '인내',
+		'strength': '능력',
+		'healing': '치유',
+		'prayer': '기도',
+		'grace': '은혜',
+		'wisdom': '지혜',
+		'gratitude': '감사',
+		'marriage': '결혼',
+		'family': '가족',
+	};
 }
 
 // Path: disciples.finances
@@ -7929,6 +7968,33 @@ extension on TranslationsKo {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '관련 구절 ${n}개 모두 보기', ), 
 			'bible.v2.aroundPage.review' => '복습',
 			'bible.v2.aroundPage.learn' => '외우기',
+			'bible.find.ideas' => '검색 아이디어',
+			'bible.find.tryWith' => '이렇게 찾아봐',
+			'bible.find.resultsFor' => ({required Object word}) => '“${word}” 검색 결과',
+			'bible.find.related' => '비슷한 주제',
+			'bible.find.images' => '말씀 이미지',
+			'bible.find.imagesText' => '한 단어로 찾는 나눔 이미지',
+			'bible.find.imagesHint' => '한 단어: 평안, 사랑…',
+			'bible.find.imagesNone' => ({required Object word}) => '“${word}” 이미지가 없어. 다른 단어로 찾아봐.',
+			'bible.find.shareImage' => '이미지 공유',
+			'bible.find.readVerse' => '말씀 읽기',
+			'bible.find.imageOf' => ({required Object passage}) => '${passage} 이미지',
+			'bible.find.themes.peace' => '평안',
+			'bible.find.themes.love' => '사랑',
+			'bible.find.themes.faith' => '믿음',
+			'bible.find.themes.hope' => '소망',
+			'bible.find.themes.forgiveness' => '용서',
+			'bible.find.themes.fear' => '두려움',
+			'bible.find.themes.joy' => '기쁨',
+			'bible.find.themes.patience' => '인내',
+			'bible.find.themes.strength' => '능력',
+			'bible.find.themes.healing' => '치유',
+			'bible.find.themes.prayer' => '기도',
+			'bible.find.themes.grace' => '은혜',
+			'bible.find.themes.wisdom' => '지혜',
+			'bible.find.themes.gratitude' => '감사',
+			'bible.find.themes.marriage' => '결혼',
+			'bible.find.themes.family' => '가족',
 			'profilePhoto.title' => '프로필 사진',
 			'profilePhoto.add' => '프로필 사진 추가',
 			'profilePhoto.change' => '프로필 사진 바꾸기',
@@ -8155,6 +8221,8 @@ extension on TranslationsKo {
 			'documents.admin.category' => '분류',
 			'documents.admin.noCategory' => '없음',
 			'documents.admin.newCategory' => '새 분류',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => '분류 이름',
 			'documents.admin.visibility' => '게시',
 			'documents.admin.published' => '지금 게시',
@@ -8182,8 +8250,6 @@ extension on TranslationsKo {
 			'biblePlan.scopes.oldTestament' => '구약',
 			'biblePlan.scopes.psalmsProverbs' => '시편과 잠언',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => '구약',
 			'biblePlan.newTestament' => '신약',
 			'biblePlan.order' => '순서',
@@ -8669,6 +8735,8 @@ extension on TranslationsKo {
 			'finances.wisdom.verses.1' => '“네 재물과 네 소산물의 처음 익은 열매로 여호와를 공경하라…”',
 			'finances.wisdom.verses.2' => '“각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라”',
 			'finances.wisdom.verses.3' => '“지혜 있는 자의 집에는 귀한 보배와 기름이 있으나 미련한 자는 이것을 다 삼켜 버리느니라”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“곧 힘이 없는 종류로되 먹을 것을 여름에 예비하는 개미와…”',
 			'finances.wisdom.verses.5' => '“망령되이 얻은 재물은 줄어가고 손으로 모은 것은 늘어가느니라”',
 			'finances.wisdom.verses.6' => '“너희 중에 누가 망대를 세우고자 할진대 자기의 가진 것이 준공하기까지에 족할는지 먼저 앉아 그 비용을 예산하지 아니하겠느냐”',
@@ -8696,8 +8764,6 @@ extension on TranslationsKo {
 			'finances.categories.health' => '건강',
 			'finances.categories.education' => '교육과 자녀',
 			'finances.categories.family' => '가족과 부양',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => '의류',
 			'finances.categories.leisure' => '외출과 여가',
 			'finances.categories.other' => '기타',
@@ -9183,6 +9249,8 @@ extension on TranslationsKo {
 			'games.goal' => ({required Object goal, required Object done}) => '${goal} 중 ${done}',
 			'games.goalLabel' => ({required Object goal, required Object done}) => '오늘의 목표: ${goal}점 중 ${done}점',
 			'games.pointsLabel' => ({required Object n}) => '${n}점',
+			_ => null,
+		} ?? switch (path) {
 			'games.streakLabel' => '게임 연속 기록',
 			'games.sending' => '레슨을 보내는 중…',
 			'games.sendFailed' => '레슨을 보내지 못했어요. 사라지지 않았으니 연결이 돌아오면 다시 시도해 주세요.',
@@ -9210,8 +9278,6 @@ extension on TranslationsKo {
 			'games.seeBoard' => '순위표 보기',
 			'games.rank' => ({required Object n}) => '${n}위',
 			'games.sendLater' => '나가도 괜찮아요. 연결이 돌아오면 자동으로 보내져요.',
-			_ => null,
-		} ?? switch (path) {
 			'games.readIn' => ({required Object place}) => '“${place}”에서 읽기',
 			'games.levelStars' => ({required Object total, required Object stars}) => '별: ${total}개 중 ${stars}개',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}연속!', ), 

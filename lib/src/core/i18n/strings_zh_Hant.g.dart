@@ -1275,6 +1275,7 @@ class _Translations$bible$zh_Hant extends Translations$bible$zh {
 	@override String get noteOpen => '顯示筆記';
 	@override late final _Translations$bible$studyHome$zh_Hant studyHome = _Translations$bible$studyHome$zh_Hant._(_root);
 	@override late final _Translations$bible$v2$zh_Hant v2 = _Translations$bible$v2$zh_Hant._(_root);
+	@override late final _Translations$bible$find$zh_Hant find = _Translations$bible$find$zh_Hant._(_root);
 }
 
 // Path: profilePhoto
@@ -4140,6 +4141,44 @@ class _Translations$bible$v2$zh_Hant extends Translations$bible$v2$zh {
 	@override late final _Translations$bible$v2$compareSheet$zh_Hant compareSheet = _Translations$bible$v2$compareSheet$zh_Hant._(_root);
 	@override late final _Translations$bible$v2$tags$zh_Hant tags = _Translations$bible$v2$tags$zh_Hant._(_root);
 	@override late final _Translations$bible$v2$aroundPage$zh_Hant aroundPage = _Translations$bible$v2$aroundPage$zh_Hant._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$zh_Hant extends Translations$bible$find$zh {
+	_Translations$bible$find$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => '搜尋靈感';
+	@override String get tryWith => '試試';
+	@override String resultsFor({required Object word}) => '「${word}」的結果';
+	@override String get related => '相近主題';
+	@override String get images => '經文圖片';
+	@override String get imagesText => '一個詞，可分享的圖片';
+	@override String get imagesHint => '一個詞：平安、愛…';
+	@override String imagesNone({required Object word}) => '沒有「${word}」的圖片，換個詞試試。';
+	@override String get shareImage => '分享圖片';
+	@override String get readVerse => '閱讀經文';
+	@override String imageOf({required Object passage}) => '${passage}的圖片';
+	@override Map<String, String> get themes => {
+		'peace': '平安',
+		'love': '愛',
+		'faith': '信心',
+		'hope': '盼望',
+		'forgiveness': '饒恕',
+		'fear': '懼怕',
+		'joy': '喜樂',
+		'patience': '忍耐',
+		'strength': '力量',
+		'healing': '醫治',
+		'prayer': '禱告',
+		'grace': '恩典',
+		'wisdom': '智慧',
+		'gratitude': '感恩',
+		'marriage': '婚姻',
+		'family': '家庭',
+	};
 }
 
 // Path: disciples.finances
@@ -7927,6 +7966,33 @@ extension on TranslationsZhHant {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '查看全部 ${n} 處串珠', ), 
 			'bible.v2.aroundPage.review' => '複習',
 			'bible.v2.aroundPage.learn' => '背下來',
+			'bible.find.ideas' => '搜尋靈感',
+			'bible.find.tryWith' => '試試',
+			'bible.find.resultsFor' => ({required Object word}) => '「${word}」的結果',
+			'bible.find.related' => '相近主題',
+			'bible.find.images' => '經文圖片',
+			'bible.find.imagesText' => '一個詞，可分享的圖片',
+			'bible.find.imagesHint' => '一個詞：平安、愛…',
+			'bible.find.imagesNone' => ({required Object word}) => '沒有「${word}」的圖片，換個詞試試。',
+			'bible.find.shareImage' => '分享圖片',
+			'bible.find.readVerse' => '閱讀經文',
+			'bible.find.imageOf' => ({required Object passage}) => '${passage}的圖片',
+			'bible.find.themes.peace' => '平安',
+			'bible.find.themes.love' => '愛',
+			'bible.find.themes.faith' => '信心',
+			'bible.find.themes.hope' => '盼望',
+			'bible.find.themes.forgiveness' => '饒恕',
+			'bible.find.themes.fear' => '懼怕',
+			'bible.find.themes.joy' => '喜樂',
+			'bible.find.themes.patience' => '忍耐',
+			'bible.find.themes.strength' => '力量',
+			'bible.find.themes.healing' => '醫治',
+			'bible.find.themes.prayer' => '禱告',
+			'bible.find.themes.grace' => '恩典',
+			'bible.find.themes.wisdom' => '智慧',
+			'bible.find.themes.gratitude' => '感恩',
+			'bible.find.themes.marriage' => '婚姻',
+			'bible.find.themes.family' => '家庭',
 			'profilePhoto.title' => '大頭照',
 			'profilePhoto.add' => '新增大頭照',
 			'profilePhoto.change' => '更換大頭照',
@@ -8153,6 +8219,8 @@ extension on TranslationsZhHant {
 			'documents.admin.category' => '類別',
 			'documents.admin.noCategory' => '無',
 			'documents.admin.newCategory' => '新類別',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => '類別名稱',
 			'documents.admin.visibility' => '發佈',
 			'documents.admin.published' => '立即發佈',
@@ -8180,8 +8248,6 @@ extension on TranslationsZhHant {
 			'biblePlan.scopes.oldTestament' => '舊約',
 			'biblePlan.scopes.psalmsProverbs' => '詩篇和箴言',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => '舊約',
 			'biblePlan.newTestament' => '新約',
 			'biblePlan.order' => '順序',
@@ -8667,6 +8733,8 @@ extension on TranslationsZhHant {
 			'finances.wisdom.verses.1' => '「你要以財物和一切初熟的土產尊榮耶和華……」',
 			'finances.wisdom.verses.2' => '「各人要隨本心所酌定的，不要作難，不要勉強，因為捐得樂意的人是神所喜愛的。」',
 			'finances.wisdom.verses.3' => '「智慧人家中積蓄寶物膏油；愚昧人隨得來隨吞下。」',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '「螞蟻是無力之類，卻在夏天預備糧食……」',
 			'finances.wisdom.verses.5' => '「不勞而得之財必然消耗；勤勞積蓄的，必見加增。」',
 			'finances.wisdom.verses.6' => '「你們哪一個要蓋一座樓，不先坐下算計花費，能蓋成不能呢？」',
@@ -8694,8 +8762,6 @@ extension on TranslationsZhHant {
 			'finances.categories.health' => '健康',
 			'finances.categories.education' => '教育與孩子',
 			'finances.categories.family' => '家庭與支援',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => '服飾',
 			'finances.categories.leisure' => '外出與休閒',
 			'finances.categories.other' => '其他',
@@ -9181,6 +9247,8 @@ extension on TranslationsZhHant {
 			'games.streakLabel' => '遊戲連續天數',
 			'games.sending' => '正在傳送你的課程…',
 			'games.sendFailed' => '無法傳送你的課程。它不會遺失：等網路恢復後再試一次。',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendRetry' => '再試一次',
 			'games.lessonDone' => '課程已完成',
 			'games.lessonLocked' => '課程未解鎖',
@@ -9208,8 +9276,6 @@ extension on TranslationsZhHant {
 			'games.readIn' => ({required Object place}) => '在「${place}」閱讀',
 			'games.levelStars' => ({required Object total, required Object stars}) => '星星：${total} 顆中有 ${stars} 顆',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '連續答對 ${n} 題！', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.letters' => 'ABCD',
 			'games.orderHint' => '依正確的順序點選項目。點一個位置可以清空它。',
 			'games.matchHint' => '先點左邊的一個項目，再點右邊與它配對的項目。',

@@ -1305,6 +1305,7 @@ class _Translations$bible$tr extends Translations$bible$fr {
 	@override String get noteOpen => 'Notu göster';
 	@override late final _Translations$bible$studyHome$tr studyHome = _Translations$bible$studyHome$tr._(_root);
 	@override late final _Translations$bible$v2$tr v2 = _Translations$bible$v2$tr._(_root);
+	@override late final _Translations$bible$find$tr find = _Translations$bible$find$tr._(_root);
 }
 
 // Path: profilePhoto
@@ -4279,6 +4280,44 @@ class _Translations$bible$v2$tr extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$tr compareSheet = _Translations$bible$v2$compareSheet$tr._(_root);
 	@override late final _Translations$bible$v2$tags$tr tags = _Translations$bible$v2$tags$tr._(_root);
 	@override late final _Translations$bible$v2$aroundPage$tr aroundPage = _Translations$bible$v2$aroundPage$tr._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$tr extends Translations$bible$find$fr {
+	_Translations$bible$find$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Arama fikirleri';
+	@override String get tryWith => 'Şunu dene';
+	@override String resultsFor({required Object word}) => '“${word}” için sonuçlar';
+	@override String get related => 'Yakın konular';
+	@override String get images => 'Ayet görselleri';
+	@override String get imagesText => 'Bir kelime, paylaşılacak görseller';
+	@override String get imagesHint => 'Bir kelime: esenlik, sevgi…';
+	@override String imagesNone({required Object word}) => '“${word}” için görsel yok. Başka bir kelime dene.';
+	@override String get shareImage => 'Görseli paylaş';
+	@override String get readVerse => 'Ayeti oku';
+	@override String imageOf({required Object passage}) => 'Görsel: ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'esenlik',
+		'love': 'sevgi',
+		'faith': 'iman',
+		'hope': 'umut',
+		'forgiveness': 'bağışlama',
+		'fear': 'korku',
+		'joy': 'sevinç',
+		'patience': 'sabır',
+		'strength': 'güç',
+		'healing': 'şifa',
+		'prayer': 'dua',
+		'grace': 'lütuf',
+		'wisdom': 'bilgelik',
+		'gratitude': 'şükran',
+		'marriage': 'evlilik',
+		'family': 'aile',
+	};
 }
 
 // Path: disciples.finances
@@ -8094,6 +8133,33 @@ extension on TranslationsTr {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} referansı gör', other: '${n} referansın tümünü gör', ), 
 			'bible.v2.aroundPage.review' => 'Tekrar et',
 			'bible.v2.aroundPage.learn' => 'Ezberle',
+			'bible.find.ideas' => 'Arama fikirleri',
+			'bible.find.tryWith' => 'Şunu dene',
+			'bible.find.resultsFor' => ({required Object word}) => '“${word}” için sonuçlar',
+			'bible.find.related' => 'Yakın konular',
+			'bible.find.images' => 'Ayet görselleri',
+			'bible.find.imagesText' => 'Bir kelime, paylaşılacak görseller',
+			'bible.find.imagesHint' => 'Bir kelime: esenlik, sevgi…',
+			'bible.find.imagesNone' => ({required Object word}) => '“${word}” için görsel yok. Başka bir kelime dene.',
+			'bible.find.shareImage' => 'Görseli paylaş',
+			'bible.find.readVerse' => 'Ayeti oku',
+			'bible.find.imageOf' => ({required Object passage}) => 'Görsel: ${passage}',
+			'bible.find.themes.peace' => 'esenlik',
+			'bible.find.themes.love' => 'sevgi',
+			'bible.find.themes.faith' => 'iman',
+			'bible.find.themes.hope' => 'umut',
+			'bible.find.themes.forgiveness' => 'bağışlama',
+			'bible.find.themes.fear' => 'korku',
+			'bible.find.themes.joy' => 'sevinç',
+			'bible.find.themes.patience' => 'sabır',
+			'bible.find.themes.strength' => 'güç',
+			'bible.find.themes.healing' => 'şifa',
+			'bible.find.themes.prayer' => 'dua',
+			'bible.find.themes.grace' => 'lütuf',
+			'bible.find.themes.wisdom' => 'bilgelik',
+			'bible.find.themes.gratitude' => 'şükran',
+			'bible.find.themes.marriage' => 'evlilik',
+			'bible.find.themes.family' => 'aile',
 			'profilePhoto.title' => 'Profil fotoğrafı',
 			'profilePhoto.add' => 'Profil fotoğrafı ekle',
 			'profilePhoto.change' => 'Profil fotoğrafını değiştir',
@@ -8320,6 +8386,8 @@ extension on TranslationsTr {
 			'documents.admin.category' => 'Kategori',
 			'documents.admin.noCategory' => 'Yok',
 			'documents.admin.newCategory' => 'Yeni kategori',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Kategori adı',
 			'documents.admin.visibility' => 'Yayın',
 			'documents.admin.published' => 'Şimdi yayımla',
@@ -8347,8 +8415,6 @@ extension on TranslationsTr {
 			'biblePlan.scopes.oldTestament' => 'Eski Antlaşma',
 			'biblePlan.scopes.psalmsProverbs' => 'Mezmurlar ve Özdeyişler',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} böl.', other: '${n} böl.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Eski Antlaşma',
 			'biblePlan.newTestament' => 'Yeni Antlaşma',
 			'biblePlan.order' => 'Sıra',
@@ -8834,6 +8900,8 @@ extension on TranslationsTr {
 			'finances.wisdom.verses.1' => '“Servetinle ve bütün ürününün turfandasıyla RAB\'bi onurlandır…”',
 			'finances.wisdom.verses.2' => '“Herkes yüreğinde niyet ettiği gibi versin; isteksizce ya da zorunlulukla değil. Çünkü Tanrı sevinçle vereni sever.”',
 			'finances.wisdom.verses.3' => '“Bilgenin evinde değerli hazine ve yağ bulunur, akılsız kişi ise varını yoğunu tüketir.”',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '“Karıncalar güçsüz yaratıklardır, ama yiyeceklerini yazın toplarlar…”',
 			'finances.wisdom.verses.5' => '“Kolay yoldan kazanılan para tükenir, azar azar biriktirense çoğalır.”',
 			'finances.wisdom.verses.6' => '“Aranızda kim bir kule yapmak ister de, bitirmeye yetecek parası olup olmadığını anlamak için önce oturup hesap etmez?”',
@@ -8861,8 +8929,6 @@ extension on TranslationsTr {
 			'finances.categories.health' => 'Sağlık',
 			'finances.categories.education' => 'Eğitim ve çocuklar',
 			'finances.categories.family' => 'Aile ve destek',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Giyim',
 			'finances.categories.leisure' => 'Gezme ve eğlence',
 			'finances.categories.other' => 'Diğer',
@@ -9348,6 +9414,8 @@ extension on TranslationsTr {
 			'games.streakLabel' => 'Oyun serisi',
 			'games.sending' => 'Dersin gönderiliyor…',
 			'games.sendFailed' => 'Dersin gönderilemedi. Kaybolmadı: bağlantı gelince tekrar dene.',
+			_ => null,
+		} ?? switch (path) {
 			'games.sendRetry' => 'Tekrar dene',
 			'games.lessonDone' => 'Ders tamam',
 			'games.lessonLocked' => 'Ders kilitli',
@@ -9375,8 +9443,6 @@ extension on TranslationsTr {
 			'games.readIn' => ({required Object place}) => '“${place}” bölümünde oku',
 			'games.levelStars' => ({required Object total, required Object stars}) => 'Yıldız: ${total} içinden ${stars}',
 			'games.combo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Üst üste ${n}!', other: 'Üst üste ${n}!', ), 
-			_ => null,
-		} ?? switch (path) {
 			'games.letters' => 'ABCD',
 			'games.orderHint' => 'Öğelere doğru sırayla dokun. Bir yeri boşaltmak için ona dokun.',
 			'games.matchHint' => 'Soldaki bir öğeye, sonra sağdaki eşine dokun.',

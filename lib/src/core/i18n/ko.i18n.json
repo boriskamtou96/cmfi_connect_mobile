@@ -2198,6 +2198,37 @@
         "review": "복습",
         "learn": "외우기"
       }
+    },
+    "find": {
+      "ideas": "검색 아이디어",
+      "tryWith": "이렇게 찾아봐",
+      "resultsFor": "“{word}” 검색 결과",
+      "related": "비슷한 주제",
+      "images": "말씀 이미지",
+      "imagesText": "한 단어로 찾는 나눔 이미지",
+      "imagesHint": "한 단어: 평안, 사랑…",
+      "imagesNone": "“{word}” 이미지가 없어. 다른 단어로 찾아봐.",
+      "shareImage": "이미지 공유",
+      "readVerse": "말씀 읽기",
+      "imageOf": "{passage} 이미지",
+      "themes(map)": {
+        "peace": "평안",
+        "love": "사랑",
+        "faith": "믿음",
+        "hope": "소망",
+        "forgiveness": "용서",
+        "fear": "두려움",
+        "joy": "기쁨",
+        "patience": "인내",
+        "strength": "능력",
+        "healing": "치유",
+        "prayer": "기도",
+        "grace": "은혜",
+        "wisdom": "지혜",
+        "gratitude": "감사",
+        "marriage": "결혼",
+        "family": "가족"
+      }
     }
   },
   "profilePhoto": {

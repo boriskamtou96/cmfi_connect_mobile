@@ -8,6 +8,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception_message.dart';
 import '../../../core/services/current_day.dart';
+import '../../../core/services/verse_images.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_motion.dart';
@@ -26,6 +27,7 @@ import '../application/bible_plan.dart';
 import '../application/bible_position.dart';
 import '../application/bible_tags.dart';
 import '../application/memory_verses.dart';
+import '../application/theme_images.dart';
 import '../domain/bible.dart';
 import '../domain/bible_version.dart';
 import '../domain/reading_plan.dart';
@@ -687,6 +689,16 @@ class _Explore extends ConsumerWidget {
         text: t.dictionaryText,
         onTap: () => unawaited(context.router.push(BibleDictionaryRoute())),
       ),
+      if (galleryLanguage(ref.watch(verseImagesProvider), version)
+          case final language?)
+        (
+          icon: AppIcons.image,
+          title: context.t.bible.find.images,
+          text: context.t.bible.find.imagesText,
+          onTap: () => unawaited(
+            context.router.push(VerseImagesRoute(language: language)),
+          ),
+        ),
       (
         icon: AppIcons.meditation,
         title: t.meditation,

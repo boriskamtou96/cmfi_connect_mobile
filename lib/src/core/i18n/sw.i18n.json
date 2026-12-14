@@ -2260,6 +2260,37 @@
         "review": "Rudia",
         "learn": "Kariri kwa moyo"
       }
+    },
+    "find": {
+      "ideas": "Mawazo ya kutafuta",
+      "tryWith": "Jaribu",
+      "resultsFor": "Matokeo ya “{word}”",
+      "related": "Mada zinazokaribiana",
+      "images": "Picha za mistari",
+      "imagesText": "Neno moja, picha za kushiriki",
+      "imagesHint": "Neno moja: amani, upendo…",
+      "imagesNone": "Hakuna picha ya “{word}”. Jaribu neno lingine.",
+      "shareImage": "Shiriki picha",
+      "readVerse": "Soma mstari",
+      "imageOf": "Picha ya {passage}",
+      "themes(map)": {
+        "peace": "amani",
+        "love": "upendo",
+        "faith": "imani",
+        "hope": "tumaini",
+        "forgiveness": "msamaha",
+        "fear": "hofu",
+        "joy": "furaha",
+        "patience": "uvumilivu",
+        "strength": "nguvu",
+        "healing": "uponyaji",
+        "prayer": "maombi",
+        "grace": "neema",
+        "wisdom": "hekima",
+        "gratitude": "shukrani",
+        "marriage": "ndoa",
+        "family": "familia"
+      }
     }
   },
   "profilePhoto": {

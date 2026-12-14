@@ -1305,6 +1305,7 @@ class _Translations$bible$nb extends Translations$bible$fr {
 	@override String get noteOpen => 'Vis notatet';
 	@override late final _Translations$bible$studyHome$nb studyHome = _Translations$bible$studyHome$nb._(_root);
 	@override late final _Translations$bible$v2$nb v2 = _Translations$bible$v2$nb._(_root);
+	@override late final _Translations$bible$find$nb find = _Translations$bible$find$nb._(_root);
 }
 
 // Path: profilePhoto
@@ -4279,6 +4280,44 @@ class _Translations$bible$v2$nb extends Translations$bible$v2$fr {
 	@override late final _Translations$bible$v2$compareSheet$nb compareSheet = _Translations$bible$v2$compareSheet$nb._(_root);
 	@override late final _Translations$bible$v2$tags$nb tags = _Translations$bible$v2$tags$nb._(_root);
 	@override late final _Translations$bible$v2$aroundPage$nb aroundPage = _Translations$bible$v2$aroundPage$nb._(_root);
+}
+
+// Path: bible.find
+class _Translations$bible$find$nb extends Translations$bible$find$fr {
+	_Translations$bible$find$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get ideas => 'Søkeideer';
+	@override String get tryWith => 'Prøv';
+	@override String resultsFor({required Object word}) => 'Resultater for «${word}»';
+	@override String get related => 'Beslektede temaer';
+	@override String get images => 'Versbilder';
+	@override String get imagesText => 'Ett ord, bilder å dele';
+	@override String get imagesHint => 'Ett ord: fred, kjærlighet…';
+	@override String imagesNone({required Object word}) => 'Ingen bilde for «${word}». Prøv et annet ord.';
+	@override String get shareImage => 'Del bildet';
+	@override String get readVerse => 'Les verset';
+	@override String imageOf({required Object passage}) => 'Bilde av ${passage}';
+	@override Map<String, String> get themes => {
+		'peace': 'fred',
+		'love': 'kjærlighet',
+		'faith': 'tro',
+		'hope': 'håp',
+		'forgiveness': 'tilgivelse',
+		'fear': 'frykt',
+		'joy': 'glede',
+		'patience': 'tålmodighet',
+		'strength': 'styrke',
+		'healing': 'helbredelse',
+		'prayer': 'bønn',
+		'grace': 'nåde',
+		'wisdom': 'visdom',
+		'gratitude': 'takknemlighet',
+		'marriage': 'ekteskap',
+		'family': 'familie',
+	};
 }
 
 // Path: disciples.finances
@@ -8090,6 +8129,33 @@ extension on TranslationsNb {
 			'bible.v2.aroundPage.seeAll' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'Se ${n} henvisning', other: 'Se alle ${n} henvisninger', ), 
 			'bible.v2.aroundPage.review' => 'Repeter',
 			'bible.v2.aroundPage.learn' => 'Lær utenat',
+			'bible.find.ideas' => 'Søkeideer',
+			'bible.find.tryWith' => 'Prøv',
+			'bible.find.resultsFor' => ({required Object word}) => 'Resultater for «${word}»',
+			'bible.find.related' => 'Beslektede temaer',
+			'bible.find.images' => 'Versbilder',
+			'bible.find.imagesText' => 'Ett ord, bilder å dele',
+			'bible.find.imagesHint' => 'Ett ord: fred, kjærlighet…',
+			'bible.find.imagesNone' => ({required Object word}) => 'Ingen bilde for «${word}». Prøv et annet ord.',
+			'bible.find.shareImage' => 'Del bildet',
+			'bible.find.readVerse' => 'Les verset',
+			'bible.find.imageOf' => ({required Object passage}) => 'Bilde av ${passage}',
+			'bible.find.themes.peace' => 'fred',
+			'bible.find.themes.love' => 'kjærlighet',
+			'bible.find.themes.faith' => 'tro',
+			'bible.find.themes.hope' => 'håp',
+			'bible.find.themes.forgiveness' => 'tilgivelse',
+			'bible.find.themes.fear' => 'frykt',
+			'bible.find.themes.joy' => 'glede',
+			'bible.find.themes.patience' => 'tålmodighet',
+			'bible.find.themes.strength' => 'styrke',
+			'bible.find.themes.healing' => 'helbredelse',
+			'bible.find.themes.prayer' => 'bønn',
+			'bible.find.themes.grace' => 'nåde',
+			'bible.find.themes.wisdom' => 'visdom',
+			'bible.find.themes.gratitude' => 'takknemlighet',
+			'bible.find.themes.marriage' => 'ekteskap',
+			'bible.find.themes.family' => 'familie',
 			'profilePhoto.title' => 'Profilbilde',
 			'profilePhoto.add' => 'Legg til et profilbilde',
 			'profilePhoto.change' => 'Bytt profilbilde',
@@ -8316,6 +8382,8 @@ extension on TranslationsNb {
 			'documents.admin.category' => 'Kategori',
 			'documents.admin.noCategory' => 'Ingen',
 			'documents.admin.newCategory' => 'Ny kategori',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Navn på kategorien',
 			'documents.admin.visibility' => 'Publisering',
 			'documents.admin.published' => 'Publiser nå',
@@ -8343,8 +8411,6 @@ extension on TranslationsNb {
 			'biblePlan.scopes.oldTestament' => 'Det gamle testamente',
 			'biblePlan.scopes.psalmsProverbs' => 'Salmene og Ordspråkene',
 			'biblePlan.chaptersShort' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} kap.', other: '${n} kap.', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.oldTestament' => 'Det gamle testamente',
 			'biblePlan.newTestament' => 'Det nye testamente',
 			'biblePlan.order' => 'Rekkefølge',
@@ -8830,6 +8896,8 @@ extension on TranslationsNb {
 			'finances.wisdom.verses.1' => '«Ær Herren med ditt gods og med førstegrøden av all din avling …»',
 			'finances.wisdom.verses.2' => '«Enhver gi så som han har foresatt sig i sitt hjerte, ikke med ulyst eller av tvang; for Gud elsker en glad giver.»',
 			'finances.wisdom.verses.3' => '«Kostelige skatter og olje er i den vises bolig, men en dåre av et menneske sluker dem op.»',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.verses.4' => '«Maurene, et folk uten styrke, og som dog lager sin føde i stand om sommeren …»',
 			'finances.wisdom.verses.5' => '«Rikdom som er vunnet på lettvint vis, minker, men den som samler litt efter litt, øker sitt gods.»',
 			'finances.wisdom.verses.6' => '«For hvem av eder som vil bygge et tårn, setter sig ikke først ned og beregner omkostningen, om han har nok til å fullføre det?»',
@@ -8857,8 +8925,6 @@ extension on TranslationsNb {
 			'finances.categories.health' => 'Helse',
 			'finances.categories.education' => 'Utdanning og barn',
 			'finances.categories.family' => 'Familie og støtte',
-			_ => null,
-		} ?? switch (path) {
 			'finances.categories.clothing' => 'Klær',
 			'finances.categories.leisure' => 'Utflukter og fritid',
 			'finances.categories.other' => 'Annet',
@@ -9344,6 +9410,8 @@ extension on TranslationsNb {
 			'games.lessonDone' => 'Leksjon gjennomført',
 			'games.lessonLocked' => 'Leksjon låst',
 			'games.leaderboard' => 'Toppliste',
+			_ => null,
+		} ?? switch (path) {
 			'games.week' => 'Denne uken',
 			'games.ever' => 'Gjennom tidene',
 			'games.scopeAll' => 'Alle',
@@ -9371,8 +9439,6 @@ extension on TranslationsNb {
 			'games.orderHint' => 'Trykk på elementene i riktig rekkefølge. Trykk på en plass for å tømme den.',
 			'games.matchHint' => 'Trykk på et element til venstre, deretter på det som hører sammen med det til høyre.',
 			'games.offlineTitle' => 'Spill uten nett',
-			_ => null,
-		} ?? switch (path) {
 			'games.offlineText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'Last ned leksjonen i dette kurset', other: 'Last ned de ${n} leksjonene i dette kurset', ), 
 			'games.offlineKept' => 'Kurset ligger på telefonen din',
 			'games.offlineLoading' => 'Laster ned …',

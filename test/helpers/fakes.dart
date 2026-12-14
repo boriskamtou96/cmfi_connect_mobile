@@ -1865,6 +1865,40 @@ class FakeMediaImages implements MediaImages {
 class FakeVerseImages implements VerseImages {
   final asked = <String>[];
 
+  /// The pictures found by word, a page at a time; the searches asked
+  /// (« fr:paix », « fr:paix@2 » for the page after).
+  List<VerseImagePage> found = const [];
+  final searched = <String>[];
+
+  /// Whether pictures are searched by word at all.
+  var searchesAll = false;
+
+  /// The pictures no longer there.
+  final gone = <String>{};
+
+  @override
+  bool searches(String language) => searchesAll || found.isNotEmpty;
+
+  @override
+  Future<VerseImagePage> search(
+    String query,
+    String language, {
+    String? page,
+  }) async {
+    searched.add('$language:$query${page == null ? '' : '@$page'}');
+    return found.elementAtOrNull(page == null ? 0 : int.parse(page) - 1) ??
+        (images: const <FoundImage>[], next: null);
+  }
+
+  @override
+  Future<VerseImage?> byId(String id) async => gone.contains(id)
+      ? null
+      : VerseImage(
+          id: id,
+          url: 'https://cdn.youversion.com/images/base/$id',
+          attribution: '© YouVersion',
+        );
+
   @override
   Future<List<VerseImage>> of(
     String passage,

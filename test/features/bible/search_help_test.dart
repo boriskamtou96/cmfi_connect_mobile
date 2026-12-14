@@ -20,11 +20,11 @@ void main() {
     test('popular searches: only passages and our themes, then ours', () {
       expect(
         sortedIdeas(
-          ['Guerison', 'une chose dure', 'Jean 3', 'guérison'],
+          ['Guerison', 'une chose dure', 'jean 3', 'JEAN 3', 'guérison'],
           themes,
           sampleBibleBooks,
         ),
-        // our own spelling, once each
+        // spelled as we do, once each
         ['guérison', 'Jean 3', 'paix', 'joie'],
       );
     });
@@ -78,7 +78,7 @@ void main() {
     }
 
     testWidgets('ideas before typing; a tap searches one', (tester) async {
-      final platform = FakeYouVersionSearch()..popular = ['Jean 3', 'un drame'];
+      final platform = FakeYouVersionSearch()..popular = ['jean 3', 'un drame'];
       await openSearch(tester, platform);
 
       expect(find.text('IDÉES DE RECHERCHE'), findsOneWidget);

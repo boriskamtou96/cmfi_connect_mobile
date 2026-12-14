@@ -20,8 +20,9 @@ List<String> sortedIdeas(
     final key = normalizeBibleText(search);
     if (ours[key] case final theme?) {
       ideas[key] = theme;
-    } else if (parseBibleReference(search, books) != null) {
-      ideas[key] = search.trim();
+    } else if (parseBibleReference(search, books) case final place?) {
+      // « Éphésiens 4 », not « ephesiens 4 » as it was typed
+      ideas[place.key] = bibleLabel(place.chapterRef, books, [?place.verse]);
     }
   }
   return {...ideas, ...ours}.values.take(max).toList();

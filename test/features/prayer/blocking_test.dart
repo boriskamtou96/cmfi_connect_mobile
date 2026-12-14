@@ -178,7 +178,12 @@ void main() {
     final app = await pumpApp(tester, token: 't', prayerApi: api);
     await openSettings(tester);
     await tester.pumpAndSettle();
-    await scrollToEnd(tester);
+    await tester.scrollUntilVisible(
+      find.text('Membres bloqués'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Membres bloqués'));
     await tester.pumpAndSettle();
 

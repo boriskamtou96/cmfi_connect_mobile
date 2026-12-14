@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'tresorsonore.dart';
+part of 'bible_recordings.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -8,57 +8,55 @@ part of 'tresorsonore.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The manifest of the Trésorsonore recordings, read from the app bundle.
-/// `rootBundle.load` + `utf8.decode`: `loadString` goes through an isolate
-/// above 50 KB.
+/// The manifests of every [BibleRecording] (Trésorsonore, the BSB), read
+/// from the app bundle as one. `rootBundle.load` + `utf8.decode`:
+/// `loadString` goes through an isolate above 50 KB.
 
-@ProviderFor(tresorsonore)
-final tresorsonoreProvider = TresorsonoreProvider._();
+@ProviderFor(bibleRecordings)
+final bibleRecordingsProvider = BibleRecordingsProvider._();
 
-/// The manifest of the Trésorsonore recordings, read from the app bundle.
-/// `rootBundle.load` + `utf8.decode`: `loadString` goes through an isolate
-/// above 50 KB.
+/// The manifests of every [BibleRecording] (Trésorsonore, the BSB), read
+/// from the app bundle as one. `rootBundle.load` + `utf8.decode`:
+/// `loadString` goes through an isolate above 50 KB.
 
-final class TresorsonoreProvider
+final class BibleRecordingsProvider
     extends
         $FunctionalProvider<
-          AsyncValue<TresorsonoreManifest>,
-          TresorsonoreManifest,
-          FutureOr<TresorsonoreManifest>
+          AsyncValue<BibleRecordings>,
+          BibleRecordings,
+          FutureOr<BibleRecordings>
         >
-    with
-        $FutureModifier<TresorsonoreManifest>,
-        $FutureProvider<TresorsonoreManifest> {
-  /// The manifest of the Trésorsonore recordings, read from the app bundle.
-  /// `rootBundle.load` + `utf8.decode`: `loadString` goes through an isolate
-  /// above 50 KB.
-  TresorsonoreProvider._()
+    with $FutureModifier<BibleRecordings>, $FutureProvider<BibleRecordings> {
+  /// The manifests of every [BibleRecording] (Trésorsonore, the BSB), read
+  /// from the app bundle as one. `rootBundle.load` + `utf8.decode`:
+  /// `loadString` goes through an isolate above 50 KB.
+  BibleRecordingsProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'tresorsonoreProvider',
+        name: r'bibleRecordingsProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$tresorsonoreHash();
+  String debugGetCreateSourceHash() => _$bibleRecordingsHash();
 
   @$internal
   @override
-  $FutureProviderElement<TresorsonoreManifest> $createElement(
+  $FutureProviderElement<BibleRecordings> $createElement(
     $ProviderPointer pointer,
   ) => $FutureProviderElement(pointer);
 
   @override
-  FutureOr<TresorsonoreManifest> create(Ref ref) {
-    return tresorsonore(ref);
+  FutureOr<BibleRecordings> create(Ref ref) {
+    return bibleRecordings(ref);
   }
 }
 
-String _$tresorsonoreHash() => r'8ca0dcc3e417a5ca7f28864291153f9e0e28de1c';
+String _$bibleRecordingsHash() => r'32fdd54c43bddad452efd0c915132e1e3b52ad4d';
 
 /// Whether the main recording carries music already (tests override it).
 

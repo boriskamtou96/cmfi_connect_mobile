@@ -7,9 +7,11 @@ import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_library.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_reading.dart';
-import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_recordings.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_settings.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
+import 'package:cmfi_connect/src/features/bible/domain/bible_version.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_audio_files.dart';
 import 'package:cmfi_connect/src/features/teachings/domain/teaching.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -120,13 +122,13 @@ class _KeptFile implements File {
 }
 
 void main() {
-  late TresorsonoreManifest manifest;
+  late BibleRecordings manifest;
 
   setUpAll(() {
     final json = jsonDecode(
       File('assets/bible/tresorsonore.json').readAsStringSync(),
     );
-    manifest = TresorsonoreManifest.parse(json as Map<String, dynamic>);
+    manifest = BibleRecordings.parse(json as Map<String, dynamic>);
   });
 
   late _Player player;
@@ -144,7 +146,7 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(preferences),
         audioPlaybackProvider.overrideWithValue(player),
         bibleAudioFilesProvider.overrideWithValue(files),
-        tresorsonoreProvider.overrideWith((ref) async => manifest),
+        bibleRecordingsProvider.overrideWith((ref) async => manifest),
         bibleBooksProvider('fra_lsg').overrideWith((ref) async => _books),
         bibleReadingProvider.overrideWith(_Reading.new),
       ],
@@ -428,6 +430,61 @@ void main() {
     await settle(tester);
     expect(player.opened, hasLength(4));
     expect(state()!.variant, AudioVariant.main);
+  });
+
+  testWidgets('an English version plays the BSB read by Barry Hays, '
+      'chapter after chapter', (tester) async {
+    final bsb = BibleRecordings.parse(
+      jsonDecode(File('assets/bible/audio_bsb.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
+    // the voice only chosen in French stays for French
+    await preferences.setString(BibleAudio.variantKey, 'voice');
+    final english = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        audioPlaybackProvider.overrideWithValue(player),
+        bibleAudioFilesProvider.overrideWithValue(files),
+        bibleRecordingsProvider.overrideWith(
+          (ref) async => BibleRecordings.merge([manifest, bsb]),
+        ),
+        bibleBooksProvider('BSB').overrideWith(
+          (ref) async => const [
+            BibleBook(id: 'JHN', name: 'John', order: 43, chapters: 21),
+          ],
+        ),
+        bibleReadingProvider.overrideWith(_Reading.new),
+        bibleVersionProvider.overrideWithValue(
+          bibleVersions.firstWhere((version) => version.id == 'ENGWEBP'),
+        ),
+      ],
+    );
+    addTearDown(english.dispose);
+    final listening = english.read(bibleAudioProvider.notifier);
+
+    await listening.play(const BibleRef('JHN', 3));
+    await settle(tester);
+    final one = player.opened.single;
+    expect(one.source.toString(), endsWith('/bible/audio/bsb/JHN/003.mp3'));
+    expect(one.item.id, 'bible:bsb:JHN.3');
+    expect(one.item.title, 'John 3');
+    expect(one.item.album, 'Berean Standard Bible');
+    expect(one.item.artist, contains('Barry Hays'));
+    expect(english.read(bibleAudioProvider)!.variant, AudioVariant.bsb);
+
+    // no voice only in English
+    await listening.setVariant(AudioVariant.voice);
+    await settle(tester);
+    expect(player.opened, hasLength(1));
+
+    // the next chapter stays in English
+    player.emit(player.snapshot.copyWith(playing: false, completed: true));
+    await settle(tester);
+    expect(player.opened.last.item.id, 'bible:bsb:JHN.4');
+    expect(files.downloads.map((audio) => audio.variant), [
+      AudioVariant.bsb,
+      AudioVariant.bsb,
+    ]);
   });
 
   testWidgets('nextSpeed goes round and is kept', (tester) async {

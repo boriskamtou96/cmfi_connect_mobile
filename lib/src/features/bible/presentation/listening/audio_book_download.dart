@@ -8,7 +8,7 @@ import '../../../../core/services/app_log.dart';
 import '../../../../core/widgets/adaptive_dialogs.dart';
 import '../../../../core/widgets/app_toast.dart';
 import '../../application/bible_audio_downloads.dart';
-import '../../application/tresorsonore.dart';
+import '../../application/bible_recordings.dart';
 import '../../domain/bible_audio.dart';
 
 /// « 7,5 Mo », « 181 Mo »: one decimal under 10 Mo, in the app language.
@@ -41,7 +41,7 @@ Future<void> downloadAudioBook(
   final t = context.t;
   final toast = ref.read(toasterProvider).of(context);
   if (ask) {
-    final manifest = await ref.read(tresorsonoreProvider.future);
+    final manifest = await ref.read(bibleRecordingsProvider.future);
     if (!context.mounted) {
       return;
     }

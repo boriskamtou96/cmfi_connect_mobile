@@ -29,7 +29,7 @@ import '../application/bible_audio_downloads.dart';
 import '../application/bible_library.dart';
 import '../application/bible_listening.dart';
 import '../application/bible_position.dart';
-import '../application/tresorsonore.dart';
+import '../application/bible_recordings.dart';
 import '../domain/bible.dart';
 import '../domain/bible_audio.dart';
 import 'listening/ambient_sheet.dart';
@@ -136,8 +136,10 @@ class BibleListenScreen extends HookConsumerWidget {
 
     final chapter = audio.chapter;
     final family = familyOf(chapter.book);
+    final recording = audio.variant.recording;
     final books =
-        ref.watch(bibleBooksProvider('fra_lsg')).value ?? const <BibleBook>[];
+        ref.watch(bibleBooksProvider(recording.version)).value ??
+        const <BibleBook>[];
     final title = t.bible.listen.cover(
       book: books.nameOf(chapter.book),
       chapter: chapter.chapter,
@@ -234,7 +236,10 @@ class BibleListenScreen extends HookConsumerWidget {
                               withAppInvite(
                                 t,
                                 BibleLink(chapter.key).under(
-                                  t.bible.listen.shared(reference: title),
+                                  t.bible.listen.shared(
+                                    reference: title,
+                                    voice: recording.voice,
+                                  ),
                                 ),
                               ),
                               subject: title,
@@ -432,17 +437,22 @@ class _Title extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t.bible.listen;
     final chapter = audio.chapter;
+    final recording = audio.variant.recording;
+    // only Trésorsonore has a voice-only recording
     final hasVoice =
-        ref
-            .watch(tresorsonoreProvider)
-            .value
-            ?.hasVoiceOnly(chapter.book, chapter.chapter) ??
-        false;
+        recording == BibleRecording.lsg1910 &&
+        (ref
+                .watch(bibleRecordingsProvider)
+                .value
+                ?.hasVoiceOnly(chapter.book, chapter.chapter) ??
+            false);
     final text = Theme.of(context).textTheme;
     final muted = Colors.white.withValues(alpha: 0.78);
 
     Future<void> chooseChapter() async {
-      final books = await ref.read(bibleBooksProvider('fra_lsg').future);
+      final books = await ref.read(
+        bibleBooksProvider(recording.version).future,
+      );
       if (!context.mounted) {
         return;
       }
@@ -463,10 +473,11 @@ class _Title extends ConsumerWidget {
       }
     }
 
-    final source = Text(
-      audio.variant == AudioVariant.voice ? t.sourceVoice : t.source,
-      style: text.bodyMedium?.copyWith(color: muted),
-    );
+    final source = Text(switch (audio.variant) {
+      AudioVariant.main => t.source,
+      AudioVariant.voice => t.sourceVoice,
+      AudioVariant.bsb => recording.source,
+    }, style: text.bodyMedium?.copyWith(color: muted));
 
     return Row(
       children: [
@@ -604,10 +615,16 @@ class _Controls extends ConsumerWidget {
             SourceChip(
               compact: true,
               icon: AppIcons.narrator,
-              label: t.voiceChip,
+              label: audio.variant.recording.voice,
               color: white,
-              onTap: () =>
-                  ref.read(toasterProvider).of(context).info(t.voiceInfo),
+              onTap: () => ref
+                  .read(toasterProvider)
+                  .of(context)
+                  .info(
+                    audio.variant.recording == BibleRecording.bsb
+                        ? t.voiceInfoBsb
+                        : t.voiceInfo,
+                  ),
             ),
             if (ambiences.isNotEmpty)
               SourceChip(

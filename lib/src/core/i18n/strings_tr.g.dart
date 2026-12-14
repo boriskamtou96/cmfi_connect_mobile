@@ -663,6 +663,7 @@ class _Translations$hymns$tr extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Numara, başlık ya da sözler';
 	@override String get openNumber => 'Bir numaraya git';
+	@override String get backToTop => 'Başa dön';
 	@override late final _Translations$hymns$tabs$tr tabs = _Translations$hymns$tabs$tr._(_root);
 	@override String get chooseBook => 'İlahi kitabını seç';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
@@ -1173,6 +1174,7 @@ class _Translations$bibleStudy$tr extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Kutsal Kitap sözlüğü: “${word}”';
 	@override String get noEntries => 'Sözlükte bu ayetlerle ilgili bir madde yok.';
 	@override String get inEnglish => 'Maddeler şimdilik İngilizce.';
+	@override String get translatedByAi => 'Maddeler yapay zekâ ile İngilizceden çevrildi.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, kamu malı), Theographic Bible Metadata aracılığıyla (CC BY-SA 4.0)';
 	@override String get hebrew => 'İbranice';
 	@override String get greek => 'Grekçe';
@@ -4133,6 +4135,7 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get play => 'Oynat';
 	@override String get pause => 'Duraklat';
 	@override String get creditHint => 'Trésorsonore sitesini aç';
+	@override String get creditHintBsb => 'OpenBible.com sitesini aç';
 	@override String get progress => 'Bölüm ilerlemesi';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} dk ${s} sn';
@@ -4141,7 +4144,7 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get collapse => 'Daralt';
 	@override String get more => 'Diğer seçenekler';
 	@override String get share => 'Paylaş';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Kitabı ve bölümü seç';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Yalnız ses';
@@ -4149,8 +4152,8 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Ana sürüm';
 	@override String get variantVoice => 'Yalnız ses';
 	@override String get read => 'Oku';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonore sesi Louis Segond 1910 çevirisini okur.';
+	@override String get voiceInfoBsb => 'Barry Hays, Berean Standard Bible’ı (BSB) okuyor.';
 	@override String get music => 'Fon müziği';
 	@override String get noMusic => 'Müzik yok';
 	@override String get musicLow => 'Düşük';
@@ -4174,7 +4177,7 @@ class _Translations$bible$listen$tr extends Translations$bible$listen$fr {
 	@override String get offline => 'Ağ yok';
 	@override String get offlineText => 'Bu bölüm henüz telefonunda değil.';
 	@override String get phoneVoice => 'Telefonun sesiyle dinle';
-	@override String get fromStart => 'Trésorsonore bölümü baştan okur.';
+	@override String fromStart({required Object voice}) => '${voice} bölümü baştan okur.';
 	@override String get fromChapter => 'Bölümü dinle';
 	@override String get stopMusic => 'Müziği durdur';
 	@override String get open => 'Oynatıcıyı aç';
@@ -4226,6 +4229,8 @@ class _Translations$bible$studyHome$tr extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Bir bölüm ya da sözcükler';
 	@override String get concordance => 'Konkordans';
 	@override String get concordanceText => 'Tüm Kutsal Kitap\'ta bir sözcük';
+	@override String get dictionary => 'Sözlük';
+	@override String get dictionaryText => 'Kutsal Kitap\'taki kişiler, yerler ve sözcükler';
 	@override String get meditation => 'Tefekkür';
 	@override String get meditationText => 'Günün ayeti üzerine tefekkür';
 	@override String get versions => 'Çeviriler';
@@ -5112,7 +5117,7 @@ class _Translations$invite$screen$tr extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.';
 	@override String get toDisciple => 'Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder';
 	@override String get shareButton => 'Bağlantımı paylaş';
-	@override String share({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: ${link}';
+	@override String share({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; her gün Tanrı\'yla birlikte büyümen için CMFI\'nin uygulaması: okumak, dinlemek ve incelemek için Kutsal Kitap, ilahiler, dua ve inziva zamanları, vaazlar, Kutsal Kitap oyunları, etkinlikler, hatta günlük raporun ve bütçen. Bağlantımla kaydol: ${link}';
 	@override String discipleShare({required Object link}) => 'Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect\'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
 		one: '${n} kişi davet edildi',
@@ -7047,6 +7052,7 @@ extension on TranslationsTr {
 			'admin.empty' => 'Henüz yönetici yok.',
 			'hymns.searchHint' => 'Numara, başlık ya da sözler',
 			'hymns.openNumber' => 'Bir numaraya git',
+			'hymns.backToTop' => 'Başa dön',
 			'hymns.tabs.all' => 'Tümü',
 			'hymns.tabs.favorites' => 'Favoriler',
 			'hymns.tabs.recent' => 'Son açılanlar',
@@ -7425,9 +7431,9 @@ extension on TranslationsTr {
 			'premium.yearText' => 'Yılının hikâyesi: bağlılığın, dua sürelerin, öne çıkan anların; saklaman ve paylaşman için.',
 			'premium.freeForAll' => 'Kutsal Kitap, dua, inziva zamanları, rapor ve ilahiler herkes için ücretsiz kalır.',
 			'premium.includes' => 'Premium ile',
-			'premium.end.channel' => 'Premium\'un sonu',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium\'un sonu',
 			'premium.end.weekTitle' => 'Premium\'un yakında bitiyor',
 			'premium.end.weekBody' => ({required Object date}) => '${date} tarihine kadar 7 gün kaldı. Yılını ve widget\'ını korumak için uzat.',
 			'premium.end.dayTitle' => 'Premium\'un yarın bitiyor',
@@ -7892,6 +7898,7 @@ extension on TranslationsTr {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Kutsal Kitap sözlüğü: “${word}”',
 			'bibleStudy.noEntries' => 'Sözlükte bu ayetlerle ilgili bir madde yok.',
 			'bibleStudy.inEnglish' => 'Maddeler şimdilik İngilizce.',
+			'bibleStudy.translatedByAi' => 'Maddeler yapay zekâ ile İngilizceden çevrildi.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, kamu malı), Theographic Bible Metadata aracılığıyla (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'İbranice',
 			'bibleStudy.greek' => 'Grekçe',
@@ -7938,10 +7945,10 @@ extension on TranslationsTr {
 			'bible.removeDownload' => 'Telefondan kaldır',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} telefonundan kaldırılsın mı?',
 			'bible.removeDownloadText' => 'Daha önce okuduğun bölümler çevrimdışı erişilebilir kalır.',
-			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
-			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
+			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
 			'bible.marks' => 'Ayetlerim',
 			'bible.favorites' => 'Kaydedilenler',
 			'bible.highlights' => 'Vurgulananlar',
@@ -8010,6 +8017,7 @@ extension on TranslationsTr {
 			'bible.listen.play' => 'Oynat',
 			'bible.listen.pause' => 'Duraklat',
 			'bible.listen.creditHint' => 'Trésorsonore sitesini aç',
+			'bible.listen.creditHintBsb' => 'OpenBible.com sitesini aç',
 			'bible.listen.progress' => 'Bölüm ilerlemesi',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} dk ${s} sn',
@@ -8018,7 +8026,7 @@ extension on TranslationsTr {
 			'bible.listen.collapse' => 'Daralt',
 			'bible.listen.more' => 'Diğer seçenekler',
 			'bible.listen.share' => 'Paylaş',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Kitabı ve bölümü seç',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Yalnız ses',
@@ -8026,8 +8034,8 @@ extension on TranslationsTr {
 			'bible.listen.variantMain' => 'Ana sürüm',
 			'bible.listen.variantVoice' => 'Yalnız ses',
 			'bible.listen.read' => 'Oku',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore sesi Louis Segond 1910 çevirisini okur.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays, Berean Standard Bible’ı (BSB) okuyor.',
 			'bible.listen.music' => 'Fon müziği',
 			'bible.listen.noMusic' => 'Müzik yok',
 			'bible.listen.musicLow' => 'Düşük',
@@ -8048,7 +8056,7 @@ extension on TranslationsTr {
 			'bible.listen.offline' => 'Ağ yok',
 			'bible.listen.offlineText' => 'Bu bölüm henüz telefonunda değil.',
 			'bible.listen.phoneVoice' => 'Telefonun sesiyle dinle',
-			'bible.listen.fromStart' => 'Trésorsonore bölümü baştan okur.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} bölümü baştan okur.',
 			'bible.listen.fromChapter' => 'Bölümü dinle',
 			'bible.listen.stopMusic' => 'Müziği durdur',
 			'bible.listen.open' => 'Oynatıcıyı aç',
@@ -8105,6 +8113,8 @@ extension on TranslationsTr {
 			'bible.studyHome.searchText' => 'Bir bölüm ya da sözcükler',
 			'bible.studyHome.concordance' => 'Konkordans',
 			'bible.studyHome.concordanceText' => 'Tüm Kutsal Kitap\'ta bir sözcük',
+			'bible.studyHome.dictionary' => 'Sözlük',
+			'bible.studyHome.dictionaryText' => 'Kutsal Kitap\'taki kişiler, yerler ve sözcükler',
 			'bible.studyHome.meditation' => 'Tefekkür',
 			'bible.studyHome.meditationText' => 'Günün ayeti üzerine tefekkür',
 			'bible.studyHome.versions' => 'Çeviriler',
@@ -8449,13 +8459,13 @@ extension on TranslationsTr {
 			'biblePlan.newTestament' => 'Yeni Antlaşma',
 			'biblePlan.order' => 'Sıra',
 			'biblePlan.orders.canonical' => 'Kitap kitap',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Her gün EA + YA',
 			'biblePlan.reminder' => 'Günlük hatırlatma',
 			'biblePlan.reminderAt' => 'Hatırlatma saati',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} günde ${chapters} bölüm, günde yaklaşık ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm', other: '${n} bölüm', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} içinde',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'günde yaklaşık ${perDay}',
 			'biblePlan.customDays' => 'Gün sayısı',
@@ -8963,13 +8973,13 @@ extension on TranslationsTr {
 			'finances.wisdom.titles.4' => 'Beklenmedik durumlar için yastık',
 			'finances.wisdom.titles.5' => 'Küçük tutarlar birikir',
 			'finances.wisdom.titles.6' => 'Her kuruşa bir görev ver',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'İmkânlarının altında yaşa',
 			'finances.wisdom.titles.8' => 'Yeni borç yok',
 			'finances.wisdom.titles.9' => 'Kartopu',
 			'finances.wisdom.titles.10' => 'Kanaat',
 			'finances.wisdom.titles.11' => 'Kazan, biriktir, ver',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Paran senin malın değil; sen onun kâhyasısın. Kazandığın şey sana Tanrı tarafından emanet edilmiştir ve her harcama O\'nun adına verilmiş bir karardır. Onu özenle yönetmek zaten tapınmadır.',
 			'finances.wisdom.texts.1' => 'Gelirin geldiği gün, kiradan önce, alışverişten önce ilk iş ondalığı ayır. İlk verdiğimiz, kime güvendiğimizi gösterir; artandan verdiğimiz ise çoğu zaman eksik kalır.',
 			'finances.wisdom.texts.2' => 'Tanrı tutardan çok yüreğe bakar. Amerikalı sanayici R. G. LeTourneau sonunda gelirinin %90\'ını verir oldu; Tanrı\'nın küreğinin kendisininkinden büyük olduğunu söylemeyi severdi. Tohum eker gibi, cömertçe ver.',
@@ -9403,7 +9413,7 @@ extension on TranslationsTr {
 			'invite.screen.discipleText' => 'Gelecekteki müridin bu bağlantıyla kaydolur: sana bir mürit yetiştiren isteği gönderir, sen de tek dokunuşla kabul edersin. İlk haftasından sonra her birinize bir ay Premium.',
 			'invite.screen.toDisciple' => 'Biriyle mi yürüyorsun? Mürit yetiştiren bağlantını gönder',
 			'invite.screen.shareButton' => 'Bağlantımı paylaş',
-			'invite.screen.share' => ({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; Tanrı ile yürüyüşünü her gün kaydetmen için cemaatin uygulaması. Bağlantımla kaydol: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Seni CMFI Connect\'e davet ediyorum; her gün Tanrı\'yla birlikte büyümen için CMFI\'nin uygulaması: okumak, dinlemek ve incelemek için Kutsal Kitap, ilahiler, dua ve inziva zamanları, vaazlar, Kutsal Kitap oyunları, etkinlikler, hatta günlük raporun ve bütçen. Bağlantımla kaydol: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Tanrı ile yürüyüşünde sana eşlik edebilmem için seni CMFI Connect\'e davet ediyorum. Bu bağlantıyla kaydol ve beni mürit yetiştirenin olarak seç: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi davet edildi', other: '${n} kişi davet edildi', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi ilk haftasını tamamladı', other: '${n} kişi ilk haftasını tamamladı', ), 
@@ -9477,13 +9487,13 @@ extension on TranslationsTr {
 			'reading.edit' => 'Düzenle',
 			'reading.editTitle' => 'Kitabı düzenle',
 			'reading.save' => 'Kaydet',
+			_ => null,
+		} ?? switch (path) {
 			'reading.saved' => 'Kitap güncellendi.',
 			'games.soonTitle' => 'Oyunlar yakında geliyor',
 			'games.soonText' => 'Sözü oynayarak öğren: seviyeler, puanlar ve üyeler arasında bir sıralama. Biraz daha sabır!',
 			'games.start' => 'Başla',
 			'games.replay' => 'Tekrar oyna',
-			_ => null,
-		} ?? switch (path) {
 			'games.check' => 'Kontrol et',
 			'games.next' => 'Devam',
 			'games.locked' => 'Önce ondan önceki dersi bitir.',

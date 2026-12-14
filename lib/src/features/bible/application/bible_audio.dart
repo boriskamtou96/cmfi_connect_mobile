@@ -15,24 +15,28 @@ import 'bible_audio_downloads.dart';
 import 'bible_library.dart';
 import 'bible_listening.dart';
 import 'bible_reading.dart';
+import 'bible_recordings.dart';
 import 'bible_settings.dart';
 import 'reader_v2.dart';
-import 'tresorsonore.dart';
 
 part 'bible_audio.g.dart';
 
-/// Whether « Écouter » uses the Trésorsonore voices (spec §5.2): the new
-/// reader on, and a French version read (the voice reads the Louis Segond
-/// 1910 whatever French Bible is shown). Otherwise the phone's voice, as
-/// before. Watched: call it in a build.
-bool tresorsonoreFor(WidgetRef ref) =>
-    ref.watch(bibleReaderV2Provider) &&
-    ref.watch(bibleVersionProvider).language == 'fr';
+/// The recorded Bible « Écouter » plays (spec §5.2): with the new reader
+/// on, the one of the language of the version read (Trésorsonore reads the
+/// Louis Segond 1910 whatever French Bible is shown, Barry Hays the BSB
+/// whatever English one). Null: the phone's voice, as before. Watched:
+/// call it in a build.
+BibleRecording? recordingOf(WidgetRef ref) => ref.watch(bibleReaderV2Provider)
+    ? recordingFor(ref.watch(bibleVersionProvider).language)
+    : null;
 
-/// Trésorsonore plays [chapter] from its start, then [queue] (else the
+/// Whether « Écouter » plays a recorded Bible ([recordingOf]).
+bool recordedBibleFor(WidgetRef ref) => recordingOf(ref) != null;
+
+/// The recorded Bible of the version read plays [chapter] from its start, then [queue] (else the
 /// Bible in order); the phone's voice stops if it was reading. Not awaited:
 /// an error is logged.
-void playTresorsonore(
+void playRecordedBible(
   WidgetRef ref,
   BibleRef chapter, {
   List<BibleRef>? queue,
@@ -55,7 +59,7 @@ const bibleAudioSkip = Duration(seconds: 15);
 
 const _keep = Object();
 
-/// The Bible heard with the Trésorsonore voices: the chapter, its
+/// The Bible heard with a recorded voice: the chapter, its
 /// recording, what follows it ([queue], or the Bible in order when null),
 /// and the sleep timer.
 @immutable
@@ -237,31 +241,45 @@ class BibleAudio extends _$BibleAudio {
     await _open(next, queue: now.queue);
   }
 
-  /// Plays [chapter] from its start; [queue]: the chapters that follow it
-  /// (it is one of them), else the Bible in order.
+  /// Plays [chapter] from its start, in the recorded Bible of the version
+  /// read (Trésorsonore if none has one); [queue]: the chapters that follow
+  /// it (it is one of them), else the Bible in order.
   Future<void> play(BibleRef chapter, {List<BibleRef>? queue}) {
     final one = chapter.chapterRef;
+    final recording =
+        recordingFor(ref.read(bibleVersionProvider).language) ??
+        BibleRecording.lsg1910;
     return _open(
       one,
       queue: queue != null && queue.contains(one) ? queue : null,
+      variant: _variantOf(recording),
     );
   }
 
-  /// Opens [chapter] in the voice chosen ([variant], else the one kept
-  /// where the chapter has it, else `main`).
+  /// The recording to play in [recording]: for Trésorsonore, the one kept
+  /// (main or voice only), else its main one.
+  AudioVariant _variantOf(BibleRecording recording) {
+    final saved = _savedVariant;
+    return saved.recording == recording ? saved : recording.variants.first;
+  }
+
+  /// Opens [chapter] in the voice chosen ([variant], else the recorded
+  /// Bible heard now, else Trésorsonore), its main recording where the
+  /// chapter lacks the one chosen.
   Future<void> _open(
     BibleRef chapter, {
     List<BibleRef>? queue,
     AudioVariant? variant,
   }) async {
     final turn = ++_turn;
-    final manifest = await ref.read(tresorsonoreProvider.future);
+    final recording = (variant ?? state?.variant)?.recording;
+    final manifest = await ref.read(bibleRecordingsProvider.future);
     if (!ref.mounted || turn != _turn) {
       return;
     }
-    final chosen = variant ?? _savedVariant;
+    final chosen = variant ?? _variantOf(recording ?? BibleRecording.lsg1910);
     final used = manifest.of(chapter.book, chapter.chapter, chosen) == null
-        ? AudioVariant.main
+        ? chosen.recording.variants.first
         : chosen;
     final audio = manifest.of(chapter.book, chapter.chapter, used);
     if (audio == null) {
@@ -288,15 +306,15 @@ class BibleAudio extends _$BibleAudio {
       final files = ref.read(bibleAudioFilesProvider);
       final file = await files.fileOf(audio);
       final url = manifest.urlOf(audio);
-      final name = await _bookName(chapter.book);
+      final name = await _bookName(chapter.book, used.recording);
       if (!ref.mounted || turn != _turn) {
         return;
       }
       final item = AudioItem(
         id: 'bible:${used.name}:${audio.key}',
         title: '$name ${chapter.chapter}',
-        artist: manifest.creditText,
-        album: 'Louis Segond 1910',
+        artist: manifest.creditTextOf(used.recording) ?? used.recording.voice,
+        album: used.recording.album,
         duration: audio.duration,
         payload: audio,
       );
@@ -376,11 +394,12 @@ class BibleAudio extends _$BibleAudio {
     }
   }
 
-  /// The name of [book] in the Louis Segond; its code without network.
-  Future<String> _bookName(String book) async {
+  /// The name of [book] in the version [recording] reads (the Louis
+  /// Segond, the BSB); its code without network.
+  Future<String> _bookName(String book, BibleRecording recording) async {
     try {
       final books = await ref
-          .read(bibleBooksProvider('fra_lsg').future)
+          .read(bibleBooksProvider(recording.version).future)
           .timeout(const Duration(seconds: 2));
       return books.nameOf(book);
     } on Object {
@@ -469,10 +488,12 @@ class BibleAudio extends _$BibleAudio {
   /// other recording has other timings: the chapter starts again.
   Future<void> setVariant(AudioVariant variant) async {
     final now = state;
-    if (now == null || variant == now.variant) {
+    if (now == null ||
+        variant == now.variant ||
+        variant.recording != now.variant.recording) {
       return;
     }
-    final manifest = await ref.read(tresorsonoreProvider.future);
+    final manifest = await ref.read(bibleRecordingsProvider.future);
     if (!ref.mounted ||
         !manifest.hasVoiceOnly(now.chapter.book, now.chapter.chapter)) {
       return;

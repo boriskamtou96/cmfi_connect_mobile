@@ -55,6 +55,8 @@ _HymnAudio _$HymnAudioFromJson(Map<String, dynamic> json) => _HymnAudio(
   url: json['url'] as String,
   durationSeconds: (json['duration_seconds'] as num?)?.toInt() ?? 0,
   sizeBytes: (json['size_bytes'] as num?)?.toInt() ?? 0,
+  credit: json['credit'] as String? ?? '',
+  creditUrl: json['credit_url'] as String?,
 );
 
 Map<String, dynamic> _$HymnAudioToJson(_HymnAudio instance) =>
@@ -62,6 +64,8 @@ Map<String, dynamic> _$HymnAudioToJson(_HymnAudio instance) =>
       'url': instance.url,
       'duration_seconds': instance.durationSeconds,
       'size_bytes': instance.sizeBytes,
+      'credit': instance.credit,
+      'credit_url': ?instance.creditUrl,
     };
 
 _HymnBook _$HymnBookFromJson(Map<String, dynamic> json) => _HymnBook(

@@ -1,10 +1,88 @@
-// The Trésorsonore recordings of the Louis Segond 1910 (pure Dart).
+// The recorded Bibles: Trésorsonore reading the Louis Segond 1910, and
+// Barry Hays reading the Berean Standard Bible (pure Dart).
 
-/// `main`: the whole Bible; `voice`: the voice-only version (John and
-/// Proverbs).
-enum AudioVariant { main, voice }
+/// A recorded Bible: its manifest in the assets, the version whose text it
+/// reads (book names, the listening's album) and its voice. Played for the
+/// versions of its [language] (spec §5.2, lecteur v2).
+enum BibleRecording {
+  /// Trésorsonore (licence of 03/12/2026): credit « Voix :
+  /// tresorsonore.com » with its logo, in every language.
+  lsg1910(
+    language: 'fr',
+    asset: 'assets/bible/tresorsonore.json',
+    version: 'fra_lsg',
+    album: 'Louis Segond 1910',
+    voice: 'Trésorsonore',
+    source: 'LSG · Trésorsonore',
+    logo: 'assets/bible/tresorsonore_logo.png',
+  ),
 
-enum AudioReader { moreau, saltzmann, acp }
+  /// The BSB read by Barry Hays (openbible.com, public domain; the credit
+  /// is welcome, not required).
+  bsb(
+    language: 'en',
+    asset: 'assets/bible/audio_bsb.json',
+    version: 'BSB',
+    album: 'Berean Standard Bible',
+    voice: 'Barry Hays',
+    source: 'BSB · Barry Hays',
+  );
+
+  const BibleRecording({
+    required this.language,
+    required this.asset,
+    required this.version,
+    required this.album,
+    required this.voice,
+    required this.source,
+    this.logo,
+  });
+
+  final String language;
+  final String asset;
+
+  /// The id of the version read, among `bibleVersions` ("fra_lsg").
+  final String version;
+  final String album;
+
+  /// Who reads: « Trésorsonore lit le chapitre depuis le début ».
+  final String voice;
+
+  /// Under the title of the listening screen: names, never translated.
+  final String source;
+
+  /// Shown before the credit; null: the credit's words alone.
+  final String? logo;
+
+  /// Its recordings, the main one first.
+  List<AudioVariant> get variants => [
+    for (final variant in AudioVariant.values)
+      if (variant.recording == this) variant,
+  ];
+}
+
+/// The recorded Bible played for a version in [language]; null: the
+/// phone's voice reads it.
+BibleRecording? recordingFor(String language) {
+  for (final recording in BibleRecording.values) {
+    if (recording.language == language) return recording;
+  }
+  return null;
+}
+
+/// A recording of the Bible. Trésorsonore: `main` the whole Bible, `voice`
+/// the voice only (John and Proverbs). `bsb`: Barry Hays, the whole Bible.
+enum AudioVariant {
+  main(BibleRecording.lsg1910),
+  voice(BibleRecording.lsg1910),
+  bsb(BibleRecording.bsb);
+
+  const AudioVariant(this.recording);
+
+  final BibleRecording recording;
+}
+
+enum AudioReader { moreau, saltzmann, acp, hays }
 
 /// While true, the background music is off by default under `main` (the
 /// recording may carry music already, spec §7).
@@ -32,21 +110,36 @@ class ChapterAudio {
   String get key => '$book.$chapter';
 }
 
-class TresorsonoreManifest {
-  TresorsonoreManifest._(
-    this._chapters,
-    this._base,
-    this._path,
-    this.creditText,
-    this.creditUrl,
-  );
+/// Where the files of a manifest are, and the credit it asks for.
+class _Source {
+  const _Source(this.base, this.path, this.creditText, this.creditUrl);
 
-  factory TresorsonoreManifest.parse(Map<String, dynamic> json) {
+  final String base;
+  final String path;
+  final String creditText;
+  final Uri creditUrl;
+}
+
+/// The recorded chapters of every [BibleRecording], read from their
+/// manifests (`tresorsonore.json`, `audio_bsb.json`: the same format).
+class BibleRecordings {
+  BibleRecordings._(this._chapters, this._sources);
+
+  /// One manifest: the recordings of [AudioVariant] it names.
+  factory BibleRecordings.parse(Map<String, dynamic> json) {
     final credit = json['credit'] as Map<String, dynamic>;
+    final source = _Source(
+      json['base'] as String,
+      json['path'] as String,
+      credit['text'] as String,
+      Uri.parse(credit['url'] as String),
+    );
     final variants = json['variants'] as Map<String, dynamic>;
     final chapters = <AudioVariant, Map<String, ChapterAudio>>{};
+    final sources = <AudioVariant, _Source>{};
     for (final variant in AudioVariant.values) {
-      final entries = (variants[variant.name] as Map<String, dynamic>?) ?? {};
+      final entries = variants[variant.name] as Map<String, dynamic>?;
+      if (entries == null) continue;
       final map = <String, ChapterAudio>{};
       entries.forEach((key, value) {
         final dot = key.indexOf('.');
@@ -61,32 +154,45 @@ class TresorsonoreManifest {
         );
       });
       chapters[variant] = map;
+      sources[variant] = source;
     }
-    return TresorsonoreManifest._(
-      chapters,
-      json['base'] as String,
-      json['path'] as String,
-      credit['text'] as String,
-      Uri.parse(credit['url'] as String),
-    );
+    return BibleRecordings._(chapters, sources);
   }
 
+  /// Several manifests in one.
+  factory BibleRecordings.merge(Iterable<BibleRecordings> all) =>
+      BibleRecordings._(
+        {for (final one in all) ...one._chapters},
+        {for (final one in all) ...one._sources},
+      );
+
   final Map<AudioVariant, Map<String, ChapterAudio>> _chapters;
-  final String _base;
-  final String _path;
-  final String creditText;
-  final Uri creditUrl;
+  final Map<AudioVariant, _Source> _sources;
 
   ChapterAudio? of(String book, int chapter, AudioVariant variant) =>
       _chapters[variant]?['$book.$chapter'];
 
   Uri urlOf(ChapterAudio audio) {
-    final path = _path
+    final source = _sources[audio.variant]!;
+    final path = source.path
         .replaceAll('{variant}', audio.variant.name)
         .replaceAll('{book}', audio.book)
         .replaceAll('{chapter:03}', audio.chapter.toString().padLeft(3, '0'))
         .replaceAll('{chapter}', audio.chapter.toString());
-    return Uri.parse('$_base/$path');
+    return Uri.parse('${source.base}/$path');
+  }
+
+  /// The credit of [recording], word for word (never translated).
+  String? creditTextOf(BibleRecording recording) =>
+      _sourceOf(recording)?.creditText;
+
+  Uri? creditUrlOf(BibleRecording recording) => _sourceOf(recording)?.creditUrl;
+
+  _Source? _sourceOf(BibleRecording recording) {
+    for (final variant in recording.variants) {
+      if (_sources[variant] case final source?) return source;
+    }
+    return null;
   }
 
   /// The voice-only version exists for this chapter too (besides `main`).

@@ -673,6 +673,7 @@ class _Translations$hymns$sr extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Број, наслов или речи';
 	@override String get openNumber => 'Иди на број';
+	@override String get backToTop => 'Назад на врх';
 	@override late final _Translations$hymns$tabs$sr tabs = _Translations$hymns$tabs$sr._(_root);
 	@override String get chooseBook => 'Изабери песмарицу';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
@@ -1199,6 +1200,7 @@ class _Translations$bibleStudy$sr extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Библијски речник: „${word}“';
 	@override String get noEntries => 'Речник нема ниједан чланак о овим стиховима.';
 	@override String get inEnglish => 'Чланци су за сада на енглеском.';
+	@override String get translatedByAi => 'Чланци преведени са енглеског помоћу вештачке интелигенције.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, јавно власништво), преко Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Хебрејски';
 	@override String get greek => 'Грчки';
@@ -4272,6 +4274,7 @@ class _Translations$bible$listen$sr extends Translations$bible$listen$fr {
 	@override String get play => 'Пусти';
 	@override String get pause => 'Паузирај';
 	@override String get creditHint => 'Отвори сајт Trésorsonore';
+	@override String get creditHintBsb => 'Отвори сајт OpenBible.com';
 	@override String get progress => 'Напредак поглавља';
 	@override String progressValue({required Object position, required Object duration}) => '${position} од ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} мин ${s} с';
@@ -4280,7 +4283,7 @@ class _Translations$bible$listen$sr extends Translations$bible$listen$fr {
 	@override String get collapse => 'Скупи';
 	@override String get more => 'Више опција';
 	@override String get share => 'Подели';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Изабери књигу и поглавље';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Само глас';
@@ -4288,8 +4291,8 @@ class _Translations$bible$listen$sr extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Главна верзија';
 	@override String get variantVoice => 'Само глас';
 	@override String get read => 'Читај';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Глас Trésorsonore чита Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Бери Хејз чита Berean Standard Bible (BSB).';
 	@override String get music => 'Музика у позадини';
 	@override String get noMusic => 'Без музике';
 	@override String get musicLow => 'Тихо';
@@ -4314,7 +4317,7 @@ class _Translations$bible$listen$sr extends Translations$bible$listen$fr {
 	@override String get offline => 'Нема мреже';
 	@override String get offlineText => 'Ово поглавље још није на твом телефону.';
 	@override String get phoneVoice => 'Слушај гласом телефона';
-	@override String get fromStart => 'Trésorsonore чита поглавље од почетка.';
+	@override String fromStart({required Object voice}) => '${voice} чита поглавље од почетка.';
 	@override String get fromChapter => 'Слушај поглавље';
 	@override String get stopMusic => 'Заустави музику';
 	@override String get open => 'Отвори плејер';
@@ -4366,6 +4369,8 @@ class _Translations$bible$studyHome$sr extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Одломак или речи';
 	@override String get concordance => 'Конкорданција';
 	@override String get concordanceText => 'Реч у целој Библији';
+	@override String get dictionary => 'Речник';
+	@override String get dictionaryText => 'Личности, места и речи Библије';
 	@override String get meditation => 'Медитација';
 	@override String get meditationText => 'Данашњи стих, размишљан';
 	@override String get versions => 'Преводи';
@@ -5272,7 +5277,7 @@ class _Translations$invite$screen$sr extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Твој будући ученик се региструје преко овог линка: шаље ти захтев за духовног ментора, који прихваташ једним додиром. После његове прве недеље, месец Premium-а за сваког од вас.';
 	@override String get toDisciple => 'Пратиш некога? Пошаљи свој линк духовног ментора';
 	@override String get shareButton => 'Подели мој линк';
-	@override String share({required Object link}) => 'Позивам те на CMFI Connect, апликацију заједнице у којој сваког дана бележиш свој ход са Богом. Региструј се преко мог линка: ${link}';
+	@override String share({required Object link}) => 'Позивам те у CMFI Connect, апликацију CMFI да сваког дана растеш с Богом: Библија за читање, слушање и проучавање, песме, молитва и повлачења, учења, библијске игре, догађаји, па чак и твој дневни извештај и твоје финансије. Региструј се преко мог линка: ${link}';
 	@override String discipleShare({required Object link}) => 'Позивам те на CMFI Connect да бих те пратио у ходу са Богом. Региструј се преко овог линка и изабери мене за свог духовног ментора: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
 		one: '${n} позвана особа',
@@ -7216,6 +7221,7 @@ extension on TranslationsSr {
 			'admin.empty' => 'Још нема администратора.',
 			'hymns.searchHint' => 'Број, наслов или речи',
 			'hymns.openNumber' => 'Иди на број',
+			'hymns.backToTop' => 'Назад на врх',
 			'hymns.tabs.all' => 'Све',
 			'hymns.tabs.favorites' => 'Омиљене',
 			'hymns.tabs.recent' => 'Недавне',
@@ -7594,9 +7600,9 @@ extension on TranslationsSr {
 			'premium.yearText' => 'Прича твоје године: твоја верност, твоје време у молитви, твоји најлепши тренуци, да их сачуваш и поделиш.',
 			'premium.freeForAll' => 'Библија, молитва, ретрити, извештај и песме остају бесплатни за све.',
 			'premium.includes' => 'Уз Premium',
-			'premium.end.channel' => 'Крај Premium-а',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Крај Premium-а',
 			'premium.end.weekTitle' => 'Твој Premium ускоро истиче',
 			'premium.end.weekBody' => ({required Object date}) => 'Остало је 7 дана, до ${date}. Продужи га да задржиш своју годину и свој виџет.',
 			'premium.end.dayTitle' => 'Твој Premium истиче сутра',
@@ -8061,6 +8067,7 @@ extension on TranslationsSr {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Библијски речник: „${word}“',
 			'bibleStudy.noEntries' => 'Речник нема ниједан чланак о овим стиховима.',
 			'bibleStudy.inEnglish' => 'Чланци су за сада на енглеском.',
+			'bibleStudy.translatedByAi' => 'Чланци преведени са енглеског помоћу вештачке интелигенције.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, јавно власништво), преко Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Хебрејски',
 			'bibleStudy.greek' => 'Грчки',
@@ -8107,10 +8114,10 @@ extension on TranslationsSr {
 			'bible.removeDownload' => 'Уклони са телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Уклонити ${version} са телефона?',
 			'bible.removeDownloadText' => 'Поглавља која си већ прочитао/ла остају доступна без интернета.',
-			'bible.offline' => 'Ово поглавље још није на твом телефону. Поново се повежи или преузми ову Библију да је читаш без мреже.',
-			'bible.notInVersion' => 'Овај одломак није у овом преводу.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Ово поглавље још није на твом телефону. Поново се повежи или преузми ову Библију да је читаш без мреже.',
+			'bible.notInVersion' => 'Овај одломак није у овом преводу.',
 			'bible.marks' => 'Моји стихови',
 			'bible.favorites' => 'Сачувано',
 			'bible.highlights' => 'Истакнуто',
@@ -8179,6 +8186,7 @@ extension on TranslationsSr {
 			'bible.listen.play' => 'Пусти',
 			'bible.listen.pause' => 'Паузирај',
 			'bible.listen.creditHint' => 'Отвори сајт Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Отвори сајт OpenBible.com',
 			'bible.listen.progress' => 'Напредак поглавља',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} од ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} мин ${s} с',
@@ -8187,7 +8195,7 @@ extension on TranslationsSr {
 			'bible.listen.collapse' => 'Скупи',
 			'bible.listen.more' => 'Више опција',
 			'bible.listen.share' => 'Подели',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Изабери књигу и поглавље',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Само глас',
@@ -8195,8 +8203,8 @@ extension on TranslationsSr {
 			'bible.listen.variantMain' => 'Главна верзија',
 			'bible.listen.variantVoice' => 'Само глас',
 			'bible.listen.read' => 'Читај',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Глас Trésorsonore чита Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Бери Хејз чита Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Музика у позадини',
 			'bible.listen.noMusic' => 'Без музике',
 			'bible.listen.musicLow' => 'Тихо',
@@ -8217,7 +8225,7 @@ extension on TranslationsSr {
 			'bible.listen.offline' => 'Нема мреже',
 			'bible.listen.offlineText' => 'Ово поглавље још није на твом телефону.',
 			'bible.listen.phoneVoice' => 'Слушај гласом телефона',
-			'bible.listen.fromStart' => 'Trésorsonore чита поглавље од почетка.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} чита поглавље од почетка.',
 			'bible.listen.fromChapter' => 'Слушај поглавље',
 			'bible.listen.stopMusic' => 'Заустави музику',
 			'bible.listen.open' => 'Отвори плејер',
@@ -8274,6 +8282,8 @@ extension on TranslationsSr {
 			'bible.studyHome.searchText' => 'Одломак или речи',
 			'bible.studyHome.concordance' => 'Конкорданција',
 			'bible.studyHome.concordanceText' => 'Реч у целој Библији',
+			'bible.studyHome.dictionary' => 'Речник',
+			'bible.studyHome.dictionaryText' => 'Личности, места и речи Библије',
 			'bible.studyHome.meditation' => 'Медитација',
 			'bible.studyHome.meditationText' => 'Данашњи стих, размишљан',
 			'bible.studyHome.versions' => 'Преводи',
@@ -8618,13 +8628,13 @@ extension on TranslationsSr {
 			'biblePlan.newTestament' => 'Нови завет',
 			'biblePlan.order' => 'Редослед',
 			'biblePlan.orders.canonical' => 'Књига по књига',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'СЗ + НЗ сваког дана',
 			'biblePlan.reminder' => 'Дневни подсетник',
 			'biblePlan.reminderAt' => 'Време подсетника',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} поглавља за ${days} дана, око ${perDay} дневно',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} поглавље', few: '${n} поглавља', other: '${n} поглавља', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'за ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'око ${perDay} дневно',
 			'biblePlan.customDays' => 'Број дана',
@@ -9132,13 +9142,13 @@ extension on TranslationsSr {
 			'finances.wisdom.titles.4' => 'Резерва за неочекивано',
 			'finances.wisdom.titles.5' => 'Мали износи се сабирају',
 			'finances.wisdom.titles.6' => 'Сваком новчићу задатак',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Живети испод својих могућности',
 			'finances.wisdom.titles.8' => 'Ниједан нови дуг',
 			'finances.wisdom.titles.9' => 'Грудва снега',
 			'finances.wisdom.titles.10' => 'Задовољство',
 			'finances.wisdom.titles.11' => 'Зарађуј, штеди, дај',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Твој новац није твој: ти њиме управљаш. Оно што зарађујеш поверио ти је Бог, а сваки трошак је одлука донета у Његово име. Пажљиво управљати њиме већ је поклоњење.',
 			'finances.wisdom.texts.1' => 'Оног дана кад стигне приход, прво одвој десетак, пре кирије, пре куповине. Оно што дајемо прво показује коме верујемо; оно што дајемо од остатка често на крају изостане.',
 			'finances.wisdom.texts.2' => 'Бог гледа више на срце него на износ. Р. Г. Летурно, амерички индустријалац, на крају је давао 90% својих прихода; волео је да каже да је Божја лопата већа од његове. Дај великодушно, као што се сеје.',
@@ -9572,7 +9582,7 @@ extension on TranslationsSr {
 			'invite.screen.discipleText' => 'Твој будући ученик се региструје преко овог линка: шаље ти захтев за духовног ментора, који прихваташ једним додиром. После његове прве недеље, месец Premium-а за сваког од вас.',
 			'invite.screen.toDisciple' => 'Пратиш некога? Пошаљи свој линк духовног ментора',
 			'invite.screen.shareButton' => 'Подели мој линк',
-			'invite.screen.share' => ({required Object link}) => 'Позивам те на CMFI Connect, апликацију заједнице у којој сваког дана бележиш свој ход са Богом. Региструј се преко мог линка: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Позивам те у CMFI Connect, апликацију CMFI да сваког дана растеш с Богом: Библија за читање, слушање и проучавање, песме, молитва и повлачења, учења, библијске игре, догађаји, па чак и твој дневни извештај и твоје финансије. Региструј се преко мог линка: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Позивам те на CMFI Connect да бих те пратио у ходу са Богом. Региструј се преко овог линка и изабери мене за свог духовног ментора: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} позвана особа', few: '${n} позване особе', other: '${n} позваних особа', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} је прошао прву недељу', few: '${n} су прошла прву недељу', other: '${n} је прошло прву недељу', ), 
@@ -9646,13 +9656,13 @@ extension on TranslationsSr {
 			'reading.edit' => 'Измени',
 			'reading.editTitle' => 'Измени књигу',
 			'reading.save' => 'Сачувај',
+			_ => null,
+		} ?? switch (path) {
 			'reading.saved' => 'Књига је ажурирана.',
 			'games.soonTitle' => 'Игре стижу ускоро',
 			'games.soonText' => 'Учи Реч играјући се: нивои, бодови и ранг-листа међу члановима. Још мало стрпљења!',
 			'games.start' => 'Почни',
 			'games.replay' => 'Играј поново',
-			_ => null,
-		} ?? switch (path) {
 			'games.check' => 'Провери',
 			'games.next' => 'Настави',
 			'games.locked' => 'Прво заврши лекцију пре ове.',

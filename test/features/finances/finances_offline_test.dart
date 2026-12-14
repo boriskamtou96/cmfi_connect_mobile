@@ -7,6 +7,7 @@ import 'package:cmfi_connect/src/core/storage/offline_store.dart';
 import 'package:cmfi_connect/src/features/finances/application/finance_ledger.dart';
 import 'package:cmfi_connect/src/features/finances/application/finances.dart';
 import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
+import 'package:cmfi_connect/src/features/finances/domain/finance_book.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -235,6 +236,113 @@ void main() {
     expect(server.entries, hasLength(1));
     expect(app.container.read(financeWaitingProvider), 0);
     expect((await readMonth(app, december)).entries, hasLength(1));
+  });
+
+  final uuid = RegExp(
+    r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+  );
+
+  test('a creation gets an id of its own (uuid v4)', () {
+    final ids = {for (var i = 0; i < 200; i++) newFinanceClientId()};
+    expect(ids, hasLength(200));
+    expect(ids.every(uuid.hasMatch), isTrue);
+  });
+
+  testWidgets('each creation whose answer is lost is made once, by its '
+      'client id', (tester) async {
+    final store = LocalStore.memory();
+    final server = committed()
+      ..debtList.add(
+        Debt(
+          id: 3,
+          creditor: 'Paul',
+          amount: 50000,
+          left: 50000,
+          startedOn: DateTime(2026, 10),
+        ),
+      );
+    final app = await launch(tester, server: server, store: store);
+    await app.container.read(financeDebtsProvider.future);
+    await readMonth(app, december);
+    final ledger = app.container.read(financeLedgerProvider.notifier);
+    final month = app.container.read(
+      financeMonthControllerProvider(december).notifier,
+    );
+    final debts = app.container.read(financeDebtsProvider.notifier);
+
+    server.answerLost.addAll([
+      'addEntry',
+      'addEnvelope',
+      'saveDebt',
+      'addPayment',
+    ]);
+    await month.add(income(150000));
+    await month.addEnvelope(const FinanceEnvelope(name: 'Maison'));
+    await debts.save(
+      Debt(creditor: 'Banque', amount: 80000, startedOn: DateTime(2026, 11)),
+    );
+    await debts.pay(3, 50000, DateTime(2026, 12, 5));
+    for (
+      var i = 0;
+      i < 5 && app.container.read(financeWaitingProvider) > 0;
+      i++
+    ) {
+      await ledger.send();
+    }
+    await tester.pumpAndSettle();
+
+    expect(app.container.read(financeWaitingProvider), 0);
+    expect(server.entries, hasLength(1));
+    expect(server.envelopeList.where((e) => e.name == 'Maison'), hasLength(1));
+    expect(server.debtList.where((d) => d.creditor == 'Banque'), hasLength(1));
+    // repaid whole: sent again, it was not taken for "too large"
+    expect(server.debtList.firstWhere((d) => d.id == 3).payments, hasLength(1));
+    expect(app.toasts.errors, isEmpty);
+    // each sent twice with the same id
+    expect(server.clientIds, hasLength(8));
+    expect(server.clientIds.toSet(), hasLength(4));
+    expect(server.clientIds.every(uuid.hasMatch), isTrue);
+  });
+
+  testWidgets('the client id stays with the change after a relaunch', (
+    tester,
+  ) async {
+    final store = LocalStore.memory();
+    final server = committed();
+    var app = await launch(tester, server: server, store: store);
+    await readMonth(app, december);
+    server.offline = true;
+    await app.container
+        .read(financeMonthControllerProvider(december).notifier)
+        .add(income(150000));
+    final queued = await OfflineStore(
+      store.database,
+    ).waiting(FinanceLedger.area, sampleAccount.id);
+    final clientId =
+        (jsonDecode(queued.single.data) as Map<String, dynamic>)['client_id'];
+    expect(clientId, matches(uuid));
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpAndSettle();
+    app = await launch(tester, server: server, store: store);
+    server
+      ..offline = false
+      ..answerLost.add('addEntry');
+    await app.container.read(financeLedgerProvider.future);
+    expect(app.container.read(financeWaitingProvider), 1);
+    final ledger = app.container.read(financeLedgerProvider.notifier);
+    for (
+      var i = 0;
+      i < 5 && app.container.read(financeWaitingProvider) > 0;
+      i++
+    ) {
+      await ledger.send();
+      await tester.pumpAndSettle();
+    }
+
+    expect(app.container.read(financeWaitingProvider), 0);
+    expect(server.clientIds, [clientId, clientId]);
+    expect(server.entries, hasLength(1));
   });
 
   testWidgets('a month never read shows, without network, what it carries', (

@@ -654,6 +654,7 @@ class _Translations$hymns$zh_Hant extends Translations$hymns$zh {
 	// Translations
 	@override String get searchHint => '編號、標題或歌詞';
 	@override String get openNumber => '前往編號';
+	@override String get backToTop => '返回頂部';
 	@override late final _Translations$hymns$tabs$zh_Hant tabs = _Translations$hymns$tabs$zh_Hant._(_root);
 	@override String get chooseBook => '選擇詩歌本';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
@@ -1148,6 +1149,7 @@ class _Translations$bibleStudy$zh_Hant extends Translations$bibleStudy$zh {
 	@override String dictionaryOf({required Object word}) => '聖經辭典：「${word}」';
 	@override String get noEntries => '辭典中沒有關於這些經文的條目。';
 	@override String get inEnglish => '條目目前為英文。';
+	@override String get translatedByAi => '條目由人工智慧從英文翻譯。';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary（1897，公共領域），經由 Theographic Bible Metadata（CC BY-SA 4.0）';
 	@override String get hebrew => '希伯來文';
 	@override String get greek => '希臘文';
@@ -3995,6 +3997,7 @@ class _Translations$bible$listen$zh_Hant extends Translations$bible$listen$zh {
 	@override String get play => '播放';
 	@override String get pause => '暫停';
 	@override String get creditHint => '打開 Trésorsonore 網站';
+	@override String get creditHintBsb => '開啟 OpenBible.com 網站';
 	@override String get progress => '本章進度';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} 分 ${s} 秒';
@@ -4003,7 +4006,7 @@ class _Translations$bible$listen$zh_Hant extends Translations$bible$listen$zh {
 	@override String get collapse => '收合';
 	@override String get more => '更多選項';
 	@override String get share => '分享';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => '選擇書卷和章';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · 僅人聲';
@@ -4011,8 +4014,8 @@ class _Translations$bible$listen$zh_Hant extends Translations$bible$listen$zh {
 	@override String get variantMain => '主要版本';
 	@override String get variantVoice => '僅人聲';
 	@override String get read => '閱讀';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonore 的聲音朗讀的是 Louis Segond 1910 譯本。';
+	@override String get voiceInfoBsb => 'Barry Hays 朗讀 Berean Standard Bible（BSB）。';
 	@override String get music => '背景音樂';
 	@override String get noMusic => '無音樂';
 	@override String get musicLow => '小聲';
@@ -4035,7 +4038,7 @@ class _Translations$bible$listen$zh_Hant extends Translations$bible$listen$zh {
 	@override String get offline => '沒有網路';
 	@override String get offlineText => '這一章還沒有在你的手機上。';
 	@override String get phoneVoice => '用手機的語音聆聽';
-	@override String get fromStart => 'Trésorsonore 會從頭朗讀這一章。';
+	@override String fromStart({required Object voice}) => '${voice} 會從頭朗讀這一章。';
 	@override String get fromChapter => '聆聽這一章';
 	@override String get stopMusic => '停止音樂';
 	@override String get open => '打開播放器';
@@ -4087,6 +4090,8 @@ class _Translations$bible$studyHome$zh_Hant extends Translations$bible$studyHome
 	@override String get searchText => '一段經文或幾個詞';
 	@override String get concordance => '詞彙索引';
 	@override String get concordanceText => '一個詞在整本聖經中的出現處';
+	@override String get dictionary => '詞典';
+	@override String get dictionaryText => '聖經中的人物、地名和詞語';
 	@override String get meditation => '默想';
 	@override String get meditationText => '默想今天的經文';
 	@override String get versions => '譯本';
@@ -4953,7 +4958,7 @@ class _Translations$invite$screen$zh_Hant extends Translations$invite$screen$zh 
 	@override String get discipleText => '你未來的門徒用這個連結註冊：他會向你發出門徒訓練導師的請求，你只要點一下就能接受。在他的第一週之後，你們各得一個月 Premium。';
 	@override String get toDisciple => '正在陪伴某人嗎？傳送你的門徒訓練導師連結';
 	@override String get shareButton => '分享我的連結';
-	@override String share({required Object link}) => '我邀請你使用 CMFI Connect，這是團契的應用程式，讓你每天記錄與神同行的腳蹤。用我的連結註冊：${link}';
+	@override String share({required Object link}) => '我邀請你加入 CMFI Connect，這是 CMFI 的應用程式，幫助你每天與神一同成長：閱讀、聆聽和研讀聖經，詩歌，禱告與退修，講道，聖經遊戲，活動，還有你的每日記錄和財務。用我的連結註冊：${link}';
 	@override String discipleShare({required Object link}) => '我邀請你使用 CMFI Connect，好讓我能陪伴你與神同行。用這個連結註冊，並選擇我作你的門徒訓練導師：${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '已邀請 ${n} 人',
@@ -6879,6 +6884,7 @@ extension on TranslationsZhHant {
 			'admin.empty' => '還沒有管理員。',
 			'hymns.searchHint' => '編號、標題或歌詞',
 			'hymns.openNumber' => '前往編號',
+			'hymns.backToTop' => '返回頂部',
 			'hymns.tabs.all' => '全部',
 			'hymns.tabs.favorites' => '我的最愛',
 			'hymns.tabs.recent' => '最近',
@@ -7257,9 +7263,9 @@ extension on TranslationsZhHant {
 			'premium.yearText' => '你這一年的故事：你的忠心、禱告時間和亮點，可以留念也可以分享。',
 			'premium.freeForAll' => '聖經、禱告、退修、報告和詩歌，人人都能免費使用。',
 			'premium.includes' => 'Premium 包含',
-			'premium.end.channel' => 'Premium 到期',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium 到期',
 			'premium.end.weekTitle' => '你的 Premium 即將到期',
 			'premium.end.weekBody' => ({required Object date}) => '剩下 7 天，到 ${date} 為止。請延長，以保留你的年度回顧和小工具。',
 			'premium.end.dayTitle' => '你的 Premium 明天到期',
@@ -7724,6 +7730,7 @@ extension on TranslationsZhHant {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => '聖經辭典：「${word}」',
 			'bibleStudy.noEntries' => '辭典中沒有關於這些經文的條目。',
 			'bibleStudy.inEnglish' => '條目目前為英文。',
+			'bibleStudy.translatedByAi' => '條目由人工智慧從英文翻譯。',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary（1897，公共領域），經由 Theographic Bible Metadata（CC BY-SA 4.0）',
 			'bibleStudy.hebrew' => '希伯來文',
 			'bibleStudy.greek' => '希臘文',
@@ -7770,10 +7777,10 @@ extension on TranslationsZhHant {
 			'bible.removeDownload' => '從手機移除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '要從手機移除 ${version} 嗎？',
 			'bible.removeDownloadText' => '你已經讀過的章節仍可離線閱讀。',
-			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
-			'bible.notInVersion' => '這個譯本中沒有這段經文。',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
+			'bible.notInVersion' => '這個譯本中沒有這段經文。',
 			'bible.marks' => '我的經文',
 			'bible.favorites' => '已收藏',
 			'bible.highlights' => '已標記',
@@ -7842,6 +7849,7 @@ extension on TranslationsZhHant {
 			'bible.listen.play' => '播放',
 			'bible.listen.pause' => '暫停',
 			'bible.listen.creditHint' => '打開 Trésorsonore 網站',
+			'bible.listen.creditHintBsb' => '開啟 OpenBible.com 網站',
 			'bible.listen.progress' => '本章進度',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} 分 ${s} 秒',
@@ -7850,7 +7858,7 @@ extension on TranslationsZhHant {
 			'bible.listen.collapse' => '收合',
 			'bible.listen.more' => '更多選項',
 			'bible.listen.share' => '分享',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => '選擇書卷和章',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · 僅人聲',
@@ -7858,8 +7866,8 @@ extension on TranslationsZhHant {
 			'bible.listen.variantMain' => '主要版本',
 			'bible.listen.variantVoice' => '僅人聲',
 			'bible.listen.read' => '閱讀',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore 的聲音朗讀的是 Louis Segond 1910 譯本。',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays 朗讀 Berean Standard Bible（BSB）。',
 			'bible.listen.music' => '背景音樂',
 			'bible.listen.noMusic' => '無音樂',
 			'bible.listen.musicLow' => '小聲',
@@ -7880,7 +7888,7 @@ extension on TranslationsZhHant {
 			'bible.listen.offline' => '沒有網路',
 			'bible.listen.offlineText' => '這一章還沒有在你的手機上。',
 			'bible.listen.phoneVoice' => '用手機的語音聆聽',
-			'bible.listen.fromStart' => 'Trésorsonore 會從頭朗讀這一章。',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} 會從頭朗讀這一章。',
 			'bible.listen.fromChapter' => '聆聽這一章',
 			'bible.listen.stopMusic' => '停止音樂',
 			'bible.listen.open' => '打開播放器',
@@ -7937,6 +7945,8 @@ extension on TranslationsZhHant {
 			'bible.studyHome.searchText' => '一段經文或幾個詞',
 			'bible.studyHome.concordance' => '詞彙索引',
 			'bible.studyHome.concordanceText' => '一個詞在整本聖經中的出現處',
+			'bible.studyHome.dictionary' => '詞典',
+			'bible.studyHome.dictionaryText' => '聖經中的人物、地名和詞語',
 			'bible.studyHome.meditation' => '默想',
 			'bible.studyHome.meditationText' => '默想今天的經文',
 			'bible.studyHome.versions' => '譯本',
@@ -8281,13 +8291,13 @@ extension on TranslationsZhHant {
 			'biblePlan.newTestament' => '新約',
 			'biblePlan.order' => '順序',
 			'biblePlan.orders.canonical' => '按書卷順序',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => '每天新舊約並讀',
 			'biblePlan.reminder' => '每日提醒',
 			'biblePlan.reminderAt' => '提醒時間',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} 天讀 ${chapters} 章，每天約 ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 章', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days}內',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => '每天約 ${perDay}',
 			'biblePlan.customDays' => '天數',
@@ -8795,13 +8805,13 @@ extension on TranslationsZhHant {
 			'finances.wisdom.titles.4' => '應急的緩衝',
 			'finances.wisdom.titles.5' => '積少成多',
 			'finances.wisdom.titles.6' => '讓每一塊錢都有任務',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => '量入為出',
 			'finances.wisdom.titles.8' => '不再借新債',
 			'finances.wisdom.titles.9' => '雪球法',
 			'finances.wisdom.titles.10' => '知足',
 			'finances.wisdom.titles.11' => '賺取、儲蓄、給予',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => '你的錢不屬於你；你是它的管家。你所賺的是神託付給你的，每一筆支出都是奉祂名做的決定。用心管理金錢，本身就是敬拜。',
 			'finances.wisdom.texts.1' => '收入進來的那天，先把十分之一分出來，在房租之前，在採買之前。我們先給的，顯明我們信靠誰；從剩下的給，往往最後就不夠了。',
 			'finances.wisdom.texts.2' => '神看的是心，多於金額。美國實業家 R. G. LeTourneau 最後把收入的 90% 奉獻出去；他常說神的鏟子比他的更大。像撒種一樣，慷慨地給吧。',
@@ -9235,7 +9245,7 @@ extension on TranslationsZhHant {
 			'invite.screen.discipleText' => '你未來的門徒用這個連結註冊：他會向你發出門徒訓練導師的請求，你只要點一下就能接受。在他的第一週之後，你們各得一個月 Premium。',
 			'invite.screen.toDisciple' => '正在陪伴某人嗎？傳送你的門徒訓練導師連結',
 			'invite.screen.shareButton' => '分享我的連結',
-			'invite.screen.share' => ({required Object link}) => '我邀請你使用 CMFI Connect，這是團契的應用程式，讓你每天記錄與神同行的腳蹤。用我的連結註冊：${link}',
+			'invite.screen.share' => ({required Object link}) => '我邀請你加入 CMFI Connect，這是 CMFI 的應用程式，幫助你每天與神一同成長：閱讀、聆聽和研讀聖經，詩歌，禱告與退修，講道，聖經遊戲，活動，還有你的每日記錄和財務。用我的連結註冊：${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => '我邀請你使用 CMFI Connect，好讓我能陪伴你與神同行。用這個連結註冊，並選擇我作你的門徒訓練導師：${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已邀請 ${n} 人', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 人已完成第一週', ), 
@@ -9309,13 +9319,13 @@ extension on TranslationsZhHant {
 			'reading.edit' => '編輯',
 			'reading.editTitle' => '編輯這本書',
 			'reading.save' => '儲存',
+			_ => null,
+		} ?? switch (path) {
 			'reading.saved' => '書籍資料已更新。',
 			'games.soonTitle' => '遊戲即將推出',
 			'games.soonText' => '邊玩邊學神的話語：關卡、積分，還有成員之間的排行榜。再耐心等一下！',
 			'games.start' => '開始',
 			'games.replay' => '再玩一次',
-			_ => null,
-		} ?? switch (path) {
 			'games.check' => '檢查',
 			'games.next' => '繼續',
 			'games.locked' => '請先完成它前面的課程。',

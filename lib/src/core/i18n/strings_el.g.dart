@@ -663,6 +663,7 @@ class _Translations$hymns$el extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Αριθμός, τίτλος ή λόγια';
 	@override String get openNumber => 'Μετάβαση σε αριθμό';
+	@override String get backToTop => 'Επιστροφή στην κορυφή';
 	@override late final _Translations$hymns$tabs$el tabs = _Translations$hymns$tabs$el._(_root);
 	@override String get chooseBook => 'Διάλεξε το βιβλίο ύμνων';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
@@ -1173,6 +1174,7 @@ class _Translations$bibleStudy$el extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Βιβλικό λεξικό: «${word}»';
 	@override String get noEntries => 'Το λεξικό δεν έχει λήμμα για αυτούς τους στίχους.';
 	@override String get inEnglish => 'Τα λήμματα είναι προς το παρόν στα αγγλικά.';
+	@override String get translatedByAi => 'Άρθρα μεταφρασμένα από τα αγγλικά με τεχνητή νοημοσύνη.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, κοινό κτήμα), μέσω Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Εβραϊκά';
 	@override String get greek => 'Ελληνικά';
@@ -4133,6 +4135,7 @@ class _Translations$bible$listen$el extends Translations$bible$listen$fr {
 	@override String get play => 'Αναπαραγωγή';
 	@override String get pause => 'Παύση';
 	@override String get creditHint => 'Άνοιγμα της ιστοσελίδας Trésorsonore';
+	@override String get creditHintBsb => 'Άνοιγμα του ιστότοπου OpenBible.com';
 	@override String get progress => 'Πρόοδος του κεφαλαίου';
 	@override String progressValue({required Object position, required Object duration}) => '${position} από ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} λ ${s} δ';
@@ -4141,7 +4144,7 @@ class _Translations$bible$listen$el extends Translations$bible$listen$fr {
 	@override String get collapse => 'Σύμπτυξη';
 	@override String get more => 'Περισσότερες επιλογές';
 	@override String get share => 'Κοινοποίηση';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Διάλεξε βιβλίο και κεφάλαιο';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Μόνο φωνή';
@@ -4149,8 +4152,8 @@ class _Translations$bible$listen$el extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Κύρια εκδοχή';
 	@override String get variantVoice => 'Μόνο φωνή';
 	@override String get read => 'Διάβασε';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Η φωνή του Trésorsonore διαβάζει τη μετάφραση Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Ο Barry Hays διαβάζει τη Berean Standard Bible (BSB).';
 	@override String get music => 'Μουσική υπόκρουση';
 	@override String get noMusic => 'Χωρίς μουσική';
 	@override String get musicLow => 'Χαμηλή';
@@ -4174,7 +4177,7 @@ class _Translations$bible$listen$el extends Translations$bible$listen$fr {
 	@override String get offline => 'Δεν υπάρχει δίκτυο';
 	@override String get offlineText => 'Αυτό το κεφάλαιο δεν είναι ακόμη στο τηλέφωνό σου.';
 	@override String get phoneVoice => 'Άκουσε με τη φωνή του τηλεφώνου';
-	@override String get fromStart => 'Το Trésorsonore διαβάζει το κεφάλαιο από την αρχή.';
+	@override String fromStart({required Object voice}) => 'Το ${voice} διαβάζει το κεφάλαιο από την αρχή.';
 	@override String get fromChapter => 'Άκουσε το κεφάλαιο';
 	@override String get stopMusic => 'Σταμάτα τη μουσική';
 	@override String get open => 'Άνοιγμα του αναπαραγωγέα';
@@ -4226,6 +4229,8 @@ class _Translations$bible$studyHome$el extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Ένα χωρίο ή λέξεις';
 	@override String get concordance => 'Συμφωνία';
 	@override String get concordanceText => 'Μια λέξη σε ολόκληρη τη Βίβλο';
+	@override String get dictionary => 'Λεξικό';
+	@override String get dictionaryText => 'Πρόσωπα, τόποι και λέξεις της Βίβλου';
 	@override String get meditation => 'Περισυλλογή';
 	@override String get meditationText => 'Ο στίχος της ημέρας, σε περισυλλογή';
 	@override String get versions => 'Μεταφράσεις';
@@ -5111,7 +5116,7 @@ class _Translations$invite$screen$el extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Ο μελλοντικός μαθητής σου εγγράφεται με αυτόν τον σύνδεσμο: σου στέλνει αίτημα μαθητοποιού, που το αποδέχεσαι με ένα πάτημα. Μετά την πρώτη του εβδομάδα, ένας μήνας Premium για τον καθένα σας.';
 	@override String get toDisciple => 'Συνοδεύεις κάποιον; Στείλε τον σύνδεσμό σου ως μαθητοποιός';
 	@override String get shareButton => 'Κοινοποίηση του συνδέσμου μου';
-	@override String share({required Object link}) => 'Σε προσκαλώ στο CMFI Connect, την εφαρμογή της κοινότητας για να καταγράφεις κάθε μέρα την πορεία σου με τον Θεό. Εγγράψου με τον σύνδεσμό μου: ${link}';
+	@override String share({required Object link}) => 'Σε προσκαλώ στο CMFI Connect, την εφαρμογή της CMFI για να μεγαλώνεις με τον Θεό κάθε μέρα: η Βίβλος για ανάγνωση, ακρόαση και μελέτη, ύμνοι, προσευχή και περίοδοι απομόνωσης, διδασκαλίες, βιβλικά παιχνίδια, εκδηλώσεις, ακόμη και η ημερήσια αναφορά σου και τα οικονομικά σου. Γράψου με τον σύνδεσμό μου: ${link}';
 	@override String discipleShare({required Object link}) => 'Σε προσκαλώ στο CMFI Connect για να σε συνοδεύω στην πορεία σου με τον Θεό. Εγγράψου με αυτόν τον σύνδεσμο και διάλεξέ με ως μαθητοποιό σου: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
 		one: '${n} άτομο προσκλήθηκε',
@@ -7046,6 +7051,7 @@ extension on TranslationsEl {
 			'admin.empty' => 'Δεν υπάρχει ακόμη διαχειριστής.',
 			'hymns.searchHint' => 'Αριθμός, τίτλος ή λόγια',
 			'hymns.openNumber' => 'Μετάβαση σε αριθμό',
+			'hymns.backToTop' => 'Επιστροφή στην κορυφή',
 			'hymns.tabs.all' => 'Όλοι',
 			'hymns.tabs.favorites' => 'Αγαπημένοι',
 			'hymns.tabs.recent' => 'Πρόσφατοι',
@@ -7424,9 +7430,9 @@ extension on TranslationsEl {
 			'premium.yearText' => 'Η ιστορία της χρονιάς σου: η πιστότητά σου, ο χρόνος προσευχής σου, οι κορυφαίες στιγμές σου, για να τα κρατήσεις και να τα μοιραστείς.',
 			'premium.freeForAll' => 'Η Βίβλος, η προσευχή, οι αναχωρήσεις, η αναφορά και οι ύμνοι μένουν δωρεάν για όλους.',
 			'premium.includes' => 'Με το Premium',
-			'premium.end.channel' => 'Λήξη του Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Λήξη του Premium',
 			'premium.end.weekTitle' => 'Το Premium σου λήγει σύντομα',
 			'premium.end.weekBody' => ({required Object date}) => 'Απομένουν 7 ημέρες, έως τις ${date}. Παράτεινέ το για να κρατήσεις τη χρονιά σου και το widget σου.',
 			'premium.end.dayTitle' => 'Το Premium σου λήγει αύριο',
@@ -7891,6 +7897,7 @@ extension on TranslationsEl {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Βιβλικό λεξικό: «${word}»',
 			'bibleStudy.noEntries' => 'Το λεξικό δεν έχει λήμμα για αυτούς τους στίχους.',
 			'bibleStudy.inEnglish' => 'Τα λήμματα είναι προς το παρόν στα αγγλικά.',
+			'bibleStudy.translatedByAi' => 'Άρθρα μεταφρασμένα από τα αγγλικά με τεχνητή νοημοσύνη.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, κοινό κτήμα), μέσω Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Εβραϊκά',
 			'bibleStudy.greek' => 'Ελληνικά',
@@ -7937,10 +7944,10 @@ extension on TranslationsEl {
 			'bible.removeDownload' => 'Αφαίρεση από το τηλέφωνο',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Αφαίρεση της μετάφρασης ${version} από το τηλέφωνό σου;',
 			'bible.removeDownloadText' => 'Τα κεφάλαια που έχεις ήδη διαβάσει μένουν διαθέσιμα εκτός σύνδεσης.',
-			'bible.offline' => 'Αυτό το κεφάλαιο δεν είναι ακόμη στο τηλέφωνό σου. Συνδέσου ξανά ή κατέβασε αυτή τη Βίβλο για να το διαβάσεις χωρίς δίκτυο.',
-			'bible.notInVersion' => 'Αυτό το χωρίο δεν υπάρχει σε αυτή τη μετάφραση.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Αυτό το κεφάλαιο δεν είναι ακόμη στο τηλέφωνό σου. Συνδέσου ξανά ή κατέβασε αυτή τη Βίβλο για να το διαβάσεις χωρίς δίκτυο.',
+			'bible.notInVersion' => 'Αυτό το χωρίο δεν υπάρχει σε αυτή τη μετάφραση.',
 			'bible.marks' => 'Οι στίχοι μου',
 			'bible.favorites' => 'Αποθηκευμένοι',
 			'bible.highlights' => 'Επισημασμένοι',
@@ -8009,6 +8016,7 @@ extension on TranslationsEl {
 			'bible.listen.play' => 'Αναπαραγωγή',
 			'bible.listen.pause' => 'Παύση',
 			'bible.listen.creditHint' => 'Άνοιγμα της ιστοσελίδας Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Άνοιγμα του ιστότοπου OpenBible.com',
 			'bible.listen.progress' => 'Πρόοδος του κεφαλαίου',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} από ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} λ ${s} δ',
@@ -8017,7 +8025,7 @@ extension on TranslationsEl {
 			'bible.listen.collapse' => 'Σύμπτυξη',
 			'bible.listen.more' => 'Περισσότερες επιλογές',
 			'bible.listen.share' => 'Κοινοποίηση',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Διάλεξε βιβλίο και κεφάλαιο',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Μόνο φωνή',
@@ -8025,8 +8033,8 @@ extension on TranslationsEl {
 			'bible.listen.variantMain' => 'Κύρια εκδοχή',
 			'bible.listen.variantVoice' => 'Μόνο φωνή',
 			'bible.listen.read' => 'Διάβασε',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Η φωνή του Trésorsonore διαβάζει τη μετάφραση Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Ο Barry Hays διαβάζει τη Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Μουσική υπόκρουση',
 			'bible.listen.noMusic' => 'Χωρίς μουσική',
 			'bible.listen.musicLow' => 'Χαμηλή',
@@ -8047,7 +8055,7 @@ extension on TranslationsEl {
 			'bible.listen.offline' => 'Δεν υπάρχει δίκτυο',
 			'bible.listen.offlineText' => 'Αυτό το κεφάλαιο δεν είναι ακόμη στο τηλέφωνό σου.',
 			'bible.listen.phoneVoice' => 'Άκουσε με τη φωνή του τηλεφώνου',
-			'bible.listen.fromStart' => 'Το Trésorsonore διαβάζει το κεφάλαιο από την αρχή.',
+			'bible.listen.fromStart' => ({required Object voice}) => 'Το ${voice} διαβάζει το κεφάλαιο από την αρχή.',
 			'bible.listen.fromChapter' => 'Άκουσε το κεφάλαιο',
 			'bible.listen.stopMusic' => 'Σταμάτα τη μουσική',
 			'bible.listen.open' => 'Άνοιγμα του αναπαραγωγέα',
@@ -8104,6 +8112,8 @@ extension on TranslationsEl {
 			'bible.studyHome.searchText' => 'Ένα χωρίο ή λέξεις',
 			'bible.studyHome.concordance' => 'Συμφωνία',
 			'bible.studyHome.concordanceText' => 'Μια λέξη σε ολόκληρη τη Βίβλο',
+			'bible.studyHome.dictionary' => 'Λεξικό',
+			'bible.studyHome.dictionaryText' => 'Πρόσωπα, τόποι και λέξεις της Βίβλου',
 			'bible.studyHome.meditation' => 'Περισυλλογή',
 			'bible.studyHome.meditationText' => 'Ο στίχος της ημέρας, σε περισυλλογή',
 			'bible.studyHome.versions' => 'Μεταφράσεις',
@@ -8448,13 +8458,13 @@ extension on TranslationsEl {
 			'biblePlan.newTestament' => 'Καινή Διαθήκη',
 			'biblePlan.order' => 'Σειρά',
 			'biblePlan.orders.canonical' => 'Βιβλίο προς βιβλίο',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'ΠΔ + ΚΔ κάθε ημέρα',
 			'biblePlan.reminder' => 'Ημερήσια υπενθύμιση',
 			'biblePlan.reminderAt' => 'Ώρα υπενθύμισης',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} κεφάλαια σε ${days} ημέρες, περίπου ${perDay} την ημέρα',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} κεφάλαιο', other: '${n} κεφάλαια', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'σε ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'περίπου ${perDay} την ημέρα',
 			'biblePlan.customDays' => 'Αριθμός ημερών',
@@ -8962,13 +8972,13 @@ extension on TranslationsEl {
 			'finances.wisdom.titles.4' => 'Ένα μαξιλάρι για τα απρόοπτα',
 			'finances.wisdom.titles.5' => 'Τα μικρά ποσά αθροίζονται',
 			'finances.wisdom.titles.6' => 'Δώσε σε κάθε νόμισμα μια δουλειά',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Ζήσε κάτω από τις δυνατότητές σου',
 			'finances.wisdom.titles.8' => 'Κανένα νέο χρέος',
 			'finances.wisdom.titles.9' => 'Η χιονόμπαλα',
 			'finances.wisdom.titles.10' => 'Η αυτάρκεια',
 			'finances.wisdom.titles.11' => 'Κέρδισε, αποταμίευσε, δώσε',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Τα χρήματά σου δεν είναι δικά σου· τα διαχειρίζεσαι. Ό,τι κερδίζεις σου το εμπιστεύεται ο Θεός, και κάθε έξοδο είναι μια απόφαση που παίρνεται στο όνομά Του. Το να τα διαχειρίζεσαι με φροντίδα είναι ήδη λατρεία.',
 			'finances.wisdom.texts.1' => 'Τη μέρα που έρχεται το εισόδημα, βάλε πρώτα στην άκρη το δέκατο, πριν από το ενοίκιο, πριν από τα ψώνια. Ό,τι δίνουμε πρώτο δείχνει σε ποιον εμπιστευόμαστε· ό,τι δίνουμε από τα περισσεύματα συχνά καταλήγει να λείπει.',
 			'finances.wisdom.texts.2' => 'Ο Θεός κοιτάζει την καρδιά περισσότερο από το ποσό. Ο R. G. LeTourneau, Αμερικανός βιομήχανος, έφτασε να δίνει το 90% του εισοδήματός του· του άρεσε να λέει ότι το φτυάρι του Θεού είναι μεγαλύτερο από το δικό του. Δίνε απλόχερα, όπως σπέρνεις.',
@@ -9401,7 +9411,7 @@ extension on TranslationsEl {
 			'invite.screen.discipleText' => 'Ο μελλοντικός μαθητής σου εγγράφεται με αυτόν τον σύνδεσμο: σου στέλνει αίτημα μαθητοποιού, που το αποδέχεσαι με ένα πάτημα. Μετά την πρώτη του εβδομάδα, ένας μήνας Premium για τον καθένα σας.',
 			'invite.screen.toDisciple' => 'Συνοδεύεις κάποιον; Στείλε τον σύνδεσμό σου ως μαθητοποιός',
 			'invite.screen.shareButton' => 'Κοινοποίηση του συνδέσμου μου',
-			'invite.screen.share' => ({required Object link}) => 'Σε προσκαλώ στο CMFI Connect, την εφαρμογή της κοινότητας για να καταγράφεις κάθε μέρα την πορεία σου με τον Θεό. Εγγράψου με τον σύνδεσμό μου: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Σε προσκαλώ στο CMFI Connect, την εφαρμογή της CMFI για να μεγαλώνεις με τον Θεό κάθε μέρα: η Βίβλος για ανάγνωση, ακρόαση και μελέτη, ύμνοι, προσευχή και περίοδοι απομόνωσης, διδασκαλίες, βιβλικά παιχνίδια, εκδηλώσεις, ακόμη και η ημερήσια αναφορά σου και τα οικονομικά σου. Γράψου με τον σύνδεσμό μου: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Σε προσκαλώ στο CMFI Connect για να σε συνοδεύω στην πορεία σου με τον Θεό. Εγγράψου με αυτόν τον σύνδεσμο και διάλεξέ με ως μαθητοποιό σου: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} άτομο προσκλήθηκε', other: '${n} άτομα προσκλήθηκαν', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} ολοκλήρωσε την πρώτη του εβδομάδα', other: '${n} ολοκλήρωσαν την πρώτη τους εβδομάδα', ), 
@@ -9476,13 +9486,13 @@ extension on TranslationsEl {
 			'reading.editTitle' => 'Επεξεργασία του βιβλίου',
 			'reading.save' => 'Αποθήκευση',
 			'reading.saved' => 'Το βιβλίο ενημερώθηκε.',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'Τα παιχνίδια έρχονται σύντομα',
 			'games.soonText' => 'Μάθε τον Λόγο παίζοντας: επίπεδα, πόντοι και πίνακας κατάταξης μεταξύ των μελών. Λίγη υπομονή ακόμη!',
 			'games.start' => 'Έναρξη',
 			'games.replay' => 'Παίξε ξανά',
 			'games.check' => 'Έλεγχος',
-			_ => null,
-		} ?? switch (path) {
 			'games.next' => 'Συνέχεια',
 			'games.locked' => 'Ολοκλήρωσε πρώτα το προηγούμενο μάθημα.',
 			'games.right' => 'Μπράβο!',

@@ -673,6 +673,7 @@ class _Translations$hymns$he extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'מספר, כותרת או מילים';
 	@override String get openNumber => 'עבור למספר';
+	@override String get backToTop => 'חזרה למעלה';
 	@override late final _Translations$hymns$tabs$he tabs = _Translations$hymns$tabs$he._(_root);
 	@override String get chooseBook => 'בחר את השירון';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
@@ -1199,6 +1200,7 @@ class _Translations$bibleStudy$he extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'מילון מקראי: ״${word}״';
 	@override String get noEntries => 'אין במילון ערך על הפסוקים האלה.';
 	@override String get inEnglish => 'הערכים באנגלית בינתיים.';
+	@override String get translatedByAi => 'ערכים שתורגמו מאנגלית בבינה מלאכותית.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, נחלת הכלל), דרך Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'עברית';
 	@override String get greek => 'יוונית';
@@ -4272,6 +4274,7 @@ class _Translations$bible$listen$he extends Translations$bible$listen$fr {
 	@override String get play => 'נגן';
 	@override String get pause => 'השהה';
 	@override String get creditHint => 'פתח את אתר Trésorsonore';
+	@override String get creditHintBsb => 'פתיחת האתר OpenBible.com';
 	@override String get progress => 'התקדמות הפרק';
 	@override String progressValue({required Object position, required Object duration}) => '${position} מתוך ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} דק׳ ${s} שנ׳';
@@ -4280,7 +4283,7 @@ class _Translations$bible$listen$he extends Translations$bible$listen$fr {
 	@override String get collapse => 'כווץ';
 	@override String get more => 'אפשרויות נוספות';
 	@override String get share => 'שתף';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'בחר את הספר והפרק';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · קול בלבד';
@@ -4288,8 +4291,8 @@ class _Translations$bible$listen$he extends Translations$bible$listen$fr {
 	@override String get variantMain => 'הגרסה הראשית';
 	@override String get variantVoice => 'קול בלבד';
 	@override String get read => 'קרא';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'הקול של Trésorsonore מקריא את תרגום לואי סגון 1910.';
+	@override String get voiceInfoBsb => 'בארי הייז קורא את Berean Standard Bible ‏(BSB).';
 	@override String get music => 'מוזיקת רקע';
 	@override String get noMusic => 'בלי מוזיקה';
 	@override String get musicLow => 'נמוכה';
@@ -4314,7 +4317,7 @@ class _Translations$bible$listen$he extends Translations$bible$listen$fr {
 	@override String get offline => 'אין רשת';
 	@override String get offlineText => 'הפרק הזה עדיין לא בטלפון שלך.';
 	@override String get phoneVoice => 'האזן בקול של הטלפון';
-	@override String get fromStart => 'Trésorsonore מקריא את הפרק מההתחלה.';
+	@override String fromStart({required Object voice}) => '${voice} מקריא את הפרק מההתחלה.';
 	@override String get fromChapter => 'האזן לפרק';
 	@override String get stopMusic => 'עצור את המוזיקה';
 	@override String get open => 'פתח את הנגן';
@@ -4366,6 +4369,8 @@ class _Translations$bible$studyHome$he extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'קטע או מילים';
 	@override String get concordance => 'מפתח מילים';
 	@override String get concordanceText => 'מילה בכל המקרא';
+	@override String get dictionary => 'מילון';
+	@override String get dictionaryText => 'אנשים, מקומות ומילים בכתבי הקודש';
 	@override String get meditation => 'הגות';
 	@override String get meditationText => 'פסוק היום, בהגות';
 	@override String get versions => 'תרגומים';
@@ -5273,7 +5278,7 @@ class _Translations$invite$screen$he extends Translations$invite$screen$fr {
 	@override String get discipleText => 'התלמיד העתידי שלך נרשם עם הקישור הזה: הוא שולח לך בקשת עושה תלמידים, שאתה מאשר בהקשה אחת. אחרי השבוע הראשון שלו, חודש Premium לכל אחד מכם.';
 	@override String get toDisciple => 'הולך עם מישהו? שלח את קישור עושה התלמידים שלך';
 	@override String get shareButton => 'שתף את הקישור שלי';
-	@override String share({required Object link}) => 'אני מזמין אותך ל-CMFI Connect, האפליקציה של הקהילה לרשום כל יום את ההליכה שלך עם אלוהים. הירשם עם הקישור שלי: ${link}';
+	@override String share({required Object link}) => 'הזמנה ממני ל-CMFI Connect, האפליקציה של CMFI לצמוח עם אלוהים בכל יום: כתבי הקודש לקריאה, להאזנה וללימוד, מזמורים, תפילה וזמני התבודדות, דרשות, משחקי תנ"ך, אירועים, ואפילו הדוח היומי והכספים שלך. הירשם/י עם הקישור שלי: ${link}';
 	@override String discipleShare({required Object link}) => 'אני מזמין אותך ל-CMFI Connect כדי ללכת איתך עם אלוהים. הירשם עם הקישור הזה ובחר בי כעושה התלמידים שלך: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
 		one: 'אדם אחד הוזמן',
@@ -7217,6 +7222,7 @@ extension on TranslationsHe {
 			'admin.empty' => 'עדיין אין מנהל.',
 			'hymns.searchHint' => 'מספר, כותרת או מילים',
 			'hymns.openNumber' => 'עבור למספר',
+			'hymns.backToTop' => 'חזרה למעלה',
 			'hymns.tabs.all' => 'הכול',
 			'hymns.tabs.favorites' => 'מועדפים',
 			'hymns.tabs.recent' => 'אחרונים',
@@ -7595,9 +7601,9 @@ extension on TranslationsHe {
 			'premium.yearText' => 'סיפור השנה שלך: הנאמנות שלך, זמן התפילה שלך, רגעי השיא שלך, לשמירה ולשיתוף.',
 			'premium.freeForAll' => 'המקרא, התפילה, הריטריטים, הדוח והשירים נשארים חינם לכולם.',
 			'premium.includes' => 'עם Premium',
-			'premium.end.channel' => 'סיום Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'סיום Premium',
 			'premium.end.weekTitle' => 'ה-Premium שלך מסתיים בקרוב',
 			'premium.end.weekBody' => ({required Object date}) => 'נותרו 7 ימים, עד ${date}. הארך אותו כדי לשמור על השנה ועל הווידג׳ט שלך.',
 			'premium.end.dayTitle' => 'ה-Premium שלך מסתיים מחר',
@@ -8062,6 +8068,7 @@ extension on TranslationsHe {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'מילון מקראי: ״${word}״',
 			'bibleStudy.noEntries' => 'אין במילון ערך על הפסוקים האלה.',
 			'bibleStudy.inEnglish' => 'הערכים באנגלית בינתיים.',
+			'bibleStudy.translatedByAi' => 'ערכים שתורגמו מאנגלית בבינה מלאכותית.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, נחלת הכלל), דרך Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'עברית',
 			'bibleStudy.greek' => 'יוונית',
@@ -8108,10 +8115,10 @@ extension on TranslationsHe {
 			'bible.removeDownload' => 'הסר מהטלפון',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'להסיר את ${version} מהטלפון שלך?',
 			'bible.removeDownloadText' => 'הפרקים שכבר קראת נשארים זמינים במצב לא מקוון.',
-			'bible.offline' => 'הפרק הזה עדיין לא בטלפון שלך. התחבר שוב לרשת, או הורד את המקרא הזה כדי לקרוא אותו בלי רשת.',
-			'bible.notInVersion' => 'הקטע הזה אינו בתרגום הזה.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'הפרק הזה עדיין לא בטלפון שלך. התחבר שוב לרשת, או הורד את המקרא הזה כדי לקרוא אותו בלי רשת.',
+			'bible.notInVersion' => 'הקטע הזה אינו בתרגום הזה.',
 			'bible.marks' => 'הפסוקים שלי',
 			'bible.favorites' => 'שמורים',
 			'bible.highlights' => 'מסומנים',
@@ -8180,6 +8187,7 @@ extension on TranslationsHe {
 			'bible.listen.play' => 'נגן',
 			'bible.listen.pause' => 'השהה',
 			'bible.listen.creditHint' => 'פתח את אתר Trésorsonore',
+			'bible.listen.creditHintBsb' => 'פתיחת האתר OpenBible.com',
 			'bible.listen.progress' => 'התקדמות הפרק',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} מתוך ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} דק׳ ${s} שנ׳',
@@ -8188,7 +8196,7 @@ extension on TranslationsHe {
 			'bible.listen.collapse' => 'כווץ',
 			'bible.listen.more' => 'אפשרויות נוספות',
 			'bible.listen.share' => 'שתף',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'בחר את הספר והפרק',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · קול בלבד',
@@ -8196,8 +8204,8 @@ extension on TranslationsHe {
 			'bible.listen.variantMain' => 'הגרסה הראשית',
 			'bible.listen.variantVoice' => 'קול בלבד',
 			'bible.listen.read' => 'קרא',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'הקול של Trésorsonore מקריא את תרגום לואי סגון 1910.',
+			'bible.listen.voiceInfoBsb' => 'בארי הייז קורא את Berean Standard Bible ‏(BSB).',
 			'bible.listen.music' => 'מוזיקת רקע',
 			'bible.listen.noMusic' => 'בלי מוזיקה',
 			'bible.listen.musicLow' => 'נמוכה',
@@ -8218,7 +8226,7 @@ extension on TranslationsHe {
 			'bible.listen.offline' => 'אין רשת',
 			'bible.listen.offlineText' => 'הפרק הזה עדיין לא בטלפון שלך.',
 			'bible.listen.phoneVoice' => 'האזן בקול של הטלפון',
-			'bible.listen.fromStart' => 'Trésorsonore מקריא את הפרק מההתחלה.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} מקריא את הפרק מההתחלה.',
 			'bible.listen.fromChapter' => 'האזן לפרק',
 			'bible.listen.stopMusic' => 'עצור את המוזיקה',
 			'bible.listen.open' => 'פתח את הנגן',
@@ -8275,6 +8283,8 @@ extension on TranslationsHe {
 			'bible.studyHome.searchText' => 'קטע או מילים',
 			'bible.studyHome.concordance' => 'מפתח מילים',
 			'bible.studyHome.concordanceText' => 'מילה בכל המקרא',
+			'bible.studyHome.dictionary' => 'מילון',
+			'bible.studyHome.dictionaryText' => 'אנשים, מקומות ומילים בכתבי הקודש',
 			'bible.studyHome.meditation' => 'הגות',
 			'bible.studyHome.meditationText' => 'פסוק היום, בהגות',
 			'bible.studyHome.versions' => 'תרגומים',
@@ -8619,13 +8629,13 @@ extension on TranslationsHe {
 			'biblePlan.newTestament' => 'הברית החדשה',
 			'biblePlan.order' => 'סדר',
 			'biblePlan.orders.canonical' => 'ספר אחר ספר',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'ישנה + חדשה בכל יום',
 			'biblePlan.reminder' => 'תזכורת יומית',
 			'biblePlan.reminderAt' => 'שעת התזכורת',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} פרקים ב-${days} ימים, בערך ${perDay} ביום',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'פרק אחד', two: 'שני פרקים', other: '${n} פרקים', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'ב-${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'בערך ${perDay} ביום',
 			'biblePlan.customDays' => 'מספר ימים',
@@ -9133,13 +9143,13 @@ extension on TranslationsHe {
 			'finances.wisdom.titles.4' => 'כרית לבלתי צפוי',
 			'finances.wisdom.titles.5' => 'סכומים קטנים מצטברים',
 			'finances.wisdom.titles.6' => 'לתת לכל מטבע תפקיד',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'לחיות מתחת ליכולת',
 			'finances.wisdom.titles.8' => 'אין חוב חדש',
 			'finances.wisdom.titles.9' => 'כדור השלג',
 			'finances.wisdom.titles.10' => 'הסתפקות',
 			'finances.wisdom.titles.11' => 'להרוויח, לחסוך, לתת',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'הכסף שלך לא שייך לך; אתה מנהל אותו. מה שאתה מרוויח הופקד בידך על ידי אלוהים, וכל הוצאה היא החלטה שמתקבלת בשמו. לנהל אותו בקפידה זו כבר עבודת אלוהים.',
 			'finances.wisdom.texts.1' => 'ביום שההכנסה מגיעה, הפרש קודם את המעשר, לפני שכר הדירה, לפני הקניות. מה שאנחנו נותנים ראשון מראה במי אנחנו בוטחים; מה שנותנים מהשאריות בדרך כלל חסר בסוף.',
 			'finances.wisdom.texts.2' => 'אלוהים מסתכל על הלב יותר מעל הסכום. ר. ג. לטורנו, תעשיין אמריקאי, הגיע לתת 90% מהכנסותיו; הוא אהב לומר שהאת של אלוהים גדול משלו. תן בנדיבות, כמו שזורעים.',
@@ -9574,7 +9584,7 @@ extension on TranslationsHe {
 			'invite.screen.discipleText' => 'התלמיד העתידי שלך נרשם עם הקישור הזה: הוא שולח לך בקשת עושה תלמידים, שאתה מאשר בהקשה אחת. אחרי השבוע הראשון שלו, חודש Premium לכל אחד מכם.',
 			'invite.screen.toDisciple' => 'הולך עם מישהו? שלח את קישור עושה התלמידים שלך',
 			'invite.screen.shareButton' => 'שתף את הקישור שלי',
-			'invite.screen.share' => ({required Object link}) => 'אני מזמין אותך ל-CMFI Connect, האפליקציה של הקהילה לרשום כל יום את ההליכה שלך עם אלוהים. הירשם עם הקישור שלי: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'הזמנה ממני ל-CMFI Connect, האפליקציה של CMFI לצמוח עם אלוהים בכל יום: כתבי הקודש לקריאה, להאזנה וללימוד, מזמורים, תפילה וזמני התבודדות, דרשות, משחקי תנ"ך, אירועים, ואפילו הדוח היומי והכספים שלך. הירשם/י עם הקישור שלי: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'אני מזמין אותך ל-CMFI Connect כדי ללכת איתך עם אלוהים. הירשם עם הקישור הזה ובחר בי כעושה התלמידים שלך: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'אדם אחד הוזמן', two: '${n} אנשים הוזמנו', other: '${n} אנשים הוזמנו', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: '${n} השלים את השבוע הראשון', two: '${n} השלימו את השבוע הראשון', other: '${n} השלימו את השבוע הראשון', ), 
@@ -9647,13 +9657,13 @@ extension on TranslationsHe {
 			'reading.bookOf' => ({required Object title}) => 'ספר: ${title}',
 			'reading.edit' => 'ערוך',
 			'reading.editTitle' => 'ערוך את הספר',
+			_ => null,
+		} ?? switch (path) {
 			'reading.save' => 'שמור',
 			'reading.saved' => 'הספר עודכן.',
 			'games.soonTitle' => 'משחקים בקרוב',
 			'games.soonText' => 'למד את הדבר תוך כדי משחק: שלבים, נקודות ולוח מובילים בין החברים. עוד קצת סבלנות!',
 			'games.start' => 'התחל',
-			_ => null,
-		} ?? switch (path) {
 			'games.replay' => 'שחק שוב',
 			'games.check' => 'בדוק',
 			'games.next' => 'המשך',

@@ -605,7 +605,10 @@ $HymnAudioCopyWith<$Res>? get audio {
 /// @nodoc
 mixin _$HymnAudio {
 
- String get url; int get durationSeconds; int get sizeBytes;
+ String get url; int get durationSeconds; int get sizeBytes;/// Who to credit for the recording, when its licence asks for it
+/// (CC BY): shown as it is, like a copyright line, never translated.
+ String get credit;/// Opened on a tap on [credit]: the licence or the source.
+ String? get creditUrl;
 /// Create a copy of HymnAudio
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -618,16 +621,16 @@ $HymnAudioCopyWith<HymnAudio> get copyWith => _$HymnAudioCopyWithImpl<HymnAudio>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnAudio&&(identical(other.url, url) || other.url == url)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnAudio&&(identical(other.url, url) || other.url == url)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.creditUrl, creditUrl) || other.creditUrl == creditUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,url,durationSeconds,sizeBytes);
+int get hashCode => Object.hash(runtimeType,url,durationSeconds,sizeBytes,credit,creditUrl);
 
 @override
 String toString() {
-  return 'HymnAudio(url: $url, durationSeconds: $durationSeconds, sizeBytes: $sizeBytes)';
+  return 'HymnAudio(url: $url, durationSeconds: $durationSeconds, sizeBytes: $sizeBytes, credit: $credit, creditUrl: $creditUrl)';
 }
 
 
@@ -638,7 +641,7 @@ abstract mixin class $HymnAudioCopyWith<$Res>  {
   factory $HymnAudioCopyWith(HymnAudio value, $Res Function(HymnAudio) _then) = _$HymnAudioCopyWithImpl;
 @useResult
 $Res call({
- String url, int durationSeconds, int sizeBytes
+ String url, int durationSeconds, int sizeBytes, String credit, String? creditUrl
 });
 
 
@@ -655,12 +658,14 @@ class _$HymnAudioCopyWithImpl<$Res>
 
 /// Create a copy of HymnAudio
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? url = null,Object? durationSeconds = null,Object? sizeBytes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? url = null,Object? durationSeconds = null,Object? sizeBytes = null,Object? credit = null,Object? creditUrl = freezed,}) {
   return _then(_self.copyWith(
 url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
-as int,
+as int,credit: null == credit ? _self.credit : credit // ignore: cast_nullable_to_non_nullable
+as String,creditUrl: freezed == creditUrl ? _self.creditUrl : creditUrl // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -745,10 +750,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String url,  int durationSeconds,  int sizeBytes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String url,  int durationSeconds,  int sizeBytes,  String credit,  String? creditUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _HymnAudio() when $default != null:
-return $default(_that.url,_that.durationSeconds,_that.sizeBytes);case _:
+return $default(_that.url,_that.durationSeconds,_that.sizeBytes,_that.credit,_that.creditUrl);case _:
   return orElse();
 
 }
@@ -766,10 +771,10 @@ return $default(_that.url,_that.durationSeconds,_that.sizeBytes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String url,  int durationSeconds,  int sizeBytes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String url,  int durationSeconds,  int sizeBytes,  String credit,  String? creditUrl)  $default,) {final _that = this;
 switch (_that) {
 case _HymnAudio():
-return $default(_that.url,_that.durationSeconds,_that.sizeBytes);case _:
+return $default(_that.url,_that.durationSeconds,_that.sizeBytes,_that.credit,_that.creditUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -786,10 +791,10 @@ return $default(_that.url,_that.durationSeconds,_that.sizeBytes);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String url,  int durationSeconds,  int sizeBytes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String url,  int durationSeconds,  int sizeBytes,  String credit,  String? creditUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _HymnAudio() when $default != null:
-return $default(_that.url,_that.durationSeconds,_that.sizeBytes);case _:
+return $default(_that.url,_that.durationSeconds,_that.sizeBytes,_that.credit,_that.creditUrl);case _:
   return null;
 
 }
@@ -801,12 +806,17 @@ return $default(_that.url,_that.durationSeconds,_that.sizeBytes);case _:
 @JsonSerializable()
 
 class _HymnAudio extends HymnAudio {
-  const _HymnAudio({required this.url, this.durationSeconds = 0, this.sizeBytes = 0}): super._();
+  const _HymnAudio({required this.url, this.durationSeconds = 0, this.sizeBytes = 0, this.credit = '', this.creditUrl}): super._();
   factory _HymnAudio.fromJson(Map<String, dynamic> json) => _$HymnAudioFromJson(json);
 
 @override final  String url;
 @override@JsonKey() final  int durationSeconds;
 @override@JsonKey() final  int sizeBytes;
+/// Who to credit for the recording, when its licence asks for it
+/// (CC BY): shown as it is, like a copyright line, never translated.
+@override@JsonKey() final  String credit;
+/// Opened on a tap on [credit]: the licence or the source.
+@override final  String? creditUrl;
 
 /// Create a copy of HymnAudio
 /// with the given fields replaced by the non-null parameter values.
@@ -821,16 +831,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnAudio&&(identical(other.url, url) || other.url == url)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnAudio&&(identical(other.url, url) || other.url == url)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.creditUrl, creditUrl) || other.creditUrl == creditUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,url,durationSeconds,sizeBytes);
+int get hashCode => Object.hash(runtimeType,url,durationSeconds,sizeBytes,credit,creditUrl);
 
 @override
 String toString() {
-  return 'HymnAudio(url: $url, durationSeconds: $durationSeconds, sizeBytes: $sizeBytes)';
+  return 'HymnAudio(url: $url, durationSeconds: $durationSeconds, sizeBytes: $sizeBytes, credit: $credit, creditUrl: $creditUrl)';
 }
 
 
@@ -841,7 +851,7 @@ abstract mixin class _$HymnAudioCopyWith<$Res> implements $HymnAudioCopyWith<$Re
   factory _$HymnAudioCopyWith(_HymnAudio value, $Res Function(_HymnAudio) _then) = __$HymnAudioCopyWithImpl;
 @override @useResult
 $Res call({
- String url, int durationSeconds, int sizeBytes
+ String url, int durationSeconds, int sizeBytes, String credit, String? creditUrl
 });
 
 
@@ -858,12 +868,14 @@ class __$HymnAudioCopyWithImpl<$Res>
 
 /// Create a copy of HymnAudio
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? url = null,Object? durationSeconds = null,Object? sizeBytes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? url = null,Object? durationSeconds = null,Object? sizeBytes = null,Object? credit = null,Object? creditUrl = freezed,}) {
   return _then(_HymnAudio(
 url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
-as int,
+as int,credit: null == credit ? _self.credit : credit // ignore: cast_nullable_to_non_nullable
+as String,creditUrl: freezed == creditUrl ? _self.creditUrl : creditUrl // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

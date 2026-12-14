@@ -663,6 +663,7 @@ class _Translations$hymns$sw extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Namba, kichwa au maneno';
 	@override String get openNumber => 'Nenda kwenye namba';
+	@override String get backToTop => 'Rudi juu';
 	@override late final _Translations$hymns$tabs$sw tabs = _Translations$hymns$tabs$sw._(_root);
 	@override String get chooseBook => 'Chagua kitabu cha nyimbo';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
@@ -1173,6 +1174,7 @@ class _Translations$bibleStudy$sw extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Kamusi ya Biblia: “${word}”';
 	@override String get noEntries => 'Kamusi haina makala kuhusu mistari hii.';
 	@override String get inEnglish => 'Makala kwa sasa ziko kwa Kiingereza.';
+	@override String get translatedByAi => 'Makala yametafsiriwa kutoka Kiingereza kwa akili bandia.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, mali ya umma), kupitia Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Kiebrania';
 	@override String get greek => 'Kigiriki';
@@ -4133,6 +4135,7 @@ class _Translations$bible$listen$sw extends Translations$bible$listen$fr {
 	@override String get play => 'Sikiliza';
 	@override String get pause => 'Sitisha';
 	@override String get creditHint => 'Fungua tovuti ya Trésorsonore';
+	@override String get creditHintBsb => 'Fungua tovuti ya OpenBible.com';
 	@override String get progress => 'Maendeleo ya sura';
 	@override String progressValue({required Object position, required Object duration}) => '${position} kati ya ${duration}';
 	@override String minutes({required Object m, required Object s}) => 'dak ${m} sek ${s}';
@@ -4141,7 +4144,7 @@ class _Translations$bible$listen$sw extends Translations$bible$listen$fr {
 	@override String get collapse => 'Punguza';
 	@override String get more => 'Chaguo zaidi';
 	@override String get share => 'Shiriki';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Chagua kitabu na sura';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Sauti pekee';
@@ -4149,8 +4152,8 @@ class _Translations$bible$listen$sw extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Toleo kuu';
 	@override String get variantVoice => 'Sauti pekee';
 	@override String get read => 'Soma';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Sauti ya Trésorsonore inasoma Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays anasoma Berean Standard Bible (BSB).';
 	@override String get music => 'Muziki wa nyuma';
 	@override String get noMusic => 'Bila muziki';
 	@override String get musicLow => 'Chini';
@@ -4174,7 +4177,7 @@ class _Translations$bible$listen$sw extends Translations$bible$listen$fr {
 	@override String get offline => 'Hakuna mtandao';
 	@override String get offlineText => 'Sura hii bado haiko kwenye simu yako.';
 	@override String get phoneVoice => 'Sikiliza kwa sauti ya simu';
-	@override String get fromStart => 'Trésorsonore inasoma sura tangu mwanzo.';
+	@override String fromStart({required Object voice}) => '${voice} inasoma sura tangu mwanzo.';
 	@override String get fromChapter => 'Sikiliza sura';
 	@override String get stopMusic => 'Simamisha muziki';
 	@override String get open => 'Fungua usikilizaji';
@@ -4226,6 +4229,8 @@ class _Translations$bible$studyHome$sw extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Kifungu au maneno';
 	@override String get concordance => 'Itifaki';
 	@override String get concordanceText => 'Neno katika Biblia nzima';
+	@override String get dictionary => 'Kamusi';
+	@override String get dictionaryText => 'Watu, mahali na maneno ya Biblia';
 	@override String get meditation => 'Tafakari';
 	@override String get meditationText => 'Mstari wa siku, uliotafakariwa';
 	@override String get versions => 'Matoleo';
@@ -5111,7 +5116,7 @@ class _Translations$invite$screen$sw extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Mwanafunzi wako wa baadaye anajisajili kwa kiungo hiki: anakutumia ombi la mfanya wanafunzi, unalikubali kwa mguso mmoja. Baada ya wiki yao ya kwanza, mwezi wa Premium kwa kila mmoja wenu.';
 	@override String get toDisciple => 'Unatembea na mtu? Tuma kiungo chako cha mfanya wanafunzi';
 	@override String get shareButton => 'Shiriki kiungo changu';
-	@override String share({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya jumuiya ya kuandika safari yako na Mungu kila siku. Jisajili kwa kiungo changu: ${link}';
+	@override String share({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya CMFI ya kukua na Mungu kila siku: Biblia ya kusoma, kusikiliza na kujifunza, nyimbo, maombi na mafungo, mafundisho, michezo ya Biblia, matukio, na hata ripoti yako ya kila siku na fedha zako. Jisajili kwa kiungo changu: ${link}';
 	@override String discipleShare({required Object link}) => 'Nakualika kwenye CMFI Connect ili nitembee nawe pamoja na Mungu. Jisajili kwa kiungo hiki na unichague kama mfanya wanafunzi wako: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
 		one: 'Mtu ${n} amealikwa',
@@ -7046,6 +7051,7 @@ extension on TranslationsSw {
 			'admin.empty' => 'Hakuna admin kwa sasa.',
 			'hymns.searchHint' => 'Namba, kichwa au maneno',
 			'hymns.openNumber' => 'Nenda kwenye namba',
+			'hymns.backToTop' => 'Rudi juu',
 			'hymns.tabs.all' => 'Zote',
 			'hymns.tabs.favorites' => 'Vipendwa',
 			'hymns.tabs.recent' => 'Za karibuni',
@@ -7424,9 +7430,9 @@ extension on TranslationsSw {
 			'premium.yearText' => 'Simulizi ya mwaka wako: uaminifu wako, nyakati zako za maombi, matukio yako makuu, ya kuhifadhi na kushiriki.',
 			'premium.freeForAll' => 'Biblia, maombi, mafungo, ripoti na nyimbo zinabaki bure kwa wote.',
 			'premium.includes' => 'Ukiwa na Premium',
-			'premium.end.channel' => 'Mwisho wa Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Mwisho wa Premium',
 			'premium.end.weekTitle' => 'Premium yako inaisha hivi karibuni',
 			'premium.end.weekBody' => ({required Object date}) => 'Zimebaki siku 7, hadi ${date}. Iongeze ili uhifadhi mwaka wako na wijeti yako.',
 			'premium.end.dayTitle' => 'Premium yako inaisha kesho',
@@ -7891,6 +7897,7 @@ extension on TranslationsSw {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Kamusi ya Biblia: “${word}”',
 			'bibleStudy.noEntries' => 'Kamusi haina makala kuhusu mistari hii.',
 			'bibleStudy.inEnglish' => 'Makala kwa sasa ziko kwa Kiingereza.',
+			'bibleStudy.translatedByAi' => 'Makala yametafsiriwa kutoka Kiingereza kwa akili bandia.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, mali ya umma), kupitia Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Kiebrania',
 			'bibleStudy.greek' => 'Kigiriki',
@@ -7937,10 +7944,10 @@ extension on TranslationsSw {
 			'bible.removeDownload' => 'Ondoa kwenye simu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Ondoa ${version} kwenye simu?',
 			'bible.removeDownloadText' => 'Sura ulizokwisha kusoma zinabaki kupatikana bila mtandao.',
-			'bible.offline' => 'Sura hii bado haiko kwenye simu yako. Unganisha tena, au pakua Biblia hii ili uisome bila mtandao.',
-			'bible.notInVersion' => 'Kifungu hiki hakimo katika toleo hili.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Sura hii bado haiko kwenye simu yako. Unganisha tena, au pakua Biblia hii ili uisome bila mtandao.',
+			'bible.notInVersion' => 'Kifungu hiki hakimo katika toleo hili.',
 			'bible.marks' => 'Mistari yangu',
 			'bible.favorites' => 'Vipendwa',
 			'bible.highlights' => 'Iliyoangaziwa',
@@ -8009,6 +8016,7 @@ extension on TranslationsSw {
 			'bible.listen.play' => 'Sikiliza',
 			'bible.listen.pause' => 'Sitisha',
 			'bible.listen.creditHint' => 'Fungua tovuti ya Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Fungua tovuti ya OpenBible.com',
 			'bible.listen.progress' => 'Maendeleo ya sura',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} kati ya ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => 'dak ${m} sek ${s}',
@@ -8017,7 +8025,7 @@ extension on TranslationsSw {
 			'bible.listen.collapse' => 'Punguza',
 			'bible.listen.more' => 'Chaguo zaidi',
 			'bible.listen.share' => 'Shiriki',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Chagua kitabu na sura',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Sauti pekee',
@@ -8025,8 +8033,8 @@ extension on TranslationsSw {
 			'bible.listen.variantMain' => 'Toleo kuu',
 			'bible.listen.variantVoice' => 'Sauti pekee',
 			'bible.listen.read' => 'Soma',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Sauti ya Trésorsonore inasoma Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays anasoma Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Muziki wa nyuma',
 			'bible.listen.noMusic' => 'Bila muziki',
 			'bible.listen.musicLow' => 'Chini',
@@ -8047,7 +8055,7 @@ extension on TranslationsSw {
 			'bible.listen.offline' => 'Hakuna mtandao',
 			'bible.listen.offlineText' => 'Sura hii bado haiko kwenye simu yako.',
 			'bible.listen.phoneVoice' => 'Sikiliza kwa sauti ya simu',
-			'bible.listen.fromStart' => 'Trésorsonore inasoma sura tangu mwanzo.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} inasoma sura tangu mwanzo.',
 			'bible.listen.fromChapter' => 'Sikiliza sura',
 			'bible.listen.stopMusic' => 'Simamisha muziki',
 			'bible.listen.open' => 'Fungua usikilizaji',
@@ -8104,6 +8112,8 @@ extension on TranslationsSw {
 			'bible.studyHome.searchText' => 'Kifungu au maneno',
 			'bible.studyHome.concordance' => 'Itifaki',
 			'bible.studyHome.concordanceText' => 'Neno katika Biblia nzima',
+			'bible.studyHome.dictionary' => 'Kamusi',
+			'bible.studyHome.dictionaryText' => 'Watu, mahali na maneno ya Biblia',
 			'bible.studyHome.meditation' => 'Tafakari',
 			'bible.studyHome.meditationText' => 'Mstari wa siku, uliotafakariwa',
 			'bible.studyHome.versions' => 'Matoleo',
@@ -8448,13 +8458,13 @@ extension on TranslationsSw {
 			'biblePlan.newTestament' => 'Agano Jipya',
 			'biblePlan.order' => 'Mpangilio',
 			'biblePlan.orders.canonical' => 'Kitabu baada ya kitabu',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AK + AJ kila siku',
 			'biblePlan.reminder' => 'Kikumbusho kila siku',
 			'biblePlan.reminderAt' => 'Saa ya kikumbusho',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => 'Sura ${chapters} kwa siku ${days}, takriban ${perDay} kwa siku',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'sura ${n}', other: 'sura ${n}', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'kwa ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'takriban ${perDay} kwa siku',
 			'biblePlan.customDays' => 'Idadi ya siku',
@@ -8962,13 +8972,13 @@ extension on TranslationsSw {
 			'finances.wisdom.titles.4' => 'Akiba ya dharura',
 			'finances.wisdom.titles.5' => 'Vidogo huongezeka',
 			'finances.wisdom.titles.6' => 'Kila shilingi na kazi yake',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Ishi chini ya uwezo wako',
 			'finances.wisdom.titles.8' => 'Hakuna deni jipya',
 			'finances.wisdom.titles.9' => 'Mpira wa theluji',
 			'finances.wisdom.titles.10' => 'Kuridhika',
 			'finances.wisdom.titles.11' => 'Pata, weka akiba, toa',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Pesa zako si mali yako; wewe ni msimamizi wake. Unachopata umekabidhiwa na Mungu, na kila matumizi ni uamuzi unaofanywa kwa jina lake. Kuzisimamia kwa uangalifu tayari ni ibada.',
 			'finances.wisdom.texts.1' => 'Siku pato linapoingia, weka zaka kando kwanza, kabla ya kodi ya nyumba, kabla ya manunuzi. Tunachotoa kwanza kinaonyesha tunayemtumaini; tunachotoa kutoka kwenye mabaki mara nyingi huishia kukosekana.',
 			'finances.wisdom.texts.2' => 'Mungu anatazama moyo kuliko kiasi. R. G. LeTourneau, mwenye viwanda Mmarekani, aliishia kutoa 90% ya mapato yake; alipenda kusema kwamba sepetu ya Mungu ni kubwa kuliko yake. Toa kwa ukarimu, kama unavyopanda mbegu.',
@@ -9401,7 +9411,7 @@ extension on TranslationsSw {
 			'invite.screen.discipleText' => 'Mwanafunzi wako wa baadaye anajisajili kwa kiungo hiki: anakutumia ombi la mfanya wanafunzi, unalikubali kwa mguso mmoja. Baada ya wiki yao ya kwanza, mwezi wa Premium kwa kila mmoja wenu.',
 			'invite.screen.toDisciple' => 'Unatembea na mtu? Tuma kiungo chako cha mfanya wanafunzi',
 			'invite.screen.shareButton' => 'Shiriki kiungo changu',
-			'invite.screen.share' => ({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya jumuiya ya kuandika safari yako na Mungu kila siku. Jisajili kwa kiungo changu: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Nakualika kwenye CMFI Connect, programu ya CMFI ya kukua na Mungu kila siku: Biblia ya kusoma, kusikiliza na kujifunza, nyimbo, maombi na mafungo, mafundisho, michezo ya Biblia, matukio, na hata ripoti yako ya kila siku na fedha zako. Jisajili kwa kiungo changu: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Nakualika kwenye CMFI Connect ili nitembee nawe pamoja na Mungu. Jisajili kwa kiungo hiki na unichague kama mfanya wanafunzi wako: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Mtu ${n} amealikwa', other: 'Watu ${n} wamealikwa', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: '${n} amekamilisha wiki yake ya kwanza', other: '${n} wamekamilisha wiki yao ya kwanza', ), 
@@ -9476,13 +9486,13 @@ extension on TranslationsSw {
 			'reading.editTitle' => 'Hariri kitabu',
 			'reading.save' => 'Hifadhi',
 			'reading.saved' => 'Kitabu kimehaririwa.',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'Michezo inakuja hivi karibuni',
 			'games.soonText' => 'Jifunze Neno kwa kucheza: viwango, pointi na msimamo kati ya washirika. Subiri kidogo tu!',
 			'games.start' => 'Anza',
 			'games.replay' => 'Cheza tena',
 			'games.check' => 'Hakiki',
-			_ => null,
-		} ?? switch (path) {
 			'games.next' => 'Endelea',
 			'games.locked' => 'Kwanza maliza somo lililotangulia.',
 			'games.right' => 'Umefanya vizuri!',

@@ -1,5 +1,6 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/features/hymns/application/hymn_reader_settings.dart';
+import 'package:cmfi_connect/src/features/hymns/domain/hymn.dart';
 import 'package:cmfi_connect/src/features/hymns/presentation/widgets/hymn_view.dart';
 import 'package:cmfi_connect/src/features/hymns/presentation/widgets/lyrics_share_sheet.dart';
 import 'package:flutter/material.dart';
@@ -389,6 +390,59 @@ void main() {
 
     expect(find.byType(HymnView), findsOneWidget);
     expect(find.textContaining('N° '), findsOneWidget);
+  });
+
+  testWidgets('far down the list, a button brings it back to the top', (
+    tester,
+  ) async {
+    // a long book: the list goes on for several screens
+    final longBook = sampleHymnBook.copyWith(
+      hymnCount: 80,
+      hymns: [
+        for (var n = 1; n <= 80; n++)
+          Hymn(
+            number: n,
+            title: 'Cantique $n',
+            firstLine: 'Ligne $n',
+            parts: const [],
+          ),
+      ],
+    );
+    await pumpApp(
+      tester,
+      token: 't',
+      hymnsApi: FakeHymnsApi(books: [longBook, sampleEnglishBook]),
+      hymnStorage: FakeHymnBookStorage(bundled: [longBook, sampleEnglishBook]),
+      initialPreferences: tipSeen,
+    );
+    await openFromHome(tester, 'Cantiques');
+    await tester.pumpAndSettle();
+
+    final button = find.byTooltip('Revenir en haut');
+    // at the top: hidden, neither touched nor heard
+    expect(button.hitTestable(), findsNothing);
+    expect(find.bySemanticsLabel('Revenir en haut'), findsNothing);
+
+    // a little down: still hidden
+    await tester.drag(find.text('Cantique 1'), const Offset(0, -200));
+    await tester.pumpAndSettle();
+    expect(button.hitTestable(), findsNothing);
+
+    // more than a screen down: it comes
+    await tester.fling(find.text('Cantique 6'), const Offset(0, -1500), 3000);
+    await tester.pumpAndSettle();
+    expect(find.text('Cantique 1'), findsNothing);
+    expect(button.hitTestable(), findsOneWidget);
+
+    // touched: back to the album, and it leaves
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Rendons ministère au Seigneur, volume\u00A01'),
+      findsOneWidget,
+    );
+    expect(find.text('Cantique 1'), findsOneWidget);
+    expect(button.hitTestable(), findsNothing);
   });
 
   group('lines shared', () {

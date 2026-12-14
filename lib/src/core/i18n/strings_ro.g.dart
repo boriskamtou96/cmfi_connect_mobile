@@ -673,6 +673,7 @@ class _Translations$hymns$ro extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Număr, titlu sau cuvinte';
 	@override String get openNumber => 'Mergi la un număr';
+	@override String get backToTop => 'Înapoi sus';
 	@override late final _Translations$hymns$tabs$ro tabs = _Translations$hymns$tabs$ro._(_root);
 	@override String get chooseBook => 'Alege cărticica de cântări';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
@@ -1199,6 +1200,7 @@ class _Translations$bibleStudy$ro extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Dicționar biblic: „${word}”';
 	@override String get noEntries => 'Dicționarul nu are niciun articol despre aceste versete.';
 	@override String get inEnglish => 'Deocamdată articolele sunt în engleză.';
+	@override String get translatedByAi => 'Articole traduse din engleză cu inteligență artificială.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domeniu public), prin Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Ebraică';
 	@override String get greek => 'Greacă';
@@ -4272,6 +4274,7 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get play => 'Redă';
 	@override String get pause => 'Pauză';
 	@override String get creditHint => 'Deschide site-ul Trésorsonore';
+	@override String get creditHintBsb => 'Deschide site-ul OpenBible.com';
 	@override String get progress => 'Progresul capitolului';
 	@override String progressValue({required Object position, required Object duration}) => '${position} din ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4280,7 +4283,7 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get collapse => 'Restrânge';
 	@override String get more => 'Mai multe opțiuni';
 	@override String get share => 'Distribuie';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Alege cartea și capitolul';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Doar voce';
@@ -4288,8 +4291,8 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Versiunea principală';
 	@override String get variantVoice => 'Doar voce';
 	@override String get read => 'Citește';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Vocea Trésorsonore citește Biblia Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays citește Berean Standard Bible (BSB).';
 	@override String get music => 'Muzică de fundal';
 	@override String get noMusic => 'Fără muzică';
 	@override String get musicLow => 'Încet';
@@ -4314,7 +4317,7 @@ class _Translations$bible$listen$ro extends Translations$bible$listen$fr {
 	@override String get offline => 'Fără rețea';
 	@override String get offlineText => 'Acest capitol nu este încă pe telefonul tău.';
 	@override String get phoneVoice => 'Ascultă cu vocea telefonului';
-	@override String get fromStart => 'Trésorsonore citește capitolul de la început.';
+	@override String fromStart({required Object voice}) => '${voice} citește capitolul de la început.';
 	@override String get fromChapter => 'Ascultă capitolul';
 	@override String get stopMusic => 'Oprește muzica';
 	@override String get open => 'Deschide playerul';
@@ -4366,6 +4369,8 @@ class _Translations$bible$studyHome$ro extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Un pasaj sau cuvinte';
 	@override String get concordance => 'Concordanță';
 	@override String get concordanceText => 'Un cuvânt în toată Biblia';
+	@override String get dictionary => 'Dicționar';
+	@override String get dictionaryText => 'Persoane, locuri și cuvinte din Biblie';
 	@override String get meditation => 'Meditație';
 	@override String get meditationText => 'Versetul de azi, meditat';
 	@override String get versions => 'Versiuni';
@@ -5273,7 +5278,7 @@ class _Translations$invite$screen$ro extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Viitorul tău ucenic se înscrie cu acest link: îți trimite o cerere de ucenicizator, pe care o accepți dintr-o atingere. După prima lui săptămână, o lună de Premium pentru fiecare dintre voi.';
 	@override String get toDisciple => 'Însoțești pe cineva? Trimite-i linkul tău de ucenicizator';
 	@override String get shareButton => 'Împărtășește linkul meu';
-	@override String share({required Object link}) => 'Te invit pe CMFI Connect, aplicația comunității ca să-ți notezi zilnic umblarea cu Dumnezeu. Înscrie-te cu linkul meu: ${link}';
+	@override String share({required Object link}) => 'Te invit pe CMFI Connect, aplicația CMFI ca să crești cu Dumnezeu în fiecare zi: Biblia de citit, ascultat și studiat, cântări, rugăciune și retrageri, învățături, jocuri biblice, evenimente, și chiar raportul tău zilnic și finanțele tale. Înscrie-te cu linkul meu: ${link}';
 	@override String discipleShare({required Object link}) => 'Te invit pe CMFI Connect ca să te însoțesc în umblarea cu Dumnezeu. Înscrie-te cu acest link și alege-mă ca ucenicizator: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
 		one: '${n} persoană invitată',
@@ -7217,6 +7222,7 @@ extension on TranslationsRo {
 			'admin.empty' => 'Încă niciun administrator.',
 			'hymns.searchHint' => 'Număr, titlu sau cuvinte',
 			'hymns.openNumber' => 'Mergi la un număr',
+			'hymns.backToTop' => 'Înapoi sus',
 			'hymns.tabs.all' => 'Toate',
 			'hymns.tabs.favorites' => 'Favorite',
 			'hymns.tabs.recent' => 'Recente',
@@ -7595,9 +7601,9 @@ extension on TranslationsRo {
 			'premium.yearText' => 'Povestea anului tău: credincioșia ta, timpul tău de rugăciune, momentele tale de vârf, de păstrat și de împărtășit.',
 			'premium.freeForAll' => 'Biblia, rugăciunea, retragerile, raportul și cântările rămân gratuite pentru toți.',
 			'premium.includes' => 'Cu Premium',
-			'premium.end.channel' => 'Sfârșitul Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Sfârșitul Premium',
 			'premium.end.weekTitle' => 'Premium se termină în curând',
 			'premium.end.weekBody' => ({required Object date}) => 'Au mai rămas 7 zile, până pe ${date}. Prelungește-l ca să-ți păstrezi anul și widgetul.',
 			'premium.end.dayTitle' => 'Premium se termină mâine',
@@ -8062,6 +8068,7 @@ extension on TranslationsRo {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Dicționar biblic: „${word}”',
 			'bibleStudy.noEntries' => 'Dicționarul nu are niciun articol despre aceste versete.',
 			'bibleStudy.inEnglish' => 'Deocamdată articolele sunt în engleză.',
+			'bibleStudy.translatedByAi' => 'Articole traduse din engleză cu inteligență artificială.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domeniu public), prin Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Ebraică',
 			'bibleStudy.greek' => 'Greacă',
@@ -8108,10 +8115,10 @@ extension on TranslationsRo {
 			'bible.removeDownload' => 'Elimină de pe telefon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Elimini ${version} de pe telefon?',
 			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
-			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
-			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
+			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
 			'bible.marks' => 'Versetele mele',
 			'bible.favorites' => 'Salvate',
 			'bible.highlights' => 'Evidențiate',
@@ -8180,6 +8187,7 @@ extension on TranslationsRo {
 			'bible.listen.play' => 'Redă',
 			'bible.listen.pause' => 'Pauză',
 			'bible.listen.creditHint' => 'Deschide site-ul Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Deschide site-ul OpenBible.com',
 			'bible.listen.progress' => 'Progresul capitolului',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} din ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8188,7 +8196,7 @@ extension on TranslationsRo {
 			'bible.listen.collapse' => 'Restrânge',
 			'bible.listen.more' => 'Mai multe opțiuni',
 			'bible.listen.share' => 'Distribuie',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Alege cartea și capitolul',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Doar voce',
@@ -8196,8 +8204,8 @@ extension on TranslationsRo {
 			'bible.listen.variantMain' => 'Versiunea principală',
 			'bible.listen.variantVoice' => 'Doar voce',
 			'bible.listen.read' => 'Citește',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Vocea Trésorsonore citește Biblia Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays citește Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Muzică de fundal',
 			'bible.listen.noMusic' => 'Fără muzică',
 			'bible.listen.musicLow' => 'Încet',
@@ -8218,7 +8226,7 @@ extension on TranslationsRo {
 			'bible.listen.offline' => 'Fără rețea',
 			'bible.listen.offlineText' => 'Acest capitol nu este încă pe telefonul tău.',
 			'bible.listen.phoneVoice' => 'Ascultă cu vocea telefonului',
-			'bible.listen.fromStart' => 'Trésorsonore citește capitolul de la început.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} citește capitolul de la început.',
 			'bible.listen.fromChapter' => 'Ascultă capitolul',
 			'bible.listen.stopMusic' => 'Oprește muzica',
 			'bible.listen.open' => 'Deschide playerul',
@@ -8275,6 +8283,8 @@ extension on TranslationsRo {
 			'bible.studyHome.searchText' => 'Un pasaj sau cuvinte',
 			'bible.studyHome.concordance' => 'Concordanță',
 			'bible.studyHome.concordanceText' => 'Un cuvânt în toată Biblia',
+			'bible.studyHome.dictionary' => 'Dicționar',
+			'bible.studyHome.dictionaryText' => 'Persoane, locuri și cuvinte din Biblie',
 			'bible.studyHome.meditation' => 'Meditație',
 			'bible.studyHome.meditationText' => 'Versetul de azi, meditat',
 			'bible.studyHome.versions' => 'Versiuni',
@@ -8619,13 +8629,13 @@ extension on TranslationsRo {
 			'biblePlan.newTestament' => 'Noul Testament',
 			'biblePlan.order' => 'Ordine',
 			'biblePlan.orders.canonical' => 'Carte după carte',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'VT + NT în fiecare zi',
 			'biblePlan.reminder' => 'Memento zilnic',
 			'biblePlan.reminderAt' => 'Ora mementoului',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} capitole în ${days} zile, aproximativ ${perDay} pe zi',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} capitol', few: '${n} capitole', other: '${n} de capitole', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'în ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'aproximativ ${perDay} pe zi',
 			'biblePlan.customDays' => 'Număr de zile',
@@ -9133,13 +9143,13 @@ extension on TranslationsRo {
 			'finances.wisdom.titles.4' => 'O rezervă pentru neprevăzut',
 			'finances.wisdom.titles.5' => 'Sumele mici se adună',
 			'finances.wisdom.titles.6' => 'Dă fiecărui ban o misiune',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Trăiește sub posibilitățile tale',
 			'finances.wisdom.titles.8' => 'Nicio datorie nouă',
 			'finances.wisdom.titles.9' => 'Bulgărele de zăpadă',
 			'finances.wisdom.titles.10' => 'Mulțumirea',
 			'finances.wisdom.titles.11' => 'Câștigă, economisește, dă',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Banii tăi nu sunt ai tăi: tu doar îi administrezi. Ce câștigi îți este încredințat de Dumnezeu, iar fiecare cheltuială este o decizie luată în Numele Lui. A-i administra cu grijă este deja închinare.',
 			'finances.wisdom.texts.1' => 'În ziua în care vine venitul, pune mai întâi zeciuiala deoparte, înainte de chirie, înainte de cumpărături. Ce dăm primul arată în cine ne încredem; ce dăm din ce rămâne ajunge adesea să lipsească.',
 			'finances.wisdom.texts.2' => 'Dumnezeu se uită mai mult la inimă decât la sumă. R. G. LeTourneau, industriaș american, a ajuns să dea 90% din veniturile lui; îi plăcea să spună că lopata lui Dumnezeu e mai mare decât a lui. Dă cu dărnicie, cum semeni.',
@@ -9574,7 +9584,7 @@ extension on TranslationsRo {
 			'invite.screen.discipleText' => 'Viitorul tău ucenic se înscrie cu acest link: îți trimite o cerere de ucenicizator, pe care o accepți dintr-o atingere. După prima lui săptămână, o lună de Premium pentru fiecare dintre voi.',
 			'invite.screen.toDisciple' => 'Însoțești pe cineva? Trimite-i linkul tău de ucenicizator',
 			'invite.screen.shareButton' => 'Împărtășește linkul meu',
-			'invite.screen.share' => ({required Object link}) => 'Te invit pe CMFI Connect, aplicația comunității ca să-ți notezi zilnic umblarea cu Dumnezeu. Înscrie-te cu linkul meu: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Te invit pe CMFI Connect, aplicația CMFI ca să crești cu Dumnezeu în fiecare zi: Biblia de citit, ascultat și studiat, cântări, rugăciune și retrageri, învățături, jocuri biblice, evenimente, și chiar raportul tău zilnic și finanțele tale. Înscrie-te cu linkul meu: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Te invit pe CMFI Connect ca să te însoțesc în umblarea cu Dumnezeu. Înscrie-te cu acest link și alege-mă ca ucenicizator: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} persoană invitată', few: '${n} persoane invitate', other: '${n} de persoane invitate', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} și-a făcut prima săptămână', few: '${n} și-au făcut prima săptămână', other: '${n} și-au făcut prima săptămână', ), 
@@ -9647,13 +9657,13 @@ extension on TranslationsRo {
 			'reading.bookOf' => ({required Object title}) => 'Carte: ${title}',
 			'reading.edit' => 'Modifică',
 			'reading.editTitle' => 'Modifică cartea',
+			_ => null,
+		} ?? switch (path) {
 			'reading.save' => 'Salvează',
 			'reading.saved' => 'Carte actualizată.',
 			'games.soonTitle' => 'Jocurile vin în curând',
 			'games.soonText' => 'Învață Cuvântul jucându-te: niveluri, puncte și un clasament între membri. Încă puțină răbdare!',
 			'games.start' => 'Începe',
-			_ => null,
-		} ?? switch (path) {
 			'games.replay' => 'Joacă din nou',
 			'games.check' => 'Verifică',
 			'games.next' => 'Continuă',

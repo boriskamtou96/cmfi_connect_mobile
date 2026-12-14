@@ -114,14 +114,16 @@ class StudySource extends StatelessWidget {
   }
 }
 
-/// The lines under the articles: the source, and "in English" when the
-/// dictionary isn't in the app's language.
+/// The lines under the articles: the source, "in English" when the
+/// dictionary isn't in the app's language, and that a translated one
+/// (French) was translated by machine.
 List<String> dictionarySourceLines(
   Translations t,
   BibleDictionary dictionary,
 ) => [
   if (dictionary.language != LocaleSettings.currentLocale.languageCode)
     t.bibleStudy.inEnglish,
+  if (dictionary.language != 'en') t.bibleStudy.translatedByAi,
   t.bibleStudy.dictionarySource,
 ];
 

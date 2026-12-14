@@ -4,7 +4,7 @@ import 'package:cmfi_connect/src/core/services/ambient_player.dart';
 import 'package:cmfi_connect/src/core/services/audio_playback.dart';
 import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/features/bible/application/ambient_music.dart';
-import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_recordings.dart';
 import 'package:cmfi_connect/src/features/bible/domain/ambience.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
 import 'package:flutter/painting.dart';

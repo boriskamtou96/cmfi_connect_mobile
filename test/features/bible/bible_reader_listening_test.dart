@@ -8,9 +8,9 @@ import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_home.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_listening.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_recordings.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_settings.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
-import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/domain/reading_plan.dart';
@@ -27,14 +27,18 @@ import '../../helpers/bible_fakes.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
-  late TresorsonoreManifest manifest;
+  late BibleRecordings manifest;
 
   setUpAll(() async {
     await initializeDateFormatting();
-    manifest = TresorsonoreManifest.parse(
-      jsonDecode(File('assets/bible/tresorsonore.json').readAsStringSync())
-          as Map<String, dynamic>,
-    );
+    // the recorded Bibles as kept in the app: Trésorsonore, the BSB
+    manifest = BibleRecordings.merge([
+      for (final file in ['tresorsonore', 'audio_bsb'])
+        BibleRecordings.parse(
+          jsonDecode(File('assets/bible/$file.json').readAsStringSync())
+              as Map<String, dynamic>,
+        ),
+    ]);
   });
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
 
@@ -57,7 +61,7 @@ void main() {
         bibleTabProvider.overrideWithBuild((ref, _) => BibleTabPage.reader),
         bibleReaderV2Provider.overrideWithBuild((ref, _) => v2),
         bibleAudioFilesProvider.overrideWithValue(FakeBibleAudioFiles()),
-        tresorsonoreProvider.overrideWith((ref) async => manifest),
+        bibleRecordingsProvider.overrideWith((ref) async => manifest),
       ],
     );
     await tester.tap(
@@ -125,9 +129,12 @@ void main() {
     expect(app.player.opened, isEmpty);
   });
 
-  testWidgets('in English the casque keeps the phone voice', (tester) async {
+  testWidgets('in German the casque keeps the phone voice', (tester) async {
     final app = await openBible(tester);
-    await useEnglish(app, tester);
+    await app.container
+        .read(bibleSettingsControllerProvider.notifier)
+        .update((settings) => settings.copyWith(version: 'deu_l12'));
+    await tester.pumpAndSettle();
     expect(find.byType(FloatingReaderPill), findsNothing);
 
     await tester.tap(find.byTooltip('Écouter ce chapitre'));
@@ -232,8 +239,39 @@ void main() {
 
     expect(app.container.read(bibleAudioProvider), isNull);
     expect(app.player.calls, contains('stop'));
-    expect(find.byType(FloatingReaderPill), findsNothing);
-    expect(find.byType(NowPlayingBar), findsNothing);
+    // the bar hides and the pill comes back, for the BSB read in English
+    expect(pill(tester).visible, isTrue);
+  });
+
+  testWidgets('in English the pill plays the BSB read by Barry Hays, which '
+      'goes on from one English version to another', (tester) async {
+    final app = await openBible(tester);
+    await useEnglish(app, tester);
+    await tester.tap(inPill('Écouter'));
+    await tester.pumpAndSettle();
+    expect(app.player.opened.single.item.id, 'bible:bsb:JHN.3');
+    expect(
+      app.player.opened.single.source,
+      Uri.parse('https://media.cmfi-connect.com/bible/audio/bsb/JHN/003.mp3'),
+    );
+    expect(app.voice.spoken, isEmpty);
+    await tester.tap(find.byTooltip('Réduire'));
+    await tester.pumpAndSettle();
+
+    await app.container
+        .read(bibleSettingsControllerProvider.notifier)
+        .update((settings) => settings.copyWith(version: 'eng_kjv'));
+    await tester.pumpAndSettle();
+    expect(app.container.read(bibleAudioProvider), isNotNull);
+    expect(app.player.calls, isNot(contains('stop')));
+
+    // back to French: the English voice stops
+    await app.container
+        .read(bibleSettingsControllerProvider.notifier)
+        .update((settings) => settings.copyWith(version: 'fra_lsg'));
+    await tester.pumpAndSettle();
+    expect(app.container.read(bibleAudioProvider), isNull);
+    expect(app.player.calls, contains('stop'));
   });
 
   testWidgets('the pill hides on scroll down and returns on scroll up', (

@@ -4680,20 +4680,52 @@ class FakeFinancesApi implements FinancesApi {
   }
 
   @override
-  Future<FinanceEntry> addEntry(FinanceEntry entry) async {
+  Future<FinanceEntry> addEntry(FinanceEntry entry, {String? clientId}) async {
     _check('addEntry');
+    final made = _made(clientId);
+    if (made != null) {
+      return entries.firstWhere((e) => e.id == made);
+    }
     final saved = entry.copyWith(id: _newId(), note: entry.note.trim());
     entries.add(saved);
-    if (answerLost.remove('addEntry')) {
-      // noted, but the answer never reached the phone
-      throw const NetworkException();
-    }
+    _madeFor(clientId, saved.id!);
+    _loseAnswer('addEntry');
     return saved;
   }
 
-  /// The calls ('addEntry') whose next answer is lost on the way back:
-  /// the server did it, the phone hears nothing.
+  /// The calls ('addEntry', 'addEnvelope', 'saveDebt', 'addPayment') whose
+  /// next answer is lost on the way back: the server did it, the phone
+  /// hears nothing.
   final answerLost = <String>{};
+
+  void _loseAnswer(String call) {
+    if (answerLost.remove(call)) {
+      throw const NetworkException();
+    }
+  }
+
+  /// The client ids received with creations, in order.
+  final clientIds = <String>[];
+
+  /// A server from before client ids: it makes a creation sent again twice.
+  bool ignoresClientIds = false;
+
+  final _byClientId = <String, int>{};
+
+  /// The id of what [clientId] already made.
+  int? _made(String? clientId) {
+    if (clientId == null) {
+      return null;
+    }
+    clientIds.add(clientId);
+    return ignoresClientIds ? null : _byClientId[clientId];
+  }
+
+  void _madeFor(String? clientId, int id) {
+    if (clientId != null) {
+      _byClientId[clientId] = id;
+    }
+  }
 
   @override
   Future<FinanceEntry> updateEntry(FinanceEntry entry) async {
@@ -4733,8 +4765,15 @@ class FakeFinancesApi implements FinancesApi {
   }
 
   @override
-  Future<FinanceEnvelope> addEnvelope(FinanceEnvelope envelope) async {
+  Future<FinanceEnvelope> addEnvelope(
+    FinanceEnvelope envelope, {
+    String? clientId,
+  }) async {
     _check('addEnvelope');
+    final made = _made(clientId);
+    if (made != null) {
+      return envelopeList.firstWhere((e) => e.id == made);
+    }
     _checkShare(envelope);
     final saved = envelope.copyWith(
       id: _newId(),
@@ -4747,6 +4786,8 @@ class FakeFinancesApi implements FinancesApi {
         planned[(month, saved.id)] = 0;
       }
     }
+    _madeFor(clientId, saved.id);
+    _loseAnswer('addEnvelope');
     return saved;
   }
 
@@ -4826,11 +4867,17 @@ class FakeFinancesApi implements FinancesApi {
   }
 
   @override
-  Future<Debt> saveDebt(Debt debt) async {
+  Future<Debt> saveDebt(Debt debt, {String? clientId}) async {
     _check('saveDebt');
     if (debt.id == null) {
+      final made = _made(clientId);
+      if (made != null) {
+        return debtList.firstWhere((d) => d.id == made);
+      }
       final saved = _settled(debt.copyWith(id: _newId(), payments: []));
       debtList.add(saved);
+      _madeFor(clientId, saved.id!);
+      _loseAnswer('saveDebt');
       return saved;
     }
     final index = debtList.indexWhere((d) => d.id == debt.id);
@@ -4846,10 +4893,19 @@ class FakeFinancesApi implements FinancesApi {
   }
 
   @override
-  Future<Debt> addPayment(int debtId, int amount, DateTime paidOn) async {
+  Future<Debt> addPayment(
+    int debtId,
+    int amount,
+    DateTime paidOn, {
+    String? clientId,
+  }) async {
     _check('addPayment');
     final index = debtList.indexWhere((d) => d.id == debtId);
     final debt = debtList[index];
+    if (_made(clientId) != null) {
+      // already counted: not checked against what is left
+      return debt;
+    }
     if (amount > debt.left) {
       throw const ApiException(
         status: 400,
@@ -4857,14 +4913,13 @@ class FakeFinancesApi implements FinancesApi {
         message: 'payment larger than what is left',
       );
     }
-    return debtList[index] = _settled(
-      debt.copyWith(
-        payments: [
-          ...debt.payments,
-          DebtPayment(id: _newId(), amount: amount, paidOn: paidOn),
-        ],
-      ),
+    final payment = DebtPayment(id: _newId(), amount: amount, paidOn: paidOn);
+    final saved = debtList[index] = _settled(
+      debt.copyWith(payments: [...debt.payments, payment]),
     );
+    _madeFor(clientId, payment.id!);
+    _loseAnswer('addPayment');
+    return saved;
   }
 
   @override

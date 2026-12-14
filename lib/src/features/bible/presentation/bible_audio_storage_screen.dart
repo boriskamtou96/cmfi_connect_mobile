@@ -14,6 +14,7 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../application/bible_audio_downloads.dart';
 import '../application/bible_library.dart';
+import '../application/bible_settings.dart';
 import '../domain/bible.dart';
 import '../domain/bible_audio.dart';
 import '../domain/reading_plan.dart';
@@ -35,7 +36,11 @@ class BibleAudioStorageScreen extends ConsumerWidget {
         const <String, AudioVariant>{};
     final downloading = ref.watch(bibleAudioDownloadsProvider);
     final books =
-        ref.watch(bibleBooksProvider('fra_lsg')).value ?? const <BibleBook>[];
+        // the names of the Bible read (the BSB's books are the same ones)
+        ref
+            .watch(bibleBooksProvider(ref.watch(bibleVersionProvider).id))
+            .value ??
+        const <BibleBook>[];
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
 
     Widget body(Map<String, int> kept) {

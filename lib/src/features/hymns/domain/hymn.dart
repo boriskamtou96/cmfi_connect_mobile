@@ -47,6 +47,13 @@ abstract class HymnAudio with _$HymnAudio {
     required String url,
     @Default(0) int durationSeconds,
     @Default(0) int sizeBytes,
+
+    /// Who to credit for the recording, when its licence asks for it
+    /// (CC BY): shown as it is, like a copyright line, never translated.
+    @Default('') String credit,
+
+    /// Opened on a tap on [credit]: the licence or the source.
+    String? creditUrl,
   }) = _HymnAudio;
 
   const HymnAudio._();

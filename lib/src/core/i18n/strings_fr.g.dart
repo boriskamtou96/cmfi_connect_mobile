@@ -1310,6 +1310,9 @@ class Translations$hymns$fr {
 	/// fr: 'Aller à un numéro'
 	String get openNumber => 'Aller à un numéro';
 
+	/// fr: 'Revenir en haut'
+	String get backToTop => 'Revenir en haut';
+
 	late final Translations$hymns$tabs$fr tabs = Translations$hymns$tabs$fr.internal(_root);
 
 	/// fr: 'Choisir le recueil'
@@ -2411,6 +2414,9 @@ class Translations$bibleStudy$fr {
 
 	/// fr: 'Les articles sont en anglais pour l'instant.'
 	String get inEnglish => 'Les articles sont en anglais pour l\'instant.';
+
+	/// fr: 'Articles traduits de l’anglais par intelligence artificielle.'
+	String get translatedByAi => 'Articles traduits de l’anglais par intelligence artificielle.';
 
 	/// fr: 'Easton's Bible Dictionary (1897, domaine public), via Theographic Bible Metadata (CC BY-SA 4.0)'
 	String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domaine public), via Theographic Bible Metadata (CC BY-SA 4.0)';
@@ -8721,6 +8727,9 @@ class Translations$bible$listen$fr {
 	/// fr: 'Ouvrir le site de Trésorsonore'
 	String get creditHint => 'Ouvrir le site de Trésorsonore';
 
+	/// fr: 'Ouvrir le site OpenBible.com'
+	String get creditHintBsb => 'Ouvrir le site OpenBible.com';
+
 	/// fr: 'Progression du chapitre'
 	String get progress => 'Progression du chapitre';
 
@@ -8745,8 +8754,8 @@ class Translations$bible$listen$fr {
 	/// fr: 'Partager'
 	String get share => 'Partager';
 
-	/// fr: '{reference} · Trésorsonore'
-	String shared({required Object reference}) => '${reference} · Trésorsonore';
+	/// fr: '{reference} · {voice}'
+	String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 
 	/// fr: 'Choisir le livre et le chapitre'
 	String get choose => 'Choisir le livre et le chapitre';
@@ -8769,11 +8778,11 @@ class Translations$bible$listen$fr {
 	/// fr: 'Lire'
 	String get read => 'Lire';
 
-	/// fr: 'Trésorsonore'
-	String get voiceChip => 'Trésorsonore';
-
 	/// fr: 'La voix de Trésorsonore lit la Louis Segond 1910.'
 	String get voiceInfo => 'La voix de Trésorsonore lit la Louis Segond 1910.';
+
+	/// fr: 'Barry Hays lit la Berean Standard Bible (BSB).'
+	String get voiceInfoBsb => 'Barry Hays lit la Berean Standard Bible (BSB).';
 
 	/// fr: 'Musique de fond'
 	String get music => 'Musique de fond';
@@ -8838,8 +8847,8 @@ class Translations$bible$listen$fr {
 	/// fr: 'Écouter avec la voix du téléphone'
 	String get phoneVoice => 'Écouter avec la voix du téléphone';
 
-	/// fr: 'Trésorsonore lit le chapitre depuis le début.'
-	String get fromStart => 'Trésorsonore lit le chapitre depuis le début.';
+	/// fr: '{voice} lit le chapitre depuis le début.'
+	String fromStart({required Object voice}) => '${voice} lit le chapitre depuis le début.';
 
 	/// fr: 'Écouter le chapitre'
 	String get fromChapter => 'Écouter le chapitre';
@@ -8974,6 +8983,12 @@ class Translations$bible$studyHome$fr {
 
 	/// fr: 'Un mot dans toute la Bible'
 	String get concordanceText => 'Un mot dans toute la Bible';
+
+	/// fr: 'Dictionnaire'
+	String get dictionary => 'Dictionnaire';
+
+	/// fr: 'Personnes, lieux et mots de la Bible'
+	String get dictionaryText => 'Personnes, lieux et mots de la Bible';
 
 	/// fr: 'Méditation'
 	String get meditation => 'Méditation';
@@ -10618,8 +10633,8 @@ class Translations$invite$screen$fr {
 	/// fr: 'Partager mon lien'
 	String get shareButton => 'Partager mon lien';
 
-	/// fr: 'Je t'invite sur CMFI Connect, l'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : {link}'
-	String share({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : ${link}';
+	/// fr: 'Je t'invite sur CMFI Connect, l'app de la CMCI pour grandir avec Dieu chaque jour : la Bible à lire, écouter et étudier, les cantiques, la prière et les retraites, les enseignements, des jeux bibliques, les évènements, et même ton compte rendu et tes finances. Inscris-toi avec mon lien : {link}'
+	String share({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la CMCI pour grandir avec Dieu chaque jour : la Bible à lire, écouter et étudier, les cantiques, la prière et les retraites, les enseignements, des jeux bibliques, les évènements, et même ton compte rendu et tes finances. Inscris-toi avec mon lien : ${link}';
 
 	/// fr: 'Je t'invite sur CMFI Connect pour t'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : {link}'
 	String discipleShare({required Object link}) => 'Je t\'invite sur CMFI Connect pour t\'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : ${link}';
@@ -13265,6 +13280,7 @@ extension on Translations {
 			'admin.empty' => 'Aucun admin pour l\'instant.',
 			'hymns.searchHint' => 'Numéro, titre ou paroles',
 			'hymns.openNumber' => 'Aller à un numéro',
+			'hymns.backToTop' => 'Revenir en haut',
 			'hymns.tabs.all' => 'Tous',
 			'hymns.tabs.favorites' => 'Favoris',
 			'hymns.tabs.recent' => 'Récents',
@@ -13643,9 +13659,9 @@ extension on Translations {
 			'premium.yearText' => 'Ton récit de l\'année : ta fidélité, tes temps de prière, tes moments forts, à garder et partager.',
 			'premium.freeForAll' => 'La Bible, la prière, les retraites, le compte rendu et les cantiques restent gratuits pour tous.',
 			'premium.includes' => 'Avec Premium',
-			'premium.end.channel' => 'Fin de Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Fin de Premium',
 			'premium.end.weekTitle' => 'Ton Premium se termine bientôt',
 			'premium.end.weekBody' => ({required Object date}) => 'Il reste 7 jours, jusqu\'au ${date}. Prolonge-le pour garder ton année et ton widget.',
 			'premium.end.dayTitle' => 'Ton Premium se termine demain',
@@ -14110,6 +14126,7 @@ extension on Translations {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Dictionnaire biblique : « ${word} »',
 			'bibleStudy.noEntries' => 'Le dictionnaire n\'a pas d\'article sur ces versets.',
 			'bibleStudy.inEnglish' => 'Les articles sont en anglais pour l\'instant.',
+			'bibleStudy.translatedByAi' => 'Articles traduits de l’anglais par intelligence artificielle.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domaine public), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hébreu',
 			'bibleStudy.greek' => 'Grec',
@@ -14156,10 +14173,10 @@ extension on Translations {
 			'bible.removeDownload' => 'Retirer du téléphone',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Retirer ${version} du téléphone ?',
 			'bible.removeDownloadText' => 'Les chapitres que tu as déjà lus restent disponibles sans réseau.',
-			'bible.offline' => 'Ce chapitre n\'est pas encore sur ton téléphone. Reconnecte-toi, ou télécharge cette Bible pour la lire sans réseau.',
-			'bible.notInVersion' => 'Ce passage n\'est pas dans cette version.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Ce chapitre n\'est pas encore sur ton téléphone. Reconnecte-toi, ou télécharge cette Bible pour la lire sans réseau.',
+			'bible.notInVersion' => 'Ce passage n\'est pas dans cette version.',
 			'bible.marks' => 'Mes versets',
 			'bible.favorites' => 'Favoris',
 			'bible.highlights' => 'Surlignés',
@@ -14228,6 +14245,7 @@ extension on Translations {
 			'bible.listen.play' => 'Écouter',
 			'bible.listen.pause' => 'Pause',
 			'bible.listen.creditHint' => 'Ouvrir le site de Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Ouvrir le site OpenBible.com',
 			'bible.listen.progress' => 'Progression du chapitre',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} sur ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -14236,7 +14254,7 @@ extension on Translations {
 			'bible.listen.collapse' => 'Réduire',
 			'bible.listen.more' => 'Plus d\'options',
 			'bible.listen.share' => 'Partager',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Choisir le livre et le chapitre',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Voix seule',
@@ -14244,8 +14262,8 @@ extension on Translations {
 			'bible.listen.variantMain' => 'Version principale',
 			'bible.listen.variantVoice' => 'Voix seule',
 			'bible.listen.read' => 'Lire',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'La voix de Trésorsonore lit la Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays lit la Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Musique de fond',
 			'bible.listen.noMusic' => 'Sans musique',
 			'bible.listen.musicLow' => 'Faible',
@@ -14266,7 +14284,7 @@ extension on Translations {
 			'bible.listen.offline' => 'Pas de réseau',
 			'bible.listen.offlineText' => 'Ce chapitre n\'est pas encore sur ton téléphone.',
 			'bible.listen.phoneVoice' => 'Écouter avec la voix du téléphone',
-			'bible.listen.fromStart' => 'Trésorsonore lit le chapitre depuis le début.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} lit le chapitre depuis le début.',
 			'bible.listen.fromChapter' => 'Écouter le chapitre',
 			'bible.listen.stopMusic' => 'Arrêter la musique',
 			'bible.listen.open' => 'Ouvrir l\'écoute',
@@ -14323,6 +14341,8 @@ extension on Translations {
 			'bible.studyHome.searchText' => 'Un passage ou des mots',
 			'bible.studyHome.concordance' => 'Concordance',
 			'bible.studyHome.concordanceText' => 'Un mot dans toute la Bible',
+			'bible.studyHome.dictionary' => 'Dictionnaire',
+			'bible.studyHome.dictionaryText' => 'Personnes, lieux et mots de la Bible',
 			'bible.studyHome.meditation' => 'Méditation',
 			'bible.studyHome.meditationText' => 'Le verset du jour, médité',
 			'bible.studyHome.versions' => 'Versions',
@@ -14667,13 +14687,13 @@ extension on Translations {
 			'biblePlan.newTestament' => 'Nouveau Testament',
 			'biblePlan.order' => 'Ordre',
 			'biblePlan.orders.canonical' => 'Livre après livre',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'AT + NT chaque jour',
 			'biblePlan.reminder' => 'Rappel chaque jour',
 			'biblePlan.reminderAt' => 'Heure du rappel',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chapitres en ${days} jours, environ ${perDay} par jour',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} chapitre', other: '${n} chapitres', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'en ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'environ ${perDay} par jour',
 			'biblePlan.customDays' => 'Nombre de jours',
@@ -15181,13 +15201,13 @@ extension on Translations {
 			'finances.wisdom.titles.4' => 'Un coussin pour les imprévus',
 			'finances.wisdom.titles.5' => 'Les petites sommes comptent',
 			'finances.wisdom.titles.6' => 'Chaque franc a sa mission',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Vivre en dessous de ses moyens',
 			'finances.wisdom.titles.8' => 'Plus de nouvelle dette',
 			'finances.wisdom.titles.9' => 'La boule de neige',
 			'finances.wisdom.titles.10' => 'Le contentement',
 			'finances.wisdom.titles.11' => 'Gagne, épargne, donne',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Tu n\'es pas propriétaire de ton argent, tu en es l\'intendant. Ce que tu gagnes t\'est confié par Dieu, et chaque dépense est une décision prise en son nom. Gérer avec soin, c\'est déjà l\'adorer.',
 			'finances.wisdom.texts.1' => 'Le jour où un revenu arrive, mets d\'abord la dîme à part, avant le loyer, avant les courses. Ce qu\'on donne en premier dit à qui l\'on fait confiance ; ce qu\'on donne avec les restes finit souvent par manquer.',
 			'finances.wisdom.texts.2' => 'Dieu regarde le cœur plus que le montant. R. G. LeTourneau, industriel américain, a fini par donner 90 % de ses revenus ; il aimait dire que la pelle de Dieu est plus grande que la sienne. Donne librement, comme on sème.',
@@ -15620,7 +15640,7 @@ extension on Translations {
 			'invite.screen.discipleText' => 'Ton futur disciple s\'inscrit avec ce lien : il t\'envoie une demande de faiseur de disciples, que tu acceptes d\'un toucher. Après sa première semaine, un mois de Premium pour chacun.',
 			'invite.screen.toDisciple' => 'Tu accompagnes quelqu\'un ? Envoie ton lien de faiseur de disciples',
 			'invite.screen.shareButton' => 'Partager mon lien',
-			'invite.screen.share' => ({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la communauté pour noter chaque jour ta marche avec Dieu. Inscris-toi avec mon lien : ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Je t\'invite sur CMFI Connect, l\'app de la CMCI pour grandir avec Dieu chaque jour : la Bible à lire, écouter et étudier, les cantiques, la prière et les retraites, les enseignements, des jeux bibliques, les évènements, et même ton compte rendu et tes finances. Inscris-toi avec mon lien : ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Je t\'invite sur CMFI Connect pour t\'accompagner dans ta marche avec Dieu. Inscris-toi avec ce lien et choisis-moi comme faiseur de disciples : ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} personne invitée', other: '${n} personnes invitées', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} a fait sa première semaine', other: '${n} ont fait leur première semaine', ), 
@@ -15695,13 +15715,13 @@ extension on Translations {
 			'reading.editTitle' => 'Modifier le livre',
 			'reading.save' => 'Enregistrer',
 			'reading.saved' => 'Livre modifié.',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'Les jeux arrivent bientôt',
 			'games.soonText' => 'Apprends la Parole en jouant : des niveaux, des points et un classement entre membres. Encore un peu de patience !',
 			'games.start' => 'Commencer',
 			'games.replay' => 'Rejouer',
 			'games.check' => 'Vérifier',
-			_ => null,
-		} ?? switch (path) {
 			'games.next' => 'Continuer',
 			'games.locked' => 'Termine d\'abord la leçon précédente.',
 			'games.right' => 'Bien joué !',

@@ -11,8 +11,8 @@ import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_audio_downloads.dart';
 import 'package:cmfi_connect/src/features/bible/application/bible_library.dart';
+import 'package:cmfi_connect/src/features/bible/application/bible_recordings.dart';
 import 'package:cmfi_connect/src/features/bible/application/reader_v2.dart';
-import 'package:cmfi_connect/src/features/bible/application/tresorsonore.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible.dart';
 import 'package:cmfi_connect/src/features/bible/domain/bible_audio.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_audio_files.dart';
@@ -83,11 +83,11 @@ class _Network implements HttpClientAdapter {
 }
 
 void main() {
-  late TresorsonoreManifest manifest;
+  late BibleRecordings manifest;
 
   setUpAll(() async {
     await initializeDateFormatting();
-    manifest = TresorsonoreManifest.parse(
+    manifest = BibleRecordings.parse(
       jsonDecode(File('assets/bible/tresorsonore.json').readAsStringSync())
           as Map<String, dynamic>,
     );
@@ -112,7 +112,7 @@ void main() {
       container = ProviderContainer(
         overrides: [
           bibleAudioFilesProvider.overrideWithValue(files),
-          tresorsonoreProvider.overrideWith((ref) async => manifest),
+          bibleRecordingsProvider.overrideWith((ref) async => manifest),
         ],
       );
       addTearDown(container.dispose);
@@ -230,7 +230,7 @@ void main() {
       container = ProviderContainer(
         overrides: [
           bibleAudioFilesProvider.overrideWithValue(files),
-          tresorsonoreProvider.overrideWith((ref) async => manifest),
+          bibleRecordingsProvider.overrideWith((ref) async => manifest),
         ],
       );
       addTearDown(container.dispose);
@@ -298,7 +298,7 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(preferences),
         audioPlaybackProvider.overrideWithValue(player),
         bibleAudioFilesProvider.overrideWithValue(files),
-        tresorsonoreProvider.overrideWith((ref) async => manifest),
+        bibleRecordingsProvider.overrideWith((ref) async => manifest),
         bibleBooksProvider(
           'fra_lsg',
         ).overrideWith((ref) async => sampleBibleBooks),
@@ -333,7 +333,7 @@ void main() {
           overrides: [
             bibleReaderV2Provider.overrideWithBuild((ref, _) => true),
             bibleAudioFilesProvider.overrideWithValue(files),
-            tresorsonoreProvider.overrideWith((ref) async => manifest),
+            bibleRecordingsProvider.overrideWith((ref) async => manifest),
           ],
         );
 

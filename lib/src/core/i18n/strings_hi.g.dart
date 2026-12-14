@@ -663,6 +663,7 @@ class _Translations$hymns$hi extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'नंबर, शीर्षक या बोल';
 	@override String get openNumber => 'नंबर पर जाओ';
+	@override String get backToTop => 'ऊपर जाएँ';
 	@override late final _Translations$hymns$tabs$hi tabs = _Translations$hymns$tabs$hi._(_root);
 	@override String get chooseBook => 'भजन संग्रह चुनो';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
@@ -1172,6 +1173,7 @@ class _Translations$bibleStudy$hi extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'बाइबल शब्दकोश: “${word}”';
 	@override String get noEntries => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।';
 	@override String get inEnglish => 'लेख अभी अंग्रेज़ी में हैं।';
+	@override String get translatedByAi => 'लेख कृत्रिम बुद्धिमत्ता द्वारा अंग्रेज़ी से अनूदित।';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)';
 	@override String get hebrew => 'इब्रानी';
 	@override String get greek => 'यूनानी';
@@ -4129,6 +4131,7 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get play => 'सुनें';
 	@override String get pause => 'रोकें';
 	@override String get creditHint => 'Trésorsonore की वेबसाइट खोलें';
+	@override String get creditHintBsb => 'OpenBible.com वेबसाइट खोलें';
 	@override String get progress => 'अध्याय की प्रगति';
 	@override String progressValue({required Object duration, required Object position}) => '${duration} में से ${position}';
 	@override String minutes({required Object m, required Object s}) => '${m} मि. ${s} से.';
@@ -4137,7 +4140,7 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get collapse => 'छोटा करो';
 	@override String get more => 'और विकल्प';
 	@override String get share => 'साझा करो';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'पुस्तक और अध्याय चुनो';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · केवल आवाज़';
@@ -4145,8 +4148,8 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get variantMain => 'मुख्य संस्करण';
 	@override String get variantVoice => 'केवल आवाज़';
 	@override String get read => 'पढ़ो';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।';
+	@override String get voiceInfoBsb => 'बैरी हेज़ Berean Standard Bible (BSB) पढ़ते हैं।';
 	@override String get music => 'पृष्ठभूमि संगीत';
 	@override String get noMusic => 'बिना संगीत';
 	@override String get musicLow => 'धीमा';
@@ -4170,7 +4173,7 @@ class _Translations$bible$listen$hi extends Translations$bible$listen$fr {
 	@override String get offline => 'नेटवर्क नहीं है';
 	@override String get offlineText => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।';
 	@override String get phoneVoice => 'फ़ोन की आवाज़ में सुनो';
-	@override String get fromStart => 'Trésorsonore अध्याय को शुरू से पढ़ता है।';
+	@override String fromStart({required Object voice}) => '${voice} अध्याय को शुरू से पढ़ता है।';
 	@override String get fromChapter => 'अध्याय सुनो';
 	@override String get stopMusic => 'संगीत बंद करो';
 	@override String get open => 'प्लेयर खोलो';
@@ -4222,6 +4225,8 @@ class _Translations$bible$studyHome$hi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'कोई अंश या शब्द';
 	@override String get concordance => 'शब्द-अनुक्रमणिका';
 	@override String get concordanceText => 'पूरी बाइबल में एक शब्द';
+	@override String get dictionary => 'शब्दकोश';
+	@override String get dictionaryText => 'बाइबल के लोग, स्थान और शब्द';
 	@override String get meditation => 'मनन';
 	@override String get meditationText => 'आज का वचन, मनन के लिए';
 	@override String get versions => 'संस्करण';
@@ -5097,7 +5102,7 @@ class _Translations$invite$screen$hi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।';
 	@override String get toDisciple => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो';
 	@override String get shareButton => 'मेरा लिंक साझा करो';
-	@override String share({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}';
+	@override String share({required Object link}) => 'तुम्हें CMFI Connect पर मेरा निमंत्रण है, CMFI का ऐप जिससे हर दिन परमेश्वर के साथ बढ़ते जाओ: बाइबल पढ़ने, सुनने और अध्ययन करने के लिए, भजन, प्रार्थना और एकांत समय, शिक्षाएँ, बाइबल के खेल, कार्यक्रम, और तुम्हारी दैनिक रिपोर्ट और तुम्हारा हिसाब-किताब भी। मेरे लिंक से रजिस्टर करो: ${link}';
 	@override String discipleShare({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} व्यक्ति आमंत्रित',
@@ -7032,6 +7037,7 @@ extension on TranslationsHi {
 			'admin.empty' => 'अभी तक कोई एडमिन नहीं है।',
 			'hymns.searchHint' => 'नंबर, शीर्षक या बोल',
 			'hymns.openNumber' => 'नंबर पर जाओ',
+			'hymns.backToTop' => 'ऊपर जाएँ',
 			'hymns.tabs.all' => 'सभी',
 			'hymns.tabs.favorites' => 'पसंदीदा',
 			'hymns.tabs.recent' => 'हाल के',
@@ -7410,9 +7416,9 @@ extension on TranslationsHi {
 			'premium.yearText' => 'आपके साल की कहानी: आपकी विश्वासयोग्यता, प्रार्थना का समय, खास पल — सहेजने और बाँटने के लिए।',
 			'premium.freeForAll' => 'बाइबल, प्रार्थना, रिट्रीट, रिपोर्ट और भजन सभी के लिए हमेशा मुफ़्त हैं।',
 			'premium.includes' => 'Premium के साथ',
-			'premium.end.channel' => 'Premium की समाप्ति',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium की समाप्ति',
 			'premium.end.weekTitle' => 'तुम्हारा Premium जल्द ख़त्म होगा',
 			'premium.end.weekBody' => ({required Object date}) => '7 दिन बाक़ी हैं, ${date} तक। अपना साल और विजेट बनाए रखने के लिए इसे आगे बढ़ाओ।',
 			'premium.end.dayTitle' => 'तुम्हारा Premium कल ख़त्म होगा',
@@ -7877,6 +7883,7 @@ extension on TranslationsHi {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'बाइबल शब्दकोश: “${word}”',
 			'bibleStudy.noEntries' => 'शब्दकोश में इन पदों पर कोई लेख नहीं है।',
 			'bibleStudy.inEnglish' => 'लेख अभी अंग्रेज़ी में हैं।',
+			'bibleStudy.translatedByAi' => 'लेख कृत्रिम बुद्धिमत्ता द्वारा अंग्रेज़ी से अनूदित।',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, सार्वजनिक डोमेन), Theographic Bible Metadata के माध्यम से (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'इब्रानी',
 			'bibleStudy.greek' => 'यूनानी',
@@ -7923,10 +7930,10 @@ extension on TranslationsHi {
 			'bible.removeDownload' => 'फ़ोन से हटाएँ',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
 			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
-			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
-			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
+			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
 			'bible.marks' => 'मेरे पद',
 			'bible.favorites' => 'सहेजे गए',
 			'bible.highlights' => 'हाइलाइट किए गए',
@@ -7995,6 +8002,7 @@ extension on TranslationsHi {
 			'bible.listen.play' => 'सुनें',
 			'bible.listen.pause' => 'रोकें',
 			'bible.listen.creditHint' => 'Trésorsonore की वेबसाइट खोलें',
+			'bible.listen.creditHintBsb' => 'OpenBible.com वेबसाइट खोलें',
 			'bible.listen.progress' => 'अध्याय की प्रगति',
 			'bible.listen.progressValue' => ({required Object duration, required Object position}) => '${duration} में से ${position}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} मि. ${s} से.',
@@ -8003,7 +8011,7 @@ extension on TranslationsHi {
 			'bible.listen.collapse' => 'छोटा करो',
 			'bible.listen.more' => 'और विकल्प',
 			'bible.listen.share' => 'साझा करो',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'पुस्तक और अध्याय चुनो',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · केवल आवाज़',
@@ -8011,8 +8019,8 @@ extension on TranslationsHi {
 			'bible.listen.variantMain' => 'मुख्य संस्करण',
 			'bible.listen.variantVoice' => 'केवल आवाज़',
 			'bible.listen.read' => 'पढ़ो',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonore की आवाज़ लुई सेगोंड 1910 पढ़ती है।',
+			'bible.listen.voiceInfoBsb' => 'बैरी हेज़ Berean Standard Bible (BSB) पढ़ते हैं।',
 			'bible.listen.music' => 'पृष्ठभूमि संगीत',
 			'bible.listen.noMusic' => 'बिना संगीत',
 			'bible.listen.musicLow' => 'धीमा',
@@ -8033,7 +8041,7 @@ extension on TranslationsHi {
 			'bible.listen.offline' => 'नेटवर्क नहीं है',
 			'bible.listen.offlineText' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है।',
 			'bible.listen.phoneVoice' => 'फ़ोन की आवाज़ में सुनो',
-			'bible.listen.fromStart' => 'Trésorsonore अध्याय को शुरू से पढ़ता है।',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} अध्याय को शुरू से पढ़ता है।',
 			'bible.listen.fromChapter' => 'अध्याय सुनो',
 			'bible.listen.stopMusic' => 'संगीत बंद करो',
 			'bible.listen.open' => 'प्लेयर खोलो',
@@ -8090,6 +8098,8 @@ extension on TranslationsHi {
 			'bible.studyHome.searchText' => 'कोई अंश या शब्द',
 			'bible.studyHome.concordance' => 'शब्द-अनुक्रमणिका',
 			'bible.studyHome.concordanceText' => 'पूरी बाइबल में एक शब्द',
+			'bible.studyHome.dictionary' => 'शब्दकोश',
+			'bible.studyHome.dictionaryText' => 'बाइबल के लोग, स्थान और शब्द',
 			'bible.studyHome.meditation' => 'मनन',
 			'bible.studyHome.meditationText' => 'आज का वचन, मनन के लिए',
 			'bible.studyHome.versions' => 'संस्करण',
@@ -8434,13 +8444,13 @@ extension on TranslationsHi {
 			'biblePlan.newTestament' => 'नया नियम',
 			'biblePlan.order' => 'क्रम',
 			'biblePlan.orders.canonical' => 'पुस्तक दर पुस्तक',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'पुराना + नया हर दिन',
 			'biblePlan.reminder' => 'रोज़ का रिमाइंडर',
 			'biblePlan.reminderAt' => 'रिमाइंडर का समय',
 			'biblePlan.summary' => ({required Object days, required Object chapters, required Object perDay}) => '${days} दिनों में ${chapters} अध्याय, रोज़ लगभग ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} में',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'रोज़ लगभग ${perDay}',
 			'biblePlan.customDays' => 'दिनों की संख्या',
@@ -8948,13 +8958,13 @@ extension on TranslationsHi {
 			'finances.wisdom.titles.4' => 'अनपेक्षित के लिए एक सहारा',
 			'finances.wisdom.titles.5' => 'छोटी रकमें गिनती में आती हैं',
 			'finances.wisdom.titles.6' => 'हर सिक्के का एक काम',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'अपनी हैसियत से कम में जियो',
 			'finances.wisdom.titles.8' => 'कोई नया कर्ज़ नहीं',
 			'finances.wisdom.titles.9' => 'बर्फ़ का गोला',
 			'finances.wisdom.titles.10' => 'सन्तोष',
 			'finances.wisdom.titles.11' => 'कमाओ, बचाओ, दो',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'तुम अपने पैसे के मालिक नहीं, उसके भण्डारी हो। जो तुम कमाते हो वह परमेश्वर ने तुम्हें सौंपा है, और हर खर्च उसके नाम पर लिया गया एक निर्णय है। उसे सावधानी से सँभालना भी आराधना है।',
 			'finances.wisdom.texts.1' => 'जिस दिन आय आए, सबसे पहले दशमांश अलग करो, किराए से पहले, ख़रीदारी से पहले। जो हम पहले देते हैं वह दिखाता है कि हम किस पर भरोसा करते हैं; जो बचे हुए में से देते हैं वह अक्सर कम पड़ जाता है।',
 			'finances.wisdom.texts.2' => 'परमेश्वर रकम से ज़्यादा मन को देखता है। अमेरिकी उद्योगपति आर. जी. लेटर्नो अंत में अपनी आय का 90% देने लगे; वे कहा करते थे कि परमेश्वर का फावड़ा उनके फावड़े से बड़ा है। खुले मन से दो, जैसे बीज बोते हैं।',
@@ -9377,7 +9387,7 @@ extension on TranslationsHi {
 			'invite.screen.discipleText' => 'तुम्हारा भावी शिष्य इस लिंक से रजिस्टर करता है: वह तुम्हें शिष्य-निर्माता का अनुरोध भेजता है, जिसे तुम एक टैप में स्वीकार करते हो। उसके पहले हफ़्ते के बाद, दोनों को एक महीने का Premium।',
 			'invite.screen.toDisciple' => 'किसी के साथ चल रहे हो? अपना शिष्य-निर्माता लिंक भेजो',
 			'invite.screen.shareButton' => 'मेरा लिंक साझा करो',
-			'invite.screen.share' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ, यह समुदाय का ऐप है जिसमें हर दिन परमेश्वर के साथ अपनी यात्रा लिखी जाती है। मेरे लिंक से रजिस्टर करो: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'तुम्हें CMFI Connect पर मेरा निमंत्रण है, CMFI का ऐप जिससे हर दिन परमेश्वर के साथ बढ़ते जाओ: बाइबल पढ़ने, सुनने और अध्ययन करने के लिए, भजन, प्रार्थना और एकांत समय, शिक्षाएँ, बाइबल के खेल, कार्यक्रम, और तुम्हारी दैनिक रिपोर्ट और तुम्हारा हिसाब-किताब भी। मेरे लिंक से रजिस्टर करो: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'मैं तुम्हें CMFI Connect पर आमंत्रित करता हूँ ताकि परमेश्वर के साथ तुम्हारी यात्रा में तुम्हारे साथ चल सकूँ। इस लिंक से रजिस्टर करो और मुझे अपना शिष्य-निर्माता चुनो: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति आमंत्रित', other: '${n} लोग आमंत्रित', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} ने अपना पहला हफ़्ता पूरा किया', other: '${n} ने अपना पहला हफ़्ता पूरा किया', ), 
@@ -9462,13 +9472,13 @@ extension on TranslationsHi {
 			'games.right' => 'बहुत बढ़िया!',
 			'games.wrong' => 'पूरी तरह नहीं',
 			'games.rightAnswer' => ({required Object answer}) => 'सही उत्तर: ${answer}',
+			_ => null,
+		} ?? switch (path) {
 			'games.retry' => 'इसे फिर देखते हैं',
 			'games.quit' => 'पाठ छोड़ो',
 			'games.quitTitle' => 'पाठ छोड़ना है?',
 			'games.quitText' => 'इस पाठ के तुम्हारे उत्तर नहीं रखे जाएँगे।',
 			'games.quitConfirm' => 'छोड़ो',
-			_ => null,
-		} ?? switch (path) {
 			'games.done' => 'पाठ पूरा हुआ!',
 			'games.perfect' => 'बिना गलती के!',
 			'games.replayDone' => 'पाठ दोहराया गया!',

@@ -49,7 +49,7 @@ class BibleStudyHome extends HookConsumerWidget {
     final tone = AppModule.bible.tone(context);
     final editing = useState(false);
     final hidden = ref.watch(bibleHomeHiddenProvider);
-    final tresor = tresorsonoreFor(ref);
+    final tresor = recordedBibleFor(ref);
     final day = ref.watch(currentDayProvider);
     final memory = ref.watch(memoryVersesProvider);
     final due = [
@@ -305,7 +305,7 @@ class _Card extends StatelessWidget {
 /// Opens the listening of [chapter] (or of what is already heard).
 void _listen(BuildContext context, WidgetRef ref, BibleRef chapter) {
   if (ref.read(bibleAudioProvider) == null) {
-    playTresorsonore(ref, chapter);
+    playRecordedBible(ref, chapter);
   }
   unawaited(context.router.root.push(const BibleListenRoute()));
 }
@@ -329,7 +329,7 @@ class _Resume extends ConsumerWidget {
         )
         .value;
     final excerpt = chapter?.verses.firstOrNull?.text;
-    final tresor = tresorsonoreFor(ref);
+    final tresor = recordedBibleFor(ref);
     void read() => ref.read(bibleTabProvider.notifier).read();
 
     return Material(
@@ -643,7 +643,8 @@ class _Plan extends ConsumerWidget {
   }
 }
 
-/// « Approfondir »: the tools, in cards that slide sideways.
+/// « Approfondir »: the tools (search, concordance, dictionary, meditation,
+/// versions, offline), in cards that slide sideways.
 class _Explore extends ConsumerWidget {
   const _Explore({required this.version});
 
@@ -679,6 +680,12 @@ class _Explore extends ConsumerWidget {
         title: t.concordance,
         text: t.concordanceText,
         onTap: () => unawaited(context.router.push(ConcordanceRoute())),
+      ),
+      (
+        icon: AppIcons.dictionary,
+        title: t.dictionary,
+        text: t.dictionaryText,
+        onTap: () => unawaited(context.router.push(BibleDictionaryRoute())),
       ),
       (
         icon: AppIcons.meditation,

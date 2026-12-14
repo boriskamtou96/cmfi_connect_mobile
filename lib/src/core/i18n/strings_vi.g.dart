@@ -653,6 +653,7 @@ class _Translations$hymns$vi extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Số, tựa đề hoặc lời bài hát';
 	@override String get openNumber => 'Đến một số';
+	@override String get backToTop => 'Lên đầu trang';
 	@override late final _Translations$hymns$tabs$vi tabs = _Translations$hymns$tabs$vi._(_root);
 	@override String get chooseBook => 'Chọn sách thánh ca';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
@@ -1147,6 +1148,7 @@ class _Translations$bibleStudy$vi extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Từ điển Kinh Thánh: “${word}”';
 	@override String get noEntries => 'Từ điển không có bài viết nào về các câu này.';
 	@override String get inEnglish => 'Hiện các bài viết đều bằng tiếng Anh.';
+	@override String get translatedByAi => 'Các mục được trí tuệ nhân tạo dịch từ tiếng Anh.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, phạm vi công cộng), qua Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hê-bơ-rơ';
 	@override String get greek => 'Hy Lạp';
@@ -3994,6 +3996,7 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get play => 'Phát';
 	@override String get pause => 'Tạm dừng';
 	@override String get creditHint => 'Mở trang web Trésorsonore';
+	@override String get creditHintBsb => 'Mở trang OpenBible.com';
 	@override String get progress => 'Tiến độ chương';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} phút ${s} giây';
@@ -4002,7 +4005,7 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get collapse => 'Thu gọn';
 	@override String get more => 'Thêm tùy chọn';
 	@override String get share => 'Chia sẻ';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Chọn sách và chương';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Chỉ giọng đọc';
@@ -4010,8 +4013,8 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Bản chính';
 	@override String get variantVoice => 'Chỉ giọng đọc';
 	@override String get read => 'Đọc';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Giọng đọc của Trésorsonore đọc bản Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays đọc bản Berean Standard Bible (BSB).';
 	@override String get music => 'Nhạc nền';
 	@override String get noMusic => 'Không nhạc';
 	@override String get musicLow => 'Nhỏ';
@@ -4034,7 +4037,7 @@ class _Translations$bible$listen$vi extends Translations$bible$listen$fr {
 	@override String get offline => 'Không có mạng';
 	@override String get offlineText => 'Chương này chưa có trên điện thoại của bạn.';
 	@override String get phoneVoice => 'Nghe bằng giọng của điện thoại';
-	@override String get fromStart => 'Trésorsonore đọc chương từ đầu.';
+	@override String fromStart({required Object voice}) => '${voice} đọc chương từ đầu.';
 	@override String get fromChapter => 'Nghe chương này';
 	@override String get stopMusic => 'Tắt nhạc';
 	@override String get open => 'Mở trình phát';
@@ -4086,6 +4089,8 @@ class _Translations$bible$studyHome$vi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Một đoạn hoặc các từ';
 	@override String get concordance => 'Bảng tra cứu từ';
 	@override String get concordanceText => 'Một từ trong cả Kinh Thánh';
+	@override String get dictionary => 'Từ điển';
+	@override String get dictionaryText => 'Nhân vật, địa danh và từ ngữ trong Kinh Thánh';
 	@override String get meditation => 'Suy ngẫm';
 	@override String get meditationText => 'Câu Kinh Thánh hôm nay, để suy ngẫm';
 	@override String get versions => 'Bản dịch';
@@ -4952,7 +4957,7 @@ class _Translations$invite$screen$vi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Môn đồ tương lai của bạn đăng ký bằng liên kết này: họ gửi cho bạn một yêu cầu người đào tạo môn đồ, bạn chấp nhận chỉ với một chạm. Sau tuần đầu tiên của họ, mỗi người được một tháng Premium.';
 	@override String get toDisciple => 'Bạn đang đồng hành với ai đó? Gửi liên kết người đào tạo môn đồ của bạn';
 	@override String get shareButton => 'Chia sẻ liên kết của tôi';
-	@override String share({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của cộng đồng để ghi lại bước đi với Đức Chúa Trời mỗi ngày. Hãy đăng ký bằng liên kết của mình: ${link}';
+	@override String share({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của CMFI để lớn lên cùng Đức Chúa Trời mỗi ngày: Kinh Thánh để đọc, nghe và học, thánh ca, cầu nguyện và tĩnh tâm, bài giảng, trò chơi Kinh Thánh, sự kiện, và cả báo cáo hằng ngày lẫn tài chính của bạn. Đăng ký bằng liên kết của mình: ${link}';
 	@override String discipleShare({required Object link}) => 'Mình mời bạn dùng CMFI Connect để mình có thể đồng hành với bạn trong bước đi với Đức Chúa Trời. Hãy đăng ký bằng liên kết này và chọn mình làm người đào tạo môn đồ của bạn: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: 'Đã mời ${n} người',
@@ -6878,6 +6883,7 @@ extension on TranslationsVi {
 			'admin.empty' => 'Chưa có quản trị viên nào.',
 			'hymns.searchHint' => 'Số, tựa đề hoặc lời bài hát',
 			'hymns.openNumber' => 'Đến một số',
+			'hymns.backToTop' => 'Lên đầu trang',
 			'hymns.tabs.all' => 'Tất cả',
 			'hymns.tabs.favorites' => 'Yêu thích',
 			'hymns.tabs.recent' => 'Gần đây',
@@ -7256,9 +7262,9 @@ extension on TranslationsVi {
 			'premium.yearText' => 'Câu chuyện về năm của bạn: sự thành tín, thời gian cầu nguyện, những điểm nổi bật, để lưu giữ và chia sẻ.',
 			'premium.freeForAll' => 'Kinh Thánh, cầu nguyện, giờ tĩnh nguyện, báo cáo và thánh ca vẫn miễn phí cho mọi người.',
 			'premium.includes' => 'Với Premium',
-			'premium.end.channel' => 'Premium sắp hết hạn',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premium sắp hết hạn',
 			'premium.end.weekTitle' => 'Premium của bạn sắp hết hạn',
 			'premium.end.weekBody' => ({required Object date}) => 'Còn 7 ngày, đến ${date}. Hãy gia hạn để giữ năm của bạn và tiện ích.',
 			'premium.end.dayTitle' => 'Premium của bạn hết hạn vào ngày mai',
@@ -7723,6 +7729,7 @@ extension on TranslationsVi {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Từ điển Kinh Thánh: “${word}”',
 			'bibleStudy.noEntries' => 'Từ điển không có bài viết nào về các câu này.',
 			'bibleStudy.inEnglish' => 'Hiện các bài viết đều bằng tiếng Anh.',
+			'bibleStudy.translatedByAi' => 'Các mục được trí tuệ nhân tạo dịch từ tiếng Anh.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, phạm vi công cộng), qua Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hê-bơ-rơ',
 			'bibleStudy.greek' => 'Hy Lạp',
@@ -7769,10 +7776,10 @@ extension on TranslationsVi {
 			'bible.removeDownload' => 'Xóa khỏi điện thoại',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Xóa ${version} khỏi điện thoại?',
 			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
-			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
-			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
+			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
 			'bible.marks' => 'Các câu của tôi',
 			'bible.favorites' => 'Đã lưu',
 			'bible.highlights' => 'Đã tô màu',
@@ -7841,6 +7848,7 @@ extension on TranslationsVi {
 			'bible.listen.play' => 'Phát',
 			'bible.listen.pause' => 'Tạm dừng',
 			'bible.listen.creditHint' => 'Mở trang web Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Mở trang OpenBible.com',
 			'bible.listen.progress' => 'Tiến độ chương',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} phút ${s} giây',
@@ -7849,7 +7857,7 @@ extension on TranslationsVi {
 			'bible.listen.collapse' => 'Thu gọn',
 			'bible.listen.more' => 'Thêm tùy chọn',
 			'bible.listen.share' => 'Chia sẻ',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Chọn sách và chương',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Chỉ giọng đọc',
@@ -7857,8 +7865,8 @@ extension on TranslationsVi {
 			'bible.listen.variantMain' => 'Bản chính',
 			'bible.listen.variantVoice' => 'Chỉ giọng đọc',
 			'bible.listen.read' => 'Đọc',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Giọng đọc của Trésorsonore đọc bản Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays đọc bản Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Nhạc nền',
 			'bible.listen.noMusic' => 'Không nhạc',
 			'bible.listen.musicLow' => 'Nhỏ',
@@ -7879,7 +7887,7 @@ extension on TranslationsVi {
 			'bible.listen.offline' => 'Không có mạng',
 			'bible.listen.offlineText' => 'Chương này chưa có trên điện thoại của bạn.',
 			'bible.listen.phoneVoice' => 'Nghe bằng giọng của điện thoại',
-			'bible.listen.fromStart' => 'Trésorsonore đọc chương từ đầu.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} đọc chương từ đầu.',
 			'bible.listen.fromChapter' => 'Nghe chương này',
 			'bible.listen.stopMusic' => 'Tắt nhạc',
 			'bible.listen.open' => 'Mở trình phát',
@@ -7936,6 +7944,8 @@ extension on TranslationsVi {
 			'bible.studyHome.searchText' => 'Một đoạn hoặc các từ',
 			'bible.studyHome.concordance' => 'Bảng tra cứu từ',
 			'bible.studyHome.concordanceText' => 'Một từ trong cả Kinh Thánh',
+			'bible.studyHome.dictionary' => 'Từ điển',
+			'bible.studyHome.dictionaryText' => 'Nhân vật, địa danh và từ ngữ trong Kinh Thánh',
 			'bible.studyHome.meditation' => 'Suy ngẫm',
 			'bible.studyHome.meditationText' => 'Câu Kinh Thánh hôm nay, để suy ngẫm',
 			'bible.studyHome.versions' => 'Bản dịch',
@@ -8280,13 +8290,13 @@ extension on TranslationsVi {
 			'biblePlan.newTestament' => 'Tân Ước',
 			'biblePlan.order' => 'Thứ tự',
 			'biblePlan.orders.canonical' => 'Từng sách một',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Cựu Ước + Tân Ước mỗi ngày',
 			'biblePlan.reminder' => 'Nhắc nhở hằng ngày',
 			'biblePlan.reminderAt' => 'Giờ nhắc',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} chương trong ${days} ngày, khoảng ${perDay} mỗi ngày',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} chương', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'trong ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'khoảng ${perDay} mỗi ngày',
 			'biblePlan.customDays' => 'Số ngày',
@@ -8794,13 +8804,13 @@ extension on TranslationsVi {
 			'finances.wisdom.titles.4' => 'Quỹ dự phòng',
 			'finances.wisdom.titles.5' => 'Tích tiểu thành đại',
 			'finances.wisdom.titles.6' => 'Giao việc cho từng đồng',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Sống dưới mức thu nhập',
 			'finances.wisdom.titles.8' => 'Không thêm nợ mới',
 			'finances.wisdom.titles.9' => 'Quả cầu tuyết',
 			'finances.wisdom.titles.10' => 'Sự thỏa lòng',
 			'finances.wisdom.titles.11' => 'Kiếm, để dành, dâng hiến',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Tiền của bạn không phải là của bạn; bạn là người quản lý nó. Những gì bạn kiếm được là do Đức Chúa Trời giao phó, và mỗi khoản chi là một quyết định nhân danh Ngài. Quản lý nó cẩn thận đã là sự thờ phượng.',
 			'finances.wisdom.texts.1' => 'Ngày thu nhập về, hãy để riêng phần mười trước tiên, trước tiền nhà, trước tiền chợ. Điều ta dâng trước tiên cho thấy ta tin cậy ai; điều ta dâng từ phần còn thừa thường cuối cùng lại thiếu.',
 			'finances.wisdom.texts.2' => 'Đức Chúa Trời nhìn tấm lòng hơn là số tiền. R. G. LeTourneau, một nhà công nghiệp người Mỹ, cuối cùng đã dâng 90% thu nhập của mình; ông thích nói rằng cái xẻng của Chúa lớn hơn cái xẻng của ông. Hãy dâng rộng rãi, như người gieo giống.',
@@ -9234,7 +9244,7 @@ extension on TranslationsVi {
 			'invite.screen.discipleText' => 'Môn đồ tương lai của bạn đăng ký bằng liên kết này: họ gửi cho bạn một yêu cầu người đào tạo môn đồ, bạn chấp nhận chỉ với một chạm. Sau tuần đầu tiên của họ, mỗi người được một tháng Premium.',
 			'invite.screen.toDisciple' => 'Bạn đang đồng hành với ai đó? Gửi liên kết người đào tạo môn đồ của bạn',
 			'invite.screen.shareButton' => 'Chia sẻ liên kết của tôi',
-			'invite.screen.share' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của cộng đồng để ghi lại bước đi với Đức Chúa Trời mỗi ngày. Hãy đăng ký bằng liên kết của mình: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect, ứng dụng của CMFI để lớn lên cùng Đức Chúa Trời mỗi ngày: Kinh Thánh để đọc, nghe và học, thánh ca, cầu nguyện và tĩnh tâm, bài giảng, trò chơi Kinh Thánh, sự kiện, và cả báo cáo hằng ngày lẫn tài chính của bạn. Đăng ký bằng liên kết của mình: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Mình mời bạn dùng CMFI Connect để mình có thể đồng hành với bạn trong bước đi với Đức Chúa Trời. Hãy đăng ký bằng liên kết này và chọn mình làm người đào tạo môn đồ của bạn: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Đã mời ${n} người', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} người đã hoàn thành tuần đầu tiên', ), 
@@ -9308,13 +9318,13 @@ extension on TranslationsVi {
 			'reading.edit' => 'Sửa',
 			'reading.editTitle' => 'Sửa thông tin sách',
 			'reading.save' => 'Lưu',
+			_ => null,
+		} ?? switch (path) {
 			'reading.saved' => 'Đã cập nhật sách.',
 			'games.soonTitle' => 'Trò chơi sắp ra mắt',
 			'games.soonText' => 'Học Lời Chúa trong lúc chơi: các cấp độ, điểm số và bảng xếp hạng giữa các thành viên. Chỉ cần kiên nhẫn thêm một chút!',
 			'games.start' => 'Bắt đầu',
 			'games.replay' => 'Chơi lại',
-			_ => null,
-		} ?? switch (path) {
 			'games.check' => 'Kiểm tra',
 			'games.next' => 'Tiếp tục',
 			'games.locked' => 'Hãy hoàn thành bài học trước nó.',

@@ -64,13 +64,16 @@ class FinancesApi {
     return FinanceMonth.fromJson(response.content);
   });
 
-  Future<FinanceEntry> addEntry(FinanceEntry entry) => apiCall(() async {
-    final response = await _dio.post<Map<String, dynamic>>(
-      '/finances/entries',
-      data: financeEntryBody(entry),
-    );
-    return FinanceEntry.fromJson(response.content);
-  });
+  /// [clientId]: the phone's id for it; the same one sent again gives back
+  /// the entry already noted (the same for the creations below).
+  Future<FinanceEntry> addEntry(FinanceEntry entry, {String? clientId}) =>
+      apiCall(() async {
+        final response = await _dio.post<Map<String, dynamic>>(
+          '/finances/entries',
+          data: {...financeEntryBody(entry), 'client_id': ?clientId},
+        );
+        return FinanceEntry.fromJson(response.content);
+      });
 
   Future<FinanceEntry> updateEntry(FinanceEntry entry) => apiCall(() async {
     final response = await _dio.put<Map<String, dynamic>>(
@@ -96,14 +99,16 @@ class FinancesApi {
   });
 
   /// Added last, whatever its position.
-  Future<FinanceEnvelope> addEnvelope(FinanceEnvelope envelope) =>
-      apiCall(() async {
-        final response = await _dio.post<Map<String, dynamic>>(
-          '/finances/envelopes',
-          data: envelopeBody(envelope),
-        );
-        return FinanceEnvelope.fromJson(response.content);
-      });
+  Future<FinanceEnvelope> addEnvelope(
+    FinanceEnvelope envelope, {
+    String? clientId,
+  }) => apiCall(() async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/finances/envelopes',
+      data: {...envelopeBody(envelope), 'client_id': ?clientId},
+    );
+    return FinanceEnvelope.fromJson(response.content);
+  });
 
   /// The whole envelope: its name, place, category and share. A share
   /// given or changed plans this month and the next ones again; the months
@@ -141,11 +146,11 @@ class FinancesApi {
   });
 
   /// Added when it has no id, changed otherwise.
-  Future<Debt> saveDebt(Debt debt) => apiCall(() async {
+  Future<Debt> saveDebt(Debt debt, {String? clientId}) => apiCall(() async {
     final response = debt.id == null
         ? await _dio.post<Map<String, dynamic>>(
             '/finances/debts',
-            data: debtBody(debt),
+            data: {...debtBody(debt), 'client_id': ?clientId},
           )
         : await _dio.put<Map<String, dynamic>>(
             '/finances/debts/${debt.id}',
@@ -159,14 +164,22 @@ class FinancesApi {
   });
 
   /// The debt with the payment. 400 PAYMENT_TOO_LARGE above what is left.
-  Future<Debt> addPayment(int debtId, int amount, DateTime paidOn) =>
-      apiCall(() async {
-        final response = await _dio.post<Map<String, dynamic>>(
-          '/finances/debts/$debtId/payments',
-          data: {'amount': amount, 'paid_on': paidOn.toApiDate()},
-        );
-        return Debt.fromJson(response.content);
-      });
+  Future<Debt> addPayment(
+    int debtId,
+    int amount,
+    DateTime paidOn, {
+    String? clientId,
+  }) => apiCall(() async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/finances/debts/$debtId/payments',
+      data: {
+        'amount': amount,
+        'paid_on': paidOn.toApiDate(),
+        'client_id': ?clientId,
+      },
+    );
+    return Debt.fromJson(response.content);
+  });
 
   Future<void> deletePayment(int debtId, int paymentId) => apiCall(() async {
     await _dio.delete<void>('/finances/debts/$debtId/payments/$paymentId');

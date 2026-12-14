@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/i18n/strings.g.dart';
+import '../../../../core/services/link_launcher.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/reader/joined_selection.dart';
@@ -117,6 +119,18 @@ class HymnView extends StatelessWidget {
                     ),
                   ),
                 ],
+                if (hymn.audio?.credit case final credit?
+                    when credit.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  // not copied with the words
+                  SelectionContainer.disabled(
+                    child: _AudioCredit(
+                      credit: credit,
+                      url: hymn.audio!.creditUrl,
+                      palette: palette,
+                    ),
+                  ),
+                ],
                 SizedBox(height: size * 1.2),
                 for (final (index, sung) in parts.indexed)
                   Padding(
@@ -137,6 +151,54 @@ class HymnView extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// The credit a recording's licence asks for (CC BY), under the author: as
+/// it is, underlined and opening [url] on a tap when there is one.
+class _AudioCredit extends ConsumerWidget {
+  const _AudioCredit({
+    required this.credit,
+    required this.url,
+    required this.palette,
+  });
+
+  final String credit;
+  final String? url;
+  final ReaderPalette palette;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final link = url == null ? null : Uri.tryParse(url!);
+    final style = TextStyle(
+      fontFamily: AppTheme.fontFamily,
+      fontSize: 12,
+      color: palette.muted,
+      decoration: link == null ? null : TextDecoration.underline,
+      decorationColor: palette.muted.withValues(alpha: 0.6),
+    );
+    if (link == null) {
+      return Text(credit, style: style);
+    }
+    void open() => ref.read(linkLauncherProvider).openInApp(link);
+    return Semantics(
+      link: true,
+      label: credit,
+      excludeSemantics: true,
+      onTap: open,
+      child: InkWell(
+        onTap: open,
+        borderRadius: BorderRadius.circular(AppRadius.sm),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            widthFactor: 1,
+            child: Text(credit, style: style),
+          ),
+        ),
       ),
     );
   }

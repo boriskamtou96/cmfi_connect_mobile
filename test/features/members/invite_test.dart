@@ -62,6 +62,15 @@ void main() {
       app.share.texts.last,
       contains('https://cmfi-connect.com/open?to=invite/boris.kamtou'),
     );
+    // the whole app, not only the daily report
+    expect(
+      app.share.texts.last,
+      allOf(
+        contains('la Bible à lire, écouter et étudier'),
+        contains('les cantiques'),
+        contains('les enseignements'),
+      ),
+    );
     expect(app.analytics.of('invite_shared'), [
       {'kind': 'friend'},
     ]);

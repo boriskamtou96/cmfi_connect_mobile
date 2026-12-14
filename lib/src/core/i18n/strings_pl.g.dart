@@ -683,6 +683,7 @@ class _Translations$hymns$pl extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Numer, tytuł lub słowa';
 	@override String get openNumber => 'Przejdź do numeru';
+	@override String get backToTop => 'Wróć na górę';
 	@override late final _Translations$hymns$tabs$pl tabs = _Translations$hymns$tabs$pl._(_root);
 	@override String get chooseBook => 'Wybierz śpiewnik';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
@@ -1225,6 +1226,7 @@ class _Translations$bibleStudy$pl extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Słownik biblijny: „${word}”';
 	@override String get noEntries => 'Słownik nie ma hasła do tych wersetów.';
 	@override String get inEnglish => 'Na razie hasła są po angielsku.';
+	@override String get translatedByAi => 'Hasła przetłumaczone z angielskiego przez sztuczną inteligencję.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, domena publiczna), za pośrednictwem Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebrajski';
 	@override String get greek => 'Grecki';
@@ -4411,6 +4413,7 @@ class _Translations$bible$listen$pl extends Translations$bible$listen$fr {
 	@override String get play => 'Odtwórz';
 	@override String get pause => 'Pauza';
 	@override String get creditHint => 'Otwórz stronę Trésorsonore';
+	@override String get creditHintBsb => 'Otwórz stronę OpenBible.com';
 	@override String get progress => 'Postęp rozdziału';
 	@override String progressValue({required Object position, required Object duration}) => '${position} z ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4419,7 +4422,7 @@ class _Translations$bible$listen$pl extends Translations$bible$listen$fr {
 	@override String get collapse => 'Zwiń';
 	@override String get more => 'Więcej opcji';
 	@override String get share => 'Udostępnij';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Wybierz księgę i rozdział';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Sam głos';
@@ -4427,8 +4430,8 @@ class _Translations$bible$listen$pl extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Wersja główna';
 	@override String get variantVoice => 'Sam głos';
 	@override String get read => 'Czytaj';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Głos Trésorsonore czyta Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays czyta Berean Standard Bible (BSB).';
 	@override String get music => 'Muzyka w tle';
 	@override String get noMusic => 'Bez muzyki';
 	@override String get musicLow => 'Cicho';
@@ -4454,7 +4457,7 @@ class _Translations$bible$listen$pl extends Translations$bible$listen$fr {
 	@override String get offline => 'Brak sieci';
 	@override String get offlineText => 'Tego rozdziału nie ma jeszcze w twoim telefonie.';
 	@override String get phoneVoice => 'Słuchaj głosem telefonu';
-	@override String get fromStart => 'Trésorsonore czyta rozdział od początku.';
+	@override String fromStart({required Object voice}) => '${voice} czyta rozdział od początku.';
 	@override String get fromChapter => 'Słuchaj rozdziału';
 	@override String get stopMusic => 'Zatrzymaj muzykę';
 	@override String get open => 'Otwórz odtwarzacz';
@@ -4506,6 +4509,8 @@ class _Translations$bible$studyHome$pl extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Fragment lub słowa';
 	@override String get concordance => 'Konkordancja';
 	@override String get concordanceText => 'Słowo w całej Biblii';
+	@override String get dictionary => 'Słownik';
+	@override String get dictionaryText => 'Postacie, miejsca i słowa Biblii';
 	@override String get meditation => 'Rozmyślanie';
 	@override String get meditationText => 'Dzisiejszy werset do rozmyślania';
 	@override String get versions => 'Wersje';
@@ -5432,7 +5437,7 @@ class _Translations$invite$screen$pl extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Twój przyszły uczeń rejestruje się przez ten link: wysyła ci prośbę o opiekę duchową, którą akceptujesz jednym dotknięciem. Po jego pierwszym tygodniu każde z was dostaje miesiąc Premium.';
 	@override String get toDisciple => 'Prowadzisz kogoś? Wyślij swój link opiekuna duchowego';
 	@override String get shareButton => 'Udostępnij mój link';
-	@override String share({required Object link}) => 'Zapraszam cię do CMFI Connect, aplikacji wspólnoty, w której codziennie zapisujesz swoje chodzenie z Bogiem. Zarejestruj się przez mój link: ${link}';
+	@override String share({required Object link}) => 'Zapraszam cię do CMFI Connect, aplikacji CMFI, by każdego dnia wzrastać z Bogiem: Biblia do czytania, słuchania i studiowania, pieśni, modlitwa i skupienia, nauczania, gry biblijne, wydarzenia, a nawet twój dzienny raport i twoje finanse. Zarejestruj się przez mój link: ${link}';
 	@override String discipleShare({required Object link}) => 'Zapraszam cię do CMFI Connect, abym mógł towarzyszyć ci w chodzeniu z Bogiem. Zarejestruj się przez ten link i wybierz mnie jako opiekuna duchowego: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
 		one: '${n} zaproszona osoba',
@@ -7385,6 +7390,7 @@ extension on TranslationsPl {
 			'admin.empty' => 'Jeszcze nie ma administratora.',
 			'hymns.searchHint' => 'Numer, tytuł lub słowa',
 			'hymns.openNumber' => 'Przejdź do numeru',
+			'hymns.backToTop' => 'Wróć na górę',
 			'hymns.tabs.all' => 'Wszystkie',
 			'hymns.tabs.favorites' => 'Ulubione',
 			'hymns.tabs.recent' => 'Ostatnie',
@@ -7763,9 +7769,9 @@ extension on TranslationsPl {
 			'premium.yearText' => 'Historia twojego roku: twoja wierność, czas modlitwy, najważniejsze chwile, do zachowania i udostępnienia.',
 			'premium.freeForAll' => 'Biblia, modlitwa, rekolekcje, raport i pieśni pozostają bezpłatne dla wszystkich.',
 			'premium.includes' => 'Z Premium',
-			'premium.end.channel' => 'Koniec Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Koniec Premium',
 			'premium.end.weekTitle' => 'Twoje Premium wkrótce się kończy',
 			'premium.end.weekBody' => ({required Object date}) => 'Zostało 7 dni, do ${date}. Przedłuż je, aby zachować swój rok i widżet.',
 			'premium.end.dayTitle' => 'Twoje Premium kończy się jutro',
@@ -8230,6 +8236,7 @@ extension on TranslationsPl {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Słownik biblijny: „${word}”',
 			'bibleStudy.noEntries' => 'Słownik nie ma hasła do tych wersetów.',
 			'bibleStudy.inEnglish' => 'Na razie hasła są po angielsku.',
+			'bibleStudy.translatedByAi' => 'Hasła przetłumaczone z angielskiego przez sztuczną inteligencję.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, domena publiczna), za pośrednictwem Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebrajski',
 			'bibleStudy.greek' => 'Grecki',
@@ -8276,10 +8283,10 @@ extension on TranslationsPl {
 			'bible.removeDownload' => 'Usuń z telefonu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Usunąć ${version} z telefonu?',
 			'bible.removeDownloadText' => 'Rozdziały, które już przeczytałeś, pozostaną dostępne offline.',
-			'bible.offline' => 'Tego rozdziału nie ma jeszcze w twoim telefonie. Połącz się z internetem lub pobierz tę Biblię, aby czytać ją bez sieci.',
-			'bible.notInVersion' => 'Tego fragmentu nie ma w tej wersji.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Tego rozdziału nie ma jeszcze w twoim telefonie. Połącz się z internetem lub pobierz tę Biblię, aby czytać ją bez sieci.',
+			'bible.notInVersion' => 'Tego fragmentu nie ma w tej wersji.',
 			'bible.marks' => 'Moje wersety',
 			'bible.favorites' => 'Zapisane',
 			'bible.highlights' => 'Zakreślone',
@@ -8348,6 +8355,7 @@ extension on TranslationsPl {
 			'bible.listen.play' => 'Odtwórz',
 			'bible.listen.pause' => 'Pauza',
 			'bible.listen.creditHint' => 'Otwórz stronę Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Otwórz stronę OpenBible.com',
 			'bible.listen.progress' => 'Postęp rozdziału',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} z ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8356,7 +8364,7 @@ extension on TranslationsPl {
 			'bible.listen.collapse' => 'Zwiń',
 			'bible.listen.more' => 'Więcej opcji',
 			'bible.listen.share' => 'Udostępnij',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Wybierz księgę i rozdział',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Sam głos',
@@ -8364,8 +8372,8 @@ extension on TranslationsPl {
 			'bible.listen.variantMain' => 'Wersja główna',
 			'bible.listen.variantVoice' => 'Sam głos',
 			'bible.listen.read' => 'Czytaj',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Głos Trésorsonore czyta Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays czyta Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Muzyka w tle',
 			'bible.listen.noMusic' => 'Bez muzyki',
 			'bible.listen.musicLow' => 'Cicho',
@@ -8386,7 +8394,7 @@ extension on TranslationsPl {
 			'bible.listen.offline' => 'Brak sieci',
 			'bible.listen.offlineText' => 'Tego rozdziału nie ma jeszcze w twoim telefonie.',
 			'bible.listen.phoneVoice' => 'Słuchaj głosem telefonu',
-			'bible.listen.fromStart' => 'Trésorsonore czyta rozdział od początku.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} czyta rozdział od początku.',
 			'bible.listen.fromChapter' => 'Słuchaj rozdziału',
 			'bible.listen.stopMusic' => 'Zatrzymaj muzykę',
 			'bible.listen.open' => 'Otwórz odtwarzacz',
@@ -8443,6 +8451,8 @@ extension on TranslationsPl {
 			'bible.studyHome.searchText' => 'Fragment lub słowa',
 			'bible.studyHome.concordance' => 'Konkordancja',
 			'bible.studyHome.concordanceText' => 'Słowo w całej Biblii',
+			'bible.studyHome.dictionary' => 'Słownik',
+			'bible.studyHome.dictionaryText' => 'Postacie, miejsca i słowa Biblii',
 			'bible.studyHome.meditation' => 'Rozmyślanie',
 			'bible.studyHome.meditationText' => 'Dzisiejszy werset do rozmyślania',
 			'bible.studyHome.versions' => 'Wersje',
@@ -8787,13 +8797,13 @@ extension on TranslationsPl {
 			'biblePlan.newTestament' => 'Nowy Testament',
 			'biblePlan.order' => 'Kolejność',
 			'biblePlan.orders.canonical' => 'Księga po księdze',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'ST + NT każdego dnia',
 			'biblePlan.reminder' => 'Codzienne przypomnienie',
 			'biblePlan.reminderAt' => 'Godzina przypomnienia',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} rozdz. na ${days} dni, około ${perDay} dziennie',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} rozdział', few: '${n} rozdziały', many: '${n} rozdziałów', other: '${n} rozdziału', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'w ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'około ${perDay} dziennie',
 			'biblePlan.customDays' => 'Liczba dni',
@@ -9301,13 +9311,13 @@ extension on TranslationsPl {
 			'finances.wisdom.titles.4' => 'Poduszka na nieprzewidziane',
 			'finances.wisdom.titles.5' => 'Małe kwoty się sumują',
 			'finances.wisdom.titles.6' => 'Daj zadanie każdej monecie',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Żyj poniżej swoich możliwości',
 			'finances.wisdom.titles.8' => 'Żadnych nowych długów',
 			'finances.wisdom.titles.9' => 'Kula śnieżna',
 			'finances.wisdom.titles.10' => 'Zadowolenie',
 			'finances.wisdom.titles.11' => 'Zarabiaj, oszczędzaj, dawaj',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Twoje pieniądze nie są twoją własnością; zarządzasz nimi. To, co zarabiasz, powierzył ci Bóg, a każdy wydatek jest decyzją podjętą w Jego imieniu. Staranne zarządzanie nimi już jest uwielbieniem.',
 			'finances.wisdom.texts.1' => 'W dniu, gdy przychodzi dochód, najpierw odłóż dziesięcinę, przed czynszem, przed zakupami. To, co dajemy najpierw, pokazuje, komu ufamy; to, co dajemy z resztek, często w końcu się nie znajduje.',
 			'finances.wisdom.texts.2' => 'Bóg patrzy bardziej na serce niż na kwotę. R. G. LeTourneau, amerykański przemysłowiec, w końcu oddawał 90% swoich dochodów; lubił mówić, że łopata Boga jest większa niż jego. Dawaj hojnie, tak jak się sieje.',
@@ -9741,7 +9751,7 @@ extension on TranslationsPl {
 			'invite.screen.discipleText' => 'Twój przyszły uczeń rejestruje się przez ten link: wysyła ci prośbę o opiekę duchową, którą akceptujesz jednym dotknięciem. Po jego pierwszym tygodniu każde z was dostaje miesiąc Premium.',
 			'invite.screen.toDisciple' => 'Prowadzisz kogoś? Wyślij swój link opiekuna duchowego',
 			'invite.screen.shareButton' => 'Udostępnij mój link',
-			'invite.screen.share' => ({required Object link}) => 'Zapraszam cię do CMFI Connect, aplikacji wspólnoty, w której codziennie zapisujesz swoje chodzenie z Bogiem. Zarejestruj się przez mój link: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Zapraszam cię do CMFI Connect, aplikacji CMFI, by każdego dnia wzrastać z Bogiem: Biblia do czytania, słuchania i studiowania, pieśni, modlitwa i skupienia, nauczania, gry biblijne, wydarzenia, a nawet twój dzienny raport i twoje finanse. Zarejestruj się przez mój link: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Zapraszam cię do CMFI Connect, abym mógł towarzyszyć ci w chodzeniu z Bogiem. Zarejestruj się przez ten link i wybierz mnie jako opiekuna duchowego: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} zaproszona osoba', few: '${n} zaproszone osoby', many: '${n} zaproszonych osób', other: '${n} zaproszonej osoby', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} osoba ukończyła pierwszy tydzień', few: '${n} osoby ukończyły pierwszy tydzień', many: '${n} osób ukończyło pierwszy tydzień', other: '${n} osoby ukończyło pierwszy tydzień', ), 
@@ -9815,13 +9825,13 @@ extension on TranslationsPl {
 			'reading.edit' => 'Edytuj',
 			'reading.editTitle' => 'Edytuj książkę',
 			'reading.save' => 'Zapisz',
+			_ => null,
+		} ?? switch (path) {
 			'reading.saved' => 'Książka zaktualizowana.',
 			'games.soonTitle' => 'Gry już wkrótce',
 			'games.soonText' => 'Ucz się Słowa, bawiąc się: poziomy, punkty i ranking wśród członków. Jeszcze tylko trochę cierpliwości!',
 			'games.start' => 'Zacznij',
 			'games.replay' => 'Zagraj ponownie',
-			_ => null,
-		} ?? switch (path) {
 			'games.check' => 'Sprawdź',
 			'games.next' => 'Dalej',
 			'games.locked' => 'Najpierw ukończ lekcję przed tą.',

@@ -673,6 +673,7 @@ class _Translations$hymns$cs extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Číslo, název nebo slova';
 	@override String get openNumber => 'Přejít na číslo';
+	@override String get backToTop => 'Zpět nahoru';
 	@override late final _Translations$hymns$tabs$cs tabs = _Translations$hymns$tabs$cs._(_root);
 	@override String get chooseBook => 'Vyber zpěvník';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
@@ -1199,6 +1200,7 @@ class _Translations$bibleStudy$cs extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Biblický slovník: „${word}“';
 	@override String get noEntries => 'Slovník nemá k těmto veršům žádné heslo.';
 	@override String get inEnglish => 'Hesla jsou zatím v angličtině.';
+	@override String get translatedByAi => 'Články přeložené z angličtiny umělou inteligencí.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, volné dílo), prostřednictvím Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Hebrejština';
 	@override String get greek => 'Řečtina';
@@ -4272,6 +4274,7 @@ class _Translations$bible$listen$cs extends Translations$bible$listen$fr {
 	@override String get play => 'Přehrát';
 	@override String get pause => 'Pozastavit';
 	@override String get creditHint => 'Otevřít web Trésorsonore';
+	@override String get creditHintBsb => 'Otevřít web OpenBible.com';
 	@override String get progress => 'Průběh kapitoly';
 	@override String progressValue({required Object position, required Object duration}) => '${position} z ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4280,7 +4283,7 @@ class _Translations$bible$listen$cs extends Translations$bible$listen$fr {
 	@override String get collapse => 'Sbalit';
 	@override String get more => 'Další možnosti';
 	@override String get share => 'Sdílet';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Vyber knihu a kapitolu';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Jen hlas';
@@ -4288,8 +4291,8 @@ class _Translations$bible$listen$cs extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Hlavní verze';
 	@override String get variantVoice => 'Jen hlas';
 	@override String get read => 'Číst';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Hlas Trésorsonore čte překlad Louis Segond 1910.';
+	@override String get voiceInfoBsb => 'Barry Hays čte Berean Standard Bible (BSB).';
 	@override String get music => 'Hudba na pozadí';
 	@override String get noMusic => 'Bez hudby';
 	@override String get musicLow => 'Tichá';
@@ -4314,7 +4317,7 @@ class _Translations$bible$listen$cs extends Translations$bible$listen$fr {
 	@override String get offline => 'Bez připojení';
 	@override String get offlineText => 'Tato kapitola ještě není v tvém telefonu.';
 	@override String get phoneVoice => 'Poslouchat hlasem telefonu';
-	@override String get fromStart => 'Trésorsonore čte kapitolu od začátku.';
+	@override String fromStart({required Object voice}) => '${voice} čte kapitolu od začátku.';
 	@override String get fromChapter => 'Poslechnout si kapitolu';
 	@override String get stopMusic => 'Zastavit hudbu';
 	@override String get open => 'Otevřít přehrávač';
@@ -4366,6 +4369,8 @@ class _Translations$bible$studyHome$cs extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Místo nebo slova';
 	@override String get concordance => 'Konkordance';
 	@override String get concordanceText => 'Slovo napříč celou Biblí';
+	@override String get dictionary => 'Slovník';
+	@override String get dictionaryText => 'Osoby, místa a slova Bible';
 	@override String get meditation => 'Rozjímání';
 	@override String get meditationText => 'Dnešní verš, rozjímaný';
 	@override String get versions => 'Překlady';
@@ -5271,7 +5276,7 @@ class _Translations$invite$screen$cs extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Tvůj budoucí učedník se zaregistruje přes tento odkaz: pošle ti žádost, abys byl jeho mentorem, a ty ji přijmeš jedním klepnutím. Po jeho prvním týdnu měsíc Premium pro každého z vás.';
 	@override String get toDisciple => 'Doprovázíš někoho? Pošli svůj odkaz mentora';
 	@override String get shareButton => 'Sdílet můj odkaz';
-	@override String share({required Object link}) => 'Zvu tě do CMFI Connect, aplikace společenství, kde si každý den zapisuješ svou cestu s Bohem. Zaregistruj se přes můj odkaz: ${link}';
+	@override String share({required Object link}) => 'Zvu tě do CMFI Connect, aplikace CMFI, abys každý den rostl s Bohem: Bible ke čtení, poslechu i studiu, písně, modlitba a ztišení, vyučování, biblické hry, akce, a dokonce i tvůj denní záznam a tvoje finance. Zaregistruj se přes můj odkaz: ${link}';
 	@override String discipleShare({required Object link}) => 'Zvu tě do CMFI Connect, abych tě mohl doprovázet na tvé cestě s Bohem. Zaregistruj se přes tento odkaz a vyber si mě jako svého mentora: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
 		one: '${n} pozvaná osoba',
@@ -7215,6 +7220,7 @@ extension on TranslationsCs {
 			'admin.empty' => 'Zatím žádný admin.',
 			'hymns.searchHint' => 'Číslo, název nebo slova',
 			'hymns.openNumber' => 'Přejít na číslo',
+			'hymns.backToTop' => 'Zpět nahoru',
 			'hymns.tabs.all' => 'Všechny',
 			'hymns.tabs.favorites' => 'Oblíbené',
 			'hymns.tabs.recent' => 'Nedávné',
@@ -7593,9 +7599,9 @@ extension on TranslationsCs {
 			'premium.yearText' => 'Příběh tvého roku: tvá věrnost, tvůj čas modlitby, tvé nejlepší okamžiky, které si uchováš a podělíš se o ně.',
 			'premium.freeForAll' => 'Bible, modlitba, chvíle modlitby, hlášení a písně zůstávají zdarma pro všechny.',
 			'premium.includes' => 'S Premium',
-			'premium.end.channel' => 'Konec Premium',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Konec Premium',
 			'premium.end.weekTitle' => 'Tvé Premium brzy skončí',
 			'premium.end.weekBody' => ({required Object date}) => 'Zbývá 7 dní, do ${date}. Prodluž ho, abys zachoval svůj rok a widget.',
 			'premium.end.dayTitle' => 'Tvé Premium zítra končí',
@@ -8060,6 +8066,7 @@ extension on TranslationsCs {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Biblický slovník: „${word}“',
 			'bibleStudy.noEntries' => 'Slovník nemá k těmto veršům žádné heslo.',
 			'bibleStudy.inEnglish' => 'Hesla jsou zatím v angličtině.',
+			'bibleStudy.translatedByAi' => 'Články přeložené z angličtiny umělou inteligencí.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, volné dílo), prostřednictvím Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Hebrejština',
 			'bibleStudy.greek' => 'Řečtina',
@@ -8106,10 +8113,10 @@ extension on TranslationsCs {
 			'bible.removeDownload' => 'Odebrat z telefonu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Odebrat ${version} z telefonu?',
 			'bible.removeDownloadText' => 'Kapitoly, které jsi už četl, zůstanou k dispozici offline.',
-			'bible.offline' => 'Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.',
-			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.',
+			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
 			'bible.marks' => 'Mé verše',
 			'bible.favorites' => 'Uložené',
 			'bible.highlights' => 'Zvýrazněné',
@@ -8178,6 +8185,7 @@ extension on TranslationsCs {
 			'bible.listen.play' => 'Přehrát',
 			'bible.listen.pause' => 'Pozastavit',
 			'bible.listen.creditHint' => 'Otevřít web Trésorsonore',
+			'bible.listen.creditHintBsb' => 'Otevřít web OpenBible.com',
 			'bible.listen.progress' => 'Průběh kapitoly',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} z ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8186,7 +8194,7 @@ extension on TranslationsCs {
 			'bible.listen.collapse' => 'Sbalit',
 			'bible.listen.more' => 'Další možnosti',
 			'bible.listen.share' => 'Sdílet',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Vyber knihu a kapitolu',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Jen hlas',
@@ -8194,8 +8202,8 @@ extension on TranslationsCs {
 			'bible.listen.variantMain' => 'Hlavní verze',
 			'bible.listen.variantVoice' => 'Jen hlas',
 			'bible.listen.read' => 'Číst',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Hlas Trésorsonore čte překlad Louis Segond 1910.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays čte Berean Standard Bible (BSB).',
 			'bible.listen.music' => 'Hudba na pozadí',
 			'bible.listen.noMusic' => 'Bez hudby',
 			'bible.listen.musicLow' => 'Tichá',
@@ -8216,7 +8224,7 @@ extension on TranslationsCs {
 			'bible.listen.offline' => 'Bez připojení',
 			'bible.listen.offlineText' => 'Tato kapitola ještě není v tvém telefonu.',
 			'bible.listen.phoneVoice' => 'Poslouchat hlasem telefonu',
-			'bible.listen.fromStart' => 'Trésorsonore čte kapitolu od začátku.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} čte kapitolu od začátku.',
 			'bible.listen.fromChapter' => 'Poslechnout si kapitolu',
 			'bible.listen.stopMusic' => 'Zastavit hudbu',
 			'bible.listen.open' => 'Otevřít přehrávač',
@@ -8273,6 +8281,8 @@ extension on TranslationsCs {
 			'bible.studyHome.searchText' => 'Místo nebo slova',
 			'bible.studyHome.concordance' => 'Konkordance',
 			'bible.studyHome.concordanceText' => 'Slovo napříč celou Biblí',
+			'bible.studyHome.dictionary' => 'Slovník',
+			'bible.studyHome.dictionaryText' => 'Osoby, místa a slova Bible',
 			'bible.studyHome.meditation' => 'Rozjímání',
 			'bible.studyHome.meditationText' => 'Dnešní verš, rozjímaný',
 			'bible.studyHome.versions' => 'Překlady',
@@ -8617,13 +8627,13 @@ extension on TranslationsCs {
 			'biblePlan.newTestament' => 'Nový zákon',
 			'biblePlan.order' => 'Pořadí',
 			'biblePlan.orders.canonical' => 'Kniha po knize',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'SZ + NZ každý den',
 			'biblePlan.reminder' => 'Denní připomínka',
 			'biblePlan.reminderAt' => 'Čas připomínky',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} kapitol za ${days} dní, asi ${perDay} denně',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kapitola', few: '${n} kapitoly', other: '${n} kapitol', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => 'za ${days}',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'asi ${perDay} denně',
 			'biblePlan.customDays' => 'Počet dnů',
@@ -9131,13 +9141,13 @@ extension on TranslationsCs {
 			'finances.wisdom.titles.4' => 'Polštář na nečekané',
 			'finances.wisdom.titles.5' => 'Malé částky se sčítají',
 			'finances.wisdom.titles.6' => 'Dej každé minci úkol',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Žít pod svými možnostmi',
 			'finances.wisdom.titles.8' => 'Žádný nový dluh',
 			'finances.wisdom.titles.9' => 'Sněhová koule',
 			'finances.wisdom.titles.10' => 'Spokojenost',
 			'finances.wisdom.titles.11' => 'Vydělávat, spořit, dávat',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Tvoje peníze nejsou tvoje; spravuješ je. Co vyděláš, ti svěřil Bůh, a každý výdaj je rozhodnutí učiněné v jeho jménu. Pečlivě s nimi hospodařit je už bohoslužba.',
 			'finances.wisdom.texts.1' => 'V den, kdy přijde příjem, odlož nejdřív desátek, před nájmem, před nákupem. To, co dáváme jako první, ukazuje, komu důvěřujeme; to, co dáváme ze zbytku, často nakonec chybí.',
 			'finances.wisdom.texts.2' => 'Bůh hledí víc na srdce než na částku. R. G. LeTourneau, americký průmyslník, nakonec dával 90 % svých příjmů; rád říkal, že Boží lopata je větší než ta jeho. Dávej štědře, jako když seješ.',
@@ -9570,7 +9580,7 @@ extension on TranslationsCs {
 			'invite.screen.discipleText' => 'Tvůj budoucí učedník se zaregistruje přes tento odkaz: pošle ti žádost, abys byl jeho mentorem, a ty ji přijmeš jedním klepnutím. Po jeho prvním týdnu měsíc Premium pro každého z vás.',
 			'invite.screen.toDisciple' => 'Doprovázíš někoho? Pošli svůj odkaz mentora',
 			'invite.screen.shareButton' => 'Sdílet můj odkaz',
-			'invite.screen.share' => ({required Object link}) => 'Zvu tě do CMFI Connect, aplikace společenství, kde si každý den zapisuješ svou cestu s Bohem. Zaregistruj se přes můj odkaz: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Zvu tě do CMFI Connect, aplikace CMFI, abys každý den rostl s Bohem: Bible ke čtení, poslechu i studiu, písně, modlitba a ztišení, vyučování, biblické hry, akce, a dokonce i tvůj denní záznam a tvoje finance. Zaregistruj se přes můj odkaz: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Zvu tě do CMFI Connect, abych tě mohl doprovázet na tvé cestě s Bohem. Zaregistruj se přes tento odkaz a vyber si mě jako svého mentora: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} pozvaná osoba', few: '${n} pozvané osoby', other: '${n} pozvaných osob', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} má za sebou první týden', few: '${n} mají za sebou první týden', other: '${n} má za sebou první týden', ), 
@@ -9645,13 +9655,13 @@ extension on TranslationsCs {
 			'reading.editTitle' => 'Upravit knihu',
 			'reading.save' => 'Uložit',
 			'reading.saved' => 'Kniha upravena.',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'Hry už brzy',
 			'games.soonText' => 'Uč se Slovo při hře: úrovně, body a žebříček mezi členy. Ještě chvilku strpení!',
 			'games.start' => 'Začít',
 			'games.replay' => 'Hrát znovu',
 			'games.check' => 'Zkontrolovat',
-			_ => null,
-		} ?? switch (path) {
 			'games.next' => 'Pokračovat',
 			'games.locked' => 'Nejdřív dokonči předchozí lekci.',
 			'games.right' => 'Výborně!',

@@ -663,6 +663,7 @@ class _Translations$hymns$hu extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Szám, cím vagy szöveg';
 	@override String get openNumber => 'Ugrás egy számra';
+	@override String get backToTop => 'Vissza a tetejére';
 	@override late final _Translations$hymns$tabs$hu tabs = _Translations$hymns$tabs$hu._(_root);
 	@override String get chooseBook => 'Válaszd ki az énekeskönyvet';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
@@ -1173,6 +1174,7 @@ class _Translations$bibleStudy$hu extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Bibliai szótár: „${word}”';
 	@override String get noEntries => 'A szótárban nincs szócikk ezekről az igékről.';
 	@override String get inEnglish => 'A szócikkek egyelőre angolul vannak.';
+	@override String get translatedByAi => 'A szócikkeket mesterséges intelligencia fordította angolból.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, közkincs), a Theographic Bible Metadata révén (CC BY-SA 4.0)';
 	@override String get hebrew => 'Héber';
 	@override String get greek => 'Görög';
@@ -4133,6 +4135,7 @@ class _Translations$bible$listen$hu extends Translations$bible$listen$fr {
 	@override String get play => 'Lejátszás';
 	@override String get pause => 'Szünet';
 	@override String get creditHint => 'A Trésorsonore weboldalának megnyitása';
+	@override String get creditHintBsb => 'Az OpenBible.com webhely megnyitása';
 	@override String get progress => 'A fejezet előrehaladása';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} p ${s} mp';
@@ -4141,7 +4144,7 @@ class _Translations$bible$listen$hu extends Translations$bible$listen$fr {
 	@override String get collapse => 'Összecsukás';
 	@override String get more => 'További lehetőségek';
 	@override String get share => 'Megosztás';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Válaszd ki a könyvet és a fejezetet';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Csak hang';
@@ -4149,8 +4152,8 @@ class _Translations$bible$listen$hu extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Fő változat';
 	@override String get variantVoice => 'Csak hang';
 	@override String get read => 'Olvasás';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'A Trésorsonore hangja a Louis Segond 1910 fordítást olvassa.';
+	@override String get voiceInfoBsb => 'Barry Hays a Berean Standard Bible-t (BSB) olvassa.';
 	@override String get music => 'Háttérzene';
 	@override String get noMusic => 'Nincs zene';
 	@override String get musicLow => 'Halk';
@@ -4174,7 +4177,7 @@ class _Translations$bible$listen$hu extends Translations$bible$listen$fr {
 	@override String get offline => 'Nincs hálózat';
 	@override String get offlineText => 'Ez a fejezet még nincs a telefonodon.';
 	@override String get phoneVoice => 'Hallgatás a telefon hangjával';
-	@override String get fromStart => 'A Trésorsonore az elejétől olvassa a fejezetet.';
+	@override String fromStart({required Object voice}) => 'A ${voice} az elejétől olvassa a fejezetet.';
 	@override String get fromChapter => 'Fejezet meghallgatása';
 	@override String get stopMusic => 'Zene leállítása';
 	@override String get open => 'Lejátszó megnyitása';
@@ -4226,6 +4229,8 @@ class _Translations$bible$studyHome$hu extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Igehely vagy szavak';
 	@override String get concordance => 'Konkordancia';
 	@override String get concordanceText => 'Egy szó az egész Bibliában';
+	@override String get dictionary => 'Szótár';
+	@override String get dictionaryText => 'A Biblia személyei, helyei és szavai';
 	@override String get meditation => 'Elmélkedés';
 	@override String get meditationText => 'A mai ige, átelmélkedve';
 	@override String get versions => 'Fordítások';
@@ -5113,7 +5118,7 @@ class _Translations$invite$screen$hu extends Translations$invite$screen$fr {
 	@override String get discipleText => 'A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.';
 	@override String get toDisciple => 'Valakivel együtt jársz? Küldd el a tanítványozói linkedet';
 	@override String get shareButton => 'Linkem megosztása';
-	@override String share({required Object link}) => 'Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: ${link}';
+	@override String share({required Object link}) => 'Meghívlak a CMFI Connectbe, a CMFI alkalmazásába, hogy minden nap növekedj Istennel: a Biblia olvasásra, hallgatásra és tanulmányozásra, énekek, ima és elcsendesedések, tanítások, bibliai játékok, események, sőt még a napi beszámolód és a pénzügyeid is. Regisztrálj a linkemmel: ${link}';
 	@override String discipleShare({required Object link}) => 'Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: '${n} meghívott személy',
@@ -7048,6 +7053,7 @@ extension on TranslationsHu {
 			'admin.empty' => 'Még nincs admin.',
 			'hymns.searchHint' => 'Szám, cím vagy szöveg',
 			'hymns.openNumber' => 'Ugrás egy számra',
+			'hymns.backToTop' => 'Vissza a tetejére',
 			'hymns.tabs.all' => 'Mind',
 			'hymns.tabs.favorites' => 'Kedvencek',
 			'hymns.tabs.recent' => 'Legutóbbiak',
@@ -7426,9 +7432,9 @@ extension on TranslationsHu {
 			'premium.yearText' => 'Az éved története: a hűséged, az imaidőd, a kiemelkedő pillanataid, megtartásra és megosztásra.',
 			'premium.freeForAll' => 'A Biblia, az ima, a lelkigyakorlatok, a jelentés és az énekek mindenki számára ingyenesek maradnak.',
 			'premium.includes' => 'A Premiummal',
-			'premium.end.channel' => 'A Premium vége',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'A Premium vége',
 			'premium.end.weekTitle' => 'A Premiumod hamarosan lejár',
 			'premium.end.weekBody' => ({required Object date}) => 'Még 7 nap van hátra, eddig: ${date}. Hosszabbítsd meg, hogy megtartsd az évedet és a widgetedet.',
 			'premium.end.dayTitle' => 'A Premiumod holnap lejár',
@@ -7893,6 +7899,7 @@ extension on TranslationsHu {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Bibliai szótár: „${word}”',
 			'bibleStudy.noEntries' => 'A szótárban nincs szócikk ezekről az igékről.',
 			'bibleStudy.inEnglish' => 'A szócikkek egyelőre angolul vannak.',
+			'bibleStudy.translatedByAi' => 'A szócikkeket mesterséges intelligencia fordította angolból.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, közkincs), a Theographic Bible Metadata révén (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Héber',
 			'bibleStudy.greek' => 'Görög',
@@ -7939,10 +7946,10 @@ extension on TranslationsHu {
 			'bible.removeDownload' => 'Eltávolítás a telefonról',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Eltávolítod a(z) ${version} fordítást a telefonodról?',
 			'bible.removeDownloadText' => 'A már elolvasott fejezetek offline is elérhetők maradnak.',
-			'bible.offline' => 'Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.',
-			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.',
+			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
 			'bible.marks' => 'Verseim',
 			'bible.favorites' => 'Mentett',
 			'bible.highlights' => 'Kiemelt',
@@ -8011,6 +8018,7 @@ extension on TranslationsHu {
 			'bible.listen.play' => 'Lejátszás',
 			'bible.listen.pause' => 'Szünet',
 			'bible.listen.creditHint' => 'A Trésorsonore weboldalának megnyitása',
+			'bible.listen.creditHintBsb' => 'Az OpenBible.com webhely megnyitása',
 			'bible.listen.progress' => 'A fejezet előrehaladása',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} p ${s} mp',
@@ -8019,7 +8027,7 @@ extension on TranslationsHu {
 			'bible.listen.collapse' => 'Összecsukás',
 			'bible.listen.more' => 'További lehetőségek',
 			'bible.listen.share' => 'Megosztás',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Válaszd ki a könyvet és a fejezetet',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Csak hang',
@@ -8027,8 +8035,8 @@ extension on TranslationsHu {
 			'bible.listen.variantMain' => 'Fő változat',
 			'bible.listen.variantVoice' => 'Csak hang',
 			'bible.listen.read' => 'Olvasás',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'A Trésorsonore hangja a Louis Segond 1910 fordítást olvassa.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays a Berean Standard Bible-t (BSB) olvassa.',
 			'bible.listen.music' => 'Háttérzene',
 			'bible.listen.noMusic' => 'Nincs zene',
 			'bible.listen.musicLow' => 'Halk',
@@ -8049,7 +8057,7 @@ extension on TranslationsHu {
 			'bible.listen.offline' => 'Nincs hálózat',
 			'bible.listen.offlineText' => 'Ez a fejezet még nincs a telefonodon.',
 			'bible.listen.phoneVoice' => 'Hallgatás a telefon hangjával',
-			'bible.listen.fromStart' => 'A Trésorsonore az elejétől olvassa a fejezetet.',
+			'bible.listen.fromStart' => ({required Object voice}) => 'A ${voice} az elejétől olvassa a fejezetet.',
 			'bible.listen.fromChapter' => 'Fejezet meghallgatása',
 			'bible.listen.stopMusic' => 'Zene leállítása',
 			'bible.listen.open' => 'Lejátszó megnyitása',
@@ -8106,6 +8114,8 @@ extension on TranslationsHu {
 			'bible.studyHome.searchText' => 'Igehely vagy szavak',
 			'bible.studyHome.concordance' => 'Konkordancia',
 			'bible.studyHome.concordanceText' => 'Egy szó az egész Bibliában',
+			'bible.studyHome.dictionary' => 'Szótár',
+			'bible.studyHome.dictionaryText' => 'A Biblia személyei, helyei és szavai',
 			'bible.studyHome.meditation' => 'Elmélkedés',
 			'bible.studyHome.meditationText' => 'A mai ige, átelmélkedve',
 			'bible.studyHome.versions' => 'Fordítások',
@@ -8450,13 +8460,13 @@ extension on TranslationsHu {
 			'biblePlan.newTestament' => 'Újszövetség',
 			'biblePlan.order' => 'Sorrend',
 			'biblePlan.orders.canonical' => 'Könyvről könyvre',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'Ó- + Újszövetség naponta',
 			'biblePlan.reminder' => 'Napi emlékeztető',
 			'biblePlan.reminderAt' => 'Emlékeztető ideje',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} fejezet ${days} nap alatt, naponta kb. ${perDay}',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} fejezet', other: '${n} fejezet', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} alatt',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'naponta kb. ${perDay}',
 			'biblePlan.customDays' => 'Napok száma',
@@ -8964,13 +8974,13 @@ extension on TranslationsHu {
 			'finances.wisdom.titles.4' => 'Tartalék a váratlanra',
 			'finances.wisdom.titles.5' => 'A kis összegek összeadódnak',
 			'finances.wisdom.titles.6' => 'Minden pénzérmének adj feladatot',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Élj a lehetőségeid alatt',
 			'finances.wisdom.titles.8' => 'Nincs új adósság',
 			'finances.wisdom.titles.9' => 'A hógolyó',
 			'finances.wisdom.titles.10' => 'Megelégedés',
 			'finances.wisdom.titles.11' => 'Keress, takarékoskodj, adj',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'A pénzed nem a tiéd; te sáfárkodsz vele. Amit keresel, azt Isten bízta rád, és minden kiadás az Ő nevében hozott döntés. Gondosan bánni vele már maga is istentisztelet.',
 			'finances.wisdom.texts.1' => 'Azon a napon, amikor megjön a jövedelem, először a tizedet tedd félre, a lakbér előtt, a bevásárlás előtt. Amit először adunk, megmutatja, kiben bízunk; amit a maradékból adunk, az gyakran végül hiányzik.',
 			'finances.wisdom.texts.2' => 'Isten inkább a szívet nézi, mint az összeget. R. G. LeTourneau amerikai gyáros végül jövedelme 90%-át adta oda; szívesen mondogatta, hogy Isten lapátja nagyobb, mint az övé. Adj szabadon, ahogy vetni szokás.',
@@ -9405,7 +9415,7 @@ extension on TranslationsHu {
 			'invite.screen.discipleText' => 'A leendő tanítványod ezzel a linkkel regisztrál: tanítványozói kérést küld neked, amelyet egy koppintással elfogadsz. Az első hete után egy hónap Premium mindkettőtöknek.',
 			'invite.screen.toDisciple' => 'Valakivel együtt jársz? Küldd el a tanítványozói linkedet',
 			'invite.screen.shareButton' => 'Linkem megosztása',
-			'invite.screen.share' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, a közösség alkalmazásába, amellyel minden nap rögzítheted az utadat Istennel. Regisztrálj a linkemmel: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, a CMFI alkalmazásába, hogy minden nap növekedj Istennel: a Biblia olvasásra, hallgatásra és tanulmányozásra, énekek, ima és elcsendesedések, tanítások, bibliai játékok, események, sőt még a napi beszámolód és a pénzügyeid is. Regisztrálj a linkemmel: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Meghívlak a CMFI Connectbe, hogy együtt járhassak veled Istennel. Regisztrálj ezzel a linkkel, és válassz engem tanítványozódnak: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} meghívott személy', other: '${n} meghívott személy', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} teljesítette az első hetét', other: '${n} teljesítette az első hetét', ), 
@@ -9478,13 +9488,13 @@ extension on TranslationsHu {
 			'reading.bookOf' => ({required Object title}) => 'Könyv: ${title}',
 			'reading.edit' => 'Szerkesztés',
 			'reading.editTitle' => 'Könyv szerkesztése',
+			_ => null,
+		} ?? switch (path) {
 			'reading.save' => 'Mentés',
 			'reading.saved' => 'Könyv frissítve.',
 			'games.soonTitle' => 'A játékok hamarosan érkeznek',
 			'games.soonText' => 'Tanuld az Igét játék közben: szintek, pontok és ranglista a tagok között. Még egy kis türelem!',
 			'games.start' => 'Indítás',
-			_ => null,
-		} ?? switch (path) {
 			'games.replay' => 'Újra játszom',
 			'games.check' => 'Ellenőrzés',
 			'games.next' => 'Tovább',

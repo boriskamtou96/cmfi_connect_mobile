@@ -663,6 +663,7 @@ class _Translations$hymns$fi extends Translations$hymns$fr {
 	// Translations
 	@override String get searchHint => 'Numero, nimi tai sanat';
 	@override String get openNumber => 'Siirry numeroon';
+	@override String get backToTop => 'Takaisin ylös';
 	@override late final _Translations$hymns$tabs$fi tabs = _Translations$hymns$tabs$fi._(_root);
 	@override String get chooseBook => 'Valitse virsikirja';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
@@ -1173,6 +1174,7 @@ class _Translations$bibleStudy$fi extends Translations$bibleStudy$fr {
 	@override String dictionaryOf({required Object word}) => 'Raamatun sanakirja: ”${word}”';
 	@override String get noEntries => 'Sanakirjassa ei ole artikkelia näistä jakeista.';
 	@override String get inEnglish => 'Artikkelit ovat toistaiseksi englanniksi.';
+	@override String get translatedByAi => 'Artikkelit käännetty englannista tekoälyllä.';
 	@override String get dictionarySource => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)';
 	@override String get hebrew => 'Heprea';
 	@override String get greek => 'Kreikka';
@@ -4133,6 +4135,7 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get play => 'Toista';
 	@override String get pause => 'Tauko';
 	@override String get creditHint => 'Avaa Trésorsonoren verkkosivusto';
+	@override String get creditHintBsb => 'Avaa OpenBible.com-sivusto';
 	@override String get progress => 'Luvun edistyminen';
 	@override String progressValue({required Object position, required Object duration}) => '${position} / ${duration}';
 	@override String minutes({required Object m, required Object s}) => '${m} min ${s} s';
@@ -4141,7 +4144,7 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get collapse => 'Pienennä';
 	@override String get more => 'Lisää vaihtoehtoja';
 	@override String get share => 'Jaa';
-	@override String shared({required Object reference}) => '${reference} · Trésorsonore';
+	@override String shared({required Object reference, required Object voice}) => '${reference} · ${voice}';
 	@override String get choose => 'Valitse kirja ja luku';
 	@override String get source => 'LSG · Trésorsonore';
 	@override String get sourceVoice => 'LSG · Vain ääni';
@@ -4149,8 +4152,8 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get variantMain => 'Pääversio';
 	@override String get variantVoice => 'Vain ääni';
 	@override String get read => 'Lue';
-	@override String get voiceChip => 'Trésorsonore';
 	@override String get voiceInfo => 'Trésorsonoren ääni lukee Louis Segondin vuoden 1910 käännöstä.';
+	@override String get voiceInfoBsb => 'Barry Hays lukee Berean Standard Biblen (BSB).';
 	@override String get music => 'Taustamusiikki';
 	@override String get noMusic => 'Ei musiikkia';
 	@override String get musicLow => 'Hiljainen';
@@ -4174,7 +4177,7 @@ class _Translations$bible$listen$fi extends Translations$bible$listen$fr {
 	@override String get offline => 'Ei verkkoyhteyttä';
 	@override String get offlineText => 'Tämä luku ei ole vielä puhelimessasi.';
 	@override String get phoneVoice => 'Kuuntele puhelimen äänellä';
-	@override String get fromStart => 'Trésorsonore lukee luvun alusta.';
+	@override String fromStart({required Object voice}) => '${voice} lukee luvun alusta.';
 	@override String get fromChapter => 'Kuuntele luku';
 	@override String get stopMusic => 'Pysäytä musiikki';
 	@override String get open => 'Avaa soitin';
@@ -4226,6 +4229,8 @@ class _Translations$bible$studyHome$fi extends Translations$bible$studyHome$fr {
 	@override String get searchText => 'Kohta tai sanoja';
 	@override String get concordance => 'Konkordanssi';
 	@override String get concordanceText => 'Sana koko Raamatussa';
+	@override String get dictionary => 'Sanakirja';
+	@override String get dictionaryText => 'Raamatun henkilöt, paikat ja sanat';
 	@override String get meditation => 'Mietiskely';
 	@override String get meditationText => 'Päivän jae, mietiskelty';
 	@override String get versions => 'Käännökset';
@@ -5111,7 +5116,7 @@ class _Translations$invite$screen$fi extends Translations$invite$screen$fr {
 	@override String get discipleText => 'Tuleva opetuslapsesi rekisteröityy tällä linkillä: hän lähettää sinulle opetuslapseuttajapyynnön, jonka hyväksyt yhdellä napautuksella. Hänen ensimmäisen viikkonsa jälkeen kuukausi Premiumia kummallekin.';
 	@override String get toDisciple => 'Kuljetko jonkun rinnalla? Lähetä opetuslapseuttajalinkkisi';
 	@override String get shareButton => 'Jaa linkkini';
-	@override String share({required Object link}) => 'Kutsun sinut CMFI Connectiin, yhteisön sovellukseen, jolla voit kirjata vaelluksesi Jumalan kanssa joka päivä. Rekisteröidy linkilläni: ${link}';
+	@override String share({required Object link}) => 'Kutsun sinut CMFI Connectiin, CMFI:n sovellukseen, jonka avulla kasvat Jumalan yhteydessä joka päivä: Raamattu luettavaksi, kuunneltavaksi ja tutkittavaksi, laulut, rukous ja hiljentymiset, opetukset, raamattupelit, tapahtumat ja jopa päiväraporttisi ja raha-asiasi. Rekisteröidy linkilläni: ${link}';
 	@override String discipleShare({required Object link}) => 'Kutsun sinut CMFI Connectiin, jotta voin kulkea rinnallasi Jumalan kanssa. Rekisteröidy tällä linkillä ja valitse minut opetuslapseuttajaksesi: ${link}';
 	@override String invited({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
 		one: '${n} henkilö kutsuttu',
@@ -7046,6 +7051,7 @@ extension on TranslationsFi {
 			'admin.empty' => 'Ei vielä ylläpitäjiä.',
 			'hymns.searchHint' => 'Numero, nimi tai sanat',
 			'hymns.openNumber' => 'Siirry numeroon',
+			'hymns.backToTop' => 'Takaisin ylös',
 			'hymns.tabs.all' => 'Kaikki',
 			'hymns.tabs.favorites' => 'Suosikit',
 			'hymns.tabs.recent' => 'Viimeisimmät',
@@ -7424,9 +7430,9 @@ extension on TranslationsFi {
 			'premium.yearText' => 'Vuotesi tarina: uskollisuutesi, rukousaikasi ja kohokohtasi, talteen ja jaettavaksi.',
 			'premium.freeForAll' => 'Raamattu, rukous, retriitit, raportti ja virret pysyvät ilmaisina kaikille.',
 			'premium.includes' => 'Premiumin mukana',
-			'premium.end.channel' => 'Premiumin päättyminen',
 			_ => null,
 		} ?? switch (path) {
+			'premium.end.channel' => 'Premiumin päättyminen',
 			'premium.end.weekTitle' => 'Premiumisi päättyy pian',
 			'premium.end.weekBody' => ({required Object date}) => '7 päivää jäljellä, ${date} asti. Jatka sitä säilyttääksesi vuotesi ja widgetisi.',
 			'premium.end.dayTitle' => 'Premiumisi päättyy huomenna',
@@ -7891,6 +7897,7 @@ extension on TranslationsFi {
 			'bibleStudy.dictionaryOf' => ({required Object word}) => 'Raamatun sanakirja: ”${word}”',
 			'bibleStudy.noEntries' => 'Sanakirjassa ei ole artikkelia näistä jakeista.',
 			'bibleStudy.inEnglish' => 'Artikkelit ovat toistaiseksi englanniksi.',
+			'bibleStudy.translatedByAi' => 'Artikkelit käännetty englannista tekoälyllä.',
 			'bibleStudy.dictionarySource' => 'Easton\'s Bible Dictionary (1897, public domain), via Theographic Bible Metadata (CC BY-SA 4.0)',
 			'bibleStudy.hebrew' => 'Heprea',
 			'bibleStudy.greek' => 'Kreikka',
@@ -7937,10 +7944,10 @@ extension on TranslationsFi {
 			'bible.removeDownload' => 'Poista puhelimesta',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Poistetaanko ${version} puhelimestasi?',
 			'bible.removeDownloadText' => 'Jo lukemasi luvut pysyvät käytettävissä offline-tilassa.',
-			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
-			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
 			_ => null,
 		} ?? switch (path) {
+			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
+			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
 			'bible.marks' => 'Jakeeni',
 			'bible.favorites' => 'Tallennetut',
 			'bible.highlights' => 'Korostetut',
@@ -8009,6 +8016,7 @@ extension on TranslationsFi {
 			'bible.listen.play' => 'Toista',
 			'bible.listen.pause' => 'Tauko',
 			'bible.listen.creditHint' => 'Avaa Trésorsonoren verkkosivusto',
+			'bible.listen.creditHintBsb' => 'Avaa OpenBible.com-sivusto',
 			'bible.listen.progress' => 'Luvun edistyminen',
 			'bible.listen.progressValue' => ({required Object position, required Object duration}) => '${position} / ${duration}',
 			'bible.listen.minutes' => ({required Object m, required Object s}) => '${m} min ${s} s',
@@ -8017,7 +8025,7 @@ extension on TranslationsFi {
 			'bible.listen.collapse' => 'Pienennä',
 			'bible.listen.more' => 'Lisää vaihtoehtoja',
 			'bible.listen.share' => 'Jaa',
-			'bible.listen.shared' => ({required Object reference}) => '${reference} · Trésorsonore',
+			'bible.listen.shared' => ({required Object reference, required Object voice}) => '${reference} · ${voice}',
 			'bible.listen.choose' => 'Valitse kirja ja luku',
 			'bible.listen.source' => 'LSG · Trésorsonore',
 			'bible.listen.sourceVoice' => 'LSG · Vain ääni',
@@ -8025,8 +8033,8 @@ extension on TranslationsFi {
 			'bible.listen.variantMain' => 'Pääversio',
 			'bible.listen.variantVoice' => 'Vain ääni',
 			'bible.listen.read' => 'Lue',
-			'bible.listen.voiceChip' => 'Trésorsonore',
 			'bible.listen.voiceInfo' => 'Trésorsonoren ääni lukee Louis Segondin vuoden 1910 käännöstä.',
+			'bible.listen.voiceInfoBsb' => 'Barry Hays lukee Berean Standard Biblen (BSB).',
 			'bible.listen.music' => 'Taustamusiikki',
 			'bible.listen.noMusic' => 'Ei musiikkia',
 			'bible.listen.musicLow' => 'Hiljainen',
@@ -8047,7 +8055,7 @@ extension on TranslationsFi {
 			'bible.listen.offline' => 'Ei verkkoyhteyttä',
 			'bible.listen.offlineText' => 'Tämä luku ei ole vielä puhelimessasi.',
 			'bible.listen.phoneVoice' => 'Kuuntele puhelimen äänellä',
-			'bible.listen.fromStart' => 'Trésorsonore lukee luvun alusta.',
+			'bible.listen.fromStart' => ({required Object voice}) => '${voice} lukee luvun alusta.',
 			'bible.listen.fromChapter' => 'Kuuntele luku',
 			'bible.listen.stopMusic' => 'Pysäytä musiikki',
 			'bible.listen.open' => 'Avaa soitin',
@@ -8104,6 +8112,8 @@ extension on TranslationsFi {
 			'bible.studyHome.searchText' => 'Kohta tai sanoja',
 			'bible.studyHome.concordance' => 'Konkordanssi',
 			'bible.studyHome.concordanceText' => 'Sana koko Raamatussa',
+			'bible.studyHome.dictionary' => 'Sanakirja',
+			'bible.studyHome.dictionaryText' => 'Raamatun henkilöt, paikat ja sanat',
 			'bible.studyHome.meditation' => 'Mietiskely',
 			'bible.studyHome.meditationText' => 'Päivän jae, mietiskelty',
 			'bible.studyHome.versions' => 'Käännökset',
@@ -8448,13 +8458,13 @@ extension on TranslationsFi {
 			'biblePlan.newTestament' => 'Uusi testamentti',
 			'biblePlan.order' => 'Järjestys',
 			'biblePlan.orders.canonical' => 'Kirja kirjalta',
+			_ => null,
+		} ?? switch (path) {
 			'biblePlan.orders.parallel' => 'VT + UT joka päivä',
 			'biblePlan.reminder' => 'Päivittäinen muistutus',
 			'biblePlan.reminderAt' => 'Muistutuksen aika',
 			'biblePlan.summary' => ({required Object chapters, required Object days, required Object perDay}) => '${chapters} lukua ${days} päivässä, noin ${perDay} päivässä',
 			'biblePlan.chapterCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku', other: '${n} lukua', ), 
-			_ => null,
-		} ?? switch (path) {
 			'biblePlan.inDays' => ({required Object days}) => '${days} aikana',
 			'biblePlan.perDayAbout' => ({required Object perDay}) => 'noin ${perDay} päivässä',
 			'biblePlan.customDays' => 'Päivien määrä',
@@ -8962,13 +8972,13 @@ extension on TranslationsFi {
 			'finances.wisdom.titles.4' => 'Puskuri yllätyksiä varten',
 			'finances.wisdom.titles.5' => 'Pienet summat kertyvät',
 			'finances.wisdom.titles.6' => 'Anna jokaiselle kolikolle tehtävä',
+			_ => null,
+		} ?? switch (path) {
 			'finances.wisdom.titles.7' => 'Elä varojesi alapuolella',
 			'finances.wisdom.titles.8' => 'Ei uutta velkaa',
 			'finances.wisdom.titles.9' => 'Lumipallo',
 			'finances.wisdom.titles.10' => 'Tyytyväisyys',
 			'finances.wisdom.titles.11' => 'Ansaitse, säästä, anna',
-			_ => null,
-		} ?? switch (path) {
 			'finances.wisdom.texts.0' => 'Et omista rahojasi; sinä hoidat niitä. Se, mitä ansaitset, on Jumalan sinulle uskomaa, ja jokainen meno on hänen nimessään tehty päätös. Huolellinen hoitaminen on jo jumalanpalvelusta.',
 			'finances.wisdom.texts.1' => 'Sinä päivänä, kun tulot saapuvat, pane ensin kymmenykset sivuun, ennen vuokraa, ennen ostoksia. Se, minkä annamme ensin, näyttää, keneen luotamme; se, mikä annetaan tähteistä, jää usein antamatta.',
 			'finances.wisdom.texts.2' => 'Jumala katsoo sydäntä enemmän kuin summaa. Amerikkalainen teollisuusmies R. G. LeTourneau päätyi antamaan 90 % tuloistaan; hän sanoi mielellään, että Jumalan lapio on suurempi kuin hänen. Anna vapaasti, niin kuin kylvetään.',
@@ -9401,7 +9411,7 @@ extension on TranslationsFi {
 			'invite.screen.discipleText' => 'Tuleva opetuslapsesi rekisteröityy tällä linkillä: hän lähettää sinulle opetuslapseuttajapyynnön, jonka hyväksyt yhdellä napautuksella. Hänen ensimmäisen viikkonsa jälkeen kuukausi Premiumia kummallekin.',
 			'invite.screen.toDisciple' => 'Kuljetko jonkun rinnalla? Lähetä opetuslapseuttajalinkkisi',
 			'invite.screen.shareButton' => 'Jaa linkkini',
-			'invite.screen.share' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, yhteisön sovellukseen, jolla voit kirjata vaelluksesi Jumalan kanssa joka päivä. Rekisteröidy linkilläni: ${link}',
+			'invite.screen.share' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, CMFI:n sovellukseen, jonka avulla kasvat Jumalan yhteydessä joka päivä: Raamattu luettavaksi, kuunneltavaksi ja tutkittavaksi, laulut, rukous ja hiljentymiset, opetukset, raamattupelit, tapahtumat ja jopa päiväraporttisi ja raha-asiasi. Rekisteröidy linkilläni: ${link}',
 			'invite.screen.discipleShare' => ({required Object link}) => 'Kutsun sinut CMFI Connectiin, jotta voin kulkea rinnallasi Jumalan kanssa. Rekisteröidy tällä linkillä ja valitse minut opetuslapseuttajaksesi: ${link}',
 			'invite.screen.invited' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} henkilö kutsuttu', other: '${n} henkilöä kutsuttu', ), 
 			'invite.screen.active' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} on tehnyt ensimmäisen viikkonsa', other: '${n} on tehnyt ensimmäisen viikkonsa', ), 
@@ -9476,13 +9486,13 @@ extension on TranslationsFi {
 			'reading.editTitle' => 'Muokkaa kirjaa',
 			'reading.save' => 'Tallenna',
 			'reading.saved' => 'Kirja päivitetty.',
+			_ => null,
+		} ?? switch (path) {
 			'games.soonTitle' => 'Pelit tulevat pian',
 			'games.soonText' => 'Opi Sanaa pelaten: tasoja, pisteitä ja jäsenten kesken tulostaulu. Vielä vähän kärsivällisyyttä!',
 			'games.start' => 'Aloita',
 			'games.replay' => 'Pelaa uudelleen',
 			'games.check' => 'Tarkista',
-			_ => null,
-		} ?? switch (path) {
 			'games.next' => 'Jatka',
 			'games.locked' => 'Suorita ensin sitä edeltävä oppitunti.',
 			'games.right' => 'Hyvin tehty!',

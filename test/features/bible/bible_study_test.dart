@@ -51,7 +51,7 @@ Future<TestApp> _selectJohn316(WidgetTester tester) async {
   await tester.pumpAndSettle();
   // the dictionary is read for real (rootBundle, an isolate): beforehand
   await tester.runAsync(
-    () => app.container.read(bibleDictionaryProvider('en').future),
+    () => app.container.read(bibleDictionaryProvider('fr').future),
   );
   return app;
 }
@@ -113,6 +113,40 @@ void main() {
       expect(abraham.references, contains(const BibleRef('GEN', 11, 27)));
       expect(dictionary.forVerses(const [BibleRef('JHN', 3, 16)]), isNotEmpty);
     });
+
+    testWidgets('in French: Easton translated, the same articles citing the '
+        'same verses', (tester) async {
+      Future<BibleDictionary> load(String code) async {
+        final file = await tester.runAsync(
+          () => DefaultAssetBundle.of(
+            tester.binding.rootElement!,
+          ).loadString('assets/bible/dictionary_$code.json'),
+        );
+        return BibleDictionary.fromJson(
+          jsonDecode(file!) as Map<String, dynamic>,
+          language: code,
+        );
+      }
+
+      final english = await load('en');
+      final french = await load('fr');
+      expect(french.entries.length, english.entries.length);
+      expect(french.source, contains('Easton'));
+      expect(french.source, contains('CC BY-SA 4.0'));
+      // every verse link kept, whatever the order of the articles
+      List<String> cited(BibleDictionary dictionary) => [
+        for (final entry in dictionary.entries)
+          for (final verse in entry.references) verse.key,
+      ]..sort();
+      expect(cited(french), cited(english));
+      final abraham = french.named('abraham').single;
+      expect(abraham.text, startsWith('Père d’une multitude'));
+      expect(abraham.references, contains(const BibleRef('GEN', 11, 27)));
+      expect(french.search('jerusalem').first.term, 'Jérusalem');
+      // in alphabetical order, accents ignored
+      final terms = french.entries.map((entry) => entry.term).toList();
+      expect(terms.indexOf('Ésaïe'), lessThan(terms.indexOf('Ézéchiel')));
+    });
   });
 
   group('original text', () {
@@ -156,11 +190,15 @@ void main() {
     await tester.tap(find.byTooltip('Étudier'));
     await tester.pumpAndSettle();
     expect(find.text('Étude · Jean 3:16'), findsOneWidget);
-    // the French verse names no English term: the articles citing it, the
-    // shortest first
-    expect(find.text('Life'), findsOneWidget);
-    expect(find.text('Faith'), findsOneWidget);
-    expect(find.textContaining('Les articles sont en anglais'), findsOneWidget);
+    // the French dictionary: the terms of the verse (Dieu, vie), then the
+    // articles citing it
+    expect(find.text('Dieu'), findsOneWidget);
+    expect(find.text('Vie'), findsOneWidget);
+    expect(find.text('Foi'), findsOneWidget);
+    expect(
+      find.textContaining('traduits de l’anglais par intelligence'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Grec et hébreu'));
     await tester.pumpAndSettle();
@@ -214,17 +252,17 @@ void main() {
     await tester.tap(find.text('Abraham').first);
     await tester.pumpAndSettle();
     expect(
-      find.textContaining('Father of a multitude', findRichText: true),
+      find.textContaining('Père d’une multitude', findRichText: true),
       findsOneWidget,
     );
     await tester.scrollUntilVisible(find.textContaining('Easton'), 300);
     expect(find.textContaining('Easton'), findsOneWidget);
 
     // a reference opens the Bible on its verse
-    final reference = find.textContaining('Gen. 11:27', findRichText: true);
+    final reference = find.textContaining('Gn 11:27', findRichText: true);
     await tester.ensureVisible(reference.first);
     await tester.pumpAndSettle();
-    await tester.tapOnText(find.textRange.ofSubstring('Gen. 11:27').first);
+    await tester.tapOnText(find.textRange.ofSubstring('Gn 11:27').first);
     await tester.pumpAndSettle();
     expect(find.byType(NavigationBar), findsOneWidget);
     expect(app.bibleApi.chaptersAsked, contains('fra_lsg/GEN.11'));

@@ -474,6 +474,11 @@ class SignedInTasks extends HookConsumerWidget {
                 ImportunityRoute(importunityId: importunityId),
               ),
             );
+          case ImportunityJoinLink(:final code):
+            // the link may have been reset or the topic closed since it was
+            // last opened: asked again
+            ref.invalidate(linkedImportunityProvider(code));
+            unawaited(context.router.push(ImportunityJoinRoute(code: code)));
           case RetreatLink():
             unawaited(openShortcut(AppShortcut.retreat));
           case TodayLink():

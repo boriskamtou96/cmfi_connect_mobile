@@ -3930,6 +3930,7 @@ class _Translations$prayer$importunity$ja extends Translations$prayer$importunit
 	@override String get timerNote => 'この時間は、報告の「個人の祈り」に加わります。';
 	@override String get minusOne => '宣言を1回減らす';
 	@override String get set => '保存';
+	@override late final _Translations$prayer$importunity$link$ja link = _Translations$prayer$importunity$link$ja._(_root);
 }
 
 // Path: prayer.free
@@ -5442,6 +5443,27 @@ class _Translations$prayer$importunity$inviteSheet$ja extends Translations$praye
 		zero: 'すでに招待済みです。',
 		other: '招待を${n}件送りました',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$ja extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'リンクで招く';
+	@override String get text => 'このリンクを持つ人は誰でも祈りの課題に参加できます。';
+	@override String get share => 'リンクを共有';
+	@override String message({required Object title}) => 'CMFI Connectで一緒に祈ってください：${title}';
+	@override String get reset => 'リンクをリセット';
+	@override String get resetTitle => 'リンクをリセットしますか？';
+	@override String get resetText => '共有済みのリンクは使えなくなります。祈っている人はそのまま残ります。';
+	@override String get resetDone => '共有済みのリンクは使えなくなりました。';
+	@override String from({required Object name}) => '${name}さんが祈りの課題を共有しています';
+	@override String get note => '一緒に祈る人にあなたの名前が表示され、あなたにも相手の名前が表示されます。';
+	@override String get gone => 'このリンクは使えなくなりました。';
+	@override String get closed => 'この課題は締め切られました。新しく参加することはできません。';
 }
 
 // Path: bible.listen.families
@@ -7671,6 +7693,18 @@ extension on TranslationsJa {
 			'prayer.importunity.timerNote' => 'この時間は、報告の「個人の祈り」に加わります。',
 			'prayer.importunity.minusOne' => '宣言を1回減らす',
 			'prayer.importunity.set' => '保存',
+			'prayer.importunity.link.section' => 'リンクで招く',
+			'prayer.importunity.link.text' => 'このリンクを持つ人は誰でも祈りの課題に参加できます。',
+			'prayer.importunity.link.share' => 'リンクを共有',
+			'prayer.importunity.link.message' => ({required Object title}) => 'CMFI Connectで一緒に祈ってください：${title}',
+			'prayer.importunity.link.reset' => 'リンクをリセット',
+			'prayer.importunity.link.resetTitle' => 'リンクをリセットしますか？',
+			'prayer.importunity.link.resetText' => '共有済みのリンクは使えなくなります。祈っている人はそのまま残ります。',
+			'prayer.importunity.link.resetDone' => '共有済みのリンクは使えなくなりました。',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name}さんが祈りの課題を共有しています',
+			'prayer.importunity.link.note' => '一緒に祈る人にあなたの名前が表示され、あなたにも相手の名前が表示されます。',
+			'prayer.importunity.link.gone' => 'このリンクは使えなくなりました。',
+			'prayer.importunity.link.closed' => 'この課題は締め切られました。新しく参加することはできません。',
 			'prayer.free.title' => '個人の祈り',
 			'prayer.free.text' => 'リトリートなし: この時間は「個人の祈り」に数えられます。',
 			'prayer.free.start' => '計る',
@@ -7812,6 +7846,8 @@ extension on TranslationsJa {
 			'bible.previous' => '前の章',
 			'bible.next' => '次の章',
 			'bible.markRead' => 'この章を読んだ',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => '今日読みました',
 			'bible.markReadHint' => '報告の「聖書通読」に1章を加えます。',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '報告: 今日${n}章読みました', ), 
@@ -7824,8 +7860,6 @@ extension on TranslationsJa {
 			'bible.downloadDone' => ({required Object version}) => '${version}をスマホに保存しました',
 			'bible.removeDownload' => 'スマホから削除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version}をスマホから削除しますか?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'すでに読んだ章は、オフラインでも読めます。',
 			'bible.offline' => 'この章はまだスマホにありません。オンラインに戻るか、この聖書をダウンロードしてネットワークなしで読んでね。',
 			'bible.notInVersion' => 'この箇所は、この訳にはありません。',
@@ -8326,6 +8360,8 @@ extension on TranslationsJa {
 			'documents.admin.file' => 'ファイル',
 			'documents.admin.pickFile' => 'PDFかWordのファイルを選ぶ',
 			'documents.admin.fileHint' => '「ファイル」かスマホから · 最大10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => '差し替える',
 			'documents.admin.uploading' => 'ファイルを送信中…',
 			'documents.admin.tooLarge' => 'このファイルは大きすぎます(最大10 MB)。',
@@ -8338,8 +8374,6 @@ extension on TranslationsJa {
 			'documents.admin.category' => 'カテゴリ',
 			'documents.admin.noCategory' => 'なし',
 			'documents.admin.newCategory' => '新しいカテゴリ',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'カテゴリ名',
 			'documents.admin.visibility' => '公開',
 			'documents.admin.published' => '今すぐ公開',
@@ -8840,6 +8874,8 @@ extension on TranslationsJa {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => '神にささげた',
 			'finances.report.faithful' => '十分の一献金に忠実',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => '献金',
 			'finances.report.savings' => '貯金',
 			'finances.report.debts' => '借金',
@@ -8852,8 +8888,6 @@ extension on TranslationsJa {
 			'finances.report.debtsDown' => '減っている',
 			'finances.report.debtsSame' => '今月は返済なし',
 			'finances.report.noDebt' => '借金なし',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => '収入',
 			'finances.report.tithe' => '十分の一献金',
 			'finances.report.saved' => '貯金',
@@ -9354,6 +9388,8 @@ extension on TranslationsJa {
 			'reading.moreSubtitle' => '1ページずつ読み進める本',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '読書中の本${n}冊', ), 
 			'reading.add' => '本を追加',
+			_ => null,
+		} ?? switch (path) {
 			'reading.reading' => '読書中',
 			'reading.finished' => '読了',
 			'reading.setAside' => '保留',
@@ -9366,8 +9402,6 @@ extension on TranslationsJa {
 			'reading.pagesRead' => '読んだページ',
 			'reading.chart' => ({required Object year}) => '${year}年、月ごとの読了冊数',
 			'reading.chartMonth' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${month}: ${n}冊', ), 
-			_ => null,
-		} ?? switch (path) {
 			'reading.pick' => 'どの本を読んでいますか?',
 			'reading.mine' => '読書中の本',
 			'reading.choose' => '読んだ本を選ぶ',

@@ -1779,7 +1779,21 @@
       "mineTime": "Toi : {n} · {time} de prière",
       "timerNote": "Le temps s'ajoute à « Prière seule » dans ton compte rendu.",
       "minusOne": "Retirer une proclamation",
-      "set": "Enregistrer"
+      "set": "Enregistrer",
+      "link": {
+        "section": "Par un lien",
+        "text": "Toute personne qui a ce lien peut rejoindre le sujet.",
+        "share": "Partager le lien",
+        "message": "Prie avec moi sur CMFI Connect : {title}",
+        "reset": "Réinitialiser le lien",
+        "resetTitle": "Réinitialiser le lien ?",
+        "resetText": "Le lien déjà partagé ne marchera plus. Ceux qui prient restent dans le sujet.",
+        "resetDone": "Le lien déjà partagé ne marche plus.",
+        "from": "{name} partage ce sujet de prière",
+        "note": "Ceux qui prient verront ton nom, et tu verras le leur.",
+        "gone": "Ce lien ne fonctionne plus.",
+        "closed": "Ce sujet est clos : il n'accueille plus personne."
+      }
     },
     "free": {
       "title": "Prière seule",

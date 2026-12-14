@@ -3930,6 +3930,7 @@ class _Translations$prayer$importunity$vi extends Translations$prayer$importunit
 	@override String get timerNote => 'Thời gian này được cộng vào mục “Cầu nguyện riêng” trong báo cáo của bạn.';
 	@override String get minusOne => 'Bớt một lần tuyên bố';
 	@override String get set => 'Lưu';
+	@override late final _Translations$prayer$importunity$link$vi link = _Translations$prayer$importunity$link$vi._(_root);
 }
 
 // Path: prayer.free
@@ -5438,6 +5439,27 @@ class _Translations$prayer$importunity$inviteSheet$vi extends Translations$praye
 		zero: 'Họ đã được mời từ trước.',
 		other: 'Đã gửi ${n} lời mời',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$vi extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Bằng liên kết';
+	@override String get text => 'Bất kỳ ai có liên kết này đều có thể tham gia đề tài.';
+	@override String get share => 'Chia sẻ liên kết';
+	@override String message({required Object title}) => 'Cùng cầu nguyện với tôi trên CMFI Connect: ${title}';
+	@override String get reset => 'Đặt lại liên kết';
+	@override String get resetTitle => 'Đặt lại liên kết?';
+	@override String get resetText => 'Liên kết đã chia sẻ sẽ không còn dùng được. Những người đang cầu nguyện vẫn ở lại.';
+	@override String get resetDone => 'Liên kết đã chia sẻ không còn dùng được.';
+	@override String from({required Object name}) => '${name} chia sẻ đề tài cầu nguyện này';
+	@override String get note => 'Những người cùng cầu nguyện sẽ thấy tên bạn, và bạn thấy tên họ.';
+	@override String get gone => 'Liên kết này không còn dùng được.';
+	@override String get closed => 'Đề tài này đã đóng: không thể tham gia thêm.';
 }
 
 // Path: bible.listen.families
@@ -7667,6 +7689,18 @@ extension on TranslationsVi {
 			'prayer.importunity.timerNote' => 'Thời gian này được cộng vào mục “Cầu nguyện riêng” trong báo cáo của bạn.',
 			'prayer.importunity.minusOne' => 'Bớt một lần tuyên bố',
 			'prayer.importunity.set' => 'Lưu',
+			'prayer.importunity.link.section' => 'Bằng liên kết',
+			'prayer.importunity.link.text' => 'Bất kỳ ai có liên kết này đều có thể tham gia đề tài.',
+			'prayer.importunity.link.share' => 'Chia sẻ liên kết',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Cùng cầu nguyện với tôi trên CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Đặt lại liên kết',
+			'prayer.importunity.link.resetTitle' => 'Đặt lại liên kết?',
+			'prayer.importunity.link.resetText' => 'Liên kết đã chia sẻ sẽ không còn dùng được. Những người đang cầu nguyện vẫn ở lại.',
+			'prayer.importunity.link.resetDone' => 'Liên kết đã chia sẻ không còn dùng được.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} chia sẻ đề tài cầu nguyện này',
+			'prayer.importunity.link.note' => 'Những người cùng cầu nguyện sẽ thấy tên bạn, và bạn thấy tên họ.',
+			'prayer.importunity.link.gone' => 'Liên kết này không còn dùng được.',
+			'prayer.importunity.link.closed' => 'Đề tài này đã đóng: không thể tham gia thêm.',
 			'prayer.free.title' => 'Cầu nguyện riêng',
 			'prayer.free.text' => 'Không theo giờ tĩnh nguyện: thời gian của bạn được tính vào mục “Cầu nguyện riêng”.',
 			'prayer.free.start' => 'Bấm giờ',
@@ -7808,6 +7842,8 @@ extension on TranslationsVi {
 			'bible.previous' => 'Chương trước',
 			'bible.next' => 'Chương sau',
 			'bible.markRead' => 'Tôi đã đọc chương này',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Đã đọc hôm nay',
 			'bible.markReadHint' => 'Thêm 1 chương vào mục “Đọc Kinh Thánh” trong báo cáo của bạn.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Báo cáo: hôm nay đã đọc ${n} chương', ), 
@@ -7820,8 +7856,6 @@ extension on TranslationsVi {
 			'bible.downloadDone' => ({required Object version}) => '${version} đã có trên điện thoại của bạn',
 			'bible.removeDownload' => 'Xóa khỏi điện thoại',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Xóa ${version} khỏi điện thoại?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Những chương bạn đã đọc vẫn dùng được khi ngoại tuyến.',
 			'bible.offline' => 'Chương này chưa có trên điện thoại của bạn. Hãy kết nối lại mạng, hoặc tải bản Kinh Thánh này về để đọc khi không có mạng.',
 			'bible.notInVersion' => 'Đoạn này không có trong bản dịch này.',
@@ -8322,6 +8356,8 @@ extension on TranslationsVi {
 			'documents.admin.file' => 'Tệp',
 			'documents.admin.pickFile' => 'Chọn tệp PDF hoặc Word',
 			'documents.admin.fileHint' => 'Từ Tệp hoặc điện thoại của bạn · tối đa 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Thay thế',
 			'documents.admin.uploading' => 'Đang gửi tệp…',
 			'documents.admin.tooLarge' => 'Tệp này quá lớn (tối đa 10 MB).',
@@ -8334,8 +8370,6 @@ extension on TranslationsVi {
 			'documents.admin.category' => 'Danh mục',
 			'documents.admin.noCategory' => 'Không có',
 			'documents.admin.newCategory' => 'Danh mục mới',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Tên danh mục',
 			'documents.admin.visibility' => 'Đăng tải',
 			'documents.admin.published' => 'Đăng ngay',
@@ -8836,6 +8870,8 @@ extension on TranslationsVi {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Dâng cho Chúa',
 			'finances.report.faithful' => 'Trung tín trong phần mười',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Của lễ',
 			'finances.report.savings' => 'Tiết kiệm',
 			'finances.report.debts' => 'Nợ',
@@ -8848,8 +8884,6 @@ extension on TranslationsVi {
 			'finances.report.debtsDown' => 'đang giảm',
 			'finances.report.debtsSame' => 'tháng này chưa trả',
 			'finances.report.noDebt' => 'không có nợ',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Thu nhập',
 			'finances.report.tithe' => 'Phần mười',
 			'finances.report.saved' => 'Đã để dành',
@@ -9350,6 +9384,8 @@ extension on TranslationsVi {
 			'reading.finished' => 'Đã đọc xong',
 			'reading.setAside' => 'Để sang một bên',
 			'reading.empty' => 'Chưa có cuốn sách nào',
+			_ => null,
+		} ?? switch (path) {
 			'reading.emptyText' => 'Hãy thêm cuốn sách bạn đang đọc: số trang trong báo cáo của bạn sẽ giúp nó tiến lên.',
 			'reading.page' => ({required Object page, required Object total}) => 'Trang ${page}/${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Đọc xong ngày ${date}',
@@ -9362,8 +9398,6 @@ extension on TranslationsVi {
 			'reading.mine' => 'Các cuốn sách tôi đang đọc',
 			'reading.choose' => 'Chọn cuốn sách đang đọc',
 			'reading.change' => 'Thay đổi',
-			_ => null,
-		} ?? switch (path) {
 			'reading.current' => 'Cuốn sách hiện tại',
 			'reading.readUpTo' => ({required Object page}) => 'Đã đọc đến trang ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Bạn sẽ đến trang ${page}/${total}',

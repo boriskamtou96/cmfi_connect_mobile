@@ -1886,7 +1886,21 @@
       "mineTime": "Ty: {n} · {time} modlitwy",
       "timerNote": "Czas jest dodawany do „Modlitwy osobistej” w twoim raporcie.",
       "minusOne": "Odejmij jedno wołanie",
-      "set": "Zapisz"
+      "set": "Zapisz",
+      "link": {
+        "section": "Przez link",
+        "text": "Każdy, kto ma ten link, może dołączyć do intencji.",
+        "share": "Udostępnij link",
+        "message": "Módl się ze mną w CMFI Connect: {title}",
+        "reset": "Zresetuj link",
+        "resetTitle": "Zresetować link?",
+        "resetText": "Udostępniony wcześniej link przestanie działać. Modlący się pozostaną.",
+        "resetDone": "Udostępniony wcześniej link już nie działa.",
+        "from": "{name} udostępnia tę intencję modlitewną",
+        "note": "Modlący się zobaczą twoje imię, a ty ich.",
+        "gone": "Ten link już nie działa.",
+        "closed": "Ta intencja jest zamknięta: nie można już dołączyć."
+      }
     },
     "free": {
       "title": "Modlitwa osobista",

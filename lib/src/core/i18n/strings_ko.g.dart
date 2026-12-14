@@ -3930,6 +3930,7 @@ class _Translations$prayer$importunity$ko extends Translations$prayer$importunit
 	@override String get timerNote => '시간은 보고서의 "개인 기도"에 더해져요.';
 	@override String get minusOne => '선포 1회 빼기';
 	@override String get set => '저장';
+	@override late final _Translations$prayer$importunity$link$ko link = _Translations$prayer$importunity$link$ko._(_root);
 }
 
 // Path: prayer.free
@@ -5441,6 +5442,27 @@ class _Translations$prayer$importunity$inviteSheet$ko extends Translations$praye
 		zero: '이미 초대한 사람들이에요.',
 		other: '초대 ${n}건을 보냈어요',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$ko extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => '링크로 초대';
+	@override String get text => '이 링크가 있는 사람은 누구나 기도 제목에 참여할 수 있어요.';
+	@override String get share => '링크 공유';
+	@override String message({required Object title}) => 'CMFI Connect에서 함께 기도해 주세요: ${title}';
+	@override String get reset => '링크 재설정';
+	@override String get resetTitle => '링크를 재설정할까요?';
+	@override String get resetText => '이미 공유한 링크는 더 이상 작동하지 않아요. 기도 중인 사람들은 그대로 남아요.';
+	@override String get resetDone => '이미 공유한 링크는 더 이상 작동하지 않아요.';
+	@override String from({required Object name}) => '${name}님이 기도 제목을 공유했어요';
+	@override String get note => '함께 기도하는 사람들이 네 이름을 보고, 너도 그들의 이름을 보게 돼.';
+	@override String get gone => '이 링크는 더 이상 작동하지 않아요.';
+	@override String get closed => '마감된 기도 제목이라 더 이상 참여할 수 없어요.';
 }
 
 // Path: bible.listen.families
@@ -7670,6 +7692,18 @@ extension on TranslationsKo {
 			'prayer.importunity.timerNote' => '시간은 보고서의 "개인 기도"에 더해져요.',
 			'prayer.importunity.minusOne' => '선포 1회 빼기',
 			'prayer.importunity.set' => '저장',
+			'prayer.importunity.link.section' => '링크로 초대',
+			'prayer.importunity.link.text' => '이 링크가 있는 사람은 누구나 기도 제목에 참여할 수 있어요.',
+			'prayer.importunity.link.share' => '링크 공유',
+			'prayer.importunity.link.message' => ({required Object title}) => 'CMFI Connect에서 함께 기도해 주세요: ${title}',
+			'prayer.importunity.link.reset' => '링크 재설정',
+			'prayer.importunity.link.resetTitle' => '링크를 재설정할까요?',
+			'prayer.importunity.link.resetText' => '이미 공유한 링크는 더 이상 작동하지 않아요. 기도 중인 사람들은 그대로 남아요.',
+			'prayer.importunity.link.resetDone' => '이미 공유한 링크는 더 이상 작동하지 않아요.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name}님이 기도 제목을 공유했어요',
+			'prayer.importunity.link.note' => '함께 기도하는 사람들이 네 이름을 보고, 너도 그들의 이름을 보게 돼.',
+			'prayer.importunity.link.gone' => '이 링크는 더 이상 작동하지 않아요.',
+			'prayer.importunity.link.closed' => '마감된 기도 제목이라 더 이상 참여할 수 없어요.',
 			'prayer.free.title' => '개인 기도',
 			'prayer.free.text' => '수양회 없이도 기도한 시간이 "개인 기도"에 기록돼요.',
 			'prayer.free.start' => '시간 재기',
@@ -7811,6 +7845,8 @@ extension on TranslationsKo {
 			'bible.previous' => '이전 장',
 			'bible.next' => '다음 장',
 			'bible.markRead' => '이 장을 읽었어요',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => '오늘 읽음',
 			'bible.markReadHint' => '보고서의 "성경 읽기"에 1장이 더해져요.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '보고서: 오늘 ${n}장 읽음', ), 
@@ -7823,8 +7859,6 @@ extension on TranslationsKo {
 			'bible.downloadDone' => ({required Object version}) => '${version}을(를) 휴대폰에 저장했어요',
 			'bible.removeDownload' => '휴대폰에서 삭제',
 			'bible.removeDownloadTitle' => ({required Object version}) => '휴대폰에서 ${version}을(를) 삭제할까요?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => '이미 읽은 장은 오프라인에서도 계속 볼 수 있어요.',
 			'bible.offline' => '이 장은 아직 휴대폰에 없어요. 다시 온라인에 연결하거나, 이 성경을 내려받아 네트워크 없이 읽어 보세요.',
 			'bible.notInVersion' => '이 구절은 이 번역본에 없어요.',
@@ -8325,6 +8359,8 @@ extension on TranslationsKo {
 			'documents.admin.file' => '파일',
 			'documents.admin.pickFile' => 'PDF 또는 Word 파일 선택',
 			'documents.admin.fileHint' => '파일 앱 또는 휴대폰에서 · 최대 10MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => '바꾸기',
 			'documents.admin.uploading' => '파일을 보내는 중…',
 			'documents.admin.tooLarge' => '파일이 너무 커요(최대 10MB).',
@@ -8337,8 +8373,6 @@ extension on TranslationsKo {
 			'documents.admin.category' => '분류',
 			'documents.admin.noCategory' => '없음',
 			'documents.admin.newCategory' => '새 분류',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => '분류 이름',
 			'documents.admin.visibility' => '게시',
 			'documents.admin.published' => '지금 게시',
@@ -8839,6 +8873,8 @@ extension on TranslationsKo {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => '하나님께 드림',
 			'finances.report.faithful' => '십일조에 신실함',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => '헌금',
 			'finances.report.savings' => '저축',
 			'finances.report.debts' => '빚',
@@ -8851,8 +8887,6 @@ extension on TranslationsKo {
 			'finances.report.debtsDown' => '줄어드는 중',
 			'finances.report.debtsSame' => '이번 달 상환 없음',
 			'finances.report.noDebt' => '빚 없음',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => '수입',
 			'finances.report.tithe' => '십일조',
 			'finances.report.saved' => '저축',
@@ -9353,6 +9387,8 @@ extension on TranslationsKo {
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '읽는 중인 책 ${n}권', ), 
 			'reading.add' => '책 추가',
 			'reading.reading' => '읽는 중',
+			_ => null,
+		} ?? switch (path) {
 			'reading.finished' => '완독',
 			'reading.setAside' => '보류',
 			'reading.empty' => '아직 책이 없어요',
@@ -9365,8 +9401,6 @@ extension on TranslationsKo {
 			'reading.chart' => ({required Object year}) => '${year}년 월별 완독 도서',
 			'reading.chartMonth' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${month}: ${n}권', ), 
 			'reading.pick' => '어떤 책을 읽고 있나요?',
-			_ => null,
-		} ?? switch (path) {
 			'reading.mine' => '읽는 중인 내 책',
 			'reading.choose' => '읽은 책 선택',
 			'reading.change' => '바꾸기',

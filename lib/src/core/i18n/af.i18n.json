@@ -1780,7 +1780,21 @@
       "mineTime": "Jy: {n} · {time} gebed",
       "timerNote": "Die tyd word by \"Persoonlike gebed\" in jou verslag gevoeg.",
       "minusOne": "Haal een verkondiging af",
-      "set": "Stoor"
+      "set": "Stoor",
+      "link": {
+        "section": "Met 'n skakel",
+        "text": "Enigiemand met hierdie skakel kan by die saak aansluit.",
+        "share": "Deel die skakel",
+        "message": "Bid saam met my op CMFI Connect: {title}",
+        "reset": "Stel die skakel terug",
+        "resetTitle": "Stel die skakel terug?",
+        "resetText": "Die skakel wat reeds gedeel is, sal nie meer werk nie. Die wat bid, bly deel van die saak.",
+        "resetDone": "Die skakel wat reeds gedeel is, werk nie meer nie.",
+        "from": "{name} deel hierdie gebedsaak",
+        "note": "Die wat bid, sal jou naam sien, en jy hulle name.",
+        "gone": "Hierdie skakel werk nie meer nie.",
+        "closed": "Hierdie saak is gesluit: niemand kan meer aansluit nie."
+      }
     },
     "free": {
       "title": "Persoonlike gebed",

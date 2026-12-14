@@ -4347,6 +4347,7 @@ class _Translations$prayer$importunity$uk extends Translations$prayer$importunit
 	@override String get timerNote => 'Час додається до «Особистої молитви» у твоєму звіті.';
 	@override String get minusOne => 'Прибрати одне проголошення';
 	@override String get set => 'Зберегти';
+	@override late final _Translations$prayer$importunity$link$uk link = _Translations$prayer$importunity$link$uk._(_root);
 }
 
 // Path: prayer.free
@@ -5942,6 +5943,27 @@ class _Translations$prayer$importunity$inviteSheet$uk extends Translations$praye
 		many: 'Надіслано ${n} запрошень',
 		other: 'Надіслано ${n} запрошення',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$uk extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'За посиланням';
+	@override String get text => 'Приєднатися до потреби може кожен, хто має це посилання.';
+	@override String get share => 'Поділитися посиланням';
+	@override String message({required Object title}) => 'Помолися зі мною в CMFI Connect: ${title}';
+	@override String get reset => 'Скинути посилання';
+	@override String get resetTitle => 'Скинути посилання?';
+	@override String get resetText => 'Надіслане раніше посилання перестане працювати. Ті, хто вже молиться, залишаться.';
+	@override String get resetDone => 'Надіслане раніше посилання більше не працює.';
+	@override String from({required Object name}) => '${name} ділиться цією молитовною потребою';
+	@override String get note => 'Ті, хто молиться, побачать твоє ім\'я, а ти — їхні.';
+	@override String get gone => 'Це посилання більше не працює.';
+	@override String get closed => 'Цю потребу закрито: приєднатися вже не можна.';
 }
 
 // Path: bible.listen.families
@@ -8174,6 +8196,18 @@ extension on TranslationsUk {
 			'prayer.importunity.timerNote' => 'Час додається до «Особистої молитви» у твоєму звіті.',
 			'prayer.importunity.minusOne' => 'Прибрати одне проголошення',
 			'prayer.importunity.set' => 'Зберегти',
+			'prayer.importunity.link.section' => 'За посиланням',
+			'prayer.importunity.link.text' => 'Приєднатися до потреби може кожен, хто має це посилання.',
+			'prayer.importunity.link.share' => 'Поділитися посиланням',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Помолися зі мною в CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Скинути посилання',
+			'prayer.importunity.link.resetTitle' => 'Скинути посилання?',
+			'prayer.importunity.link.resetText' => 'Надіслане раніше посилання перестане працювати. Ті, хто вже молиться, залишаться.',
+			'prayer.importunity.link.resetDone' => 'Надіслане раніше посилання більше не працює.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} ділиться цією молитовною потребою',
+			'prayer.importunity.link.note' => 'Ті, хто молиться, побачать твоє ім\'я, а ти — їхні.',
+			'prayer.importunity.link.gone' => 'Це посилання більше не працює.',
+			'prayer.importunity.link.closed' => 'Цю потребу закрито: приєднатися вже не можна.',
 			'prayer.free.title' => 'Особиста молитва',
 			'prayer.free.text' => 'Без ретриту: твій час зараховується до «Особистої молитви».',
 			'prayer.free.start' => 'Виміряти час',
@@ -8315,6 +8349,8 @@ extension on TranslationsUk {
 			'bible.previous' => 'Попередній розділ',
 			'bible.next' => 'Наступний розділ',
 			'bible.markRead' => 'Я прочитав(ла) цей розділ',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Прочитано сьогодні',
 			'bible.markReadHint' => 'Додає 1 розділ до «Читання Біблії» у твоєму звіті.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Звіт: сьогодні прочитано ${n} розділ', few: 'Звіт: сьогодні прочитано ${n} розділи', many: 'Звіт: сьогодні прочитано ${n} розділів', other: 'Звіт: сьогодні прочитано ${n} розділу', ), 
@@ -8327,8 +8363,6 @@ extension on TranslationsUk {
 			'bible.downloadDone' => ({required Object version}) => '${version} на твоєму телефоні',
 			'bible.removeDownload' => 'Видалити з телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Видалити ${version} з телефона?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Розділи, які ти вже читав(ла), залишаться доступними офлайн.',
 			'bible.offline' => 'Цього розділу ще немає на твоєму телефоні. Підключись до мережі або завантаж цю Біблію, щоб читати без мережі.',
 			'bible.notInVersion' => 'Цього уривка немає в цьому перекладі.',
@@ -8829,6 +8863,8 @@ extension on TranslationsUk {
 			'documents.admin.file' => 'Файл',
 			'documents.admin.pickFile' => 'Вибери файл PDF або Word',
 			'documents.admin.fileHint' => 'З «Файлів» або з телефона · не більше 10 МБ',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Замінити',
 			'documents.admin.uploading' => 'Надсилання файлу…',
 			'documents.admin.tooLarge' => 'Цей файл завеликий (не більше 10 МБ).',
@@ -8841,8 +8877,6 @@ extension on TranslationsUk {
 			'documents.admin.category' => 'Категорія',
 			'documents.admin.noCategory' => 'Немає',
 			'documents.admin.newCategory' => 'Нова категорія',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Назва категорії',
 			'documents.admin.visibility' => 'Публікація',
 			'documents.admin.published' => 'Опублікувати зараз',
@@ -9343,6 +9377,8 @@ extension on TranslationsUk {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Віддано Богові',
 			'finances.report.faithful' => 'Вірний у десятині',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Пожертва',
 			'finances.report.savings' => 'Заощадження',
 			'finances.report.debts' => 'Борги',
@@ -9355,8 +9391,6 @@ extension on TranslationsUk {
 			'finances.report.debtsDown' => 'зменшуються',
 			'finances.report.debtsSame' => 'цього місяця виплат немає',
 			'finances.report.noDebt' => 'немає боргів',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Дохід',
 			'finances.report.tithe' => 'Десятина',
 			'finances.report.saved' => 'Відкладено',
@@ -9857,6 +9891,8 @@ extension on TranslationsUk {
 			'reading.finished' => 'Прочитано',
 			'reading.setAside' => 'Відкладено',
 			'reading.empty' => 'Книг ще немає',
+			_ => null,
+		} ?? switch (path) {
 			'reading.emptyText' => 'Додай книгу, яку читаєш: сторінки з твого звіту просуватимуть її вперед.',
 			'reading.page' => ({required Object page, required Object total}) => 'Сторінка ${page} з ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Прочитано ${date}',
@@ -9869,8 +9905,6 @@ extension on TranslationsUk {
 			'reading.mine' => 'Мої книги в процесі',
 			'reading.choose' => 'Вибери прочитану книгу',
 			'reading.change' => 'Змінити',
-			_ => null,
-		} ?? switch (path) {
 			'reading.current' => 'Поточна книга',
 			'reading.readUpTo' => ({required Object page}) => 'Уже прочитано до сторінки ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Ти дійдеш до сторінки ${page} з ${total}',

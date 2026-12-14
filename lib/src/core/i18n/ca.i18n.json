@@ -1780,7 +1780,21 @@
       "mineTime": "Tu: {n} · {time} d'oració",
       "timerNote": "El temps s'afegeix a «Oració personal» al teu informe.",
       "minusOne": "Treu una proclamació",
-      "set": "Desa"
+      "set": "Desa",
+      "link": {
+        "section": "Amb un enllaç",
+        "text": "Qualsevol persona que tingui aquest enllaç pot unir-se al motiu.",
+        "share": "Comparteix l'enllaç",
+        "message": "Prega amb mi a CMFI Connect: {title}",
+        "reset": "Restableix l'enllaç",
+        "resetTitle": "Vols restablir l'enllaç?",
+        "resetText": "L'enllaç ja compartit deixarà de funcionar. Els qui preguen continuen al motiu.",
+        "resetDone": "L'enllaç ja compartit ja no funciona.",
+        "from": "{name} comparteix aquest motiu de pregària",
+        "note": "Els qui preguen veuran el teu nom, i tu el d'ells.",
+        "gone": "Aquest enllaç ja no funciona.",
+        "closed": "Aquest motiu està tancat: ja no hi pot entrar ningú."
+      }
     },
     "free": {
       "title": "Oració personal",

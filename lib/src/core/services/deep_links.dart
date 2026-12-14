@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../config/app_config.dart';
+import '../storage/preferences.dart';
+import 'install_referrer.dart';
 
 part 'deep_links.g.dart';
 
@@ -15,7 +17,8 @@ sealed class AppLink {
   const AppLink();
 
   /// What follows `to=`: "events/42", "hymns/chants-edification-1/3",
-  /// "prayer/topics/5", "prayer/importunities/7", "prayer/retreat",
+  /// "prayer/topics/5", "prayer/importunities/7", "prayer/join/<code>",
+  /// "prayer/retreat",
   /// "bible/JHN.3.16", "reports/today".
   String get path;
 
@@ -29,6 +32,7 @@ sealed class AppLink {
   static final _hymn = RegExp(r'^hymns/([\w.-]+)/(\d+)$');
   static final _topic = RegExp(r'^prayer/topics/(\d+)$');
   static final _importunity = RegExp(r'^prayer/importunities/(\d+)$');
+  static final _join = RegExp(r'^prayer/join/([a-z2-7]{16})$');
   static final _bible = RegExp(r'^bible/([1-3A-Z]{3}\.\d+(?:\.\d+)?)$');
   static final _invite = RegExp(r'^invite/([a-z0-9._]{3,30})(/disciple)?$');
 
@@ -62,6 +66,9 @@ sealed class AppLink {
     }
     if (_importunity.firstMatch(to) case final m?) {
       return ImportunityLink(int.parse(m[1]!));
+    }
+    if (_join.firstMatch(to) case final m?) {
+      return ImportunityJoinLink(m[1]!);
     }
     if (to == 'prayer/retreat') {
       return const RetreatLink();
@@ -129,6 +136,34 @@ class ImportunityLink extends AppLink {
   String get path => 'prayer/importunities/$importunityId';
 }
 
+/// The link shared to pray together: whoever opens it may join the topic.
+class ImportunityJoinLink extends AppLink {
+  const ImportunityJoinLink(this.code);
+
+  final String code;
+
+  @override
+  String get path => 'prayer/join/$code';
+
+  /// The code in what Google Play gives back at the first start
+  /// (« join=<code> », put there by the page /open of the site), or null.
+  static ImportunityJoinLink? fromReferrer(String? referrer) {
+    if (referrer == null || referrer.isEmpty) {
+      return null;
+    }
+    final String? code;
+    try {
+      code = Uri.splitQueryString(referrer)['join'];
+    } on Object {
+      return null;
+    }
+    return switch (AppLink.fromPath('prayer/join/$code')) {
+      final ImportunityJoinLink link => link,
+      _ => null,
+    };
+  }
+}
+
 /// The retreat of the moment (or the Prayer tab when the day's four are made).
 class RetreatLink extends AppLink {
   const RetreatLink();
@@ -188,6 +223,11 @@ IncomingLinks incomingLinks(Ref ref) =>
 /// waits for the sign-in.
 @Riverpod(keepAlive: true)
 class PendingDeepLink extends _$PendingDeepLink {
+  /// The topic to join, kept until it is opened: it came from the install
+  /// (Android), and the account may be made another day.
+  static const joinKey = 'pending_join';
+  static const referrerReadKey = 'join_referrer_read';
+
   @override
   AppLink? build() {
     final subscription = ref.watch(incomingLinksProvider).links.listen((uri) {
@@ -196,7 +236,24 @@ class PendingDeepLink extends _$PendingDeepLink {
       }
     });
     ref.onDispose(subscription.cancel);
-    return null;
+    final preferences = ref.watch(sharedPreferencesProvider);
+    if (!(preferences.getBool(referrerReadKey) ?? false)) {
+      unawaited(_readReferrer());
+    }
+    return AppLink.fromPath(preferences.getString(joinKey));
+  }
+
+  /// Once, even if it fails: Google Play keeps the referrer for 90 days.
+  Future<void> _readReferrer() async {
+    final preferences = ref.read(sharedPreferencesProvider);
+    final referrer = ref.read(installReferrerTextProvider.future);
+    await preferences.setBool(referrerReadKey, true);
+    if (ImportunityJoinLink.fromReferrer(await referrer) case final link?) {
+      await preferences.setString(joinKey, link.path);
+      if (ref.mounted) {
+        state = link;
+      }
+    }
   }
 
   /// Opens [link] from inside the app, as if it had been touched (a feature
@@ -205,5 +262,10 @@ class PendingDeepLink extends _$PendingDeepLink {
   void open(AppLink link) => state = link;
 
   /// The link has been opened.
-  void clear() => state = null;
+  void clear() {
+    if (state is ImportunityJoinLink) {
+      unawaited(ref.read(sharedPreferencesProvider).remove(joinKey));
+    }
+    state = null;
+  }
 }

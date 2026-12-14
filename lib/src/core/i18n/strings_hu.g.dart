@@ -4069,6 +4069,7 @@ class _Translations$prayer$importunity$hu extends Translations$prayer$importunit
 	@override String get timerNote => 'Az idő hozzáadódik a jelentésed „Személyes ima” eleméhez.';
 	@override String get minusOne => 'Egy kijelentés levonása';
 	@override String get set => 'Mentés';
+	@override late final _Translations$prayer$importunity$link$hu link = _Translations$prayer$importunity$link$hu._(_root);
 }
 
 // Path: prayer.free
@@ -5607,6 +5608,27 @@ class _Translations$prayer$importunity$inviteSheet$hu extends Translations$praye
 		one: '${n} meghívás elküldve',
 		other: '${n} meghívás elküldve',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$hu extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Linkkel';
+	@override String get text => 'Aki megkapja ezt a linket, csatlakozhat a témához.';
+	@override String get share => 'Link megosztása';
+	@override String message({required Object title}) => 'Imádkozz velem a CMFI Connecten: ${title}';
+	@override String get reset => 'Link visszaállítása';
+	@override String get resetTitle => 'Visszaállítod a linket?';
+	@override String get resetText => 'A már megosztott link nem fog működni. Aki imádkozik, benne marad.';
+	@override String get resetDone => 'A már megosztott link már nem működik.';
+	@override String from({required Object name}) => '${name} megosztja ezt az imatémát';
+	@override String get note => 'Az imádkozók látják a nevedet, te pedig az övékét.';
+	@override String get gone => 'Ez a link már nem működik.';
+	@override String get closed => 'Ez a téma lezárult: már senki sem csatlakozhat.';
 }
 
 // Path: bible.listen.families
@@ -7837,6 +7859,18 @@ extension on TranslationsHu {
 			'prayer.importunity.timerNote' => 'Az idő hozzáadódik a jelentésed „Személyes ima” eleméhez.',
 			'prayer.importunity.minusOne' => 'Egy kijelentés levonása',
 			'prayer.importunity.set' => 'Mentés',
+			'prayer.importunity.link.section' => 'Linkkel',
+			'prayer.importunity.link.text' => 'Aki megkapja ezt a linket, csatlakozhat a témához.',
+			'prayer.importunity.link.share' => 'Link megosztása',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Imádkozz velem a CMFI Connecten: ${title}',
+			'prayer.importunity.link.reset' => 'Link visszaállítása',
+			'prayer.importunity.link.resetTitle' => 'Visszaállítod a linket?',
+			'prayer.importunity.link.resetText' => 'A már megosztott link nem fog működni. Aki imádkozik, benne marad.',
+			'prayer.importunity.link.resetDone' => 'A már megosztott link már nem működik.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} megosztja ezt az imatémát',
+			'prayer.importunity.link.note' => 'Az imádkozók látják a nevedet, te pedig az övékét.',
+			'prayer.importunity.link.gone' => 'Ez a link már nem működik.',
+			'prayer.importunity.link.closed' => 'Ez a téma lezárult: már senki sem csatlakozhat.',
 			'prayer.free.title' => 'Személyes ima',
 			'prayer.free.text' => 'Nincs lelkigyakorlat: az idő a „Személyes ima” elembe számít.',
 			'prayer.free.start' => 'Időzítés',
@@ -7978,6 +8012,8 @@ extension on TranslationsHu {
 			'bible.previous' => 'Előző fejezet',
 			'bible.next' => 'Következő fejezet',
 			'bible.markRead' => 'Elolvastam ezt a fejezetet',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Ma elolvasva',
 			'bible.markReadHint' => '1 fejezetet ad a jelentésed „Bibliaolvasás” eleméhez.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'Jelentés: ${n} fejezet elolvasva ma', other: 'Jelentés: ${n} fejezet elolvasva ma', ), 
@@ -7990,8 +8026,6 @@ extension on TranslationsHu {
 			'bible.downloadDone' => ({required Object version}) => '${version} a telefonodon van',
 			'bible.removeDownload' => 'Eltávolítás a telefonról',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Eltávolítod a(z) ${version} fordítást a telefonodról?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'A már elolvasott fejezetek offline is elérhetők maradnak.',
 			'bible.offline' => 'Ez a fejezet még nincs a telefonodon. Kapcsolódj újra az internethez, vagy töltsd le ezt a Bibliát, hogy hálózat nélkül olvashasd.',
 			'bible.notInVersion' => 'Ez az igeszakasz nincs ebben a fordításban.',
@@ -8492,6 +8526,8 @@ extension on TranslationsHu {
 			'documents.admin.file' => 'Fájl',
 			'documents.admin.pickFile' => 'Válassz egy PDF- vagy Word-fájlt',
 			'documents.admin.fileHint' => 'A Fájlokból vagy a telefonodról · legfeljebb 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Csere',
 			'documents.admin.uploading' => 'Fájl küldése…',
 			'documents.admin.tooLarge' => 'Ez a fájl túl nagy (legfeljebb 10 MB).',
@@ -8504,8 +8540,6 @@ extension on TranslationsHu {
 			'documents.admin.category' => 'Kategória',
 			'documents.admin.noCategory' => 'Nincs',
 			'documents.admin.newCategory' => 'Új kategória',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'A kategória neve',
 			'documents.admin.visibility' => 'Közzététel',
 			'documents.admin.published' => 'Közzététel most',
@@ -9006,6 +9040,8 @@ extension on TranslationsHu {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Istennek adva',
 			'finances.report.faithful' => 'Hűséges a tizedben',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Adomány',
 			'finances.report.savings' => 'Megtakarítás',
 			'finances.report.debts' => 'Adósságok',
@@ -9018,8 +9054,6 @@ extension on TranslationsHu {
 			'finances.report.debtsDown' => 'csökken',
 			'finances.report.debtsSame' => 'ebben a hónapban nem volt törlesztés',
 			'finances.report.noDebt' => 'nincs adósság',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Jövedelem',
 			'finances.report.tithe' => 'Tized',
 			'finances.report.saved' => 'Megtakarítva',
@@ -9520,6 +9554,8 @@ extension on TranslationsHu {
 			'reading.reading' => 'Folyamatban',
 			'reading.finished' => 'Befejezett',
 			'reading.setAside' => 'Félretett',
+			_ => null,
+		} ?? switch (path) {
 			'reading.empty' => 'Még nincs könyv',
 			'reading.emptyText' => 'Add hozzá a könyvet, amelyet olvasol: a jelentésedben megadott oldalak előrébb viszik.',
 			'reading.page' => ({required Object page, required Object total}) => '${page}. oldal / ${total}',
@@ -9532,8 +9568,6 @@ extension on TranslationsHu {
 			'reading.pick' => 'Melyik könyvet olvasod?',
 			'reading.mine' => 'Folyamatban lévő könyveim',
 			'reading.choose' => 'Válaszd ki az olvasott könyvet',
-			_ => null,
-		} ?? switch (path) {
 			'reading.change' => 'Módosítás',
 			'reading.current' => 'Jelenlegi könyv',
 			'reading.readUpTo' => ({required Object page}) => 'Már elolvasva a(z) ${page}. oldalig',

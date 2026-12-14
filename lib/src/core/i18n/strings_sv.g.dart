@@ -4069,6 +4069,7 @@ class _Translations$prayer$importunity$sv extends Translations$prayer$importunit
 	@override String get timerNote => 'Tiden läggs till i ”Personlig bön” i din rapport.';
 	@override String get minusOne => 'Ta bort en förkunnelse';
 	@override String get set => 'Spara';
+	@override late final _Translations$prayer$importunity$link$sv link = _Translations$prayer$importunity$link$sv._(_root);
 }
 
 // Path: prayer.free
@@ -5605,6 +5606,27 @@ class _Translations$prayer$importunity$inviteSheet$sv extends Translations$praye
 		one: '${n} inbjudan skickad',
 		other: '${n} inbjudningar skickade',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$sv extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Med en länk';
+	@override String get text => 'Alla som har länken kan gå med i böneämnet.';
+	@override String get share => 'Dela länken';
+	@override String message({required Object title}) => 'Be med mig i CMFI Connect: ${title}';
+	@override String get reset => 'Återställ länken';
+	@override String get resetTitle => 'Återställa länken?';
+	@override String get resetText => 'Den redan delade länken slutar fungera. De som ber är kvar.';
+	@override String get resetDone => 'Den redan delade länken fungerar inte längre.';
+	@override String from({required Object name}) => '${name} delar det här böneämnet';
+	@override String get note => 'De som ber ser ditt namn, och du ser deras.';
+	@override String get gone => 'Den här länken fungerar inte längre.';
+	@override String get closed => 'Det här böneämnet är stängt: ingen fler kan gå med.';
 }
 
 // Path: bible.listen.families
@@ -7835,6 +7857,18 @@ extension on TranslationsSv {
 			'prayer.importunity.timerNote' => 'Tiden läggs till i ”Personlig bön” i din rapport.',
 			'prayer.importunity.minusOne' => 'Ta bort en förkunnelse',
 			'prayer.importunity.set' => 'Spara',
+			'prayer.importunity.link.section' => 'Med en länk',
+			'prayer.importunity.link.text' => 'Alla som har länken kan gå med i böneämnet.',
+			'prayer.importunity.link.share' => 'Dela länken',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Be med mig i CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Återställ länken',
+			'prayer.importunity.link.resetTitle' => 'Återställa länken?',
+			'prayer.importunity.link.resetText' => 'Den redan delade länken slutar fungera. De som ber är kvar.',
+			'prayer.importunity.link.resetDone' => 'Den redan delade länken fungerar inte längre.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} delar det här böneämnet',
+			'prayer.importunity.link.note' => 'De som ber ser ditt namn, och du ser deras.',
+			'prayer.importunity.link.gone' => 'Den här länken fungerar inte längre.',
+			'prayer.importunity.link.closed' => 'Det här böneämnet är stängt: ingen fler kan gå med.',
 			'prayer.free.title' => 'Personlig bön',
 			'prayer.free.text' => 'Ingen retreat: din tid räknas i ”Personlig bön”.',
 			'prayer.free.start' => 'Ta tid',
@@ -7976,6 +8010,8 @@ extension on TranslationsSv {
 			'bible.previous' => 'Föregående kapitel',
 			'bible.next' => 'Nästa kapitel',
 			'bible.markRead' => 'Jag har läst det här kapitlet',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Läst idag',
 			'bible.markReadHint' => 'Lägger till 1 kapitel i ”Bibelläsning” i din rapport.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: 'Rapport: ${n} kapitel läst idag', other: 'Rapport: ${n} kapitel lästa idag', ), 
@@ -7988,8 +8024,6 @@ extension on TranslationsSv {
 			'bible.downloadDone' => ({required Object version}) => '${version} finns nu på din telefon',
 			'bible.removeDownload' => 'Ta bort från telefonen',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Ta bort ${version} från din telefon?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'De kapitel du redan har läst finns kvar offline.',
 			'bible.offline' => 'Det här kapitlet finns inte på din telefon ännu. Gå online igen, eller ladda ner den här Bibeln för att läsa den utan nätverk.',
 			'bible.notInVersion' => 'Det här textstället finns inte i den här översättningen.',
@@ -8490,6 +8524,8 @@ extension on TranslationsSv {
 			'documents.admin.file' => 'Fil',
 			'documents.admin.pickFile' => 'Välj en PDF- eller Word-fil',
 			'documents.admin.fileHint' => 'Från Filer eller din telefon · högst 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Ersätt',
 			'documents.admin.uploading' => 'Skickar filen…',
 			'documents.admin.tooLarge' => 'Filen är för stor (högst 10 MB).',
@@ -8502,8 +8538,6 @@ extension on TranslationsSv {
 			'documents.admin.category' => 'Kategori',
 			'documents.admin.noCategory' => 'Ingen',
 			'documents.admin.newCategory' => 'Ny kategori',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Kategorins namn',
 			'documents.admin.visibility' => 'Publicering',
 			'documents.admin.published' => 'Publicera nu',
@@ -9004,6 +9038,8 @@ extension on TranslationsSv {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Givet till Gud',
 			'finances.report.faithful' => 'Trogen i tiondet',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Offergåva',
 			'finances.report.savings' => 'Sparande',
 			'finances.report.debts' => 'Skulder',
@@ -9016,8 +9052,6 @@ extension on TranslationsSv {
 			'finances.report.debtsDown' => 'minskar',
 			'finances.report.debtsSame' => 'ingen avbetalning den här månaden',
 			'finances.report.noDebt' => 'inga skulder',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Inkomster',
 			'finances.report.tithe' => 'Tionde',
 			'finances.report.saved' => 'Sparat',
@@ -9518,6 +9552,8 @@ extension on TranslationsSv {
 			'reading.setAside' => 'Lagda åt sidan',
 			'reading.empty' => 'Ingen bok ännu',
 			'reading.emptyText' => 'Lägg till boken du läser: sidorna i din rapport för den framåt.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Sida ${page} av ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Avslutad den ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: 'bok i ${month}', other: 'böcker i ${month}', ), 
@@ -9530,8 +9566,6 @@ extension on TranslationsSv {
 			'reading.choose' => 'Välj boken du läst',
 			'reading.change' => 'Byt',
 			'reading.current' => 'Aktuell bok',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Redan läst till sida ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Du kommer till sida ${page} av ${total}',
 			'reading.searchHint' => 'Titel eller författare',

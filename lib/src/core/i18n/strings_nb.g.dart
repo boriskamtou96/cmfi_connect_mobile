@@ -4069,6 +4069,7 @@ class _Translations$prayer$importunity$nb extends Translations$prayer$importunit
 	@override String get timerNote => 'Tiden legges til «Personlig bønn» i rapporten din.';
 	@override String get minusOne => 'Ta bort ett utrop';
 	@override String get set => 'Lagre';
+	@override late final _Translations$prayer$importunity$link$nb link = _Translations$prayer$importunity$link$nb._(_root);
 }
 
 // Path: prayer.free
@@ -5602,6 +5603,27 @@ class _Translations$prayer$importunity$inviteSheet$nb extends Translations$praye
 		one: '${n} invitasjon sendt',
 		other: '${n} invitasjoner sendt',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$nb extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$nb._(TranslationsNb root) : this._root = root, super.internal(root);
+
+	final TranslationsNb _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Med en lenke';
+	@override String get text => 'Alle som har denne lenken, kan bli med på bønneemnet.';
+	@override String get share => 'Del lenken';
+	@override String message({required Object title}) => 'Be sammen med meg på CMFI Connect: ${title}';
+	@override String get reset => 'Tilbakestill lenken';
+	@override String get resetTitle => 'Tilbakestille lenken?';
+	@override String get resetText => 'Lenken som allerede er delt, slutter å virke. De som ber, blir værende.';
+	@override String get resetDone => 'Lenken som allerede er delt, virker ikke lenger.';
+	@override String from({required Object name}) => '${name} deler dette bønneemnet';
+	@override String get note => 'De som ber, ser navnet ditt, og du ser deres.';
+	@override String get gone => 'Denne lenken virker ikke lenger.';
+	@override String get closed => 'Dette emnet er lukket: ingen flere kan bli med.';
 }
 
 // Path: bible.listen.families
@@ -7832,6 +7854,18 @@ extension on TranslationsNb {
 			'prayer.importunity.timerNote' => 'Tiden legges til «Personlig bønn» i rapporten din.',
 			'prayer.importunity.minusOne' => 'Ta bort ett utrop',
 			'prayer.importunity.set' => 'Lagre',
+			'prayer.importunity.link.section' => 'Med en lenke',
+			'prayer.importunity.link.text' => 'Alle som har denne lenken, kan bli med på bønneemnet.',
+			'prayer.importunity.link.share' => 'Del lenken',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Be sammen med meg på CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Tilbakestill lenken',
+			'prayer.importunity.link.resetTitle' => 'Tilbakestille lenken?',
+			'prayer.importunity.link.resetText' => 'Lenken som allerede er delt, slutter å virke. De som ber, blir værende.',
+			'prayer.importunity.link.resetDone' => 'Lenken som allerede er delt, virker ikke lenger.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} deler dette bønneemnet',
+			'prayer.importunity.link.note' => 'De som ber, ser navnet ditt, og du ser deres.',
+			'prayer.importunity.link.gone' => 'Denne lenken virker ikke lenger.',
+			'prayer.importunity.link.closed' => 'Dette emnet er lukket: ingen flere kan bli med.',
 			'prayer.free.title' => 'Personlig bønn',
 			'prayer.free.text' => 'Ingen retrett: tiden din teller under «Personlig bønn».',
 			'prayer.free.start' => 'Ta tiden',
@@ -7973,6 +8007,8 @@ extension on TranslationsNb {
 			'bible.previous' => 'Forrige kapittel',
 			'bible.next' => 'Neste kapittel',
 			'bible.markRead' => 'Jeg har lest dette kapitlet',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Lest i dag',
 			'bible.markReadHint' => 'Legger til 1 kapittel i «Bibellesning» i rapporten din.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'Rapport: ${n} kapittel lest i dag', other: 'Rapport: ${n} kapitler lest i dag', ), 
@@ -7985,8 +8021,6 @@ extension on TranslationsNb {
 			'bible.downloadDone' => ({required Object version}) => '${version} ligger på telefonen din',
 			'bible.removeDownload' => 'Fjern fra telefonen',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Fjerne ${version} fra telefonen din?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Kapitlene du allerede har lest, forblir tilgjengelige uten nett.',
 			'bible.offline' => 'Dette kapitlet ligger ikke på telefonen din ennå. Gå på nett igjen, eller last ned denne Bibelen for å lese den uten nett.',
 			'bible.notInVersion' => 'Denne teksten finnes ikke i denne oversettelsen.',
@@ -8487,6 +8521,8 @@ extension on TranslationsNb {
 			'documents.admin.file' => 'Fil',
 			'documents.admin.pickFile' => 'Velg en PDF- eller Word-fil',
 			'documents.admin.fileHint' => 'Fra Filer eller telefonen din · maks. 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Erstatt',
 			'documents.admin.uploading' => 'Sender filen …',
 			'documents.admin.tooLarge' => 'Denne filen er for stor (maks. 10 MB).',
@@ -8499,8 +8535,6 @@ extension on TranslationsNb {
 			'documents.admin.category' => 'Kategori',
 			'documents.admin.noCategory' => 'Ingen',
 			'documents.admin.newCategory' => 'Ny kategori',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Navn på kategorien',
 			'documents.admin.visibility' => 'Publisering',
 			'documents.admin.published' => 'Publiser nå',
@@ -9001,6 +9035,8 @@ extension on TranslationsNb {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Gitt til Gud',
 			'finances.report.faithful' => 'Trofast i tienden',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Offergave',
 			'finances.report.savings' => 'Sparing',
 			'finances.report.debts' => 'Gjeld',
@@ -9013,8 +9049,6 @@ extension on TranslationsNb {
 			'finances.report.debtsDown' => 'på vei ned',
 			'finances.report.debtsSame' => 'ingen nedbetaling denne måneden',
 			'finances.report.noDebt' => 'ingen gjeld',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Inntekt',
 			'finances.report.tithe' => 'Tiende',
 			'finances.report.saved' => 'Spart',
@@ -9515,6 +9549,8 @@ extension on TranslationsNb {
 			'reading.page' => ({required Object page, required Object total}) => 'Side ${page} av ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Ferdig lest ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: 'bok i ${month}', other: 'bøker i ${month}', ), 
+			_ => null,
+		} ?? switch (path) {
 			'reading.inYear' => ({required Object year}) => 'i ${year}',
 			'reading.pagesRead' => 'sider lest',
 			'reading.chart' => ({required Object year}) => 'Bøker lest ferdig hver måned i ${year}',
@@ -9527,8 +9563,6 @@ extension on TranslationsNb {
 			'reading.readUpTo' => ({required Object page}) => 'Allerede lest til side ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Du kommer til side ${page} av ${total}',
 			'reading.searchHint' => 'Tittel eller forfatter',
-			_ => null,
-		} ?? switch (path) {
 			'reading.searchUnavailable' => 'Søket svarer ikke akkurat nå. Skriv inn boken selv.',
 			'reading.noResult' => 'Fant ingen bok. Skriv den inn selv.',
 			'reading.manual' => 'Fant du den ikke? Skriv inn tittel, forfatter og sider',

@@ -4069,6 +4069,7 @@ class _Translations$prayer$importunity$ca extends Translations$prayer$importunit
 	@override String get timerNote => 'El temps s\'afegeix a «Oració personal» al teu informe.';
 	@override String get minusOne => 'Treu una proclamació';
 	@override String get set => 'Desa';
+	@override late final _Translations$prayer$importunity$link$ca link = _Translations$prayer$importunity$link$ca._(_root);
 }
 
 // Path: prayer.free
@@ -5605,6 +5606,27 @@ class _Translations$prayer$importunity$inviteSheet$ca extends Translations$praye
 		one: '${n} invitació enviada',
 		other: '${n} invitacions enviades',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$ca extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Amb un enllaç';
+	@override String get text => 'Qualsevol persona que tingui aquest enllaç pot unir-se al motiu.';
+	@override String get share => 'Comparteix l\'enllaç';
+	@override String message({required Object title}) => 'Prega amb mi a CMFI Connect: ${title}';
+	@override String get reset => 'Restableix l\'enllaç';
+	@override String get resetTitle => 'Vols restablir l\'enllaç?';
+	@override String get resetText => 'L\'enllaç ja compartit deixarà de funcionar. Els qui preguen continuen al motiu.';
+	@override String get resetDone => 'L\'enllaç ja compartit ja no funciona.';
+	@override String from({required Object name}) => '${name} comparteix aquest motiu de pregària';
+	@override String get note => 'Els qui preguen veuran el teu nom, i tu el d\'ells.';
+	@override String get gone => 'Aquest enllaç ja no funciona.';
+	@override String get closed => 'Aquest motiu està tancat: ja no hi pot entrar ningú.';
 }
 
 // Path: bible.listen.families
@@ -7835,6 +7857,18 @@ extension on TranslationsCa {
 			'prayer.importunity.timerNote' => 'El temps s\'afegeix a «Oració personal» al teu informe.',
 			'prayer.importunity.minusOne' => 'Treu una proclamació',
 			'prayer.importunity.set' => 'Desa',
+			'prayer.importunity.link.section' => 'Amb un enllaç',
+			'prayer.importunity.link.text' => 'Qualsevol persona que tingui aquest enllaç pot unir-se al motiu.',
+			'prayer.importunity.link.share' => 'Comparteix l\'enllaç',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Prega amb mi a CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Restableix l\'enllaç',
+			'prayer.importunity.link.resetTitle' => 'Vols restablir l\'enllaç?',
+			'prayer.importunity.link.resetText' => 'L\'enllaç ja compartit deixarà de funcionar. Els qui preguen continuen al motiu.',
+			'prayer.importunity.link.resetDone' => 'L\'enllaç ja compartit ja no funciona.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} comparteix aquest motiu de pregària',
+			'prayer.importunity.link.note' => 'Els qui preguen veuran el teu nom, i tu el d\'ells.',
+			'prayer.importunity.link.gone' => 'Aquest enllaç ja no funciona.',
+			'prayer.importunity.link.closed' => 'Aquest motiu està tancat: ja no hi pot entrar ningú.',
 			'prayer.free.title' => 'Oració personal',
 			'prayer.free.text' => 'Sense retir: el teu temps compta a «Oració personal».',
 			'prayer.free.start' => 'Cronometra',
@@ -7976,6 +8010,8 @@ extension on TranslationsCa {
 			'bible.previous' => 'Capítol anterior',
 			'bible.next' => 'Capítol següent',
 			'bible.markRead' => 'He llegit aquest capítol',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Llegit avui',
 			'bible.markReadHint' => 'Afegeix 1 capítol a «Lectura de la Bíblia» al teu informe.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Informe: ${n} capítol llegit avui', other: 'Informe: ${n} capítols llegits avui', ), 
@@ -7988,8 +8024,6 @@ extension on TranslationsCa {
 			'bible.downloadDone' => ({required Object version}) => '${version} és al teu telèfon',
 			'bible.removeDownload' => 'Treu del telèfon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Vols treure ${version} del teu telèfon?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Els capítols que ja has llegit continuaran disponibles sense connexió.',
 			'bible.offline' => 'Aquest capítol encara no és al teu telèfon. Torna a connectar-te o descarrega aquesta Bíblia per llegir-la sense xarxa.',
 			'bible.notInVersion' => 'Aquest passatge no és en aquesta versió.',
@@ -8490,6 +8524,8 @@ extension on TranslationsCa {
 			'documents.admin.file' => 'Fitxer',
 			'documents.admin.pickFile' => 'Tria un fitxer PDF o Word',
 			'documents.admin.fileHint' => 'Des de Fitxers o el telèfon · 10 MB com a màxim',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Substitueix',
 			'documents.admin.uploading' => 'Enviant el fitxer…',
 			'documents.admin.tooLarge' => 'Aquest fitxer és massa gran (10 MB com a màxim).',
@@ -8502,8 +8538,6 @@ extension on TranslationsCa {
 			'documents.admin.category' => 'Categoria',
 			'documents.admin.noCategory' => 'Cap',
 			'documents.admin.newCategory' => 'Categoria nova',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Nom de la categoria',
 			'documents.admin.visibility' => 'Publicació',
 			'documents.admin.published' => 'Publica ara',
@@ -9004,6 +9038,8 @@ extension on TranslationsCa {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Donat a Déu',
 			'finances.report.faithful' => 'Fidel en el delme',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Ofrena',
 			'finances.report.savings' => 'Estalvi',
 			'finances.report.debts' => 'Deutes',
@@ -9016,8 +9052,6 @@ extension on TranslationsCa {
 			'finances.report.debtsDown' => 'disminueixen',
 			'finances.report.debtsSame' => 'cap retorn aquest mes',
 			'finances.report.noDebt' => 'sense deutes',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Ingressos',
 			'finances.report.tithe' => 'Delme',
 			'finances.report.saved' => 'Estalviat',
@@ -9518,6 +9552,8 @@ extension on TranslationsCa {
 			'reading.setAside' => 'Deixats de banda',
 			'reading.empty' => 'Encara cap llibre',
 			'reading.emptyText' => 'Afegeix el llibre que llegeixes: les pàgines del teu informe el faran avançar.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Pàgina ${page} de ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Acabat el ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'llibre el ${month}', other: 'llibres el ${month}', ), 
@@ -9530,8 +9566,6 @@ extension on TranslationsCa {
 			'reading.choose' => 'Tria el llibre llegit',
 			'reading.change' => 'Canvia',
 			'reading.current' => 'Llibre actual',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Ja llegit fins a la pàgina ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Arribes a la pàgina ${page} de ${total}',
 			'reading.searchHint' => 'Títol o autor',

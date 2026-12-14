@@ -4065,6 +4065,7 @@ class _Translations$prayer$importunity$hi extends Translations$prayer$importunit
 	@override String get timerNote => 'यह समय तुम्हारी रिपोर्ट में "व्यक्तिगत प्रार्थना" में जुड़ता है।';
 	@override String get minusOne => 'एक उद्घोषणा घटाओ';
 	@override String get set => 'सहेजो';
+	@override late final _Translations$prayer$importunity$link$hi link = _Translations$prayer$importunity$link$hi._(_root);
 }
 
 // Path: prayer.free
@@ -5591,6 +5592,27 @@ class _Translations$prayer$importunity$inviteSheet$hi extends Translations$praye
 		one: '${n} न्योता भेजा गया',
 		other: '${n} न्योते भेजे गए',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$hi extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'लिंक से';
+	@override String get text => 'जिसके पास यह लिंक है, वह इस विषय में शामिल हो सकता है।';
+	@override String get share => 'लिंक साझा करो';
+	@override String message({required Object title}) => 'CMFI Connect पर मेरे साथ प्रार्थना करो: ${title}';
+	@override String get reset => 'लिंक रीसेट करो';
+	@override String get resetTitle => 'लिंक रीसेट करें?';
+	@override String get resetText => 'पहले साझा किया गया लिंक काम करना बंद कर देगा। प्रार्थना करने वाले विषय में बने रहेंगे।';
+	@override String get resetDone => 'पहले साझा किया गया लिंक अब काम नहीं करता।';
+	@override String from({required Object name}) => '${name} यह प्रार्थना विषय साझा कर रहे हैं';
+	@override String get note => 'प्रार्थना करने वाले तुम्हारा नाम देखेंगे, और तुम उनके।';
+	@override String get gone => 'यह लिंक अब काम नहीं करता।';
+	@override String get closed => 'यह विषय बंद है: अब कोई शामिल नहीं हो सकता।';
 }
 
 // Path: bible.listen.families
@@ -7821,6 +7843,18 @@ extension on TranslationsHi {
 			'prayer.importunity.timerNote' => 'यह समय तुम्हारी रिपोर्ट में "व्यक्तिगत प्रार्थना" में जुड़ता है।',
 			'prayer.importunity.minusOne' => 'एक उद्घोषणा घटाओ',
 			'prayer.importunity.set' => 'सहेजो',
+			'prayer.importunity.link.section' => 'लिंक से',
+			'prayer.importunity.link.text' => 'जिसके पास यह लिंक है, वह इस विषय में शामिल हो सकता है।',
+			'prayer.importunity.link.share' => 'लिंक साझा करो',
+			'prayer.importunity.link.message' => ({required Object title}) => 'CMFI Connect पर मेरे साथ प्रार्थना करो: ${title}',
+			'prayer.importunity.link.reset' => 'लिंक रीसेट करो',
+			'prayer.importunity.link.resetTitle' => 'लिंक रीसेट करें?',
+			'prayer.importunity.link.resetText' => 'पहले साझा किया गया लिंक काम करना बंद कर देगा। प्रार्थना करने वाले विषय में बने रहेंगे।',
+			'prayer.importunity.link.resetDone' => 'पहले साझा किया गया लिंक अब काम नहीं करता।',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} यह प्रार्थना विषय साझा कर रहे हैं',
+			'prayer.importunity.link.note' => 'प्रार्थना करने वाले तुम्हारा नाम देखेंगे, और तुम उनके।',
+			'prayer.importunity.link.gone' => 'यह लिंक अब काम नहीं करता।',
+			'prayer.importunity.link.closed' => 'यह विषय बंद है: अब कोई शामिल नहीं हो सकता।',
 			'prayer.free.title' => 'व्यक्तिगत प्रार्थना',
 			'prayer.free.text' => 'बिना रिट्रीट: आपका समय «व्यक्तिगत प्रार्थना» में गिना जाता है।',
 			'prayer.free.start' => 'समय गिनें',
@@ -7962,6 +7996,8 @@ extension on TranslationsHi {
 			'bible.previous' => 'पिछला अध्याय',
 			'bible.next' => 'अगला अध्याय',
 			'bible.markRead' => 'मैंने यह अध्याय पढ़ लिया',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'आज पढ़ा गया',
 			'bible.markReadHint' => 'आपकी रिपोर्ट में “बाइबल पठन” में 1 अध्याय जोड़ता है।',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'रिपोर्ट: आज ${n} अध्याय पढ़ा', other: 'रिपोर्ट: आज ${n} अध्याय पढ़े', ), 
@@ -7974,8 +8010,6 @@ extension on TranslationsHi {
 			'bible.downloadDone' => ({required Object version}) => '${version} आपके फ़ोन पर है',
 			'bible.removeDownload' => 'फ़ोन से हटाएँ',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} को फ़ोन से हटाएँ?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'जो अध्याय आप पढ़ चुके हैं, वे बिना नेटवर्क के उपलब्ध रहेंगे।',
 			'bible.offline' => 'यह अध्याय अभी तुम्हारे फ़ोन पर नहीं है। फिर से ऑनलाइन आओ, या बिना नेटवर्क के पढ़ने के लिए यह बाइबल डाउनलोड करो।',
 			'bible.notInVersion' => 'यह अंश इस अनुवाद में नहीं है।',
@@ -8476,6 +8510,8 @@ extension on TranslationsHi {
 			'documents.admin.file' => 'फ़ाइल',
 			'documents.admin.pickFile' => 'PDF या Word फ़ाइल चुनें',
 			'documents.admin.fileHint' => 'फ़ाइलें या आपके फ़ोन से · अधिकतम 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'बदलें',
 			'documents.admin.uploading' => 'फ़ाइल भेजी जा रही है…',
 			'documents.admin.tooLarge' => 'यह फ़ाइल बहुत बड़ी है (अधिकतम 10 MB)।',
@@ -8488,8 +8524,6 @@ extension on TranslationsHi {
 			'documents.admin.category' => 'श्रेणी',
 			'documents.admin.noCategory' => 'कोई नहीं',
 			'documents.admin.newCategory' => 'नई श्रेणी',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'श्रेणी का नाम',
 			'documents.admin.visibility' => 'प्रकाशन',
 			'documents.admin.published' => 'अभी प्रकाशित करें',
@@ -8990,6 +9024,8 @@ extension on TranslationsHi {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'परमेश्वर को दिया',
 			'finances.report.faithful' => 'दशमांश में विश्वासयोग्य',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'भेंट',
 			'finances.report.savings' => 'बचत',
 			'finances.report.debts' => 'कर्ज़',
@@ -9002,8 +9038,6 @@ extension on TranslationsHi {
 			'finances.report.debtsDown' => 'घट रहा है',
 			'finances.report.debtsSame' => 'इस महीने कोई भुगतान नहीं',
 			'finances.report.noDebt' => 'कोई कर्ज़ नहीं',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'आमद',
 			'finances.report.tithe' => 'दशमांश',
 			'finances.report.saved' => 'बचाया',
@@ -9504,6 +9538,8 @@ extension on TranslationsHi {
 			'reading.pick' => 'तुम कौन सी किताब पढ़ रहे हो?',
 			'reading.mine' => 'मेरी चालू किताबें',
 			'reading.choose' => 'पढ़ी गई किताब चुनें',
+			_ => null,
+		} ?? switch (path) {
 			'reading.change' => 'बदलें',
 			'reading.current' => 'चालू किताब',
 			'reading.readUpTo' => ({required Object page}) => 'पन्ना ${page} तक पढ़ चुके',
@@ -9516,8 +9552,6 @@ extension on TranslationsHi {
 			'reading.fieldAuthor' => 'लेखक',
 			'reading.fieldPages' => 'पन्नों की संख्या',
 			'reading.titleRequired' => 'शीर्षक बताओ।',
-			_ => null,
-		} ?? switch (path) {
 			'reading.pagesRequired' => 'पन्नों की संख्या बताओ (1 से 20 000)।',
 			'reading.pages' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पन्ना', other: '${n} पन्ने', ), 
 			'reading.pagesUnknown' => 'पन्ने बताने हैं',

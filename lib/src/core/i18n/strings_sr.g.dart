@@ -4208,6 +4208,7 @@ class _Translations$prayer$importunity$sr extends Translations$prayer$importunit
 	@override String get timerNote => 'Време се додаје у „Личну молитву“ у твом извештају.';
 	@override String get minusOne => 'Одузми једно објављивање';
 	@override String get set => 'Сачувај';
+	@override late final _Translations$prayer$importunity$link$sr link = _Translations$prayer$importunity$link$sr._(_root);
 }
 
 // Path: prayer.free
@@ -5774,6 +5775,27 @@ class _Translations$prayer$importunity$inviteSheet$sr extends Translations$praye
 		few: '${n} позивнице послате',
 		other: '${n} позивница послато',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$sr extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Преко линка';
+	@override String get text => 'Свако ко има овај линк може да се придружи теми.';
+	@override String get share => 'Подели линк';
+	@override String message({required Object title}) => 'Моли се са мном на CMFI Connect: ${title}';
+	@override String get reset => 'Ресетуј линк';
+	@override String get resetTitle => 'Ресетовати линк?';
+	@override String get resetText => 'Већ подељени линк престаће да ради. Они који се моле остају у теми.';
+	@override String get resetDone => 'Већ подељени линк више не ради.';
+	@override String from({required Object name}) => '${name} дели ову молитвену тему';
+	@override String get note => 'Они који се моле видеће твоје име, а ти њихова.';
+	@override String get gone => 'Овај линк више не ради.';
+	@override String get closed => 'Ова тема је затворена: нико више не може да се придружи.';
 }
 
 // Path: bible.listen.families
@@ -8005,6 +8027,18 @@ extension on TranslationsSr {
 			'prayer.importunity.timerNote' => 'Време се додаје у „Личну молитву“ у твом извештају.',
 			'prayer.importunity.minusOne' => 'Одузми једно објављивање',
 			'prayer.importunity.set' => 'Сачувај',
+			'prayer.importunity.link.section' => 'Преко линка',
+			'prayer.importunity.link.text' => 'Свако ко има овај линк може да се придружи теми.',
+			'prayer.importunity.link.share' => 'Подели линк',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Моли се са мном на CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Ресетуј линк',
+			'prayer.importunity.link.resetTitle' => 'Ресетовати линк?',
+			'prayer.importunity.link.resetText' => 'Већ подељени линк престаће да ради. Они који се моле остају у теми.',
+			'prayer.importunity.link.resetDone' => 'Већ подељени линк више не ради.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} дели ову молитвену тему',
+			'prayer.importunity.link.note' => 'Они који се моле видеће твоје име, а ти њихова.',
+			'prayer.importunity.link.gone' => 'Овај линк више не ради.',
+			'prayer.importunity.link.closed' => 'Ова тема је затворена: нико више не може да се придружи.',
 			'prayer.free.title' => 'Лична молитва',
 			'prayer.free.text' => 'Без ретрита: твоје време се рачуна у „Личну молитву“.',
 			'prayer.free.start' => 'Мери време',
@@ -8146,6 +8180,8 @@ extension on TranslationsSr {
 			'bible.previous' => 'Претходно поглавље',
 			'bible.next' => 'Следеће поглавље',
 			'bible.markRead' => 'Прочитао/ла сам ово поглавље',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Прочитано данас',
 			'bible.markReadHint' => 'Додаје 1 поглавље у „Читање Библије“ у твом извештају.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Извештај: данас прочитано ${n} поглавље', few: 'Извештај: данас прочитано ${n} поглавља', other: 'Извештај: данас прочитано ${n} поглавља', ), 
@@ -8158,8 +8194,6 @@ extension on TranslationsSr {
 			'bible.downloadDone' => ({required Object version}) => '${version} је на твом телефону',
 			'bible.removeDownload' => 'Уклони са телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Уклонити ${version} са телефона?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Поглавља која си већ прочитао/ла остају доступна без интернета.',
 			'bible.offline' => 'Ово поглавље још није на твом телефону. Поново се повежи или преузми ову Библију да је читаш без мреже.',
 			'bible.notInVersion' => 'Овај одломак није у овом преводу.',
@@ -8660,6 +8694,8 @@ extension on TranslationsSr {
 			'documents.admin.file' => 'Датотека',
 			'documents.admin.pickFile' => 'Изабери PDF или Word датотеку',
 			'documents.admin.fileHint' => 'Из Датотека или са телефона · највише 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Замени',
 			'documents.admin.uploading' => 'Слање датотеке…',
 			'documents.admin.tooLarge' => 'Ова датотека је превелика (највише 10 MB).',
@@ -8672,8 +8708,6 @@ extension on TranslationsSr {
 			'documents.admin.category' => 'Категорија',
 			'documents.admin.noCategory' => 'Ниједна',
 			'documents.admin.newCategory' => 'Нова категорија',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Назив категорије',
 			'documents.admin.visibility' => 'Објављивање',
 			'documents.admin.published' => 'Објави сада',
@@ -9174,6 +9208,8 @@ extension on TranslationsSr {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Дато Богу',
 			'finances.report.faithful' => 'Веран у десетку',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Прилог',
 			'finances.report.savings' => 'Штедња',
 			'finances.report.debts' => 'Дугови',
@@ -9186,8 +9222,6 @@ extension on TranslationsSr {
 			'finances.report.debtsDown' => 'смањују се',
 			'finances.report.debtsSame' => 'нема отплате овог месеца',
 			'finances.report.noDebt' => 'нема дугова',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Приходи',
 			'finances.report.tithe' => 'Десетак',
 			'finances.report.saved' => 'Уштеђено',
@@ -9688,6 +9722,8 @@ extension on TranslationsSr {
 			'reading.finished' => 'Завршено',
 			'reading.setAside' => 'Одложено',
 			'reading.empty' => 'Још нема књиге',
+			_ => null,
+		} ?? switch (path) {
 			'reading.emptyText' => 'Додај књигу коју читаш: странице из твог извештаја померају је напред.',
 			'reading.page' => ({required Object page, required Object total}) => 'Страна ${page} од ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Завршено дана ${date}',
@@ -9700,8 +9736,6 @@ extension on TranslationsSr {
 			'reading.mine' => 'Моје књиге у току',
 			'reading.choose' => 'Изабери прочитану књигу',
 			'reading.change' => 'Промени',
-			_ => null,
-		} ?? switch (path) {
 			'reading.current' => 'Тренутна књига',
 			'reading.readUpTo' => ({required Object page}) => 'Већ прочитано до стране ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Стижеш до стране ${page} од ${total}',

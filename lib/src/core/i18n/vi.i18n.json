@@ -1727,7 +1727,21 @@
       "mineTime": "Bạn: {n} · {time} cầu nguyện",
       "timerNote": "Thời gian này được cộng vào mục “Cầu nguyện riêng” trong báo cáo của bạn.",
       "minusOne": "Bớt một lần tuyên bố",
-      "set": "Lưu"
+      "set": "Lưu",
+      "link": {
+        "section": "Bằng liên kết",
+        "text": "Bất kỳ ai có liên kết này đều có thể tham gia đề tài.",
+        "share": "Chia sẻ liên kết",
+        "message": "Cùng cầu nguyện với tôi trên CMFI Connect: {title}",
+        "reset": "Đặt lại liên kết",
+        "resetTitle": "Đặt lại liên kết?",
+        "resetText": "Liên kết đã chia sẻ sẽ không còn dùng được. Những người đang cầu nguyện vẫn ở lại.",
+        "resetDone": "Liên kết đã chia sẻ không còn dùng được.",
+        "from": "{name} chia sẻ đề tài cầu nguyện này",
+        "note": "Những người cùng cầu nguyện sẽ thấy tên bạn, và bạn thấy tên họ.",
+        "gone": "Liên kết này không còn dùng được.",
+        "closed": "Đề tài này đã đóng: không thể tham gia thêm."
+      }
     },
     "free": {
       "title": "Cầu nguyện riêng",

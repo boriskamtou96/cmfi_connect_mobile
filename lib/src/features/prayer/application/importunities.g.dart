@@ -42,7 +42,7 @@ final class ImportunitiesProvider
   Importunities create() => Importunities();
 }
 
-String _$importunitiesHash() => r'945c669845d8a59122b1e458ba755c7420a8caa2';
+String _$importunitiesHash() => r'7023d55f4fc6660e8695a1e1cb1f8c1aa564c318';
 
 /// The importunity topics the user prays for or is invited to. The
 /// proclamations counted without network are added to what the server says,
@@ -159,6 +159,90 @@ final class ImportunityDetailFamily extends $Family
 
   @override
   String toString() => r'importunityDetailProvider';
+}
+
+/// The topic of a link, before joining it.
+
+@ProviderFor(linkedImportunity)
+final linkedImportunityProvider = LinkedImportunityFamily._();
+
+/// The topic of a link, before joining it.
+
+final class LinkedImportunityProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Importunity>,
+          Importunity,
+          FutureOr<Importunity>
+        >
+    with $FutureModifier<Importunity>, $FutureProvider<Importunity> {
+  /// The topic of a link, before joining it.
+  LinkedImportunityProvider._({
+    required LinkedImportunityFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'linkedImportunityProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$linkedImportunityHash();
+
+  @override
+  String toString() {
+    return r'linkedImportunityProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<Importunity> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Importunity> create(Ref ref) {
+    final argument = this.argument as String;
+    return linkedImportunity(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is LinkedImportunityProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$linkedImportunityHash() => r'70051c16e83f0b3a0d519cee753444f95f8c0f00';
+
+/// The topic of a link, before joining it.
+
+final class LinkedImportunityFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<Importunity>, String> {
+  LinkedImportunityFamily._()
+    : super(
+        retry: null,
+        name: r'linkedImportunityProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// The topic of a link, before joining it.
+
+  LinkedImportunityProvider call(String code) =>
+      LinkedImportunityProvider._(argument: code, from: this);
+
+  @override
+  String toString() => r'linkedImportunityProvider';
 }
 
 /// Whom "invite my spiritual family" reaches.

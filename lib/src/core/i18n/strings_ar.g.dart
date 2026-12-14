@@ -4524,6 +4524,7 @@ class _Translations$prayer$importunity$ar extends Translations$prayer$importunit
 	@override String get timerNote => 'يُضاف الوقت إلى «الصلاة الفردية» في تقريرك.';
 	@override String get minusOne => 'إنقاص إعلان واحد';
 	@override String get set => 'حفظ';
+	@override late final _Translations$prayer$importunity$link$ar link = _Translations$prayer$importunity$link$ar._(_root);
 }
 
 // Path: prayer.free
@@ -6171,6 +6172,27 @@ class _Translations$prayer$importunity$inviteSheet$ar extends Translations$praye
 		many: 'تم إرسال ${n} دعوة',
 		other: 'تم إرسال ${n} دعوة',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$ar extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'عبر رابط';
+	@override String get text => 'يمكن لكل من لديه هذا الرابط أن ينضم إلى الموضوع.';
+	@override String get share => 'شارك الرابط';
+	@override String message({required Object title}) => 'صلِّ معي على CMFI Connect: ${title}';
+	@override String get reset => 'إعادة تعيين الرابط';
+	@override String get resetTitle => 'إعادة تعيين الرابط؟';
+	@override String get resetText => 'لن يعمل الرابط الذي سبقت مشاركته. ويبقى المصلّون في الموضوع.';
+	@override String get resetDone => 'لم يعد الرابط الذي سبقت مشاركته يعمل.';
+	@override String from({required Object name}) => '${name} يشارك موضوع الصلاة هذا';
+	@override String get note => 'سيرى المصلّون اسمك، وسترى أسماءهم.';
+	@override String get gone => 'لم يعد هذا الرابط يعمل.';
+	@override String get closed => 'هذا الموضوع مغلق: لا يمكن لأحد الانضمام إليه.';
 }
 
 // Path: bible.listen.families
@@ -8401,6 +8423,18 @@ extension on TranslationsAr {
 			'prayer.importunity.timerNote' => 'يُضاف الوقت إلى «الصلاة الفردية» في تقريرك.',
 			'prayer.importunity.minusOne' => 'إنقاص إعلان واحد',
 			'prayer.importunity.set' => 'حفظ',
+			'prayer.importunity.link.section' => 'عبر رابط',
+			'prayer.importunity.link.text' => 'يمكن لكل من لديه هذا الرابط أن ينضم إلى الموضوع.',
+			'prayer.importunity.link.share' => 'شارك الرابط',
+			'prayer.importunity.link.message' => ({required Object title}) => 'صلِّ معي على CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'إعادة تعيين الرابط',
+			'prayer.importunity.link.resetTitle' => 'إعادة تعيين الرابط؟',
+			'prayer.importunity.link.resetText' => 'لن يعمل الرابط الذي سبقت مشاركته. ويبقى المصلّون في الموضوع.',
+			'prayer.importunity.link.resetDone' => 'لم يعد الرابط الذي سبقت مشاركته يعمل.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} يشارك موضوع الصلاة هذا',
+			'prayer.importunity.link.note' => 'سيرى المصلّون اسمك، وسترى أسماءهم.',
+			'prayer.importunity.link.gone' => 'لم يعد هذا الرابط يعمل.',
+			'prayer.importunity.link.closed' => 'هذا الموضوع مغلق: لا يمكن لأحد الانضمام إليه.',
 			'prayer.free.title' => 'الصلاة الفردية',
 			'prayer.free.text' => 'بلا خلوة: يُحتسب وقتك في «الصلاة الفردية».',
 			'prayer.free.start' => 'ابدأ المؤقت',
@@ -8542,6 +8576,8 @@ extension on TranslationsAr {
 			'bible.previous' => 'الأصحاح السابق',
 			'bible.next' => 'الأصحاح التالي',
 			'bible.markRead' => 'قرأت هذا الأصحاح',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'قُرئ اليوم',
 			'bible.markReadHint' => 'يضيف أصحاحًا واحدًا إلى «قراءة الكتاب المقدس» في تقريرك.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'التقرير: ${n} أصحاح اليوم', one: 'التقرير: أصحاح واحد اليوم', two: 'التقرير: أصحاحان اليوم', few: 'التقرير: ${n} أصحاحات اليوم', many: 'التقرير: ${n} أصحاحًا اليوم', other: 'التقرير: ${n} أصحاح اليوم', ), 
@@ -8554,8 +8590,6 @@ extension on TranslationsAr {
 			'bible.downloadDone' => ({required Object version}) => '${version} على هاتفك',
 			'bible.removeDownload' => 'إزالة من الهاتف',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'إزالة ${version} من الهاتف؟',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'الأصحاحات التي قرأتها تبقى متاحة دون اتصال.',
 			'bible.offline' => 'هذا الأصحاح ليس على هاتفك بعد. أعد الاتصال، أو نزّل هذا الكتاب المقدس لقراءته دون اتصال.',
 			'bible.notInVersion' => 'هذا المقطع غير موجود في هذه الترجمة.',
@@ -9056,6 +9090,8 @@ extension on TranslationsAr {
 			'documents.admin.file' => 'الملف',
 			'documents.admin.pickFile' => 'اختر ملف PDF أو Word',
 			'documents.admin.fileHint' => 'من الملفات أو من هاتفك · 10 ميغابايت كحد أقصى',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'استبدال',
 			'documents.admin.uploading' => 'جارٍ إرسال الملف…',
 			'documents.admin.tooLarge' => 'هذا الملف كبير جدًا (10 ميغابايت كحد أقصى).',
@@ -9068,8 +9104,6 @@ extension on TranslationsAr {
 			'documents.admin.category' => 'الفئة',
 			'documents.admin.noCategory' => 'بلا',
 			'documents.admin.newCategory' => 'فئة جديدة',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'اسم الفئة',
 			'documents.admin.visibility' => 'النشر',
 			'documents.admin.published' => 'انشر الآن',
@@ -9570,6 +9604,8 @@ extension on TranslationsAr {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'ما قدّمتَه لله',
 			'finances.report.faithful' => 'أمين في العُشر',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'التقدمة',
 			'finances.report.savings' => 'الادّخار',
 			'finances.report.debts' => 'الديون',
@@ -9582,8 +9618,6 @@ extension on TranslationsAr {
 			'finances.report.debtsDown' => 'في انخفاض',
 			'finances.report.debtsSame' => 'لا تسديد هذا الشهر',
 			'finances.report.noDebt' => 'لا ديون',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'المداخيل',
 			'finances.report.tithe' => 'العُشر',
 			'finances.report.saved' => 'المدّخر',
@@ -10084,6 +10118,8 @@ extension on TranslationsAr {
 			'reading.finishedOn' => ({required Object date}) => 'انتهى في ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'كتاب في ${month}', one: 'كتاب في ${month}', two: 'كتابان في ${month}', few: 'كتب في ${month}', many: 'كتابًا في ${month}', other: 'كتاب في ${month}', ), 
 			'reading.inYear' => ({required Object year}) => 'في ${year}',
+			_ => null,
+		} ?? switch (path) {
 			'reading.pagesRead' => 'صفحات مقروءة',
 			'reading.chart' => ({required Object year}) => 'الكتب المنتهية في كل شهر من ${year}',
 			'reading.chartMonth' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${month}: ${n} كتاب', one: '${month}: كتاب واحد', two: '${month}: كتابان', few: '${month}: ${n} كتب', many: '${month}: ${n} كتابًا', other: '${month}: ${n} كتاب', ), 
@@ -10096,8 +10132,6 @@ extension on TranslationsAr {
 			'reading.willReach' => ({required Object page, required Object total}) => 'ستصل إلى الصفحة ${page} من ${total}',
 			'reading.searchHint' => 'العنوان أو المؤلف',
 			'reading.searchUnavailable' => 'البحث لا يستجيب حاليًا. أدخل الكتاب يدويًا.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.noResult' => 'لم يُعثر على أي كتاب. أدخله يدويًا.',
 			'reading.manual' => 'لم تجده؟ أدخل العنوان والمؤلف والصفحات',
 			'reading.fieldTitle' => 'العنوان',

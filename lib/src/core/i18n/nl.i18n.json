@@ -1780,7 +1780,21 @@
       "mineTime": "Jij: {n} · {time} gebed",
       "timerNote": "De tijd wordt toegevoegd aan \"Persoonlijk gebed\" in je rapport.",
       "minusOne": "Eén verkondiging eraf halen",
-      "set": "Opslaan"
+      "set": "Opslaan",
+      "link": {
+        "section": "Met een link",
+        "text": "Iedereen met deze link kan aan het onderwerp deelnemen.",
+        "share": "Link delen",
+        "message": "Bid met mij mee op CMFI Connect: {title}",
+        "reset": "Link opnieuw instellen",
+        "resetTitle": "Link opnieuw instellen?",
+        "resetText": "De al gedeelde link werkt dan niet meer. Wie bidt, blijft meedoen.",
+        "resetDone": "De al gedeelde link werkt niet meer.",
+        "from": "{name} deelt dit gebedspunt",
+        "note": "Wie meebidt ziet jouw naam, en jij die van hen.",
+        "gone": "Deze link werkt niet meer.",
+        "closed": "Dit onderwerp is gesloten: niemand kan meer meedoen."
+      }
     },
     "free": {
       "title": "Persoonlijk gebed",

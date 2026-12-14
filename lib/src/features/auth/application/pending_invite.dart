@@ -53,7 +53,7 @@ class PendingInvite extends _$PendingInvite {
     final preferences = ref.read(sharedPreferencesProvider);
     await preferences.setBool(referrerReadKey, true);
     final invitation = parseInviteReferrer(
-      await ref.read(installReferrerProvider).read(),
+      await ref.read(installReferrerTextProvider.future),
     );
     if (invitation != null && ref.mounted && state == null) {
       await set(invitation);

@@ -242,6 +242,39 @@ class PrayerApi {
     return PrayerFamily.fromJson(response.content);
   });
 
+  // ----- the link to join an importunity topic -----
+
+  /// The code of the link of the topic, made the first time. 403
+  /// NOT_PARTICIPANT, 409 IMPORTUNITY_CLOSED.
+  Future<String> shareLink(int id) => apiCall(() async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/prayer/importunities/$id/link',
+    );
+    return response.content['code'] as String;
+  });
+
+  /// Its author stops the link already shared.
+  Future<void> resetLink(int id) => apiCall(() async {
+    await _dio.delete<void>('/prayer/importunities/$id/link');
+  });
+
+  /// The topic of a link, before joining it: an invitation to the user, or
+  /// joined already. 404 NOT_FOUND (the link was reset…), 409
+  /// IMPORTUNITY_CLOSED.
+  Future<Importunity> linkedImportunity(String code) => apiCall(() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      '/prayer/importunities/link/$code',
+    );
+    return Importunity.fromJson(response.content);
+  });
+
+  Future<Importunity> joinByLink(String code) => apiCall(() async {
+    final response = await _dio.post<Map<String, dynamic>>(
+      '/prayer/importunities/link/$code/join',
+    );
+    return Importunity.fromJson(response.content);
+  });
+
   // ----- blocking and reporting a member (/v1/members, /v1/reports) -----
 
   /// Their pending invitations to the user are removed, and the next ones

@@ -4347,6 +4347,7 @@ class _Translations$prayer$importunity$ru extends Translations$prayer$importunit
 	@override String get timerNote => 'Время добавляется к «Личной молитве» в твоём отчёте.';
 	@override String get minusOne => 'Убрать одно провозглашение';
 	@override String get set => 'Сохранить';
+	@override late final _Translations$prayer$importunity$link$ru link = _Translations$prayer$importunity$link$ru._(_root);
 }
 
 // Path: prayer.free
@@ -5942,6 +5943,27 @@ class _Translations$prayer$importunity$inviteSheet$ru extends Translations$praye
 		many: '${n} приглашений отправлено',
 		other: '${n} приглашения отправлено',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$ru extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'По ссылке';
+	@override String get text => 'Присоединиться к нужде может любой, у кого есть эта ссылка.';
+	@override String get share => 'Поделиться ссылкой';
+	@override String message({required Object title}) => 'Помолись со мной в CMFI Connect: ${title}';
+	@override String get reset => 'Сбросить ссылку';
+	@override String get resetTitle => 'Сбросить ссылку?';
+	@override String get resetText => 'Отправленная ранее ссылка перестанет работать. Те, кто уже молится, останутся.';
+	@override String get resetDone => 'Отправленная ранее ссылка больше не работает.';
+	@override String from({required Object name}) => '${name} делится этой молитвенной нуждой';
+	@override String get note => 'Молящиеся увидят твоё имя, а ты — их имена.';
+	@override String get gone => 'Эта ссылка больше не работает.';
+	@override String get closed => 'Эта нужда закрыта: присоединиться уже нельзя.';
 }
 
 // Path: bible.listen.families
@@ -8174,6 +8196,18 @@ extension on TranslationsRu {
 			'prayer.importunity.timerNote' => 'Время добавляется к «Личной молитве» в твоём отчёте.',
 			'prayer.importunity.minusOne' => 'Убрать одно провозглашение',
 			'prayer.importunity.set' => 'Сохранить',
+			'prayer.importunity.link.section' => 'По ссылке',
+			'prayer.importunity.link.text' => 'Присоединиться к нужде может любой, у кого есть эта ссылка.',
+			'prayer.importunity.link.share' => 'Поделиться ссылкой',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Помолись со мной в CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Сбросить ссылку',
+			'prayer.importunity.link.resetTitle' => 'Сбросить ссылку?',
+			'prayer.importunity.link.resetText' => 'Отправленная ранее ссылка перестанет работать. Те, кто уже молится, останутся.',
+			'prayer.importunity.link.resetDone' => 'Отправленная ранее ссылка больше не работает.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} делится этой молитвенной нуждой',
+			'prayer.importunity.link.note' => 'Молящиеся увидят твоё имя, а ты — их имена.',
+			'prayer.importunity.link.gone' => 'Эта ссылка больше не работает.',
+			'prayer.importunity.link.closed' => 'Эта нужда закрыта: присоединиться уже нельзя.',
 			'prayer.free.title' => 'Личная молитва',
 			'prayer.free.text' => 'Без уединения: твоё время идёт в «Личную молитву».',
 			'prayer.free.start' => 'Засечь время',
@@ -8315,6 +8349,8 @@ extension on TranslationsRu {
 			'bible.previous' => 'Предыдущая глава',
 			'bible.next' => 'Следующая глава',
 			'bible.markRead' => 'Я прочитал эту главу',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Прочитано сегодня',
 			'bible.markReadHint' => 'Добавляет 1 главу к пункту «Чтение Библии» в твоём отчёте.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Отчёт: сегодня прочитана ${n} глава', few: 'Отчёт: сегодня прочитано ${n} главы', many: 'Отчёт: сегодня прочитано ${n} глав', other: 'Отчёт: сегодня прочитано ${n} главы', ), 
@@ -8327,8 +8363,6 @@ extension on TranslationsRu {
 			'bible.downloadDone' => ({required Object version}) => '${version} теперь на твоём телефоне',
 			'bible.removeDownload' => 'Удалить с телефона',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Удалить ${version} с телефона?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Уже прочитанные главы останутся доступны без сети.',
 			'bible.offline' => 'Этой главы ещё нет на твоём телефоне. Подключись к сети или скачай эту Библию, чтобы читать без сети.',
 			'bible.notInVersion' => 'Этого отрывка нет в этом переводе.',
@@ -8829,6 +8863,8 @@ extension on TranslationsRu {
 			'documents.admin.file' => 'Файл',
 			'documents.admin.pickFile' => 'Выбрать PDF или Word',
 			'documents.admin.fileHint' => 'Из «Файлов» или с телефона · до 10 МБ',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Заменить',
 			'documents.admin.uploading' => 'Отправка файла…',
 			'documents.admin.tooLarge' => 'Файл слишком большой (до 10 МБ).',
@@ -8841,8 +8877,6 @@ extension on TranslationsRu {
 			'documents.admin.category' => 'Категория',
 			'documents.admin.noCategory' => 'Нет',
 			'documents.admin.newCategory' => 'Новая категория',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Название категории',
 			'documents.admin.visibility' => 'Публикация',
 			'documents.admin.published' => 'Опубликовать сейчас',
@@ -9343,6 +9377,8 @@ extension on TranslationsRu {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Отдано Богу',
 			'finances.report.faithful' => 'Верен в десятине',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Пожертвование',
 			'finances.report.savings' => 'Сбережения',
 			'finances.report.debts' => 'Долги',
@@ -9355,8 +9391,6 @@ extension on TranslationsRu {
 			'finances.report.debtsDown' => 'уменьшаются',
 			'finances.report.debtsSame' => 'в этом месяце погашений не было',
 			'finances.report.noDebt' => 'нет долгов',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Доходы',
 			'finances.report.tithe' => 'Десятина',
 			'finances.report.saved' => 'Отложено',
@@ -9857,6 +9891,8 @@ extension on TranslationsRu {
 			'reading.finished' => 'Прочитаны',
 			'reading.setAside' => 'Отложены',
 			'reading.empty' => 'Пока нет книг',
+			_ => null,
+		} ?? switch (path) {
 			'reading.emptyText' => 'Добавь книгу, которую читаешь: страницы из твоего отчёта будут продвигать её.',
 			'reading.page' => ({required Object page, required Object total}) => 'Страница ${page} из ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Прочитана ${date}',
@@ -9869,8 +9905,6 @@ extension on TranslationsRu {
 			'reading.mine' => 'Мои текущие книги',
 			'reading.choose' => 'Выбрать книгу',
 			'reading.change' => 'Изменить',
-			_ => null,
-		} ?? switch (path) {
 			'reading.current' => 'Текущая книга',
 			'reading.readUpTo' => ({required Object page}) => 'Уже прочитано до страницы ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Ты дойдёшь до страницы ${page} из ${total}',

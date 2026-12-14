@@ -4069,6 +4069,7 @@ class _Translations$prayer$importunity$sw extends Translations$prayer$importunit
 	@override String get timerNote => 'Muda unaongezwa kwenye « Maombi binafsi » katika ripoti yako.';
 	@override String get minusOne => 'Ondoa tamko moja';
 	@override String get set => 'Hifadhi';
+	@override late final _Translations$prayer$importunity$link$sw link = _Translations$prayer$importunity$link$sw._(_root);
 }
 
 // Path: prayer.free
@@ -5605,6 +5606,27 @@ class _Translations$prayer$importunity$inviteSheet$sw extends Translations$praye
 		one: 'Mwaliko ${n} umetumwa',
 		other: 'Mialiko ${n} imetumwa',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$sw extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Kwa kiungo';
+	@override String get text => 'Mtu yeyote mwenye kiungo hiki anaweza kujiunga na ombi hili.';
+	@override String get share => 'Shiriki kiungo';
+	@override String message({required Object title}) => 'Omba pamoja nami kwenye CMFI Connect: ${title}';
+	@override String get reset => 'Weka kiungo upya';
+	@override String get resetTitle => 'Uweke kiungo upya?';
+	@override String get resetText => 'Kiungo ulichoshiriki kitaacha kufanya kazi. Wanaoomba wanabaki katika ombi.';
+	@override String get resetDone => 'Kiungo ulichoshiriki hakifanyi kazi tena.';
+	@override String from({required Object name}) => '${name} anashiriki ombi hili la maombi';
+	@override String get note => 'Wanaoomba wataona jina lako, nawe utaona majina yao.';
+	@override String get gone => 'Kiungo hiki hakifanyi kazi tena.';
+	@override String get closed => 'Ombi hili limefungwa: hakuna mtu mwingine anayeweza kujiunga.';
 }
 
 // Path: bible.listen.families
@@ -7835,6 +7857,18 @@ extension on TranslationsSw {
 			'prayer.importunity.timerNote' => 'Muda unaongezwa kwenye « Maombi binafsi » katika ripoti yako.',
 			'prayer.importunity.minusOne' => 'Ondoa tamko moja',
 			'prayer.importunity.set' => 'Hifadhi',
+			'prayer.importunity.link.section' => 'Kwa kiungo',
+			'prayer.importunity.link.text' => 'Mtu yeyote mwenye kiungo hiki anaweza kujiunga na ombi hili.',
+			'prayer.importunity.link.share' => 'Shiriki kiungo',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Omba pamoja nami kwenye CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Weka kiungo upya',
+			'prayer.importunity.link.resetTitle' => 'Uweke kiungo upya?',
+			'prayer.importunity.link.resetText' => 'Kiungo ulichoshiriki kitaacha kufanya kazi. Wanaoomba wanabaki katika ombi.',
+			'prayer.importunity.link.resetDone' => 'Kiungo ulichoshiriki hakifanyi kazi tena.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} anashiriki ombi hili la maombi',
+			'prayer.importunity.link.note' => 'Wanaoomba wataona jina lako, nawe utaona majina yao.',
+			'prayer.importunity.link.gone' => 'Kiungo hiki hakifanyi kazi tena.',
+			'prayer.importunity.link.closed' => 'Ombi hili limefungwa: hakuna mtu mwingine anayeweza kujiunga.',
 			'prayer.free.title' => 'Maombi binafsi',
 			'prayer.free.text' => 'Bila mafungo: muda wako unahesabiwa katika « Maombi binafsi ».',
 			'prayer.free.start' => 'Pima muda',
@@ -7976,6 +8010,8 @@ extension on TranslationsSw {
 			'bible.previous' => 'Sura iliyotangulia',
 			'bible.next' => 'Sura inayofuata',
 			'bible.markRead' => 'Nimesoma sura hii',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Imesomwa leo',
 			'bible.markReadHint' => 'Huongeza sura 1 kwenye « Kusoma Biblia » katika ripoti yako.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Ripoti: sura ${n} imesomwa leo', other: 'Ripoti: sura ${n} zimesomwa leo', ), 
@@ -7988,8 +8024,6 @@ extension on TranslationsSw {
 			'bible.downloadDone' => ({required Object version}) => '${version} iko kwenye simu yako',
 			'bible.removeDownload' => 'Ondoa kwenye simu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Ondoa ${version} kwenye simu?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Sura ulizokwisha kusoma zinabaki kupatikana bila mtandao.',
 			'bible.offline' => 'Sura hii bado haiko kwenye simu yako. Unganisha tena, au pakua Biblia hii ili uisome bila mtandao.',
 			'bible.notInVersion' => 'Kifungu hiki hakimo katika toleo hili.',
@@ -8490,6 +8524,8 @@ extension on TranslationsSw {
 			'documents.admin.file' => 'Faili',
 			'documents.admin.pickFile' => 'Chagua PDF au Word',
 			'documents.admin.fileHint' => 'Kutoka Faili au simu yako · MB 10 zaidi',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Badilisha',
 			'documents.admin.uploading' => 'Inatuma faili…',
 			'documents.admin.tooLarge' => 'Faili hili ni kubwa mno (MB 10 zaidi).',
@@ -8502,8 +8538,6 @@ extension on TranslationsSw {
 			'documents.admin.category' => 'Aina',
 			'documents.admin.noCategory' => 'Hakuna',
 			'documents.admin.newCategory' => 'Aina mpya',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Jina la aina',
 			'documents.admin.visibility' => 'Uchapishaji',
 			'documents.admin.published' => 'Chapisha sasa',
@@ -9004,6 +9038,8 @@ extension on TranslationsSw {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Zilizotolewa kwa Mungu',
 			'finances.report.faithful' => 'Mwaminifu katika zaka',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Sadaka',
 			'finances.report.savings' => 'Akiba',
 			'finances.report.debts' => 'Madeni',
@@ -9016,8 +9052,6 @@ extension on TranslationsSw {
 			'finances.report.debtsDown' => 'yanapungua',
 			'finances.report.debtsSame' => 'hakuna malipo mwezi huu',
 			'finances.report.noDebt' => 'hakuna deni',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Mapato',
 			'finances.report.tithe' => 'Zaka',
 			'finances.report.saved' => 'Akiba',
@@ -9518,6 +9552,8 @@ extension on TranslationsSw {
 			'reading.setAside' => 'Vilivyowekwa kando',
 			'reading.empty' => 'Bado hakuna kitabu',
 			'reading.emptyText' => 'Ongeza kitabu unachosoma: kurasa za ripoti yako zitakisogeza mbele.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Ukurasa ${page} kati ya ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Kilimalizika tarehe ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'kitabu mwezi wa ${month}', other: 'vitabu mwezi wa ${month}', ), 
@@ -9530,8 +9566,6 @@ extension on TranslationsSw {
 			'reading.choose' => 'Chagua kitabu ulichosoma',
 			'reading.change' => 'Badilisha',
 			'reading.current' => 'Kitabu kinachosomwa',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Umeshasoma hadi ukurasa ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Unafika ukurasa ${page} kati ya ${total}',
 			'reading.searchHint' => 'Kichwa au mwandishi',

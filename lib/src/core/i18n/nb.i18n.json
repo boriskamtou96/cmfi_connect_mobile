@@ -1780,7 +1780,21 @@
       "mineTime": "Du: {n} · {time} bønn",
       "timerNote": "Tiden legges til «Personlig bønn» i rapporten din.",
       "minusOne": "Ta bort ett utrop",
-      "set": "Lagre"
+      "set": "Lagre",
+      "link": {
+        "section": "Med en lenke",
+        "text": "Alle som har denne lenken, kan bli med på bønneemnet.",
+        "share": "Del lenken",
+        "message": "Be sammen med meg på CMFI Connect: {title}",
+        "reset": "Tilbakestill lenken",
+        "resetTitle": "Tilbakestille lenken?",
+        "resetText": "Lenken som allerede er delt, slutter å virke. De som ber, blir værende.",
+        "resetDone": "Lenken som allerede er delt, virker ikke lenger.",
+        "from": "{name} deler dette bønneemnet",
+        "note": "De som ber, ser navnet ditt, og du ser deres.",
+        "gone": "Denne lenken virker ikke lenger.",
+        "closed": "Dette emnet er lukket: ingen flere kan bli med."
+      }
     },
     "free": {
       "title": "Personlig bønn",

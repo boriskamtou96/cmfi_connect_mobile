@@ -4069,6 +4069,7 @@ class _Translations$prayer$importunity$tr extends Translations$prayer$importunit
 	@override String get timerNote => 'Süre, raporundaki "Kişisel dua" öğesine eklenir.';
 	@override String get minusOne => 'Bir ilanı çıkar';
 	@override String get set => 'Kaydet';
+	@override late final _Translations$prayer$importunity$link$tr link = _Translations$prayer$importunity$link$tr._(_root);
 }
 
 // Path: prayer.free
@@ -5606,6 +5607,27 @@ class _Translations$prayer$importunity$inviteSheet$tr extends Translations$praye
 		one: '${n} davet gönderildi',
 		other: '${n} davet gönderildi',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$tr extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Bağlantıyla';
+	@override String get text => 'Bu bağlantıya sahip olan herkes konuya katılabilir.';
+	@override String get share => 'Bağlantıyı paylaş';
+	@override String message({required Object title}) => 'CMFI Connect\'te benimle dua et: ${title}';
+	@override String get reset => 'Bağlantıyı sıfırla';
+	@override String get resetTitle => 'Bağlantı sıfırlansın mı?';
+	@override String get resetText => 'Daha önce paylaşılan bağlantı çalışmayacak. Dua edenler konuda kalır.';
+	@override String get resetDone => 'Daha önce paylaşılan bağlantı artık çalışmıyor.';
+	@override String from({required Object name}) => '${name} bu dua konusunu paylaşıyor';
+	@override String get note => 'Dua edenler adını görecek, sen de onlarınkini.';
+	@override String get gone => 'Bu bağlantı artık çalışmıyor.';
+	@override String get closed => 'Bu konu kapalı: artık kimse katılamaz.';
 }
 
 // Path: bible.listen.families
@@ -7836,6 +7858,18 @@ extension on TranslationsTr {
 			'prayer.importunity.timerNote' => 'Süre, raporundaki "Kişisel dua" öğesine eklenir.',
 			'prayer.importunity.minusOne' => 'Bir ilanı çıkar',
 			'prayer.importunity.set' => 'Kaydet',
+			'prayer.importunity.link.section' => 'Bağlantıyla',
+			'prayer.importunity.link.text' => 'Bu bağlantıya sahip olan herkes konuya katılabilir.',
+			'prayer.importunity.link.share' => 'Bağlantıyı paylaş',
+			'prayer.importunity.link.message' => ({required Object title}) => 'CMFI Connect\'te benimle dua et: ${title}',
+			'prayer.importunity.link.reset' => 'Bağlantıyı sıfırla',
+			'prayer.importunity.link.resetTitle' => 'Bağlantı sıfırlansın mı?',
+			'prayer.importunity.link.resetText' => 'Daha önce paylaşılan bağlantı çalışmayacak. Dua edenler konuda kalır.',
+			'prayer.importunity.link.resetDone' => 'Daha önce paylaşılan bağlantı artık çalışmıyor.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} bu dua konusunu paylaşıyor',
+			'prayer.importunity.link.note' => 'Dua edenler adını görecek, sen de onlarınkini.',
+			'prayer.importunity.link.gone' => 'Bu bağlantı artık çalışmıyor.',
+			'prayer.importunity.link.closed' => 'Bu konu kapalı: artık kimse katılamaz.',
 			'prayer.free.title' => 'Kişisel dua',
 			'prayer.free.text' => 'İnziva yok: süren “Kişisel dua”ya sayılır.',
 			'prayer.free.start' => 'Zamanla',
@@ -7977,6 +8011,8 @@ extension on TranslationsTr {
 			'bible.previous' => 'Önceki bölüm',
 			'bible.next' => 'Sonraki bölüm',
 			'bible.markRead' => 'Bu bölümü okudum',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Bugün okundu',
 			'bible.markReadHint' => 'Raporundaki "Kutsal Kitap okuma" öğesine 1 bölüm ekler.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Rapor: bugün ${n} bölüm okundu', other: 'Rapor: bugün ${n} bölüm okundu', ), 
@@ -7989,8 +8025,6 @@ extension on TranslationsTr {
 			'bible.downloadDone' => ({required Object version}) => '${version} telefonunda',
 			'bible.removeDownload' => 'Telefondan kaldır',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} telefonundan kaldırılsın mı?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Daha önce okuduğun bölümler çevrimdışı erişilebilir kalır.',
 			'bible.offline' => 'Bu bölüm henüz telefonunda değil. Yeniden çevrimiçi ol ya da ağ olmadan okumak için bu Kutsal Kitap\'ı indir.',
 			'bible.notInVersion' => 'Bu bölüm bu çeviride yok.',
@@ -8491,6 +8525,8 @@ extension on TranslationsTr {
 			'documents.admin.file' => 'Dosya',
 			'documents.admin.pickFile' => 'Bir PDF ya da Word dosyası seç',
 			'documents.admin.fileHint' => 'Dosyalar\'dan ya da telefonundan · en fazla 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Değiştir',
 			'documents.admin.uploading' => 'Dosya gönderiliyor…',
 			'documents.admin.tooLarge' => 'Bu dosya çok büyük (en fazla 10 MB).',
@@ -8503,8 +8539,6 @@ extension on TranslationsTr {
 			'documents.admin.category' => 'Kategori',
 			'documents.admin.noCategory' => 'Yok',
 			'documents.admin.newCategory' => 'Yeni kategori',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Kategori adı',
 			'documents.admin.visibility' => 'Yayın',
 			'documents.admin.published' => 'Şimdi yayımla',
@@ -9005,6 +9039,8 @@ extension on TranslationsTr {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Tanrı\'ya verilen',
 			'finances.report.faithful' => 'Ondalıkta sadık',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Bağış',
 			'finances.report.savings' => 'Birikim',
 			'finances.report.debts' => 'Borçlar',
@@ -9017,8 +9053,6 @@ extension on TranslationsTr {
 			'finances.report.debtsDown' => 'azalıyor',
 			'finances.report.debtsSame' => 'bu ay ödeme yok',
 			'finances.report.noDebt' => 'borç yok',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Gelir',
 			'finances.report.tithe' => 'Ondalık',
 			'finances.report.saved' => 'Biriktirilen',
@@ -9519,6 +9553,8 @@ extension on TranslationsTr {
 			'reading.finished' => 'Bitenler',
 			'reading.setAside' => 'Kenara konanlar',
 			'reading.empty' => 'Henüz kitap yok',
+			_ => null,
+		} ?? switch (path) {
 			'reading.emptyText' => 'Okuduğun kitabı ekle: raporundaki sayfalar onu ilerletecek.',
 			'reading.page' => ({required Object total, required Object page}) => '${total} sayfanın ${page}. sayfası',
 			'reading.finishedOn' => ({required Object date}) => '${date} tarihinde bitti',
@@ -9531,8 +9567,6 @@ extension on TranslationsTr {
 			'reading.mine' => 'Devam eden kitaplarım',
 			'reading.choose' => 'Okunan kitabı seç',
 			'reading.change' => 'Değiştir',
-			_ => null,
-		} ?? switch (path) {
 			'reading.current' => 'Şimdiki kitap',
 			'reading.readUpTo' => ({required Object page}) => '${page}. sayfaya kadar okundu',
 			'reading.willReach' => ({required Object total, required Object page}) => '${total} sayfanın ${page}. sayfasına ulaşırsın',

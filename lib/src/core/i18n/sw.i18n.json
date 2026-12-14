@@ -1780,7 +1780,21 @@
       "mineTime": "Wewe: {n} · {time} ya maombi",
       "timerNote": "Muda unaongezwa kwenye « Maombi binafsi » katika ripoti yako.",
       "minusOne": "Ondoa tamko moja",
-      "set": "Hifadhi"
+      "set": "Hifadhi",
+      "link": {
+        "section": "Kwa kiungo",
+        "text": "Mtu yeyote mwenye kiungo hiki anaweza kujiunga na ombi hili.",
+        "share": "Shiriki kiungo",
+        "message": "Omba pamoja nami kwenye CMFI Connect: {title}",
+        "reset": "Weka kiungo upya",
+        "resetTitle": "Uweke kiungo upya?",
+        "resetText": "Kiungo ulichoshiriki kitaacha kufanya kazi. Wanaoomba wanabaki katika ombi.",
+        "resetDone": "Kiungo ulichoshiriki hakifanyi kazi tena.",
+        "from": "{name} anashiriki ombi hili la maombi",
+        "note": "Wanaoomba wataona jina lako, nawe utaona majina yao.",
+        "gone": "Kiungo hiki hakifanyi kazi tena.",
+        "closed": "Ombi hili limefungwa: hakuna mtu mwingine anayeweza kujiunga."
+      }
     },
     "free": {
       "title": "Maombi binafsi",

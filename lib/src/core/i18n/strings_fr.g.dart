@@ -8617,6 +8617,8 @@ class Translations$prayer$importunity$fr {
 
 	/// fr: 'Enregistrer'
 	String get set => 'Enregistrer';
+
+	late final Translations$prayer$importunity$link$fr link = Translations$prayer$importunity$link$fr.internal(_root);
 }
 
 // Path: prayer.free
@@ -11415,6 +11417,51 @@ class Translations$prayer$importunity$inviteSheet$fr {
 	);
 }
 
+// Path: prayer.importunity.link
+class Translations$prayer$importunity$link$fr {
+	Translations$prayer$importunity$link$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Par un lien'
+	String get section => 'Par un lien';
+
+	/// fr: 'Toute personne qui a ce lien peut rejoindre le sujet.'
+	String get text => 'Toute personne qui a ce lien peut rejoindre le sujet.';
+
+	/// fr: 'Partager le lien'
+	String get share => 'Partager le lien';
+
+	/// fr: 'Prie avec moi sur CMFI Connect : {title}'
+	String message({required Object title}) => 'Prie avec moi sur CMFI Connect : ${title}';
+
+	/// fr: 'Réinitialiser le lien'
+	String get reset => 'Réinitialiser le lien';
+
+	/// fr: 'Réinitialiser le lien ?'
+	String get resetTitle => 'Réinitialiser le lien ?';
+
+	/// fr: 'Le lien déjà partagé ne marchera plus. Ceux qui prient restent dans le sujet.'
+	String get resetText => 'Le lien déjà partagé ne marchera plus. Ceux qui prient restent dans le sujet.';
+
+	/// fr: 'Le lien déjà partagé ne marche plus.'
+	String get resetDone => 'Le lien déjà partagé ne marche plus.';
+
+	/// fr: '{name} partage ce sujet de prière'
+	String from({required Object name}) => '${name} partage ce sujet de prière';
+
+	/// fr: 'Ceux qui prient verront ton nom, et tu verras le leur.'
+	String get note => 'Ceux qui prient verront ton nom, et tu verras le leur.';
+
+	/// fr: 'Ce lien ne fonctionne plus.'
+	String get gone => 'Ce lien ne fonctionne plus.';
+
+	/// fr: 'Ce sujet est clos : il n'accueille plus personne.'
+	String get closed => 'Ce sujet est clos : il n\'accueille plus personne.';
+}
+
 // Path: bible.listen.families
 class Translations$bible$listen$families$fr {
 	Translations$bible$listen$families$fr.internal(this._root);
@@ -14097,6 +14144,18 @@ extension on Translations {
 			'prayer.importunity.timerNote' => 'Le temps s\'ajoute à « Prière seule » dans ton compte rendu.',
 			'prayer.importunity.minusOne' => 'Retirer une proclamation',
 			'prayer.importunity.set' => 'Enregistrer',
+			'prayer.importunity.link.section' => 'Par un lien',
+			'prayer.importunity.link.text' => 'Toute personne qui a ce lien peut rejoindre le sujet.',
+			'prayer.importunity.link.share' => 'Partager le lien',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Prie avec moi sur CMFI Connect : ${title}',
+			'prayer.importunity.link.reset' => 'Réinitialiser le lien',
+			'prayer.importunity.link.resetTitle' => 'Réinitialiser le lien ?',
+			'prayer.importunity.link.resetText' => 'Le lien déjà partagé ne marchera plus. Ceux qui prient restent dans le sujet.',
+			'prayer.importunity.link.resetDone' => 'Le lien déjà partagé ne marche plus.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} partage ce sujet de prière',
+			'prayer.importunity.link.note' => 'Ceux qui prient verront ton nom, et tu verras le leur.',
+			'prayer.importunity.link.gone' => 'Ce lien ne fonctionne plus.',
+			'prayer.importunity.link.closed' => 'Ce sujet est clos : il n\'accueille plus personne.',
 			'prayer.free.title' => 'Prière seule',
 			'prayer.free.text' => 'Sans retraite : ton temps compte dans « Prière seule ».',
 			'prayer.free.start' => 'Chronométrer',
@@ -14238,6 +14297,8 @@ extension on Translations {
 			'bible.previous' => 'Chapitre précédent',
 			'bible.next' => 'Chapitre suivant',
 			'bible.markRead' => 'J\'ai lu ce chapitre',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Lu aujourd\'hui',
 			'bible.markReadHint' => 'Ajoute 1 chapitre à « Lecture biblique » dans ton compte rendu.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Compte rendu : ${n} chapitre lu aujourd\'hui', other: 'Compte rendu : ${n} chapitres lus aujourd\'hui', ), 
@@ -14250,8 +14311,6 @@ extension on Translations {
 			'bible.downloadDone' => ({required Object version}) => '${version} est sur ton téléphone',
 			'bible.removeDownload' => 'Retirer du téléphone',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Retirer ${version} du téléphone ?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Les chapitres que tu as déjà lus restent disponibles sans réseau.',
 			'bible.offline' => 'Ce chapitre n\'est pas encore sur ton téléphone. Reconnecte-toi, ou télécharge cette Bible pour la lire sans réseau.',
 			'bible.notInVersion' => 'Ce passage n\'est pas dans cette version.',
@@ -14752,6 +14811,8 @@ extension on Translations {
 			'documents.admin.file' => 'Fichier',
 			'documents.admin.pickFile' => 'Choisir un PDF ou un Word',
 			'documents.admin.fileHint' => 'Depuis Fichiers ou ton téléphone · 10 Mo au plus',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Remplacer',
 			'documents.admin.uploading' => 'Envoi du fichier…',
 			'documents.admin.tooLarge' => 'Ce fichier est trop lourd (10 Mo au plus).',
@@ -14764,8 +14825,6 @@ extension on Translations {
 			'documents.admin.category' => 'Catégorie',
 			'documents.admin.noCategory' => 'Aucune',
 			'documents.admin.newCategory' => 'Nouvelle catégorie',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Nom de la catégorie',
 			'documents.admin.visibility' => 'Publication',
 			'documents.admin.published' => 'Publier maintenant',
@@ -15266,6 +15325,8 @@ extension on Translations {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label} : ${value}',
 			'finances.report.given' => 'Donné à Dieu',
 			'finances.report.faithful' => 'Fidèle dans la dîme',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Offrande',
 			'finances.report.savings' => 'Épargne',
 			'finances.report.debts' => 'Dettes',
@@ -15278,8 +15339,6 @@ extension on Translations {
 			'finances.report.debtsDown' => 'en baisse',
 			'finances.report.debtsSame' => 'pas de remboursement ce mois',
 			'finances.report.noDebt' => 'aucune dette',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Revenus',
 			'finances.report.tithe' => 'Dîme',
 			'finances.report.saved' => 'Épargné',
@@ -15780,6 +15839,8 @@ extension on Translations {
 			'reading.setAside' => 'Mis de côté',
 			'reading.empty' => 'Aucun livre pour l\'instant',
 			'reading.emptyText' => 'Ajoute le livre que tu lis : les pages de ton compte rendu le feront avancer.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Page ${page} sur ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Fini le ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'livre en ${month}', other: 'livres en ${month}', ), 
@@ -15792,8 +15853,6 @@ extension on Translations {
 			'reading.choose' => 'Choisir le livre lu',
 			'reading.change' => 'Changer',
 			'reading.current' => 'Livre en cours',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Déjà lu jusqu\'à la page ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Tu passes à la page ${page} sur ${total}',
 			'reading.searchHint' => 'Titre ou auteur',

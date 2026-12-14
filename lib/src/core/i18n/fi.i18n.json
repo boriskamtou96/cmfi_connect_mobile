@@ -1780,7 +1780,21 @@
       "mineTime": "Sinä: {n} · {time} rukousta",
       "timerNote": "Aika lisätään raporttisi kohtaan \"Henkilökohtainen rukous\".",
       "minusOne": "Vähennä yksi julistus",
-      "set": "Tallenna"
+      "set": "Tallenna",
+      "link": {
+        "section": "Linkillä",
+        "text": "Kuka tahansa, jolla on tämä linkki, voi liittyä aiheeseen.",
+        "share": "Jaa linkki",
+        "message": "Rukoile kanssani CMFI Connectissa: {title}",
+        "reset": "Nollaa linkki",
+        "resetTitle": "Nollataanko linkki?",
+        "resetText": "Jo jaettu linkki lakkaa toimimasta. Rukoilijat pysyvät mukana.",
+        "resetDone": "Jo jaettu linkki ei enää toimi.",
+        "from": "{name} jakaa tämän rukousaiheen",
+        "note": "Rukoilijat näkevät nimesi ja sinä heidän nimensä.",
+        "gone": "Tämä linkki ei enää toimi.",
+        "closed": "Tämä aihe on suljettu: enempää ei voi liittyä."
+      }
     },
     "free": {
       "title": "Henkilökohtainen rukous",

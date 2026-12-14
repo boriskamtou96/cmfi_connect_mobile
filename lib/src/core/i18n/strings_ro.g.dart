@@ -4208,6 +4208,7 @@ class _Translations$prayer$importunity$ro extends Translations$prayer$importunit
 	@override String get timerNote => 'Timpul este adăugat la „Rugăciune personală” în raportul tău.';
 	@override String get minusOne => 'Scoate o proclamare';
 	@override String get set => 'Salvează';
+	@override late final _Translations$prayer$importunity$link$ro link = _Translations$prayer$importunity$link$ro._(_root);
 }
 
 // Path: prayer.free
@@ -5775,6 +5776,27 @@ class _Translations$prayer$importunity$inviteSheet$ro extends Translations$praye
 		few: '${n} invitații trimise',
 		other: '${n} de invitații trimise',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$ro extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Printr-un link';
+	@override String get text => 'Oricine are acest link se poate alătura subiectului.';
+	@override String get share => 'Distribuie linkul';
+	@override String message({required Object title}) => 'Roagă-te cu mine în CMFI Connect: ${title}';
+	@override String get reset => 'Resetează linkul';
+	@override String get resetTitle => 'Resetezi linkul?';
+	@override String get resetText => 'Linkul deja distribuit nu va mai funcționa. Cei care se roagă rămân în subiect.';
+	@override String get resetDone => 'Linkul deja distribuit nu mai funcționează.';
+	@override String from({required Object name}) => '${name} distribuie acest subiect de rugăciune';
+	@override String get note => 'Cei care se roagă îți vor vedea numele, iar tu pe al lor.';
+	@override String get gone => 'Acest link nu mai funcționează.';
+	@override String get closed => 'Subiectul este închis: nu mai poate intra nimeni.';
 }
 
 // Path: bible.listen.families
@@ -8006,6 +8028,18 @@ extension on TranslationsRo {
 			'prayer.importunity.timerNote' => 'Timpul este adăugat la „Rugăciune personală” în raportul tău.',
 			'prayer.importunity.minusOne' => 'Scoate o proclamare',
 			'prayer.importunity.set' => 'Salvează',
+			'prayer.importunity.link.section' => 'Printr-un link',
+			'prayer.importunity.link.text' => 'Oricine are acest link se poate alătura subiectului.',
+			'prayer.importunity.link.share' => 'Distribuie linkul',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Roagă-te cu mine în CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Resetează linkul',
+			'prayer.importunity.link.resetTitle' => 'Resetezi linkul?',
+			'prayer.importunity.link.resetText' => 'Linkul deja distribuit nu va mai funcționa. Cei care se roagă rămân în subiect.',
+			'prayer.importunity.link.resetDone' => 'Linkul deja distribuit nu mai funcționează.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} distribuie acest subiect de rugăciune',
+			'prayer.importunity.link.note' => 'Cei care se roagă îți vor vedea numele, iar tu pe al lor.',
+			'prayer.importunity.link.gone' => 'Acest link nu mai funcționează.',
+			'prayer.importunity.link.closed' => 'Subiectul este închis: nu mai poate intra nimeni.',
 			'prayer.free.title' => 'Rugăciune personală',
 			'prayer.free.text' => 'Fără retragere: timpul tău contează în „Rugăciune personală”.',
 			'prayer.free.start' => 'Cronometrează',
@@ -8147,6 +8181,8 @@ extension on TranslationsRo {
 			'bible.previous' => 'Capitolul anterior',
 			'bible.next' => 'Capitolul următor',
 			'bible.markRead' => 'Am citit acest capitol',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Citit azi',
 			'bible.markReadHint' => 'Adaugă 1 capitol la „Citirea Bibliei” în raportul tău.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Raport: ${n} capitol citit azi', few: 'Raport: ${n} capitole citite azi', other: 'Raport: ${n} de capitole citite azi', ), 
@@ -8159,8 +8195,6 @@ extension on TranslationsRo {
 			'bible.downloadDone' => ({required Object version}) => '${version} este pe telefonul tău',
 			'bible.removeDownload' => 'Elimină de pe telefon',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Elimini ${version} de pe telefon?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Capitolele pe care le-ai citit deja rămân disponibile offline.',
 			'bible.offline' => 'Acest capitol nu este încă pe telefonul tău. Reconectează-te la internet sau descarcă această Biblie ca s-o citești fără rețea.',
 			'bible.notInVersion' => 'Acest pasaj nu se află în această versiune.',
@@ -8661,6 +8695,8 @@ extension on TranslationsRo {
 			'documents.admin.file' => 'Fișier',
 			'documents.admin.pickFile' => 'Alege un PDF sau un fișier Word',
 			'documents.admin.fileHint' => 'Din Fișiere sau de pe telefon · cel mult 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Înlocuiește',
 			'documents.admin.uploading' => 'Se trimite fișierul…',
 			'documents.admin.tooLarge' => 'Acest fișier este prea mare (maximum 10 MB).',
@@ -8673,8 +8709,6 @@ extension on TranslationsRo {
 			'documents.admin.category' => 'Categorie',
 			'documents.admin.noCategory' => 'Niciuna',
 			'documents.admin.newCategory' => 'Categorie nouă',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Numele categoriei',
 			'documents.admin.visibility' => 'Publicare',
 			'documents.admin.published' => 'Publică acum',
@@ -9175,6 +9209,8 @@ extension on TranslationsRo {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Dat lui Dumnezeu',
 			'finances.report.faithful' => 'Credincios în zeciuială',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Dar',
 			'finances.report.savings' => 'Economii',
 			'finances.report.debts' => 'Datorii',
@@ -9187,8 +9223,6 @@ extension on TranslationsRo {
 			'finances.report.debtsDown' => 'în scădere',
 			'finances.report.debtsSame' => 'nicio rambursare luna aceasta',
 			'finances.report.noDebt' => 'fără datorii',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Venituri',
 			'finances.report.tithe' => 'Zeciuială',
 			'finances.report.saved' => 'Economisit',
@@ -9689,6 +9723,8 @@ extension on TranslationsRo {
 			'reading.reading' => 'În curs',
 			'reading.finished' => 'Terminate',
 			'reading.setAside' => 'Lăsate deoparte',
+			_ => null,
+		} ?? switch (path) {
 			'reading.empty' => 'Încă nicio carte',
 			'reading.emptyText' => 'Adaugă cartea pe care o citești: paginile din raportul tău o vor face să avanseze.',
 			'reading.page' => ({required Object page, required Object total}) => 'Pagina ${page} din ${total}',
@@ -9701,8 +9737,6 @@ extension on TranslationsRo {
 			'reading.pick' => 'Ce carte citești?',
 			'reading.mine' => 'Cărțile mele în curs',
 			'reading.choose' => 'Alege cartea citită',
-			_ => null,
-		} ?? switch (path) {
 			'reading.change' => 'Schimbă',
 			'reading.current' => 'Cartea curentă',
 			'reading.readUpTo' => ({required Object page}) => 'Citită deja până la pagina ${page}',

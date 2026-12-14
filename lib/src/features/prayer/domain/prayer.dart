@@ -136,6 +136,10 @@ abstract class Importunity with _$Importunity {
     @Default(0) int participants,
     @Default(0) int invited,
 
+    /// The user may share the link to join it. False with a server that
+    /// doesn't know the links yet: the app then offers none.
+    @Default(false) bool shareable,
+
     /// Who prays (names only), in the detail.
     @Default(<MemberCard>[]) List<MemberCard> members,
   }) = _Importunity;

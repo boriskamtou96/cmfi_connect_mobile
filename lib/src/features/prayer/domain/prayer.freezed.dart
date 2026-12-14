@@ -1173,7 +1173,9 @@ mixin _$Importunity {
 
  int get id; String get title; String get description;/// null: the proclamations are only counted.
  int? get goal; int get total; DateTime? get reachedAt;@JsonKey(unknownEnumValue: ImportunityStatus.open) ImportunityStatus get status; MemberCard get owner; bool get isOwner;@JsonKey(unknownEnumValue: ImportunityMemberStatus.joined) ImportunityMemberStatus get myStatus; int get myCount; MemberCard? get invitedBy;/// How many joined, and how many invitations wait for an answer.
- int get participants; int get invited;/// Who prays (names only), in the detail.
+ int get participants; int get invited;/// The user may share the link to join it. False with a server that
+/// doesn't know the links yet: the app then offers none.
+ bool get shareable;/// Who prays (names only), in the detail.
  List<MemberCard> get members;
 /// Create a copy of Importunity
 /// with the given fields replaced by the non-null parameter values.
@@ -1187,16 +1189,16 @@ $ImportunityCopyWith<Importunity> get copyWith => _$ImportunityCopyWithImpl<Impo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Importunity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.total, total) || other.total == total)&&(identical(other.reachedAt, reachedAt) || other.reachedAt == reachedAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.owner, owner) || other.owner == owner)&&(identical(other.isOwner, isOwner) || other.isOwner == isOwner)&&(identical(other.myStatus, myStatus) || other.myStatus == myStatus)&&(identical(other.myCount, myCount) || other.myCount == myCount)&&(identical(other.invitedBy, invitedBy) || other.invitedBy == invitedBy)&&(identical(other.participants, participants) || other.participants == participants)&&(identical(other.invited, invited) || other.invited == invited)&&const DeepCollectionEquality().equals(other.members, members));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Importunity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.total, total) || other.total == total)&&(identical(other.reachedAt, reachedAt) || other.reachedAt == reachedAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.owner, owner) || other.owner == owner)&&(identical(other.isOwner, isOwner) || other.isOwner == isOwner)&&(identical(other.myStatus, myStatus) || other.myStatus == myStatus)&&(identical(other.myCount, myCount) || other.myCount == myCount)&&(identical(other.invitedBy, invitedBy) || other.invitedBy == invitedBy)&&(identical(other.participants, participants) || other.participants == participants)&&(identical(other.invited, invited) || other.invited == invited)&&(identical(other.shareable, shareable) || other.shareable == shareable)&&const DeepCollectionEquality().equals(other.members, members));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,goal,total,reachedAt,status,owner,isOwner,myStatus,myCount,invitedBy,participants,invited,const DeepCollectionEquality().hash(members));
+int get hashCode => Object.hash(runtimeType,id,title,description,goal,total,reachedAt,status,owner,isOwner,myStatus,myCount,invitedBy,participants,invited,shareable,const DeepCollectionEquality().hash(members));
 
 @override
 String toString() {
-  return 'Importunity(id: $id, title: $title, description: $description, goal: $goal, total: $total, reachedAt: $reachedAt, status: $status, owner: $owner, isOwner: $isOwner, myStatus: $myStatus, myCount: $myCount, invitedBy: $invitedBy, participants: $participants, invited: $invited, members: $members)';
+  return 'Importunity(id: $id, title: $title, description: $description, goal: $goal, total: $total, reachedAt: $reachedAt, status: $status, owner: $owner, isOwner: $isOwner, myStatus: $myStatus, myCount: $myCount, invitedBy: $invitedBy, participants: $participants, invited: $invited, shareable: $shareable, members: $members)';
 }
 
 
@@ -1207,7 +1209,7 @@ abstract mixin class $ImportunityCopyWith<$Res>  {
   factory $ImportunityCopyWith(Importunity value, $Res Function(Importunity) _then) = _$ImportunityCopyWithImpl;
 @useResult
 $Res call({
- int id, String title, String description, int? goal, int total, DateTime? reachedAt,@JsonKey(unknownEnumValue: ImportunityStatus.open) ImportunityStatus status, MemberCard owner, bool isOwner,@JsonKey(unknownEnumValue: ImportunityMemberStatus.joined) ImportunityMemberStatus myStatus, int myCount, MemberCard? invitedBy, int participants, int invited, List<MemberCard> members
+ int id, String title, String description, int? goal, int total, DateTime? reachedAt,@JsonKey(unknownEnumValue: ImportunityStatus.open) ImportunityStatus status, MemberCard owner, bool isOwner,@JsonKey(unknownEnumValue: ImportunityMemberStatus.joined) ImportunityMemberStatus myStatus, int myCount, MemberCard? invitedBy, int participants, int invited, bool shareable, List<MemberCard> members
 });
 
 
@@ -1224,7 +1226,7 @@ class _$ImportunityCopyWithImpl<$Res>
 
 /// Create a copy of Importunity
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? goal = freezed,Object? total = null,Object? reachedAt = freezed,Object? status = null,Object? owner = null,Object? isOwner = null,Object? myStatus = null,Object? myCount = null,Object? invitedBy = freezed,Object? participants = null,Object? invited = null,Object? members = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? goal = freezed,Object? total = null,Object? reachedAt = freezed,Object? status = null,Object? owner = null,Object? isOwner = null,Object? myStatus = null,Object? myCount = null,Object? invitedBy = freezed,Object? participants = null,Object? invited = null,Object? shareable = null,Object? members = null,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -1240,7 +1242,8 @@ as ImportunityMemberStatus,myCount: null == myCount ? _self.myCount : myCount //
 as int,invitedBy: freezed == invitedBy ? _self.invitedBy : invitedBy // ignore: cast_nullable_to_non_nullable
 as MemberCard?,participants: null == participants ? _self.participants : participants // ignore: cast_nullable_to_non_nullable
 as int,invited: null == invited ? _self.invited : invited // ignore: cast_nullable_to_non_nullable
-as int,members: null == members ? _self.members : members // ignore: cast_nullable_to_non_nullable
+as int,shareable: null == shareable ? _self.shareable : shareable // ignore: cast_nullable_to_non_nullable
+as bool,members: null == members ? _self.members : members // ignore: cast_nullable_to_non_nullable
 as List<MemberCard>,
   ));
 }
@@ -1347,10 +1350,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String description,  int? goal,  int total,  DateTime? reachedAt, @JsonKey(unknownEnumValue: ImportunityStatus.open)  ImportunityStatus status,  MemberCard owner,  bool isOwner, @JsonKey(unknownEnumValue: ImportunityMemberStatus.joined)  ImportunityMemberStatus myStatus,  int myCount,  MemberCard? invitedBy,  int participants,  int invited,  List<MemberCard> members)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String title,  String description,  int? goal,  int total,  DateTime? reachedAt, @JsonKey(unknownEnumValue: ImportunityStatus.open)  ImportunityStatus status,  MemberCard owner,  bool isOwner, @JsonKey(unknownEnumValue: ImportunityMemberStatus.joined)  ImportunityMemberStatus myStatus,  int myCount,  MemberCard? invitedBy,  int participants,  int invited,  bool shareable,  List<MemberCard> members)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Importunity() when $default != null:
-return $default(_that.id,_that.title,_that.description,_that.goal,_that.total,_that.reachedAt,_that.status,_that.owner,_that.isOwner,_that.myStatus,_that.myCount,_that.invitedBy,_that.participants,_that.invited,_that.members);case _:
+return $default(_that.id,_that.title,_that.description,_that.goal,_that.total,_that.reachedAt,_that.status,_that.owner,_that.isOwner,_that.myStatus,_that.myCount,_that.invitedBy,_that.participants,_that.invited,_that.shareable,_that.members);case _:
   return orElse();
 
 }
@@ -1368,10 +1371,10 @@ return $default(_that.id,_that.title,_that.description,_that.goal,_that.total,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String description,  int? goal,  int total,  DateTime? reachedAt, @JsonKey(unknownEnumValue: ImportunityStatus.open)  ImportunityStatus status,  MemberCard owner,  bool isOwner, @JsonKey(unknownEnumValue: ImportunityMemberStatus.joined)  ImportunityMemberStatus myStatus,  int myCount,  MemberCard? invitedBy,  int participants,  int invited,  List<MemberCard> members)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String title,  String description,  int? goal,  int total,  DateTime? reachedAt, @JsonKey(unknownEnumValue: ImportunityStatus.open)  ImportunityStatus status,  MemberCard owner,  bool isOwner, @JsonKey(unknownEnumValue: ImportunityMemberStatus.joined)  ImportunityMemberStatus myStatus,  int myCount,  MemberCard? invitedBy,  int participants,  int invited,  bool shareable,  List<MemberCard> members)  $default,) {final _that = this;
 switch (_that) {
 case _Importunity():
-return $default(_that.id,_that.title,_that.description,_that.goal,_that.total,_that.reachedAt,_that.status,_that.owner,_that.isOwner,_that.myStatus,_that.myCount,_that.invitedBy,_that.participants,_that.invited,_that.members);case _:
+return $default(_that.id,_that.title,_that.description,_that.goal,_that.total,_that.reachedAt,_that.status,_that.owner,_that.isOwner,_that.myStatus,_that.myCount,_that.invitedBy,_that.participants,_that.invited,_that.shareable,_that.members);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1388,10 +1391,10 @@ return $default(_that.id,_that.title,_that.description,_that.goal,_that.total,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String description,  int? goal,  int total,  DateTime? reachedAt, @JsonKey(unknownEnumValue: ImportunityStatus.open)  ImportunityStatus status,  MemberCard owner,  bool isOwner, @JsonKey(unknownEnumValue: ImportunityMemberStatus.joined)  ImportunityMemberStatus myStatus,  int myCount,  MemberCard? invitedBy,  int participants,  int invited,  List<MemberCard> members)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String title,  String description,  int? goal,  int total,  DateTime? reachedAt, @JsonKey(unknownEnumValue: ImportunityStatus.open)  ImportunityStatus status,  MemberCard owner,  bool isOwner, @JsonKey(unknownEnumValue: ImportunityMemberStatus.joined)  ImportunityMemberStatus myStatus,  int myCount,  MemberCard? invitedBy,  int participants,  int invited,  bool shareable,  List<MemberCard> members)?  $default,) {final _that = this;
 switch (_that) {
 case _Importunity() when $default != null:
-return $default(_that.id,_that.title,_that.description,_that.goal,_that.total,_that.reachedAt,_that.status,_that.owner,_that.isOwner,_that.myStatus,_that.myCount,_that.invitedBy,_that.participants,_that.invited,_that.members);case _:
+return $default(_that.id,_that.title,_that.description,_that.goal,_that.total,_that.reachedAt,_that.status,_that.owner,_that.isOwner,_that.myStatus,_that.myCount,_that.invitedBy,_that.participants,_that.invited,_that.shareable,_that.members);case _:
   return null;
 
 }
@@ -1403,7 +1406,7 @@ return $default(_that.id,_that.title,_that.description,_that.goal,_that.total,_t
 @JsonSerializable()
 
 class _Importunity extends Importunity {
-  const _Importunity({required this.id, required this.title, this.description = '', this.goal, this.total = 0, this.reachedAt, @JsonKey(unknownEnumValue: ImportunityStatus.open) this.status = ImportunityStatus.open, required this.owner, this.isOwner = false, @JsonKey(unknownEnumValue: ImportunityMemberStatus.joined) this.myStatus = ImportunityMemberStatus.joined, this.myCount = 0, this.invitedBy, this.participants = 0, this.invited = 0, final  List<MemberCard> members = const <MemberCard>[]}): _members = members,super._();
+  const _Importunity({required this.id, required this.title, this.description = '', this.goal, this.total = 0, this.reachedAt, @JsonKey(unknownEnumValue: ImportunityStatus.open) this.status = ImportunityStatus.open, required this.owner, this.isOwner = false, @JsonKey(unknownEnumValue: ImportunityMemberStatus.joined) this.myStatus = ImportunityMemberStatus.joined, this.myCount = 0, this.invitedBy, this.participants = 0, this.invited = 0, this.shareable = false, final  List<MemberCard> members = const <MemberCard>[]}): _members = members,super._();
   factory _Importunity.fromJson(Map<String, dynamic> json) => _$ImportunityFromJson(json);
 
 @override final  int id;
@@ -1422,6 +1425,9 @@ class _Importunity extends Importunity {
 /// How many joined, and how many invitations wait for an answer.
 @override@JsonKey() final  int participants;
 @override@JsonKey() final  int invited;
+/// The user may share the link to join it. False with a server that
+/// doesn't know the links yet: the app then offers none.
+@override@JsonKey() final  bool shareable;
 /// Who prays (names only), in the detail.
  final  List<MemberCard> _members;
 /// Who prays (names only), in the detail.
@@ -1445,16 +1451,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Importunity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.total, total) || other.total == total)&&(identical(other.reachedAt, reachedAt) || other.reachedAt == reachedAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.owner, owner) || other.owner == owner)&&(identical(other.isOwner, isOwner) || other.isOwner == isOwner)&&(identical(other.myStatus, myStatus) || other.myStatus == myStatus)&&(identical(other.myCount, myCount) || other.myCount == myCount)&&(identical(other.invitedBy, invitedBy) || other.invitedBy == invitedBy)&&(identical(other.participants, participants) || other.participants == participants)&&(identical(other.invited, invited) || other.invited == invited)&&const DeepCollectionEquality().equals(other._members, _members));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Importunity&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.goal, goal) || other.goal == goal)&&(identical(other.total, total) || other.total == total)&&(identical(other.reachedAt, reachedAt) || other.reachedAt == reachedAt)&&(identical(other.status, status) || other.status == status)&&(identical(other.owner, owner) || other.owner == owner)&&(identical(other.isOwner, isOwner) || other.isOwner == isOwner)&&(identical(other.myStatus, myStatus) || other.myStatus == myStatus)&&(identical(other.myCount, myCount) || other.myCount == myCount)&&(identical(other.invitedBy, invitedBy) || other.invitedBy == invitedBy)&&(identical(other.participants, participants) || other.participants == participants)&&(identical(other.invited, invited) || other.invited == invited)&&(identical(other.shareable, shareable) || other.shareable == shareable)&&const DeepCollectionEquality().equals(other._members, _members));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,goal,total,reachedAt,status,owner,isOwner,myStatus,myCount,invitedBy,participants,invited,const DeepCollectionEquality().hash(_members));
+int get hashCode => Object.hash(runtimeType,id,title,description,goal,total,reachedAt,status,owner,isOwner,myStatus,myCount,invitedBy,participants,invited,shareable,const DeepCollectionEquality().hash(_members));
 
 @override
 String toString() {
-  return 'Importunity(id: $id, title: $title, description: $description, goal: $goal, total: $total, reachedAt: $reachedAt, status: $status, owner: $owner, isOwner: $isOwner, myStatus: $myStatus, myCount: $myCount, invitedBy: $invitedBy, participants: $participants, invited: $invited, members: $members)';
+  return 'Importunity(id: $id, title: $title, description: $description, goal: $goal, total: $total, reachedAt: $reachedAt, status: $status, owner: $owner, isOwner: $isOwner, myStatus: $myStatus, myCount: $myCount, invitedBy: $invitedBy, participants: $participants, invited: $invited, shareable: $shareable, members: $members)';
 }
 
 
@@ -1465,7 +1471,7 @@ abstract mixin class _$ImportunityCopyWith<$Res> implements $ImportunityCopyWith
   factory _$ImportunityCopyWith(_Importunity value, $Res Function(_Importunity) _then) = __$ImportunityCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String title, String description, int? goal, int total, DateTime? reachedAt,@JsonKey(unknownEnumValue: ImportunityStatus.open) ImportunityStatus status, MemberCard owner, bool isOwner,@JsonKey(unknownEnumValue: ImportunityMemberStatus.joined) ImportunityMemberStatus myStatus, int myCount, MemberCard? invitedBy, int participants, int invited, List<MemberCard> members
+ int id, String title, String description, int? goal, int total, DateTime? reachedAt,@JsonKey(unknownEnumValue: ImportunityStatus.open) ImportunityStatus status, MemberCard owner, bool isOwner,@JsonKey(unknownEnumValue: ImportunityMemberStatus.joined) ImportunityMemberStatus myStatus, int myCount, MemberCard? invitedBy, int participants, int invited, bool shareable, List<MemberCard> members
 });
 
 
@@ -1482,7 +1488,7 @@ class __$ImportunityCopyWithImpl<$Res>
 
 /// Create a copy of Importunity
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? description = null,Object? goal = freezed,Object? total = null,Object? reachedAt = freezed,Object? status = null,Object? owner = null,Object? isOwner = null,Object? myStatus = null,Object? myCount = null,Object? invitedBy = freezed,Object? participants = null,Object? invited = null,Object? members = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? description = null,Object? goal = freezed,Object? total = null,Object? reachedAt = freezed,Object? status = null,Object? owner = null,Object? isOwner = null,Object? myStatus = null,Object? myCount = null,Object? invitedBy = freezed,Object? participants = null,Object? invited = null,Object? shareable = null,Object? members = null,}) {
   return _then(_Importunity(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -1498,7 +1504,8 @@ as ImportunityMemberStatus,myCount: null == myCount ? _self.myCount : myCount //
 as int,invitedBy: freezed == invitedBy ? _self.invitedBy : invitedBy // ignore: cast_nullable_to_non_nullable
 as MemberCard?,participants: null == participants ? _self.participants : participants // ignore: cast_nullable_to_non_nullable
 as int,invited: null == invited ? _self.invited : invited // ignore: cast_nullable_to_non_nullable
-as int,members: null == members ? _self._members : members // ignore: cast_nullable_to_non_nullable
+as int,shareable: null == shareable ? _self.shareable : shareable // ignore: cast_nullable_to_non_nullable
+as bool,members: null == members ? _self._members : members // ignore: cast_nullable_to_non_nullable
 as List<MemberCard>,
   ));
 }

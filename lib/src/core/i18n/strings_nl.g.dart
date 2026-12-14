@@ -4069,6 +4069,7 @@ class _Translations$prayer$importunity$nl extends Translations$prayer$importunit
 	@override String get timerNote => 'De tijd wordt toegevoegd aan "Persoonlijk gebed" in je rapport.';
 	@override String get minusOne => 'Eén verkondiging eraf halen';
 	@override String get set => 'Opslaan';
+	@override late final _Translations$prayer$importunity$link$nl link = _Translations$prayer$importunity$link$nl._(_root);
 }
 
 // Path: prayer.free
@@ -5607,6 +5608,27 @@ class _Translations$prayer$importunity$inviteSheet$nl extends Translations$praye
 		one: '${n} uitnodiging verstuurd',
 		other: '${n} uitnodigingen verstuurd',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$nl extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Met een link';
+	@override String get text => 'Iedereen met deze link kan aan het onderwerp deelnemen.';
+	@override String get share => 'Link delen';
+	@override String message({required Object title}) => 'Bid met mij mee op CMFI Connect: ${title}';
+	@override String get reset => 'Link opnieuw instellen';
+	@override String get resetTitle => 'Link opnieuw instellen?';
+	@override String get resetText => 'De al gedeelde link werkt dan niet meer. Wie bidt, blijft meedoen.';
+	@override String get resetDone => 'De al gedeelde link werkt niet meer.';
+	@override String from({required Object name}) => '${name} deelt dit gebedspunt';
+	@override String get note => 'Wie meebidt ziet jouw naam, en jij die van hen.';
+	@override String get gone => 'Deze link werkt niet meer.';
+	@override String get closed => 'Dit onderwerp is gesloten: niemand kan meer meedoen.';
 }
 
 // Path: bible.listen.families
@@ -7837,6 +7859,18 @@ extension on TranslationsNl {
 			'prayer.importunity.timerNote' => 'De tijd wordt toegevoegd aan "Persoonlijk gebed" in je rapport.',
 			'prayer.importunity.minusOne' => 'Eén verkondiging eraf halen',
 			'prayer.importunity.set' => 'Opslaan',
+			'prayer.importunity.link.section' => 'Met een link',
+			'prayer.importunity.link.text' => 'Iedereen met deze link kan aan het onderwerp deelnemen.',
+			'prayer.importunity.link.share' => 'Link delen',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Bid met mij mee op CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Link opnieuw instellen',
+			'prayer.importunity.link.resetTitle' => 'Link opnieuw instellen?',
+			'prayer.importunity.link.resetText' => 'De al gedeelde link werkt dan niet meer. Wie bidt, blijft meedoen.',
+			'prayer.importunity.link.resetDone' => 'De al gedeelde link werkt niet meer.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} deelt dit gebedspunt',
+			'prayer.importunity.link.note' => 'Wie meebidt ziet jouw naam, en jij die van hen.',
+			'prayer.importunity.link.gone' => 'Deze link werkt niet meer.',
+			'prayer.importunity.link.closed' => 'Dit onderwerp is gesloten: niemand kan meer meedoen.',
 			'prayer.free.title' => 'Persoonlijk gebed',
 			'prayer.free.text' => 'Geen retraite: je tijd telt mee bij “Persoonlijk gebed”.',
 			'prayer.free.start' => 'Timen',
@@ -7978,6 +8012,8 @@ extension on TranslationsNl {
 			'bible.previous' => 'Vorig hoofdstuk',
 			'bible.next' => 'Volgend hoofdstuk',
 			'bible.markRead' => 'Ik heb dit hoofdstuk gelezen',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Vandaag gelezen',
 			'bible.markReadHint' => 'Voegt 1 hoofdstuk toe aan "Bijbellezen" in je rapport.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Rapport: ${n} hoofdstuk vandaag gelezen', other: 'Rapport: ${n} hoofdstukken vandaag gelezen', ), 
@@ -7990,8 +8026,6 @@ extension on TranslationsNl {
 			'bible.downloadDone' => ({required Object version}) => '${version} staat op je telefoon',
 			'bible.removeDownload' => 'Van telefoon verwijderen',
 			'bible.removeDownloadTitle' => ({required Object version}) => '${version} van je telefoon verwijderen?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'De hoofdstukken die je al hebt gelezen, blijven offline beschikbaar.',
 			'bible.offline' => 'Dit hoofdstuk staat nog niet op je telefoon. Ga weer online, of download deze Bijbel om hem zonder netwerk te lezen.',
 			'bible.notInVersion' => 'Deze passage staat niet in deze vertaling.',
@@ -8492,6 +8526,8 @@ extension on TranslationsNl {
 			'documents.admin.file' => 'Bestand',
 			'documents.admin.pickFile' => 'Kies een pdf- of Word-bestand',
 			'documents.admin.fileHint' => 'Uit Bestanden of je telefoon · maximaal 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Vervangen',
 			'documents.admin.uploading' => 'Bestand wordt verzonden…',
 			'documents.admin.tooLarge' => 'Dit bestand is te groot (maximaal 10 MB).',
@@ -8504,8 +8540,6 @@ extension on TranslationsNl {
 			'documents.admin.category' => 'Categorie',
 			'documents.admin.noCategory' => 'Geen',
 			'documents.admin.newCategory' => 'Nieuwe categorie',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Naam van de categorie',
 			'documents.admin.visibility' => 'Publicatie',
 			'documents.admin.published' => 'Nu publiceren',
@@ -9006,6 +9040,8 @@ extension on TranslationsNl {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Aan God gegeven',
 			'finances.report.faithful' => 'Trouw in de tiende',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Gave',
 			'finances.report.savings' => 'Sparen',
 			'finances.report.debts' => 'Schulden',
@@ -9018,8 +9054,6 @@ extension on TranslationsNl {
 			'finances.report.debtsDown' => 'nemen af',
 			'finances.report.debtsSame' => 'geen aflossing deze maand',
 			'finances.report.noDebt' => 'geen schuld',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Inkomen',
 			'finances.report.tithe' => 'Tiende',
 			'finances.report.saved' => 'Gespaard',
@@ -9520,6 +9554,8 @@ extension on TranslationsNl {
 			'reading.reading' => 'Bezig',
 			'reading.finished' => 'Uitgelezen',
 			'reading.setAside' => 'Opzij gelegd',
+			_ => null,
+		} ?? switch (path) {
 			'reading.empty' => 'Nog geen boek',
 			'reading.emptyText' => 'Voeg het boek toe dat je leest: de pagina\'s van je rapport schuiven het vooruit.',
 			'reading.page' => ({required Object page, required Object total}) => 'Pagina ${page} van ${total}',
@@ -9532,8 +9568,6 @@ extension on TranslationsNl {
 			'reading.pick' => 'Welk boek lees je?',
 			'reading.mine' => 'Mijn boeken in uitvoering',
 			'reading.choose' => 'Kies het gelezen boek',
-			_ => null,
-		} ?? switch (path) {
 			'reading.change' => 'Wijzigen',
 			'reading.current' => 'Huidig boek',
 			'reading.readUpTo' => ({required Object page}) => 'Al gelezen tot pagina ${page}',

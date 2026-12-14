@@ -1609,6 +1609,58 @@ class ImportReportRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [ImportunityJoinScreen]
+class ImportunityJoinRoute extends PageRouteInfo<ImportunityJoinRouteArgs> {
+  ImportunityJoinRoute({
+    required String code,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         ImportunityJoinRoute.name,
+         args: ImportunityJoinRouteArgs(code: code, key: key),
+         rawPathParams: {'code': code},
+         initialChildren: children,
+       );
+
+  static const String name = 'ImportunityJoinRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<ImportunityJoinRouteArgs>(
+        orElse: () =>
+            ImportunityJoinRouteArgs(code: pathParams.getString('code')),
+      );
+      return ImportunityJoinScreen(code: args.code, key: args.key);
+    },
+  );
+}
+
+class ImportunityJoinRouteArgs {
+  const ImportunityJoinRouteArgs({required this.code, this.key});
+
+  final String code;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'ImportunityJoinRouteArgs{code: $code, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ImportunityJoinRouteArgs) return false;
+    return code == other.code && key == other.key;
+  }
+
+  @override
+  int get hashCode => code.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [ImportunityScreen]
 class ImportunityRoute extends PageRouteInfo<ImportunityRouteArgs> {
   ImportunityRoute({

@@ -1780,7 +1780,21 @@
       "mineTime": "Du: {n} · {time} bön",
       "timerNote": "Tiden läggs till i ”Personlig bön” i din rapport.",
       "minusOne": "Ta bort en förkunnelse",
-      "set": "Spara"
+      "set": "Spara",
+      "link": {
+        "section": "Med en länk",
+        "text": "Alla som har länken kan gå med i böneämnet.",
+        "share": "Dela länken",
+        "message": "Be med mig i CMFI Connect: {title}",
+        "reset": "Återställ länken",
+        "resetTitle": "Återställa länken?",
+        "resetText": "Den redan delade länken slutar fungera. De som ber är kvar.",
+        "resetDone": "Den redan delade länken fungerar inte längre.",
+        "from": "{name} delar det här böneämnet",
+        "note": "De som ber ser ditt namn, och du ser deras.",
+        "gone": "Den här länken fungerar inte längre.",
+        "closed": "Det här böneämnet är stängt: ingen fler kan gå med."
+      }
     },
     "free": {
       "title": "Personlig bön",

@@ -1728,7 +1728,21 @@
       "mineTime": "你：{n} · 祷告 {time}",
       "timerNote": "时间会计入报告中的“个人祷告”。",
       "minusOne": "减去一次宣告",
-      "set": "保存"
+      "set": "保存",
+      "link": {
+        "section": "通过链接",
+        "text": "任何拿到此链接的人都可以加入这个祷告事项。",
+        "share": "分享链接",
+        "message": "在 CMFI Connect 上和我一起祷告：{title}",
+        "reset": "重置链接",
+        "resetTitle": "重置链接？",
+        "resetText": "之前分享的链接将失效。正在祷告的人仍留在该事项中。",
+        "resetDone": "之前分享的链接已失效。",
+        "from": "{name} 分享了这个祷告事项",
+        "note": "一起祷告的人会看到你的名字，你也会看到他们的。",
+        "gone": "此链接已失效。",
+        "closed": "该事项已关闭，不能再加入。"
+      }
     },
     "free": {
       "title": "个人祷告",

@@ -76,6 +76,7 @@ import '../features/onboarding/presentation/welcome_screen.dart';
 import '../features/payments/presentation/donation_screen.dart';
 import '../features/prayer/domain/prayer.dart';
 import '../features/prayer/presentation/blocked_members_screen.dart';
+import '../features/prayer/presentation/importunity_join_screen.dart';
 import '../features/prayer/presentation/importunity_screen.dart';
 import '../features/prayer/presentation/prayer_list_screen.dart';
 import '../features/prayer/presentation/prayer_screen.dart';
@@ -418,6 +419,11 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/prayer/lists',
       page: PrayerListRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/prayer/join/:code',
+      page: ImportunityJoinRoute.page,
       guards: [authGuard],
     ),
     AutoRoute(

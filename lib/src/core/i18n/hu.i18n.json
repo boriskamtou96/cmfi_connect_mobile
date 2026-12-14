@@ -1780,7 +1780,21 @@
       "mineTime": "Te: {n} · {time} ima",
       "timerNote": "Az idő hozzáadódik a jelentésed „Személyes ima” eleméhez.",
       "minusOne": "Egy kijelentés levonása",
-      "set": "Mentés"
+      "set": "Mentés",
+      "link": {
+        "section": "Linkkel",
+        "text": "Aki megkapja ezt a linket, csatlakozhat a témához.",
+        "share": "Link megosztása",
+        "message": "Imádkozz velem a CMFI Connecten: {title}",
+        "reset": "Link visszaállítása",
+        "resetTitle": "Visszaállítod a linket?",
+        "resetText": "A már megosztott link nem fog működni. Aki imádkozik, benne marad.",
+        "resetDone": "A már megosztott link már nem működik.",
+        "from": "{name} megosztja ezt az imatémát",
+        "note": "Az imádkozók látják a nevedet, te pedig az övékét.",
+        "gone": "Ez a link már nem működik.",
+        "closed": "Ez a téma lezárult: már senki sem csatlakozhat."
+      }
     },
     "free": {
       "title": "Személyes ima",

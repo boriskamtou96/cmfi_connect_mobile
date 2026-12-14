@@ -39,6 +39,12 @@ InstallReferrer installReferrer(Ref ref) =>
     ? const PlayStoreReferrer()
     : const NoInstallReferrer();
 
+/// Asked once per start: the invitation and the topic to join both come in
+/// it.
+@Riverpod(keepAlive: true)
+Future<String?> installReferrerText(Ref ref) =>
+    ref.watch(installReferrerProvider).read();
+
 /// The invitation in a referrer (« invite=paul&kind=disciple »), or null.
 ({String username, bool disciple})? parseInviteReferrer(String? referrer) {
   if (referrer == null || referrer.isEmpty) {

@@ -1833,7 +1833,21 @@
       "mineTime": "Tu: {n} · {time} de rugăciune",
       "timerNote": "Timpul este adăugat la „Rugăciune personală” în raportul tău.",
       "minusOne": "Scoate o proclamare",
-      "set": "Salvează"
+      "set": "Salvează",
+      "link": {
+        "section": "Printr-un link",
+        "text": "Oricine are acest link se poate alătura subiectului.",
+        "share": "Distribuie linkul",
+        "message": "Roagă-te cu mine în CMFI Connect: {title}",
+        "reset": "Resetează linkul",
+        "resetTitle": "Resetezi linkul?",
+        "resetText": "Linkul deja distribuit nu va mai funcționa. Cei care se roagă rămân în subiect.",
+        "resetDone": "Linkul deja distribuit nu mai funcționează.",
+        "from": "{name} distribuie acest subiect de rugăciune",
+        "note": "Cei care se roagă îți vor vedea numele, iar tu pe al lor.",
+        "gone": "Acest link nu mai funcționează.",
+        "closed": "Subiectul este închis: nu mai poate intra nimeni."
+      }
     },
     "free": {
       "title": "Rugăciune personală",

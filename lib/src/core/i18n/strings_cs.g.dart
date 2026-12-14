@@ -4208,6 +4208,7 @@ class _Translations$prayer$importunity$cs extends Translations$prayer$importunit
 	@override String get timerNote => 'Čas se přičte k „Osobní modlitbě“ ve tvém hlášení.';
 	@override String get minusOne => 'Ubrat jedno provolání';
 	@override String get set => 'Uložit';
+	@override late final _Translations$prayer$importunity$link$cs link = _Translations$prayer$importunity$link$cs._(_root);
 }
 
 // Path: prayer.free
@@ -5773,6 +5774,27 @@ class _Translations$prayer$importunity$inviteSheet$cs extends Translations$praye
 		few: '${n} pozvánky odeslány',
 		other: '${n} pozvánek odesláno',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$cs extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Přes odkaz';
+	@override String get text => 'K modlitební potřebě se může připojit každý, kdo má tento odkaz.';
+	@override String get share => 'Sdílet odkaz';
+	@override String message({required Object title}) => 'Modli se se mnou v CMFI Connect: ${title}';
+	@override String get reset => 'Obnovit odkaz';
+	@override String get resetTitle => 'Obnovit odkaz?';
+	@override String get resetText => 'Už sdílený odkaz přestane fungovat. Kdo se modlí, zůstane.';
+	@override String get resetDone => 'Už sdílený odkaz nefunguje.';
+	@override String from({required Object name}) => '${name} sdílí tento modlitební námět';
+	@override String get note => 'Ti, kdo se modlí, uvidí tvé jméno a ty jejich.';
+	@override String get gone => 'Tento odkaz už nefunguje.';
+	@override String get closed => 'Tento námět je uzavřen: už se nikdo nemůže připojit.';
 }
 
 // Path: bible.listen.families
@@ -8004,6 +8026,18 @@ extension on TranslationsCs {
 			'prayer.importunity.timerNote' => 'Čas se přičte k „Osobní modlitbě“ ve tvém hlášení.',
 			'prayer.importunity.minusOne' => 'Ubrat jedno provolání',
 			'prayer.importunity.set' => 'Uložit',
+			'prayer.importunity.link.section' => 'Přes odkaz',
+			'prayer.importunity.link.text' => 'K modlitební potřebě se může připojit každý, kdo má tento odkaz.',
+			'prayer.importunity.link.share' => 'Sdílet odkaz',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Modli se se mnou v CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Obnovit odkaz',
+			'prayer.importunity.link.resetTitle' => 'Obnovit odkaz?',
+			'prayer.importunity.link.resetText' => 'Už sdílený odkaz přestane fungovat. Kdo se modlí, zůstane.',
+			'prayer.importunity.link.resetDone' => 'Už sdílený odkaz nefunguje.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} sdílí tento modlitební námět',
+			'prayer.importunity.link.note' => 'Ti, kdo se modlí, uvidí tvé jméno a ty jejich.',
+			'prayer.importunity.link.gone' => 'Tento odkaz už nefunguje.',
+			'prayer.importunity.link.closed' => 'Tento námět je uzavřen: už se nikdo nemůže připojit.',
 			'prayer.free.title' => 'Osobní modlitba',
 			'prayer.free.text' => 'Bez chvíle modlitby: tvůj čas se počítá do „Osobní modlitby“.',
 			'prayer.free.start' => 'Měřit čas',
@@ -8145,6 +8179,8 @@ extension on TranslationsCs {
 			'bible.previous' => 'Předchozí kapitola',
 			'bible.next' => 'Další kapitola',
 			'bible.markRead' => 'Tuto kapitolu jsem přečetl',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Dnes přečteno',
 			'bible.markReadHint' => 'Přidá 1 kapitolu k položce „Čtení Bible“ ve tvém hlášení.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Hlášení: dnes přečtena ${n} kapitola', few: 'Hlášení: dnes přečteny ${n} kapitoly', other: 'Hlášení: dnes přečteno ${n} kapitol', ), 
@@ -8157,8 +8193,6 @@ extension on TranslationsCs {
 			'bible.downloadDone' => ({required Object version}) => '${version} je v tvém telefonu',
 			'bible.removeDownload' => 'Odebrat z telefonu',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Odebrat ${version} z telefonu?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Kapitoly, které jsi už četl, zůstanou k dispozici offline.',
 			'bible.offline' => 'Tato kapitola ještě není v tvém telefonu. Připoj se znovu, nebo si tuto Bibli stáhni, abys ji mohl číst bez připojení.',
 			'bible.notInVersion' => 'Toto místo v tomto překladu není.',
@@ -8659,6 +8693,8 @@ extension on TranslationsCs {
 			'documents.admin.file' => 'Soubor',
 			'documents.admin.pickFile' => 'Vyber soubor PDF nebo Word',
 			'documents.admin.fileHint' => 'Ze Souborů nebo z telefonu · nejvýše 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Nahradit',
 			'documents.admin.uploading' => 'Odesílání souboru…',
 			'documents.admin.tooLarge' => 'Tento soubor je příliš velký (nejvýše 10 MB).',
@@ -8671,8 +8707,6 @@ extension on TranslationsCs {
 			'documents.admin.category' => 'Kategorie',
 			'documents.admin.noCategory' => 'Žádná',
 			'documents.admin.newCategory' => 'Nová kategorie',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Název kategorie',
 			'documents.admin.visibility' => 'Zveřejnění',
 			'documents.admin.published' => 'Zveřejnit hned',
@@ -9173,6 +9207,8 @@ extension on TranslationsCs {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Dáno Bohu',
 			'finances.report.faithful' => 'Věrný v desátku',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Dar',
 			'finances.report.savings' => 'Úspory',
 			'finances.report.debts' => 'Dluhy',
@@ -9185,8 +9221,6 @@ extension on TranslationsCs {
 			'finances.report.debtsDown' => 'klesají',
 			'finances.report.debtsSame' => 'tento měsíc žádná splátka',
 			'finances.report.noDebt' => 'bez dluhů',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Příjmy',
 			'finances.report.tithe' => 'Desátek',
 			'finances.report.saved' => 'Ušetřeno',
@@ -9687,6 +9721,8 @@ extension on TranslationsCs {
 			'reading.setAside' => 'Odložené',
 			'reading.empty' => 'Zatím žádná kniha',
 			'reading.emptyText' => 'Přidej knihu, kterou čteš: strany z tvého hlášení ji posunou dál.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Strana ${page} z ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Dočteno ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'kniha · ${month}', few: 'knihy · ${month}', other: 'knih · ${month}', ), 
@@ -9699,8 +9735,6 @@ extension on TranslationsCs {
 			'reading.choose' => 'Vyber čtenou knihu',
 			'reading.change' => 'Změnit',
 			'reading.current' => 'Aktuální kniha',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Už přečteno do strany ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Dostaneš se na stranu ${page} z ${total}',
 			'reading.searchHint' => 'Název nebo autor',

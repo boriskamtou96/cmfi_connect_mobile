@@ -1780,7 +1780,21 @@
       "mineTime": "Sen: {n} · {time} dua",
       "timerNote": "Süre, raporundaki \"Kişisel dua\" öğesine eklenir.",
       "minusOne": "Bir ilanı çıkar",
-      "set": "Kaydet"
+      "set": "Kaydet",
+      "link": {
+        "section": "Bağlantıyla",
+        "text": "Bu bağlantıya sahip olan herkes konuya katılabilir.",
+        "share": "Bağlantıyı paylaş",
+        "message": "CMFI Connect'te benimle dua et: {title}",
+        "reset": "Bağlantıyı sıfırla",
+        "resetTitle": "Bağlantı sıfırlansın mı?",
+        "resetText": "Daha önce paylaşılan bağlantı çalışmayacak. Dua edenler konuda kalır.",
+        "resetDone": "Daha önce paylaşılan bağlantı artık çalışmıyor.",
+        "from": "{name} bu dua konusunu paylaşıyor",
+        "note": "Dua edenler adını görecek, sen de onlarınkini.",
+        "gone": "Bu bağlantı artık çalışmıyor.",
+        "closed": "Bu konu kapalı: artık kimse katılamaz."
+      }
     },
     "free": {
       "title": "Kişisel dua",

@@ -4069,6 +4069,7 @@ class _Translations$prayer$importunity$it extends Translations$prayer$importunit
 	@override String get timerNote => 'Il tempo viene aggiunto a "Preghiera personale" nel tuo rapporto.';
 	@override String get minusOne => 'Togli una proclamazione';
 	@override String get set => 'Salva';
+	@override late final _Translations$prayer$importunity$link$it link = _Translations$prayer$importunity$link$it._(_root);
 }
 
 // Path: prayer.free
@@ -5605,6 +5606,27 @@ class _Translations$prayer$importunity$inviteSheet$it extends Translations$praye
 		one: '${n} invito inviato',
 		other: '${n} inviti inviati',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$it extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Con un link';
+	@override String get text => 'Chiunque abbia questo link può unirsi al soggetto.';
+	@override String get share => 'Condividi il link';
+	@override String message({required Object title}) => 'Prega con me su CMFI Connect: ${title}';
+	@override String get reset => 'Reimposta il link';
+	@override String get resetTitle => 'Reimpostare il link?';
+	@override String get resetText => 'Il link già condiviso non funzionerà più. Chi prega resta nel soggetto.';
+	@override String get resetDone => 'Il link già condiviso non funziona più.';
+	@override String from({required Object name}) => '${name} condivide questo soggetto di preghiera';
+	@override String get note => 'Chi prega vedrà il tuo nome, e tu il loro.';
+	@override String get gone => 'Questo link non funziona più.';
+	@override String get closed => 'Questo soggetto è chiuso: nessun altro può unirsi.';
 }
 
 // Path: bible.listen.families
@@ -7835,6 +7857,18 @@ extension on TranslationsIt {
 			'prayer.importunity.timerNote' => 'Il tempo viene aggiunto a "Preghiera personale" nel tuo rapporto.',
 			'prayer.importunity.minusOne' => 'Togli una proclamazione',
 			'prayer.importunity.set' => 'Salva',
+			'prayer.importunity.link.section' => 'Con un link',
+			'prayer.importunity.link.text' => 'Chiunque abbia questo link può unirsi al soggetto.',
+			'prayer.importunity.link.share' => 'Condividi il link',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Prega con me su CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Reimposta il link',
+			'prayer.importunity.link.resetTitle' => 'Reimpostare il link?',
+			'prayer.importunity.link.resetText' => 'Il link già condiviso non funzionerà più. Chi prega resta nel soggetto.',
+			'prayer.importunity.link.resetDone' => 'Il link già condiviso non funziona più.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} condivide questo soggetto di preghiera',
+			'prayer.importunity.link.note' => 'Chi prega vedrà il tuo nome, e tu il loro.',
+			'prayer.importunity.link.gone' => 'Questo link non funziona più.',
+			'prayer.importunity.link.closed' => 'Questo soggetto è chiuso: nessun altro può unirsi.',
 			'prayer.free.title' => 'Preghiera personale',
 			'prayer.free.text' => 'Nessun ritiro: il tuo tempo conta in «Preghiera personale».',
 			'prayer.free.start' => 'Cronometra',
@@ -7976,6 +8010,8 @@ extension on TranslationsIt {
 			'bible.previous' => 'Capitolo precedente',
 			'bible.next' => 'Capitolo successivo',
 			'bible.markRead' => 'Ho letto questo capitolo',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Letto oggi',
 			'bible.markReadHint' => 'Aggiunge 1 capitolo a "Lettura biblica" nel tuo rapporto.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: 'Rapporto: ${n} capitolo letto oggi', other: 'Rapporto: ${n} capitoli letti oggi', ), 
@@ -7988,8 +8024,6 @@ extension on TranslationsIt {
 			'bible.downloadDone' => ({required Object version}) => '${version} è sul tuo telefono',
 			'bible.removeDownload' => 'Rimuovi dal telefono',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Rimuovere ${version} dal tuo telefono?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'I capitoli che hai già letto restano disponibili offline.',
 			'bible.offline' => 'Questo capitolo non è ancora sul tuo telefono. Torna online, oppure scarica questa Bibbia per leggerla senza rete.',
 			'bible.notInVersion' => 'Questo passo non è in questa versione.',
@@ -8490,6 +8524,8 @@ extension on TranslationsIt {
 			'documents.admin.file' => 'File',
 			'documents.admin.pickFile' => 'Scegli un PDF o un file Word',
 			'documents.admin.fileHint' => 'Da File o dal tuo telefono · massimo 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Sostituisci',
 			'documents.admin.uploading' => 'Invio del file…',
 			'documents.admin.tooLarge' => 'Questo file è troppo grande (massimo 10 MB).',
@@ -8502,8 +8538,6 @@ extension on TranslationsIt {
 			'documents.admin.category' => 'Categoria',
 			'documents.admin.noCategory' => 'Nessuna',
 			'documents.admin.newCategory' => 'Nuova categoria',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Nome della categoria',
 			'documents.admin.visibility' => 'Pubblicazione',
 			'documents.admin.published' => 'Pubblica ora',
@@ -9004,6 +9038,8 @@ extension on TranslationsIt {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Dato a Dio',
 			'finances.report.faithful' => 'Fedele nella decima',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Offerta',
 			'finances.report.savings' => 'Risparmi',
 			'finances.report.debts' => 'Debiti',
@@ -9016,8 +9052,6 @@ extension on TranslationsIt {
 			'finances.report.debtsDown' => 'in calo',
 			'finances.report.debtsSame' => 'nessun rimborso questo mese',
 			'finances.report.noDebt' => 'nessun debito',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Entrate',
 			'finances.report.tithe' => 'Decima',
 			'finances.report.saved' => 'Risparmiato',
@@ -9518,6 +9552,8 @@ extension on TranslationsIt {
 			'reading.setAside' => 'Messi da parte',
 			'reading.empty' => 'Ancora nessun libro',
 			'reading.emptyText' => 'Aggiungi il libro che stai leggendo: le pagine del tuo rapporto lo faranno avanzare.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Pagina ${page} di ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Finito il ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: 'libro a ${month}', other: 'libri a ${month}', ), 
@@ -9530,8 +9566,6 @@ extension on TranslationsIt {
 			'reading.choose' => 'Scegli il libro letto',
 			'reading.change' => 'Cambia',
 			'reading.current' => 'Libro attuale',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Già letto fino a pagina ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Arrivi a pagina ${page} di ${total}',
 			'reading.searchHint' => 'Titolo o autore',

@@ -94,6 +94,21 @@ class Importunities extends _$Importunities {
     return joined;
   }
 
+  /// The code of the link to join [topic].
+  Future<String> shareLink(Importunity topic) =>
+      ref.read(prayerApiProvider).shareLink(topic.id);
+
+  /// The link already shared stops working.
+  Future<void> resetLink(Importunity topic) =>
+      ref.read(prayerApiProvider).resetLink(topic.id);
+
+  /// Joins the topic of a link.
+  Future<Importunity> joinByLink(String code) async {
+    final joined = await ref.read(prayerApiProvider).joinByLink(code);
+    await _show(joined);
+    return joined;
+  }
+
   /// Blocks whoever sent this invitation: the server removes their pending
   /// invitations to the user and drops the next ones. The list comes again
   /// from the server.
@@ -271,6 +286,11 @@ class Importunities extends _$Importunities {
 @riverpod
 Future<Importunity> importunityDetail(Ref ref, int id) =>
     ref.watch(prayerApiProvider).importunity(id);
+
+/// The topic of a link, before joining it.
+@riverpod
+Future<Importunity> linkedImportunity(Ref ref, String code) =>
+    ref.watch(prayerApiProvider).linkedImportunity(code);
 
 /// Whom "invite my spiritual family" reaches.
 @riverpod

@@ -1780,7 +1780,21 @@
       "mineTime": "You: {n} · {time} of prayer",
       "timerNote": "The time is added to \"Personal prayer\" in your report.",
       "minusOne": "Take one proclamation off",
-      "set": "Save"
+      "set": "Save",
+      "link": {
+        "section": "With a link",
+        "text": "Anyone who has this link can join the topic.",
+        "share": "Share the link",
+        "message": "Pray with me on CMFI Connect: {title}",
+        "reset": "Reset the link",
+        "resetTitle": "Reset the link?",
+        "resetText": "The link already shared will stop working. Those who are praying stay in the topic.",
+        "resetDone": "The link already shared no longer works.",
+        "from": "{name} is sharing this prayer topic",
+        "note": "Those who pray will see your name, and you will see theirs.",
+        "gone": "This link no longer works.",
+        "closed": "This topic is closed: no one else can join."
+      }
     },
     "free": {
       "title": "Personal prayer",

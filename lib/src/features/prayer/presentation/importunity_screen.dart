@@ -8,6 +8,9 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception_message.dart';
+import '../../../core/services/app_invite.dart';
+import '../../../core/services/deep_links.dart';
+import '../../../core/services/share_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -678,6 +681,20 @@ class _Menu extends ConsumerWidget {
                     : ImportunityStatus.open,
               ),
             );
+          case 'reset':
+            if (await confirm(
+                  t.link.resetTitle,
+                  t.link.resetText,
+                  t.link.reset,
+                ) &&
+                context.mounted) {
+              final toast = ref.read(toasterProvider).of(context);
+              final done = t.link.resetDone;
+              await run(() async {
+                await notifier.resetLink(topic);
+                toast.success(done);
+              });
+            }
           case 'delete':
             if (await confirm(t.deleteTitle, t.deleteText, t.delete)) {
               await run(() => notifier.delete(topic), back: true);
@@ -695,6 +712,8 @@ class _Menu extends ConsumerWidget {
             value: 'close',
             label: topic.isOpen ? t.close : t.reopen,
           ),
+          if (topic.shareable)
+            AdaptiveAction(value: 'reset', label: t.link.reset),
           AdaptiveAction(value: 'delete', label: t.delete, destructive: true),
         ] else
           AdaptiveAction(value: 'leave', label: t.leave, destructive: true),
@@ -940,6 +959,10 @@ class _InviteSheet extends HookConsumerWidget {
         children: [
           Text(t.title, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: AppSpacing.lg),
+          if (topic.shareable) ...[
+            _ShareLink(topic: topic),
+            const SizedBox(height: AppSpacing.lg),
+          ],
           SectionLabel(t.family),
           const SizedBox(height: AppSpacing.sm),
           if (family.isLoading)
@@ -1029,6 +1052,73 @@ class _InviteSheet extends HookConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// « Par un lien »: whoever receives it may join, without being a contact.
+class _ShareLink extends HookConsumerWidget {
+  const _ShareLink({required this.topic});
+
+  final Importunity topic;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.t.prayer.importunity.link;
+    final scheme = Theme.of(context).colorScheme;
+    final sending = useState(false);
+
+    Future<void> share() async {
+      final toast = ref.read(toasterProvider).of(context);
+      final messages = context.t;
+      // where the sheet points from on iPad
+      final box = context.findRenderObject() as RenderBox?;
+      final origin = box == null
+          ? null
+          : box.localToGlobal(Offset.zero) & box.size;
+      sending.value = true;
+      try {
+        final code = await ref
+            .read(importunitiesProvider.notifier)
+            .shareLink(topic);
+        await ref
+            .read(shareServiceProvider)
+            .shareText(
+              withAppInvite(
+                messages,
+                ImportunityJoinLink(code).under(
+                  messages.prayer.importunity.link.message(title: topic.title),
+                ),
+              ),
+              origin: origin,
+            );
+      } on Object catch (error) {
+        toast.error(userMessageFor(error, messages));
+      }
+      if (context.mounted) {
+        sending.value = false;
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionLabel(t.section),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          t.text,
+          style: TextStyle(fontSize: 14, color: scheme.onSurfaceVariant),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        OutlinedButton.icon(
+          onPressed: sending.value ? null : share,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size.fromHeight(50),
+          ),
+          icon: const Icon(AppIcons.share, size: 18),
+          label: Text(t.share),
+        ),
+      ],
     );
   }
 }

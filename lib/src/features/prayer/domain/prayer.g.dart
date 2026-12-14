@@ -179,6 +179,7 @@ _Importunity _$ImportunityFromJson(Map<String, dynamic> json) => _Importunity(
       : MemberCard.fromJson(json['invited_by'] as Map<String, dynamic>),
   participants: (json['participants'] as num?)?.toInt() ?? 0,
   invited: (json['invited'] as num?)?.toInt() ?? 0,
+  shareable: json['shareable'] as bool? ?? false,
   members:
       (json['members'] as List<dynamic>?)
           ?.map((e) => MemberCard.fromJson(e as Map<String, dynamic>))
@@ -202,6 +203,7 @@ Map<String, dynamic> _$ImportunityToJson(_Importunity instance) =>
       'invited_by': ?instance.invitedBy?.toJson(),
       'participants': instance.participants,
       'invited': instance.invited,
+      'shareable': instance.shareable,
       'members': instance.members.map((e) => e.toJson()).toList(),
     };
 

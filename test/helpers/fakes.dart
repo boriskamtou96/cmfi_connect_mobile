@@ -2051,6 +2051,46 @@ class FakePrayerApi implements PrayerApi {
       >[];
   var _nextId = 100;
 
+  /// What a link leads to, by its code (an invitation, or joined already).
+  final linkedTopics = <String, Importunity>{};
+
+  /// The topics whose link was asked, and those whose link was reset.
+  final sharedLinks = <int>[];
+  final resetLinks = <int>[];
+
+  @override
+  Future<String> shareLink(int id) async {
+    _online();
+    sharedLinks.add(id);
+    return 'abcdefgh234567ab';
+  }
+
+  @override
+  Future<void> resetLink(int id) async {
+    _online();
+    resetLinks.add(id);
+  }
+
+  @override
+  Future<Importunity> linkedImportunity(String code) async {
+    _online();
+    return linkedTopics[code] ??
+        (throw const ApiException(status: 404, code: 'NOT_FOUND', message: ''));
+  }
+
+  @override
+  Future<Importunity> joinByLink(String code) async {
+    final topic = await linkedImportunity(code);
+    final joined = topic.copyWith(
+      myStatus: ImportunityMemberStatus.joined,
+      participants: topic.participants + 1,
+      shareable: true,
+    );
+    linkedTopics[code] = joined;
+    importunityList.add(joined);
+    return joined;
+  }
+
   /// Every call fails with it (a session that ended, a server error…).
   AppException? failure;
 

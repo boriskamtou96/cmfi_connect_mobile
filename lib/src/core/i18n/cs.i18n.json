@@ -1833,7 +1833,21 @@
       "mineTime": "Ty: {n} · {time} modlitby",
       "timerNote": "Čas se přičte k „Osobní modlitbě“ ve tvém hlášení.",
       "minusOne": "Ubrat jedno provolání",
-      "set": "Uložit"
+      "set": "Uložit",
+      "link": {
+        "section": "Přes odkaz",
+        "text": "K modlitební potřebě se může připojit každý, kdo má tento odkaz.",
+        "share": "Sdílet odkaz",
+        "message": "Modli se se mnou v CMFI Connect: {title}",
+        "reset": "Obnovit odkaz",
+        "resetTitle": "Obnovit odkaz?",
+        "resetText": "Už sdílený odkaz přestane fungovat. Kdo se modlí, zůstane.",
+        "resetDone": "Už sdílený odkaz nefunguje.",
+        "from": "{name} sdílí tento modlitební námět",
+        "note": "Ti, kdo se modlí, uvidí tvé jméno a ty jejich.",
+        "gone": "Tento odkaz už nefunguje.",
+        "closed": "Tento námět je uzavřen: už se nikdo nemůže připojit."
+      }
     },
     "free": {
       "title": "Osobní modlitba",

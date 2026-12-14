@@ -3931,6 +3931,7 @@ class _Translations$prayer$importunity$zh_Hant extends Translations$prayer$impor
 	@override String get timerNote => '這段時間會加到你報告中的「個人禱告」。';
 	@override String get minusOne => '減少一次宣告';
 	@override String get set => '儲存';
+	@override late final _Translations$prayer$importunity$link$zh_Hant link = _Translations$prayer$importunity$link$zh_Hant._(_root);
 }
 
 // Path: prayer.free
@@ -5439,6 +5440,27 @@ class _Translations$prayer$importunity$inviteSheet$zh_Hant extends Translations$
 		zero: '他們早已受邀了。',
 		other: '已送出 ${n} 個邀請',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$zh_Hant extends Translations$prayer$importunity$link$zh {
+	_Translations$prayer$importunity$link$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => '透過連結';
+	@override String get text => '任何拿到此連結的人都可以加入這個禱告事項。';
+	@override String get share => '分享連結';
+	@override String message({required Object title}) => '在 CMFI Connect 上和我一起禱告：${title}';
+	@override String get reset => '重設連結';
+	@override String get resetTitle => '要重設連結嗎？';
+	@override String get resetText => '先前分享的連結將失效。正在禱告的人仍留在該事項中。';
+	@override String get resetDone => '先前分享的連結已失效。';
+	@override String from({required Object name}) => '${name} 分享了這個禱告事項';
+	@override String get note => '一起禱告的人會看到你的名字，你也會看到他們的。';
+	@override String get gone => '此連結已失效。';
+	@override String get closed => '該事項已結束，無法再加入。';
 }
 
 // Path: bible.listen.families
@@ -7668,6 +7690,18 @@ extension on TranslationsZhHant {
 			'prayer.importunity.timerNote' => '這段時間會加到你報告中的「個人禱告」。',
 			'prayer.importunity.minusOne' => '減少一次宣告',
 			'prayer.importunity.set' => '儲存',
+			'prayer.importunity.link.section' => '透過連結',
+			'prayer.importunity.link.text' => '任何拿到此連結的人都可以加入這個禱告事項。',
+			'prayer.importunity.link.share' => '分享連結',
+			'prayer.importunity.link.message' => ({required Object title}) => '在 CMFI Connect 上和我一起禱告：${title}',
+			'prayer.importunity.link.reset' => '重設連結',
+			'prayer.importunity.link.resetTitle' => '要重設連結嗎？',
+			'prayer.importunity.link.resetText' => '先前分享的連結將失效。正在禱告的人仍留在該事項中。',
+			'prayer.importunity.link.resetDone' => '先前分享的連結已失效。',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} 分享了這個禱告事項',
+			'prayer.importunity.link.note' => '一起禱告的人會看到你的名字，你也會看到他們的。',
+			'prayer.importunity.link.gone' => '此連結已失效。',
+			'prayer.importunity.link.closed' => '該事項已結束，無法再加入。',
 			'prayer.free.title' => '個人禱告',
 			'prayer.free.text' => '不用退修：你的時間會計入「個人禱告」。',
 			'prayer.free.start' => '開始計時',
@@ -7809,6 +7843,8 @@ extension on TranslationsZhHant {
 			'bible.previous' => '上一章',
 			'bible.next' => '下一章',
 			'bible.markRead' => '我讀了這一章',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => '今天已讀',
 			'bible.markReadHint' => '會在你報告的「讀經」中加 1 章。',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '報告：今天讀了 ${n} 章', ), 
@@ -7821,8 +7857,6 @@ extension on TranslationsZhHant {
 			'bible.downloadDone' => ({required Object version}) => '${version} 已在你的手機上',
 			'bible.removeDownload' => '從手機移除',
 			'bible.removeDownloadTitle' => ({required Object version}) => '要從手機移除 ${version} 嗎？',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => '你已經讀過的章節仍可離線閱讀。',
 			'bible.offline' => '這一章還沒有在你的手機上。請重新連上網路，或下載這本聖經，沒有網路也能閱讀。',
 			'bible.notInVersion' => '這個譯本中沒有這段經文。',
@@ -8323,6 +8357,8 @@ extension on TranslationsZhHant {
 			'documents.admin.file' => '檔案',
 			'documents.admin.pickFile' => '選擇 PDF 或 Word 檔案',
 			'documents.admin.fileHint' => '從「檔案」或你的手機選取 · 最大 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => '更換',
 			'documents.admin.uploading' => '正在傳送檔案…',
 			'documents.admin.tooLarge' => '這個檔案太大了（最大 10 MB）。',
@@ -8335,8 +8371,6 @@ extension on TranslationsZhHant {
 			'documents.admin.category' => '類別',
 			'documents.admin.noCategory' => '無',
 			'documents.admin.newCategory' => '新類別',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => '類別名稱',
 			'documents.admin.visibility' => '發佈',
 			'documents.admin.published' => '立即發佈',
@@ -8837,6 +8871,8 @@ extension on TranslationsZhHant {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}：${value}',
 			'finances.report.given' => '獻給神',
 			'finances.report.faithful' => '在十一奉獻上忠心',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => '奉獻',
 			'finances.report.savings' => '儲蓄',
 			'finances.report.debts' => '債務',
@@ -8849,8 +8885,6 @@ extension on TranslationsZhHant {
 			'finances.report.debtsDown' => '正在減少',
 			'finances.report.debtsSame' => '本月沒有還款',
 			'finances.report.noDebt' => '沒有債務',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => '收入',
 			'finances.report.tithe' => '十一奉獻',
 			'finances.report.saved' => '已存下',
@@ -9351,6 +9385,8 @@ extension on TranslationsZhHant {
 			'reading.finished' => '已讀完',
 			'reading.setAside' => '擱置',
 			'reading.empty' => '還沒有書',
+			_ => null,
+		} ?? switch (path) {
 			'reading.emptyText' => '新增你正在讀的書：你報告中填寫的頁數會推進它的進度。',
 			'reading.page' => ({required Object page, required Object total}) => '第 ${page} 頁，共 ${total} 頁',
 			'reading.finishedOn' => ({required Object date}) => '${date} 讀完',
@@ -9363,8 +9399,6 @@ extension on TranslationsZhHant {
 			'reading.mine' => '我閱讀中的書',
 			'reading.choose' => '選擇所讀的書',
 			'reading.change' => '更換',
-			_ => null,
-		} ?? switch (path) {
 			'reading.current' => '目前的書',
 			'reading.readUpTo' => ({required Object page}) => '已讀到第 ${page} 頁',
 			'reading.willReach' => ({required Object page, required Object total}) => '你會讀到第 ${page} 頁，共 ${total} 頁',

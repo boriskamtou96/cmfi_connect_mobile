@@ -50,7 +50,7 @@ final class PendingInviteProvider
   }
 }
 
-String _$pendingInviteHash() => r'3d5d0c462faf88dc6b31d48b3d92f9faadb2e27e';
+String _$pendingInviteHash() => r'5f3bb4939fa89826179f61776ca34dcd74105b92';
 
 /// The invitation waiting for the sign-up: a link opened without an account
 /// (`invite/paul`), or what Google Play gave back at the first start. Kept on

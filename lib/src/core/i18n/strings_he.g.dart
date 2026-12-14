@@ -4208,6 +4208,7 @@ class _Translations$prayer$importunity$he extends Translations$prayer$importunit
 	@override String get timerNote => 'הזמן מתווסף ל״תפילה אישית״ בדוח שלך.';
 	@override String get minusOne => 'הורד הכרזה אחת';
 	@override String get set => 'שמור';
+	@override late final _Translations$prayer$importunity$link$he link = _Translations$prayer$importunity$link$he._(_root);
 }
 
 // Path: prayer.free
@@ -5775,6 +5776,27 @@ class _Translations$prayer$importunity$inviteSheet$he extends Translations$praye
 		two: 'שתי הזמנות נשלחו',
 		other: '${n} הזמנות נשלחו',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$he extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'באמצעות קישור';
+	@override String get text => 'כל מי שיש לו את הקישור יכול להצטרף לנושא.';
+	@override String get share => 'שיתוף הקישור';
+	@override String message({required Object title}) => 'בוא להתפלל איתי ב־CMFI Connect: ${title}';
+	@override String get reset => 'איפוס הקישור';
+	@override String get resetTitle => 'לאפס את הקישור?';
+	@override String get resetText => 'הקישור שכבר שותף יפסיק לפעול. המתפללים נשארים בנושא.';
+	@override String get resetDone => 'הקישור שכבר שותף אינו פועל עוד.';
+	@override String from({required Object name}) => '${name} משתף את נושא התפילה הזה';
+	@override String get note => 'המתפללים יראו את שמך, ואתה את שמם.';
+	@override String get gone => 'הקישור הזה אינו פועל עוד.';
+	@override String get closed => 'הנושא סגור: אי אפשר להצטרף אליו.';
 }
 
 // Path: bible.listen.families
@@ -8006,6 +8028,18 @@ extension on TranslationsHe {
 			'prayer.importunity.timerNote' => 'הזמן מתווסף ל״תפילה אישית״ בדוח שלך.',
 			'prayer.importunity.minusOne' => 'הורד הכרזה אחת',
 			'prayer.importunity.set' => 'שמור',
+			'prayer.importunity.link.section' => 'באמצעות קישור',
+			'prayer.importunity.link.text' => 'כל מי שיש לו את הקישור יכול להצטרף לנושא.',
+			'prayer.importunity.link.share' => 'שיתוף הקישור',
+			'prayer.importunity.link.message' => ({required Object title}) => 'בוא להתפלל איתי ב־CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'איפוס הקישור',
+			'prayer.importunity.link.resetTitle' => 'לאפס את הקישור?',
+			'prayer.importunity.link.resetText' => 'הקישור שכבר שותף יפסיק לפעול. המתפללים נשארים בנושא.',
+			'prayer.importunity.link.resetDone' => 'הקישור שכבר שותף אינו פועל עוד.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} משתף את נושא התפילה הזה',
+			'prayer.importunity.link.note' => 'המתפללים יראו את שמך, ואתה את שמם.',
+			'prayer.importunity.link.gone' => 'הקישור הזה אינו פועל עוד.',
+			'prayer.importunity.link.closed' => 'הנושא סגור: אי אפשר להצטרף אליו.',
 			'prayer.free.title' => 'תפילה אישית',
 			'prayer.free.text' => 'בלי ריטריט: הזמן שלך נספר ב״תפילה אישית״.',
 			'prayer.free.start' => 'מדוד זמן',
@@ -8147,6 +8181,8 @@ extension on TranslationsHe {
 			'bible.previous' => 'הפרק הקודם',
 			'bible.next' => 'הפרק הבא',
 			'bible.markRead' => 'קראתי את הפרק הזה',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'נקרא היום',
 			'bible.markReadHint' => 'מוסיף פרק אחד ל"קריאת המקרא" בדוח שלך.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'דוח: פרק אחד נקרא היום', two: 'דוח: שני פרקים נקראו היום', other: 'דוח: ${n} פרקים נקראו היום', ), 
@@ -8159,8 +8195,6 @@ extension on TranslationsHe {
 			'bible.downloadDone' => ({required Object version}) => '${version} נמצא בטלפון שלך',
 			'bible.removeDownload' => 'הסר מהטלפון',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'להסיר את ${version} מהטלפון שלך?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'הפרקים שכבר קראת נשארים זמינים במצב לא מקוון.',
 			'bible.offline' => 'הפרק הזה עדיין לא בטלפון שלך. התחבר שוב לרשת, או הורד את המקרא הזה כדי לקרוא אותו בלי רשת.',
 			'bible.notInVersion' => 'הקטע הזה אינו בתרגום הזה.',
@@ -8661,6 +8695,8 @@ extension on TranslationsHe {
 			'documents.admin.file' => 'קובץ',
 			'documents.admin.pickFile' => 'בחר קובץ PDF או Word',
 			'documents.admin.fileHint' => 'מ"קבצים" או מהטלפון שלך · 10 MB לכל היותר',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'החלף',
 			'documents.admin.uploading' => 'שולח את הקובץ…',
 			'documents.admin.tooLarge' => 'הקובץ הזה גדול מדי (10 MB לכל היותר).',
@@ -8673,8 +8709,6 @@ extension on TranslationsHe {
 			'documents.admin.category' => 'קטגוריה',
 			'documents.admin.noCategory' => 'ללא',
 			'documents.admin.newCategory' => 'קטגוריה חדשה',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'שם הקטגוריה',
 			'documents.admin.visibility' => 'פרסום',
 			'documents.admin.published' => 'פרסם עכשיו',
@@ -9175,6 +9209,8 @@ extension on TranslationsHe {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'ניתן לאלוהים',
 			'finances.report.faithful' => 'נאמן במעשר',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'תרומה',
 			'finances.report.savings' => 'חיסכון',
 			'finances.report.debts' => 'חובות',
@@ -9187,8 +9223,6 @@ extension on TranslationsHe {
 			'finances.report.debtsDown' => 'בירידה',
 			'finances.report.debtsSame' => 'אין החזר החודש',
 			'finances.report.noDebt' => 'אין חוב',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'הכנסות',
 			'finances.report.tithe' => 'מעשר',
 			'finances.report.saved' => 'נחסך',
@@ -9689,6 +9723,8 @@ extension on TranslationsHe {
 			'reading.reading' => 'בקריאה',
 			'reading.finished' => 'הסתיימו',
 			'reading.setAside' => 'הונחו בצד',
+			_ => null,
+		} ?? switch (path) {
 			'reading.empty' => 'עדיין אין ספר',
 			'reading.emptyText' => 'הוסף את הספר שאתה קורא: העמודים בדוח שלך יקדמו אותו.',
 			'reading.page' => ({required Object page, required Object total}) => 'עמוד ${page} מתוך ${total}',
@@ -9701,8 +9737,6 @@ extension on TranslationsHe {
 			'reading.pick' => 'איזה ספר אתה קורא?',
 			'reading.mine' => 'הספרים שלי בקריאה',
 			'reading.choose' => 'בחר את הספר הנקרא',
-			_ => null,
-		} ?? switch (path) {
 			'reading.change' => 'שנה',
 			'reading.current' => 'הספר הנוכחי',
 			'reading.readUpTo' => ({required Object page}) => 'כבר נקרא עד עמוד ${page}',

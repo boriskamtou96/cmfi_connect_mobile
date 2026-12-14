@@ -1779,7 +1779,21 @@
       "mineTime": "Du: {n} · {time} Gebet",
       "timerNote": "Die Zeit kommt zu „Persönliches Gebet“ in deinem Bericht.",
       "minusOne": "Eine Proklamation abziehen",
-      "set": "Speichern"
+      "set": "Speichern",
+      "link": {
+        "section": "Per Link",
+        "text": "Wer diesen Link hat, kann dem Anliegen beitreten.",
+        "share": "Link teilen",
+        "message": "Bete mit mir auf CMFI Connect: {title}",
+        "reset": "Link zurücksetzen",
+        "resetTitle": "Link zurücksetzen?",
+        "resetText": "Der bereits geteilte Link funktioniert dann nicht mehr. Wer schon betet, bleibt dabei.",
+        "resetDone": "Der bereits geteilte Link funktioniert nicht mehr.",
+        "from": "{name} teilt dieses Gebetsanliegen",
+        "note": "Die Mitbetenden sehen deinen Namen, und du siehst ihre.",
+        "gone": "Dieser Link funktioniert nicht mehr.",
+        "closed": "Dieses Anliegen ist geschlossen: Niemand kann mehr beitreten."
+      }
     },
     "free": {
       "title": "Persönliches Gebet",

@@ -1780,7 +1780,21 @@
       "mineTime": "Você: {n} · {time} de oração",
       "timerNote": "O tempo é adicionado a \"Oração pessoal\" no seu relatório.",
       "minusOne": "Tirar uma proclamação",
-      "set": "Salvar"
+      "set": "Salvar",
+      "link": {
+        "section": "Por um link",
+        "text": "Quem tiver este link pode participar do motivo.",
+        "share": "Compartilhar o link",
+        "message": "Ore comigo no CMFI Connect: {title}",
+        "reset": "Redefinir o link",
+        "resetTitle": "Redefinir o link?",
+        "resetText": "O link já compartilhado vai parar de funcionar. Quem está orando continua no motivo.",
+        "resetDone": "O link já compartilhado não funciona mais.",
+        "from": "{name} compartilhou este motivo de oração",
+        "note": "Quem ora verá seu nome, e você verá o deles.",
+        "gone": "Este link não funciona mais.",
+        "closed": "Este motivo está encerrado: ninguém mais pode entrar."
+      }
     },
     "free": {
       "title": "Oração pessoal",

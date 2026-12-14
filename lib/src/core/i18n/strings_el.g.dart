@@ -4069,6 +4069,7 @@ class _Translations$prayer$importunity$el extends Translations$prayer$importunit
 	@override String get timerNote => 'Ο χρόνος προστίθεται στην «Προσωπική προσευχή» της αναφοράς σου.';
 	@override String get minusOne => 'Αφαίρεσε μία διακήρυξη';
 	@override String get set => 'Αποθήκευση';
+	@override late final _Translations$prayer$importunity$link$el link = _Translations$prayer$importunity$link$el._(_root);
 }
 
 // Path: prayer.free
@@ -5605,6 +5606,27 @@ class _Translations$prayer$importunity$inviteSheet$el extends Translations$praye
 		one: '${n} πρόσκληση στάλθηκε',
 		other: '${n} προσκλήσεις στάλθηκαν',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$el extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Με σύνδεσμο';
+	@override String get text => 'Όποιος έχει αυτόν τον σύνδεσμο μπορεί να συμμετάσχει στο θέμα.';
+	@override String get share => 'Κοινοποίηση συνδέσμου';
+	@override String message({required Object title}) => 'Προσευχήσου μαζί μου στο CMFI Connect: ${title}';
+	@override String get reset => 'Επαναφορά συνδέσμου';
+	@override String get resetTitle => 'Επαναφορά του συνδέσμου;';
+	@override String get resetText => 'Ο σύνδεσμος που έχει ήδη σταλεί θα πάψει να λειτουργεί. Όσοι προσεύχονται παραμένουν.';
+	@override String get resetDone => 'Ο σύνδεσμος που έχει ήδη σταλεί δεν λειτουργεί πια.';
+	@override String from({required Object name}) => '${name}: κοινοποίηση θέματος προσευχής';
+	@override String get note => 'Όσοι προσεύχονται θα βλέπουν το όνομά σου και εσύ τα δικά τους.';
+	@override String get gone => 'Αυτός ο σύνδεσμος δεν λειτουργεί πια.';
+	@override String get closed => 'Αυτό το θέμα έκλεισε: δεν μπορεί να μπει άλλος.';
 }
 
 // Path: bible.listen.families
@@ -7835,6 +7857,18 @@ extension on TranslationsEl {
 			'prayer.importunity.timerNote' => 'Ο χρόνος προστίθεται στην «Προσωπική προσευχή» της αναφοράς σου.',
 			'prayer.importunity.minusOne' => 'Αφαίρεσε μία διακήρυξη',
 			'prayer.importunity.set' => 'Αποθήκευση',
+			'prayer.importunity.link.section' => 'Με σύνδεσμο',
+			'prayer.importunity.link.text' => 'Όποιος έχει αυτόν τον σύνδεσμο μπορεί να συμμετάσχει στο θέμα.',
+			'prayer.importunity.link.share' => 'Κοινοποίηση συνδέσμου',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Προσευχήσου μαζί μου στο CMFI Connect: ${title}',
+			'prayer.importunity.link.reset' => 'Επαναφορά συνδέσμου',
+			'prayer.importunity.link.resetTitle' => 'Επαναφορά του συνδέσμου;',
+			'prayer.importunity.link.resetText' => 'Ο σύνδεσμος που έχει ήδη σταλεί θα πάψει να λειτουργεί. Όσοι προσεύχονται παραμένουν.',
+			'prayer.importunity.link.resetDone' => 'Ο σύνδεσμος που έχει ήδη σταλεί δεν λειτουργεί πια.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name}: κοινοποίηση θέματος προσευχής',
+			'prayer.importunity.link.note' => 'Όσοι προσεύχονται θα βλέπουν το όνομά σου και εσύ τα δικά τους.',
+			'prayer.importunity.link.gone' => 'Αυτός ο σύνδεσμος δεν λειτουργεί πια.',
+			'prayer.importunity.link.closed' => 'Αυτό το θέμα έκλεισε: δεν μπορεί να μπει άλλος.',
 			'prayer.free.title' => 'Προσωπική προσευχή',
 			'prayer.free.text' => 'Χωρίς αναχώρηση: ο χρόνος σου μετράει στην «Προσωπική προσευχή».',
 			'prayer.free.start' => 'Χρονομέτρηση',
@@ -7976,6 +8010,8 @@ extension on TranslationsEl {
 			'bible.previous' => 'Προηγούμενο κεφάλαιο',
 			'bible.next' => 'Επόμενο κεφάλαιο',
 			'bible.markRead' => 'Διάβασα αυτό το κεφάλαιο',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Διαβάστηκε σήμερα',
 			'bible.markReadHint' => 'Προσθέτει 1 κεφάλαιο στην «Ανάγνωση Βίβλου» της αναφοράς σου.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Αναφορά: ${n} κεφάλαιο διαβάστηκε σήμερα', other: 'Αναφορά: ${n} κεφάλαια διαβάστηκαν σήμερα', ), 
@@ -7988,8 +8024,6 @@ extension on TranslationsEl {
 			'bible.downloadDone' => ({required Object version}) => 'Η μετάφραση ${version} είναι στο τηλέφωνό σου',
 			'bible.removeDownload' => 'Αφαίρεση από το τηλέφωνο',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Αφαίρεση της μετάφρασης ${version} από το τηλέφωνό σου;',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Τα κεφάλαια που έχεις ήδη διαβάσει μένουν διαθέσιμα εκτός σύνδεσης.',
 			'bible.offline' => 'Αυτό το κεφάλαιο δεν είναι ακόμη στο τηλέφωνό σου. Συνδέσου ξανά ή κατέβασε αυτή τη Βίβλο για να το διαβάσεις χωρίς δίκτυο.',
 			'bible.notInVersion' => 'Αυτό το χωρίο δεν υπάρχει σε αυτή τη μετάφραση.',
@@ -8490,6 +8524,8 @@ extension on TranslationsEl {
 			'documents.admin.file' => 'Αρχείο',
 			'documents.admin.pickFile' => 'Διάλεξε ένα αρχείο PDF ή Word',
 			'documents.admin.fileHint' => 'Από τα Αρχεία ή το τηλέφωνό σου · έως 10 MB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Αντικατάσταση',
 			'documents.admin.uploading' => 'Αποστολή του αρχείου…',
 			'documents.admin.tooLarge' => 'Αυτό το αρχείο είναι πολύ μεγάλο (έως 10 MB).',
@@ -8502,8 +8538,6 @@ extension on TranslationsEl {
 			'documents.admin.category' => 'Κατηγορία',
 			'documents.admin.noCategory' => 'Καμία',
 			'documents.admin.newCategory' => 'Νέα κατηγορία',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Όνομα κατηγορίας',
 			'documents.admin.visibility' => 'Δημοσίευση',
 			'documents.admin.published' => 'Δημοσίευση τώρα',
@@ -9004,6 +9038,8 @@ extension on TranslationsEl {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Δόθηκαν στον Θεό',
 			'finances.report.faithful' => 'Πιστός στο δέκατο',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Προσφορά',
 			'finances.report.savings' => 'Αποταμίευση',
 			'finances.report.debts' => 'Χρέη',
@@ -9016,8 +9052,6 @@ extension on TranslationsEl {
 			'finances.report.debtsDown' => 'μειώνονται',
 			'finances.report.debtsSame' => 'καμία αποπληρωμή αυτόν τον μήνα',
 			'finances.report.noDebt' => 'χωρίς χρέη',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Εισόδημα',
 			'finances.report.tithe' => 'Δέκατο',
 			'finances.report.saved' => 'Αποταμιεύτηκαν',
@@ -9518,6 +9552,8 @@ extension on TranslationsEl {
 			'reading.setAside' => 'Στην άκρη',
 			'reading.empty' => 'Κανένα βιβλίο ακόμη',
 			'reading.emptyText' => 'Πρόσθεσε το βιβλίο που διαβάζεις: οι σελίδες της αναφοράς σου θα το προχωρούν.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Σελίδα ${page} από ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Ολοκληρώθηκε στις ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'βιβλίο τον μήνα ${month}', other: 'βιβλία τον μήνα ${month}', ), 
@@ -9530,8 +9566,6 @@ extension on TranslationsEl {
 			'reading.choose' => 'Διάλεξε το βιβλίο που διαβάστηκε',
 			'reading.change' => 'Αλλαγή',
 			'reading.current' => 'Τρέχον βιβλίο',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Έχεις ήδη διαβάσει έως τη σελίδα ${page}',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Φτάνεις στη σελίδα ${page} από ${total}',
 			'reading.searchHint' => 'Τίτλος ή συγγραφέας',

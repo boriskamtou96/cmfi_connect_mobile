@@ -1780,7 +1780,21 @@
       "mineTime": "Tu: {n} · {time} di preghiera",
       "timerNote": "Il tempo viene aggiunto a \"Preghiera personale\" nel tuo rapporto.",
       "minusOne": "Togli una proclamazione",
-      "set": "Salva"
+      "set": "Salva",
+      "link": {
+        "section": "Con un link",
+        "text": "Chiunque abbia questo link può unirsi al soggetto.",
+        "share": "Condividi il link",
+        "message": "Prega con me su CMFI Connect: {title}",
+        "reset": "Reimposta il link",
+        "resetTitle": "Reimpostare il link?",
+        "resetText": "Il link già condiviso non funzionerà più. Chi prega resta nel soggetto.",
+        "resetDone": "Il link già condiviso non funziona più.",
+        "from": "{name} condivide questo soggetto di preghiera",
+        "note": "Chi prega vedrà il tuo nome, e tu il loro.",
+        "gone": "Questo link non funziona più.",
+        "closed": "Questo soggetto è chiuso: nessun altro può unirsi."
+      }
     },
     "free": {
       "title": "Preghiera personale",

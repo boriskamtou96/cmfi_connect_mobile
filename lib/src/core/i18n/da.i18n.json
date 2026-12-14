@@ -1780,7 +1780,21 @@
       "mineTime": "Dig: {n} · {time} bøn",
       "timerNote": "Tiden lægges til \"Personlig bøn\" i din rapport.",
       "minusOne": "Træk én forkyndelse fra",
-      "set": "Gem"
+      "set": "Gem",
+      "link": {
+        "section": "Med et link",
+        "text": "Alle, der har dette link, kan være med i emnet.",
+        "share": "Del linket",
+        "message": "Bed med mig på CMFI Connect: {title}",
+        "reset": "Nulstil linket",
+        "resetTitle": "Vil du nulstille linket?",
+        "resetText": "Det allerede delte link holder op med at virke. De, der beder, bliver i emnet.",
+        "resetDone": "Det allerede delte link virker ikke længere.",
+        "from": "{name} deler dette bedeemne",
+        "note": "De, der beder, kan se dit navn, og du kan se deres.",
+        "gone": "Dette link virker ikke længere.",
+        "closed": "Dette emne er lukket: ingen flere kan være med."
+      }
     },
     "free": {
       "title": "Personlig bøn",

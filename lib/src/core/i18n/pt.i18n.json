@@ -1780,7 +1780,21 @@
       "mineTime": "Tu: {n} · {time} de oração",
       "timerNote": "O tempo é adicionado a «Oração a sós» no teu relatório.",
       "minusOne": "Retirar uma proclamação",
-      "set": "Guardar"
+      "set": "Guardar",
+      "link": {
+        "section": "Por uma ligação",
+        "text": "Quem tiver esta ligação pode juntar-se ao motivo.",
+        "share": "Partilhar a ligação",
+        "message": "Ora comigo no CMFI Connect: {title}",
+        "reset": "Repor a ligação",
+        "resetTitle": "Repor a ligação?",
+        "resetText": "A ligação já partilhada deixa de funcionar. Quem ora continua no motivo.",
+        "resetDone": "A ligação já partilhada já não funciona.",
+        "from": "{name} partilha este motivo de oração",
+        "note": "Quem ora verá o teu nome, e tu verás os deles.",
+        "gone": "Esta ligação já não funciona.",
+        "closed": "Este motivo está encerrado: já não aceita mais ninguém."
+      }
     },
     "free": {
       "title": "Oração a sós",

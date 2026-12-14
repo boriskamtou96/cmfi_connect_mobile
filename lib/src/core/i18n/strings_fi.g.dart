@@ -4069,6 +4069,7 @@ class _Translations$prayer$importunity$fi extends Translations$prayer$importunit
 	@override String get timerNote => 'Aika lisätään raporttisi kohtaan "Henkilökohtainen rukous".';
 	@override String get minusOne => 'Vähennä yksi julistus';
 	@override String get set => 'Tallenna';
+	@override late final _Translations$prayer$importunity$link$fi link = _Translations$prayer$importunity$link$fi._(_root);
 }
 
 // Path: prayer.free
@@ -5605,6 +5606,27 @@ class _Translations$prayer$importunity$inviteSheet$fi extends Translations$praye
 		one: '${n} kutsu lähetetty',
 		other: '${n} kutsua lähetetty',
 	);
+}
+
+// Path: prayer.importunity.link
+class _Translations$prayer$importunity$link$fi extends Translations$prayer$importunity$link$fr {
+	_Translations$prayer$importunity$link$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get section => 'Linkillä';
+	@override String get text => 'Kuka tahansa, jolla on tämä linkki, voi liittyä aiheeseen.';
+	@override String get share => 'Jaa linkki';
+	@override String message({required Object title}) => 'Rukoile kanssani CMFI Connectissa: ${title}';
+	@override String get reset => 'Nollaa linkki';
+	@override String get resetTitle => 'Nollataanko linkki?';
+	@override String get resetText => 'Jo jaettu linkki lakkaa toimimasta. Rukoilijat pysyvät mukana.';
+	@override String get resetDone => 'Jo jaettu linkki ei enää toimi.';
+	@override String from({required Object name}) => '${name} jakaa tämän rukousaiheen';
+	@override String get note => 'Rukoilijat näkevät nimesi ja sinä heidän nimensä.';
+	@override String get gone => 'Tämä linkki ei enää toimi.';
+	@override String get closed => 'Tämä aihe on suljettu: enempää ei voi liittyä.';
 }
 
 // Path: bible.listen.families
@@ -7835,6 +7857,18 @@ extension on TranslationsFi {
 			'prayer.importunity.timerNote' => 'Aika lisätään raporttisi kohtaan "Henkilökohtainen rukous".',
 			'prayer.importunity.minusOne' => 'Vähennä yksi julistus',
 			'prayer.importunity.set' => 'Tallenna',
+			'prayer.importunity.link.section' => 'Linkillä',
+			'prayer.importunity.link.text' => 'Kuka tahansa, jolla on tämä linkki, voi liittyä aiheeseen.',
+			'prayer.importunity.link.share' => 'Jaa linkki',
+			'prayer.importunity.link.message' => ({required Object title}) => 'Rukoile kanssani CMFI Connectissa: ${title}',
+			'prayer.importunity.link.reset' => 'Nollaa linkki',
+			'prayer.importunity.link.resetTitle' => 'Nollataanko linkki?',
+			'prayer.importunity.link.resetText' => 'Jo jaettu linkki lakkaa toimimasta. Rukoilijat pysyvät mukana.',
+			'prayer.importunity.link.resetDone' => 'Jo jaettu linkki ei enää toimi.',
+			'prayer.importunity.link.from' => ({required Object name}) => '${name} jakaa tämän rukousaiheen',
+			'prayer.importunity.link.note' => 'Rukoilijat näkevät nimesi ja sinä heidän nimensä.',
+			'prayer.importunity.link.gone' => 'Tämä linkki ei enää toimi.',
+			'prayer.importunity.link.closed' => 'Tämä aihe on suljettu: enempää ei voi liittyä.',
 			'prayer.free.title' => 'Henkilökohtainen rukous',
 			'prayer.free.text' => 'Ei retriittiä: aikasi lasketaan kohtaan “Henkilökohtainen rukous”.',
 			'prayer.free.start' => 'Ajasta',
@@ -7976,6 +8010,8 @@ extension on TranslationsFi {
 			'bible.previous' => 'Edellinen luku',
 			'bible.next' => 'Seuraava luku',
 			'bible.markRead' => 'Luin tämän luvun',
+			_ => null,
+		} ?? switch (path) {
 			'bible.markedRead' => 'Luettu tänään',
 			'bible.markReadHint' => 'Lisää 1 luvun raporttisi kohtaan "Raamatun luku".',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'Raportti: ${n} luku luettu tänään', other: 'Raportti: ${n} lukua luettu tänään', ), 
@@ -7988,8 +8024,6 @@ extension on TranslationsFi {
 			'bible.downloadDone' => ({required Object version}) => '${version} on puhelimessasi',
 			'bible.removeDownload' => 'Poista puhelimesta',
 			'bible.removeDownloadTitle' => ({required Object version}) => 'Poistetaanko ${version} puhelimestasi?',
-			_ => null,
-		} ?? switch (path) {
 			'bible.removeDownloadText' => 'Jo lukemasi luvut pysyvät käytettävissä offline-tilassa.',
 			'bible.offline' => 'Tämä luku ei ole vielä puhelimessasi. Palaa verkkoon tai lataa tämä Raamattu lukeaksesi sen ilman verkkoyhteyttä.',
 			'bible.notInVersion' => 'Tätä kohtaa ei ole tässä käännöksessä.',
@@ -8490,6 +8524,8 @@ extension on TranslationsFi {
 			'documents.admin.file' => 'Tiedosto',
 			'documents.admin.pickFile' => 'Valitse PDF- tai Word-tiedosto',
 			'documents.admin.fileHint' => 'Tiedostoista tai puhelimestasi · enintään 10 Mt',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.replace' => 'Korvaa',
 			'documents.admin.uploading' => 'Lähetetään tiedostoa…',
 			'documents.admin.tooLarge' => 'Tiedosto on liian suuri (enintään 10 Mt).',
@@ -8502,8 +8538,6 @@ extension on TranslationsFi {
 			'documents.admin.category' => 'Luokka',
 			'documents.admin.noCategory' => 'Ei mitään',
 			'documents.admin.newCategory' => 'Uusi luokka',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.newCategoryHint' => 'Luokan nimi',
 			'documents.admin.visibility' => 'Julkaisu',
 			'documents.admin.published' => 'Julkaise nyt',
@@ -9004,6 +9038,8 @@ extension on TranslationsFi {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Annettu Jumalalle',
 			'finances.report.faithful' => 'Uskollinen kymmenyksissä',
+			_ => null,
+		} ?? switch (path) {
 			'finances.report.offering' => 'Uhrilahja',
 			'finances.report.savings' => 'Säästöt',
 			'finances.report.debts' => 'Velat',
@@ -9016,8 +9052,6 @@ extension on TranslationsFi {
 			'finances.report.debtsDown' => 'vähenevät',
 			'finances.report.debtsSame' => 'ei lyhennyksiä tässä kuussa',
 			'finances.report.noDebt' => 'ei velkaa',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.income' => 'Tulot',
 			'finances.report.tithe' => 'Kymmenykset',
 			'finances.report.saved' => 'Säästetty',
@@ -9518,6 +9552,8 @@ extension on TranslationsFi {
 			'reading.setAside' => 'Sivuun jätetyt',
 			'reading.empty' => 'Ei vielä kirjoja',
 			'reading.emptyText' => 'Lisää lukemasi kirja: raporttisi sivut vievät sitä eteenpäin.',
+			_ => null,
+		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Sivu ${page}/${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Luettu loppuun ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'kirja · ${month}', other: 'kirjaa · ${month}', ), 
@@ -9530,8 +9566,6 @@ extension on TranslationsFi {
 			'reading.choose' => 'Valitse luettava kirja',
 			'reading.change' => 'Vaihda',
 			'reading.current' => 'Nykyinen kirja',
-			_ => null,
-		} ?? switch (path) {
 			'reading.readUpTo' => ({required Object page}) => 'Luettu jo sivulle ${page} asti',
 			'reading.willReach' => ({required Object page, required Object total}) => 'Pääset sivulle ${page}/${total}',
 			'reading.searchHint' => 'Nimeke tai kirjoittaja',

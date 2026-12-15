@@ -1,9 +1,10 @@
 Neu in CMFI Connect
-• Bibel: als Hörbibel (französische Stimme von Trésorsonore) und eine neue Startseite zum Studieren
-• Bibellexikon, Griechisch und Hebräisch Wort für Wort
-• Verse nach Thema suchen
-• Lade Freunde und Jünger ein
-• Benachrichtigungen mit Bild auf dem iPhone
-• Neue Tableiste auf dem iPhone
-• Geteilte Inhalte mit den Android- und iPhone-Links der App
+• Bibel: neue Startseite „Studieren“, Hören in mehreren Sprachen, Suche nach Thema, Versbilder, Wörterbuch, Griechisch und Hebräisch
+• Vertiefte Meditation „Das Feuer“ und Meine Gehorsamsschritte
+• Lieder zum Anhören
+• Meine Finanzen: Zusagen, Monatsplan, Bilanz
+• Suche in der ganzen App
+• Deine Bibelnotizen und Markierungen in deinem Konto gesichert
+• Einem Fürbitte-Anliegen per Link beitreten
+• Die App in 32 Sprachen
 • Fehlerbehebungen

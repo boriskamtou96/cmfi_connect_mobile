@@ -1,9 +1,10 @@
 What's new in CMFI Connect
-• Bible: listen to it in audio (French voice by Trésorsonore) and a new home to study it
-• Bible dictionary, Greek and Hebrew word by word
-• Search verses by theme
-• Invite your friends and your disciples
-• Notifications with pictures on iPhone
-• New tab bar on iPhone
-• Shares now carry the Android and iPhone links of the app
+• Bible: a new « Study » home, listening in several languages, search by theme, verse pictures, dictionary, Greek and Hebrew
+• Deeper meditation « The fire » and My obediences
+• Hymns to listen to
+• My finances: commitments, monthly plan, review
+• Search across the whole app
+• Your Bible notes and marks kept on your account
+• Join an importunity topic through a link
+• The app in 32 languages
 • Fixes

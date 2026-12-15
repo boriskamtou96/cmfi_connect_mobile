@@ -1,9 +1,10 @@
 Novedades de CMFI Connect
-• Biblia: escúchala en audio (voz francesa de Trésorsonore) y un nuevo inicio para estudiarla
-• Diccionario bíblico, griego y hebreo palabra por palabra
-• Busca versículos por tema
-• Invita a tus amigos y a tus discípulos
-• Notificaciones con imagen en iPhone
-• Nueva barra de pestañas en iPhone
-• Lo que compartes lleva los enlaces Android y iPhone de la app
+• Biblia: nueva página «Estudiar», escucha en varios idiomas, búsqueda por tema, imágenes de versículos, diccionario, griego y hebreo
+• Meditación profunda «El fuego» y Mis obediencias
+• Himnos para escuchar
+• Mis finanzas: compromisos, plan del mes, balance
+• Búsqueda en toda la app
+• Tus notas y marcas de la Biblia guardadas en tu cuenta
+• Unirte a un tema de importunidad con un enlace
+• La app en 32 idiomas
 • Correcciones

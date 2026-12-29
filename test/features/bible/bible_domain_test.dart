@@ -107,6 +107,40 @@ void main() {
       expect(read('23'), isNull);
     });
 
+    test('found at the end of a sentence, with its verse only', () {
+      (int, String, int)? read(String text) {
+        expect(
+          referenceAtEnd(text, sampleBibleBooks) == null ||
+              mayEndWithReference(text),
+          isTrue,
+        );
+        return switch (referenceAtEnd(text, sampleBibleBooks)) {
+          (:final start, end: _, :final place, :final last) => (
+            start,
+            place.key,
+            last,
+          ),
+          null => null,
+        };
+      }
+
+      expect(read('Jean 3.16'), (0, 'JHN.3.16', 16));
+      expect(read('comme dit Jean 3:16-18 '), (10, 'JHN.3.16', 18));
+      expect(read('(1 Jean 1.9'), (1, '1JN.1.9', 9));
+      expect(read('1jean 1.9'), (0, '1JN.1.9', 9));
+      expect(read('Jn 3.16'), (0, 'JHN.3.16', 16));
+      expect(read('voir jn 3,16'), (5, 'JHN.3.16', 16));
+      expect(read('Ps 23.1'), (0, 'PSA.23.1', 1));
+      // a chapter alone, an hour, a sum, a word, no such chapter
+      expect(read('Jean 3'), isNull);
+      expect(read('on finit à 10:30'), isNull);
+      expect(read('le 3.16'), isNull);
+      expect(read('12 3.16'), isNull);
+      expect(read('Jean 45.2'), isNull);
+      expect(read('Jean 3.16 est'), isNull);
+      expect(read(''), isNull);
+    });
+
     test('its label names the verses, in ranges', () {
       const chapter = BibleRef('JHN', 3);
       expect(bibleLabel(chapter, sampleBibleBooks), 'Jean 3');

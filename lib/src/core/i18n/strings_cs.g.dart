@@ -85,6 +85,8 @@ class TranslationsCs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$cs meditation = _Translations$meditation$cs._(_root);
 	@override late final _Translations$memorize$cs memorize = _Translations$memorize$cs._(_root);
 	@override late final _Translations$souls$cs souls = _Translations$souls$cs._(_root);
+	@override late final _Translations$notebook$cs notebook = _Translations$notebook$cs._(_root);
+	@override late final _Translations$sermons$cs sermons = _Translations$sermons$cs._(_root);
 	@override late final _Translations$finances$cs finances = _Translations$finances$cs._(_root);
 	@override late final _Translations$fasts$cs fasts = _Translations$fasts$cs._(_root);
 	@override late final _Translations$received$cs received = _Translations$received$cs._(_root);
@@ -100,6 +102,7 @@ class TranslationsCs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$cs sheetImport = _Translations$sheetImport$cs._(_root);
 	@override late final _Translations$donation$cs donation = _Translations$donation$cs._(_root);
 	@override late final _Translations$tour$cs tour = _Translations$tour$cs._(_root);
+	@override late final _Translations$books$cs books = _Translations$books$cs._(_root);
 }
 
 // Path: app
@@ -917,6 +920,8 @@ class _Translations$premium$cs extends Translations$premium$fr {
 	@override String get exportTitle => 'Export a import hlášení';
 	@override String get exportText => 'Po týdnech nebo měsících, jako PDF nebo Excel.';
 	@override late final _Translations$premium$welcome$cs welcome = _Translations$premium$welcome$cs._(_root);
+	@override String get sermonsTitle => 'Tvé poznámky, tvá kázání';
+	@override String get sermonsText => 'Kolik poznámek a kázání chceš, i v PDF.';
 }
 
 // Path: homeWidget
@@ -2170,6 +2175,99 @@ class _Translations$souls$cs extends Translations$souls$fr {
 	@override String get prayerChannel => 'Modlitba za duše';
 }
 
+// Path: notebook
+class _Translations$notebook$cs extends Translations$notebook$fr {
+	_Translations$notebook$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Můj zápisník';
+	@override String get moreSubtitle => 'Bohoslužby, vyučování, co si odnášíš';
+	@override String get add => 'Nová poznámka';
+	@override String get search => 'Hledat v poznámkách…';
+	@override String get empty => 'Zapiš si, co si odnášíš z bohoslužby nebo vyučování a co chceš uvést do praxe.';
+	@override String get none => 'Žádná poznámka neodpovídá.';
+	@override String get speakerHint => 'Kdo mluvil? (nepovinné)';
+	@override String get practice => 'Uvést do praxe';
+	@override String get practiceHint => 'Co se rozhoduji udělat';
+	@override String get practiceShort => 'Do praxe';
+	@override String get momentHint => 'Co si odsud odnášíš…';
+	@override String listenFrom({required Object time}) => 'Poslouchat od ${time}';
+	@override String get take => 'Dělat si poznámky';
+	@override String get deleteTitle => 'Smazat tuto poznámku?';
+	@override String get tooLong => 'Tato poznámka je příliš dlouhá: pokračuj v další.';
+	@override String get limitTitle => 'Více poznámek s Premium';
+	@override String get limitText => 'Bez Premium si uchováš 5 poznámek a ty, které máš, ti zůstanou. S Premium: kolik chceš, i v PDF k tisku.';
+	@override String get heading => 'Nadpis';
+	@override String get key => 'K zapamatování';
+	@override String get keyHint => 'Co si chci zapamatovat';
+	@override String get list => 'Seznam';
+	@override String get hideKeyboard => 'Zavřít klávesnici';
+	@override String momentAt({required Object time}) => 'Poznamenat v ${time}';
+	@override String get undo => 'Vrátit poslední změnu';
+	@override String get redo => 'Znovu';
+	@override String get arrange => 'Přeuspořádat';
+	@override String get pin => 'Připnout';
+	@override String get unpin => 'Odepnout';
+	@override String get pinned => 'Připnuté';
+	@override String get reread => 'Přečíst znovu';
+	@override String get verses => 'Verše';
+	@override String get practiceDone => 'Hotové';
+	@override String get practiceEmpty => 'V poznámce klepni na „Do praxe“: co se rozhodneš udělat, najdeš tady, a pokud chceš, i s připomínkou.';
+	@override String get versesEmpty => 'Verše, které přidáš do poznámek, najdeš tady v pořadí Bible.';
+	@override String get tipVerse => 'Napiš v poznámce „John 3:16“: verš se ti nabídne i s textem.';
+	@override String get tipMoment => 'Během vyučování si ulož minutu, kterou slyšíš: jedním klepnutím ji přehraješ znovu.';
+	@override String get tipPractice => 'Napiš, co se rozhodneš udělat, vyber připomínku a po splnění to odškrtni.';
+	@override String get saved => 'Uloženo';
+	@override String get resume => 'Pokračovat v poznámce';
+}
+
+// Path: sermons
+class _Translations$sermons$cs extends Translations$sermons$fr {
+	_Translations$sermons$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Moje kázání';
+	@override String get moreSubtitle => 'Připravuj, kaž a uchovávej svá poselství';
+	@override String get add => 'Nové kázání';
+	@override String get search => 'Hledat kázání…';
+	@override String get empty => 'Připrav si tu své další poselství: osnovu, verše, poznámky. Pak je kaž přímo z telefonu.';
+	@override String get none => 'Žádné kázání neodpovídá.';
+	@override String get untitled => 'Bez názvu';
+	@override late final _Translations$sermons$starts$cs starts = _Translations$sermons$starts$cs._(_root);
+	@override late final _Translations$sermons$outline$cs outline = _Translations$sermons$outline$cs._(_root);
+	@override String get titleHint => 'Název poselství';
+	@override String get placeHint => 'Kde? (nepovinné)';
+	@override String get pointHint => 'Název této části';
+	@override String get textHint => 'Piš sem…';
+	@override String get point => 'Bod';
+	@override String get passage => 'Verš';
+	@override String get length => 'Plánovaná délka';
+	@override String estimate({required Object time}) => 'Asi ${time} kázání';
+	@override String get move => 'Přesunout';
+	@override String get preach => 'Kázat';
+	@override String left({required Object time}) => 'Zbývá ${time}';
+	@override String over({required Object time}) => 'O ${time} déle';
+	@override String get nextPoint => 'Další bod';
+	@override String get previousPoint => 'Předchozí bod';
+	@override String get finishTitle => 'Máš hotovo?';
+	@override String get note => 'Zaznamenat, že jsem to kázal(a)';
+	@override String get leave => 'Odejít bez záznamu';
+	@override String get noted => 'Zaznamenáno';
+	@override String get deleteTitle => 'Smazat toto kázání?';
+	@override String get tooLong => 'Toto kázání je příliš dlouhé: pokračování začni v jiném.';
+	@override String get limitTitle => 'Více kázání s Premium';
+	@override String get limitText => 'Bez Premium připravuješ jedno kázání najednou a to, které máš, ti zůstane. S Premium: kolik chceš, i v PDF k tisku.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: 'Kázáno ${n}krát',
+		few: 'Kázáno ${n}krát',
+		other: 'Kázáno ${n}krát',
+	);
+}
+
 // Path: finances
 class _Translations$finances$cs extends Translations$finances$fr {
 	_Translations$finances$cs._(TranslationsCs root) : this._root = root, super.internal(root);
@@ -2618,6 +2716,7 @@ class _Translations$reading$cs extends Translations$reading$fr {
 	@override String get editTitle => 'Upravit knihu';
 	@override String get save => 'Uložit';
 	@override String get saved => 'Kniha upravena.';
+	@override String get already => 'Tuto knihu už ve své četbě máš.';
 }
 
 // Path: games
@@ -2834,6 +2933,41 @@ class _Translations$tour$cs extends Translations$tour$fr {
 	@override String get replayed => 'Hotovo: každá sekce se při tvé příští návštěvě představí znovu.';
 	@override late final _Translations$tour$spaces$cs spaces = _Translations$tour$spaces$cs._(_root);
 	@override late final _Translations$tour$steps$cs steps = _Translations$tour$steps$cs._(_root);
+}
+
+// Path: books
+class _Translations$books$cs extends Translations$books$fr {
+	_Translations$books$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Knihy';
+	@override String get moreSubtitle => 'Katalog ZTF Books';
+	@override String get search => 'Název, autor nebo téma';
+	@override String get free => 'Zdarma';
+	@override String get freeRow => 'Ke čtení zdarma';
+	@override String get newest => 'Novinky';
+	@override String get series => 'Série';
+	@override String get topics => 'Témata';
+	@override String get none => 'Žádná kniha neodpovídá.';
+	@override String get language => 'Jazyk knih';
+	@override String get allLanguages => 'Všechny jazyky';
+	@override String get source => 'Katalog ZTF Books';
+	@override String get about => 'O knize';
+	@override String get readMore => 'Číst dál';
+	@override String get editions => 'V jiných jazycích';
+	@override String get readFree => 'Číst zdarma';
+	@override String get freeNote => 'Zdarma na webu ZTF Books.';
+	@override String get openApp => 'Zobrazit aplikaci ZTF Books';
+	@override String get appNote => 'Tato kniha se čte v aplikaci ZTF Books.';
+	@override String get bookPage => 'Zobrazit stránku knihy';
+	@override String get addReading => 'Přidat do mé četby';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: '${n} kniha',
+		few: '${n} knihy',
+		other: '${n} knih',
+	);
 }
 
 // Path: welcome.seek
@@ -4638,6 +4772,36 @@ class _Translations$souls$csv$cs extends Translations$souls$csv$fr {
 	@override String get stage => 'Fáze';
 	@override String get next => 'Další kontakt';
 	@override String get notes => 'Poznámky';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$cs extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Začít s';
+	@override String get message => 'Poselství ve třech bodech';
+	@override String get study => 'Biblické studium';
+	@override String get blank => 'Prázdná stránka';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$cs extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Úvod';
+	@override String get first => 'První bod';
+	@override String get second => 'Druhý bod';
+	@override String get third => 'Třetí bod';
+	@override String get conclusion => 'Závěr a výzva';
+	@override String get says => 'Co text říká';
+	@override String get means => 'Co to znamená';
+	@override String get changes => 'Co to pro nás mění';
 }
 
 // Path: finances.envelopes
@@ -7707,6 +7871,8 @@ extension on TranslationsCs {
 			'premium.welcome.statsText' => 'Jak rostou, týden za týdnem.',
 			'premium.welcome.offlineText' => 'Poslouchej poselství kdekoli.',
 			'premium.welcome.supportText' => 'Aplikace žije a roste pro celé společenství.',
+			'premium.sermonsTitle' => 'Tvé poznámky, tvá kázání',
+			'premium.sermonsText' => 'Kolik poznámek a kázání chceš, i v PDF.',
 			'homeWidget.title' => 'Dnes',
 			'homeWidget.done' => 'Hotovo',
 			'homeWidget.todo' => 'K vyplnění',
@@ -8177,10 +8343,10 @@ extension on TranslationsCs {
 			'bible.searchThemesAll' => 'Zobrazit vše',
 			'bible.open' => ({required Object reference}) => 'Otevřít ${reference}',
 			'bible.previous' => 'Předchozí kapitola',
-			'bible.next' => 'Další kapitola',
-			'bible.markRead' => 'Tuto kapitolu jsem přečetl',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Další kapitola',
+			'bible.markRead' => 'Tuto kapitolu jsem přečetl',
 			'bible.markedRead' => 'Dnes přečteno',
 			'bible.markReadHint' => 'Přidá 1 kapitolu k položce „Čtení Bible“ ve tvém hlášení.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Hlášení: dnes přečtena ${n} kapitola', few: 'Hlášení: dnes přečteny ${n} kapitoly', other: 'Hlášení: dnes přečteno ${n} kapitol', ), 
@@ -8691,10 +8857,10 @@ extension on TranslationsCs {
 			'documents.admin.edit' => 'Upravit dokument',
 			'documents.admin.empty' => 'Zatím žádný dokument. Klepni na „Nový dokument“ a zveřejni ho.',
 			'documents.admin.file' => 'Soubor',
-			'documents.admin.pickFile' => 'Vyber soubor PDF nebo Word',
-			'documents.admin.fileHint' => 'Ze Souborů nebo z telefonu · nejvýše 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Vyber soubor PDF nebo Word',
+			'documents.admin.fileHint' => 'Ze Souborů nebo z telefonu · nejvýše 10 MB',
 			'documents.admin.replace' => 'Nahradit',
 			'documents.admin.uploading' => 'Odesílání souboru…',
 			'documents.admin.tooLarge' => 'Tento soubor je příliš velký (nejvýše 10 MB).',
@@ -9065,6 +9231,87 @@ extension on TranslationsCs {
 			'souls.prayerTitle' => 'Modli se za duši',
 			'souls.prayerBody' => 'Udělej si chvíli a pomodli se za dnešní osobu.',
 			'souls.prayerChannel' => 'Modlitba za duše',
+			'notebook.title' => 'Můj zápisník',
+			'notebook.moreSubtitle' => 'Bohoslužby, vyučování, co si odnášíš',
+			'notebook.add' => 'Nová poznámka',
+			'notebook.search' => 'Hledat v poznámkách…',
+			'notebook.empty' => 'Zapiš si, co si odnášíš z bohoslužby nebo vyučování a co chceš uvést do praxe.',
+			'notebook.none' => 'Žádná poznámka neodpovídá.',
+			'notebook.speakerHint' => 'Kdo mluvil? (nepovinné)',
+			'notebook.practice' => 'Uvést do praxe',
+			'notebook.practiceHint' => 'Co se rozhoduji udělat',
+			'notebook.practiceShort' => 'Do praxe',
+			'notebook.momentHint' => 'Co si odsud odnášíš…',
+			'notebook.listenFrom' => ({required Object time}) => 'Poslouchat od ${time}',
+			'notebook.take' => 'Dělat si poznámky',
+			'notebook.deleteTitle' => 'Smazat tuto poznámku?',
+			'notebook.tooLong' => 'Tato poznámka je příliš dlouhá: pokračuj v další.',
+			'notebook.limitTitle' => 'Více poznámek s Premium',
+			'notebook.limitText' => 'Bez Premium si uchováš 5 poznámek a ty, které máš, ti zůstanou. S Premium: kolik chceš, i v PDF k tisku.',
+			'notebook.heading' => 'Nadpis',
+			'notebook.key' => 'K zapamatování',
+			'notebook.keyHint' => 'Co si chci zapamatovat',
+			'notebook.list' => 'Seznam',
+			'notebook.hideKeyboard' => 'Zavřít klávesnici',
+			'notebook.momentAt' => ({required Object time}) => 'Poznamenat v ${time}',
+			'notebook.undo' => 'Vrátit poslední změnu',
+			'notebook.redo' => 'Znovu',
+			'notebook.arrange' => 'Přeuspořádat',
+			'notebook.pin' => 'Připnout',
+			'notebook.unpin' => 'Odepnout',
+			'notebook.pinned' => 'Připnuté',
+			'notebook.reread' => 'Přečíst znovu',
+			'notebook.verses' => 'Verše',
+			'notebook.practiceDone' => 'Hotové',
+			'notebook.practiceEmpty' => 'V poznámce klepni na „Do praxe“: co se rozhodneš udělat, najdeš tady, a pokud chceš, i s připomínkou.',
+			'notebook.versesEmpty' => 'Verše, které přidáš do poznámek, najdeš tady v pořadí Bible.',
+			'notebook.tipVerse' => 'Napiš v poznámce „John 3:16“: verš se ti nabídne i s textem.',
+			'notebook.tipMoment' => 'Během vyučování si ulož minutu, kterou slyšíš: jedním klepnutím ji přehraješ znovu.',
+			'notebook.tipPractice' => 'Napiš, co se rozhodneš udělat, vyber připomínku a po splnění to odškrtni.',
+			'notebook.saved' => 'Uloženo',
+			'notebook.resume' => 'Pokračovat v poznámce',
+			'sermons.title' => 'Moje kázání',
+			'sermons.moreSubtitle' => 'Připravuj, kaž a uchovávej svá poselství',
+			'sermons.add' => 'Nové kázání',
+			'sermons.search' => 'Hledat kázání…',
+			'sermons.empty' => 'Připrav si tu své další poselství: osnovu, verše, poznámky. Pak je kaž přímo z telefonu.',
+			'sermons.none' => 'Žádné kázání neodpovídá.',
+			'sermons.untitled' => 'Bez názvu',
+			'sermons.starts.title' => 'Začít s',
+			'sermons.starts.message' => 'Poselství ve třech bodech',
+			'sermons.starts.study' => 'Biblické studium',
+			'sermons.starts.blank' => 'Prázdná stránka',
+			'sermons.outline.intro' => 'Úvod',
+			'sermons.outline.first' => 'První bod',
+			'sermons.outline.second' => 'Druhý bod',
+			'sermons.outline.third' => 'Třetí bod',
+			'sermons.outline.conclusion' => 'Závěr a výzva',
+			'sermons.outline.says' => 'Co text říká',
+			'sermons.outline.means' => 'Co to znamená',
+			'sermons.outline.changes' => 'Co to pro nás mění',
+			'sermons.titleHint' => 'Název poselství',
+			'sermons.placeHint' => 'Kde? (nepovinné)',
+			'sermons.pointHint' => 'Název této části',
+			'sermons.textHint' => 'Piš sem…',
+			'sermons.point' => 'Bod',
+			'sermons.passage' => 'Verš',
+			'sermons.length' => 'Plánovaná délka',
+			'sermons.estimate' => ({required Object time}) => 'Asi ${time} kázání',
+			'sermons.move' => 'Přesunout',
+			'sermons.preach' => 'Kázat',
+			'sermons.left' => ({required Object time}) => 'Zbývá ${time}',
+			'sermons.over' => ({required Object time}) => 'O ${time} déle',
+			'sermons.nextPoint' => 'Další bod',
+			'sermons.previousPoint' => 'Předchozí bod',
+			'sermons.finishTitle' => 'Máš hotovo?',
+			'sermons.note' => 'Zaznamenat, že jsem to kázal(a)',
+			'sermons.leave' => 'Odejít bez záznamu',
+			'sermons.noted' => 'Zaznamenáno',
+			'sermons.deleteTitle' => 'Smazat toto kázání?',
+			'sermons.tooLong' => 'Toto kázání je příliš dlouhé: pokračování začni v jiném.',
+			'sermons.limitTitle' => 'Více kázání s Premium',
+			'sermons.limitText' => 'Bez Premium připravuješ jedno kázání najednou a to, které máš, ti zůstane. S Premium: kolik chceš, i v PDF k tisku.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Kázáno ${n}krát', few: 'Kázáno ${n}krát', other: 'Kázáno ${n}krát', ), 
 			'finances.reminderTitle' => 'Tvoje finanční bilance',
 			'finances.reminderBody' => 'Měsíc končí: věnuj dvě minuty tomu, abys ho prošel před Bohem.',
 			'finances.reminderChannel' => 'Měsíční finanční bilance',
@@ -9124,6 +9371,8 @@ extension on TranslationsCs {
 			'finances.addEnvelope' => 'Přidat obálku',
 			'finances.envelopeName' => 'Název obálky',
 			'finances.savingsTitle' => 'Úspory',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} tvých příjmů tento měsíc',
 			'finances.savingsGoal' => ({required Object percent}) => 'Cíl: ${percent}',
 			'finances.savingsBalance' => 'Celkem ušetřeno',
@@ -9207,8 +9456,6 @@ extension on TranslationsCs {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Dáno Bohu',
 			'finances.report.faithful' => 'Věrný v desátku',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Dar',
 			'finances.report.savings' => 'Úspory',
 			'finances.report.debts' => 'Dluhy',
@@ -9638,6 +9885,8 @@ extension on TranslationsCs {
 			'gamification.cap.none' => 'Tento týden žádný cíl.',
 			'gamification.cap.noneText' => 'Taky dobře: můžeš si ho vybrat, kdy budeš chtít.',
 			'gamification.cap.choose' => 'Vybrat cíl',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.change' => 'Změnit',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} z ${target}',
 			'gamification.cap.kept' => 'Cíl splněn. Výborně!',
@@ -9721,8 +9970,6 @@ extension on TranslationsCs {
 			'reading.setAside' => 'Odložené',
 			'reading.empty' => 'Zatím žádná kniha',
 			'reading.emptyText' => 'Přidej knihu, kterou čteš: strany z tvého hlášení ji posunou dál.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Strana ${page} z ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Dočteno ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'kniha · ${month}', few: 'knihy · ${month}', other: 'knih · ${month}', ), 
@@ -9767,6 +10014,7 @@ extension on TranslationsCs {
 			'reading.editTitle' => 'Upravit knihu',
 			'reading.save' => 'Uložit',
 			'reading.saved' => 'Kniha upravena.',
+			'reading.already' => 'Tuto knihu už ve své četbě máš.',
 			'games.soonTitle' => 'Hry už brzy',
 			'games.soonText' => 'Uč se Slovo při hře: úrovně, body a žebříček mezi členy. Ještě chvilku strpení!',
 			'games.start' => 'Začít',
@@ -10033,6 +10281,28 @@ extension on TranslationsCs {
 			'tour.steps.documentsCategories.text' => 'Procházej knihovnu téma po tématu.',
 			'tour.steps.notificationsInbox.title' => 'Oznámení',
 			'tour.steps.notificationsInbox.text' => 'Novinky od tvých vedoucích přicházejí sem, s jejich obrázky a soubory PDF.',
+			'books.title' => 'Knihy',
+			'books.moreSubtitle' => 'Katalog ZTF Books',
+			'books.search' => 'Název, autor nebo téma',
+			'books.free' => 'Zdarma',
+			'books.freeRow' => 'Ke čtení zdarma',
+			'books.newest' => 'Novinky',
+			'books.series' => 'Série',
+			'books.topics' => 'Témata',
+			'books.none' => 'Žádná kniha neodpovídá.',
+			'books.language' => 'Jazyk knih',
+			'books.allLanguages' => 'Všechny jazyky',
+			'books.source' => 'Katalog ZTF Books',
+			'books.about' => 'O knize',
+			'books.readMore' => 'Číst dál',
+			'books.editions' => 'V jiných jazycích',
+			'books.readFree' => 'Číst zdarma',
+			'books.freeNote' => 'Zdarma na webu ZTF Books.',
+			'books.openApp' => 'Zobrazit aplikaci ZTF Books',
+			'books.appNote' => 'Tato kniha se čte v aplikaci ZTF Books.',
+			'books.bookPage' => 'Zobrazit stránku knihy',
+			'books.addReading' => 'Přidat do mé četby',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kniha', few: '${n} knihy', other: '${n} knih', ), 
 			_ => null,
 		};
 	}

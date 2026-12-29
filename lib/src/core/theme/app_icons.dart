@@ -333,6 +333,31 @@ abstract final class AppIcons {
   static const dictionary = PhosphorIconsRegular.books;
   static const originalText = PhosphorIconsRegular.scroll;
 
+  // Mon cahier de notes
+  static const notebookTile = PhosphorIconsDuotone.notebook;
+  static const takeNotes = PhosphorIconsRegular.notebook;
+  static const notesTaken = PhosphorIconsFill.notebook;
+  static const noteHeading = PhosphorIconsRegular.textT;
+  static const noteList = PhosphorIconsRegular.listBullets;
+  static const noteKey = PhosphorIconsRegular.highlighter;
+  static const notePractice = PhosphorIconsRegular.checkCircle;
+  static const noteUndo = PhosphorIconsRegular.arrowUUpLeft;
+  static const noteRedo = PhosphorIconsRegular.arrowUUpRight;
+  static const noteDrag = PhosphorIconsRegular.dotsSixVertical;
+  static const noteReread = PhosphorIconsRegular.clockCounterClockwise;
+  static const hideKeyboard = PhosphorIconsRegular.keyboard;
+  static const pinFilled = PhosphorIconsFill.pushPin;
+
+  // Mes prédications
+  static const sermonsTile = PhosphorIconsDuotone.microphoneStage;
+  static const sermonPoint = PhosphorIconsRegular.textHOne;
+  static const sermonText = PhosphorIconsRegular.textAlignLeft;
+  static const sermonPassage = PhosphorIconsRegular.bookOpenText;
+  static const reorder = PhosphorIconsRegular.dotsSixVertical;
+  static const textSmaller = PhosphorIconsRegular.magnifyingGlassMinus;
+  static const textLarger = PhosphorIconsRegular.magnifyingGlassPlus;
+  static const chevronUp = PhosphorIconsRegular.caretUp;
+
   // Suivi des âmes
   static const soulsTile = PhosphorIconsDuotone.footprints;
   static const addNote = PhosphorIconsRegular.notePencil;
@@ -384,6 +409,10 @@ abstract final class AppIcons {
   static const categoryClothing = PhosphorIconsDuotone.tShirt;
   static const categoryLeisure = PhosphorIconsDuotone.confetti;
   static const categoryOther = PhosphorIconsDuotone.envelopeSimple;
+
+  /// Livres: the ZTF Books catalogue.
+  static const booksTile = PhosphorIconsDuotone.bookOpenUser;
+  static const booksLanguage = PhosphorIconsRegular.translate;
 
   /// Mes lectures: the books of the LLC item.
   static const readingTile = PhosphorIconsDuotone.bookOpen;

@@ -85,6 +85,8 @@ class TranslationsSr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$sr meditation = _Translations$meditation$sr._(_root);
 	@override late final _Translations$memorize$sr memorize = _Translations$memorize$sr._(_root);
 	@override late final _Translations$souls$sr souls = _Translations$souls$sr._(_root);
+	@override late final _Translations$notebook$sr notebook = _Translations$notebook$sr._(_root);
+	@override late final _Translations$sermons$sr sermons = _Translations$sermons$sr._(_root);
 	@override late final _Translations$finances$sr finances = _Translations$finances$sr._(_root);
 	@override late final _Translations$fasts$sr fasts = _Translations$fasts$sr._(_root);
 	@override late final _Translations$received$sr received = _Translations$received$sr._(_root);
@@ -100,6 +102,7 @@ class TranslationsSr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$sr sheetImport = _Translations$sheetImport$sr._(_root);
 	@override late final _Translations$donation$sr donation = _Translations$donation$sr._(_root);
 	@override late final _Translations$tour$sr tour = _Translations$tour$sr._(_root);
+	@override late final _Translations$books$sr books = _Translations$books$sr._(_root);
 }
 
 // Path: app
@@ -917,6 +920,8 @@ class _Translations$premium$sr extends Translations$premium$fr {
 	@override String get exportTitle => 'Извези и увези свој извештај';
 	@override String get exportText => 'По недељи или по месецу, као PDF или Excel.';
 	@override late final _Translations$premium$welcome$sr welcome = _Translations$premium$welcome$sr._(_root);
+	@override String get sermonsTitle => 'Твоје белешке и проповеди';
+	@override String get sermonsText => 'Колико год белешки и проповеди желиш, уз PDF.';
 }
 
 // Path: homeWidget
@@ -2170,6 +2175,99 @@ class _Translations$souls$sr extends Translations$souls$fr {
 	@override String get prayerChannel => 'Молитва за душе';
 }
 
+// Path: notebook
+class _Translations$notebook$sr extends Translations$notebook$fr {
+	_Translations$notebook$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Моја свеска';
+	@override String get moreSubtitle => 'Богослужења, поуке, оно што памтиш';
+	@override String get add => 'Нова белешка';
+	@override String get search => 'Тражи у мојим белешкама…';
+	@override String get empty => 'Запиши овде шта памтиш са богослужења или из поуке и шта желиш да примениш.';
+	@override String get none => 'Ниједна белешка не одговара.';
+	@override String get speakerHint => 'Ко је говорио? (необавезно)';
+	@override String get practice => 'За примену';
+	@override String get practiceHint => 'Шта одлучујем да урадим';
+	@override String get practiceShort => 'Примени';
+	@override String get momentHint => 'Шта памтиш одавде…';
+	@override String listenFrom({required Object time}) => 'Слушај од ${time}';
+	@override String get take => 'Прави белешке';
+	@override String get deleteTitle => 'Обрисати ову белешку?';
+	@override String get tooLong => 'Ова белешка је предугачка: настави у другој.';
+	@override String get limitTitle => 'Више белешки уз Premium';
+	@override String get limitText => 'Без Premium-а чуваш 5 белешки, а оне које имаш остају твоје. Уз Premium: колико желиш, и у PDF-у за штампу.';
+	@override String get heading => 'Наслов';
+	@override String get key => 'За памћење';
+	@override String get keyHint => 'Шта желим да запамтим';
+	@override String get list => 'Листа';
+	@override String get hideKeyboard => 'Затвори тастатуру';
+	@override String momentAt({required Object time}) => 'Забележи на ${time}';
+	@override String get undo => 'Поништи последњу измену';
+	@override String get redo => 'Понови';
+	@override String get arrange => 'Промени редослед';
+	@override String get pin => 'Закачи';
+	@override String get unpin => 'Откачи';
+	@override String get pinned => 'Закачене';
+	@override String get reread => 'Прочитај поново';
+	@override String get verses => 'Стихови';
+	@override String get practiceDone => 'Урађено';
+	@override String get practiceEmpty => 'У белешци додирни „Примени“: оно што одлучиш да урадиш сакупља се овде, са подсетником ако желиш.';
+	@override String get versesEmpty => 'Стихови које додаш у белешке сакупљају се овде, по реду Библије.';
+	@override String get tipVerse => 'Напиши „John 3:16“ у белешци: стих ти се нуди заједно са текстом.';
+	@override String get tipMoment => 'Током поуке сачувај минут који слушаш: један додир га поново пушта.';
+	@override String get tipPractice => 'Запиши шта одлучујеш да урадиш, изабери подсетник и штиклирај кад је урађено.';
+	@override String get saved => 'Сачувано';
+	@override String get resume => 'Настави моју белешку';
+}
+
+// Path: sermons
+class _Translations$sermons$sr extends Translations$sermons$fr {
+	_Translations$sermons$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Моје проповеди';
+	@override String get moreSubtitle => 'Припреми, проповедај и чувај своје поруке';
+	@override String get add => 'Нова проповед';
+	@override String get search => 'Претражи проповеди…';
+	@override String get empty => 'Припреми овде своју следећу поруку: план, стихове, белешке. Затим је проповедај са телефона.';
+	@override String get none => 'Ниједна проповед не одговара.';
+	@override String get untitled => 'Без наслова';
+	@override late final _Translations$sermons$starts$sr starts = _Translations$sermons$starts$sr._(_root);
+	@override late final _Translations$sermons$outline$sr outline = _Translations$sermons$outline$sr._(_root);
+	@override String get titleHint => 'Наслов поруке';
+	@override String get placeHint => 'Где? (необавезно)';
+	@override String get pointHint => 'Наслов овог дела';
+	@override String get textHint => 'Пиши овде…';
+	@override String get point => 'Тачка';
+	@override String get passage => 'Стих';
+	@override String get length => 'Планирано трајање';
+	@override String estimate({required Object time}) => 'Око ${time} проповедања';
+	@override String get move => 'Премести';
+	@override String get preach => 'Проповедај';
+	@override String left({required Object time}) => 'Преостало ${time}';
+	@override String over({required Object time}) => '${time} преко времена';
+	@override String get nextPoint => 'Следећа тачка';
+	@override String get previousPoint => 'Претходна тачка';
+	@override String get finishTitle => 'Да ли је готово?';
+	@override String get note => 'Забележи да је одржана';
+	@override String get leave => 'Изађи без бележења';
+	@override String get noted => 'Забележено';
+	@override String get deleteTitle => 'Обрисати ову проповед?';
+	@override String get tooLong => 'Ова проповед је предугачка: започни наставак у другој.';
+	@override String get limitTitle => 'Више проповеди уз Premium';
+	@override String get limitText => 'Без Premium-а припремаш једну по једну проповед, а она коју имаш остаје твоја. Уз Premium: колико желиш, и у PDF-у за штампу.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: 'Одржана ${n} пут',
+		few: 'Одржана ${n} пута',
+		other: 'Одржана ${n} пута',
+	);
+}
+
 // Path: finances
 class _Translations$finances$sr extends Translations$finances$fr {
 	_Translations$finances$sr._(TranslationsSr root) : this._root = root, super.internal(root);
@@ -2618,6 +2716,7 @@ class _Translations$reading$sr extends Translations$reading$fr {
 	@override String get editTitle => 'Измени књигу';
 	@override String get save => 'Сачувај';
 	@override String get saved => 'Књига је ажурирана.';
+	@override String get already => 'Ова књига је већ у твом читању.';
 }
 
 // Path: games
@@ -2834,6 +2933,41 @@ class _Translations$tour$sr extends Translations$tour$fr {
 	@override String get replayed => 'Готово: сваки део ће се поново представити при твом следећем уласку.';
 	@override late final _Translations$tour$spaces$sr spaces = _Translations$tour$spaces$sr._(_root);
 	@override late final _Translations$tour$steps$sr steps = _Translations$tour$steps$sr._(_root);
+}
+
+// Path: books
+class _Translations$books$sr extends Translations$books$fr {
+	_Translations$books$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Књиге';
+	@override String get moreSubtitle => 'Каталог ZTF Books';
+	@override String get search => 'Наслов, аутор или тема';
+	@override String get free => 'Бесплатно';
+	@override String get freeRow => 'За бесплатно читање';
+	@override String get newest => 'Ново';
+	@override String get series => 'Серије';
+	@override String get topics => 'Теме';
+	@override String get none => 'Нема одговарајуће књиге.';
+	@override String get language => 'Језик књига';
+	@override String get allLanguages => 'Сви језици';
+	@override String get source => 'Каталог ZTF Books';
+	@override String get about => 'О књизи';
+	@override String get readMore => 'Прочитај више';
+	@override String get editions => 'На другим језицима';
+	@override String get readFree => 'Читај бесплатно';
+	@override String get freeNote => 'Бесплатно на сајту ZTF Books.';
+	@override String get openApp => 'Погледај апликацију ZTF Books';
+	@override String get appNote => 'Ова књига се чита у апликацији ZTF Books.';
+	@override String get bookPage => 'Погледај страницу књиге';
+	@override String get addReading => 'Додај у моје читање';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} књига',
+		few: '${n} књиге',
+		other: '${n} књига',
+	);
 }
 
 // Path: welcome.seek
@@ -4638,6 +4772,36 @@ class _Translations$souls$csv$sr extends Translations$souls$csv$fr {
 	@override String get stage => 'Фаза';
 	@override String get next => 'Следећи контакт';
 	@override String get notes => 'Белешке';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$sr extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Почни са';
+	@override String get message => 'Порука у три тачке';
+	@override String get study => 'Проучавање Библије';
+	@override String get blank => 'Празна страница';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$sr extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Увод';
+	@override String get first => 'Прва тачка';
+	@override String get second => 'Друга тачка';
+	@override String get third => 'Трећа тачка';
+	@override String get conclusion => 'Закључак и позив';
+	@override String get says => 'Шта текст каже';
+	@override String get means => 'Шта то значи';
+	@override String get changes => 'Шта то мења за нас';
 }
 
 // Path: finances.envelopes
@@ -7708,6 +7872,8 @@ extension on TranslationsSr {
 			'premium.welcome.statsText' => 'Како расту, из недеље у недељу.',
 			'premium.welcome.offlineText' => 'Слушај поруке где год си.',
 			'premium.welcome.supportText' => 'Апликација живи и расте за целу заједницу.',
+			'premium.sermonsTitle' => 'Твоје белешке и проповеди',
+			'premium.sermonsText' => 'Колико год белешки и проповеди желиш, уз PDF.',
 			'homeWidget.title' => 'Данас',
 			'homeWidget.done' => 'Готово',
 			'homeWidget.todo' => 'За попуњавање',
@@ -8178,10 +8344,10 @@ extension on TranslationsSr {
 			'bible.searchThemesAll' => 'Прикажи све',
 			'bible.open' => ({required Object reference}) => 'Отвори ${reference}',
 			'bible.previous' => 'Претходно поглавље',
-			'bible.next' => 'Следеће поглавље',
-			'bible.markRead' => 'Прочитао/ла сам ово поглавље',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Следеће поглавље',
+			'bible.markRead' => 'Прочитао/ла сам ово поглавље',
 			'bible.markedRead' => 'Прочитано данас',
 			'bible.markReadHint' => 'Додаје 1 поглавље у „Читање Библије“ у твом извештају.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Извештај: данас прочитано ${n} поглавље', few: 'Извештај: данас прочитано ${n} поглавља', other: 'Извештај: данас прочитано ${n} поглавља', ), 
@@ -8692,10 +8858,10 @@ extension on TranslationsSr {
 			'documents.admin.edit' => 'Измени документ',
 			'documents.admin.empty' => 'Још нема докумената. Додирни „Нови документ“ да објавиш један.',
 			'documents.admin.file' => 'Датотека',
-			'documents.admin.pickFile' => 'Изабери PDF или Word датотеку',
-			'documents.admin.fileHint' => 'Из Датотека или са телефона · највише 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Изабери PDF или Word датотеку',
+			'documents.admin.fileHint' => 'Из Датотека или са телефона · највише 10 MB',
 			'documents.admin.replace' => 'Замени',
 			'documents.admin.uploading' => 'Слање датотеке…',
 			'documents.admin.tooLarge' => 'Ова датотека је превелика (највише 10 MB).',
@@ -9066,6 +9232,87 @@ extension on TranslationsSr {
 			'souls.prayerTitle' => 'Моли се за једну душу',
 			'souls.prayerBody' => 'Одвој тренутак да се помолиш за данашњу особу.',
 			'souls.prayerChannel' => 'Молитва за душе',
+			'notebook.title' => 'Моја свеска',
+			'notebook.moreSubtitle' => 'Богослужења, поуке, оно што памтиш',
+			'notebook.add' => 'Нова белешка',
+			'notebook.search' => 'Тражи у мојим белешкама…',
+			'notebook.empty' => 'Запиши овде шта памтиш са богослужења или из поуке и шта желиш да примениш.',
+			'notebook.none' => 'Ниједна белешка не одговара.',
+			'notebook.speakerHint' => 'Ко је говорио? (необавезно)',
+			'notebook.practice' => 'За примену',
+			'notebook.practiceHint' => 'Шта одлучујем да урадим',
+			'notebook.practiceShort' => 'Примени',
+			'notebook.momentHint' => 'Шта памтиш одавде…',
+			'notebook.listenFrom' => ({required Object time}) => 'Слушај од ${time}',
+			'notebook.take' => 'Прави белешке',
+			'notebook.deleteTitle' => 'Обрисати ову белешку?',
+			'notebook.tooLong' => 'Ова белешка је предугачка: настави у другој.',
+			'notebook.limitTitle' => 'Више белешки уз Premium',
+			'notebook.limitText' => 'Без Premium-а чуваш 5 белешки, а оне које имаш остају твоје. Уз Premium: колико желиш, и у PDF-у за штампу.',
+			'notebook.heading' => 'Наслов',
+			'notebook.key' => 'За памћење',
+			'notebook.keyHint' => 'Шта желим да запамтим',
+			'notebook.list' => 'Листа',
+			'notebook.hideKeyboard' => 'Затвори тастатуру',
+			'notebook.momentAt' => ({required Object time}) => 'Забележи на ${time}',
+			'notebook.undo' => 'Поништи последњу измену',
+			'notebook.redo' => 'Понови',
+			'notebook.arrange' => 'Промени редослед',
+			'notebook.pin' => 'Закачи',
+			'notebook.unpin' => 'Откачи',
+			'notebook.pinned' => 'Закачене',
+			'notebook.reread' => 'Прочитај поново',
+			'notebook.verses' => 'Стихови',
+			'notebook.practiceDone' => 'Урађено',
+			'notebook.practiceEmpty' => 'У белешци додирни „Примени“: оно што одлучиш да урадиш сакупља се овде, са подсетником ако желиш.',
+			'notebook.versesEmpty' => 'Стихови које додаш у белешке сакупљају се овде, по реду Библије.',
+			'notebook.tipVerse' => 'Напиши „John 3:16“ у белешци: стих ти се нуди заједно са текстом.',
+			'notebook.tipMoment' => 'Током поуке сачувај минут који слушаш: један додир га поново пушта.',
+			'notebook.tipPractice' => 'Запиши шта одлучујеш да урадиш, изабери подсетник и штиклирај кад је урађено.',
+			'notebook.saved' => 'Сачувано',
+			'notebook.resume' => 'Настави моју белешку',
+			'sermons.title' => 'Моје проповеди',
+			'sermons.moreSubtitle' => 'Припреми, проповедај и чувај своје поруке',
+			'sermons.add' => 'Нова проповед',
+			'sermons.search' => 'Претражи проповеди…',
+			'sermons.empty' => 'Припреми овде своју следећу поруку: план, стихове, белешке. Затим је проповедај са телефона.',
+			'sermons.none' => 'Ниједна проповед не одговара.',
+			'sermons.untitled' => 'Без наслова',
+			'sermons.starts.title' => 'Почни са',
+			'sermons.starts.message' => 'Порука у три тачке',
+			'sermons.starts.study' => 'Проучавање Библије',
+			'sermons.starts.blank' => 'Празна страница',
+			'sermons.outline.intro' => 'Увод',
+			'sermons.outline.first' => 'Прва тачка',
+			'sermons.outline.second' => 'Друга тачка',
+			'sermons.outline.third' => 'Трећа тачка',
+			'sermons.outline.conclusion' => 'Закључак и позив',
+			'sermons.outline.says' => 'Шта текст каже',
+			'sermons.outline.means' => 'Шта то значи',
+			'sermons.outline.changes' => 'Шта то мења за нас',
+			'sermons.titleHint' => 'Наслов поруке',
+			'sermons.placeHint' => 'Где? (необавезно)',
+			'sermons.pointHint' => 'Наслов овог дела',
+			'sermons.textHint' => 'Пиши овде…',
+			'sermons.point' => 'Тачка',
+			'sermons.passage' => 'Стих',
+			'sermons.length' => 'Планирано трајање',
+			'sermons.estimate' => ({required Object time}) => 'Око ${time} проповедања',
+			'sermons.move' => 'Премести',
+			'sermons.preach' => 'Проповедај',
+			'sermons.left' => ({required Object time}) => 'Преостало ${time}',
+			'sermons.over' => ({required Object time}) => '${time} преко времена',
+			'sermons.nextPoint' => 'Следећа тачка',
+			'sermons.previousPoint' => 'Претходна тачка',
+			'sermons.finishTitle' => 'Да ли је готово?',
+			'sermons.note' => 'Забележи да је одржана',
+			'sermons.leave' => 'Изађи без бележења',
+			'sermons.noted' => 'Забележено',
+			'sermons.deleteTitle' => 'Обрисати ову проповед?',
+			'sermons.tooLong' => 'Ова проповед је предугачка: започни наставак у другој.',
+			'sermons.limitTitle' => 'Више проповеди уз Premium',
+			'sermons.limitText' => 'Без Premium-а припремаш једну по једну проповед, а она коју имаш остаје твоја. Уз Premium: колико желиш, и у PDF-у за штампу.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Одржана ${n} пут', few: 'Одржана ${n} пута', other: 'Одржана ${n} пута', ), 
 			'finances.reminderTitle' => 'Твој финансијски преглед',
 			'finances.reminderBody' => 'Месец се завршава: одвоји два минута да га прегледаш пред Богом.',
 			'finances.reminderChannel' => 'Месечни финансијски преглед',
@@ -9125,6 +9372,8 @@ extension on TranslationsSr {
 			'finances.addEnvelope' => 'Додај коверту',
 			'finances.envelopeName' => 'Назив коверте',
 			'finances.savingsTitle' => 'Штедња',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} твојих прихода овог месеца',
 			'finances.savingsGoal' => ({required Object percent}) => 'Циљ: ${percent}',
 			'finances.savingsBalance' => 'Укупно уштеђено',
@@ -9208,8 +9457,6 @@ extension on TranslationsSr {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Дато Богу',
 			'finances.report.faithful' => 'Веран у десетку',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Прилог',
 			'finances.report.savings' => 'Штедња',
 			'finances.report.debts' => 'Дугови',
@@ -9639,6 +9886,8 @@ extension on TranslationsSr {
 			'gamification.cap.intro' => 'Изабери циљ за недељу. Он је твој и завршава се с недељом, не одузимајући ништа.',
 			'gamification.cap.none' => 'Нема циља ове недеље.',
 			'gamification.cap.noneText' => 'И то је у реду: можеш га изабрати кад год желиш.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.choose' => 'Изабери циљ',
 			'gamification.cap.change' => 'Промени',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} од ${target}',
@@ -9722,8 +9971,6 @@ extension on TranslationsSr {
 			'reading.finished' => 'Завршено',
 			'reading.setAside' => 'Одложено',
 			'reading.empty' => 'Још нема књиге',
-			_ => null,
-		} ?? switch (path) {
 			'reading.emptyText' => 'Додај књигу коју читаш: странице из твог извештаја померају је напред.',
 			'reading.page' => ({required Object page, required Object total}) => 'Страна ${page} од ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Завршено дана ${date}',
@@ -9769,6 +10016,7 @@ extension on TranslationsSr {
 			'reading.editTitle' => 'Измени књигу',
 			'reading.save' => 'Сачувај',
 			'reading.saved' => 'Књига је ажурирана.',
+			'reading.already' => 'Ова књига је већ у твом читању.',
 			'games.soonTitle' => 'Игре стижу ускоро',
 			'games.soonText' => 'Учи Реч играјући се: нивои, бодови и ранг-листа међу члановима. Још мало стрпљења!',
 			'games.start' => 'Почни',
@@ -10035,6 +10283,28 @@ extension on TranslationsSr {
 			'tour.steps.documentsCategories.text' => 'Прегледај библиотеку тему по тему.',
 			'tour.steps.notificationsInbox.title' => 'Обавештења',
 			'tour.steps.notificationsInbox.text' => 'Вести од твојих вођа стижу овде, са њиховим сликама и PDF-овима.',
+			'books.title' => 'Књиге',
+			'books.moreSubtitle' => 'Каталог ZTF Books',
+			'books.search' => 'Наслов, аутор или тема',
+			'books.free' => 'Бесплатно',
+			'books.freeRow' => 'За бесплатно читање',
+			'books.newest' => 'Ново',
+			'books.series' => 'Серије',
+			'books.topics' => 'Теме',
+			'books.none' => 'Нема одговарајуће књиге.',
+			'books.language' => 'Језик књига',
+			'books.allLanguages' => 'Сви језици',
+			'books.source' => 'Каталог ZTF Books',
+			'books.about' => 'О књизи',
+			'books.readMore' => 'Прочитај више',
+			'books.editions' => 'На другим језицима',
+			'books.readFree' => 'Читај бесплатно',
+			'books.freeNote' => 'Бесплатно на сајту ZTF Books.',
+			'books.openApp' => 'Погледај апликацију ZTF Books',
+			'books.appNote' => 'Ова књига се чита у апликацији ZTF Books.',
+			'books.bookPage' => 'Погледај страницу књиге',
+			'books.addReading' => 'Додај у моје читање',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} књига', few: '${n} књиге', other: '${n} књига', ), 
 			_ => null,
 		};
 	}

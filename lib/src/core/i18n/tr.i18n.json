@@ -1320,7 +1320,9 @@
       "statsText": "Hafta hafta nasıl büyüdükleri.",
       "offlineText": "Mesajları her yerde dinle.",
       "supportText": "Uygulama tüm kardeşlik için yaşıyor ve büyüyor."
-    }
+    },
+    "sermonsTitle": "Notların ve vaazların",
+    "sermonsText": "İstediğin kadar not ve vaaz, PDF'leriyle birlikte."
   },
   "homeWidget": {
     "title": "Bugün",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Bugünün kişisi için dua etmek üzere bir an ayır.",
     "prayerChannel": "Canlar için dua"
   },
+  "notebook": {
+    "title": "Not defterim",
+    "moreSubtitle": "İbadetler, öğretiler, aklında kalanlar",
+    "add": "Yeni not",
+    "search": "Notlarımda ara…",
+    "empty": "Bir ibadetten veya öğretiden aklında kalanları ve uygulamak istediklerini buraya yaz.",
+    "none": "Eşleşen not yok.",
+    "speakerHint": "Kim konuştu? (isteğe bağlı)",
+    "practice": "Uygulanacaklar",
+    "practiceHint": "Yapmaya karar verdiğim şey",
+    "practiceShort": "Uygula",
+    "momentHint": "Buradan aklında kalan…",
+    "listenFrom": "{time} noktasından dinle",
+    "take": "Not al",
+    "deleteTitle": "Bu not silinsin mi?",
+    "tooLong": "Bu not çok uzun: devamını başka bir nota yaz.",
+    "limitTitle": "Premium ile daha fazla not",
+    "limitText": "Premium olmadan 5 not saklarsın ve sahip oldukların senin kalır. Premium ile: istediğin kadar, yazdırmak için PDF olarak da.",
+    "heading": "Başlık",
+    "key": "Hatırlanacak",
+    "keyHint": "Hatırlamak istediğim şey",
+    "list": "Liste",
+    "hideKeyboard": "Klavyeyi kapat",
+    "momentAt": "{time} için not al",
+    "undo": "Son değişikliği geri al",
+    "redo": "Yinele",
+    "arrange": "Yeniden sırala",
+    "pin": "Sabitle",
+    "unpin": "Sabitlemeyi kaldır",
+    "pinned": "Sabitlenenler",
+    "reread": "Yeniden oku",
+    "verses": "Ayetler",
+    "practiceDone": "Yapılanlar",
+    "practiceEmpty": "Bir notta “Uygula”ya dokun: yapmaya karar verdiklerin burada toplanır, istersen hatırlatıcıyla.",
+    "versesEmpty": "Notlarına eklediğin ayetler burada Kutsal Kitap sırasıyla toplanır.",
+    "tipVerse": "Bir nota “John 3:16” yaz: ayet, metniyle birlikte önerilir.",
+    "tipMoment": "Bir öğreti sırasında duyduğun dakikayı sakla: bir dokunuşla yeniden çalar.",
+    "tipPractice": "Yapmaya karar verdiğini yaz, bir hatırlatıcı seç, yapınca işaretle.",
+    "saved": "Kaydedildi",
+    "resume": "Notuma devam et"
+  },
+  "sermons": {
+    "title": "Vaazlarım",
+    "moreSubtitle": "Mesajlarını hazırla, vaaz et ve sakla",
+    "add": "Yeni vaaz",
+    "search": "Vaaz ara…",
+    "empty": "Bir sonraki mesajını burada hazırla: planın, ayetler, notların. Sonra telefonundan vaaz et.",
+    "none": "Eşleşen vaaz yok.",
+    "untitled": "Başlıksız",
+    "starts": {
+      "title": "Şununla başla",
+      "message": "Üç noktalı bir mesaj",
+      "study": "Kutsal Kitap çalışması",
+      "blank": "Boş sayfa"
+    },
+    "outline": {
+      "intro": "Giriş",
+      "first": "Birinci nokta",
+      "second": "İkinci nokta",
+      "third": "Üçüncü nokta",
+      "conclusion": "Sonuç ve çağrı",
+      "says": "Metin ne diyor",
+      "means": "Ne anlama geliyor",
+      "changes": "Bizim için neyi değiştiriyor"
+    },
+    "titleHint": "Mesajın başlığı",
+    "placeHint": "Nerede? (isteğe bağlı)",
+    "pointHint": "Bu bölümün başlığı",
+    "textHint": "Buraya yaz…",
+    "point": "Nokta",
+    "passage": "Ayet",
+    "length": "Planlanan süre",
+    "estimate": "Yaklaşık {time} vaaz",
+    "move": "Taşı",
+    "preach": "Vaaz et",
+    "left": "{time} kaldı",
+    "over": "{time} aşıldı",
+    "nextPoint": "Sonraki nokta",
+    "previousPoint": "Önceki nokta",
+    "finishTitle": "Bitirdin mi?",
+    "note": "Vaaz ettiğimi not et",
+    "leave": "Not etmeden çık",
+    "noted": "Not edildi",
+    "deleteTitle": "Bu vaaz silinsin mi?",
+    "tooLong": "Bu vaaz çok uzun: devamına başka bir vaazda başla.",
+    "limitTitle": "Premium ile daha çok vaaz",
+    "limitText": "Premium olmadan her seferinde bir vaaz hazırlarsın ve elindeki vaaz senin kalır. Premium ile: istediğin kadar, üstelik yazdırmak için PDF olarak.",
+    "preached(plural, param=n)": {
+      "one": "{n} kez vaaz edildi",
+      "other": "{n} kez vaaz edildi"
+    }
+  },
   "finances": {
     "reminderTitle": "Finansal değerlendirmen",
     "reminderBody": "Ay bitiyor: Tanrı'nın önünde onu gözden geçirmek için iki dakika ayır.",
@@ -4071,7 +4165,8 @@
     "edit": "Düzenle",
     "editTitle": "Kitabı düzenle",
     "save": "Kaydet",
-    "saved": "Kitap güncellendi."
+    "saved": "Kitap güncellendi.",
+    "already": "Bu kitap zaten okumalarında."
   },
   "games": {
     "soonTitle": "Oyunlar yakında geliyor",
@@ -4475,6 +4570,33 @@
         "title": "Duyurular",
         "text": "Önderlerinden haberler resimleri ve PDF'leriyle buraya gelir."
       }
+    }
+  },
+  "books": {
+    "title": "Kitaplar",
+    "moreSubtitle": "ZTF Books kataloğu",
+    "search": "Başlık, yazar veya konu",
+    "free": "Ücretsiz",
+    "freeRow": "Ücretsiz okunacaklar",
+    "newest": "Yeniler",
+    "series": "Seriler",
+    "topics": "Konular",
+    "none": "Eşleşen kitap yok.",
+    "language": "Kitapların dili",
+    "allLanguages": "Tüm diller",
+    "source": "ZTF Books kataloğu",
+    "about": "Kitap hakkında",
+    "readMore": "Devamını oku",
+    "editions": "Diğer dillerde",
+    "readFree": "Ücretsiz oku",
+    "freeNote": "ZTF Books sitesinde ücretsiz sunulur.",
+    "openApp": "ZTF Books uygulamasını gör",
+    "appNote": "Bu kitap ZTF Books uygulamasında okunur.",
+    "bookPage": "Kitabın sayfasını gör",
+    "addReading": "Okumalarıma ekle",
+    "count(plural, param=n)": {
+      "one": "{n} kitap",
+      "other": "{n} kitap"
     }
   }
 }

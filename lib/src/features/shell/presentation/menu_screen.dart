@@ -25,6 +25,7 @@ import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/tour/space_tour.dart';
 import '../../../routing/app_router.dart';
 import '../../authorities/application/authorities_controller.dart';
+import '../../books/application/books_in_app.dart';
 import '../../disciples/application/disciples.dart';
 import '../../disciples/application/received_reports.dart';
 import '../../home/domain/year_story.dart';
@@ -41,6 +42,7 @@ import '../../reports/domain/reading_book.dart';
 import '../../reports/domain/time_with_god.dart';
 import '../../settings/presentation/sign_out.dart';
 import '../../souls/application/souls.dart';
+import '../../teachings/application/notebook.dart';
 
 /// « Vous », the last tab (the photo of the member, 12/11/2026; it was a
 /// drawer before), the one place of the member (critique of 19/11/2026): at
@@ -65,6 +67,7 @@ class MenuScreen extends ConsumerWidget {
     final username = account?.username ?? '';
     final souls = ref.watch(soulsProvider).value ?? const [];
     final due = souls.where((soul) => soul.dueBy(today())).length;
+    final toPractice = ref.watch(notesToPracticeProvider);
     // the books being read
     final reading =
         (ref.watch(readingBooksProvider).value ?? const <ReadingBook>[])
@@ -382,6 +385,20 @@ class MenuScreen extends ConsumerWidget {
                               onTap: () => go(const SoulsRoute()),
                             ),
                             MenuTile(
+                              icon: AppIcons.notebookTile,
+                              title: t.notebook.title,
+                              subtitle: toPractice > 0
+                                  ? '${t.notebook.practice} · $toPractice'
+                                  : t.notebook.moreSubtitle,
+                              onTap: () => go(const NotebookRoute()),
+                            ),
+                            MenuTile(
+                              icon: AppIcons.sermonsTile,
+                              title: t.sermons.title,
+                              subtitle: t.sermons.moreSubtitle,
+                              onTap: () => go(const SermonsRoute()),
+                            ),
+                            MenuTile(
                               icon: AppIcons.fastsTile,
                               title: t.fasts.title,
                               subtitle: t.fasts.moreSubtitle,
@@ -428,6 +445,13 @@ class MenuScreen extends ConsumerWidget {
                                 title: t.teachings.title,
                                 onTap: () => go(const TeachingsRoute()),
                               ),
+                              if (ref.watch(booksInAppProvider))
+                                MenuTile(
+                                  icon: AppIcons.booksTile,
+                                  title: t.books.title,
+                                  subtitle: t.books.moreSubtitle,
+                                  onTap: () => go(const BooksRoute()),
+                                ),
                               MenuTile(
                                 icon: AppIcons.documentsTile,
                                 title: t.documents.title,

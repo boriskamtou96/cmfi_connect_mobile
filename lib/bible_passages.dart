@@ -96,7 +96,7 @@ class _AppBiblePassages implements BiblePassages {
   }
 
   @override
-  Future<ChosenPassage?> pick(BuildContext context) async {
+  Future<ChosenPassage?> pick(BuildContext context, {String? action}) async {
     final books = await _books();
     if (books == null) {
       throw const PassageUnavailable();
@@ -121,6 +121,7 @@ class _AppBiblePassages implements BiblePassages {
       context,
       title: bibleLabel(place, books),
       verses: chapter.verses,
+      action: action,
     );
     if (range == null) {
       return null;
@@ -128,6 +129,28 @@ class _AppBiblePassages implements BiblePassages {
     return load(
       '${place.book}.${place.chapter}.${range.first}'
       '${range.last > range.first ? '-${range.last}' : ''}',
+    );
+  }
+
+  @override
+  Future<WrittenReference?> written(String text) async {
+    if (!mayEndWithReference(text)) {
+      return null;
+    }
+    final books = await _books();
+    final found = books == null ? null : referenceAtEnd(text, books);
+    if (found == null) {
+      return null;
+    }
+    final (:start, :end, :place, :last) = found;
+    final first = place.verse!;
+    return (
+      start: start,
+      end: end,
+      osis: '${place.key}${last > first ? '-$last' : ''}',
+      reference: bibleLabel(BibleRef(place.book, place.chapter), books!, [
+        for (var verse = first; verse <= last; verse++) verse,
+      ]),
     );
   }
 

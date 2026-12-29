@@ -137,6 +137,11 @@ class PremiumScreen extends HookConsumerWidget {
                                     child: _Benefits(
                                       items: [
                                         (
+                                          AppIcons.notebookTile,
+                                          t.sermonsTitle,
+                                          t.sermonsText,
+                                        ),
+                                        (
                                           AppIcons.offlineTile,
                                           t.offlineTitle,
                                           t.offlineText,
@@ -160,11 +165,6 @@ class PremiumScreen extends HookConsumerWidget {
                                           AppIcons.itemsTile,
                                           t.itemsTitle,
                                           t.itemsText,
-                                        ),
-                                        (
-                                          AppIcons.supportTile,
-                                          t.supportTitle,
-                                          t.supportText,
                                         ),
                                       ],
                                     ),

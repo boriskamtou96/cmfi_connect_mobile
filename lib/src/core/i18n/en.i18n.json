@@ -1320,7 +1320,9 @@
       "statsText": "How they grow, week after week.",
       "offlineText": "Listen to the messages anywhere.",
       "supportText": "The app lives and grows for the whole fellowship."
-    }
+    },
+    "sermonsTitle": "Your notes, your sermons",
+    "sermonsText": "As many notes and sermons as you want, with their PDFs."
   },
   "homeWidget": {
     "title": "Today",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Take a moment to pray for today's person.",
     "prayerChannel": "Prayer for souls"
   },
+  "notebook": {
+    "title": "My notebook",
+    "moreSubtitle": "Services, teachings, what you keep",
+    "add": "New note",
+    "search": "Search my notes…",
+    "empty": "Write down here what you keep from a service or a teaching, and what you want to put into practice.",
+    "none": "No note matches.",
+    "speakerHint": "Who spoke? (optional)",
+    "practice": "To put into practice",
+    "practiceHint": "What I decide to do",
+    "practiceShort": "To practise",
+    "momentHint": "What you keep from here…",
+    "listenFrom": "Listen from {time}",
+    "take": "Take notes",
+    "deleteTitle": "Delete this note?",
+    "tooLong": "This note is too long: start the rest in another one.",
+    "limitTitle": "More notes with Premium",
+    "limitText": "Without Premium, you keep 5 notes, and the ones you have stay yours. With Premium: as many as you want, and as PDFs to print.",
+    "heading": "Heading",
+    "key": "To remember",
+    "keyHint": "What I want to remember",
+    "list": "List",
+    "hideKeyboard": "Close the keyboard",
+    "momentAt": "Note at {time}",
+    "undo": "Undo the last change",
+    "redo": "Redo",
+    "arrange": "Rearrange",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "pinned": "Pinned",
+    "reread": "Read again",
+    "verses": "Verses",
+    "practiceDone": "Done",
+    "practiceEmpty": "In a note, tap “To practise”: what you decide to do comes together here, with a reminder if you like.",
+    "versesEmpty": "The verses you add to your notes come together here, in the order of the Bible.",
+    "tipVerse": "Write “John 3:16” in a note: the verse is offered to you, with its text.",
+    "tipMoment": "During a teaching, keep the minute you hear: one tap plays it again.",
+    "tipPractice": "Write what you decide to do, choose a reminder, tick it once done.",
+    "saved": "Saved",
+    "resume": "Continue my note"
+  },
+  "sermons": {
+    "title": "My sermons",
+    "moreSubtitle": "Prepare, preach and keep your messages",
+    "add": "New sermon",
+    "search": "Search for a sermon…",
+    "empty": "Prepare your next message here: your outline, the verses, your notes. Then preach it from your phone.",
+    "none": "No sermon matches.",
+    "untitled": "Untitled",
+    "starts": {
+      "title": "Start with",
+      "message": "A three-point message",
+      "study": "A Bible study",
+      "blank": "A blank page"
+    },
+    "outline": {
+      "intro": "Introduction",
+      "first": "First point",
+      "second": "Second point",
+      "third": "Third point",
+      "conclusion": "Conclusion and call",
+      "says": "What the text says",
+      "means": "What it means",
+      "changes": "What it changes for us"
+    },
+    "titleHint": "Title of the message",
+    "placeHint": "Where? (optional)",
+    "pointHint": "Title of this part",
+    "textHint": "Write here…",
+    "point": "Point",
+    "passage": "Verse",
+    "length": "Planned length",
+    "estimate": "About {time} to preach",
+    "move": "Move",
+    "preach": "Preach",
+    "left": "{time} left",
+    "over": "{time} over",
+    "nextPoint": "Next point",
+    "previousPoint": "Previous point",
+    "finishTitle": "Have you finished?",
+    "note": "Note that I preached it",
+    "leave": "Leave without noting",
+    "noted": "Noted",
+    "deleteTitle": "Delete this sermon?",
+    "tooLong": "This sermon is too long: start the rest in another one.",
+    "limitTitle": "More sermons with Premium",
+    "limitText": "Without Premium, you prepare one sermon at a time, and the one you have stays yours. With Premium: as many as you want, and as PDFs to print.",
+    "preached(plural, param=n)": {
+      "one": "Preached {n} time",
+      "other": "Preached {n} times"
+    }
+  },
   "finances": {
     "reminderTitle": "Your financial review",
     "reminderBody": "The month is ending: take two minutes to review it before God.",
@@ -4070,7 +4164,8 @@
     "edit": "Edit",
     "editTitle": "Edit the book",
     "save": "Save",
-    "saved": "Book updated."
+    "saved": "Book updated.",
+    "already": "This book is already in your reading."
   },
   "games": {
     "soonTitle": "Games are coming soon",
@@ -4474,6 +4569,33 @@
         "title": "Announcements",
         "text": "News from your leaders arrives here, with their pictures and PDFs."
       }
+    }
+  },
+  "books": {
+    "title": "Books",
+    "moreSubtitle": "The ZTF Books catalogue",
+    "search": "Title, author or topic",
+    "free": "Free",
+    "freeRow": "Free to read",
+    "newest": "New",
+    "series": "Series",
+    "topics": "Topics",
+    "none": "No book matches.",
+    "language": "Language of the books",
+    "allLanguages": "All languages",
+    "source": "ZTF Books catalogue",
+    "about": "About this book",
+    "readMore": "Read more",
+    "editions": "In other languages",
+    "readFree": "Read for free",
+    "freeNote": "Offered on the ZTF Books website.",
+    "openApp": "See the ZTF Books app",
+    "appNote": "This book is read in the ZTF Books app.",
+    "bookPage": "See the book's page",
+    "addReading": "Add to my reading",
+    "count(plural, param=n)": {
+      "one": "{n} book",
+      "other": "{n} books"
     }
   }
 }

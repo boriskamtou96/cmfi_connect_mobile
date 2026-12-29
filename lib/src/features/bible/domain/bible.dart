@@ -485,6 +485,88 @@ BibleRef? parseBibleReference(String query, List<BibleBook> books) {
   return BibleRef(book.id, chapter, verse == null || verse < 1 ? null : verse);
 }
 
+final _versesAtEnd = RegExp(
+  r'(\d{1,3})\s*[:.,]\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?\s*$',
+);
+
+/// Whether [text] ends with a chapter and a verse, whatever comes before.
+bool mayEndWithReference(String text) => _versesAtEnd.hasMatch(text);
+
+/// Short names that are not the start of a name: « Jn 3.16 », « Mt 5.3 ».
+const _shortNames = {
+  'gn': 'GEN', 'lv': 'LEV', 'nb': 'NUM', 'nm': 'NUM', 'dt': 'DEU', //
+  'jg': 'JDG', 'rt': 'RUT', 'jb': 'JOB', 'ps': 'PSA', 'pr': 'PRO', //
+  'pv': 'PRO', 'ec': 'ECC', 'qo': 'ECC', 'ct': 'SNG', 'es': 'ISA', //
+  'is': 'ISA', 'jr': 'JER', 'lm': 'LAM', 'ez': 'EZK', 'dn': 'DAN', //
+  'os': 'HOS', 'jl': 'JOL', 'am': 'AMO', 'mt': 'MAT', 'mc': 'MRK', //
+  'mk': 'MRK', 'lc': 'LUK', 'lk': 'LUK', 'jn': 'JHN', 'ac': 'ACT', //
+  'rm': 'ROM', 'ga': 'GAL', 'ep': 'EPH', 'ph': 'PHP', 'tt': 'TIT', //
+  'he': 'HEB', 'hb': 'HEB', 'jc': 'JAS', 'ap': 'REV', //
+  '1co': '1CO', '2co': '2CO', '1th': '1TH', '2th': '2TH', '1tm': '1TI', //
+  '2tm': '2TI', '1p': '1PE', '2p': '2PE', '1jn': '1JN', '2jn': '2JN', //
+  '3jn': '3JN', '1s': '1SA', '2s': '2SA', '1r': '1KI', '2r': '2KI', //
+  '1ch': '1CH', '2ch': '2CH',
+};
+
+/// The reference [text] ends with, as people write it in a sentence
+/// (« comme dit Jean 3.16-17 », « 1 Co 13.4 »): where it is, the first
+/// verse and the last. Null without a verse, or without such a book.
+({int start, int end, BibleRef place, int last})? referenceAtEnd(
+  String text,
+  List<BibleBook> books,
+) {
+  final verses = _versesAtEnd.firstMatch(text);
+  if (verses == null) {
+    return null;
+  }
+  final chapter = verses.group(1)!;
+  final first = int.parse(verses.group(2)!);
+  final last = int.tryParse(verses.group(3) ?? '') ?? first;
+  final before = text.substring(0, verses.start);
+  // the words just before, the longest name first (« Cantique des cantiques »)
+  final words = RegExp(r'[^\s,;:!?()«»"]+').allMatches(before).toList();
+  if (words.isEmpty || before.substring(words.last.end).trim().isNotEmpty) {
+    return null;
+  }
+  for (var count = min(words.length, 4); count > 0; count--) {
+    final start = words[words.length - count].start;
+    final name = before.substring(start).trim();
+    final plain = normalizeBibleText(name).replaceAll('.', '');
+    // a letter alone, or a number: not a book
+    if (plain.length < 2 || RegExp(r'^\d+$').hasMatch(plain)) {
+      continue;
+    }
+    final spaced = plain.replaceFirstMapped(
+      RegExp(r'^([1-3])\s*(?=\D)'),
+      (match) => '${match[1]} ',
+    );
+    final code = _shortNames[plain.replaceAll(' ', '')];
+    // « le 3.16 » is no Leviticus: a very short name has its capital, or is
+    // one people use and no word of a sentence
+    if (plain.length <= 3 &&
+        name[0] == name[0].toLowerCase() &&
+        name[0] != name[0].toUpperCase() &&
+        (code == null ||
+            const {'is', 'am', 'he', 'es', 'os'}.contains(plain))) {
+      continue;
+    }
+    final place =
+        parseBibleReference('$spaced $chapter:$first', books) ??
+        (code == null
+            ? null
+            : parseBibleReference('$code $chapter:$first', books));
+    if (place?.verse != null) {
+      return (
+        start: start,
+        end: text.trimRight().length,
+        place: place!,
+        last: last < first ? first : last,
+      );
+    }
+  }
+  return null;
+}
+
 /// A downloaded Bible, every chapter of every book.
 class BibleText {
   BibleText({required this.books, required this.chapters});

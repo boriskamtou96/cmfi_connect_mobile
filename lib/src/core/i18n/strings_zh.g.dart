@@ -85,6 +85,8 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$meditation$zh meditation = Translations$meditation$zh.internal(_root);
 	@override late final Translations$memorize$zh memorize = Translations$memorize$zh.internal(_root);
 	@override late final Translations$souls$zh souls = Translations$souls$zh.internal(_root);
+	@override late final Translations$notebook$zh notebook = Translations$notebook$zh.internal(_root);
+	@override late final Translations$sermons$zh sermons = Translations$sermons$zh.internal(_root);
 	@override late final Translations$finances$zh finances = Translations$finances$zh.internal(_root);
 	@override late final Translations$fasts$zh fasts = Translations$fasts$zh.internal(_root);
 	@override late final Translations$received$zh received = Translations$received$zh.internal(_root);
@@ -100,6 +102,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$sheetImport$zh sheetImport = Translations$sheetImport$zh.internal(_root);
 	@override late final Translations$donation$zh donation = Translations$donation$zh.internal(_root);
 	@override late final Translations$tour$zh tour = Translations$tour$zh.internal(_root);
+	@override late final Translations$books$zh books = Translations$books$zh.internal(_root);
 }
 
 // Path: app
@@ -875,6 +878,8 @@ class Translations$premium$zh extends Translations$premium$fr {
 	@override String get exportTitle => '导出和导入你的报告';
 	@override String get exportText => '按周或按月，PDF 或 Excel 格式。';
 	@override late final Translations$premium$welcome$zh welcome = Translations$premium$welcome$zh.internal(_root);
+	@override String get sermonsTitle => '你的笔记和讲道';
+	@override String get sermonsText => '笔记和讲道数量不限，并可导出 PDF。';
 }
 
 // Path: homeWidget
@@ -1997,6 +2002,97 @@ class Translations$souls$zh extends Translations$souls$fr {
 	@override String get prayerChannel => '为灵魂代祷';
 }
 
+// Path: notebook
+class Translations$notebook$zh extends Translations$notebook$fr {
+	Translations$notebook$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '我的笔记本';
+	@override String get moreSubtitle => '聚会、教导、你的领受';
+	@override String get add => '新建笔记';
+	@override String get search => '搜索我的笔记…';
+	@override String get empty => '在这里记下你从聚会或教导中领受的，以及你想要实践的。';
+	@override String get none => '没有匹配的笔记。';
+	@override String get speakerHint => '讲员是谁？（可选）';
+	@override String get practice => '要实践的';
+	@override String get practiceHint => '我决定要做的';
+	@override String get practiceShort => '去实践';
+	@override String get momentHint => '你在这里的领受…';
+	@override String listenFrom({required Object time}) => '从 ${time} 开始听';
+	@override String get take => '做笔记';
+	@override String get deleteTitle => '删除这条笔记？';
+	@override String get tooLong => '这条笔记太长了：请在另一条里继续。';
+	@override String get limitTitle => 'Premium 让你记更多笔记';
+	@override String get limitText => '没有 Premium，你可以保留 5 条笔记，已有的仍然属于你。有了 Premium：想记多少就记多少，还可导出 PDF 打印。';
+	@override String get heading => '标题';
+	@override String get key => '要记住的';
+	@override String get keyHint => '我想记住的';
+	@override String get list => '列表';
+	@override String get hideKeyboard => '收起键盘';
+	@override String momentAt({required Object time}) => '在 ${time} 记下';
+	@override String get undo => '撤销上一步更改';
+	@override String get redo => '重做';
+	@override String get arrange => '重新排序';
+	@override String get pin => '置顶';
+	@override String get unpin => '取消置顶';
+	@override String get pinned => '已置顶';
+	@override String get reread => '重温';
+	@override String get verses => '经文';
+	@override String get practiceDone => '已完成';
+	@override String get practiceEmpty => '在笔记里点“去实践”：你决定要做的会汇集在这里，还可以设置提醒。';
+	@override String get versesEmpty => '你加进笔记的经文会按圣经的顺序汇集在这里。';
+	@override String get tipVerse => '在笔记里写“约翰福音 3:16”：就会为你提供这节经文的内容。';
+	@override String get tipMoment => '听教导时，记下你听到的那一分钟：轻点一下即可重听。';
+	@override String get tipPractice => '写下你决定要做的，选一个提醒，完成后打勾。';
+	@override String get saved => '已保存';
+	@override String get resume => '继续我的笔记';
+}
+
+// Path: sermons
+class Translations$sermons$zh extends Translations$sermons$fr {
+	Translations$sermons$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '我的讲道';
+	@override String get moreSubtitle => '预备、宣讲并保存你的信息';
+	@override String get add => '新的讲道';
+	@override String get search => '搜索讲道…';
+	@override String get empty => '在这里预备你的下一篇信息：大纲、经文和笔记，然后用手机宣讲。';
+	@override String get none => '没有匹配的讲道。';
+	@override String get untitled => '无标题';
+	@override late final Translations$sermons$starts$zh starts = Translations$sermons$starts$zh.internal(_root);
+	@override late final Translations$sermons$outline$zh outline = Translations$sermons$outline$zh.internal(_root);
+	@override String get titleHint => '信息标题';
+	@override String get placeHint => '在哪里？（可选）';
+	@override String get pointHint => '这一部分的标题';
+	@override String get textHint => '在这里写…';
+	@override String get point => '要点';
+	@override String get passage => '经文';
+	@override String get length => '预计时长';
+	@override String estimate({required Object time}) => '宣讲约需 ${time}';
+	@override String get move => '移动';
+	@override String get preach => '宣讲';
+	@override String left({required Object time}) => '还剩 ${time}';
+	@override String over({required Object time}) => '超出 ${time}';
+	@override String get nextPoint => '下一点';
+	@override String get previousPoint => '上一点';
+	@override String get finishTitle => '你讲完了吗？';
+	@override String get note => '记录我已宣讲';
+	@override String get leave => '不记录直接离开';
+	@override String get noted => '已记录';
+	@override String get deleteTitle => '删除这篇讲道？';
+	@override String get tooLong => '这篇讲道太长了：请在另一篇中继续。';
+	@override String get limitTitle => '用 Premium 预备更多讲道';
+	@override String get limitText => '没有 Premium 时，你一次预备一篇讲道，已有的仍然属于你。有了 Premium：数量不限，还可导出 PDF 打印。';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '已宣讲 ${n} 次',
+	);
+}
+
 // Path: finances
 class Translations$finances$zh extends Translations$finances$fr {
 	Translations$finances$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2425,6 +2521,7 @@ class Translations$reading$zh extends Translations$reading$fr {
 	@override String get editTitle => '编辑书籍';
 	@override String get save => '保存';
 	@override String get saved => '书籍已更新。';
+	@override String get already => '这本书已在你的阅读中。';
 }
 
 // Path: games
@@ -2617,6 +2714,39 @@ class Translations$tour$zh extends Translations$tour$fr {
 	@override String get replayed => '好的：下次打开时，每个板块都会再次介绍自己。';
 	@override late final Translations$tour$spaces$zh spaces = Translations$tour$spaces$zh.internal(_root);
 	@override late final Translations$tour$steps$zh steps = Translations$tour$steps$zh.internal(_root);
+}
+
+// Path: books
+class Translations$books$zh extends Translations$books$fr {
+	Translations$books$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '图书';
+	@override String get moreSubtitle => 'ZTF Books 书目';
+	@override String get search => '书名、作者或主题';
+	@override String get free => '免费';
+	@override String get freeRow => '免费阅读';
+	@override String get newest => '新书';
+	@override String get series => '系列';
+	@override String get topics => '主题';
+	@override String get none => '没有符合的图书。';
+	@override String get language => '图书语言';
+	@override String get allLanguages => '所有语言';
+	@override String get source => 'ZTF Books 书目';
+	@override String get about => '关于本书';
+	@override String get readMore => '阅读更多';
+	@override String get editions => '其他语言版本';
+	@override String get readFree => '免费阅读';
+	@override String get freeNote => '在 ZTF Books 网站免费提供。';
+	@override String get openApp => '查看 ZTF Books 应用';
+	@override String get appNote => '本书可在 ZTF Books 应用中阅读。';
+	@override String get bookPage => '查看图书页面';
+	@override String get addReading => '加入我的阅读';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 本书',
+	);
 }
 
 // Path: welcome.seek
@@ -4370,6 +4500,36 @@ class Translations$souls$csv$zh extends Translations$souls$csv$fr {
 	@override String get stage => '阶段';
 	@override String get next => '下次联系';
 	@override String get notes => '备注';
+}
+
+// Path: sermons.starts
+class Translations$sermons$starts$zh extends Translations$sermons$starts$fr {
+	Translations$sermons$starts$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '从这里开始';
+	@override String get message => '三点式信息';
+	@override String get study => '查经';
+	@override String get blank => '空白页';
+}
+
+// Path: sermons.outline
+class Translations$sermons$outline$zh extends Translations$sermons$outline$fr {
+	Translations$sermons$outline$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => '引言';
+	@override String get first => '第一点';
+	@override String get second => '第二点';
+	@override String get third => '第三点';
+	@override String get conclusion => '结论与呼召';
+	@override String get says => '经文说了什么';
+	@override String get means => '这是什么意思';
+	@override String get changes => '这如何改变我们';
 }
 
 // Path: finances.envelopes
@@ -7380,6 +7540,8 @@ extension on TranslationsZh {
 			'premium.welcome.statsText' => '一周又一周的进步。',
 			'premium.welcome.offlineText' => '随时随地收听信息。',
 			'premium.welcome.supportText' => '让应用为整个团契持续成长。',
+			'premium.sermonsTitle' => '你的笔记和讲道',
+			'premium.sermonsText' => '笔记和讲道数量不限，并可导出 PDF。',
 			'homeWidget.title' => '今天',
 			'homeWidget.done' => '已完成',
 			'homeWidget.todo' => '待填写',
@@ -7850,10 +8012,10 @@ extension on TranslationsZh {
 			'bible.searchThemesAll' => '查看全部',
 			'bible.open' => ({required Object reference}) => '打开 ${reference}',
 			'bible.previous' => '上一章',
-			'bible.next' => '下一章',
-			'bible.markRead' => '我读完了这一章',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => '下一章',
+			'bible.markRead' => '我读完了这一章',
 			'bible.markedRead' => '今天已读',
 			'bible.markReadHint' => '在你的汇报中为“读经”加 1 章。',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '汇报：今天已读 ${n} 章', ), 
@@ -8364,10 +8526,10 @@ extension on TranslationsZh {
 			'documents.admin.edit' => '编辑文件',
 			'documents.admin.empty' => '还没有文件。点按「新建文件」发布一份。',
 			'documents.admin.file' => '文件',
-			'documents.admin.pickFile' => '选择 PDF 或 Word 文件',
-			'documents.admin.fileHint' => '来自“文件”或你的手机 · 最大 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => '选择 PDF 或 Word 文件',
+			'documents.admin.fileHint' => '来自“文件”或你的手机 · 最大 10 MB',
 			'documents.admin.replace' => '替换',
 			'documents.admin.uploading' => '正在发送文件…',
 			'documents.admin.tooLarge' => '文件太大（最大 10 MB）。',
@@ -8738,6 +8900,87 @@ extension on TranslationsZh {
 			'souls.prayerTitle' => '为一个灵魂代祷',
 			'souls.prayerBody' => '花点时间为今天的这个人祷告。',
 			'souls.prayerChannel' => '为灵魂代祷',
+			'notebook.title' => '我的笔记本',
+			'notebook.moreSubtitle' => '聚会、教导、你的领受',
+			'notebook.add' => '新建笔记',
+			'notebook.search' => '搜索我的笔记…',
+			'notebook.empty' => '在这里记下你从聚会或教导中领受的，以及你想要实践的。',
+			'notebook.none' => '没有匹配的笔记。',
+			'notebook.speakerHint' => '讲员是谁？（可选）',
+			'notebook.practice' => '要实践的',
+			'notebook.practiceHint' => '我决定要做的',
+			'notebook.practiceShort' => '去实践',
+			'notebook.momentHint' => '你在这里的领受…',
+			'notebook.listenFrom' => ({required Object time}) => '从 ${time} 开始听',
+			'notebook.take' => '做笔记',
+			'notebook.deleteTitle' => '删除这条笔记？',
+			'notebook.tooLong' => '这条笔记太长了：请在另一条里继续。',
+			'notebook.limitTitle' => 'Premium 让你记更多笔记',
+			'notebook.limitText' => '没有 Premium，你可以保留 5 条笔记，已有的仍然属于你。有了 Premium：想记多少就记多少，还可导出 PDF 打印。',
+			'notebook.heading' => '标题',
+			'notebook.key' => '要记住的',
+			'notebook.keyHint' => '我想记住的',
+			'notebook.list' => '列表',
+			'notebook.hideKeyboard' => '收起键盘',
+			'notebook.momentAt' => ({required Object time}) => '在 ${time} 记下',
+			'notebook.undo' => '撤销上一步更改',
+			'notebook.redo' => '重做',
+			'notebook.arrange' => '重新排序',
+			'notebook.pin' => '置顶',
+			'notebook.unpin' => '取消置顶',
+			'notebook.pinned' => '已置顶',
+			'notebook.reread' => '重温',
+			'notebook.verses' => '经文',
+			'notebook.practiceDone' => '已完成',
+			'notebook.practiceEmpty' => '在笔记里点“去实践”：你决定要做的会汇集在这里，还可以设置提醒。',
+			'notebook.versesEmpty' => '你加进笔记的经文会按圣经的顺序汇集在这里。',
+			'notebook.tipVerse' => '在笔记里写“约翰福音 3:16”：就会为你提供这节经文的内容。',
+			'notebook.tipMoment' => '听教导时，记下你听到的那一分钟：轻点一下即可重听。',
+			'notebook.tipPractice' => '写下你决定要做的，选一个提醒，完成后打勾。',
+			'notebook.saved' => '已保存',
+			'notebook.resume' => '继续我的笔记',
+			'sermons.title' => '我的讲道',
+			'sermons.moreSubtitle' => '预备、宣讲并保存你的信息',
+			'sermons.add' => '新的讲道',
+			'sermons.search' => '搜索讲道…',
+			'sermons.empty' => '在这里预备你的下一篇信息：大纲、经文和笔记，然后用手机宣讲。',
+			'sermons.none' => '没有匹配的讲道。',
+			'sermons.untitled' => '无标题',
+			'sermons.starts.title' => '从这里开始',
+			'sermons.starts.message' => '三点式信息',
+			'sermons.starts.study' => '查经',
+			'sermons.starts.blank' => '空白页',
+			'sermons.outline.intro' => '引言',
+			'sermons.outline.first' => '第一点',
+			'sermons.outline.second' => '第二点',
+			'sermons.outline.third' => '第三点',
+			'sermons.outline.conclusion' => '结论与呼召',
+			'sermons.outline.says' => '经文说了什么',
+			'sermons.outline.means' => '这是什么意思',
+			'sermons.outline.changes' => '这如何改变我们',
+			'sermons.titleHint' => '信息标题',
+			'sermons.placeHint' => '在哪里？（可选）',
+			'sermons.pointHint' => '这一部分的标题',
+			'sermons.textHint' => '在这里写…',
+			'sermons.point' => '要点',
+			'sermons.passage' => '经文',
+			'sermons.length' => '预计时长',
+			'sermons.estimate' => ({required Object time}) => '宣讲约需 ${time}',
+			'sermons.move' => '移动',
+			'sermons.preach' => '宣讲',
+			'sermons.left' => ({required Object time}) => '还剩 ${time}',
+			'sermons.over' => ({required Object time}) => '超出 ${time}',
+			'sermons.nextPoint' => '下一点',
+			'sermons.previousPoint' => '上一点',
+			'sermons.finishTitle' => '你讲完了吗？',
+			'sermons.note' => '记录我已宣讲',
+			'sermons.leave' => '不记录直接离开',
+			'sermons.noted' => '已记录',
+			'sermons.deleteTitle' => '删除这篇讲道？',
+			'sermons.tooLong' => '这篇讲道太长了：请在另一篇中继续。',
+			'sermons.limitTitle' => '用 Premium 预备更多讲道',
+			'sermons.limitText' => '没有 Premium 时，你一次预备一篇讲道，已有的仍然属于你。有了 Premium：数量不限，还可导出 PDF 打印。',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已宣讲 ${n} 次', ), 
 			'finances.reminderTitle' => '你的财务总结',
 			'finances.reminderBody' => '本月即将结束：花两分钟在神面前回顾你的财务。',
 			'finances.reminderChannel' => '每月财务总结',
@@ -8797,6 +9040,8 @@ extension on TranslationsZh {
 			'finances.addEnvelope' => '添加信封',
 			'finances.envelopeName' => '信封名称',
 			'finances.savingsTitle' => '储蓄',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '本月收入的 ${percent}',
 			'finances.savingsGoal' => ({required Object percent}) => '目标：${percent}',
 			'finances.savingsBalance' => '储蓄总额',
@@ -8880,8 +9125,6 @@ extension on TranslationsZh {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}：${value}',
 			'finances.report.given' => '献给神',
 			'finances.report.faithful' => '忠心奉献什一',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => '奉献',
 			'finances.report.savings' => '储蓄',
 			'finances.report.debts' => '债务',
@@ -9311,6 +9554,8 @@ extension on TranslationsZh {
 			'gamification.cap.change' => '更改',
 			'gamification.cap.progress' => ({required Object target, required Object done}) => '${target} 中的 ${done}',
 			'gamification.cap.kept' => '目标达成。做得好！',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.missed' => ({required Object target, required Object done}) => '${target} 中的 ${done}：目标到此结束，没有惩罚。',
 			'gamification.cap.sheetTitle' => '你本周的目标',
 			'gamification.cap.sheetText' => '只选一个承诺，由你决定。你可以更改，也可以放下：没有人责怪你。',
@@ -9394,8 +9639,6 @@ extension on TranslationsZh {
 			'reading.page' => ({required Object page, required Object total}) => '第 ${page} 页，共 ${total} 页',
 			'reading.finishedOn' => ({required Object date}) => '${date} 读完',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '本书（${month}）', ), 
-			_ => null,
-		} ?? switch (path) {
 			'reading.inYear' => ({required Object year}) => '${year} 年',
 			'reading.pagesRead' => '已读页数',
 			'reading.chart' => ({required Object year}) => '${year} 年每月读完的书',
@@ -9437,6 +9680,7 @@ extension on TranslationsZh {
 			'reading.editTitle' => '编辑书籍',
 			'reading.save' => '保存',
 			'reading.saved' => '书籍已更新。',
+			'reading.already' => '这本书已在你的阅读中。',
 			'games.soonTitle' => '游戏即将上线',
 			'games.soonText' => '在游戏中学习神的话语：关卡、积分和成员排行榜。请再耐心等一等！',
 			'games.start' => '开始',
@@ -9703,6 +9947,28 @@ extension on TranslationsZh {
 			'tour.steps.documentsCategories.text' => '按主题浏览资料库。',
 			'tour.steps.notificationsInbox.title' => '公告',
 			'tour.steps.notificationsInbox.text' => '负责人的消息会出现在这里，附带图片和 PDF。',
+			'books.title' => '图书',
+			'books.moreSubtitle' => 'ZTF Books 书目',
+			'books.search' => '书名、作者或主题',
+			'books.free' => '免费',
+			'books.freeRow' => '免费阅读',
+			'books.newest' => '新书',
+			'books.series' => '系列',
+			'books.topics' => '主题',
+			'books.none' => '没有符合的图书。',
+			'books.language' => '图书语言',
+			'books.allLanguages' => '所有语言',
+			'books.source' => 'ZTF Books 书目',
+			'books.about' => '关于本书',
+			'books.readMore' => '阅读更多',
+			'books.editions' => '其他语言版本',
+			'books.readFree' => '免费阅读',
+			'books.freeNote' => '在 ZTF Books 网站免费提供。',
+			'books.openApp' => '查看 ZTF Books 应用',
+			'books.appNote' => '本书可在 ZTF Books 应用中阅读。',
+			'books.bookPage' => '查看图书页面',
+			'books.addReading' => '加入我的阅读',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 本书', ), 
 			_ => null,
 		};
 	}

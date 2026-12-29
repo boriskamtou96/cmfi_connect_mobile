@@ -85,6 +85,8 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$hu meditation = _Translations$meditation$hu._(_root);
 	@override late final _Translations$memorize$hu memorize = _Translations$memorize$hu._(_root);
 	@override late final _Translations$souls$hu souls = _Translations$souls$hu._(_root);
+	@override late final _Translations$notebook$hu notebook = _Translations$notebook$hu._(_root);
+	@override late final _Translations$sermons$hu sermons = _Translations$sermons$hu._(_root);
 	@override late final _Translations$finances$hu finances = _Translations$finances$hu._(_root);
 	@override late final _Translations$fasts$hu fasts = _Translations$fasts$hu._(_root);
 	@override late final _Translations$received$hu received = _Translations$received$hu._(_root);
@@ -100,6 +102,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$hu sheetImport = _Translations$sheetImport$hu._(_root);
 	@override late final _Translations$donation$hu donation = _Translations$donation$hu._(_root);
 	@override late final _Translations$tour$hu tour = _Translations$tour$hu._(_root);
+	@override late final _Translations$books$hu books = _Translations$books$hu._(_root);
 }
 
 // Path: app
@@ -896,6 +899,8 @@ class _Translations$premium$hu extends Translations$premium$fr {
 	@override String get exportTitle => 'Jelentésed exportálása és importálása';
 	@override String get exportText => 'Hetente vagy havonta, PDF-ben vagy Excelben.';
 	@override late final _Translations$premium$welcome$hu welcome = _Translations$premium$welcome$hu._(_root);
+	@override String get sermonsTitle => 'Jegyzeteid és prédikációid';
+	@override String get sermonsText => 'Annyi jegyzet és prédikáció, amennyit szeretnél, PDF-ben is.';
 }
 
 // Path: homeWidget
@@ -2078,6 +2083,98 @@ class _Translations$souls$hu extends Translations$souls$fr {
 	@override String get prayerChannel => 'Ima a lelkekért';
 }
 
+// Path: notebook
+class _Translations$notebook$hu extends Translations$notebook$fr {
+	_Translations$notebook$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'A jegyzetfüzetem';
+	@override String get moreSubtitle => 'Istentiszteletek, tanítások, amit megőrzöl';
+	@override String get add => 'Új jegyzet';
+	@override String get search => 'Keresés a jegyzeteimben…';
+	@override String get empty => 'Írd le ide, mit viszel magaddal egy istentiszteletből vagy tanításból, és mit szeretnél megvalósítani.';
+	@override String get none => 'Nincs megfelelő jegyzet.';
+	@override String get speakerHint => 'Ki beszélt? (nem kötelező)';
+	@override String get practice => 'Megvalósítandó';
+	@override String get practiceHint => 'Amit elhatározok';
+	@override String get practiceShort => 'Megteszem';
+	@override String get momentHint => 'Amit innen megőrzöl…';
+	@override String listenFrom({required Object time}) => 'Hallgatás innen: ${time}';
+	@override String get take => 'Jegyzetelés';
+	@override String get deleteTitle => 'Törlöd ezt a jegyzetet?';
+	@override String get tooLong => 'Ez a jegyzet túl hosszú: a folytatást kezdd egy másikban.';
+	@override String get limitTitle => 'Több jegyzet Premiummal';
+	@override String get limitText => 'Premium nélkül 5 jegyzetet őrizhetsz meg, és a meglévők a tieid maradnak. Premiummal: annyit, amennyit szeretnél, nyomtatható PDF-ben is.';
+	@override String get heading => 'Cím';
+	@override String get key => 'Megjegyzendő';
+	@override String get keyHint => 'Amit meg akarok jegyezni';
+	@override String get list => 'Lista';
+	@override String get hideKeyboard => 'Billentyűzet bezárása';
+	@override String momentAt({required Object time}) => 'Jegyzet itt: ${time}';
+	@override String get undo => 'Utolsó módosítás visszavonása';
+	@override String get redo => 'Mégis';
+	@override String get arrange => 'Átrendezés';
+	@override String get pin => 'Kitűzés';
+	@override String get unpin => 'Kitűzés megszüntetése';
+	@override String get pinned => 'Kitűzött';
+	@override String get reread => 'Olvasd újra';
+	@override String get verses => 'Versek';
+	@override String get practiceDone => 'Kész';
+	@override String get practiceEmpty => 'Egy jegyzetben koppints a megvalósítás gombra: amit elhatározol, itt gyűlik össze, ha szeretnéd, emlékeztetővel.';
+	@override String get versesEmpty => 'A jegyzeteidhez adott versek itt gyűlnek össze, a Biblia sorrendjében.';
+	@override String get tipVerse => 'Írd be egy jegyzetbe: „John 3:16”, és megkapod a verset a szövegével együtt.';
+	@override String get tipMoment => 'Tanítás közben mentsd el a percet, amit hallasz: egy koppintás újra lejátssza.';
+	@override String get tipPractice => 'Írd le, mit határozol el, válassz emlékeztetőt, és pipáld ki, ha megtetted.';
+	@override String get saved => 'Mentve';
+	@override String get resume => 'Jegyzetem folytatása';
+}
+
+// Path: sermons
+class _Translations$sermons$hu extends Translations$sermons$fr {
+	_Translations$sermons$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Prédikációim';
+	@override String get moreSubtitle => 'Készítsd el, hirdesd és őrizd meg üzeneteidet';
+	@override String get add => 'Új prédikáció';
+	@override String get search => 'Prédikáció keresése…';
+	@override String get empty => 'Készítsd el itt a következő üzenetedet: a vázlatot, az igeverseket, a jegyzeteidet. Aztán hirdesd a telefonodról.';
+	@override String get none => 'Nincs megfelelő prédikáció.';
+	@override String get untitled => 'Cím nélkül';
+	@override late final _Translations$sermons$starts$hu starts = _Translations$sermons$starts$hu._(_root);
+	@override late final _Translations$sermons$outline$hu outline = _Translations$sermons$outline$hu._(_root);
+	@override String get titleHint => 'Az üzenet címe';
+	@override String get placeHint => 'Hol? (nem kötelező)';
+	@override String get pointHint => 'Ennek a résznek a címe';
+	@override String get textHint => 'Írj ide…';
+	@override String get point => 'Pont';
+	@override String get passage => 'Igevers';
+	@override String get length => 'Tervezett időtartam';
+	@override String estimate({required Object time}) => 'Körülbelül ${time} prédikálva';
+	@override String get move => 'Áthelyezés';
+	@override String get preach => 'Prédikálás';
+	@override String left({required Object time}) => 'Még ${time}';
+	@override String over({required Object time}) => '${time} túllépés';
+	@override String get nextPoint => 'Következő pont';
+	@override String get previousPoint => 'Előző pont';
+	@override String get finishTitle => 'Befejezted?';
+	@override String get note => 'Feljegyzem, hogy elmondtam';
+	@override String get leave => 'Kilépés feljegyzés nélkül';
+	@override String get noted => 'Feljegyezve';
+	@override String get deleteTitle => 'Törlöd ezt a prédikációt?';
+	@override String get tooLong => 'Ez a prédikáció túl hosszú: a folytatást kezdd egy másikban.';
+	@override String get limitTitle => 'Több prédikáció Premiummal';
+	@override String get limitText => 'Premium nélkül egyszerre egy prédikációt készítesz, és ami megvan, a tiéd marad. Premiummal: amennyit csak szeretnél, nyomtatható PDF-ben is.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} alkalommal elmondva',
+		other: '${n} alkalommal elmondva',
+	);
+}
+
 // Path: finances
 class _Translations$finances$hu extends Translations$finances$fr {
 	_Translations$finances$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -2515,6 +2612,7 @@ class _Translations$reading$hu extends Translations$reading$fr {
 	@override String get editTitle => 'Könyv szerkesztése';
 	@override String get save => 'Mentés';
 	@override String get saved => 'Könyv frissítve.';
+	@override String get already => 'Ez a könyv már az olvasmányaid között van.';
 }
 
 // Path: games
@@ -2719,6 +2817,40 @@ class _Translations$tour$hu extends Translations$tour$fr {
 	@override String get replayed => 'Kész: minden terület újra bemutatkozik a következő látogatásodkor.';
 	@override late final _Translations$tour$spaces$hu spaces = _Translations$tour$spaces$hu._(_root);
 	@override late final _Translations$tour$steps$hu steps = _Translations$tour$steps$hu._(_root);
+}
+
+// Path: books
+class _Translations$books$hu extends Translations$books$fr {
+	_Translations$books$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Könyvek';
+	@override String get moreSubtitle => 'A ZTF Books katalógusa';
+	@override String get search => 'Cím, szerző vagy téma';
+	@override String get free => 'Ingyenes';
+	@override String get freeRow => 'Ingyen olvasható';
+	@override String get newest => 'Újdonságok';
+	@override String get series => 'Sorozatok';
+	@override String get topics => 'Témák';
+	@override String get none => 'Nincs megfelelő könyv.';
+	@override String get language => 'A könyvek nyelve';
+	@override String get allLanguages => 'Minden nyelv';
+	@override String get source => 'A ZTF Books katalógusa';
+	@override String get about => 'A könyvről';
+	@override String get readMore => 'Tovább olvasom';
+	@override String get editions => 'Más nyelveken';
+	@override String get readFree => 'Olvasás ingyen';
+	@override String get freeNote => 'Ingyenes a ZTF Books oldalán.';
+	@override String get openApp => 'A ZTF Books alkalmazás megnyitása';
+	@override String get appNote => 'Ez a könyv a ZTF Books alkalmazásban olvasható.';
+	@override String get bookPage => 'A könyv oldalának megnyitása';
+	@override String get addReading => 'Hozzáadás az olvasmányaimhoz';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} könyv',
+		other: '${n} könyv',
+	);
 }
 
 // Path: welcome.seek
@@ -4497,6 +4629,36 @@ class _Translations$souls$csv$hu extends Translations$souls$csv$fr {
 	@override String get stage => 'Szakasz';
 	@override String get next => 'Következő felkeresés';
 	@override String get notes => 'Jegyzetek';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$hu extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kezdés ezzel';
+	@override String get message => 'Hárompontos üzenet';
+	@override String get study => 'Bibliatanulmány';
+	@override String get blank => 'Üres oldal';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$hu extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Bevezetés';
+	@override String get first => 'Első pont';
+	@override String get second => 'Második pont';
+	@override String get third => 'Harmadik pont';
+	@override String get conclusion => 'Befejezés és felhívás';
+	@override String get says => 'Mit mond a szöveg';
+	@override String get means => 'Mit jelent';
+	@override String get changes => 'Mit változtat meg bennünk';
 }
 
 // Path: finances.envelopes
@@ -7540,6 +7702,8 @@ extension on TranslationsHu {
 			'premium.welcome.statsText' => 'Hogyan fejlődnek, hétről hétre.',
 			'premium.welcome.offlineText' => 'Hallgasd az üzeneteket bárhol.',
 			'premium.welcome.supportText' => 'Az alkalmazás él és növekszik az egész közösségért.',
+			'premium.sermonsTitle' => 'Jegyzeteid és prédikációid',
+			'premium.sermonsText' => 'Annyi jegyzet és prédikáció, amennyit szeretnél, PDF-ben is.',
 			'homeWidget.title' => 'Ma',
 			'homeWidget.done' => 'Kész',
 			'homeWidget.todo' => 'Kitöltendő',
@@ -8010,10 +8174,10 @@ extension on TranslationsHu {
 			'bible.searchThemesAll' => 'Összes megtekintése',
 			'bible.open' => ({required Object reference}) => '${reference} megnyitása',
 			'bible.previous' => 'Előző fejezet',
-			'bible.next' => 'Következő fejezet',
-			'bible.markRead' => 'Elolvastam ezt a fejezetet',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Következő fejezet',
+			'bible.markRead' => 'Elolvastam ezt a fejezetet',
 			'bible.markedRead' => 'Ma elolvasva',
 			'bible.markReadHint' => '1 fejezetet ad a jelentésed „Bibliaolvasás” eleméhez.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'Jelentés: ${n} fejezet elolvasva ma', other: 'Jelentés: ${n} fejezet elolvasva ma', ), 
@@ -8524,10 +8688,10 @@ extension on TranslationsHu {
 			'documents.admin.edit' => 'Dokumentum szerkesztése',
 			'documents.admin.empty' => 'Még nincs dokumentum. Koppints az „Új dokumentum” gombra egy közzétételhez.',
 			'documents.admin.file' => 'Fájl',
-			'documents.admin.pickFile' => 'Válassz egy PDF- vagy Word-fájlt',
-			'documents.admin.fileHint' => 'A Fájlokból vagy a telefonodról · legfeljebb 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Válassz egy PDF- vagy Word-fájlt',
+			'documents.admin.fileHint' => 'A Fájlokból vagy a telefonodról · legfeljebb 10 MB',
 			'documents.admin.replace' => 'Csere',
 			'documents.admin.uploading' => 'Fájl küldése…',
 			'documents.admin.tooLarge' => 'Ez a fájl túl nagy (legfeljebb 10 MB).',
@@ -8898,6 +9062,87 @@ extension on TranslationsHu {
 			'souls.prayerTitle' => 'Imádkozz egy lelkért',
 			'souls.prayerBody' => 'Szánj egy pillanatot a mai személyért való imára.',
 			'souls.prayerChannel' => 'Ima a lelkekért',
+			'notebook.title' => 'A jegyzetfüzetem',
+			'notebook.moreSubtitle' => 'Istentiszteletek, tanítások, amit megőrzöl',
+			'notebook.add' => 'Új jegyzet',
+			'notebook.search' => 'Keresés a jegyzeteimben…',
+			'notebook.empty' => 'Írd le ide, mit viszel magaddal egy istentiszteletből vagy tanításból, és mit szeretnél megvalósítani.',
+			'notebook.none' => 'Nincs megfelelő jegyzet.',
+			'notebook.speakerHint' => 'Ki beszélt? (nem kötelező)',
+			'notebook.practice' => 'Megvalósítandó',
+			'notebook.practiceHint' => 'Amit elhatározok',
+			'notebook.practiceShort' => 'Megteszem',
+			'notebook.momentHint' => 'Amit innen megőrzöl…',
+			'notebook.listenFrom' => ({required Object time}) => 'Hallgatás innen: ${time}',
+			'notebook.take' => 'Jegyzetelés',
+			'notebook.deleteTitle' => 'Törlöd ezt a jegyzetet?',
+			'notebook.tooLong' => 'Ez a jegyzet túl hosszú: a folytatást kezdd egy másikban.',
+			'notebook.limitTitle' => 'Több jegyzet Premiummal',
+			'notebook.limitText' => 'Premium nélkül 5 jegyzetet őrizhetsz meg, és a meglévők a tieid maradnak. Premiummal: annyit, amennyit szeretnél, nyomtatható PDF-ben is.',
+			'notebook.heading' => 'Cím',
+			'notebook.key' => 'Megjegyzendő',
+			'notebook.keyHint' => 'Amit meg akarok jegyezni',
+			'notebook.list' => 'Lista',
+			'notebook.hideKeyboard' => 'Billentyűzet bezárása',
+			'notebook.momentAt' => ({required Object time}) => 'Jegyzet itt: ${time}',
+			'notebook.undo' => 'Utolsó módosítás visszavonása',
+			'notebook.redo' => 'Mégis',
+			'notebook.arrange' => 'Átrendezés',
+			'notebook.pin' => 'Kitűzés',
+			'notebook.unpin' => 'Kitűzés megszüntetése',
+			'notebook.pinned' => 'Kitűzött',
+			'notebook.reread' => 'Olvasd újra',
+			'notebook.verses' => 'Versek',
+			'notebook.practiceDone' => 'Kész',
+			'notebook.practiceEmpty' => 'Egy jegyzetben koppints a megvalósítás gombra: amit elhatározol, itt gyűlik össze, ha szeretnéd, emlékeztetővel.',
+			'notebook.versesEmpty' => 'A jegyzeteidhez adott versek itt gyűlnek össze, a Biblia sorrendjében.',
+			'notebook.tipVerse' => 'Írd be egy jegyzetbe: „John 3:16”, és megkapod a verset a szövegével együtt.',
+			'notebook.tipMoment' => 'Tanítás közben mentsd el a percet, amit hallasz: egy koppintás újra lejátssza.',
+			'notebook.tipPractice' => 'Írd le, mit határozol el, válassz emlékeztetőt, és pipáld ki, ha megtetted.',
+			'notebook.saved' => 'Mentve',
+			'notebook.resume' => 'Jegyzetem folytatása',
+			'sermons.title' => 'Prédikációim',
+			'sermons.moreSubtitle' => 'Készítsd el, hirdesd és őrizd meg üzeneteidet',
+			'sermons.add' => 'Új prédikáció',
+			'sermons.search' => 'Prédikáció keresése…',
+			'sermons.empty' => 'Készítsd el itt a következő üzenetedet: a vázlatot, az igeverseket, a jegyzeteidet. Aztán hirdesd a telefonodról.',
+			'sermons.none' => 'Nincs megfelelő prédikáció.',
+			'sermons.untitled' => 'Cím nélkül',
+			'sermons.starts.title' => 'Kezdés ezzel',
+			'sermons.starts.message' => 'Hárompontos üzenet',
+			'sermons.starts.study' => 'Bibliatanulmány',
+			'sermons.starts.blank' => 'Üres oldal',
+			'sermons.outline.intro' => 'Bevezetés',
+			'sermons.outline.first' => 'Első pont',
+			'sermons.outline.second' => 'Második pont',
+			'sermons.outline.third' => 'Harmadik pont',
+			'sermons.outline.conclusion' => 'Befejezés és felhívás',
+			'sermons.outline.says' => 'Mit mond a szöveg',
+			'sermons.outline.means' => 'Mit jelent',
+			'sermons.outline.changes' => 'Mit változtat meg bennünk',
+			'sermons.titleHint' => 'Az üzenet címe',
+			'sermons.placeHint' => 'Hol? (nem kötelező)',
+			'sermons.pointHint' => 'Ennek a résznek a címe',
+			'sermons.textHint' => 'Írj ide…',
+			'sermons.point' => 'Pont',
+			'sermons.passage' => 'Igevers',
+			'sermons.length' => 'Tervezett időtartam',
+			'sermons.estimate' => ({required Object time}) => 'Körülbelül ${time} prédikálva',
+			'sermons.move' => 'Áthelyezés',
+			'sermons.preach' => 'Prédikálás',
+			'sermons.left' => ({required Object time}) => 'Még ${time}',
+			'sermons.over' => ({required Object time}) => '${time} túllépés',
+			'sermons.nextPoint' => 'Következő pont',
+			'sermons.previousPoint' => 'Előző pont',
+			'sermons.finishTitle' => 'Befejezted?',
+			'sermons.note' => 'Feljegyzem, hogy elmondtam',
+			'sermons.leave' => 'Kilépés feljegyzés nélkül',
+			'sermons.noted' => 'Feljegyezve',
+			'sermons.deleteTitle' => 'Törlöd ezt a prédikációt?',
+			'sermons.tooLong' => 'Ez a prédikáció túl hosszú: a folytatást kezdd egy másikban.',
+			'sermons.limitTitle' => 'Több prédikáció Premiummal',
+			'sermons.limitText' => 'Premium nélkül egyszerre egy prédikációt készítesz, és ami megvan, a tiéd marad. Premiummal: amennyit csak szeretnél, nyomtatható PDF-ben is.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} alkalommal elmondva', other: '${n} alkalommal elmondva', ), 
 			'finances.reminderTitle' => 'Pénzügyi áttekintésed',
 			'finances.reminderBody' => 'Véget ér a hónap: szánj rá két percet, hogy Isten előtt áttekintsd.',
 			'finances.reminderChannel' => 'Havi pénzügyi áttekintés',
@@ -8957,6 +9202,8 @@ extension on TranslationsHu {
 			'finances.addEnvelope' => 'Boríték hozzáadása',
 			'finances.envelopeName' => 'Boríték neve',
 			'finances.savingsTitle' => 'Megtakarítás',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => 'A jövedelmed ${percent}-a ebben a hónapban',
 			'finances.savingsGoal' => ({required Object percent}) => 'Cél: ${percent}',
 			'finances.savingsBalance' => 'Összes megtakarítás',
@@ -9040,8 +9287,6 @@ extension on TranslationsHu {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Istennek adva',
 			'finances.report.faithful' => 'Hűséges a tizedben',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Adomány',
 			'finances.report.savings' => 'Megtakarítás',
 			'finances.report.debts' => 'Adósságok',
@@ -9471,6 +9716,8 @@ extension on TranslationsHu {
 			'gamification.cap.title' => 'A heti célod',
 			'gamification.cap.intro' => 'Válassz egy célt a hétre. A tiéd, és a héttel véget ér, anélkül, hogy bármit elvenne.',
 			'gamification.cap.none' => 'Ezen a héten nincs cél.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.noneText' => 'Ez is rendben van: bármikor választhatsz egyet.',
 			'gamification.cap.choose' => 'Válassz egy célt',
 			'gamification.cap.change' => 'Módosítás',
@@ -9554,8 +9801,6 @@ extension on TranslationsHu {
 			'reading.reading' => 'Folyamatban',
 			'reading.finished' => 'Befejezett',
 			'reading.setAside' => 'Félretett',
-			_ => null,
-		} ?? switch (path) {
 			'reading.empty' => 'Még nincs könyv',
 			'reading.emptyText' => 'Add hozzá a könyvet, amelyet olvasol: a jelentésedben megadott oldalak előrébb viszik.',
 			'reading.page' => ({required Object page, required Object total}) => '${page}. oldal / ${total}',
@@ -9602,6 +9847,7 @@ extension on TranslationsHu {
 			'reading.editTitle' => 'Könyv szerkesztése',
 			'reading.save' => 'Mentés',
 			'reading.saved' => 'Könyv frissítve.',
+			'reading.already' => 'Ez a könyv már az olvasmányaid között van.',
 			'games.soonTitle' => 'A játékok hamarosan érkeznek',
 			'games.soonText' => 'Tanuld az Igét játék közben: szintek, pontok és ranglista a tagok között. Még egy kis türelem!',
 			'games.start' => 'Indítás',
@@ -9868,6 +10114,28 @@ extension on TranslationsHu {
 			'tour.steps.documentsCategories.text' => 'Böngészd a könyvtárat témáról témára.',
 			'tour.steps.notificationsInbox.title' => 'Hirdetések',
 			'tour.steps.notificationsInbox.text' => 'A vezetőid hírei itt érkeznek meg, képeikkel és PDF-jeikkel.',
+			'books.title' => 'Könyvek',
+			'books.moreSubtitle' => 'A ZTF Books katalógusa',
+			'books.search' => 'Cím, szerző vagy téma',
+			'books.free' => 'Ingyenes',
+			'books.freeRow' => 'Ingyen olvasható',
+			'books.newest' => 'Újdonságok',
+			'books.series' => 'Sorozatok',
+			'books.topics' => 'Témák',
+			'books.none' => 'Nincs megfelelő könyv.',
+			'books.language' => 'A könyvek nyelve',
+			'books.allLanguages' => 'Minden nyelv',
+			'books.source' => 'A ZTF Books katalógusa',
+			'books.about' => 'A könyvről',
+			'books.readMore' => 'Tovább olvasom',
+			'books.editions' => 'Más nyelveken',
+			'books.readFree' => 'Olvasás ingyen',
+			'books.freeNote' => 'Ingyenes a ZTF Books oldalán.',
+			'books.openApp' => 'A ZTF Books alkalmazás megnyitása',
+			'books.appNote' => 'Ez a könyv a ZTF Books alkalmazásban olvasható.',
+			'books.bookPage' => 'A könyv oldalának megnyitása',
+			'books.addReading' => 'Hozzáadás az olvasmányaimhoz',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} könyv', other: '${n} könyv', ), 
 			_ => null,
 		};
 	}

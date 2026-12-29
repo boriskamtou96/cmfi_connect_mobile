@@ -24,6 +24,7 @@ import '../../bible/application/bible_library.dart';
 import '../../bible/application/bible_position.dart';
 import '../../bible/application/bible_settings.dart';
 import '../../bible/domain/bible.dart';
+import '../../books/application/books_in_app.dart';
 import '../../documents/domain/library_document.dart';
 import '../../events/domain/event.dart';
 import '../../hymns/domain/hymn_search.dart';
@@ -301,7 +302,7 @@ class _Results extends ConsumerWidget {
     final t = context.t;
     final open = _Opener(context, ref, query);
     final parts = [
-      _pages(t, open),
+      _pages(ref, t, open),
       _bible(ref, t, open),
       _hymns(ref, open),
       _teachings(ref, t, open),
@@ -373,10 +374,15 @@ class _Results extends ConsumerWidget {
 
   static const _firstRows = 3;
 
-  _Part _pages(Translations t, _Opener open) => _Part(
+  _Part _pages(WidgetRef ref, Translations t, _Opener open) => _Part(
     SearchKind.pages,
     rows: [
-      for (final page in pagesMatching(t, query, DateTime.now()))
+      for (final page in pagesMatching(
+        t,
+        query,
+        DateTime.now(),
+        books: ref.watch(booksInAppProvider),
+      ))
         _ResultRow(
           icon: page.icon,
           module: page.module,

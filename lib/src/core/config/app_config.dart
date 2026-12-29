@@ -58,6 +58,15 @@ class AppConfig {
   static const readerV2ByDefault =
       String.fromEnvironment('BIBLE_READER_V2') == 'on';
 
+  // The ZTF Books catalogue (`ztf_books`, see BooksInApp): ZTF_BOOKS=on in
+  // .env only says what the app does while Remote Config has no value.
+  static const booksByDefault = String.fromEnvironment('ZTF_BOOKS') == 'on';
+
+  /// The app of ZTF Books in the stores: their books are read there.
+  static const ztfBooksAppStoreUrl = 'https://apps.apple.com/app/id6746077871';
+  static const ztfBooksPlayStoreUrl =
+      'https://play.google.com/store/apps/details?id=com.ztfbooks.ztfbooks';
+
   factory AppConfig.forFlavor(Flavor flavor) {
     final revenueCatKey = _revenueCatKeyFor(flavor);
     if (_apiBaseUrlOverride.isNotEmpty) {

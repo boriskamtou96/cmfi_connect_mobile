@@ -283,7 +283,10 @@ enum NotificationGroup {
 
   /// The month's finance balance is ready (Mes finances), the last day of
   /// the month: no amount in it.
-  finances(firstId: 13000, channelId: 'finances');
+  finances(firstId: 13000, channelId: 'finances'),
+
+  /// The decisions of « Mon cahier de notes »: no word of them.
+  notebook(firstId: 14000, channelId: 'notebook');
 
   const NotificationGroup({required this.firstId, required this.channelId});
 

@@ -1320,7 +1320,9 @@
       "statsText": "Hoe hulle groei, week na week.",
       "offlineText": "Luister oral na die boodskappe.",
       "supportText": "Die toep leef en groei vir die hele gemeenskap."
-    }
+    },
+    "sermonsTitle": "Jou notas, jou preke",
+    "sermonsText": "Soveel notas en preke as jy wil, met die PDF's."
   },
   "homeWidget": {
     "title": "Vandag",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Neem 'n oomblik om vir vandag se persoon te bid.",
     "prayerChannel": "Gebed vir siele"
   },
+  "notebook": {
+    "title": "My notaboek",
+    "moreSubtitle": "Dienste, leringe, wat jy onthou",
+    "add": "Nuwe nota",
+    "search": "Soek in my notas…",
+    "empty": "Skryf hier neer wat jy uit 'n diens of 'n lering onthou, en wat jy in die praktyk wil bring.",
+    "none": "Geen nota pas nie.",
+    "speakerHint": "Wie het gepraat? (opsioneel)",
+    "practice": "Om in praktyk te bring",
+    "practiceHint": "Wat ek besluit om te doen",
+    "practiceShort": "Om te doen",
+    "momentHint": "Wat jy hier onthou…",
+    "listenFrom": "Luister vanaf {time}",
+    "take": "Neem notas",
+    "deleteTitle": "Vee hierdie nota uit?",
+    "tooLong": "Hierdie nota is te lank: begin die res in 'n ander een.",
+    "limitTitle": "Meer notas met Premium",
+    "limitText": "Sonder Premium hou jy 5 notas, en dié wat jy het, bly joune. Met Premium: soveel as jy wil, ook as PDF om te druk.",
+    "heading": "Opskrif",
+    "key": "Om te onthou",
+    "keyHint": "Wat ek wil onthou",
+    "list": "Lys",
+    "hideKeyboard": "Maak die sleutelbord toe",
+    "momentAt": "Neem nota by {time}",
+    "undo": "Ontdoen die laaste verandering",
+    "redo": "Herdoen",
+    "arrange": "Herrangskik",
+    "pin": "Speld vas",
+    "unpin": "Maak los",
+    "pinned": "Vasgespeld",
+    "reread": "Lees weer",
+    "verses": "Verse",
+    "practiceDone": "Gedoen",
+    "practiceEmpty": "Tik in 'n nota op “Om te doen”: wat jy besluit om te doen, kom hier bymekaar, met 'n herinnering as jy wil.",
+    "versesEmpty": "Die verse wat jy by jou notas voeg, kom hier bymekaar, in die volgorde van die Bybel.",
+    "tipVerse": "Skryf “John 3:16” in 'n nota: die vers word met sy teks aangebied.",
+    "tipMoment": "Bewaar tydens 'n lering die minuut wat jy hoor: een tik speel dit weer.",
+    "tipPractice": "Skryf wat jy besluit om te doen, kies 'n herinnering en merk dit as dit klaar is.",
+    "saved": "Gestoor",
+    "resume": "Gaan voort met my nota"
+  },
+  "sermons": {
+    "title": "My preke",
+    "moreSubtitle": "Berei jou boodskappe voor, preek en bewaar hulle",
+    "add": "Nuwe preek",
+    "search": "Soek 'n preek…",
+    "empty": "Berei hier jou volgende boodskap voor: jou raamwerk, die verse, jou notas. Preek dit dan vanaf jou foon.",
+    "none": "Geen preek pas nie.",
+    "untitled": "Sonder titel",
+    "starts": {
+      "title": "Begin met",
+      "message": "'n Boodskap in drie punte",
+      "study": "'n Bybelstudie",
+      "blank": "'n Leë bladsy"
+    },
+    "outline": {
+      "intro": "Inleiding",
+      "first": "Eerste punt",
+      "second": "Tweede punt",
+      "third": "Derde punt",
+      "conclusion": "Slot en oproep",
+      "says": "Wat die teks sê",
+      "means": "Wat dit beteken",
+      "changes": "Wat dit vir ons verander"
+    },
+    "titleHint": "Titel van die boodskap",
+    "placeHint": "Waar? (opsioneel)",
+    "pointHint": "Titel van hierdie deel",
+    "textHint": "Skryf hier…",
+    "point": "Punt",
+    "passage": "Vers",
+    "length": "Beplande duur",
+    "estimate": "Omtrent {time} om te preek",
+    "move": "Skuif",
+    "preach": "Preek",
+    "left": "Nog {time}",
+    "over": "{time} oor",
+    "nextPoint": "Volgende punt",
+    "previousPoint": "Vorige punt",
+    "finishTitle": "Is jy klaar?",
+    "note": "Merk dat ek dit gepreek het",
+    "leave": "Verlaat sonder om te merk",
+    "noted": "Gemerk",
+    "deleteTitle": "Vee hierdie preek uit?",
+    "tooLong": "Hierdie preek is te lank: begin die res in 'n ander een.",
+    "limitTitle": "Meer preke met Premium",
+    "limitText": "Sonder Premium berei jy een preek op 'n slag voor, en die een wat jy het, bly joune. Met Premium: soveel as wat jy wil, en as PDF om te druk.",
+    "preached(plural, param=n)": {
+      "one": "{n} keer gepreek",
+      "other": "{n} keer gepreek"
+    }
+  },
   "finances": {
     "reminderTitle": "Jou finansiële oorsig",
     "reminderBody": "Die maand loop ten einde: neem twee minute om dit voor God te hersien.",
@@ -4070,7 +4164,8 @@
     "edit": "Wysig",
     "editTitle": "Wysig die boek",
     "save": "Stoor",
-    "saved": "Boek bygewerk."
+    "saved": "Boek bygewerk.",
+    "already": "Hierdie boek is reeds in jou leeswerk."
   },
   "games": {
     "soonTitle": "Speletjies kom binnekort",
@@ -4474,6 +4569,33 @@
         "title": "Aankondigings",
         "text": "Nuus van jou leiers kom hier aan, met hul prente en PDF'e."
       }
+    }
+  },
+  "books": {
+    "title": "Boeke",
+    "moreSubtitle": "Die katalogus van ZTF Books",
+    "search": "Titel, skrywer of tema",
+    "free": "Gratis",
+    "freeRow": "Gratis om te lees",
+    "newest": "Nuut",
+    "series": "Reekse",
+    "topics": "Temas",
+    "none": "Geen boek pas nie.",
+    "language": "Taal van die boeke",
+    "allLanguages": "Alle tale",
+    "source": "Katalogus van ZTF Books",
+    "about": "Oor die boek",
+    "readMore": "Lees meer",
+    "editions": "In ander tale",
+    "readFree": "Lees gratis",
+    "freeNote": "Gratis op die webwerf van ZTF Books.",
+    "openApp": "Sien die ZTF Books-app",
+    "appNote": "Hierdie boek word in die ZTF Books-app gelees.",
+    "bookPage": "Sien die boek se bladsy",
+    "addReading": "Voeg by my leeswerk",
+    "count(plural, param=n)": {
+      "one": "{n} boek",
+      "other": "{n} boeke"
     }
   }
 }

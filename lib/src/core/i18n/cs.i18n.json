@@ -1356,7 +1356,9 @@
       "statsText": "Jak rostou, týden za týdnem.",
       "offlineText": "Poslouchej poselství kdekoli.",
       "supportText": "Aplikace žije a roste pro celé společenství."
-    }
+    },
+    "sermonsTitle": "Tvé poznámky, tvá kázání",
+    "sermonsText": "Kolik poznámek a kázání chceš, i v PDF."
   },
   "homeWidget": {
     "title": "Dnes",
@@ -3260,6 +3262,99 @@
     "prayerBody": "Udělej si chvíli a pomodli se za dnešní osobu.",
     "prayerChannel": "Modlitba za duše"
   },
+  "notebook": {
+    "title": "Můj zápisník",
+    "moreSubtitle": "Bohoslužby, vyučování, co si odnášíš",
+    "add": "Nová poznámka",
+    "search": "Hledat v poznámkách…",
+    "empty": "Zapiš si, co si odnášíš z bohoslužby nebo vyučování a co chceš uvést do praxe.",
+    "none": "Žádná poznámka neodpovídá.",
+    "speakerHint": "Kdo mluvil? (nepovinné)",
+    "practice": "Uvést do praxe",
+    "practiceHint": "Co se rozhoduji udělat",
+    "practiceShort": "Do praxe",
+    "momentHint": "Co si odsud odnášíš…",
+    "listenFrom": "Poslouchat od {time}",
+    "take": "Dělat si poznámky",
+    "deleteTitle": "Smazat tuto poznámku?",
+    "tooLong": "Tato poznámka je příliš dlouhá: pokračuj v další.",
+    "limitTitle": "Více poznámek s Premium",
+    "limitText": "Bez Premium si uchováš 5 poznámek a ty, které máš, ti zůstanou. S Premium: kolik chceš, i v PDF k tisku.",
+    "heading": "Nadpis",
+    "key": "K zapamatování",
+    "keyHint": "Co si chci zapamatovat",
+    "list": "Seznam",
+    "hideKeyboard": "Zavřít klávesnici",
+    "momentAt": "Poznamenat v {time}",
+    "undo": "Vrátit poslední změnu",
+    "redo": "Znovu",
+    "arrange": "Přeuspořádat",
+    "pin": "Připnout",
+    "unpin": "Odepnout",
+    "pinned": "Připnuté",
+    "reread": "Přečíst znovu",
+    "verses": "Verše",
+    "practiceDone": "Hotové",
+    "practiceEmpty": "V poznámce klepni na „Do praxe“: co se rozhodneš udělat, najdeš tady, a pokud chceš, i s připomínkou.",
+    "versesEmpty": "Verše, které přidáš do poznámek, najdeš tady v pořadí Bible.",
+    "tipVerse": "Napiš v poznámce „John 3:16“: verš se ti nabídne i s textem.",
+    "tipMoment": "Během vyučování si ulož minutu, kterou slyšíš: jedním klepnutím ji přehraješ znovu.",
+    "tipPractice": "Napiš, co se rozhodneš udělat, vyber připomínku a po splnění to odškrtni.",
+    "saved": "Uloženo",
+    "resume": "Pokračovat v poznámce"
+  },
+  "sermons": {
+    "title": "Moje kázání",
+    "moreSubtitle": "Připravuj, kaž a uchovávej svá poselství",
+    "add": "Nové kázání",
+    "search": "Hledat kázání…",
+    "empty": "Připrav si tu své další poselství: osnovu, verše, poznámky. Pak je kaž přímo z telefonu.",
+    "none": "Žádné kázání neodpovídá.",
+    "untitled": "Bez názvu",
+    "starts": {
+      "title": "Začít s",
+      "message": "Poselství ve třech bodech",
+      "study": "Biblické studium",
+      "blank": "Prázdná stránka"
+    },
+    "outline": {
+      "intro": "Úvod",
+      "first": "První bod",
+      "second": "Druhý bod",
+      "third": "Třetí bod",
+      "conclusion": "Závěr a výzva",
+      "says": "Co text říká",
+      "means": "Co to znamená",
+      "changes": "Co to pro nás mění"
+    },
+    "titleHint": "Název poselství",
+    "placeHint": "Kde? (nepovinné)",
+    "pointHint": "Název této části",
+    "textHint": "Piš sem…",
+    "point": "Bod",
+    "passage": "Verš",
+    "length": "Plánovaná délka",
+    "estimate": "Asi {time} kázání",
+    "move": "Přesunout",
+    "preach": "Kázat",
+    "left": "Zbývá {time}",
+    "over": "O {time} déle",
+    "nextPoint": "Další bod",
+    "previousPoint": "Předchozí bod",
+    "finishTitle": "Máš hotovo?",
+    "note": "Zaznamenat, že jsem to kázal(a)",
+    "leave": "Odejít bez záznamu",
+    "noted": "Zaznamenáno",
+    "deleteTitle": "Smazat toto kázání?",
+    "tooLong": "Toto kázání je příliš dlouhé: pokračování začni v jiném.",
+    "limitTitle": "Více kázání s Premium",
+    "limitText": "Bez Premium připravuješ jedno kázání najednou a to, které máš, ti zůstane. S Premium: kolik chceš, i v PDF k tisku.",
+    "preached(plural, param=n)": {
+      "one": "Kázáno {n}krát",
+      "few": "Kázáno {n}krát",
+      "other": "Kázáno {n}krát"
+    }
+  },
   "finances": {
     "reminderTitle": "Tvoje finanční bilance",
     "reminderBody": "Měsíc končí: věnuj dvě minuty tomu, abys ho prošel před Bohem.",
@@ -4227,7 +4322,8 @@
     "edit": "Upravit",
     "editTitle": "Upravit knihu",
     "save": "Uložit",
-    "saved": "Kniha upravena."
+    "saved": "Kniha upravena.",
+    "already": "Tuto knihu už ve své četbě máš."
   },
   "games": {
     "soonTitle": "Hry už brzy",
@@ -4643,6 +4739,34 @@
         "title": "Oznámení",
         "text": "Novinky od tvých vedoucích přicházejí sem, s jejich obrázky a soubory PDF."
       }
+    }
+  },
+  "books": {
+    "title": "Knihy",
+    "moreSubtitle": "Katalog ZTF Books",
+    "search": "Název, autor nebo téma",
+    "free": "Zdarma",
+    "freeRow": "Ke čtení zdarma",
+    "newest": "Novinky",
+    "series": "Série",
+    "topics": "Témata",
+    "none": "Žádná kniha neodpovídá.",
+    "language": "Jazyk knih",
+    "allLanguages": "Všechny jazyky",
+    "source": "Katalog ZTF Books",
+    "about": "O knize",
+    "readMore": "Číst dál",
+    "editions": "V jiných jazycích",
+    "readFree": "Číst zdarma",
+    "freeNote": "Zdarma na webu ZTF Books.",
+    "openApp": "Zobrazit aplikaci ZTF Books",
+    "appNote": "Tato kniha se čte v aplikaci ZTF Books.",
+    "bookPage": "Zobrazit stránku knihy",
+    "addReading": "Přidat do mé četby",
+    "count(plural, param=n)": {
+      "one": "{n} kniha",
+      "few": "{n} knihy",
+      "other": "{n} knih"
     }
   }
 }

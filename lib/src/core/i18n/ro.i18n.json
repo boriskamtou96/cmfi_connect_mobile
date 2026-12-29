@@ -1356,7 +1356,9 @@
       "statsText": "Cum cresc ele, săptămână după săptămână.",
       "offlineText": "Ascultă mesajele oriunde.",
       "supportText": "Aplicația trăiește și crește pentru întreaga frăție."
-    }
+    },
+    "sermonsTitle": "Notițele și predicile tale",
+    "sermonsText": "Câte notițe și predici vrei, cu PDF-urile lor."
   },
   "homeWidget": {
     "title": "Azi",
@@ -3260,6 +3262,99 @@
     "prayerBody": "Ia un moment ca să te rogi pentru persoana de azi.",
     "prayerChannel": "Rugăciune pentru suflete"
   },
+  "notebook": {
+    "title": "Caietul meu de notițe",
+    "moreSubtitle": "Servicii divine, învățături, ce păstrezi",
+    "add": "Notiță nouă",
+    "search": "Caută în notițele mele…",
+    "empty": "Notează aici ce păstrezi dintr-un serviciu divin sau dintr-o învățătură și ce vrei să pui în practică.",
+    "none": "Nicio notiță nu corespunde.",
+    "speakerHint": "Cine a vorbit? (opțional)",
+    "practice": "De pus în practică",
+    "practiceHint": "Ce hotărăsc să fac",
+    "practiceShort": "De practicat",
+    "momentHint": "Ce păstrezi de aici…",
+    "listenFrom": "Ascultă de la {time}",
+    "take": "Ia notițe",
+    "deleteTitle": "Ștergi această notiță?",
+    "tooLong": "Această notiță este prea lungă: continuă în alta.",
+    "limitTitle": "Mai multe notițe cu Premium",
+    "limitText": "Fără Premium păstrezi 5 notițe, iar cele pe care le ai rămân ale tale. Cu Premium: câte vrei, și în PDF pentru tipărit.",
+    "heading": "Titlu",
+    "key": "De reținut",
+    "keyHint": "Ce vreau să rețin",
+    "list": "Listă",
+    "hideKeyboard": "Închide tastatura",
+    "momentAt": "Notează la {time}",
+    "undo": "Anulează ultima modificare",
+    "redo": "Refă",
+    "arrange": "Rearanjează",
+    "pin": "Fixează",
+    "unpin": "Nu mai fixa",
+    "pinned": "Fixate",
+    "reread": "De recitit",
+    "verses": "Versete",
+    "practiceDone": "Făcute",
+    "practiceEmpty": "Într-o notiță, atinge butonul de practică: ce hotărăști să faci se adună aici, cu un memento dacă vrei.",
+    "versesEmpty": "Versetele pe care le adaugi în notițe se adună aici, în ordinea Bibliei.",
+    "tipVerse": "Scrie „John 3:16” într-o notiță: versetul îți este propus, cu textul lui.",
+    "tipMoment": "În timpul unei învățături, păstrează minutul pe care îl auzi: o atingere îl redă din nou.",
+    "tipPractice": "Scrie ce hotărăști să faci, alege un memento și bifează când ai făcut.",
+    "saved": "Salvat",
+    "resume": "Continuă notița mea"
+  },
+  "sermons": {
+    "title": "Predicile mele",
+    "moreSubtitle": "Pregătește, predică și păstrează mesajele tale",
+    "add": "Predică nouă",
+    "search": "Caută o predică…",
+    "empty": "Pregătește aici următorul tău mesaj: planul, versetele, notițele. Apoi predică-l de pe telefon.",
+    "none": "Nicio predică nu corespunde.",
+    "untitled": "Fără titlu",
+    "starts": {
+      "title": "Începe cu",
+      "message": "Un mesaj în trei puncte",
+      "study": "Un studiu biblic",
+      "blank": "O pagină goală"
+    },
+    "outline": {
+      "intro": "Introducere",
+      "first": "Primul punct",
+      "second": "Al doilea punct",
+      "third": "Al treilea punct",
+      "conclusion": "Concluzie și chemare",
+      "says": "Ce spune textul",
+      "means": "Ce înseamnă",
+      "changes": "Ce schimbă pentru noi"
+    },
+    "titleHint": "Titlul mesajului",
+    "placeHint": "Unde? (opțional)",
+    "pointHint": "Titlul acestei părți",
+    "textHint": "Scrie aici…",
+    "point": "Punct",
+    "passage": "Verset",
+    "length": "Durata prevăzută",
+    "estimate": "Aproximativ {time} de predicat",
+    "move": "Mută",
+    "preach": "Predică",
+    "left": "Au rămas {time}",
+    "over": "{time} în plus",
+    "nextPoint": "Punctul următor",
+    "previousPoint": "Punctul anterior",
+    "finishTitle": "Ai terminat?",
+    "note": "Notează că am predicat-o",
+    "leave": "Ieși fără a nota",
+    "noted": "Notat",
+    "deleteTitle": "Ștergi această predică?",
+    "tooLong": "Această predică este prea lungă: începe continuarea în alta.",
+    "limitTitle": "Mai multe predici cu Premium",
+    "limitText": "Fără Premium pregătești câte o predică pe rând, iar cea pe care o ai rămâne a ta. Cu Premium: câte vrei, și în PDF pentru tipărit.",
+    "preached(plural, param=n)": {
+      "one": "Predicată o dată",
+      "few": "Predicată de {n} ori",
+      "other": "Predicată de {n} de ori"
+    }
+  },
   "finances": {
     "reminderTitle": "Bilanțul tău financiar",
     "reminderBody": "Luna se încheie: ia două minute ca să faci bilanțul ei înaintea lui Dumnezeu.",
@@ -4229,7 +4324,8 @@
     "edit": "Modifică",
     "editTitle": "Modifică cartea",
     "save": "Salvează",
-    "saved": "Carte actualizată."
+    "saved": "Carte actualizată.",
+    "already": "Această carte este deja în lecturile tale."
   },
   "games": {
     "soonTitle": "Jocurile vin în curând",
@@ -4645,6 +4741,34 @@
         "title": "Anunțuri",
         "text": "Veștile de la liderii tăi ajung aici, cu imaginile și PDF-urile lor."
       }
+    }
+  },
+  "books": {
+    "title": "Cărți",
+    "moreSubtitle": "Catalogul ZTF Books",
+    "search": "Titlu, autor sau temă",
+    "free": "Gratuit",
+    "freeRow": "De citit gratuit",
+    "newest": "Noutăți",
+    "series": "Serii",
+    "topics": "Teme",
+    "none": "Nicio carte nu corespunde.",
+    "language": "Limba cărților",
+    "allLanguages": "Toate limbile",
+    "source": "Catalogul ZTF Books",
+    "about": "Despre carte",
+    "readMore": "Citește mai mult",
+    "editions": "În alte limbi",
+    "readFree": "Citește gratuit",
+    "freeNote": "Oferită pe site-ul ZTF Books.",
+    "openApp": "Vezi aplicația ZTF Books",
+    "appNote": "Această carte se citește în aplicația ZTF Books.",
+    "bookPage": "Vezi pagina cărții",
+    "addReading": "Adaugă la lecturile mele",
+    "count(plural, param=n)": {
+      "one": "{n} carte",
+      "few": "{n} cărți",
+      "other": "{n} de cărți"
     }
   }
 }

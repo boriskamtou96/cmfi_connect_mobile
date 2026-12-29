@@ -78,6 +78,7 @@ class PdfKit {
     required this.semiBold,
     required this.bold,
     this.script,
+    this.fallback,
     this.textDirection = pw.TextDirection.ltr,
   });
 
@@ -87,15 +88,28 @@ class PdfKit {
     Future<pw.Font> font(String path) async =>
         pw.Font.ttf(await rootBundle.load(path));
     final language = locale.split(RegExp('[-_]')).first.toLowerCase();
-    final script = pdfScriptFont(language);
+    final path = pdfScriptFont(language);
+    final script = path == null ? null : await font(path);
+    final onest = await font('assets/fonts/Onest-Regular.ttf');
+    if (language == 'ar') {
+      // Arabic letters join only when a whole word is in one font: behind
+      // Onest, the `pdf` package takes them one by one. Its Noto font has
+      // the Latin letters and the digits too.
+      return PdfKit._(
+        regular: script!,
+        semiBold: script,
+        bold: script,
+        script: script,
+        fallback: onest,
+        textDirection: pw.TextDirection.rtl,
+      );
+    }
     return PdfKit._(
-      regular: await font('assets/fonts/Onest-Regular.ttf'),
+      regular: onest,
       semiBold: await font('assets/fonts/Onest-SemiBold.ttf'),
       bold: await font('assets/fonts/Onest-ExtraBold.ttf'),
-      script: script == null ? null : await font(script),
-      textDirection: language == 'ar'
-          ? pw.TextDirection.rtl
-          : pw.TextDirection.ltr,
+      script: script,
+      fallback: script,
     );
   }
 
@@ -104,8 +118,11 @@ class PdfKit {
   final pw.Font bold;
 
   /// The Noto font of the language, behind Onest (its letters only; one
-  /// weight: the words in bold show in regular).
+  /// weight: the words in bold show in regular). In Arabic, it is before it.
   final pw.Font? script;
+
+  /// For the letters [regular], [semiBold] and [bold] lack.
+  final pw.Font? fallback;
 
   /// For the pages (`MultiPage(textDirection:)`).
   final pw.TextDirection textDirection;
@@ -130,7 +147,7 @@ class PdfKit {
   pw.ThemeData get theme => pw.ThemeData.withFont(
     base: regular,
     bold: semiBold,
-    fontFallback: [?script],
+    fontFallback: [?fallback],
   );
 
   /// The top of the first page: the mark, [title] over [subtitle] (who the

@@ -85,6 +85,8 @@ class TranslationsFi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$fi meditation = _Translations$meditation$fi._(_root);
 	@override late final _Translations$memorize$fi memorize = _Translations$memorize$fi._(_root);
 	@override late final _Translations$souls$fi souls = _Translations$souls$fi._(_root);
+	@override late final _Translations$notebook$fi notebook = _Translations$notebook$fi._(_root);
+	@override late final _Translations$sermons$fi sermons = _Translations$sermons$fi._(_root);
 	@override late final _Translations$finances$fi finances = _Translations$finances$fi._(_root);
 	@override late final _Translations$fasts$fi fasts = _Translations$fasts$fi._(_root);
 	@override late final _Translations$received$fi received = _Translations$received$fi._(_root);
@@ -100,6 +102,7 @@ class TranslationsFi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$fi sheetImport = _Translations$sheetImport$fi._(_root);
 	@override late final _Translations$donation$fi donation = _Translations$donation$fi._(_root);
 	@override late final _Translations$tour$fi tour = _Translations$tour$fi._(_root);
+	@override late final _Translations$books$fi books = _Translations$books$fi._(_root);
 }
 
 // Path: app
@@ -896,6 +899,8 @@ class _Translations$premium$fi extends Translations$premium$fr {
 	@override String get exportTitle => 'Vie ja tuo raporttisi';
 	@override String get exportText => 'Viikoittain tai kuukausittain, PDF- tai Excel-muodossa.';
 	@override late final _Translations$premium$welcome$fi welcome = _Translations$premium$welcome$fi._(_root);
+	@override String get sermonsTitle => 'Muistiinpanosi ja saarnasi';
+	@override String get sermonsText => 'Niin monta muistiinpanoa ja saarnaa kuin haluat, myös PDF:nä.';
 }
 
 // Path: homeWidget
@@ -2078,6 +2083,98 @@ class _Translations$souls$fi extends Translations$souls$fr {
 	@override String get prayerChannel => 'Rukous sielujen puolesta';
 }
 
+// Path: notebook
+class _Translations$notebook$fi extends Translations$notebook$fr {
+	_Translations$notebook$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Muistikirjani';
+	@override String get moreSubtitle => 'Jumalanpalvelukset, opetukset, mitä jäi mieleen';
+	@override String get add => 'Uusi muistiinpano';
+	@override String get search => 'Hae muistiinpanoistani…';
+	@override String get empty => 'Kirjoita tähän, mitä jumalanpalveluksesta tai opetuksesta jäi mieleen ja mitä haluat toteuttaa käytännössä.';
+	@override String get none => 'Mikään muistiinpano ei vastaa hakua.';
+	@override String get speakerHint => 'Kuka puhui? (valinnainen)';
+	@override String get practice => 'Toteutettavaksi';
+	@override String get practiceHint => 'Mitä päätän tehdä';
+	@override String get practiceShort => 'Toteuta';
+	@override String get momentHint => 'Mitä tästä jäi mieleen…';
+	@override String listenFrom({required Object time}) => 'Kuuntele kohdasta ${time}';
+	@override String get take => 'Tee muistiinpanoja';
+	@override String get deleteTitle => 'Poistetaanko tämä muistiinpano?';
+	@override String get tooLong => 'Tämä muistiinpano on liian pitkä: jatka toisessa.';
+	@override String get limitTitle => 'Lisää muistiinpanoja Premiumilla';
+	@override String get limitText => 'Ilman Premiumia säilytät 5 muistiinpanoa, ja nykyiset pysyvät sinulla. Premiumilla niin monta kuin haluat, myös tulostettavana PDF:nä.';
+	@override String get heading => 'Otsikko';
+	@override String get key => 'Muistettavaa';
+	@override String get keyHint => 'Mitä haluan muistaa';
+	@override String get list => 'Luettelo';
+	@override String get hideKeyboard => 'Sulje näppäimistö';
+	@override String momentAt({required Object time}) => 'Merkitse kohtaan ${time}';
+	@override String get undo => 'Kumoa viimeisin muutos';
+	@override String get redo => 'Tee uudelleen';
+	@override String get arrange => 'Järjestä uudelleen';
+	@override String get pin => 'Kiinnitä';
+	@override String get unpin => 'Irrota';
+	@override String get pinned => 'Kiinnitetyt';
+	@override String get reread => 'Lue uudelleen';
+	@override String get verses => 'Jakeet';
+	@override String get practiceDone => 'Tehdyt';
+	@override String get practiceEmpty => 'Napauta muistiinpanossa käytännön painiketta: päätöksesi kootaan tänne, halutessasi muistutuksen kanssa.';
+	@override String get versesEmpty => 'Muistiinpanoihisi lisäämäsi jakeet kootaan tänne Raamatun järjestyksessä.';
+	@override String get tipVerse => 'Kirjoita muistiinpanoon ”John 3:16”: jaetta ehdotetaan sinulle teksteineen.';
+	@override String get tipMoment => 'Tallenna opetuksen aikana kuulemasi minuutti: yksi napautus toistaa sen uudelleen.';
+	@override String get tipPractice => 'Kirjoita, mitä päätät tehdä, valitse muistutus ja merkitse tehdyksi.';
+	@override String get saved => 'Tallennettu';
+	@override String get resume => 'Jatka muistiinpanoani';
+}
+
+// Path: sermons
+class _Translations$sermons$fi extends Translations$sermons$fr {
+	_Translations$sermons$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Saarnani';
+	@override String get moreSubtitle => 'Valmistele, saarnaa ja säilytä sanomasi';
+	@override String get add => 'Uusi saarna';
+	@override String get search => 'Etsi saarnaa…';
+	@override String get empty => 'Valmistele seuraava sanomasi täällä: jäsentely, jakeet ja muistiinpanot. Saarnaa se sitten puhelimestasi.';
+	@override String get none => 'Mikään saarna ei vastaa hakua.';
+	@override String get untitled => 'Nimetön';
+	@override late final _Translations$sermons$starts$fi starts = _Translations$sermons$starts$fi._(_root);
+	@override late final _Translations$sermons$outline$fi outline = _Translations$sermons$outline$fi._(_root);
+	@override String get titleHint => 'Sanoman otsikko';
+	@override String get placeHint => 'Missä? (valinnainen)';
+	@override String get pointHint => 'Tämän osan otsikko';
+	@override String get textHint => 'Kirjoita tähän…';
+	@override String get point => 'Kohta';
+	@override String get passage => 'Jae';
+	@override String get length => 'Suunniteltu kesto';
+	@override String estimate({required Object time}) => 'Noin ${time} saarnattavaa';
+	@override String get move => 'Siirrä';
+	@override String get preach => 'Saarnaa';
+	@override String left({required Object time}) => 'Jäljellä ${time}';
+	@override String over({required Object time}) => '${time} yli';
+	@override String get nextPoint => 'Seuraava kohta';
+	@override String get previousPoint => 'Edellinen kohta';
+	@override String get finishTitle => 'Oletko valmis?';
+	@override String get note => 'Merkitse saarnatuksi';
+	@override String get leave => 'Poistu merkitsemättä';
+	@override String get noted => 'Merkitty';
+	@override String get deleteTitle => 'Poistetaanko tämä saarna?';
+	@override String get tooLong => 'Tämä saarna on liian pitkä: aloita jatko toisessa.';
+	@override String get limitTitle => 'Lisää saarnoja Premiumilla';
+	@override String get limitText => 'Ilman Premiumia valmistelet yhden saarnan kerrallaan, ja se, joka sinulla on, pysyy sinun. Premiumilla: niin monta kuin haluat, myös tulostettavana PDF:nä.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: 'Saarnattu ${n} kerran',
+		other: 'Saarnattu ${n} kertaa',
+	);
+}
+
 // Path: finances
 class _Translations$finances$fi extends Translations$finances$fr {
 	_Translations$finances$fi._(TranslationsFi root) : this._root = root, super.internal(root);
@@ -2515,6 +2612,7 @@ class _Translations$reading$fi extends Translations$reading$fr {
 	@override String get editTitle => 'Muokkaa kirjaa';
 	@override String get save => 'Tallenna';
 	@override String get saved => 'Kirja päivitetty.';
+	@override String get already => 'Tämä kirja on jo lukemisissasi.';
 }
 
 // Path: games
@@ -2719,6 +2817,40 @@ class _Translations$tour$fi extends Translations$tour$fr {
 	@override String get replayed => 'Valmis: jokainen osio esittelee itsensä uudelleen seuraavalla käyntikerralla.';
 	@override late final _Translations$tour$spaces$fi spaces = _Translations$tour$spaces$fi._(_root);
 	@override late final _Translations$tour$steps$fi steps = _Translations$tour$steps$fi._(_root);
+}
+
+// Path: books
+class _Translations$books$fi extends Translations$books$fr {
+	_Translations$books$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kirjat';
+	@override String get moreSubtitle => 'ZTF Booksin luettelo';
+	@override String get search => 'Nimi, kirjoittaja tai aihe';
+	@override String get free => 'Ilmainen';
+	@override String get freeRow => 'Ilmaiseksi luettavissa';
+	@override String get newest => 'Uutuudet';
+	@override String get series => 'Sarjat';
+	@override String get topics => 'Aiheet';
+	@override String get none => 'Yksikään kirja ei täsmää.';
+	@override String get language => 'Kirjojen kieli';
+	@override String get allLanguages => 'Kaikki kielet';
+	@override String get source => 'ZTF Booksin luettelo';
+	@override String get about => 'Tietoa kirjasta';
+	@override String get readMore => 'Lue lisää';
+	@override String get editions => 'Muilla kielillä';
+	@override String get readFree => 'Lue ilmaiseksi';
+	@override String get freeNote => 'Ilmainen ZTF Booksin sivustolla.';
+	@override String get openApp => 'Näytä ZTF Books -sovellus';
+	@override String get appNote => 'Tämä kirja luetaan ZTF Books -sovelluksessa.';
+	@override String get bookPage => 'Näytä kirjan sivu';
+	@override String get addReading => 'Lisää lukemisiini';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: '${n} kirja',
+		other: '${n} kirjaa',
+	);
 }
 
 // Path: welcome.seek
@@ -4497,6 +4629,36 @@ class _Translations$souls$csv$fi extends Translations$souls$csv$fr {
 	@override String get stage => 'Vaihe';
 	@override String get next => 'Seuraava yhteydenotto';
 	@override String get notes => 'Muistiinpanot';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$fi extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Aloita';
+	@override String get message => 'Kolmen kohdan sanoma';
+	@override String get study => 'Raamatuntutkistelu';
+	@override String get blank => 'Tyhjä sivu';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$fi extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Johdanto';
+	@override String get first => 'Ensimmäinen kohta';
+	@override String get second => 'Toinen kohta';
+	@override String get third => 'Kolmas kohta';
+	@override String get conclusion => 'Päätös ja kutsu';
+	@override String get says => 'Mitä teksti sanoo';
+	@override String get means => 'Mitä se tarkoittaa';
+	@override String get changes => 'Mitä se muuttaa meissä';
 }
 
 // Path: finances.envelopes
@@ -7538,6 +7700,8 @@ extension on TranslationsFi {
 			'premium.welcome.statsText' => 'Miten ne kasvavat viikko viikolta.',
 			'premium.welcome.offlineText' => 'Kuuntele viestejä missä tahansa.',
 			'premium.welcome.supportText' => 'Sovellus elää ja kasvaa koko yhteisön hyväksi.',
+			'premium.sermonsTitle' => 'Muistiinpanosi ja saarnasi',
+			'premium.sermonsText' => 'Niin monta muistiinpanoa ja saarnaa kuin haluat, myös PDF:nä.',
 			'homeWidget.title' => 'Tänään',
 			'homeWidget.done' => 'Valmis',
 			'homeWidget.todo' => 'Täytettävä',
@@ -8008,10 +8172,10 @@ extension on TranslationsFi {
 			'bible.searchThemesAll' => 'Näytä kaikki',
 			'bible.open' => ({required Object reference}) => 'Avaa ${reference}',
 			'bible.previous' => 'Edellinen luku',
-			'bible.next' => 'Seuraava luku',
-			'bible.markRead' => 'Luin tämän luvun',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Seuraava luku',
+			'bible.markRead' => 'Luin tämän luvun',
 			'bible.markedRead' => 'Luettu tänään',
 			'bible.markReadHint' => 'Lisää 1 luvun raporttisi kohtaan "Raamatun luku".',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'Raportti: ${n} luku luettu tänään', other: 'Raportti: ${n} lukua luettu tänään', ), 
@@ -8522,10 +8686,10 @@ extension on TranslationsFi {
 			'documents.admin.edit' => 'Muokkaa asiakirjaa',
 			'documents.admin.empty' => 'Ei vielä asiakirjoja. Napauta « Uusi asiakirja » julkaistaksesi yhden.',
 			'documents.admin.file' => 'Tiedosto',
-			'documents.admin.pickFile' => 'Valitse PDF- tai Word-tiedosto',
-			'documents.admin.fileHint' => 'Tiedostoista tai puhelimestasi · enintään 10 Mt',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Valitse PDF- tai Word-tiedosto',
+			'documents.admin.fileHint' => 'Tiedostoista tai puhelimestasi · enintään 10 Mt',
 			'documents.admin.replace' => 'Korvaa',
 			'documents.admin.uploading' => 'Lähetetään tiedostoa…',
 			'documents.admin.tooLarge' => 'Tiedosto on liian suuri (enintään 10 Mt).',
@@ -8896,6 +9060,87 @@ extension on TranslationsFi {
 			'souls.prayerTitle' => 'Rukoile sielun puolesta',
 			'souls.prayerBody' => 'Käytä hetki rukoillaksesi tämän päivän henkilön puolesta.',
 			'souls.prayerChannel' => 'Rukous sielujen puolesta',
+			'notebook.title' => 'Muistikirjani',
+			'notebook.moreSubtitle' => 'Jumalanpalvelukset, opetukset, mitä jäi mieleen',
+			'notebook.add' => 'Uusi muistiinpano',
+			'notebook.search' => 'Hae muistiinpanoistani…',
+			'notebook.empty' => 'Kirjoita tähän, mitä jumalanpalveluksesta tai opetuksesta jäi mieleen ja mitä haluat toteuttaa käytännössä.',
+			'notebook.none' => 'Mikään muistiinpano ei vastaa hakua.',
+			'notebook.speakerHint' => 'Kuka puhui? (valinnainen)',
+			'notebook.practice' => 'Toteutettavaksi',
+			'notebook.practiceHint' => 'Mitä päätän tehdä',
+			'notebook.practiceShort' => 'Toteuta',
+			'notebook.momentHint' => 'Mitä tästä jäi mieleen…',
+			'notebook.listenFrom' => ({required Object time}) => 'Kuuntele kohdasta ${time}',
+			'notebook.take' => 'Tee muistiinpanoja',
+			'notebook.deleteTitle' => 'Poistetaanko tämä muistiinpano?',
+			'notebook.tooLong' => 'Tämä muistiinpano on liian pitkä: jatka toisessa.',
+			'notebook.limitTitle' => 'Lisää muistiinpanoja Premiumilla',
+			'notebook.limitText' => 'Ilman Premiumia säilytät 5 muistiinpanoa, ja nykyiset pysyvät sinulla. Premiumilla niin monta kuin haluat, myös tulostettavana PDF:nä.',
+			'notebook.heading' => 'Otsikko',
+			'notebook.key' => 'Muistettavaa',
+			'notebook.keyHint' => 'Mitä haluan muistaa',
+			'notebook.list' => 'Luettelo',
+			'notebook.hideKeyboard' => 'Sulje näppäimistö',
+			'notebook.momentAt' => ({required Object time}) => 'Merkitse kohtaan ${time}',
+			'notebook.undo' => 'Kumoa viimeisin muutos',
+			'notebook.redo' => 'Tee uudelleen',
+			'notebook.arrange' => 'Järjestä uudelleen',
+			'notebook.pin' => 'Kiinnitä',
+			'notebook.unpin' => 'Irrota',
+			'notebook.pinned' => 'Kiinnitetyt',
+			'notebook.reread' => 'Lue uudelleen',
+			'notebook.verses' => 'Jakeet',
+			'notebook.practiceDone' => 'Tehdyt',
+			'notebook.practiceEmpty' => 'Napauta muistiinpanossa käytännön painiketta: päätöksesi kootaan tänne, halutessasi muistutuksen kanssa.',
+			'notebook.versesEmpty' => 'Muistiinpanoihisi lisäämäsi jakeet kootaan tänne Raamatun järjestyksessä.',
+			'notebook.tipVerse' => 'Kirjoita muistiinpanoon ”John 3:16”: jaetta ehdotetaan sinulle teksteineen.',
+			'notebook.tipMoment' => 'Tallenna opetuksen aikana kuulemasi minuutti: yksi napautus toistaa sen uudelleen.',
+			'notebook.tipPractice' => 'Kirjoita, mitä päätät tehdä, valitse muistutus ja merkitse tehdyksi.',
+			'notebook.saved' => 'Tallennettu',
+			'notebook.resume' => 'Jatka muistiinpanoani',
+			'sermons.title' => 'Saarnani',
+			'sermons.moreSubtitle' => 'Valmistele, saarnaa ja säilytä sanomasi',
+			'sermons.add' => 'Uusi saarna',
+			'sermons.search' => 'Etsi saarnaa…',
+			'sermons.empty' => 'Valmistele seuraava sanomasi täällä: jäsentely, jakeet ja muistiinpanot. Saarnaa se sitten puhelimestasi.',
+			'sermons.none' => 'Mikään saarna ei vastaa hakua.',
+			'sermons.untitled' => 'Nimetön',
+			'sermons.starts.title' => 'Aloita',
+			'sermons.starts.message' => 'Kolmen kohdan sanoma',
+			'sermons.starts.study' => 'Raamatuntutkistelu',
+			'sermons.starts.blank' => 'Tyhjä sivu',
+			'sermons.outline.intro' => 'Johdanto',
+			'sermons.outline.first' => 'Ensimmäinen kohta',
+			'sermons.outline.second' => 'Toinen kohta',
+			'sermons.outline.third' => 'Kolmas kohta',
+			'sermons.outline.conclusion' => 'Päätös ja kutsu',
+			'sermons.outline.says' => 'Mitä teksti sanoo',
+			'sermons.outline.means' => 'Mitä se tarkoittaa',
+			'sermons.outline.changes' => 'Mitä se muuttaa meissä',
+			'sermons.titleHint' => 'Sanoman otsikko',
+			'sermons.placeHint' => 'Missä? (valinnainen)',
+			'sermons.pointHint' => 'Tämän osan otsikko',
+			'sermons.textHint' => 'Kirjoita tähän…',
+			'sermons.point' => 'Kohta',
+			'sermons.passage' => 'Jae',
+			'sermons.length' => 'Suunniteltu kesto',
+			'sermons.estimate' => ({required Object time}) => 'Noin ${time} saarnattavaa',
+			'sermons.move' => 'Siirrä',
+			'sermons.preach' => 'Saarnaa',
+			'sermons.left' => ({required Object time}) => 'Jäljellä ${time}',
+			'sermons.over' => ({required Object time}) => '${time} yli',
+			'sermons.nextPoint' => 'Seuraava kohta',
+			'sermons.previousPoint' => 'Edellinen kohta',
+			'sermons.finishTitle' => 'Oletko valmis?',
+			'sermons.note' => 'Merkitse saarnatuksi',
+			'sermons.leave' => 'Poistu merkitsemättä',
+			'sermons.noted' => 'Merkitty',
+			'sermons.deleteTitle' => 'Poistetaanko tämä saarna?',
+			'sermons.tooLong' => 'Tämä saarna on liian pitkä: aloita jatko toisessa.',
+			'sermons.limitTitle' => 'Lisää saarnoja Premiumilla',
+			'sermons.limitText' => 'Ilman Premiumia valmistelet yhden saarnan kerrallaan, ja se, joka sinulla on, pysyy sinun. Premiumilla: niin monta kuin haluat, myös tulostettavana PDF:nä.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'Saarnattu ${n} kerran', other: 'Saarnattu ${n} kertaa', ), 
 			'finances.reminderTitle' => 'Talouskatsauksesi',
 			'finances.reminderBody' => 'Kuukausi päättyy: käytä kaksi minuuttia käydäksesi sen läpi Jumalan edessä.',
 			'finances.reminderChannel' => 'Kuukauden talouskatsaus',
@@ -8955,6 +9200,8 @@ extension on TranslationsFi {
 			'finances.addEnvelope' => 'Lisää kirjekuori',
 			'finances.envelopeName' => 'Kirjekuoren nimi',
 			'finances.savingsTitle' => 'Säästöt',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} tuloistasi tässä kuussa',
 			'finances.savingsGoal' => ({required Object percent}) => 'Tavoite: ${percent}',
 			'finances.savingsBalance' => 'Säästetty yhteensä',
@@ -9038,8 +9285,6 @@ extension on TranslationsFi {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Annettu Jumalalle',
 			'finances.report.faithful' => 'Uskollinen kymmenyksissä',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Uhrilahja',
 			'finances.report.savings' => 'Säästöt',
 			'finances.report.debts' => 'Velat',
@@ -9469,6 +9714,8 @@ extension on TranslationsFi {
 			'gamification.cap.none' => 'Ei tavoitetta tällä viikolla.',
 			'gamification.cap.noneText' => 'Sekin on hyvä: voit valita sellaisen milloin haluat.',
 			'gamification.cap.choose' => 'Valitse tavoite',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.change' => 'Muuta',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done}/${target}',
 			'gamification.cap.kept' => 'Tavoite täytetty. Hyvin tehty!',
@@ -9552,8 +9799,6 @@ extension on TranslationsFi {
 			'reading.setAside' => 'Sivuun jätetyt',
 			'reading.empty' => 'Ei vielä kirjoja',
 			'reading.emptyText' => 'Lisää lukemasi kirja: raporttisi sivut vievät sitä eteenpäin.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Sivu ${page}/${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Luettu loppuun ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'kirja · ${month}', other: 'kirjaa · ${month}', ), 
@@ -9598,6 +9843,7 @@ extension on TranslationsFi {
 			'reading.editTitle' => 'Muokkaa kirjaa',
 			'reading.save' => 'Tallenna',
 			'reading.saved' => 'Kirja päivitetty.',
+			'reading.already' => 'Tämä kirja on jo lukemisissasi.',
 			'games.soonTitle' => 'Pelit tulevat pian',
 			'games.soonText' => 'Opi Sanaa pelaten: tasoja, pisteitä ja jäsenten kesken tulostaulu. Vielä vähän kärsivällisyyttä!',
 			'games.start' => 'Aloita',
@@ -9864,6 +10110,28 @@ extension on TranslationsFi {
 			'tour.steps.documentsCategories.text' => 'Selaa kirjastoa aihe kerrallaan.',
 			'tour.steps.notificationsInbox.title' => 'Tiedotteet',
 			'tour.steps.notificationsInbox.text' => 'Johtajiesi uutiset saapuvat tänne kuvineen ja PDF-tiedostoineen.',
+			'books.title' => 'Kirjat',
+			'books.moreSubtitle' => 'ZTF Booksin luettelo',
+			'books.search' => 'Nimi, kirjoittaja tai aihe',
+			'books.free' => 'Ilmainen',
+			'books.freeRow' => 'Ilmaiseksi luettavissa',
+			'books.newest' => 'Uutuudet',
+			'books.series' => 'Sarjat',
+			'books.topics' => 'Aiheet',
+			'books.none' => 'Yksikään kirja ei täsmää.',
+			'books.language' => 'Kirjojen kieli',
+			'books.allLanguages' => 'Kaikki kielet',
+			'books.source' => 'ZTF Booksin luettelo',
+			'books.about' => 'Tietoa kirjasta',
+			'books.readMore' => 'Lue lisää',
+			'books.editions' => 'Muilla kielillä',
+			'books.readFree' => 'Lue ilmaiseksi',
+			'books.freeNote' => 'Ilmainen ZTF Booksin sivustolla.',
+			'books.openApp' => 'Näytä ZTF Books -sovellus',
+			'books.appNote' => 'Tämä kirja luetaan ZTF Books -sovelluksessa.',
+			'books.bookPage' => 'Näytä kirjan sivu',
+			'books.addReading' => 'Lisää lukemisiini',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} kirja', other: '${n} kirjaa', ), 
 			_ => null,
 		};
 	}

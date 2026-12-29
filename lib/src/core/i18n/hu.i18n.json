@@ -1320,7 +1320,9 @@
       "statsText": "Hogyan fejlődnek, hétről hétre.",
       "offlineText": "Hallgasd az üzeneteket bárhol.",
       "supportText": "Az alkalmazás él és növekszik az egész közösségért."
-    }
+    },
+    "sermonsTitle": "Jegyzeteid és prédikációid",
+    "sermonsText": "Annyi jegyzet és prédikáció, amennyit szeretnél, PDF-ben is."
   },
   "homeWidget": {
     "title": "Ma",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Szánj egy pillanatot a mai személyért való imára.",
     "prayerChannel": "Ima a lelkekért"
   },
+  "notebook": {
+    "title": "A jegyzetfüzetem",
+    "moreSubtitle": "Istentiszteletek, tanítások, amit megőrzöl",
+    "add": "Új jegyzet",
+    "search": "Keresés a jegyzeteimben…",
+    "empty": "Írd le ide, mit viszel magaddal egy istentiszteletből vagy tanításból, és mit szeretnél megvalósítani.",
+    "none": "Nincs megfelelő jegyzet.",
+    "speakerHint": "Ki beszélt? (nem kötelező)",
+    "practice": "Megvalósítandó",
+    "practiceHint": "Amit elhatározok",
+    "practiceShort": "Megteszem",
+    "momentHint": "Amit innen megőrzöl…",
+    "listenFrom": "Hallgatás innen: {time}",
+    "take": "Jegyzetelés",
+    "deleteTitle": "Törlöd ezt a jegyzetet?",
+    "tooLong": "Ez a jegyzet túl hosszú: a folytatást kezdd egy másikban.",
+    "limitTitle": "Több jegyzet Premiummal",
+    "limitText": "Premium nélkül 5 jegyzetet őrizhetsz meg, és a meglévők a tieid maradnak. Premiummal: annyit, amennyit szeretnél, nyomtatható PDF-ben is.",
+    "heading": "Cím",
+    "key": "Megjegyzendő",
+    "keyHint": "Amit meg akarok jegyezni",
+    "list": "Lista",
+    "hideKeyboard": "Billentyűzet bezárása",
+    "momentAt": "Jegyzet itt: {time}",
+    "undo": "Utolsó módosítás visszavonása",
+    "redo": "Mégis",
+    "arrange": "Átrendezés",
+    "pin": "Kitűzés",
+    "unpin": "Kitűzés megszüntetése",
+    "pinned": "Kitűzött",
+    "reread": "Olvasd újra",
+    "verses": "Versek",
+    "practiceDone": "Kész",
+    "practiceEmpty": "Egy jegyzetben koppints a megvalósítás gombra: amit elhatározol, itt gyűlik össze, ha szeretnéd, emlékeztetővel.",
+    "versesEmpty": "A jegyzeteidhez adott versek itt gyűlnek össze, a Biblia sorrendjében.",
+    "tipVerse": "Írd be egy jegyzetbe: „John 3:16”, és megkapod a verset a szövegével együtt.",
+    "tipMoment": "Tanítás közben mentsd el a percet, amit hallasz: egy koppintás újra lejátssza.",
+    "tipPractice": "Írd le, mit határozol el, válassz emlékeztetőt, és pipáld ki, ha megtetted.",
+    "saved": "Mentve",
+    "resume": "Jegyzetem folytatása"
+  },
+  "sermons": {
+    "title": "Prédikációim",
+    "moreSubtitle": "Készítsd el, hirdesd és őrizd meg üzeneteidet",
+    "add": "Új prédikáció",
+    "search": "Prédikáció keresése…",
+    "empty": "Készítsd el itt a következő üzenetedet: a vázlatot, az igeverseket, a jegyzeteidet. Aztán hirdesd a telefonodról.",
+    "none": "Nincs megfelelő prédikáció.",
+    "untitled": "Cím nélkül",
+    "starts": {
+      "title": "Kezdés ezzel",
+      "message": "Hárompontos üzenet",
+      "study": "Bibliatanulmány",
+      "blank": "Üres oldal"
+    },
+    "outline": {
+      "intro": "Bevezetés",
+      "first": "Első pont",
+      "second": "Második pont",
+      "third": "Harmadik pont",
+      "conclusion": "Befejezés és felhívás",
+      "says": "Mit mond a szöveg",
+      "means": "Mit jelent",
+      "changes": "Mit változtat meg bennünk"
+    },
+    "titleHint": "Az üzenet címe",
+    "placeHint": "Hol? (nem kötelező)",
+    "pointHint": "Ennek a résznek a címe",
+    "textHint": "Írj ide…",
+    "point": "Pont",
+    "passage": "Igevers",
+    "length": "Tervezett időtartam",
+    "estimate": "Körülbelül {time} prédikálva",
+    "move": "Áthelyezés",
+    "preach": "Prédikálás",
+    "left": "Még {time}",
+    "over": "{time} túllépés",
+    "nextPoint": "Következő pont",
+    "previousPoint": "Előző pont",
+    "finishTitle": "Befejezted?",
+    "note": "Feljegyzem, hogy elmondtam",
+    "leave": "Kilépés feljegyzés nélkül",
+    "noted": "Feljegyezve",
+    "deleteTitle": "Törlöd ezt a prédikációt?",
+    "tooLong": "Ez a prédikáció túl hosszú: a folytatást kezdd egy másikban.",
+    "limitTitle": "Több prédikáció Premiummal",
+    "limitText": "Premium nélkül egyszerre egy prédikációt készítesz, és ami megvan, a tiéd marad. Premiummal: amennyit csak szeretnél, nyomtatható PDF-ben is.",
+    "preached(plural, param=n)": {
+      "one": "{n} alkalommal elmondva",
+      "other": "{n} alkalommal elmondva"
+    }
+  },
   "finances": {
     "reminderTitle": "Pénzügyi áttekintésed",
     "reminderBody": "Véget ér a hónap: szánj rá két percet, hogy Isten előtt áttekintsd.",
@@ -4072,7 +4166,8 @@
     "edit": "Szerkesztés",
     "editTitle": "Könyv szerkesztése",
     "save": "Mentés",
-    "saved": "Könyv frissítve."
+    "saved": "Könyv frissítve.",
+    "already": "Ez a könyv már az olvasmányaid között van."
   },
   "games": {
     "soonTitle": "A játékok hamarosan érkeznek",
@@ -4476,6 +4571,33 @@
         "title": "Hirdetések",
         "text": "A vezetőid hírei itt érkeznek meg, képeikkel és PDF-jeikkel."
       }
+    }
+  },
+  "books": {
+    "title": "Könyvek",
+    "moreSubtitle": "A ZTF Books katalógusa",
+    "search": "Cím, szerző vagy téma",
+    "free": "Ingyenes",
+    "freeRow": "Ingyen olvasható",
+    "newest": "Újdonságok",
+    "series": "Sorozatok",
+    "topics": "Témák",
+    "none": "Nincs megfelelő könyv.",
+    "language": "A könyvek nyelve",
+    "allLanguages": "Minden nyelv",
+    "source": "A ZTF Books katalógusa",
+    "about": "A könyvről",
+    "readMore": "Tovább olvasom",
+    "editions": "Más nyelveken",
+    "readFree": "Olvasás ingyen",
+    "freeNote": "Ingyenes a ZTF Books oldalán.",
+    "openApp": "A ZTF Books alkalmazás megnyitása",
+    "appNote": "Ez a könyv a ZTF Books alkalmazásban olvasható.",
+    "bookPage": "A könyv oldalának megnyitása",
+    "addReading": "Hozzáadás az olvasmányaimhoz",
+    "count(plural, param=n)": {
+      "one": "{n} könyv",
+      "other": "{n} könyv"
     }
   }
 }

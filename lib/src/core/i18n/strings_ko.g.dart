@@ -85,6 +85,8 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$ko meditation = _Translations$meditation$ko._(_root);
 	@override late final _Translations$memorize$ko memorize = _Translations$memorize$ko._(_root);
 	@override late final _Translations$souls$ko souls = _Translations$souls$ko._(_root);
+	@override late final _Translations$notebook$ko notebook = _Translations$notebook$ko._(_root);
+	@override late final _Translations$sermons$ko sermons = _Translations$sermons$ko._(_root);
 	@override late final _Translations$finances$ko finances = _Translations$finances$ko._(_root);
 	@override late final _Translations$fasts$ko fasts = _Translations$fasts$ko._(_root);
 	@override late final _Translations$received$ko received = _Translations$received$ko._(_root);
@@ -100,6 +102,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$ko sheetImport = _Translations$sheetImport$ko._(_root);
 	@override late final _Translations$donation$ko donation = _Translations$donation$ko._(_root);
 	@override late final _Translations$tour$ko tour = _Translations$tour$ko._(_root);
+	@override late final _Translations$books$ko books = _Translations$books$ko._(_root);
 }
 
 // Path: app
@@ -875,6 +878,8 @@ class _Translations$premium$ko extends Translations$premium$fr {
 	@override String get exportTitle => '보고서 내보내기와 가져오기';
 	@override String get exportText => '주별 또는 월별로, PDF나 Excel로.';
 	@override late final _Translations$premium$welcome$ko welcome = _Translations$premium$welcome$ko._(_root);
+	@override String get sermonsTitle => '너의 노트와 설교';
+	@override String get sermonsText => '노트와 설교를 원하는 만큼, PDF와 함께.';
 }
 
 // Path: homeWidget
@@ -1986,6 +1991,97 @@ class _Translations$souls$ko extends Translations$souls$fr {
 	@override String get prayerChannel => '영혼을 위한 기도';
 }
 
+// Path: notebook
+class _Translations$notebook$ko extends Translations$notebook$fr {
+	_Translations$notebook$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '나의 노트';
+	@override String get moreSubtitle => '예배, 가르침, 마음에 남은 것';
+	@override String get add => '새 노트';
+	@override String get search => '내 노트 검색…';
+	@override String get empty => '예배나 가르침에서 마음에 남은 것과 실천하고 싶은 것을 여기에 적어 봐.';
+	@override String get none => '일치하는 노트가 없어.';
+	@override String get speakerHint => '누가 말씀을 전했어? (선택)';
+	@override String get practice => '실천할 것';
+	@override String get practiceHint => '내가 하기로 결심한 것';
+	@override String get practiceShort => '실천하기';
+	@override String get momentHint => '여기서 마음에 남은 것…';
+	@override String listenFrom({required Object time}) => '${time}부터 듣기';
+	@override String get take => '노트 쓰기';
+	@override String get deleteTitle => '이 노트를 삭제할까?';
+	@override String get tooLong => '이 노트는 너무 길어. 이어지는 내용은 다른 노트에 써 줘.';
+	@override String get limitTitle => 'Premium으로 더 많은 노트를';
+	@override String get limitText => 'Premium 없이는 노트 5개를 보관할 수 있고, 이미 있는 노트는 그대로 남아. Premium이면 원하는 만큼, 인쇄용 PDF로도 가능해.';
+	@override String get heading => '제목';
+	@override String get key => '기억할 것';
+	@override String get keyHint => '내가 기억하고 싶은 것';
+	@override String get list => '목록';
+	@override String get hideKeyboard => '키보드 닫기';
+	@override String momentAt({required Object time}) => '${time}에 적기';
+	@override String get undo => '마지막 변경 취소';
+	@override String get redo => '다시 실행';
+	@override String get arrange => '순서 바꾸기';
+	@override String get pin => '고정';
+	@override String get unpin => '고정 해제';
+	@override String get pinned => '고정됨';
+	@override String get reread => '다시 읽기';
+	@override String get verses => '구절';
+	@override String get practiceDone => '완료';
+	@override String get practiceEmpty => '노트에서 \'실천하기\'를 눌러 봐. 결심한 것이 여기에 모이고, 원하면 알림도 받을 수 있어.';
+	@override String get versesEmpty => '노트에 넣은 구절이 성경 순서대로 여기에 모여.';
+	@override String get tipVerse => '노트에 \'John 3:16\'이라고 쓰면 그 구절을 본문과 함께 제안해 줘.';
+	@override String get tipMoment => '가르침을 들으면서 듣고 있는 시간을 남겨 둬. 한 번 누르면 다시 재생돼.';
+	@override String get tipPractice => '결심한 것을 쓰고, 알림을 고르고, 다 하면 체크해.';
+	@override String get saved => '저장됨';
+	@override String get resume => '내 노트 이어 쓰기';
+}
+
+// Path: sermons
+class _Translations$sermons$ko extends Translations$sermons$fr {
+	_Translations$sermons$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '내 설교';
+	@override String get moreSubtitle => '메시지를 준비하고, 전하고, 간직해';
+	@override String get add => '새 설교';
+	@override String get search => '설교 검색…';
+	@override String get empty => '다음 메시지를 여기에서 준비해 봐. 개요, 구절, 메모를 담고 휴대폰을 보며 전하면 돼.';
+	@override String get none => '일치하는 설교가 없어.';
+	@override String get untitled => '제목 없음';
+	@override late final _Translations$sermons$starts$ko starts = _Translations$sermons$starts$ko._(_root);
+	@override late final _Translations$sermons$outline$ko outline = _Translations$sermons$outline$ko._(_root);
+	@override String get titleHint => '메시지 제목';
+	@override String get placeHint => '어디서? (선택)';
+	@override String get pointHint => '이 부분의 제목';
+	@override String get textHint => '여기에 써 봐…';
+	@override String get point => '요점';
+	@override String get passage => '구절';
+	@override String get length => '예정 시간';
+	@override String estimate({required Object time}) => '설교 시간 약 ${time}';
+	@override String get move => '이동';
+	@override String get preach => '설교하기';
+	@override String left({required Object time}) => '${time} 남음';
+	@override String over({required Object time}) => '${time} 초과';
+	@override String get nextPoint => '다음 요점';
+	@override String get previousPoint => '이전 요점';
+	@override String get finishTitle => '다 마쳤어?';
+	@override String get note => '설교했다고 기록하기';
+	@override String get leave => '기록하지 않고 나가기';
+	@override String get noted => '기록했어';
+	@override String get deleteTitle => '이 설교를 삭제할까?';
+	@override String get tooLong => '설교가 너무 길어. 나머지는 다른 설교에서 시작해 줘.';
+	@override String get limitTitle => 'Premium으로 더 많은 설교를';
+	@override String get limitText => 'Premium이 없으면 한 번에 설교 하나를 준비할 수 있고, 지금 있는 설교는 계속 네 거야. Premium이면 원하는 만큼 준비하고 인쇄용 PDF로도 만들 수 있어.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '${n}번 설교함',
+	);
+}
+
 // Path: finances
 class _Translations$finances$ko extends Translations$finances$fr {
 	_Translations$finances$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -2412,6 +2508,7 @@ class _Translations$reading$ko extends Translations$reading$fr {
 	@override String get editTitle => '책 수정';
 	@override String get save => '저장';
 	@override String get saved => '책 정보를 수정했어요.';
+	@override String get already => '이 책은 이미 내 독서에 있습니다.';
 }
 
 // Path: games
@@ -2604,6 +2701,39 @@ class _Translations$tour$ko extends Translations$tour$fr {
 	@override String get replayed => '완료했어요. 다음에 방문하면 각 화면이 다시 소개돼요.';
 	@override late final _Translations$tour$spaces$ko spaces = _Translations$tour$spaces$ko._(_root);
 	@override late final _Translations$tour$steps$ko steps = _Translations$tour$steps$ko._(_root);
+}
+
+// Path: books
+class _Translations$books$ko extends Translations$books$fr {
+	_Translations$books$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '책';
+	@override String get moreSubtitle => 'ZTF Books 도서 목록';
+	@override String get search => '제목, 저자 또는 주제';
+	@override String get free => '무료';
+	@override String get freeRow => '무료로 읽기 좋은 책';
+	@override String get newest => '새 책';
+	@override String get series => '시리즈';
+	@override String get topics => '주제';
+	@override String get none => '맞는 책이 없습니다.';
+	@override String get language => '책의 언어';
+	@override String get allLanguages => '모든 언어';
+	@override String get source => 'ZTF Books 도서 목록';
+	@override String get about => '책 소개';
+	@override String get readMore => '더 읽기';
+	@override String get editions => '다른 언어로';
+	@override String get readFree => '무료로 읽기';
+	@override String get freeNote => 'ZTF Books 사이트에서 무료로 제공됩니다.';
+	@override String get openApp => 'ZTF Books 앱 보기';
+	@override String get appNote => '이 책은 ZTF Books 앱에서 읽을 수 있습니다.';
+	@override String get bookPage => '책 페이지 보기';
+	@override String get addReading => '내 독서에 추가';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '책 ${n}권',
+	);
 }
 
 // Path: welcome.seek
@@ -4356,6 +4486,36 @@ class _Translations$souls$csv$ko extends Translations$souls$csv$fr {
 	@override String get stage => '단계';
 	@override String get next => '다음 연락';
 	@override String get notes => '메모';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$ko extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '시작하기';
+	@override String get message => '세 가지 요점의 메시지';
+	@override String get study => '성경 공부';
+	@override String get blank => '빈 페이지';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$ko extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => '서론';
+	@override String get first => '첫째 요점';
+	@override String get second => '둘째 요점';
+	@override String get third => '셋째 요점';
+	@override String get conclusion => '결론과 초청';
+	@override String get says => '본문이 말하는 것';
+	@override String get means => '그 의미';
+	@override String get changes => '우리에게 달라지는 것';
 }
 
 // Path: finances.envelopes
@@ -7373,6 +7533,8 @@ extension on TranslationsKo {
 			'premium.welcome.statsText' => '주마다 어떻게 자라는지 확인하세요.',
 			'premium.welcome.offlineText' => '어디서나 메시지를 들어요.',
 			'premium.welcome.supportText' => '앱이 모든 교제를 위해 살아 있고 자라 가요.',
+			'premium.sermonsTitle' => '너의 노트와 설교',
+			'premium.sermonsText' => '노트와 설교를 원하는 만큼, PDF와 함께.',
 			'homeWidget.title' => '오늘',
 			'homeWidget.done' => '완료',
 			'homeWidget.todo' => '작성할 것',
@@ -7843,10 +8005,10 @@ extension on TranslationsKo {
 			'bible.searchThemesAll' => '모두 보기',
 			'bible.open' => ({required Object reference}) => '${reference} 열기',
 			'bible.previous' => '이전 장',
-			'bible.next' => '다음 장',
-			'bible.markRead' => '이 장을 읽었어요',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => '다음 장',
+			'bible.markRead' => '이 장을 읽었어요',
 			'bible.markedRead' => '오늘 읽음',
 			'bible.markReadHint' => '보고서의 "성경 읽기"에 1장이 더해져요.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '보고서: 오늘 ${n}장 읽음', ), 
@@ -8357,10 +8519,10 @@ extension on TranslationsKo {
 			'documents.admin.edit' => '문서 수정',
 			'documents.admin.empty' => '아직 문서가 없어요. "새 문서"를 눌러 올려 보세요.',
 			'documents.admin.file' => '파일',
-			'documents.admin.pickFile' => 'PDF 또는 Word 파일 선택',
-			'documents.admin.fileHint' => '파일 앱 또는 휴대폰에서 · 최대 10MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'PDF 또는 Word 파일 선택',
+			'documents.admin.fileHint' => '파일 앱 또는 휴대폰에서 · 최대 10MB',
 			'documents.admin.replace' => '바꾸기',
 			'documents.admin.uploading' => '파일을 보내는 중…',
 			'documents.admin.tooLarge' => '파일이 너무 커요(최대 10MB).',
@@ -8731,6 +8893,87 @@ extension on TranslationsKo {
 			'souls.prayerTitle' => '한 영혼을 위해 기도해요',
 			'souls.prayerBody' => '오늘 기도할 사람을 위해 잠시 기도해 보세요.',
 			'souls.prayerChannel' => '영혼을 위한 기도',
+			'notebook.title' => '나의 노트',
+			'notebook.moreSubtitle' => '예배, 가르침, 마음에 남은 것',
+			'notebook.add' => '새 노트',
+			'notebook.search' => '내 노트 검색…',
+			'notebook.empty' => '예배나 가르침에서 마음에 남은 것과 실천하고 싶은 것을 여기에 적어 봐.',
+			'notebook.none' => '일치하는 노트가 없어.',
+			'notebook.speakerHint' => '누가 말씀을 전했어? (선택)',
+			'notebook.practice' => '실천할 것',
+			'notebook.practiceHint' => '내가 하기로 결심한 것',
+			'notebook.practiceShort' => '실천하기',
+			'notebook.momentHint' => '여기서 마음에 남은 것…',
+			'notebook.listenFrom' => ({required Object time}) => '${time}부터 듣기',
+			'notebook.take' => '노트 쓰기',
+			'notebook.deleteTitle' => '이 노트를 삭제할까?',
+			'notebook.tooLong' => '이 노트는 너무 길어. 이어지는 내용은 다른 노트에 써 줘.',
+			'notebook.limitTitle' => 'Premium으로 더 많은 노트를',
+			'notebook.limitText' => 'Premium 없이는 노트 5개를 보관할 수 있고, 이미 있는 노트는 그대로 남아. Premium이면 원하는 만큼, 인쇄용 PDF로도 가능해.',
+			'notebook.heading' => '제목',
+			'notebook.key' => '기억할 것',
+			'notebook.keyHint' => '내가 기억하고 싶은 것',
+			'notebook.list' => '목록',
+			'notebook.hideKeyboard' => '키보드 닫기',
+			'notebook.momentAt' => ({required Object time}) => '${time}에 적기',
+			'notebook.undo' => '마지막 변경 취소',
+			'notebook.redo' => '다시 실행',
+			'notebook.arrange' => '순서 바꾸기',
+			'notebook.pin' => '고정',
+			'notebook.unpin' => '고정 해제',
+			'notebook.pinned' => '고정됨',
+			'notebook.reread' => '다시 읽기',
+			'notebook.verses' => '구절',
+			'notebook.practiceDone' => '완료',
+			'notebook.practiceEmpty' => '노트에서 \'실천하기\'를 눌러 봐. 결심한 것이 여기에 모이고, 원하면 알림도 받을 수 있어.',
+			'notebook.versesEmpty' => '노트에 넣은 구절이 성경 순서대로 여기에 모여.',
+			'notebook.tipVerse' => '노트에 \'John 3:16\'이라고 쓰면 그 구절을 본문과 함께 제안해 줘.',
+			'notebook.tipMoment' => '가르침을 들으면서 듣고 있는 시간을 남겨 둬. 한 번 누르면 다시 재생돼.',
+			'notebook.tipPractice' => '결심한 것을 쓰고, 알림을 고르고, 다 하면 체크해.',
+			'notebook.saved' => '저장됨',
+			'notebook.resume' => '내 노트 이어 쓰기',
+			'sermons.title' => '내 설교',
+			'sermons.moreSubtitle' => '메시지를 준비하고, 전하고, 간직해',
+			'sermons.add' => '새 설교',
+			'sermons.search' => '설교 검색…',
+			'sermons.empty' => '다음 메시지를 여기에서 준비해 봐. 개요, 구절, 메모를 담고 휴대폰을 보며 전하면 돼.',
+			'sermons.none' => '일치하는 설교가 없어.',
+			'sermons.untitled' => '제목 없음',
+			'sermons.starts.title' => '시작하기',
+			'sermons.starts.message' => '세 가지 요점의 메시지',
+			'sermons.starts.study' => '성경 공부',
+			'sermons.starts.blank' => '빈 페이지',
+			'sermons.outline.intro' => '서론',
+			'sermons.outline.first' => '첫째 요점',
+			'sermons.outline.second' => '둘째 요점',
+			'sermons.outline.third' => '셋째 요점',
+			'sermons.outline.conclusion' => '결론과 초청',
+			'sermons.outline.says' => '본문이 말하는 것',
+			'sermons.outline.means' => '그 의미',
+			'sermons.outline.changes' => '우리에게 달라지는 것',
+			'sermons.titleHint' => '메시지 제목',
+			'sermons.placeHint' => '어디서? (선택)',
+			'sermons.pointHint' => '이 부분의 제목',
+			'sermons.textHint' => '여기에 써 봐…',
+			'sermons.point' => '요점',
+			'sermons.passage' => '구절',
+			'sermons.length' => '예정 시간',
+			'sermons.estimate' => ({required Object time}) => '설교 시간 약 ${time}',
+			'sermons.move' => '이동',
+			'sermons.preach' => '설교하기',
+			'sermons.left' => ({required Object time}) => '${time} 남음',
+			'sermons.over' => ({required Object time}) => '${time} 초과',
+			'sermons.nextPoint' => '다음 요점',
+			'sermons.previousPoint' => '이전 요점',
+			'sermons.finishTitle' => '다 마쳤어?',
+			'sermons.note' => '설교했다고 기록하기',
+			'sermons.leave' => '기록하지 않고 나가기',
+			'sermons.noted' => '기록했어',
+			'sermons.deleteTitle' => '이 설교를 삭제할까?',
+			'sermons.tooLong' => '설교가 너무 길어. 나머지는 다른 설교에서 시작해 줘.',
+			'sermons.limitTitle' => 'Premium으로 더 많은 설교를',
+			'sermons.limitText' => 'Premium이 없으면 한 번에 설교 하나를 준비할 수 있고, 지금 있는 설교는 계속 네 거야. Premium이면 원하는 만큼 준비하고 인쇄용 PDF로도 만들 수 있어.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}번 설교함', ), 
 			'finances.reminderTitle' => '재정 점검',
 			'finances.reminderBody' => '한 달이 끝나가요. 2분만 내어 하나님 앞에서 이번 달을 돌아보세요.',
 			'finances.reminderChannel' => '월간 재정 점검',
@@ -8790,6 +9033,8 @@ extension on TranslationsKo {
 			'finances.addEnvelope' => '봉투 추가',
 			'finances.envelopeName' => '봉투 이름',
 			'finances.savingsTitle' => '저축',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '이번 달 수입의 ${percent}',
 			'finances.savingsGoal' => ({required Object percent}) => '목표: ${percent}',
 			'finances.savingsBalance' => '총 저축액',
@@ -8873,8 +9118,6 @@ extension on TranslationsKo {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => '하나님께 드림',
 			'finances.report.faithful' => '십일조에 신실함',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => '헌금',
 			'finances.report.savings' => '저축',
 			'finances.report.debts' => '빚',
@@ -9304,6 +9547,8 @@ extension on TranslationsKo {
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장 남음', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '영혼 ${n}명 남음', ), 
 			'gamification.cap.title' => '이번 주 목표',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.intro' => '이번 주의 목표를 골라 보세요. 나만의 목표이고, 한 주가 끝나면 함께 끝나며 아무것도 빼앗지 않아요.',
 			'gamification.cap.none' => '이번 주 목표가 없어요.',
 			'gamification.cap.noneText' => '그것도 괜찮아요. 언제든 원할 때 고르면 돼요.',
@@ -9387,8 +9632,6 @@ extension on TranslationsKo {
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '읽는 중인 책 ${n}권', ), 
 			'reading.add' => '책 추가',
 			'reading.reading' => '읽는 중',
-			_ => null,
-		} ?? switch (path) {
 			'reading.finished' => '완독',
 			'reading.setAside' => '보류',
 			'reading.empty' => '아직 책이 없어요',
@@ -9437,6 +9680,7 @@ extension on TranslationsKo {
 			'reading.editTitle' => '책 수정',
 			'reading.save' => '저장',
 			'reading.saved' => '책 정보를 수정했어요.',
+			'reading.already' => '이 책은 이미 내 독서에 있습니다.',
 			'games.soonTitle' => '게임이 곧 나와요',
 			'games.soonText' => '게임하며 말씀을 배워요. 레벨, 점수, 멤버들 사이의 순위표가 있어요. 조금만 더 기다려 주세요!',
 			'games.start' => '시작',
@@ -9703,6 +9947,28 @@ extension on TranslationsKo {
 			'tour.steps.documentsCategories.text' => '주제별로 자료실을 둘러보세요.',
 			'tour.steps.notificationsInbox.title' => '공지',
 			'tour.steps.notificationsInbox.text' => '리더들의 소식이 사진과 PDF와 함께 여기에 도착해요.',
+			'books.title' => '책',
+			'books.moreSubtitle' => 'ZTF Books 도서 목록',
+			'books.search' => '제목, 저자 또는 주제',
+			'books.free' => '무료',
+			'books.freeRow' => '무료로 읽기 좋은 책',
+			'books.newest' => '새 책',
+			'books.series' => '시리즈',
+			'books.topics' => '주제',
+			'books.none' => '맞는 책이 없습니다.',
+			'books.language' => '책의 언어',
+			'books.allLanguages' => '모든 언어',
+			'books.source' => 'ZTF Books 도서 목록',
+			'books.about' => '책 소개',
+			'books.readMore' => '더 읽기',
+			'books.editions' => '다른 언어로',
+			'books.readFree' => '무료로 읽기',
+			'books.freeNote' => 'ZTF Books 사이트에서 무료로 제공됩니다.',
+			'books.openApp' => 'ZTF Books 앱 보기',
+			'books.appNote' => '이 책은 ZTF Books 앱에서 읽을 수 있습니다.',
+			'books.bookPage' => '책 페이지 보기',
+			'books.addReading' => '내 독서에 추가',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '책 ${n}권', ), 
 			_ => null,
 		};
 	}

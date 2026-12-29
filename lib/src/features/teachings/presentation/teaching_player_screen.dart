@@ -14,9 +14,12 @@ import '../../../core/widgets/adaptive.dart';
 import '../../../core/widgets/adaptive_menus.dart';
 import '../../../core/widgets/app_back_button.dart';
 import '../../../core/widgets/app_toast.dart';
+import '../../../routing/app_router.dart';
 import '../application/listening.dart';
+import '../application/notebook.dart';
 import '../application/now_playing.dart';
 import '../domain/teaching.dart';
+import 'notebook/open_note.dart';
 import 'widgets/teaching_widgets.dart';
 
 /// The teaching heard now, full screen and night blue: the cover, the
@@ -42,10 +45,24 @@ class TeachingPlayerScreen extends HookConsumerWidget {
     // network): the screen goes with it
     ref.listen(nowPlayingProvider, (before, now) {
       if (before?.teaching != null && now.teaching == null) {
-        context.router.maybePop();
+        final router = context.router;
+        if (router.topRoute.name == TeachingPlayerRoute.name) {
+          router.maybePop();
+        } else {
+          // a note being written over it stays
+          router.removeWhere((route) => route.name == TeachingPlayerRoute.name);
+        }
       }
     });
     final teaching = now.teaching;
+    // the note already taken on it
+    final noted = ref.watch(
+      notebookProvider.select(
+        (notes) => notes.values.any(
+          (page) => page.teaching?.id == teaching?.id && teaching != null,
+        ),
+      ),
+    );
     // the bar while it is dragged, then where the player is
     final dragging = useState<double?>(null);
 
@@ -293,6 +310,21 @@ class TeachingPlayerScreen extends HookConsumerWidget {
                             listening.sleeping
                                 ? AppIcons.sleepTimerOn
                                 : AppIcons.sleepTimer,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: noted
+                              ? context.t.notebook.resume
+                              : context.t.notebook.take,
+                          onPressed: () => openTeachingNote(
+                            context,
+                            ref,
+                            teaching,
+                            at: now.position,
+                          ),
+                          color: Colors.white,
+                          icon: Icon(
+                            noted ? AppIcons.notesTaken : AppIcons.takeNotes,
                           ),
                         ),
                         DownloadButton(teaching: teaching, color: Colors.white),

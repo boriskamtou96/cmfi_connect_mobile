@@ -7,6 +7,8 @@ import 'src/features/bible/application/bible_notes.dart';
 import 'src/features/bible/application/bible_plan.dart';
 import 'src/features/bible/application/bible_tags.dart';
 import 'src/features/bible/application/memory_verses.dart';
+import 'src/features/sermons/application/sermons.dart';
+import 'src/features/teachings/application/notebook.dart';
 import 'src/features/verses/application/meditations.dart';
 
 /// What the member's account keeps of their data (`AccountSync`), given to
@@ -86,6 +88,22 @@ List<SyncedCollection> appSyncedCollections(Ref ref) {
           ref.read(meditationsProvider.notifier).applySynced(changes),
       clear: () => ref.read(meditationsProvider.notifier).clearSynced(),
       changedAt: (data) => stamp(data, 'updated_at'),
+    ),
+    SyncedCollection(
+      name: Notebook.syncName,
+      read: () => ref.read(notebookProvider.notifier).synced(),
+      apply: (changes) =>
+          ref.read(notebookProvider.notifier).applySynced(changes),
+      clear: () => ref.read(notebookProvider.notifier).clearSynced(),
+      changedAt: (data) => stamp(data, 'updated'),
+    ),
+    SyncedCollection(
+      name: Sermons.syncName,
+      read: () => ref.read(sermonsProvider.notifier).synced(),
+      apply: (changes) =>
+          ref.read(sermonsProvider.notifier).applySynced(changes),
+      clear: () => ref.read(sermonsProvider.notifier).clearSynced(),
+      changedAt: (data) => stamp(data, 'updated'),
     ),
   ];
 }

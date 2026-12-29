@@ -1320,7 +1320,9 @@
       "statsText": "Com creixen, setmana rere setmana.",
       "offlineText": "Escolta els missatges on sigui.",
       "supportText": "L'app viu i creix per a tota la comunitat."
-    }
+    },
+    "sermonsTitle": "Les teves notes i prèdiques",
+    "sermonsText": "Tantes notes i prèdiques com vulguis, amb els PDF."
   },
   "homeWidget": {
     "title": "Avui",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Pren-te un moment per pregar per la persona d'avui.",
     "prayerChannel": "Oració per les ànimes"
   },
+  "notebook": {
+    "title": "El meu quadern de notes",
+    "moreSubtitle": "Cultes, ensenyaments, el que en guardes",
+    "add": "Nota nova",
+    "search": "Cerca a les meves notes…",
+    "empty": "Anota aquí el que guardes d'un culte o d'un ensenyament, i el que vols posar en pràctica.",
+    "none": "Cap nota no coincideix.",
+    "speakerHint": "Qui ha parlat? (opcional)",
+    "practice": "Per posar en pràctica",
+    "practiceHint": "El que decideixo fer",
+    "practiceShort": "Per practicar",
+    "momentHint": "El que en guardes aquí…",
+    "listenFrom": "Escolta des de {time}",
+    "take": "Pren notes",
+    "deleteTitle": "Vols suprimir aquesta nota?",
+    "tooLong": "Aquesta nota és massa llarga: comença la continuació en una altra.",
+    "limitTitle": "Més notes amb Premium",
+    "limitText": "Sense Premium, guardes 5 notes, i les que tens continuen sent teves. Amb Premium: tantes com vulguis, i en PDF per imprimir.",
+    "heading": "Títol",
+    "key": "Per recordar",
+    "keyHint": "El que vull recordar",
+    "list": "Llista",
+    "hideKeyboard": "Tanca el teclat",
+    "momentAt": "Anota a {time}",
+    "undo": "Desfés l'últim canvi",
+    "redo": "Refés",
+    "arrange": "Reordena",
+    "pin": "Fixa",
+    "unpin": "Deixa de fixar",
+    "pinned": "Fixades",
+    "reread": "Per rellegir",
+    "verses": "Versets",
+    "practiceDone": "Fetes",
+    "practiceEmpty": "En una nota, toca «Per practicar»: el que decideixes fer es reuneix aquí, amb un recordatori si vols.",
+    "versesEmpty": "Els versets que afegeixes a les teves notes es reuneixen aquí, en l'ordre de la Bíblia.",
+    "tipVerse": "Escriu «John 3:16» en una nota: se't proposa el verset, amb el seu text.",
+    "tipMoment": "Durant un ensenyament, guarda el minut que escoltes: un toc el torna a reproduir.",
+    "tipPractice": "Escriu el que decideixes fer, tria un recordatori i marca-ho quan estigui fet.",
+    "saved": "Desat",
+    "resume": "Continua la meva nota"
+  },
+  "sermons": {
+    "title": "Les meves prèdiques",
+    "moreSubtitle": "Prepara, predica i guarda els teus missatges",
+    "add": "Nova prèdica",
+    "search": "Cerca una prèdica…",
+    "empty": "Prepara aquí el teu proper missatge: l'esquema, els versets, les notes. Després, predica'l des del telèfon.",
+    "none": "Cap prèdica coincideix.",
+    "untitled": "Sense títol",
+    "starts": {
+      "title": "Comença amb",
+      "message": "Un missatge en tres punts",
+      "study": "Un estudi bíblic",
+      "blank": "Una pàgina en blanc"
+    },
+    "outline": {
+      "intro": "Introducció",
+      "first": "Primer punt",
+      "second": "Segon punt",
+      "third": "Tercer punt",
+      "conclusion": "Conclusió i crida",
+      "says": "Què diu el text",
+      "means": "Què vol dir",
+      "changes": "Què canvia per a nosaltres"
+    },
+    "titleHint": "Títol del missatge",
+    "placeHint": "On? (opcional)",
+    "pointHint": "Títol d'aquesta part",
+    "textHint": "Escriu aquí…",
+    "point": "Punt",
+    "passage": "Verset",
+    "length": "Durada prevista",
+    "estimate": "Uns {time} de prèdica",
+    "move": "Mou",
+    "preach": "Predica",
+    "left": "Queden {time}",
+    "over": "{time} de més",
+    "nextPoint": "Punt següent",
+    "previousPoint": "Punt anterior",
+    "finishTitle": "Has acabat?",
+    "note": "Anota que l'he predicada",
+    "leave": "Surt sense anotar",
+    "noted": "Anotat",
+    "deleteTitle": "Vols eliminar aquesta prèdica?",
+    "tooLong": "Aquesta prèdica és massa llarga: comença la continuació en una altra.",
+    "limitTitle": "Més prèdiques amb Premium",
+    "limitText": "Sense Premium prepares una prèdica cada vegada, i la que tens continua sent teva. Amb Premium: totes les que vulguis, i en PDF per imprimir.",
+    "preached(plural, param=n)": {
+      "one": "Predicada {n} vegada",
+      "other": "Predicada {n} vegades"
+    }
+  },
   "finances": {
     "reminderTitle": "El teu balanç financer",
     "reminderBody": "El mes s'acaba: pren-te dos minuts per revisar-lo davant de Déu.",
@@ -4070,7 +4164,8 @@
     "edit": "Edita",
     "editTitle": "Edita el llibre",
     "save": "Desa",
-    "saved": "Llibre actualitzat."
+    "saved": "Llibre actualitzat.",
+    "already": "Aquest llibre ja és a les teves lectures."
   },
   "games": {
     "soonTitle": "Els jocs arriben aviat",
@@ -4474,6 +4569,33 @@
         "title": "Anuncis",
         "text": "Les notícies dels teus responsables arriben aquí, amb les seves imatges i PDF."
       }
+    }
+  },
+  "books": {
+    "title": "Llibres",
+    "moreSubtitle": "El catàleg de ZTF Books",
+    "search": "Títol, autor o tema",
+    "free": "Gratuït",
+    "freeRow": "Per llegir gratis",
+    "newest": "Novetats",
+    "series": "Sèries",
+    "topics": "Temes",
+    "none": "Cap llibre no coincideix.",
+    "language": "Llengua dels llibres",
+    "allLanguages": "Totes les llengües",
+    "source": "Catàleg de ZTF Books",
+    "about": "Sobre el llibre",
+    "readMore": "Llegeix-ne més",
+    "editions": "En altres llengües",
+    "readFree": "Llegeix gratis",
+    "freeNote": "Gratuït al web de ZTF Books.",
+    "openApp": "Veure l'app ZTF Books",
+    "appNote": "Aquest llibre es llegeix a l'app ZTF Books.",
+    "bookPage": "Veure la pàgina del llibre",
+    "addReading": "Afegeix a les meves lectures",
+    "count(plural, param=n)": {
+      "one": "{n} llibre",
+      "other": "{n} llibres"
     }
   }
 }

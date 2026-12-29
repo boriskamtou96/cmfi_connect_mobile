@@ -1319,7 +1319,9 @@
       "statsText": "Leur évolution, semaine après semaine.",
       "offlineText": "Écoute les messages partout.",
       "supportText": "L'app vit et grandit pour toute la communauté."
-    }
+    },
+    "sermonsTitle": "Tes notes, tes prédications",
+    "sermonsText": "Autant de notes et de prédications que tu veux, avec les PDF."
   },
   "homeWidget": {
     "title": "Aujourd'hui",
@@ -3135,6 +3137,98 @@
     "prayerBody": "Prends un moment pour prier pour la personne du jour.",
     "prayerChannel": "Prière pour les âmes"
   },
+  "notebook": {
+    "title": "Mon cahier de notes",
+    "moreSubtitle": "Cultes, enseignements, ce que tu retiens",
+    "add": "Nouvelle note",
+    "search": "Chercher dans mes notes…",
+    "empty": "Note ici ce que tu retiens d'un culte ou d'un enseignement, et ce que tu veux mettre en pratique.",
+    "none": "Aucune note ne correspond.",
+    "speakerHint": "Qui a parlé ? (facultatif)",
+    "practice": "À mettre en pratique",
+    "practiceHint": "Ce que je décide de faire",
+    "practiceShort": "À pratiquer",
+    "momentHint": "Ce que tu retiens ici…",
+    "listenFrom": "Écouter à partir de {time}",
+    "take": "Prendre des notes",
+    "deleteTitle": "Supprimer cette note ?",
+    "tooLong": "Cette note est trop longue : commence la suite dans une autre.",
+    "limitTitle": "Plus de notes avec Premium",
+    "limitText": "Sans Premium, tu gardes 5 notes, et celles que tu as restent à toi. Avec Premium : autant que tu veux, et en PDF à imprimer.",
+    "heading": "Titre",
+    "key": "À retenir",
+    "keyHint": "Ce que je veux retenir",
+    "list": "Liste",
+    "hideKeyboard": "Fermer le clavier",
+    "momentAt": "Noter à {time}",
+    "undo": "Annuler la dernière modification",
+    "redo": "Rétablir",
+    "arrange": "Réorganiser",
+    "pin": "Épingler",
+    "unpin": "Ne plus épingler",
+    "pinned": "Épinglées",
+    "reread": "À relire",
+    "verses": "Versets",
+    "practiceDone": "Faites",
+    "practiceEmpty": "Dans une note, touche « À pratiquer » : ce que tu décides de faire se retrouve ici, avec un rappel si tu veux.",
+    "versesEmpty": "Les versets que tu ajoutes à tes notes se retrouvent ici, dans l'ordre de la Bible.",
+    "tipVerse": "Écris « Jean 3.16 » dans une note : le verset t'est proposé, avec son texte.",
+    "tipMoment": "Pendant un enseignement, garde la minute que tu entends : un toucher la rejoue.",
+    "tipPractice": "Note ce que tu décides de faire, choisis un rappel, coche quand c'est fait.",
+    "saved": "Enregistré",
+    "resume": "Reprendre ma note"
+  },
+  "sermons": {
+    "title": "Mes prédications",
+    "moreSubtitle": "Prépare, prêche et garde tes messages",
+    "add": "Nouvelle prédication",
+    "search": "Chercher une prédication…",
+    "empty": "Prépare ici ton prochain message : ton plan, les versets, tes notes. Puis prêche-le depuis ton téléphone.",
+    "none": "Aucune prédication ne correspond.",
+    "untitled": "Sans titre",
+    "starts": {
+      "title": "Commencer avec",
+      "message": "Un message en trois points",
+      "study": "Une étude biblique",
+      "blank": "Une page blanche"
+    },
+    "outline": {
+      "intro": "Introduction",
+      "first": "Premier point",
+      "second": "Deuxième point",
+      "third": "Troisième point",
+      "conclusion": "Conclusion et appel",
+      "says": "Ce que dit le texte",
+      "means": "Ce que cela veut dire",
+      "changes": "Ce que cela change pour nous"
+    },
+    "titleHint": "Titre du message",
+    "placeHint": "Où ? (facultatif)",
+    "pointHint": "Titre de cette partie",
+    "textHint": "Écris ici…",
+    "point": "Point",
+    "passage": "Verset",
+    "length": "Durée prévue",
+    "estimate": "Environ {time} à prêcher",
+    "move": "Déplacer",
+    "preach": "Prêcher",
+    "left": "Reste {time}",
+    "over": "{time} de plus",
+    "nextPoint": "Point suivant",
+    "previousPoint": "Point précédent",
+    "finishTitle": "As-tu terminé ?",
+    "note": "Noter que je l'ai prêchée",
+    "leave": "Quitter sans noter",
+    "noted": "C'est noté",
+    "deleteTitle": "Supprimer cette prédication ?",
+    "tooLong": "Cette prédication est trop longue : commence la suite dans une autre.",
+    "limitTitle": "Plus de prédications avec Premium",
+    "limitText": "Sans Premium, tu prépares une prédication à la fois, et celle que tu as reste à toi. Avec Premium : autant que tu veux, et en PDF à imprimer.",
+    "preached(plural, param=n)": {
+      "one": "Prêchée {n} fois",
+      "other": "Prêchée {n} fois"
+    }
+  },
   "finances": {
     "reminderTitle": "Ton bilan financier",
     "reminderBody": "Le mois s'achève : prends deux minutes pour faire ton bilan devant Dieu.",
@@ -4069,7 +4163,8 @@
     "edit": "Modifier",
     "editTitle": "Modifier le livre",
     "save": "Enregistrer",
-    "saved": "Livre modifié."
+    "saved": "Livre modifié.",
+    "already": "Ce livre est déjà dans tes lectures."
   },
   "games": {
     "soonTitle": "Les jeux arrivent bientôt",
@@ -4473,6 +4568,33 @@
         "title": "Les annonces",
         "text": "Les nouvelles de tes responsables arrivent ici, avec leurs images et leurs PDF."
       }
+    }
+  },
+  "books": {
+    "title": "Livres",
+    "moreSubtitle": "Le catalogue de ZTF Books",
+    "search": "Titre, auteur ou thème",
+    "free": "Gratuit",
+    "freeRow": "À lire gratuitement",
+    "newest": "Nouveautés",
+    "series": "Séries",
+    "topics": "Thèmes",
+    "none": "Aucun livre ne correspond.",
+    "language": "Langue des livres",
+    "allLanguages": "Toutes les langues",
+    "source": "Catalogue de ZTF Books",
+    "about": "À propos du livre",
+    "readMore": "Lire la suite",
+    "editions": "Dans d'autres langues",
+    "readFree": "Lire gratuitement",
+    "freeNote": "Offert sur le site de ZTF Books.",
+    "openApp": "Voir l'app ZTF Books",
+    "appNote": "Ce livre se lit dans l'app ZTF Books.",
+    "bookPage": "Voir la page du livre",
+    "addReading": "Ajouter à mes lectures",
+    "count(plural, param=n)": {
+      "one": "{n} livre",
+      "other": "{n} livres"
     }
   }
 }

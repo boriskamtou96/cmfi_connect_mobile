@@ -46,6 +46,9 @@ import 'package:cmfi_connect/src/features/auth/infrastructure/auth_api.dart';
 import 'package:cmfi_connect/src/features/auth/infrastructure/login_response.dart';
 import 'package:cmfi_connect/src/features/authorities/domain/authority.dart';
 import 'package:cmfi_connect/src/features/authorities/infrastructure/authorities_api.dart';
+import 'package:cmfi_connect/src/features/books/domain/books_query.dart';
+import 'package:cmfi_connect/src/features/books/domain/catalog_book.dart';
+import 'package:cmfi_connect/src/features/books/infrastructure/books_api.dart';
 import 'package:cmfi_connect/src/features/disciples/domain/disciple.dart';
 import 'package:cmfi_connect/src/features/disciples/domain/disciple_finances.dart';
 import 'package:cmfi_connect/src/features/disciples/domain/overdue.dart';
@@ -5008,6 +5011,179 @@ class FakeFinancesApi implements FinancesApi {
             if (payment.id != paymentId) payment,
         ],
       ),
+    );
+  }
+}
+
+/// The ZTF Books catalogue, a few books of it (the texts are ours).
+class FakeBooksApi implements BooksApi {
+  FakeBooksApi({List<CatalogBook>? books, this.offline = false})
+    : books = books ?? sampleBooks;
+
+  List<CatalogBook> books;
+  bool offline;
+
+  /// The next page fails, once.
+  bool failsNextPage = false;
+
+  /// The same book in other languages, by its id.
+  final editions = <String, List<BookEdition>>{};
+  final homesAsked = <String>[];
+  final queriesAsked = <BooksQuery>[];
+  final pagesAsked = <int>[];
+
+  static const _family = BookGroup(id: 'famille', name: 'Famille');
+  static const _prayer = BookGroup(id: 'priere', name: 'Prière');
+
+  static const sampleBooks = [
+    CatalogBook(
+      id: 'un-foyer-modele',
+      title: 'Un foyer modèle',
+      author: 'Zacharias Tanee Fomum',
+      language: 'fr',
+      languageName: 'Français',
+      series: 'La vie de famille',
+      seriesId: 'vie-de-famille',
+      pages: 128,
+      free: true,
+      url: 'https://web.ztfbooks.com/books/un-foyer-modele',
+      description:
+          'Un livre pour les foyers qui veulent mettre Dieu à la première '
+          'place, dans les petites choses comme dans les grandes.',
+      topics: [_family],
+    ),
+    CatalogBook(
+      id: 'les-enfants',
+      title: 'Les enfants, un héritage',
+      author: 'Zacharias Tanee Fomum',
+      language: 'fr',
+      languageName: 'Français',
+      series: 'La vie de famille',
+      seriesId: 'vie-de-famille',
+      pages: 96,
+      free: true,
+      url: 'https://web.ztfbooks.com/books/les-enfants',
+      topics: [_family],
+    ),
+    CatalogBook(
+      id: 'l-ecole-de-la-priere',
+      title: "L'école de la prière",
+      author: 'Zacharias Tanee Fomum',
+      language: 'fr',
+      languageName: 'Français',
+      pages: 210,
+      url: 'https://web.ztfbooks.com/books/l-ecole-de-la-priere',
+      topics: [_prayer],
+    ),
+    CatalogBook(
+      id: 'the-way-of-life',
+      title: 'The way of life',
+      author: 'Zacharias Tanee Fomum',
+      language: 'en',
+      languageName: 'English',
+      free: true,
+      url: 'https://web.ztfbooks.com/books/the-way-of-life',
+    ),
+  ];
+
+  List<CatalogBook> _in(String language) => [
+    for (final book in books)
+      if (language.isEmpty || book.language == language) book,
+  ];
+
+  void _check() {
+    if (offline) {
+      throw const NetworkException();
+    }
+  }
+
+  @override
+  Future<BooksHome> home({String language = ''}) async {
+    homesAsked.add(language);
+    _check();
+    // no book in it: English, as the server answers
+    if (language.isNotEmpty && _in(language).isEmpty) {
+      language = 'en';
+    }
+    final shown = _in(language);
+    final names = {for (final book in books) book.language: book.languageName};
+    return BooksHome(
+      language: language,
+      languages: [
+        for (final MapEntry(key: code, value: name) in names.entries)
+          BookLanguage(code: code, name: name, count: _in(code).length),
+      ],
+      featured: shown.firstOrNull,
+      free: [
+        for (final book in shown)
+          if (book.free) book,
+      ],
+      newest: shown,
+      series: [
+        if (shown.any((book) => book.seriesId.isNotEmpty))
+          BookGroup(
+            id: 'vie-de-famille',
+            name: 'La vie de famille',
+            count: 2,
+            covers: [
+              for (final book in shown)
+                if (book.seriesId.isNotEmpty) book.coverUrl,
+            ],
+          ),
+      ],
+      topics: [
+        if (shown.isNotEmpty) ...const [_family, _prayer],
+      ],
+    );
+  }
+
+  @override
+  Future<BooksPage> list({
+    BooksQuery query = const BooksQuery(),
+    int page = 1,
+    int size = 24,
+  }) async {
+    queriesAsked.add(query);
+    pagesAsked.add(page);
+    _check();
+    if (page > 1 && failsNextPage) {
+      failsNextPage = false;
+      throw const NetworkException();
+    }
+    final words = query.search.trim().toLowerCase();
+    final kept = [
+      for (final book in _in(query.language))
+        if ((words.isEmpty ||
+                '${book.title} ${book.author}'.toLowerCase().contains(words)) &&
+            (query.series.isEmpty || book.seriesId == query.series) &&
+            (query.author.isEmpty || book.author == query.author) &&
+            (query.topic.isEmpty ||
+                book.topics.any((topic) => topic.id == query.topic)) &&
+            (!query.freeOnly || book.free))
+          book,
+    ];
+    return (
+      items: kept.skip((page - 1) * size).take(size).toList(),
+      total: kept.length,
+    );
+  }
+
+  @override
+  Future<BookDetails> book(String id) async {
+    _check();
+    final book = books.firstWhere(
+      (book) => book.id == id,
+      orElse: () =>
+          throw const ApiException(status: 404, code: 'NOT_FOUND', message: ''),
+    );
+    return BookDetails(
+      book: book,
+      sameSeries: [
+        for (final other in books)
+          if (book.seriesId.isNotEmpty && other.seriesId == book.seriesId)
+            other,
+      ],
+      editions: editions[id] ?? const [],
     );
   }
 }

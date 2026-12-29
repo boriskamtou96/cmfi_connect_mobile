@@ -12,18 +12,87 @@ part of 'app_router.dart';
 
 /// generated route for
 /// [AddBookScreen]
-class AddBookRoute extends PageRouteInfo<void> {
-  const AddBookRoute({List<PageRouteInfo>? children})
-    : super(AddBookRoute.name, initialChildren: children);
+class AddBookRoute extends PageRouteInfo<AddBookRouteArgs> {
+  AddBookRoute({
+    String title = '',
+    String author = '',
+    int pages = 0,
+    String coverUrl = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         AddBookRoute.name,
+         args: AddBookRouteArgs(
+           title: title,
+           author: author,
+           pages: pages,
+           coverUrl: coverUrl,
+           key: key,
+         ),
+         initialChildren: children,
+       );
 
   static const String name = 'AddBookRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const AddBookScreen();
+      final args = data.argsAs<AddBookRouteArgs>(
+        orElse: () => const AddBookRouteArgs(),
+      );
+      return AddBookScreen(
+        title: args.title,
+        author: args.author,
+        pages: args.pages,
+        coverUrl: args.coverUrl,
+        key: args.key,
+      );
     },
   );
+}
+
+class AddBookRouteArgs {
+  const AddBookRouteArgs({
+    this.title = '',
+    this.author = '',
+    this.pages = 0,
+    this.coverUrl = '',
+    this.key,
+  });
+
+  final String title;
+
+  final String author;
+
+  final int pages;
+
+  final String coverUrl;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'AddBookRouteArgs{title: $title, author: $author, pages: $pages, coverUrl: $coverUrl, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! AddBookRouteArgs) return false;
+    return title == other.title &&
+        author == other.author &&
+        pages == other.pages &&
+        coverUrl == other.coverUrl &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode =>
+      title.hashCode ^
+      author.hashCode ^
+      pages.hashCode ^
+      coverUrl.hashCode ^
+      key.hashCode;
 }
 
 /// generated route for
@@ -350,6 +419,124 @@ class BlockedMembersRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const BlockedMembersScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [BookListScreen]
+class BookListRoute extends PageRouteInfo<BookListRouteArgs> {
+  BookListRoute({
+    required String title,
+    required BooksQuery query,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         BookListRoute.name,
+         args: BookListRouteArgs(title: title, query: query, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'BookListRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<BookListRouteArgs>();
+      return BookListScreen(
+        title: args.title,
+        query: args.query,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class BookListRouteArgs {
+  const BookListRouteArgs({required this.title, required this.query, this.key});
+
+  final String title;
+
+  final BooksQuery query;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BookListRouteArgs{title: $title, query: $query, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BookListRouteArgs) return false;
+    return title == other.title && query == other.query && key == other.key;
+  }
+
+  @override
+  int get hashCode => title.hashCode ^ query.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [BookScreen]
+class BookRoute extends PageRouteInfo<BookRouteArgs> {
+  BookRoute({required String id, Key? key, List<PageRouteInfo>? children})
+    : super(
+        BookRoute.name,
+        args: BookRouteArgs(id: id, key: key),
+        rawPathParams: {'id': id},
+        initialChildren: children,
+      );
+
+  static const String name = 'BookRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final args = data.argsAs<BookRouteArgs>(
+        orElse: () => BookRouteArgs(id: pathParams.getString('id')),
+      );
+      return BookScreen(id: args.id, key: args.key);
+    },
+  );
+}
+
+class BookRouteArgs {
+  const BookRouteArgs({required this.id, this.key});
+
+  final String id;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BookRouteArgs{id: $id, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BookRouteArgs) return false;
+    return id == other.id && key == other.key;
+  }
+
+  @override
+  int get hashCode => id.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [BooksScreen]
+class BooksRoute extends PageRouteInfo<void> {
+  const BooksRoute({List<PageRouteInfo>? children})
+    : super(BooksRoute.name, initialChildren: children);
+
+  static const String name = 'BooksRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const BooksScreen();
     },
   );
 }
@@ -2414,6 +2601,79 @@ class NoteEditorRouteArgs {
 }
 
 /// generated route for
+/// [NotePageScreen]
+class NotePageRoute extends PageRouteInfo<NotePageRouteArgs> {
+  NotePageRoute({
+    String id = '',
+    String? write,
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         NotePageRoute.name,
+         args: NotePageRouteArgs(id: id, write: write, key: key),
+         rawQueryParams: {'id': id, 'write': write},
+         initialChildren: children,
+       );
+
+  static const String name = 'NotePageRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<NotePageRouteArgs>(
+        orElse: () => NotePageRouteArgs(
+          id: queryParams.getString('id', ''),
+          write: queryParams.optString('write'),
+        ),
+      );
+      return NotePageScreen(id: args.id, write: args.write, key: args.key);
+    },
+  );
+}
+
+class NotePageRouteArgs {
+  const NotePageRouteArgs({this.id = '', this.write, this.key});
+
+  final String id;
+
+  final String? write;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'NotePageRouteArgs{id: $id, write: $write, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! NotePageRouteArgs) return false;
+    return id == other.id && write == other.write && key == other.key;
+  }
+
+  @override
+  int get hashCode => id.hashCode ^ write.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [NotebookScreen]
+class NotebookRoute extends PageRouteInfo<void> {
+  const NotebookRoute({List<PageRouteInfo>? children})
+    : super(NotebookRoute.name, initialChildren: children);
+
+  static const String name = 'NotebookRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const NotebookScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [NotificationScreen]
 class NotificationRoute extends PageRouteInfo<NotificationRouteArgs> {
   NotificationRoute({
@@ -2625,6 +2885,54 @@ class PrayerTopicsRoute extends PageRouteInfo<void> {
       return const PrayerTopicsScreen();
     },
   );
+}
+
+/// generated route for
+/// [PreachScreen]
+class PreachRoute extends PageRouteInfo<PreachRouteArgs> {
+  PreachRoute({String id = '', Key? key, List<PageRouteInfo>? children})
+    : super(
+        PreachRoute.name,
+        args: PreachRouteArgs(id: id, key: key),
+        rawQueryParams: {'id': id},
+        initialChildren: children,
+      );
+
+  static const String name = 'PreachRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<PreachRouteArgs>(
+        orElse: () => PreachRouteArgs(id: queryParams.getString('id', '')),
+      );
+      return PreachScreen(id: args.id, key: args.key);
+    },
+  );
+}
+
+class PreachRouteArgs {
+  const PreachRouteArgs({this.id = '', this.key});
+
+  final String id;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'PreachRouteArgs{id: $id, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! PreachRouteArgs) return false;
+    return id == other.id && key == other.key;
+  }
+
+  @override
+  int get hashCode => id.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -2988,6 +3296,71 @@ class SeekFirstRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const SeekFirstScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [SermonEditorScreen]
+class SermonEditorRoute extends PageRouteInfo<SermonEditorRouteArgs> {
+  SermonEditorRoute({String id = '', Key? key, List<PageRouteInfo>? children})
+    : super(
+        SermonEditorRoute.name,
+        args: SermonEditorRouteArgs(id: id, key: key),
+        rawQueryParams: {'id': id},
+        initialChildren: children,
+      );
+
+  static const String name = 'SermonEditorRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<SermonEditorRouteArgs>(
+        orElse: () =>
+            SermonEditorRouteArgs(id: queryParams.getString('id', '')),
+      );
+      return SermonEditorScreen(id: args.id, key: args.key);
+    },
+  );
+}
+
+class SermonEditorRouteArgs {
+  const SermonEditorRouteArgs({this.id = '', this.key});
+
+  final String id;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'SermonEditorRouteArgs{id: $id, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! SermonEditorRouteArgs) return false;
+    return id == other.id && key == other.key;
+  }
+
+  @override
+  int get hashCode => id.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [SermonsScreen]
+class SermonsRoute extends PageRouteInfo<void> {
+  const SermonsRoute({List<PageRouteInfo>? children})
+    : super(SermonsRoute.name, initialChildren: children);
+
+  static const String name = 'SermonsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SermonsScreen();
     },
   );
 }

@@ -1320,7 +1320,9 @@
       "statsText": "Hvordan de vokser, uge for uge.",
       "offlineText": "Lyt til budskaberne hvor som helst.",
       "supportText": "Appen lever og vokser for hele fællesskabet."
-    }
+    },
+    "sermonsTitle": "Dine noter, dine prædikener",
+    "sermonsText": "Så mange noter og prædikener, du vil, med PDF'er."
   },
   "homeWidget": {
     "title": "I dag",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Tag et øjeblik til at bede for dagens person.",
     "prayerChannel": "Bøn for sjæle"
   },
+  "notebook": {
+    "title": "Min notesbog",
+    "moreSubtitle": "Gudstjenester, undervisning, det du husker",
+    "add": "Ny note",
+    "search": "Søg i mine noter…",
+    "empty": "Skriv her, hvad du tager med fra en gudstjeneste eller en undervisning, og hvad du vil føre ud i livet.",
+    "none": "Ingen note passer.",
+    "speakerHint": "Hvem talte? (valgfrit)",
+    "practice": "Skal føres ud i livet",
+    "practiceHint": "Det beslutter jeg at gøre",
+    "practiceShort": "Skal gøres",
+    "momentHint": "Det, du tager med herfra…",
+    "listenFrom": "Lyt fra {time}",
+    "take": "Tag noter",
+    "deleteTitle": "Vil du slette denne note?",
+    "tooLong": "Denne note er for lang: begynd resten i en anden.",
+    "limitTitle": "Flere noter med Premium",
+    "limitText": "Uden Premium beholder du 5 noter, og dem, du har, forbliver dine. Med Premium: så mange du vil, også som PDF til print.",
+    "heading": "Overskrift",
+    "key": "Værd at huske",
+    "keyHint": "Det jeg vil huske",
+    "list": "Liste",
+    "hideKeyboard": "Luk tastaturet",
+    "momentAt": "Notér ved {time}",
+    "undo": "Fortryd sidste ændring",
+    "redo": "Gendan",
+    "arrange": "Omarranger",
+    "pin": "Fastgør",
+    "unpin": "Frigør",
+    "pinned": "Fastgjorte",
+    "reread": "Læs igen",
+    "verses": "Vers",
+    "practiceDone": "Udført",
+    "practiceEmpty": "Tryk på “Skal gøres” i en note: det, du beslutter at gøre, samles her, med en påmindelse hvis du vil.",
+    "versesEmpty": "De vers, du føjer til dine noter, samles her i Bibelens rækkefølge.",
+    "tipVerse": "Skriv “John 3:16” i en note: verset bliver foreslået med sin tekst.",
+    "tipMoment": "Gem det minut, du hører i en undervisning: ét tryk afspiller det igen.",
+    "tipPractice": "Skriv det, du beslutter at gøre, vælg en påmindelse, og sæt hak, når det er gjort.",
+    "saved": "Gemt",
+    "resume": "Fortsæt min note"
+  },
+  "sermons": {
+    "title": "Mine prædikener",
+    "moreSubtitle": "Forbered, prædik og gem dine budskaber",
+    "add": "Ny prædiken",
+    "search": "Søg efter en prædiken…",
+    "empty": "Forbered dit næste budskab her: din disposition, versene, dine noter. Prædik det så fra din telefon.",
+    "none": "Ingen prædiken passer.",
+    "untitled": "Uden titel",
+    "starts": {
+      "title": "Begynd med",
+      "message": "Et budskab i tre punkter",
+      "study": "Et bibelstudie",
+      "blank": "En tom side"
+    },
+    "outline": {
+      "intro": "Indledning",
+      "first": "Første punkt",
+      "second": "Andet punkt",
+      "third": "Tredje punkt",
+      "conclusion": "Afslutning og kald",
+      "says": "Hvad teksten siger",
+      "means": "Hvad det betyder",
+      "changes": "Hvad det ændrer for os"
+    },
+    "titleHint": "Budskabets titel",
+    "placeHint": "Hvor? (valgfrit)",
+    "pointHint": "Titel på denne del",
+    "textHint": "Skriv her…",
+    "point": "Punkt",
+    "passage": "Vers",
+    "length": "Planlagt varighed",
+    "estimate": "Cirka {time} at prædike",
+    "move": "Flyt",
+    "preach": "Prædik",
+    "left": "{time} tilbage",
+    "over": "{time} over",
+    "nextPoint": "Næste punkt",
+    "previousPoint": "Forrige punkt",
+    "finishTitle": "Er du færdig?",
+    "note": "Notér, at jeg har prædiket den",
+    "leave": "Forlad uden at notere",
+    "noted": "Noteret",
+    "deleteTitle": "Slet denne prædiken?",
+    "tooLong": "Denne prædiken er for lang: begynd resten i en anden.",
+    "limitTitle": "Flere prædikener med Premium",
+    "limitText": "Uden Premium forbereder du én prædiken ad gangen, og den, du har, forbliver din. Med Premium: så mange du vil, og som PDF til print.",
+    "preached(plural, param=n)": {
+      "one": "Prædiket {n} gang",
+      "other": "Prædiket {n} gange"
+    }
+  },
   "finances": {
     "reminderTitle": "Din økonomiske gennemgang",
     "reminderBody": "Måneden slutter: brug to minutter på at gennemgå den for Guds ansigt.",
@@ -4070,7 +4164,8 @@
     "edit": "Redigér",
     "editTitle": "Redigér bogen",
     "save": "Gem",
-    "saved": "Bog opdateret."
+    "saved": "Bog opdateret.",
+    "already": "Denne bog er allerede i din læsning."
   },
   "games": {
     "soonTitle": "Spil kommer snart",
@@ -4474,6 +4569,33 @@
         "title": "Meddelelser",
         "text": "Nyheder fra dine ledere kommer her, med deres billeder og PDF'er."
       }
+    }
+  },
+  "books": {
+    "title": "Bøger",
+    "moreSubtitle": "Kataloget fra ZTF Books",
+    "search": "Titel, forfatter eller emne",
+    "free": "Gratis",
+    "freeRow": "Læs gratis",
+    "newest": "Nyheder",
+    "series": "Serier",
+    "topics": "Emner",
+    "none": "Ingen bog passer.",
+    "language": "Bøgernes sprog",
+    "allLanguages": "Alle sprog",
+    "source": "Katalog fra ZTF Books",
+    "about": "Om bogen",
+    "readMore": "Læs mere",
+    "editions": "På andre sprog",
+    "readFree": "Læs gratis",
+    "freeNote": "Gratis på ZTF Books' hjemmeside.",
+    "openApp": "Se appen ZTF Books",
+    "appNote": "Denne bog læses i appen ZTF Books.",
+    "bookPage": "Se bogens side",
+    "addReading": "Føj til min læsning",
+    "count(plural, param=n)": {
+      "one": "{n} bog",
+      "other": "{n} bøger"
     }
   }
 }

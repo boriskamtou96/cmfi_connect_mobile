@@ -1320,7 +1320,9 @@
       "statsText": "Hoe ze groeien, week na week.",
       "offlineText": "Luister overal naar de boodschappen.",
       "supportText": "De app leeft en groeit voor de hele gemeenschap."
-    }
+    },
+    "sermonsTitle": "Je notities, je preken",
+    "sermonsText": "Zoveel notities en preken als je wilt, met de pdf's."
   },
   "homeWidget": {
     "title": "Vandaag",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Neem even de tijd om te bidden voor de persoon van vandaag.",
     "prayerChannel": "Gebed voor zielen"
   },
+  "notebook": {
+    "title": "Mijn notitieboek",
+    "moreSubtitle": "Diensten, onderwijs, wat je bijblijft",
+    "add": "Nieuwe notitie",
+    "search": "Zoeken in mijn notities…",
+    "empty": "Schrijf hier op wat je bijblijft van een dienst of een onderwijzing, en wat je in praktijk wilt brengen.",
+    "none": "Geen enkele notitie komt overeen.",
+    "speakerHint": "Wie sprak er? (optioneel)",
+    "practice": "In praktijk brengen",
+    "practiceHint": "Wat ik besluit te doen",
+    "practiceShort": "Toepassen",
+    "momentHint": "Wat je hier bijblijft…",
+    "listenFrom": "Luisteren vanaf {time}",
+    "take": "Notities maken",
+    "deleteTitle": "Deze notitie verwijderen?",
+    "tooLong": "Deze notitie is te lang: begin het vervolg in een andere.",
+    "limitTitle": "Meer notities met Premium",
+    "limitText": "Zonder Premium bewaar je 5 notities, en wat je hebt blijft van jou. Met Premium: zoveel je wilt, ook als pdf om af te drukken.",
+    "heading": "Kop",
+    "key": "Om te onthouden",
+    "keyHint": "Wat ik wil onthouden",
+    "list": "Lijst",
+    "hideKeyboard": "Toetsenbord sluiten",
+    "momentAt": "Noteer bij {time}",
+    "undo": "Laatste wijziging ongedaan maken",
+    "redo": "Opnieuw",
+    "arrange": "Herschikken",
+    "pin": "Vastzetten",
+    "unpin": "Losmaken",
+    "pinned": "Vastgezet",
+    "reread": "Opnieuw lezen",
+    "verses": "Verzen",
+    "practiceDone": "Gedaan",
+    "practiceEmpty": "Tik in een notitie op de knop voor de praktijk: wat je besluit te doen, komt hier samen, met een herinnering als je wilt.",
+    "versesEmpty": "De verzen die je aan je notities toevoegt, komen hier samen, in de volgorde van de Bijbel.",
+    "tipVerse": "Schrijf ‘John 3:16’ in een notitie: het vers wordt voorgesteld, met de tekst.",
+    "tipMoment": "Bewaar tijdens een onderwijzing de minuut die je hoort: één tik speelt hem opnieuw af.",
+    "tipPractice": "Schrijf wat je besluit te doen, kies een herinnering en vink het af als het gedaan is.",
+    "saved": "Opgeslagen",
+    "resume": "Verder met mijn notitie"
+  },
+  "sermons": {
+    "title": "Mijn preken",
+    "moreSubtitle": "Bereid je boodschappen voor, preek en bewaar ze",
+    "add": "Nieuwe preek",
+    "search": "Zoek een preek…",
+    "empty": "Bereid hier je volgende boodschap voor: je opzet, de verzen, je notities. Preek hem daarna vanaf je telefoon.",
+    "none": "Geen preek gevonden.",
+    "untitled": "Zonder titel",
+    "starts": {
+      "title": "Beginnen met",
+      "message": "Een boodschap in drie punten",
+      "study": "Een Bijbelstudie",
+      "blank": "Een lege pagina"
+    },
+    "outline": {
+      "intro": "Inleiding",
+      "first": "Eerste punt",
+      "second": "Tweede punt",
+      "third": "Derde punt",
+      "conclusion": "Slot en oproep",
+      "says": "Wat de tekst zegt",
+      "means": "Wat het betekent",
+      "changes": "Wat het voor ons verandert"
+    },
+    "titleHint": "Titel van de boodschap",
+    "placeHint": "Waar? (optioneel)",
+    "pointHint": "Titel van dit deel",
+    "textHint": "Schrijf hier…",
+    "point": "Punt",
+    "passage": "Vers",
+    "length": "Geplande duur",
+    "estimate": "Ongeveer {time} preken",
+    "move": "Verplaatsen",
+    "preach": "Preken",
+    "left": "Nog {time}",
+    "over": "{time} over tijd",
+    "nextPoint": "Volgend punt",
+    "previousPoint": "Vorig punt",
+    "finishTitle": "Ben je klaar?",
+    "note": "Noteren dat ik hem gepreekt heb",
+    "leave": "Verlaten zonder te noteren",
+    "noted": "Genoteerd",
+    "deleteTitle": "Deze preek verwijderen?",
+    "tooLong": "Deze preek is te lang: begin het vervolg in een andere.",
+    "limitTitle": "Meer preken met Premium",
+    "limitText": "Zonder Premium bereid je één preek tegelijk voor, en de preek die je hebt, blijft van jou. Met Premium: zoveel je wilt, ook als PDF om te printen.",
+    "preached(plural, param=n)": {
+      "one": "{n} keer gepreekt",
+      "other": "{n} keer gepreekt"
+    }
+  },
   "finances": {
     "reminderTitle": "Je financiële terugblik",
     "reminderBody": "De maand loopt ten einde: neem twee minuten om haar voor Gods aangezicht door te nemen.",
@@ -4072,7 +4166,8 @@
     "edit": "Bewerken",
     "editTitle": "Het boek bewerken",
     "save": "Opslaan",
-    "saved": "Boek bijgewerkt."
+    "saved": "Boek bijgewerkt.",
+    "already": "Dit boek staat al bij je boeken."
   },
   "games": {
     "soonTitle": "Spelletjes komen binnenkort",
@@ -4476,6 +4571,33 @@
         "title": "Mededelingen",
         "text": "Nieuws van je leiders komt hier binnen, met hun afbeeldingen en pdf's."
       }
+    }
+  },
+  "books": {
+    "title": "Boeken",
+    "moreSubtitle": "De catalogus van ZTF Books",
+    "search": "Titel, auteur of thema",
+    "free": "Gratis",
+    "freeRow": "Gratis te lezen",
+    "newest": "Nieuw",
+    "series": "Reeksen",
+    "topics": "Thema's",
+    "none": "Geen boek gevonden.",
+    "language": "Taal van de boeken",
+    "allLanguages": "Alle talen",
+    "source": "Catalogus van ZTF Books",
+    "about": "Over dit boek",
+    "readMore": "Meer lezen",
+    "editions": "In andere talen",
+    "readFree": "Gratis lezen",
+    "freeNote": "Gratis op de site van ZTF Books.",
+    "openApp": "Bekijk de app ZTF Books",
+    "appNote": "Dit boek lees je in de app ZTF Books.",
+    "bookPage": "Bekijk de pagina van het boek",
+    "addReading": "Toevoegen aan mijn boeken",
+    "count(plural, param=n)": {
+      "one": "{n} boek",
+      "other": "{n} boeken"
     }
   }
 }

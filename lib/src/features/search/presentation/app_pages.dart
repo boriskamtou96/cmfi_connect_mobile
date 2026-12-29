@@ -32,7 +32,7 @@ class AppPage {
 }
 
 /// Every page the search knows, in the order of the menu « Vous ».
-List<AppPage> appPages(Translations t, DateTime now) => [
+List<AppPage> appPages(Translations t, DateTime now, {bool books = false}) => [
   AppPage(
     title: t.nav.reports,
     icon: AppIcons.reports,
@@ -97,6 +97,16 @@ List<AppPage> appPages(Translations t, DateTime now) => [
     route: const SoulsRoute(),
   ),
   AppPage(
+    title: t.notebook.title,
+    icon: AppIcons.notebookTile,
+    route: const NotebookRoute(),
+  ),
+  AppPage(
+    title: t.sermons.title,
+    icon: AppIcons.sermonsTile,
+    route: const SermonsRoute(),
+  ),
+  AppPage(
     title: t.fasts.title,
     icon: AppIcons.fastsTile,
     route: const FastsRoute(),
@@ -144,6 +154,12 @@ List<AppPage> appPages(Translations t, DateTime now) => [
     icon: AppIcons.teachingsTile,
     route: const TeachingsRoute(),
   ),
+  if (books)
+    AppPage(
+      title: t.books.title,
+      icon: AppIcons.booksTile,
+      route: const BooksRoute(),
+    ),
   AppPage(
     title: t.documents.title,
     icon: AppIcons.documentsTile,
@@ -167,7 +183,12 @@ List<AppPage> appPages(Translations t, DateTime now) => [
 ];
 
 /// The pages whose name holds the words of [query].
-List<AppPage> pagesMatching(Translations t, String query, DateTime now) => [
-  for (final page in appPages(t, now))
+List<AppPage> pagesMatching(
+  Translations t,
+  String query,
+  DateTime now, {
+  bool books = false,
+}) => [
+  for (final page in appPages(t, now, books: books))
     if (matchesAll(query, [page.title])) page,
 ];

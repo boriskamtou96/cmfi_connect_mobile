@@ -1320,7 +1320,9 @@
       "statsText": "Miten ne kasvavat viikko viikolta.",
       "offlineText": "Kuuntele viestejä missä tahansa.",
       "supportText": "Sovellus elää ja kasvaa koko yhteisön hyväksi."
-    }
+    },
+    "sermonsTitle": "Muistiinpanosi ja saarnasi",
+    "sermonsText": "Niin monta muistiinpanoa ja saarnaa kuin haluat, myös PDF:nä."
   },
   "homeWidget": {
     "title": "Tänään",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Käytä hetki rukoillaksesi tämän päivän henkilön puolesta.",
     "prayerChannel": "Rukous sielujen puolesta"
   },
+  "notebook": {
+    "title": "Muistikirjani",
+    "moreSubtitle": "Jumalanpalvelukset, opetukset, mitä jäi mieleen",
+    "add": "Uusi muistiinpano",
+    "search": "Hae muistiinpanoistani…",
+    "empty": "Kirjoita tähän, mitä jumalanpalveluksesta tai opetuksesta jäi mieleen ja mitä haluat toteuttaa käytännössä.",
+    "none": "Mikään muistiinpano ei vastaa hakua.",
+    "speakerHint": "Kuka puhui? (valinnainen)",
+    "practice": "Toteutettavaksi",
+    "practiceHint": "Mitä päätän tehdä",
+    "practiceShort": "Toteuta",
+    "momentHint": "Mitä tästä jäi mieleen…",
+    "listenFrom": "Kuuntele kohdasta {time}",
+    "take": "Tee muistiinpanoja",
+    "deleteTitle": "Poistetaanko tämä muistiinpano?",
+    "tooLong": "Tämä muistiinpano on liian pitkä: jatka toisessa.",
+    "limitTitle": "Lisää muistiinpanoja Premiumilla",
+    "limitText": "Ilman Premiumia säilytät 5 muistiinpanoa, ja nykyiset pysyvät sinulla. Premiumilla niin monta kuin haluat, myös tulostettavana PDF:nä.",
+    "heading": "Otsikko",
+    "key": "Muistettavaa",
+    "keyHint": "Mitä haluan muistaa",
+    "list": "Luettelo",
+    "hideKeyboard": "Sulje näppäimistö",
+    "momentAt": "Merkitse kohtaan {time}",
+    "undo": "Kumoa viimeisin muutos",
+    "redo": "Tee uudelleen",
+    "arrange": "Järjestä uudelleen",
+    "pin": "Kiinnitä",
+    "unpin": "Irrota",
+    "pinned": "Kiinnitetyt",
+    "reread": "Lue uudelleen",
+    "verses": "Jakeet",
+    "practiceDone": "Tehdyt",
+    "practiceEmpty": "Napauta muistiinpanossa käytännön painiketta: päätöksesi kootaan tänne, halutessasi muistutuksen kanssa.",
+    "versesEmpty": "Muistiinpanoihisi lisäämäsi jakeet kootaan tänne Raamatun järjestyksessä.",
+    "tipVerse": "Kirjoita muistiinpanoon ”John 3:16”: jaetta ehdotetaan sinulle teksteineen.",
+    "tipMoment": "Tallenna opetuksen aikana kuulemasi minuutti: yksi napautus toistaa sen uudelleen.",
+    "tipPractice": "Kirjoita, mitä päätät tehdä, valitse muistutus ja merkitse tehdyksi.",
+    "saved": "Tallennettu",
+    "resume": "Jatka muistiinpanoani"
+  },
+  "sermons": {
+    "title": "Saarnani",
+    "moreSubtitle": "Valmistele, saarnaa ja säilytä sanomasi",
+    "add": "Uusi saarna",
+    "search": "Etsi saarnaa…",
+    "empty": "Valmistele seuraava sanomasi täällä: jäsentely, jakeet ja muistiinpanot. Saarnaa se sitten puhelimestasi.",
+    "none": "Mikään saarna ei vastaa hakua.",
+    "untitled": "Nimetön",
+    "starts": {
+      "title": "Aloita",
+      "message": "Kolmen kohdan sanoma",
+      "study": "Raamatuntutkistelu",
+      "blank": "Tyhjä sivu"
+    },
+    "outline": {
+      "intro": "Johdanto",
+      "first": "Ensimmäinen kohta",
+      "second": "Toinen kohta",
+      "third": "Kolmas kohta",
+      "conclusion": "Päätös ja kutsu",
+      "says": "Mitä teksti sanoo",
+      "means": "Mitä se tarkoittaa",
+      "changes": "Mitä se muuttaa meissä"
+    },
+    "titleHint": "Sanoman otsikko",
+    "placeHint": "Missä? (valinnainen)",
+    "pointHint": "Tämän osan otsikko",
+    "textHint": "Kirjoita tähän…",
+    "point": "Kohta",
+    "passage": "Jae",
+    "length": "Suunniteltu kesto",
+    "estimate": "Noin {time} saarnattavaa",
+    "move": "Siirrä",
+    "preach": "Saarnaa",
+    "left": "Jäljellä {time}",
+    "over": "{time} yli",
+    "nextPoint": "Seuraava kohta",
+    "previousPoint": "Edellinen kohta",
+    "finishTitle": "Oletko valmis?",
+    "note": "Merkitse saarnatuksi",
+    "leave": "Poistu merkitsemättä",
+    "noted": "Merkitty",
+    "deleteTitle": "Poistetaanko tämä saarna?",
+    "tooLong": "Tämä saarna on liian pitkä: aloita jatko toisessa.",
+    "limitTitle": "Lisää saarnoja Premiumilla",
+    "limitText": "Ilman Premiumia valmistelet yhden saarnan kerrallaan, ja se, joka sinulla on, pysyy sinun. Premiumilla: niin monta kuin haluat, myös tulostettavana PDF:nä.",
+    "preached(plural, param=n)": {
+      "one": "Saarnattu {n} kerran",
+      "other": "Saarnattu {n} kertaa"
+    }
+  },
   "finances": {
     "reminderTitle": "Talouskatsauksesi",
     "reminderBody": "Kuukausi päättyy: käytä kaksi minuuttia käydäksesi sen läpi Jumalan edessä.",
@@ -4070,7 +4164,8 @@
     "edit": "Muokkaa",
     "editTitle": "Muokkaa kirjaa",
     "save": "Tallenna",
-    "saved": "Kirja päivitetty."
+    "saved": "Kirja päivitetty.",
+    "already": "Tämä kirja on jo lukemisissasi."
   },
   "games": {
     "soonTitle": "Pelit tulevat pian",
@@ -4474,6 +4569,33 @@
         "title": "Tiedotteet",
         "text": "Johtajiesi uutiset saapuvat tänne kuvineen ja PDF-tiedostoineen."
       }
+    }
+  },
+  "books": {
+    "title": "Kirjat",
+    "moreSubtitle": "ZTF Booksin luettelo",
+    "search": "Nimi, kirjoittaja tai aihe",
+    "free": "Ilmainen",
+    "freeRow": "Ilmaiseksi luettavissa",
+    "newest": "Uutuudet",
+    "series": "Sarjat",
+    "topics": "Aiheet",
+    "none": "Yksikään kirja ei täsmää.",
+    "language": "Kirjojen kieli",
+    "allLanguages": "Kaikki kielet",
+    "source": "ZTF Booksin luettelo",
+    "about": "Tietoa kirjasta",
+    "readMore": "Lue lisää",
+    "editions": "Muilla kielillä",
+    "readFree": "Lue ilmaiseksi",
+    "freeNote": "Ilmainen ZTF Booksin sivustolla.",
+    "openApp": "Näytä ZTF Books -sovellus",
+    "appNote": "Tämä kirja luetaan ZTF Books -sovelluksessa.",
+    "bookPage": "Näytä kirjan sivu",
+    "addReading": "Lisää lukemisiini",
+    "count(plural, param=n)": {
+      "one": "{n} kirja",
+      "other": "{n} kirjaa"
     }
   }
 }

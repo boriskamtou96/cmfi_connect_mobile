@@ -12,20 +12,34 @@ import '../../../../core/network/app_exception_message.dart';
 import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_toast.dart';
+import '../../../../core/widgets/book_cover.dart';
 import '../../../../core/widgets/labeled_field.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../core/widgets/sub_page.dart';
 import '../../application/reading_books.dart';
 import '../../domain/reading_book.dart';
 import '../../infrastructure/reading_api.dart';
-import 'book_cover.dart';
 
 /// « Ajouter un livre »: searched by title or author (Open Library fills the
 /// author, the pages and the cover), or typed by hand. Pops with the book
-/// added.
+/// added. With a [title] (a book of the catalogue), the form is filled: one
+/// tap adds it.
 @RoutePage()
 class AddBookScreen extends HookConsumerWidget {
-  const AddBookScreen({super.key});
+  const AddBookScreen({
+    this.title = '',
+    this.author = '',
+    this.pages = 0,
+    this.coverUrl = '',
+    super.key,
+  });
+
+  final String title;
+  final String author;
+
+  /// 0 when unknown: to type.
+  final int pages;
+  final String coverUrl;
 
   static const _maxPages = 20000;
 
@@ -34,11 +48,22 @@ class AddBookScreen extends HookConsumerWidget {
     final t = context.t.reading;
     final scheme = Theme.of(context).colorScheme;
     final query = useTextEditingController();
-    final title = useTextEditingController();
-    final author = useTextEditingController();
-    final pages = useTextEditingController();
-    final cover = useRef('');
-    final manual = useState(false);
+    final filled = this.title.isNotEmpty;
+    final title = useTextEditingController(text: this.title);
+    final author = useTextEditingController(text: this.author);
+    final pages = useTextEditingController(
+      text: this.pages > 0 ? '${this.pages}' : '',
+    );
+    // already on the shelf, whatever its capitals
+    final already =
+        filled &&
+        (ref.watch(readingBooksProvider).value ?? const <ReadingBook>[]).any(
+          (book) =>
+              book.title.trim().toLowerCase() ==
+              this.title.trim().toLowerCase(),
+        );
+    final cover = useRef(coverUrl);
+    final manual = useState(filled);
     final saving = useState(false);
     final searched = useState<String>('');
     final results = useState<AsyncValue<List<BookFound>>?>(null);
@@ -142,16 +167,19 @@ class AddBookScreen extends HookConsumerWidget {
           AppSpacing.xl,
         ),
         children: [
-          TextField(
-            controller: query,
-            autofocus: true,
-            textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              hintText: t.searchHint,
-              prefixIcon: const Icon(AppIcons.search),
+          if (!filled) ...[
+            TextField(
+              controller: query,
+              autofocus: true,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: t.searchHint,
+                prefixIcon: const Icon(AppIcons.search),
+              ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          if (already) _Note(t.already),
           switch (found) {
             null => const SizedBox.shrink(),
             AsyncLoading() => const Padding(

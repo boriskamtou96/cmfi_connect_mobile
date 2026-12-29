@@ -1319,7 +1319,9 @@
       "statsText": "Wie sie wachsen, Woche für Woche.",
       "offlineText": "Hör die Botschaften überall.",
       "supportText": "Die App lebt und wächst für die ganze Gemeinschaft."
-    }
+    },
+    "sermonsTitle": "Deine Notizen und Predigten",
+    "sermonsText": "So viele Notizen und Predigten, wie du willst, samt PDF."
   },
   "homeWidget": {
     "title": "Heute",
@@ -3135,6 +3137,98 @@
     "prayerBody": "Nimm dir einen Moment, um für die Person des Tages zu beten.",
     "prayerChannel": "Gebet für Seelen"
   },
+  "notebook": {
+    "title": "Mein Notizheft",
+    "moreSubtitle": "Gottesdienste, Lehren, was du mitnimmst",
+    "add": "Neue Notiz",
+    "search": "In meinen Notizen suchen…",
+    "empty": "Schreib hier auf, was du aus einem Gottesdienst oder einer Lehre mitnimmst und was du in die Tat umsetzen willst.",
+    "none": "Keine Notiz passt.",
+    "speakerHint": "Wer hat gesprochen? (optional)",
+    "practice": "In die Tat umsetzen",
+    "practiceHint": "Was ich mir vornehme",
+    "practiceShort": "Umsetzen",
+    "momentHint": "Was du hier mitnimmst…",
+    "listenFrom": "Ab {time} anhören",
+    "take": "Notizen machen",
+    "deleteTitle": "Diese Notiz löschen?",
+    "tooLong": "Diese Notiz ist zu lang: Schreib in einer neuen weiter.",
+    "limitTitle": "Mehr Notizen mit Premium",
+    "limitText": "Ohne Premium behältst du 5 Notizen, und die vorhandenen bleiben dir. Mit Premium: so viele du willst, auch als PDF zum Drucken.",
+    "heading": "Überschrift",
+    "key": "Merken",
+    "keyHint": "Was ich mir merken will",
+    "list": "Liste",
+    "hideKeyboard": "Tastatur schließen",
+    "momentAt": "Notieren bei {time}",
+    "undo": "Letzte Änderung rückgängig machen",
+    "redo": "Wiederholen",
+    "arrange": "Neu anordnen",
+    "pin": "Anheften",
+    "unpin": "Lösen",
+    "pinned": "Angeheftet",
+    "reread": "Wieder lesen",
+    "verses": "Verse",
+    "practiceDone": "Erledigt",
+    "practiceEmpty": "Tippe in einer Notiz auf „Umsetzen“: Was du dir vornimmst, sammelt sich hier, auf Wunsch mit Erinnerung.",
+    "versesEmpty": "Die Verse aus deinen Notizen sammeln sich hier, in der Reihenfolge der Bibel.",
+    "tipVerse": "Schreib „Johannes 3,16“ in eine Notiz: Der Vers wird dir mit seinem Text angeboten.",
+    "tipMoment": "Halte während einer Lehre die Minute fest, die du hörst: Ein Tippen spielt sie wieder ab.",
+    "tipPractice": "Schreib auf, was du dir vornimmst, wähle eine Erinnerung und hake es ab, wenn es getan ist.",
+    "saved": "Gespeichert",
+    "resume": "Meine Notiz fortsetzen"
+  },
+  "sermons": {
+    "title": "Meine Predigten",
+    "moreSubtitle": "Bereite deine Botschaften vor, predige und bewahre sie",
+    "add": "Neue Predigt",
+    "search": "Predigt suchen…",
+    "empty": "Bereite hier deine nächste Botschaft vor: deine Gliederung, die Verse, deine Notizen. Dann predige sie von deinem Handy aus.",
+    "none": "Keine passende Predigt.",
+    "untitled": "Ohne Titel",
+    "starts": {
+      "title": "Beginnen mit",
+      "message": "Eine Botschaft in drei Punkten",
+      "study": "Ein Bibelstudium",
+      "blank": "Eine leere Seite"
+    },
+    "outline": {
+      "intro": "Einleitung",
+      "first": "Erster Punkt",
+      "second": "Zweiter Punkt",
+      "third": "Dritter Punkt",
+      "conclusion": "Schluss und Aufruf",
+      "says": "Was der Text sagt",
+      "means": "Was er bedeutet",
+      "changes": "Was er für uns ändert"
+    },
+    "titleHint": "Titel der Botschaft",
+    "placeHint": "Wo? (optional)",
+    "pointHint": "Titel dieses Teils",
+    "textHint": "Schreib hier…",
+    "point": "Punkt",
+    "passage": "Vers",
+    "length": "Geplante Dauer",
+    "estimate": "Etwa {time} Predigtzeit",
+    "move": "Verschieben",
+    "preach": "Predigen",
+    "left": "Noch {time}",
+    "over": "{time} darüber",
+    "nextPoint": "Nächster Punkt",
+    "previousPoint": "Vorheriger Punkt",
+    "finishTitle": "Bist du fertig?",
+    "note": "Als gepredigt vermerken",
+    "leave": "Ohne Vermerk verlassen",
+    "noted": "Vermerkt",
+    "deleteTitle": "Diese Predigt löschen?",
+    "tooLong": "Diese Predigt ist zu lang: Schreib den Rest in einer anderen weiter.",
+    "limitTitle": "Mehr Predigten mit Premium",
+    "limitText": "Ohne Premium bereitest du eine Predigt auf einmal vor, und die, die du hast, bleibt dir. Mit Premium: so viele du willst, auch als PDF zum Drucken.",
+    "preached(plural, param=n)": {
+      "one": "{n}-mal gepredigt",
+      "other": "{n}-mal gepredigt"
+    }
+  },
   "finances": {
     "reminderTitle": "Deine Finanzbilanz",
     "reminderBody": "Der Monat geht zu Ende: Nimm dir zwei Minuten für deine Bilanz vor Gott.",
@@ -4061,7 +4155,8 @@
     "edit": "Bearbeiten",
     "editTitle": "Buch bearbeiten",
     "save": "Speichern",
-    "saved": "Buch geändert."
+    "saved": "Buch geändert.",
+    "already": "Dieses Buch ist schon in deiner Leseliste."
   },
   "games": {
     "soonTitle": "Die Spiele kommen bald",
@@ -4465,6 +4560,33 @@
         "title": "Die Ankündigungen",
         "text": "Neuigkeiten deiner Verantwortlichen kommen hier an, mit ihren Bildern und PDFs."
       }
+    }
+  },
+  "books": {
+    "title": "Bücher",
+    "moreSubtitle": "Der Katalog von ZTF Books",
+    "search": "Titel, Autor oder Thema",
+    "free": "Kostenlos",
+    "freeRow": "Kostenlos lesen",
+    "newest": "Neuheiten",
+    "series": "Reihen",
+    "topics": "Themen",
+    "none": "Kein passendes Buch.",
+    "language": "Sprache der Bücher",
+    "allLanguages": "Alle Sprachen",
+    "source": "Katalog von ZTF Books",
+    "about": "Über dieses Buch",
+    "readMore": "Weiterlesen",
+    "editions": "In anderen Sprachen",
+    "readFree": "Kostenlos lesen",
+    "freeNote": "Kostenlos auf der Website von ZTF Books.",
+    "openApp": "Zur App ZTF Books",
+    "appNote": "Dieses Buch liest du in der App ZTF Books.",
+    "bookPage": "Zur Seite des Buches",
+    "addReading": "Zu meinen Büchern hinzufügen",
+    "count(plural, param=n)": {
+      "one": "{n} Buch",
+      "other": "{n} Bücher"
     }
   }
 }

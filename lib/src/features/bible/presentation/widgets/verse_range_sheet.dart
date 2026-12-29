@@ -7,12 +7,13 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/text_direction.dart';
 import '../../domain/bible.dart';
 
-/// The verses of a chapter to meditate: the first touched, then the last
-/// ([maxPassageVerses] at most). Null when closed.
+/// The verses of a chapter to meditate (or to use as [action] says): the first
+/// touched, then the last ([maxPassageVerses] at most). Null when closed.
 Future<({int first, int last})?> showVerseRangeSheet(
   BuildContext context, {
   required String title,
   required List<BibleVerse> verses,
+  String? action,
 }) => showModalBottomSheet<({int first, int last})>(
   context: context,
   isScrollControlled: true,
@@ -23,7 +24,7 @@ Future<({int first, int last})?> showVerseRangeSheet(
     initialChildSize: 0.9,
     minChildSize: 0.5,
     builder: (context, scroll) =>
-        _Verses(title: title, verses: verses, scroll: scroll),
+        _Verses(title: title, verses: verses, scroll: scroll, action: action),
   ),
 );
 
@@ -32,11 +33,13 @@ class _Verses extends HookWidget {
     required this.title,
     required this.verses,
     required this.scroll,
+    required this.action,
   });
 
   final String title;
   final List<BibleVerse> verses;
   final ScrollController scroll;
+  final String? action;
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +120,7 @@ class _Verses extends HookWidget {
                 onPressed: range.value == null
                     ? null
                     : () => Navigator.of(context).pop(range.value),
-                child: Text(t.meditate),
+                child: Text(action ?? t.meditate),
               ),
             ),
           ),

@@ -85,6 +85,8 @@ class TranslationsCa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$ca meditation = _Translations$meditation$ca._(_root);
 	@override late final _Translations$memorize$ca memorize = _Translations$memorize$ca._(_root);
 	@override late final _Translations$souls$ca souls = _Translations$souls$ca._(_root);
+	@override late final _Translations$notebook$ca notebook = _Translations$notebook$ca._(_root);
+	@override late final _Translations$sermons$ca sermons = _Translations$sermons$ca._(_root);
 	@override late final _Translations$finances$ca finances = _Translations$finances$ca._(_root);
 	@override late final _Translations$fasts$ca fasts = _Translations$fasts$ca._(_root);
 	@override late final _Translations$received$ca received = _Translations$received$ca._(_root);
@@ -100,6 +102,7 @@ class TranslationsCa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$ca sheetImport = _Translations$sheetImport$ca._(_root);
 	@override late final _Translations$donation$ca donation = _Translations$donation$ca._(_root);
 	@override late final _Translations$tour$ca tour = _Translations$tour$ca._(_root);
+	@override late final _Translations$books$ca books = _Translations$books$ca._(_root);
 }
 
 // Path: app
@@ -896,6 +899,8 @@ class _Translations$premium$ca extends Translations$premium$fr {
 	@override String get exportTitle => 'Exporta i importa el teu informe';
 	@override String get exportText => 'Per setmana o per mes, en PDF o Excel.';
 	@override late final _Translations$premium$welcome$ca welcome = _Translations$premium$welcome$ca._(_root);
+	@override String get sermonsTitle => 'Les teves notes i prèdiques';
+	@override String get sermonsText => 'Tantes notes i prèdiques com vulguis, amb els PDF.';
 }
 
 // Path: homeWidget
@@ -2078,6 +2083,98 @@ class _Translations$souls$ca extends Translations$souls$fr {
 	@override String get prayerChannel => 'Oració per les ànimes';
 }
 
+// Path: notebook
+class _Translations$notebook$ca extends Translations$notebook$fr {
+	_Translations$notebook$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'El meu quadern de notes';
+	@override String get moreSubtitle => 'Cultes, ensenyaments, el que en guardes';
+	@override String get add => 'Nota nova';
+	@override String get search => 'Cerca a les meves notes…';
+	@override String get empty => 'Anota aquí el que guardes d\'un culte o d\'un ensenyament, i el que vols posar en pràctica.';
+	@override String get none => 'Cap nota no coincideix.';
+	@override String get speakerHint => 'Qui ha parlat? (opcional)';
+	@override String get practice => 'Per posar en pràctica';
+	@override String get practiceHint => 'El que decideixo fer';
+	@override String get practiceShort => 'Per practicar';
+	@override String get momentHint => 'El que en guardes aquí…';
+	@override String listenFrom({required Object time}) => 'Escolta des de ${time}';
+	@override String get take => 'Pren notes';
+	@override String get deleteTitle => 'Vols suprimir aquesta nota?';
+	@override String get tooLong => 'Aquesta nota és massa llarga: comença la continuació en una altra.';
+	@override String get limitTitle => 'Més notes amb Premium';
+	@override String get limitText => 'Sense Premium, guardes 5 notes, i les que tens continuen sent teves. Amb Premium: tantes com vulguis, i en PDF per imprimir.';
+	@override String get heading => 'Títol';
+	@override String get key => 'Per recordar';
+	@override String get keyHint => 'El que vull recordar';
+	@override String get list => 'Llista';
+	@override String get hideKeyboard => 'Tanca el teclat';
+	@override String momentAt({required Object time}) => 'Anota a ${time}';
+	@override String get undo => 'Desfés l\'últim canvi';
+	@override String get redo => 'Refés';
+	@override String get arrange => 'Reordena';
+	@override String get pin => 'Fixa';
+	@override String get unpin => 'Deixa de fixar';
+	@override String get pinned => 'Fixades';
+	@override String get reread => 'Per rellegir';
+	@override String get verses => 'Versets';
+	@override String get practiceDone => 'Fetes';
+	@override String get practiceEmpty => 'En una nota, toca «Per practicar»: el que decideixes fer es reuneix aquí, amb un recordatori si vols.';
+	@override String get versesEmpty => 'Els versets que afegeixes a les teves notes es reuneixen aquí, en l\'ordre de la Bíblia.';
+	@override String get tipVerse => 'Escriu «John 3:16» en una nota: se\'t proposa el verset, amb el seu text.';
+	@override String get tipMoment => 'Durant un ensenyament, guarda el minut que escoltes: un toc el torna a reproduir.';
+	@override String get tipPractice => 'Escriu el que decideixes fer, tria un recordatori i marca-ho quan estigui fet.';
+	@override String get saved => 'Desat';
+	@override String get resume => 'Continua la meva nota';
+}
+
+// Path: sermons
+class _Translations$sermons$ca extends Translations$sermons$fr {
+	_Translations$sermons$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Les meves prèdiques';
+	@override String get moreSubtitle => 'Prepara, predica i guarda els teus missatges';
+	@override String get add => 'Nova prèdica';
+	@override String get search => 'Cerca una prèdica…';
+	@override String get empty => 'Prepara aquí el teu proper missatge: l\'esquema, els versets, les notes. Després, predica\'l des del telèfon.';
+	@override String get none => 'Cap prèdica coincideix.';
+	@override String get untitled => 'Sense títol';
+	@override late final _Translations$sermons$starts$ca starts = _Translations$sermons$starts$ca._(_root);
+	@override late final _Translations$sermons$outline$ca outline = _Translations$sermons$outline$ca._(_root);
+	@override String get titleHint => 'Títol del missatge';
+	@override String get placeHint => 'On? (opcional)';
+	@override String get pointHint => 'Títol d\'aquesta part';
+	@override String get textHint => 'Escriu aquí…';
+	@override String get point => 'Punt';
+	@override String get passage => 'Verset';
+	@override String get length => 'Durada prevista';
+	@override String estimate({required Object time}) => 'Uns ${time} de prèdica';
+	@override String get move => 'Mou';
+	@override String get preach => 'Predica';
+	@override String left({required Object time}) => 'Queden ${time}';
+	@override String over({required Object time}) => '${time} de més';
+	@override String get nextPoint => 'Punt següent';
+	@override String get previousPoint => 'Punt anterior';
+	@override String get finishTitle => 'Has acabat?';
+	@override String get note => 'Anota que l\'he predicada';
+	@override String get leave => 'Surt sense anotar';
+	@override String get noted => 'Anotat';
+	@override String get deleteTitle => 'Vols eliminar aquesta prèdica?';
+	@override String get tooLong => 'Aquesta prèdica és massa llarga: comença la continuació en una altra.';
+	@override String get limitTitle => 'Més prèdiques amb Premium';
+	@override String get limitText => 'Sense Premium prepares una prèdica cada vegada, i la que tens continua sent teva. Amb Premium: totes les que vulguis, i en PDF per imprimir.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: 'Predicada ${n} vegada',
+		other: 'Predicada ${n} vegades',
+	);
+}
+
 // Path: finances
 class _Translations$finances$ca extends Translations$finances$fr {
 	_Translations$finances$ca._(TranslationsCa root) : this._root = root, super.internal(root);
@@ -2515,6 +2612,7 @@ class _Translations$reading$ca extends Translations$reading$fr {
 	@override String get editTitle => 'Edita el llibre';
 	@override String get save => 'Desa';
 	@override String get saved => 'Llibre actualitzat.';
+	@override String get already => 'Aquest llibre ja és a les teves lectures.';
 }
 
 // Path: games
@@ -2719,6 +2817,40 @@ class _Translations$tour$ca extends Translations$tour$fr {
 	@override String get replayed => 'Fet: cada espai es tornarà a presentar la propera vegada que hi entris.';
 	@override late final _Translations$tour$spaces$ca spaces = _Translations$tour$spaces$ca._(_root);
 	@override late final _Translations$tour$steps$ca steps = _Translations$tour$steps$ca._(_root);
+}
+
+// Path: books
+class _Translations$books$ca extends Translations$books$fr {
+	_Translations$books$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Llibres';
+	@override String get moreSubtitle => 'El catàleg de ZTF Books';
+	@override String get search => 'Títol, autor o tema';
+	@override String get free => 'Gratuït';
+	@override String get freeRow => 'Per llegir gratis';
+	@override String get newest => 'Novetats';
+	@override String get series => 'Sèries';
+	@override String get topics => 'Temes';
+	@override String get none => 'Cap llibre no coincideix.';
+	@override String get language => 'Llengua dels llibres';
+	@override String get allLanguages => 'Totes les llengües';
+	@override String get source => 'Catàleg de ZTF Books';
+	@override String get about => 'Sobre el llibre';
+	@override String get readMore => 'Llegeix-ne més';
+	@override String get editions => 'En altres llengües';
+	@override String get readFree => 'Llegeix gratis';
+	@override String get freeNote => 'Gratuït al web de ZTF Books.';
+	@override String get openApp => 'Veure l\'app ZTF Books';
+	@override String get appNote => 'Aquest llibre es llegeix a l\'app ZTF Books.';
+	@override String get bookPage => 'Veure la pàgina del llibre';
+	@override String get addReading => 'Afegeix a les meves lectures';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} llibre',
+		other: '${n} llibres',
+	);
 }
 
 // Path: welcome.seek
@@ -4497,6 +4629,36 @@ class _Translations$souls$csv$ca extends Translations$souls$csv$fr {
 	@override String get stage => 'Etapa';
 	@override String get next => 'Proper contacte';
 	@override String get notes => 'Notes';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$ca extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Comença amb';
+	@override String get message => 'Un missatge en tres punts';
+	@override String get study => 'Un estudi bíblic';
+	@override String get blank => 'Una pàgina en blanc';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$ca extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Introducció';
+	@override String get first => 'Primer punt';
+	@override String get second => 'Segon punt';
+	@override String get third => 'Tercer punt';
+	@override String get conclusion => 'Conclusió i crida';
+	@override String get says => 'Què diu el text';
+	@override String get means => 'Què vol dir';
+	@override String get changes => 'Què canvia per a nosaltres';
 }
 
 // Path: finances.envelopes
@@ -7538,6 +7700,8 @@ extension on TranslationsCa {
 			'premium.welcome.statsText' => 'Com creixen, setmana rere setmana.',
 			'premium.welcome.offlineText' => 'Escolta els missatges on sigui.',
 			'premium.welcome.supportText' => 'L\'app viu i creix per a tota la comunitat.',
+			'premium.sermonsTitle' => 'Les teves notes i prèdiques',
+			'premium.sermonsText' => 'Tantes notes i prèdiques com vulguis, amb els PDF.',
 			'homeWidget.title' => 'Avui',
 			'homeWidget.done' => 'Fet',
 			'homeWidget.todo' => 'Per omplir',
@@ -8008,10 +8172,10 @@ extension on TranslationsCa {
 			'bible.searchThemesAll' => 'Mostra-ho tot',
 			'bible.open' => ({required Object reference}) => 'Obre ${reference}',
 			'bible.previous' => 'Capítol anterior',
-			'bible.next' => 'Capítol següent',
-			'bible.markRead' => 'He llegit aquest capítol',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Capítol següent',
+			'bible.markRead' => 'He llegit aquest capítol',
 			'bible.markedRead' => 'Llegit avui',
 			'bible.markReadHint' => 'Afegeix 1 capítol a «Lectura de la Bíblia» al teu informe.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Informe: ${n} capítol llegit avui', other: 'Informe: ${n} capítols llegits avui', ), 
@@ -8522,10 +8686,10 @@ extension on TranslationsCa {
 			'documents.admin.edit' => 'Edita el document',
 			'documents.admin.empty' => 'Encara no hi ha cap document. Toca «Document nou» per publicar-ne un.',
 			'documents.admin.file' => 'Fitxer',
-			'documents.admin.pickFile' => 'Tria un fitxer PDF o Word',
-			'documents.admin.fileHint' => 'Des de Fitxers o el telèfon · 10 MB com a màxim',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Tria un fitxer PDF o Word',
+			'documents.admin.fileHint' => 'Des de Fitxers o el telèfon · 10 MB com a màxim',
 			'documents.admin.replace' => 'Substitueix',
 			'documents.admin.uploading' => 'Enviant el fitxer…',
 			'documents.admin.tooLarge' => 'Aquest fitxer és massa gran (10 MB com a màxim).',
@@ -8896,6 +9060,87 @@ extension on TranslationsCa {
 			'souls.prayerTitle' => 'Prega per una ànima',
 			'souls.prayerBody' => 'Pren-te un moment per pregar per la persona d\'avui.',
 			'souls.prayerChannel' => 'Oració per les ànimes',
+			'notebook.title' => 'El meu quadern de notes',
+			'notebook.moreSubtitle' => 'Cultes, ensenyaments, el que en guardes',
+			'notebook.add' => 'Nota nova',
+			'notebook.search' => 'Cerca a les meves notes…',
+			'notebook.empty' => 'Anota aquí el que guardes d\'un culte o d\'un ensenyament, i el que vols posar en pràctica.',
+			'notebook.none' => 'Cap nota no coincideix.',
+			'notebook.speakerHint' => 'Qui ha parlat? (opcional)',
+			'notebook.practice' => 'Per posar en pràctica',
+			'notebook.practiceHint' => 'El que decideixo fer',
+			'notebook.practiceShort' => 'Per practicar',
+			'notebook.momentHint' => 'El que en guardes aquí…',
+			'notebook.listenFrom' => ({required Object time}) => 'Escolta des de ${time}',
+			'notebook.take' => 'Pren notes',
+			'notebook.deleteTitle' => 'Vols suprimir aquesta nota?',
+			'notebook.tooLong' => 'Aquesta nota és massa llarga: comença la continuació en una altra.',
+			'notebook.limitTitle' => 'Més notes amb Premium',
+			'notebook.limitText' => 'Sense Premium, guardes 5 notes, i les que tens continuen sent teves. Amb Premium: tantes com vulguis, i en PDF per imprimir.',
+			'notebook.heading' => 'Títol',
+			'notebook.key' => 'Per recordar',
+			'notebook.keyHint' => 'El que vull recordar',
+			'notebook.list' => 'Llista',
+			'notebook.hideKeyboard' => 'Tanca el teclat',
+			'notebook.momentAt' => ({required Object time}) => 'Anota a ${time}',
+			'notebook.undo' => 'Desfés l\'últim canvi',
+			'notebook.redo' => 'Refés',
+			'notebook.arrange' => 'Reordena',
+			'notebook.pin' => 'Fixa',
+			'notebook.unpin' => 'Deixa de fixar',
+			'notebook.pinned' => 'Fixades',
+			'notebook.reread' => 'Per rellegir',
+			'notebook.verses' => 'Versets',
+			'notebook.practiceDone' => 'Fetes',
+			'notebook.practiceEmpty' => 'En una nota, toca «Per practicar»: el que decideixes fer es reuneix aquí, amb un recordatori si vols.',
+			'notebook.versesEmpty' => 'Els versets que afegeixes a les teves notes es reuneixen aquí, en l\'ordre de la Bíblia.',
+			'notebook.tipVerse' => 'Escriu «John 3:16» en una nota: se\'t proposa el verset, amb el seu text.',
+			'notebook.tipMoment' => 'Durant un ensenyament, guarda el minut que escoltes: un toc el torna a reproduir.',
+			'notebook.tipPractice' => 'Escriu el que decideixes fer, tria un recordatori i marca-ho quan estigui fet.',
+			'notebook.saved' => 'Desat',
+			'notebook.resume' => 'Continua la meva nota',
+			'sermons.title' => 'Les meves prèdiques',
+			'sermons.moreSubtitle' => 'Prepara, predica i guarda els teus missatges',
+			'sermons.add' => 'Nova prèdica',
+			'sermons.search' => 'Cerca una prèdica…',
+			'sermons.empty' => 'Prepara aquí el teu proper missatge: l\'esquema, els versets, les notes. Després, predica\'l des del telèfon.',
+			'sermons.none' => 'Cap prèdica coincideix.',
+			'sermons.untitled' => 'Sense títol',
+			'sermons.starts.title' => 'Comença amb',
+			'sermons.starts.message' => 'Un missatge en tres punts',
+			'sermons.starts.study' => 'Un estudi bíblic',
+			'sermons.starts.blank' => 'Una pàgina en blanc',
+			'sermons.outline.intro' => 'Introducció',
+			'sermons.outline.first' => 'Primer punt',
+			'sermons.outline.second' => 'Segon punt',
+			'sermons.outline.third' => 'Tercer punt',
+			'sermons.outline.conclusion' => 'Conclusió i crida',
+			'sermons.outline.says' => 'Què diu el text',
+			'sermons.outline.means' => 'Què vol dir',
+			'sermons.outline.changes' => 'Què canvia per a nosaltres',
+			'sermons.titleHint' => 'Títol del missatge',
+			'sermons.placeHint' => 'On? (opcional)',
+			'sermons.pointHint' => 'Títol d\'aquesta part',
+			'sermons.textHint' => 'Escriu aquí…',
+			'sermons.point' => 'Punt',
+			'sermons.passage' => 'Verset',
+			'sermons.length' => 'Durada prevista',
+			'sermons.estimate' => ({required Object time}) => 'Uns ${time} de prèdica',
+			'sermons.move' => 'Mou',
+			'sermons.preach' => 'Predica',
+			'sermons.left' => ({required Object time}) => 'Queden ${time}',
+			'sermons.over' => ({required Object time}) => '${time} de més',
+			'sermons.nextPoint' => 'Punt següent',
+			'sermons.previousPoint' => 'Punt anterior',
+			'sermons.finishTitle' => 'Has acabat?',
+			'sermons.note' => 'Anota que l\'he predicada',
+			'sermons.leave' => 'Surt sense anotar',
+			'sermons.noted' => 'Anotat',
+			'sermons.deleteTitle' => 'Vols eliminar aquesta prèdica?',
+			'sermons.tooLong' => 'Aquesta prèdica és massa llarga: comença la continuació en una altra.',
+			'sermons.limitTitle' => 'Més prèdiques amb Premium',
+			'sermons.limitText' => 'Sense Premium prepares una prèdica cada vegada, i la que tens continua sent teva. Amb Premium: totes les que vulguis, i en PDF per imprimir.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Predicada ${n} vegada', other: 'Predicada ${n} vegades', ), 
 			'finances.reminderTitle' => 'El teu balanç financer',
 			'finances.reminderBody' => 'El mes s\'acaba: pren-te dos minuts per revisar-lo davant de Déu.',
 			'finances.reminderChannel' => 'Balanç financer mensual',
@@ -8955,6 +9200,8 @@ extension on TranslationsCa {
 			'finances.addEnvelope' => 'Afegeix un sobre',
 			'finances.envelopeName' => 'Nom del sobre',
 			'finances.savingsTitle' => 'Estalvi',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} dels teus ingressos aquest mes',
 			'finances.savingsGoal' => ({required Object percent}) => 'Objectiu: ${percent}',
 			'finances.savingsBalance' => 'Total estalviat',
@@ -9038,8 +9285,6 @@ extension on TranslationsCa {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Donat a Déu',
 			'finances.report.faithful' => 'Fidel en el delme',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Ofrena',
 			'finances.report.savings' => 'Estalvi',
 			'finances.report.debts' => 'Deutes',
@@ -9469,6 +9714,8 @@ extension on TranslationsCa {
 			'gamification.cap.none' => 'Cap objectiu aquesta setmana.',
 			'gamification.cap.noneText' => 'També està bé: en pots triar un quan vulguis.',
 			'gamification.cap.choose' => 'Tria un objectiu',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.change' => 'Canvia',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} de ${target}',
 			'gamification.cap.kept' => 'Objectiu complert. Molt bé!',
@@ -9552,8 +9799,6 @@ extension on TranslationsCa {
 			'reading.setAside' => 'Deixats de banda',
 			'reading.empty' => 'Encara cap llibre',
 			'reading.emptyText' => 'Afegeix el llibre que llegeixes: les pàgines del teu informe el faran avançar.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Pàgina ${page} de ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Acabat el ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'llibre el ${month}', other: 'llibres el ${month}', ), 
@@ -9598,6 +9843,7 @@ extension on TranslationsCa {
 			'reading.editTitle' => 'Edita el llibre',
 			'reading.save' => 'Desa',
 			'reading.saved' => 'Llibre actualitzat.',
+			'reading.already' => 'Aquest llibre ja és a les teves lectures.',
 			'games.soonTitle' => 'Els jocs arriben aviat',
 			'games.soonText' => 'Aprèn la Paraula jugant: nivells, punts i una classificació entre els membres. Només una mica més de paciència!',
 			'games.start' => 'Comença',
@@ -9864,6 +10110,28 @@ extension on TranslationsCa {
 			'tour.steps.documentsCategories.text' => 'Recorre la biblioteca tema per tema.',
 			'tour.steps.notificationsInbox.title' => 'Anuncis',
 			'tour.steps.notificationsInbox.text' => 'Les notícies dels teus responsables arriben aquí, amb les seves imatges i PDF.',
+			'books.title' => 'Llibres',
+			'books.moreSubtitle' => 'El catàleg de ZTF Books',
+			'books.search' => 'Títol, autor o tema',
+			'books.free' => 'Gratuït',
+			'books.freeRow' => 'Per llegir gratis',
+			'books.newest' => 'Novetats',
+			'books.series' => 'Sèries',
+			'books.topics' => 'Temes',
+			'books.none' => 'Cap llibre no coincideix.',
+			'books.language' => 'Llengua dels llibres',
+			'books.allLanguages' => 'Totes les llengües',
+			'books.source' => 'Catàleg de ZTF Books',
+			'books.about' => 'Sobre el llibre',
+			'books.readMore' => 'Llegeix-ne més',
+			'books.editions' => 'En altres llengües',
+			'books.readFree' => 'Llegeix gratis',
+			'books.freeNote' => 'Gratuït al web de ZTF Books.',
+			'books.openApp' => 'Veure l\'app ZTF Books',
+			'books.appNote' => 'Aquest llibre es llegeix a l\'app ZTF Books.',
+			'books.bookPage' => 'Veure la pàgina del llibre',
+			'books.addReading' => 'Afegeix a les meves lectures',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} llibre', other: '${n} llibres', ), 
 			_ => null,
 		};
 	}

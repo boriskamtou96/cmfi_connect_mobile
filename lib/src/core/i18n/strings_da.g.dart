@@ -85,6 +85,8 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$da meditation = _Translations$meditation$da._(_root);
 	@override late final _Translations$memorize$da memorize = _Translations$memorize$da._(_root);
 	@override late final _Translations$souls$da souls = _Translations$souls$da._(_root);
+	@override late final _Translations$notebook$da notebook = _Translations$notebook$da._(_root);
+	@override late final _Translations$sermons$da sermons = _Translations$sermons$da._(_root);
 	@override late final _Translations$finances$da finances = _Translations$finances$da._(_root);
 	@override late final _Translations$fasts$da fasts = _Translations$fasts$da._(_root);
 	@override late final _Translations$received$da received = _Translations$received$da._(_root);
@@ -100,6 +102,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$da sheetImport = _Translations$sheetImport$da._(_root);
 	@override late final _Translations$donation$da donation = _Translations$donation$da._(_root);
 	@override late final _Translations$tour$da tour = _Translations$tour$da._(_root);
+	@override late final _Translations$books$da books = _Translations$books$da._(_root);
 }
 
 // Path: app
@@ -896,6 +899,8 @@ class _Translations$premium$da extends Translations$premium$fr {
 	@override String get exportTitle => 'Eksportér og importér din rapport';
 	@override String get exportText => 'Pr. uge eller pr. måned, som PDF eller Excel.';
 	@override late final _Translations$premium$welcome$da welcome = _Translations$premium$welcome$da._(_root);
+	@override String get sermonsTitle => 'Dine noter, dine prædikener';
+	@override String get sermonsText => 'Så mange noter og prædikener, du vil, med PDF\'er.';
 }
 
 // Path: homeWidget
@@ -2078,6 +2083,98 @@ class _Translations$souls$da extends Translations$souls$fr {
 	@override String get prayerChannel => 'Bøn for sjæle';
 }
 
+// Path: notebook
+class _Translations$notebook$da extends Translations$notebook$fr {
+	_Translations$notebook$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Min notesbog';
+	@override String get moreSubtitle => 'Gudstjenester, undervisning, det du husker';
+	@override String get add => 'Ny note';
+	@override String get search => 'Søg i mine noter…';
+	@override String get empty => 'Skriv her, hvad du tager med fra en gudstjeneste eller en undervisning, og hvad du vil føre ud i livet.';
+	@override String get none => 'Ingen note passer.';
+	@override String get speakerHint => 'Hvem talte? (valgfrit)';
+	@override String get practice => 'Skal føres ud i livet';
+	@override String get practiceHint => 'Det beslutter jeg at gøre';
+	@override String get practiceShort => 'Skal gøres';
+	@override String get momentHint => 'Det, du tager med herfra…';
+	@override String listenFrom({required Object time}) => 'Lyt fra ${time}';
+	@override String get take => 'Tag noter';
+	@override String get deleteTitle => 'Vil du slette denne note?';
+	@override String get tooLong => 'Denne note er for lang: begynd resten i en anden.';
+	@override String get limitTitle => 'Flere noter med Premium';
+	@override String get limitText => 'Uden Premium beholder du 5 noter, og dem, du har, forbliver dine. Med Premium: så mange du vil, også som PDF til print.';
+	@override String get heading => 'Overskrift';
+	@override String get key => 'Værd at huske';
+	@override String get keyHint => 'Det jeg vil huske';
+	@override String get list => 'Liste';
+	@override String get hideKeyboard => 'Luk tastaturet';
+	@override String momentAt({required Object time}) => 'Notér ved ${time}';
+	@override String get undo => 'Fortryd sidste ændring';
+	@override String get redo => 'Gendan';
+	@override String get arrange => 'Omarranger';
+	@override String get pin => 'Fastgør';
+	@override String get unpin => 'Frigør';
+	@override String get pinned => 'Fastgjorte';
+	@override String get reread => 'Læs igen';
+	@override String get verses => 'Vers';
+	@override String get practiceDone => 'Udført';
+	@override String get practiceEmpty => 'Tryk på “Skal gøres” i en note: det, du beslutter at gøre, samles her, med en påmindelse hvis du vil.';
+	@override String get versesEmpty => 'De vers, du føjer til dine noter, samles her i Bibelens rækkefølge.';
+	@override String get tipVerse => 'Skriv “John 3:16” i en note: verset bliver foreslået med sin tekst.';
+	@override String get tipMoment => 'Gem det minut, du hører i en undervisning: ét tryk afspiller det igen.';
+	@override String get tipPractice => 'Skriv det, du beslutter at gøre, vælg en påmindelse, og sæt hak, når det er gjort.';
+	@override String get saved => 'Gemt';
+	@override String get resume => 'Fortsæt min note';
+}
+
+// Path: sermons
+class _Translations$sermons$da extends Translations$sermons$fr {
+	_Translations$sermons$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mine prædikener';
+	@override String get moreSubtitle => 'Forbered, prædik og gem dine budskaber';
+	@override String get add => 'Ny prædiken';
+	@override String get search => 'Søg efter en prædiken…';
+	@override String get empty => 'Forbered dit næste budskab her: din disposition, versene, dine noter. Prædik det så fra din telefon.';
+	@override String get none => 'Ingen prædiken passer.';
+	@override String get untitled => 'Uden titel';
+	@override late final _Translations$sermons$starts$da starts = _Translations$sermons$starts$da._(_root);
+	@override late final _Translations$sermons$outline$da outline = _Translations$sermons$outline$da._(_root);
+	@override String get titleHint => 'Budskabets titel';
+	@override String get placeHint => 'Hvor? (valgfrit)';
+	@override String get pointHint => 'Titel på denne del';
+	@override String get textHint => 'Skriv her…';
+	@override String get point => 'Punkt';
+	@override String get passage => 'Vers';
+	@override String get length => 'Planlagt varighed';
+	@override String estimate({required Object time}) => 'Cirka ${time} at prædike';
+	@override String get move => 'Flyt';
+	@override String get preach => 'Prædik';
+	@override String left({required Object time}) => '${time} tilbage';
+	@override String over({required Object time}) => '${time} over';
+	@override String get nextPoint => 'Næste punkt';
+	@override String get previousPoint => 'Forrige punkt';
+	@override String get finishTitle => 'Er du færdig?';
+	@override String get note => 'Notér, at jeg har prædiket den';
+	@override String get leave => 'Forlad uden at notere';
+	@override String get noted => 'Noteret';
+	@override String get deleteTitle => 'Slet denne prædiken?';
+	@override String get tooLong => 'Denne prædiken er for lang: begynd resten i en anden.';
+	@override String get limitTitle => 'Flere prædikener med Premium';
+	@override String get limitText => 'Uden Premium forbereder du én prædiken ad gangen, og den, du har, forbliver din. Med Premium: så mange du vil, og som PDF til print.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
+		one: 'Prædiket ${n} gang',
+		other: 'Prædiket ${n} gange',
+	);
+}
+
 // Path: finances
 class _Translations$finances$da extends Translations$finances$fr {
 	_Translations$finances$da._(TranslationsDa root) : this._root = root, super.internal(root);
@@ -2515,6 +2612,7 @@ class _Translations$reading$da extends Translations$reading$fr {
 	@override String get editTitle => 'Redigér bogen';
 	@override String get save => 'Gem';
 	@override String get saved => 'Bog opdateret.';
+	@override String get already => 'Denne bog er allerede i din læsning.';
 }
 
 // Path: games
@@ -2719,6 +2817,40 @@ class _Translations$tour$da extends Translations$tour$fr {
 	@override String get replayed => 'Færdig: hvert område præsenterer sig selv igen ved dit næste besøg.';
 	@override late final _Translations$tour$spaces$da spaces = _Translations$tour$spaces$da._(_root);
 	@override late final _Translations$tour$steps$da steps = _Translations$tour$steps$da._(_root);
+}
+
+// Path: books
+class _Translations$books$da extends Translations$books$fr {
+	_Translations$books$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bøger';
+	@override String get moreSubtitle => 'Kataloget fra ZTF Books';
+	@override String get search => 'Titel, forfatter eller emne';
+	@override String get free => 'Gratis';
+	@override String get freeRow => 'Læs gratis';
+	@override String get newest => 'Nyheder';
+	@override String get series => 'Serier';
+	@override String get topics => 'Emner';
+	@override String get none => 'Ingen bog passer.';
+	@override String get language => 'Bøgernes sprog';
+	@override String get allLanguages => 'Alle sprog';
+	@override String get source => 'Katalog fra ZTF Books';
+	@override String get about => 'Om bogen';
+	@override String get readMore => 'Læs mere';
+	@override String get editions => 'På andre sprog';
+	@override String get readFree => 'Læs gratis';
+	@override String get freeNote => 'Gratis på ZTF Books\' hjemmeside.';
+	@override String get openApp => 'Se appen ZTF Books';
+	@override String get appNote => 'Denne bog læses i appen ZTF Books.';
+	@override String get bookPage => 'Se bogens side';
+	@override String get addReading => 'Føj til min læsning';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
+		one: '${n} bog',
+		other: '${n} bøger',
+	);
 }
 
 // Path: welcome.seek
@@ -4497,6 +4629,36 @@ class _Translations$souls$csv$da extends Translations$souls$csv$fr {
 	@override String get stage => 'Trin';
 	@override String get next => 'Næste kontakt';
 	@override String get notes => 'Notater';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$da extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Begynd med';
+	@override String get message => 'Et budskab i tre punkter';
+	@override String get study => 'Et bibelstudie';
+	@override String get blank => 'En tom side';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$da extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Indledning';
+	@override String get first => 'Første punkt';
+	@override String get second => 'Andet punkt';
+	@override String get third => 'Tredje punkt';
+	@override String get conclusion => 'Afslutning og kald';
+	@override String get says => 'Hvad teksten siger';
+	@override String get means => 'Hvad det betyder';
+	@override String get changes => 'Hvad det ændrer for os';
 }
 
 // Path: finances.envelopes
@@ -7538,6 +7700,8 @@ extension on TranslationsDa {
 			'premium.welcome.statsText' => 'Hvordan de vokser, uge for uge.',
 			'premium.welcome.offlineText' => 'Lyt til budskaberne hvor som helst.',
 			'premium.welcome.supportText' => 'Appen lever og vokser for hele fællesskabet.',
+			'premium.sermonsTitle' => 'Dine noter, dine prædikener',
+			'premium.sermonsText' => 'Så mange noter og prædikener, du vil, med PDF\'er.',
 			'homeWidget.title' => 'I dag',
 			'homeWidget.done' => 'Færdig',
 			'homeWidget.todo' => 'At udfylde',
@@ -8008,10 +8172,10 @@ extension on TranslationsDa {
 			'bible.searchThemesAll' => 'Se alle',
 			'bible.open' => ({required Object reference}) => 'Åbn ${reference}',
 			'bible.previous' => 'Forrige kapitel',
-			'bible.next' => 'Næste kapitel',
-			'bible.markRead' => 'Jeg har læst dette kapitel',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Næste kapitel',
+			'bible.markRead' => 'Jeg har læst dette kapitel',
 			'bible.markedRead' => 'Læst i dag',
 			'bible.markReadHint' => 'Lægger 1 kapitel til "Bibellæsning" i din rapport.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: 'Rapport: ${n} kapitel læst i dag', other: 'Rapport: ${n} kapitler læst i dag', ), 
@@ -8522,10 +8686,10 @@ extension on TranslationsDa {
 			'documents.admin.edit' => 'Redigér dokument',
 			'documents.admin.empty' => 'Intet dokument endnu. Tryk på « Nyt dokument » for at udgive et.',
 			'documents.admin.file' => 'Fil',
-			'documents.admin.pickFile' => 'Vælg en PDF- eller Word-fil',
-			'documents.admin.fileHint' => 'Fra Filer eller din telefon · højst 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Vælg en PDF- eller Word-fil',
+			'documents.admin.fileHint' => 'Fra Filer eller din telefon · højst 10 MB',
 			'documents.admin.replace' => 'Erstat',
 			'documents.admin.uploading' => 'Sender filen…',
 			'documents.admin.tooLarge' => 'Denne fil er for stor (højst 10 MB).',
@@ -8896,6 +9060,87 @@ extension on TranslationsDa {
 			'souls.prayerTitle' => 'Bed for en sjæl',
 			'souls.prayerBody' => 'Tag et øjeblik til at bede for dagens person.',
 			'souls.prayerChannel' => 'Bøn for sjæle',
+			'notebook.title' => 'Min notesbog',
+			'notebook.moreSubtitle' => 'Gudstjenester, undervisning, det du husker',
+			'notebook.add' => 'Ny note',
+			'notebook.search' => 'Søg i mine noter…',
+			'notebook.empty' => 'Skriv her, hvad du tager med fra en gudstjeneste eller en undervisning, og hvad du vil føre ud i livet.',
+			'notebook.none' => 'Ingen note passer.',
+			'notebook.speakerHint' => 'Hvem talte? (valgfrit)',
+			'notebook.practice' => 'Skal føres ud i livet',
+			'notebook.practiceHint' => 'Det beslutter jeg at gøre',
+			'notebook.practiceShort' => 'Skal gøres',
+			'notebook.momentHint' => 'Det, du tager med herfra…',
+			'notebook.listenFrom' => ({required Object time}) => 'Lyt fra ${time}',
+			'notebook.take' => 'Tag noter',
+			'notebook.deleteTitle' => 'Vil du slette denne note?',
+			'notebook.tooLong' => 'Denne note er for lang: begynd resten i en anden.',
+			'notebook.limitTitle' => 'Flere noter med Premium',
+			'notebook.limitText' => 'Uden Premium beholder du 5 noter, og dem, du har, forbliver dine. Med Premium: så mange du vil, også som PDF til print.',
+			'notebook.heading' => 'Overskrift',
+			'notebook.key' => 'Værd at huske',
+			'notebook.keyHint' => 'Det jeg vil huske',
+			'notebook.list' => 'Liste',
+			'notebook.hideKeyboard' => 'Luk tastaturet',
+			'notebook.momentAt' => ({required Object time}) => 'Notér ved ${time}',
+			'notebook.undo' => 'Fortryd sidste ændring',
+			'notebook.redo' => 'Gendan',
+			'notebook.arrange' => 'Omarranger',
+			'notebook.pin' => 'Fastgør',
+			'notebook.unpin' => 'Frigør',
+			'notebook.pinned' => 'Fastgjorte',
+			'notebook.reread' => 'Læs igen',
+			'notebook.verses' => 'Vers',
+			'notebook.practiceDone' => 'Udført',
+			'notebook.practiceEmpty' => 'Tryk på “Skal gøres” i en note: det, du beslutter at gøre, samles her, med en påmindelse hvis du vil.',
+			'notebook.versesEmpty' => 'De vers, du føjer til dine noter, samles her i Bibelens rækkefølge.',
+			'notebook.tipVerse' => 'Skriv “John 3:16” i en note: verset bliver foreslået med sin tekst.',
+			'notebook.tipMoment' => 'Gem det minut, du hører i en undervisning: ét tryk afspiller det igen.',
+			'notebook.tipPractice' => 'Skriv det, du beslutter at gøre, vælg en påmindelse, og sæt hak, når det er gjort.',
+			'notebook.saved' => 'Gemt',
+			'notebook.resume' => 'Fortsæt min note',
+			'sermons.title' => 'Mine prædikener',
+			'sermons.moreSubtitle' => 'Forbered, prædik og gem dine budskaber',
+			'sermons.add' => 'Ny prædiken',
+			'sermons.search' => 'Søg efter en prædiken…',
+			'sermons.empty' => 'Forbered dit næste budskab her: din disposition, versene, dine noter. Prædik det så fra din telefon.',
+			'sermons.none' => 'Ingen prædiken passer.',
+			'sermons.untitled' => 'Uden titel',
+			'sermons.starts.title' => 'Begynd med',
+			'sermons.starts.message' => 'Et budskab i tre punkter',
+			'sermons.starts.study' => 'Et bibelstudie',
+			'sermons.starts.blank' => 'En tom side',
+			'sermons.outline.intro' => 'Indledning',
+			'sermons.outline.first' => 'Første punkt',
+			'sermons.outline.second' => 'Andet punkt',
+			'sermons.outline.third' => 'Tredje punkt',
+			'sermons.outline.conclusion' => 'Afslutning og kald',
+			'sermons.outline.says' => 'Hvad teksten siger',
+			'sermons.outline.means' => 'Hvad det betyder',
+			'sermons.outline.changes' => 'Hvad det ændrer for os',
+			'sermons.titleHint' => 'Budskabets titel',
+			'sermons.placeHint' => 'Hvor? (valgfrit)',
+			'sermons.pointHint' => 'Titel på denne del',
+			'sermons.textHint' => 'Skriv her…',
+			'sermons.point' => 'Punkt',
+			'sermons.passage' => 'Vers',
+			'sermons.length' => 'Planlagt varighed',
+			'sermons.estimate' => ({required Object time}) => 'Cirka ${time} at prædike',
+			'sermons.move' => 'Flyt',
+			'sermons.preach' => 'Prædik',
+			'sermons.left' => ({required Object time}) => '${time} tilbage',
+			'sermons.over' => ({required Object time}) => '${time} over',
+			'sermons.nextPoint' => 'Næste punkt',
+			'sermons.previousPoint' => 'Forrige punkt',
+			'sermons.finishTitle' => 'Er du færdig?',
+			'sermons.note' => 'Notér, at jeg har prædiket den',
+			'sermons.leave' => 'Forlad uden at notere',
+			'sermons.noted' => 'Noteret',
+			'sermons.deleteTitle' => 'Slet denne prædiken?',
+			'sermons.tooLong' => 'Denne prædiken er for lang: begynd resten i en anden.',
+			'sermons.limitTitle' => 'Flere prædikener med Premium',
+			'sermons.limitText' => 'Uden Premium forbereder du én prædiken ad gangen, og den, du har, forbliver din. Med Premium: så mange du vil, og som PDF til print.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: 'Prædiket ${n} gang', other: 'Prædiket ${n} gange', ), 
 			'finances.reminderTitle' => 'Din økonomiske gennemgang',
 			'finances.reminderBody' => 'Måneden slutter: brug to minutter på at gennemgå den for Guds ansigt.',
 			'finances.reminderChannel' => 'Månedlig økonomisk gennemgang',
@@ -8955,6 +9200,8 @@ extension on TranslationsDa {
 			'finances.addEnvelope' => 'Tilføj en kuvert',
 			'finances.envelopeName' => 'Kuvertens navn',
 			'finances.savingsTitle' => 'Opsparing',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} af din indkomst denne måned',
 			'finances.savingsGoal' => ({required Object percent}) => 'Mål: ${percent}',
 			'finances.savingsBalance' => 'Sparet op i alt',
@@ -9038,8 +9285,6 @@ extension on TranslationsDa {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Givet til Gud',
 			'finances.report.faithful' => 'Trofast i tienden',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Gave',
 			'finances.report.savings' => 'Opsparing',
 			'finances.report.debts' => 'Gæld',
@@ -9469,6 +9714,8 @@ extension on TranslationsDa {
 			'gamification.cap.none' => 'Intet mål denne uge.',
 			'gamification.cap.noneText' => 'Det er også fint: du kan vælge et, når du vil.',
 			'gamification.cap.choose' => 'Vælg et mål',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.change' => 'Ændr',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} af ${target}',
 			'gamification.cap.kept' => 'Målet er holdt. Godt gået!',
@@ -9552,8 +9799,6 @@ extension on TranslationsDa {
 			'reading.setAside' => 'Lagt til side',
 			'reading.empty' => 'Ingen bog endnu',
 			'reading.emptyText' => 'Tilføj den bog, du læser: siderne i din rapport fører den fremad.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Side ${page} af ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Færdig den ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: 'bog i ${month}', other: 'bøger i ${month}', ), 
@@ -9598,6 +9843,7 @@ extension on TranslationsDa {
 			'reading.editTitle' => 'Redigér bogen',
 			'reading.save' => 'Gem',
 			'reading.saved' => 'Bog opdateret.',
+			'reading.already' => 'Denne bog er allerede i din læsning.',
 			'games.soonTitle' => 'Spil kommer snart',
 			'games.soonText' => 'Lær Ordet, mens du spiller: niveauer, point og en rangliste blandt medlemmer. Bare lidt mere tålmodighed!',
 			'games.start' => 'Start',
@@ -9864,6 +10110,28 @@ extension on TranslationsDa {
 			'tour.steps.documentsCategories.text' => 'Gennemse biblioteket emne for emne.',
 			'tour.steps.notificationsInbox.title' => 'Meddelelser',
 			'tour.steps.notificationsInbox.text' => 'Nyheder fra dine ledere kommer her, med deres billeder og PDF\'er.',
+			'books.title' => 'Bøger',
+			'books.moreSubtitle' => 'Kataloget fra ZTF Books',
+			'books.search' => 'Titel, forfatter eller emne',
+			'books.free' => 'Gratis',
+			'books.freeRow' => 'Læs gratis',
+			'books.newest' => 'Nyheder',
+			'books.series' => 'Serier',
+			'books.topics' => 'Emner',
+			'books.none' => 'Ingen bog passer.',
+			'books.language' => 'Bøgernes sprog',
+			'books.allLanguages' => 'Alle sprog',
+			'books.source' => 'Katalog fra ZTF Books',
+			'books.about' => 'Om bogen',
+			'books.readMore' => 'Læs mere',
+			'books.editions' => 'På andre sprog',
+			'books.readFree' => 'Læs gratis',
+			'books.freeNote' => 'Gratis på ZTF Books\' hjemmeside.',
+			'books.openApp' => 'Se appen ZTF Books',
+			'books.appNote' => 'Denne bog læses i appen ZTF Books.',
+			'books.bookPage' => 'Se bogens side',
+			'books.addReading' => 'Føj til min læsning',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} bog', other: '${n} bøger', ), 
 			_ => null,
 		};
 	}

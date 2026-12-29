@@ -13,11 +13,11 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/date_format.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_toast.dart';
+import '../../../../core/widgets/book_cover.dart';
 import '../../../../core/widgets/labeled_field.dart';
 import '../../../../routing/app_router.dart';
 import '../../application/reading_books.dart';
 import '../../domain/reading_book.dart';
-import 'book_cover.dart';
 
 /// « Modifier »: the title, the author or the pages of [book] corrected
 /// (another title or author finds its cover again).
@@ -163,7 +163,7 @@ class _BookPicker extends ConsumerWidget {
     ];
 
     Future<void> add() async {
-      final book = await context.router.push<ReadingBook>(const AddBookRoute());
+      final book = await context.router.push<ReadingBook>(AddBookRoute());
       if (book != null && context.mounted) {
         Navigator.of(context).pop(book);
       }

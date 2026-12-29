@@ -213,6 +213,20 @@ void main() {
     });
   }
 
+  test('Arabic words keep one font: their letters join', () async {
+    final kit = await PdfKit.load(locale: 'ar');
+    for (final font in [kit.regular, kit.semiBold, kit.bold]) {
+      expect(font, same(kit.script));
+    }
+    // the joined forms, and what is written among them
+    final drawn = charactersOf(pdfScriptFont('ar')!);
+    expect(drawn, containsAll([0xFEDF, 0xFEE0, 0xFE91, 0xFEFB]));
+    expect(
+      drawn,
+      containsAll('Pr Théodore 0123456789 « » · / %'.runes.toSet()),
+    );
+  });
+
   for (final language in ['fr', 'en', 'de', 'es']) {
     test('a PDF in $language needs Onest alone', () async {
       expect(pdfScriptFont(language), isNull);

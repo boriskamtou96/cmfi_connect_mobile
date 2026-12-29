@@ -85,6 +85,8 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$vi meditation = _Translations$meditation$vi._(_root);
 	@override late final _Translations$memorize$vi memorize = _Translations$memorize$vi._(_root);
 	@override late final _Translations$souls$vi souls = _Translations$souls$vi._(_root);
+	@override late final _Translations$notebook$vi notebook = _Translations$notebook$vi._(_root);
+	@override late final _Translations$sermons$vi sermons = _Translations$sermons$vi._(_root);
 	@override late final _Translations$finances$vi finances = _Translations$finances$vi._(_root);
 	@override late final _Translations$fasts$vi fasts = _Translations$fasts$vi._(_root);
 	@override late final _Translations$received$vi received = _Translations$received$vi._(_root);
@@ -100,6 +102,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$vi sheetImport = _Translations$sheetImport$vi._(_root);
 	@override late final _Translations$donation$vi donation = _Translations$donation$vi._(_root);
 	@override late final _Translations$tour$vi tour = _Translations$tour$vi._(_root);
+	@override late final _Translations$books$vi books = _Translations$books$vi._(_root);
 }
 
 // Path: app
@@ -875,6 +878,8 @@ class _Translations$premium$vi extends Translations$premium$fr {
 	@override String get exportTitle => 'Xuất và nhập báo cáo của bạn';
 	@override String get exportText => 'Theo tuần hoặc theo tháng, dưới dạng PDF hoặc Excel.';
 	@override late final _Translations$premium$welcome$vi welcome = _Translations$premium$welcome$vi._(_root);
+	@override String get sermonsTitle => 'Ghi chép và bài giảng của bạn';
+	@override String get sermonsText => 'Ghi chép và bài giảng bao nhiêu tùy thích, kèm PDF.';
 }
 
 // Path: homeWidget
@@ -1986,6 +1991,97 @@ class _Translations$souls$vi extends Translations$souls$fr {
 	@override String get prayerChannel => 'Cầu nguyện cho các linh hồn';
 }
 
+// Path: notebook
+class _Translations$notebook$vi extends Translations$notebook$fr {
+	_Translations$notebook$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sổ ghi chép của tôi';
+	@override String get moreSubtitle => 'Buổi nhóm, bài giảng, điều bạn ghi nhớ';
+	@override String get add => 'Ghi chép mới';
+	@override String get search => 'Tìm trong ghi chép của tôi…';
+	@override String get empty => 'Hãy ghi lại đây điều bạn nhận được từ một buổi nhóm hay một bài giảng, và điều bạn muốn thực hành.';
+	@override String get none => 'Không có ghi chép nào phù hợp.';
+	@override String get speakerHint => 'Ai đã giảng? (không bắt buộc)';
+	@override String get practice => 'Cần thực hành';
+	@override String get practiceHint => 'Điều tôi quyết định làm';
+	@override String get practiceShort => 'Thực hành';
+	@override String get momentHint => 'Điều bạn nhận được ở đây…';
+	@override String listenFrom({required Object time}) => 'Nghe từ ${time}';
+	@override String get take => 'Ghi chép';
+	@override String get deleteTitle => 'Xóa ghi chép này?';
+	@override String get tooLong => 'Ghi chép này quá dài: hãy viết tiếp trong một ghi chép khác.';
+	@override String get limitTitle => 'Thêm ghi chép với Premium';
+	@override String get limitText => 'Không có Premium, bạn giữ được 5 ghi chép, và những gì bạn đã có vẫn là của bạn. Với Premium: bao nhiêu tùy thích, và có PDF để in.';
+	@override String get heading => 'Tiêu đề';
+	@override String get key => 'Cần ghi nhớ';
+	@override String get keyHint => 'Điều tôi muốn ghi nhớ';
+	@override String get list => 'Danh sách';
+	@override String get hideKeyboard => 'Đóng bàn phím';
+	@override String momentAt({required Object time}) => 'Ghi lúc ${time}';
+	@override String get undo => 'Hoàn tác thay đổi gần nhất';
+	@override String get redo => 'Làm lại';
+	@override String get arrange => 'Sắp xếp lại';
+	@override String get pin => 'Ghim';
+	@override String get unpin => 'Bỏ ghim';
+	@override String get pinned => 'Đã ghim';
+	@override String get reread => 'Đọc lại';
+	@override String get verses => 'Câu Kinh Thánh';
+	@override String get practiceDone => 'Đã làm';
+	@override String get practiceEmpty => 'Trong một ghi chép, chạm vào nút thực hành: điều bạn quyết định làm sẽ tập hợp ở đây, kèm lời nhắc nếu muốn.';
+	@override String get versesEmpty => 'Các câu bạn thêm vào ghi chép sẽ tập hợp ở đây, theo thứ tự Kinh Thánh.';
+	@override String get tipVerse => 'Viết “John 3:16” trong ghi chép: câu Kinh Thánh được gợi ý kèm nội dung.';
+	@override String get tipMoment => 'Khi nghe bài giảng, hãy giữ lại phút bạn đang nghe: chạm một lần để phát lại.';
+	@override String get tipPractice => 'Viết điều bạn quyết định làm, chọn lời nhắc và đánh dấu khi đã làm xong.';
+	@override String get saved => 'Đã lưu';
+	@override String get resume => 'Viết tiếp ghi chép của tôi';
+}
+
+// Path: sermons
+class _Translations$sermons$vi extends Translations$sermons$fr {
+	_Translations$sermons$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bài giảng của tôi';
+	@override String get moreSubtitle => 'Chuẩn bị, giảng và lưu giữ các sứ điệp của bạn';
+	@override String get add => 'Bài giảng mới';
+	@override String get search => 'Tìm bài giảng…';
+	@override String get empty => 'Chuẩn bị sứ điệp tiếp theo tại đây: dàn ý, câu Kinh Thánh, ghi chú. Rồi giảng ngay từ điện thoại.';
+	@override String get none => 'Không có bài giảng phù hợp.';
+	@override String get untitled => 'Không có tiêu đề';
+	@override late final _Translations$sermons$starts$vi starts = _Translations$sermons$starts$vi._(_root);
+	@override late final _Translations$sermons$outline$vi outline = _Translations$sermons$outline$vi._(_root);
+	@override String get titleHint => 'Tiêu đề sứ điệp';
+	@override String get placeHint => 'Ở đâu? (không bắt buộc)';
+	@override String get pointHint => 'Tiêu đề phần này';
+	@override String get textHint => 'Viết ở đây…';
+	@override String get point => 'Điểm';
+	@override String get passage => 'Câu Kinh Thánh';
+	@override String get length => 'Thời lượng dự kiến';
+	@override String estimate({required Object time}) => 'Khoảng ${time} để giảng';
+	@override String get move => 'Di chuyển';
+	@override String get preach => 'Giảng';
+	@override String left({required Object time}) => 'Còn ${time}';
+	@override String over({required Object time}) => 'Quá ${time}';
+	@override String get nextPoint => 'Điểm tiếp theo';
+	@override String get previousPoint => 'Điểm trước';
+	@override String get finishTitle => 'Bạn đã giảng xong chưa?';
+	@override String get note => 'Ghi lại rằng tôi đã giảng';
+	@override String get leave => 'Thoát mà không ghi';
+	@override String get noted => 'Đã ghi lại';
+	@override String get deleteTitle => 'Xóa bài giảng này?';
+	@override String get tooLong => 'Bài giảng này quá dài: hãy bắt đầu phần tiếp theo trong bài khác.';
+	@override String get limitTitle => 'Nhiều bài giảng hơn với Premium';
+	@override String get limitText => 'Không có Premium, bạn chuẩn bị mỗi lần một bài giảng, và bài bạn đang có vẫn là của bạn. Với Premium: bao nhiêu tùy ý, kèm PDF để in.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: 'Đã giảng ${n} lần',
+	);
+}
+
 // Path: finances
 class _Translations$finances$vi extends Translations$finances$fr {
 	_Translations$finances$vi._(TranslationsVi root) : this._root = root, super.internal(root);
@@ -2412,6 +2508,7 @@ class _Translations$reading$vi extends Translations$reading$fr {
 	@override String get editTitle => 'Sửa thông tin sách';
 	@override String get save => 'Lưu';
 	@override String get saved => 'Đã cập nhật sách.';
+	@override String get already => 'Cuốn sách này đã có trong sách bạn đọc.';
 }
 
 // Path: games
@@ -2604,6 +2701,39 @@ class _Translations$tour$vi extends Translations$tour$fr {
 	@override String get replayed => 'Xong rồi: mỗi phần sẽ tự giới thiệu lại trong lần ghé tiếp theo của bạn.';
 	@override late final _Translations$tour$spaces$vi spaces = _Translations$tour$spaces$vi._(_root);
 	@override late final _Translations$tour$steps$vi steps = _Translations$tour$steps$vi._(_root);
+}
+
+// Path: books
+class _Translations$books$vi extends Translations$books$fr {
+	_Translations$books$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sách';
+	@override String get moreSubtitle => 'Danh mục của ZTF Books';
+	@override String get search => 'Tên sách, tác giả hoặc chủ đề';
+	@override String get free => 'Miễn phí';
+	@override String get freeRow => 'Đọc miễn phí';
+	@override String get newest => 'Sách mới';
+	@override String get series => 'Bộ sách';
+	@override String get topics => 'Chủ đề';
+	@override String get none => 'Không có sách phù hợp.';
+	@override String get language => 'Ngôn ngữ của sách';
+	@override String get allLanguages => 'Tất cả ngôn ngữ';
+	@override String get source => 'Danh mục của ZTF Books';
+	@override String get about => 'Về cuốn sách';
+	@override String get readMore => 'Đọc thêm';
+	@override String get editions => 'Bằng ngôn ngữ khác';
+	@override String get readFree => 'Đọc miễn phí';
+	@override String get freeNote => 'Miễn phí trên trang ZTF Books.';
+	@override String get openApp => 'Xem ứng dụng ZTF Books';
+	@override String get appNote => 'Cuốn sách này được đọc trong ứng dụng ZTF Books.';
+	@override String get bookPage => 'Xem trang của cuốn sách';
+	@override String get addReading => 'Thêm vào sách tôi đọc';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} cuốn sách',
+	);
 }
 
 // Path: welcome.seek
@@ -4356,6 +4486,36 @@ class _Translations$souls$csv$vi extends Translations$souls$csv$fr {
 	@override String get stage => 'Giai đoạn';
 	@override String get next => 'Liên lạc kế tiếp';
 	@override String get notes => 'Ghi chú';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$vi extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bắt đầu với';
+	@override String get message => 'Sứ điệp ba điểm';
+	@override String get study => 'Học Kinh Thánh';
+	@override String get blank => 'Trang trắng';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$vi extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Mở đầu';
+	@override String get first => 'Điểm thứ nhất';
+	@override String get second => 'Điểm thứ hai';
+	@override String get third => 'Điểm thứ ba';
+	@override String get conclusion => 'Kết luận và kêu gọi';
+	@override String get says => 'Bản văn nói gì';
+	@override String get means => 'Điều đó có nghĩa gì';
+	@override String get changes => 'Điều đó thay đổi gì cho chúng ta';
 }
 
 // Path: finances.envelopes
@@ -7370,6 +7530,8 @@ extension on TranslationsVi {
 			'premium.welcome.statsText' => 'Xem chúng phát triển từng tuần.',
 			'premium.welcome.offlineText' => 'Nghe các bài giảng ở bất cứ đâu.',
 			'premium.welcome.supportText' => 'Ứng dụng được duy trì và phát triển cho cả cộng đồng.',
+			'premium.sermonsTitle' => 'Ghi chép và bài giảng của bạn',
+			'premium.sermonsText' => 'Ghi chép và bài giảng bao nhiêu tùy thích, kèm PDF.',
 			'homeWidget.title' => 'Hôm nay',
 			'homeWidget.done' => 'Xong',
 			'homeWidget.todo' => 'Cần điền',
@@ -7840,10 +8002,10 @@ extension on TranslationsVi {
 			'bible.searchThemesAll' => 'Xem tất cả',
 			'bible.open' => ({required Object reference}) => 'Mở ${reference}',
 			'bible.previous' => 'Chương trước',
-			'bible.next' => 'Chương sau',
-			'bible.markRead' => 'Tôi đã đọc chương này',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Chương sau',
+			'bible.markRead' => 'Tôi đã đọc chương này',
 			'bible.markedRead' => 'Đã đọc hôm nay',
 			'bible.markReadHint' => 'Thêm 1 chương vào mục “Đọc Kinh Thánh” trong báo cáo của bạn.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Báo cáo: hôm nay đã đọc ${n} chương', ), 
@@ -8354,10 +8516,10 @@ extension on TranslationsVi {
 			'documents.admin.edit' => 'Sửa tài liệu',
 			'documents.admin.empty' => 'Chưa có tài liệu nào. Chạm vào « Tài liệu mới » để đăng một tài liệu.',
 			'documents.admin.file' => 'Tệp',
-			'documents.admin.pickFile' => 'Chọn tệp PDF hoặc Word',
-			'documents.admin.fileHint' => 'Từ Tệp hoặc điện thoại của bạn · tối đa 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Chọn tệp PDF hoặc Word',
+			'documents.admin.fileHint' => 'Từ Tệp hoặc điện thoại của bạn · tối đa 10 MB',
 			'documents.admin.replace' => 'Thay thế',
 			'documents.admin.uploading' => 'Đang gửi tệp…',
 			'documents.admin.tooLarge' => 'Tệp này quá lớn (tối đa 10 MB).',
@@ -8728,6 +8890,87 @@ extension on TranslationsVi {
 			'souls.prayerTitle' => 'Cầu nguyện cho một linh hồn',
 			'souls.prayerBody' => 'Hãy dành một chút thời gian cầu nguyện cho người của ngày hôm nay.',
 			'souls.prayerChannel' => 'Cầu nguyện cho các linh hồn',
+			'notebook.title' => 'Sổ ghi chép của tôi',
+			'notebook.moreSubtitle' => 'Buổi nhóm, bài giảng, điều bạn ghi nhớ',
+			'notebook.add' => 'Ghi chép mới',
+			'notebook.search' => 'Tìm trong ghi chép của tôi…',
+			'notebook.empty' => 'Hãy ghi lại đây điều bạn nhận được từ một buổi nhóm hay một bài giảng, và điều bạn muốn thực hành.',
+			'notebook.none' => 'Không có ghi chép nào phù hợp.',
+			'notebook.speakerHint' => 'Ai đã giảng? (không bắt buộc)',
+			'notebook.practice' => 'Cần thực hành',
+			'notebook.practiceHint' => 'Điều tôi quyết định làm',
+			'notebook.practiceShort' => 'Thực hành',
+			'notebook.momentHint' => 'Điều bạn nhận được ở đây…',
+			'notebook.listenFrom' => ({required Object time}) => 'Nghe từ ${time}',
+			'notebook.take' => 'Ghi chép',
+			'notebook.deleteTitle' => 'Xóa ghi chép này?',
+			'notebook.tooLong' => 'Ghi chép này quá dài: hãy viết tiếp trong một ghi chép khác.',
+			'notebook.limitTitle' => 'Thêm ghi chép với Premium',
+			'notebook.limitText' => 'Không có Premium, bạn giữ được 5 ghi chép, và những gì bạn đã có vẫn là của bạn. Với Premium: bao nhiêu tùy thích, và có PDF để in.',
+			'notebook.heading' => 'Tiêu đề',
+			'notebook.key' => 'Cần ghi nhớ',
+			'notebook.keyHint' => 'Điều tôi muốn ghi nhớ',
+			'notebook.list' => 'Danh sách',
+			'notebook.hideKeyboard' => 'Đóng bàn phím',
+			'notebook.momentAt' => ({required Object time}) => 'Ghi lúc ${time}',
+			'notebook.undo' => 'Hoàn tác thay đổi gần nhất',
+			'notebook.redo' => 'Làm lại',
+			'notebook.arrange' => 'Sắp xếp lại',
+			'notebook.pin' => 'Ghim',
+			'notebook.unpin' => 'Bỏ ghim',
+			'notebook.pinned' => 'Đã ghim',
+			'notebook.reread' => 'Đọc lại',
+			'notebook.verses' => 'Câu Kinh Thánh',
+			'notebook.practiceDone' => 'Đã làm',
+			'notebook.practiceEmpty' => 'Trong một ghi chép, chạm vào nút thực hành: điều bạn quyết định làm sẽ tập hợp ở đây, kèm lời nhắc nếu muốn.',
+			'notebook.versesEmpty' => 'Các câu bạn thêm vào ghi chép sẽ tập hợp ở đây, theo thứ tự Kinh Thánh.',
+			'notebook.tipVerse' => 'Viết “John 3:16” trong ghi chép: câu Kinh Thánh được gợi ý kèm nội dung.',
+			'notebook.tipMoment' => 'Khi nghe bài giảng, hãy giữ lại phút bạn đang nghe: chạm một lần để phát lại.',
+			'notebook.tipPractice' => 'Viết điều bạn quyết định làm, chọn lời nhắc và đánh dấu khi đã làm xong.',
+			'notebook.saved' => 'Đã lưu',
+			'notebook.resume' => 'Viết tiếp ghi chép của tôi',
+			'sermons.title' => 'Bài giảng của tôi',
+			'sermons.moreSubtitle' => 'Chuẩn bị, giảng và lưu giữ các sứ điệp của bạn',
+			'sermons.add' => 'Bài giảng mới',
+			'sermons.search' => 'Tìm bài giảng…',
+			'sermons.empty' => 'Chuẩn bị sứ điệp tiếp theo tại đây: dàn ý, câu Kinh Thánh, ghi chú. Rồi giảng ngay từ điện thoại.',
+			'sermons.none' => 'Không có bài giảng phù hợp.',
+			'sermons.untitled' => 'Không có tiêu đề',
+			'sermons.starts.title' => 'Bắt đầu với',
+			'sermons.starts.message' => 'Sứ điệp ba điểm',
+			'sermons.starts.study' => 'Học Kinh Thánh',
+			'sermons.starts.blank' => 'Trang trắng',
+			'sermons.outline.intro' => 'Mở đầu',
+			'sermons.outline.first' => 'Điểm thứ nhất',
+			'sermons.outline.second' => 'Điểm thứ hai',
+			'sermons.outline.third' => 'Điểm thứ ba',
+			'sermons.outline.conclusion' => 'Kết luận và kêu gọi',
+			'sermons.outline.says' => 'Bản văn nói gì',
+			'sermons.outline.means' => 'Điều đó có nghĩa gì',
+			'sermons.outline.changes' => 'Điều đó thay đổi gì cho chúng ta',
+			'sermons.titleHint' => 'Tiêu đề sứ điệp',
+			'sermons.placeHint' => 'Ở đâu? (không bắt buộc)',
+			'sermons.pointHint' => 'Tiêu đề phần này',
+			'sermons.textHint' => 'Viết ở đây…',
+			'sermons.point' => 'Điểm',
+			'sermons.passage' => 'Câu Kinh Thánh',
+			'sermons.length' => 'Thời lượng dự kiến',
+			'sermons.estimate' => ({required Object time}) => 'Khoảng ${time} để giảng',
+			'sermons.move' => 'Di chuyển',
+			'sermons.preach' => 'Giảng',
+			'sermons.left' => ({required Object time}) => 'Còn ${time}',
+			'sermons.over' => ({required Object time}) => 'Quá ${time}',
+			'sermons.nextPoint' => 'Điểm tiếp theo',
+			'sermons.previousPoint' => 'Điểm trước',
+			'sermons.finishTitle' => 'Bạn đã giảng xong chưa?',
+			'sermons.note' => 'Ghi lại rằng tôi đã giảng',
+			'sermons.leave' => 'Thoát mà không ghi',
+			'sermons.noted' => 'Đã ghi lại',
+			'sermons.deleteTitle' => 'Xóa bài giảng này?',
+			'sermons.tooLong' => 'Bài giảng này quá dài: hãy bắt đầu phần tiếp theo trong bài khác.',
+			'sermons.limitTitle' => 'Nhiều bài giảng hơn với Premium',
+			'sermons.limitText' => 'Không có Premium, bạn chuẩn bị mỗi lần một bài giảng, và bài bạn đang có vẫn là của bạn. Với Premium: bao nhiêu tùy ý, kèm PDF để in.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Đã giảng ${n} lần', ), 
 			'finances.reminderTitle' => 'Tổng kết tài chính của bạn',
 			'finances.reminderBody' => 'Tháng sắp kết thúc: hãy dành hai phút để xem lại trước mặt Đức Chúa Trời.',
 			'finances.reminderChannel' => 'Tổng kết tài chính hằng tháng',
@@ -8787,6 +9030,8 @@ extension on TranslationsVi {
 			'finances.addEnvelope' => 'Thêm phong bì',
 			'finances.envelopeName' => 'Tên phong bì',
 			'finances.savingsTitle' => 'Tiết kiệm',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} thu nhập của bạn tháng này',
 			'finances.savingsGoal' => ({required Object percent}) => 'Mục tiêu: ${percent}',
 			'finances.savingsBalance' => 'Tổng tiết kiệm',
@@ -8870,8 +9115,6 @@ extension on TranslationsVi {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Dâng cho Chúa',
 			'finances.report.faithful' => 'Trung tín trong phần mười',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Của lễ',
 			'finances.report.savings' => 'Tiết kiệm',
 			'finances.report.debts' => 'Nợ',
@@ -9301,6 +9544,8 @@ extension on TranslationsVi {
 			'gamification.cap.intro' => 'Hãy chọn một mục tiêu cho tuần này. Mục tiêu là của bạn, và kết thúc cùng với tuần, không lấy đi điều gì của bạn.',
 			'gamification.cap.none' => 'Tuần này chưa có mục tiêu.',
 			'gamification.cap.noneText' => 'Cũng không sao: bạn có thể chọn bất cứ lúc nào.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.choose' => 'Chọn một mục tiêu',
 			'gamification.cap.change' => 'Thay đổi',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done}/${target}',
@@ -9384,8 +9629,6 @@ extension on TranslationsVi {
 			'reading.finished' => 'Đã đọc xong',
 			'reading.setAside' => 'Để sang một bên',
 			'reading.empty' => 'Chưa có cuốn sách nào',
-			_ => null,
-		} ?? switch (path) {
 			'reading.emptyText' => 'Hãy thêm cuốn sách bạn đang đọc: số trang trong báo cáo của bạn sẽ giúp nó tiến lên.',
 			'reading.page' => ({required Object page, required Object total}) => 'Trang ${page}/${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Đọc xong ngày ${date}',
@@ -9431,6 +9674,7 @@ extension on TranslationsVi {
 			'reading.editTitle' => 'Sửa thông tin sách',
 			'reading.save' => 'Lưu',
 			'reading.saved' => 'Đã cập nhật sách.',
+			'reading.already' => 'Cuốn sách này đã có trong sách bạn đọc.',
 			'games.soonTitle' => 'Trò chơi sắp ra mắt',
 			'games.soonText' => 'Học Lời Chúa trong lúc chơi: các cấp độ, điểm số và bảng xếp hạng giữa các thành viên. Chỉ cần kiên nhẫn thêm một chút!',
 			'games.start' => 'Bắt đầu',
@@ -9697,6 +9941,28 @@ extension on TranslationsVi {
 			'tour.steps.documentsCategories.text' => 'Duyệt thư viện theo từng chủ đề.',
 			'tour.steps.notificationsInbox.title' => 'Thông báo',
 			'tour.steps.notificationsInbox.text' => 'Tin tức từ các lãnh đạo của bạn đến ở đây, kèm hình ảnh và tệp PDF.',
+			'books.title' => 'Sách',
+			'books.moreSubtitle' => 'Danh mục của ZTF Books',
+			'books.search' => 'Tên sách, tác giả hoặc chủ đề',
+			'books.free' => 'Miễn phí',
+			'books.freeRow' => 'Đọc miễn phí',
+			'books.newest' => 'Sách mới',
+			'books.series' => 'Bộ sách',
+			'books.topics' => 'Chủ đề',
+			'books.none' => 'Không có sách phù hợp.',
+			'books.language' => 'Ngôn ngữ của sách',
+			'books.allLanguages' => 'Tất cả ngôn ngữ',
+			'books.source' => 'Danh mục của ZTF Books',
+			'books.about' => 'Về cuốn sách',
+			'books.readMore' => 'Đọc thêm',
+			'books.editions' => 'Bằng ngôn ngữ khác',
+			'books.readFree' => 'Đọc miễn phí',
+			'books.freeNote' => 'Miễn phí trên trang ZTF Books.',
+			'books.openApp' => 'Xem ứng dụng ZTF Books',
+			'books.appNote' => 'Cuốn sách này được đọc trong ứng dụng ZTF Books.',
+			'books.bookPage' => 'Xem trang của cuốn sách',
+			'books.addReading' => 'Thêm vào sách tôi đọc',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} cuốn sách', ), 
 			_ => null,
 		};
 	}

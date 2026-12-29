@@ -63,6 +63,7 @@ import '../../reports/domain/report_sending.dart';
 import '../../reports/infrastructure/reports_api.dart';
 import '../../seek_first/application/seek_first.dart';
 import '../../souls/application/souls.dart';
+import '../../teachings/application/notebook.dart';
 import '../../teachings/application/now_playing.dart';
 import '../../teachings/application/teaching_batch.dart';
 import '../../update/presentation/update_prompts.dart';
@@ -258,6 +259,7 @@ class SignedInTasks extends HookConsumerWidget {
         final week = weekStoryOf(payload);
         final year = yearStoryOf(payload);
         final financeMonth = FinanceReminder.monthOf(payload);
+        final note = Notebook.noteIdOf(payload);
         if (payload == ReportReminder.payload ||
             payload == ComebackNudges.payload) {
           openToday();
@@ -271,6 +273,8 @@ class SignedInTasks extends HookConsumerWidget {
           context.router.push(const FastsRoute());
         } else if (payload == premiumEndPayload && context.mounted) {
           context.router.push(const PremiumRoute());
+        } else if (note != null && context.mounted) {
+          context.router.push(NotePageRoute(id: note));
         } else if (week != null && context.mounted) {
           context.router.push(WeekStoryRoute(monday: week.toApiDate()));
         } else if (year != null && context.mounted) {
@@ -546,6 +550,7 @@ class SignedInTasks extends HookConsumerWidget {
         unawaited(ref.read(reportSendingProvider.notifier).reschedule());
         unawaited(ref.read(biblePlanProvider.notifier).reschedule());
         unawaited(ref.read(memoryVersesProvider.notifier).reschedule());
+        unawaited(ref.read(notebookProvider.notifier).reschedule(force: true));
         // the days of fasting kept go to the report
         unawaited(
           ref

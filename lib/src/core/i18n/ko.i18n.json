@@ -1284,7 +1284,9 @@
       "statsText": "주마다 어떻게 자라는지 확인하세요.",
       "offlineText": "어디서나 메시지를 들어요.",
       "supportText": "앱이 모든 교제를 위해 살아 있고 자라 가요."
-    }
+    },
+    "sermonsTitle": "너의 노트와 설교",
+    "sermonsText": "노트와 설교를 원하는 만큼, PDF와 함께."
   },
   "homeWidget": {
     "title": "오늘",
@@ -3012,6 +3014,97 @@
     "prayerBody": "오늘 기도할 사람을 위해 잠시 기도해 보세요.",
     "prayerChannel": "영혼을 위한 기도"
   },
+  "notebook": {
+    "title": "나의 노트",
+    "moreSubtitle": "예배, 가르침, 마음에 남은 것",
+    "add": "새 노트",
+    "search": "내 노트 검색…",
+    "empty": "예배나 가르침에서 마음에 남은 것과 실천하고 싶은 것을 여기에 적어 봐.",
+    "none": "일치하는 노트가 없어.",
+    "speakerHint": "누가 말씀을 전했어? (선택)",
+    "practice": "실천할 것",
+    "practiceHint": "내가 하기로 결심한 것",
+    "practiceShort": "실천하기",
+    "momentHint": "여기서 마음에 남은 것…",
+    "listenFrom": "{time}부터 듣기",
+    "take": "노트 쓰기",
+    "deleteTitle": "이 노트를 삭제할까?",
+    "tooLong": "이 노트는 너무 길어. 이어지는 내용은 다른 노트에 써 줘.",
+    "limitTitle": "Premium으로 더 많은 노트를",
+    "limitText": "Premium 없이는 노트 5개를 보관할 수 있고, 이미 있는 노트는 그대로 남아. Premium이면 원하는 만큼, 인쇄용 PDF로도 가능해.",
+    "heading": "제목",
+    "key": "기억할 것",
+    "keyHint": "내가 기억하고 싶은 것",
+    "list": "목록",
+    "hideKeyboard": "키보드 닫기",
+    "momentAt": "{time}에 적기",
+    "undo": "마지막 변경 취소",
+    "redo": "다시 실행",
+    "arrange": "순서 바꾸기",
+    "pin": "고정",
+    "unpin": "고정 해제",
+    "pinned": "고정됨",
+    "reread": "다시 읽기",
+    "verses": "구절",
+    "practiceDone": "완료",
+    "practiceEmpty": "노트에서 '실천하기'를 눌러 봐. 결심한 것이 여기에 모이고, 원하면 알림도 받을 수 있어.",
+    "versesEmpty": "노트에 넣은 구절이 성경 순서대로 여기에 모여.",
+    "tipVerse": "노트에 'John 3:16'이라고 쓰면 그 구절을 본문과 함께 제안해 줘.",
+    "tipMoment": "가르침을 들으면서 듣고 있는 시간을 남겨 둬. 한 번 누르면 다시 재생돼.",
+    "tipPractice": "결심한 것을 쓰고, 알림을 고르고, 다 하면 체크해.",
+    "saved": "저장됨",
+    "resume": "내 노트 이어 쓰기"
+  },
+  "sermons": {
+    "title": "내 설교",
+    "moreSubtitle": "메시지를 준비하고, 전하고, 간직해",
+    "add": "새 설교",
+    "search": "설교 검색…",
+    "empty": "다음 메시지를 여기에서 준비해 봐. 개요, 구절, 메모를 담고 휴대폰을 보며 전하면 돼.",
+    "none": "일치하는 설교가 없어.",
+    "untitled": "제목 없음",
+    "starts": {
+      "title": "시작하기",
+      "message": "세 가지 요점의 메시지",
+      "study": "성경 공부",
+      "blank": "빈 페이지"
+    },
+    "outline": {
+      "intro": "서론",
+      "first": "첫째 요점",
+      "second": "둘째 요점",
+      "third": "셋째 요점",
+      "conclusion": "결론과 초청",
+      "says": "본문이 말하는 것",
+      "means": "그 의미",
+      "changes": "우리에게 달라지는 것"
+    },
+    "titleHint": "메시지 제목",
+    "placeHint": "어디서? (선택)",
+    "pointHint": "이 부분의 제목",
+    "textHint": "여기에 써 봐…",
+    "point": "요점",
+    "passage": "구절",
+    "length": "예정 시간",
+    "estimate": "설교 시간 약 {time}",
+    "move": "이동",
+    "preach": "설교하기",
+    "left": "{time} 남음",
+    "over": "{time} 초과",
+    "nextPoint": "다음 요점",
+    "previousPoint": "이전 요점",
+    "finishTitle": "다 마쳤어?",
+    "note": "설교했다고 기록하기",
+    "leave": "기록하지 않고 나가기",
+    "noted": "기록했어",
+    "deleteTitle": "이 설교를 삭제할까?",
+    "tooLong": "설교가 너무 길어. 나머지는 다른 설교에서 시작해 줘.",
+    "limitTitle": "Premium으로 더 많은 설교를",
+    "limitText": "Premium이 없으면 한 번에 설교 하나를 준비할 수 있고, 지금 있는 설교는 계속 네 거야. Premium이면 원하는 만큼 준비하고 인쇄용 PDF로도 만들 수 있어.",
+    "preached(plural, param=n)": {
+      "other": "{n}번 설교함"
+    }
+  },
   "finances": {
     "reminderTitle": "재정 점검",
     "reminderBody": "한 달이 끝나가요. 2분만 내어 하나님 앞에서 이번 달을 돌아보세요.",
@@ -3917,7 +4010,8 @@
     "edit": "수정",
     "editTitle": "책 수정",
     "save": "저장",
-    "saved": "책 정보를 수정했어요."
+    "saved": "책 정보를 수정했어요.",
+    "already": "이 책은 이미 내 독서에 있습니다."
   },
   "games": {
     "soonTitle": "게임이 곧 나와요",
@@ -4309,6 +4403,32 @@
         "title": "공지",
         "text": "리더들의 소식이 사진과 PDF와 함께 여기에 도착해요."
       }
+    }
+  },
+  "books": {
+    "title": "책",
+    "moreSubtitle": "ZTF Books 도서 목록",
+    "search": "제목, 저자 또는 주제",
+    "free": "무료",
+    "freeRow": "무료로 읽기 좋은 책",
+    "newest": "새 책",
+    "series": "시리즈",
+    "topics": "주제",
+    "none": "맞는 책이 없습니다.",
+    "language": "책의 언어",
+    "allLanguages": "모든 언어",
+    "source": "ZTF Books 도서 목록",
+    "about": "책 소개",
+    "readMore": "더 읽기",
+    "editions": "다른 언어로",
+    "readFree": "무료로 읽기",
+    "freeNote": "ZTF Books 사이트에서 무료로 제공됩니다.",
+    "openApp": "ZTF Books 앱 보기",
+    "appNote": "이 책은 ZTF Books 앱에서 읽을 수 있습니다.",
+    "bookPage": "책 페이지 보기",
+    "addReading": "내 독서에 추가",
+    "count(plural, param=n)": {
+      "other": "책 {n}권"
     }
   }
 }

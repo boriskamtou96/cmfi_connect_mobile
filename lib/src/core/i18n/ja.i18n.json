@@ -1284,7 +1284,9 @@
       "statsText": "週ごとの成長を見よう。",
       "offlineText": "メッセージをどこでも聴けます。",
       "supportText": "交わり全体のために、アプリが生き、育ちます。"
-    }
+    },
+    "sermonsTitle": "あなたのノートと説教",
+    "sermonsText": "ノートも説教も好きなだけ、PDF付きで。"
   },
   "homeWidget": {
     "title": "今日",
@@ -3012,6 +3014,97 @@
     "prayerBody": "今日の人のために、少し祈る時間を持とう。",
     "prayerChannel": "魂のための祈り"
   },
+  "notebook": {
+    "title": "私のノート",
+    "moreSubtitle": "礼拝、教え、心に残ったこと",
+    "add": "新しいノート",
+    "search": "ノートを検索…",
+    "empty": "礼拝や教えで心に残ったこと、実践したいことをここに書きましょう。",
+    "none": "一致するノートがありません。",
+    "speakerHint": "話した人（任意）",
+    "practice": "実践すること",
+    "practiceHint": "私が決めたこと",
+    "practiceShort": "実践",
+    "momentHint": "ここで心に残ったこと…",
+    "listenFrom": "{time}から聴く",
+    "take": "メモを取る",
+    "deleteTitle": "このノートを削除しますか？",
+    "tooLong": "このノートは長すぎます。続きは別のノートに書いてください。",
+    "limitTitle": "Premiumでもっとノートを",
+    "limitText": "Premiumなしでは5件のノートを保存でき、今あるノートはそのまま残ります。Premiumなら好きなだけ、印刷用のPDFにもできます。",
+    "heading": "見出し",
+    "key": "心に留める",
+    "keyHint": "心に留めたいこと",
+    "list": "リスト",
+    "hideKeyboard": "キーボードを閉じる",
+    "momentAt": "{time}でメモ",
+    "undo": "直前の変更を取り消す",
+    "redo": "やり直す",
+    "arrange": "並べ替え",
+    "pin": "ピン留め",
+    "unpin": "ピン留めを外す",
+    "pinned": "ピン留め済み",
+    "reread": "読み返す",
+    "verses": "聖句",
+    "practiceDone": "完了",
+    "practiceEmpty": "ノートで「実践」をタップすると、決めたことがここに集まります。リマインダーも付けられます。",
+    "versesEmpty": "ノートに加えた聖句が、聖書の順にここに集まります。",
+    "tipVerse": "ノートに「John 3:16」と書くと、その聖句が本文付きで提案されます。",
+    "tipMoment": "教えを聴きながら、その時の時間を残せます。タップするともう一度再生されます。",
+    "tipPractice": "決めたことを書き、リマインダーを選び、できたらチェックを付けましょう。",
+    "saved": "保存済み",
+    "resume": "ノートの続きを書く"
+  },
+  "sermons": {
+    "title": "わたしの説教",
+    "moreSubtitle": "メッセージを準備し、語り、残そう",
+    "add": "新しい説教",
+    "search": "説教を検索…",
+    "empty": "次のメッセージをここで準備しよう。構成、聖句、メモをまとめて、スマホを見ながら語れます。",
+    "none": "一致する説教はありません。",
+    "untitled": "無題",
+    "starts": {
+      "title": "始め方",
+      "message": "三つのポイントのメッセージ",
+      "study": "聖書の学び",
+      "blank": "白紙のページ"
+    },
+    "outline": {
+      "intro": "導入",
+      "first": "第一のポイント",
+      "second": "第二のポイント",
+      "third": "第三のポイント",
+      "conclusion": "結論と招き",
+      "says": "本文が語っていること",
+      "means": "その意味",
+      "changes": "わたしたちがどう変わるか"
+    },
+    "titleHint": "メッセージの題",
+    "placeHint": "場所(任意)",
+    "pointHint": "この部分の題",
+    "textHint": "ここに書く…",
+    "point": "ポイント",
+    "passage": "聖句",
+    "length": "予定時間",
+    "estimate": "説教時間は約{time}",
+    "move": "移動",
+    "preach": "説教する",
+    "left": "残り {time}",
+    "over": "{time} 超過",
+    "nextPoint": "次のポイント",
+    "previousPoint": "前のポイント",
+    "finishTitle": "終わりましたか？",
+    "note": "説教したことを記録",
+    "leave": "記録せずに終了",
+    "noted": "記録しました",
+    "deleteTitle": "この説教を削除しますか？",
+    "tooLong": "この説教は長すぎます。続きは別の説教で始めてください。",
+    "limitTitle": "Premiumでもっと説教を",
+    "limitText": "Premiumがない場合、準備できる説教は一度に一つです。今ある説教はずっとあなたのものです。Premiumなら、いくつでも準備でき、印刷用のPDFにもできます。",
+    "preached(plural, param=n)": {
+      "other": "{n}回説教しました"
+    }
+  },
   "finances": {
     "reminderTitle": "家計のふり返り",
     "reminderBody": "月末です。2分だけ取って、神の前で今月をふり返ろう。",
@@ -3918,7 +4011,8 @@
     "edit": "編集",
     "editTitle": "本を編集",
     "save": "保存",
-    "saved": "本を更新しました。"
+    "saved": "本を更新しました。",
+    "already": "この本はすでに読書リストにあります。"
   },
   "games": {
     "soonTitle": "ゲームは近日公開",
@@ -4310,6 +4404,32 @@
         "title": "お知らせ",
         "text": "リーダーたちのお知らせが、画像やPDFとともにここに届きます。"
       }
+    }
+  },
+  "books": {
+    "title": "本",
+    "moreSubtitle": "ZTF Books のカタログ",
+    "search": "タイトル、著者、テーマ",
+    "free": "無料",
+    "freeRow": "無料で読める本",
+    "newest": "新着",
+    "series": "シリーズ",
+    "topics": "テーマ",
+    "none": "該当する本はありません。",
+    "language": "本の言語",
+    "allLanguages": "すべての言語",
+    "source": "ZTF Books のカタログ",
+    "about": "この本について",
+    "readMore": "続きを読む",
+    "editions": "ほかの言語で読む",
+    "readFree": "無料で読む",
+    "freeNote": "ZTF Books のサイトで無料で提供されています。",
+    "openApp": "ZTF Books アプリを見る",
+    "appNote": "この本は ZTF Books アプリで読めます。",
+    "bookPage": "本のページを見る",
+    "addReading": "自分の読書に追加",
+    "count(plural, param=n)": {
+      "other": "{n}冊"
     }
   }
 }

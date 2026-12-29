@@ -1284,7 +1284,9 @@
       "statsText": "Xem chúng phát triển từng tuần.",
       "offlineText": "Nghe các bài giảng ở bất cứ đâu.",
       "supportText": "Ứng dụng được duy trì và phát triển cho cả cộng đồng."
-    }
+    },
+    "sermonsTitle": "Ghi chép và bài giảng của bạn",
+    "sermonsText": "Ghi chép và bài giảng bao nhiêu tùy thích, kèm PDF."
   },
   "homeWidget": {
     "title": "Hôm nay",
@@ -3012,6 +3014,97 @@
     "prayerBody": "Hãy dành một chút thời gian cầu nguyện cho người của ngày hôm nay.",
     "prayerChannel": "Cầu nguyện cho các linh hồn"
   },
+  "notebook": {
+    "title": "Sổ ghi chép của tôi",
+    "moreSubtitle": "Buổi nhóm, bài giảng, điều bạn ghi nhớ",
+    "add": "Ghi chép mới",
+    "search": "Tìm trong ghi chép của tôi…",
+    "empty": "Hãy ghi lại đây điều bạn nhận được từ một buổi nhóm hay một bài giảng, và điều bạn muốn thực hành.",
+    "none": "Không có ghi chép nào phù hợp.",
+    "speakerHint": "Ai đã giảng? (không bắt buộc)",
+    "practice": "Cần thực hành",
+    "practiceHint": "Điều tôi quyết định làm",
+    "practiceShort": "Thực hành",
+    "momentHint": "Điều bạn nhận được ở đây…",
+    "listenFrom": "Nghe từ {time}",
+    "take": "Ghi chép",
+    "deleteTitle": "Xóa ghi chép này?",
+    "tooLong": "Ghi chép này quá dài: hãy viết tiếp trong một ghi chép khác.",
+    "limitTitle": "Thêm ghi chép với Premium",
+    "limitText": "Không có Premium, bạn giữ được 5 ghi chép, và những gì bạn đã có vẫn là của bạn. Với Premium: bao nhiêu tùy thích, và có PDF để in.",
+    "heading": "Tiêu đề",
+    "key": "Cần ghi nhớ",
+    "keyHint": "Điều tôi muốn ghi nhớ",
+    "list": "Danh sách",
+    "hideKeyboard": "Đóng bàn phím",
+    "momentAt": "Ghi lúc {time}",
+    "undo": "Hoàn tác thay đổi gần nhất",
+    "redo": "Làm lại",
+    "arrange": "Sắp xếp lại",
+    "pin": "Ghim",
+    "unpin": "Bỏ ghim",
+    "pinned": "Đã ghim",
+    "reread": "Đọc lại",
+    "verses": "Câu Kinh Thánh",
+    "practiceDone": "Đã làm",
+    "practiceEmpty": "Trong một ghi chép, chạm vào nút thực hành: điều bạn quyết định làm sẽ tập hợp ở đây, kèm lời nhắc nếu muốn.",
+    "versesEmpty": "Các câu bạn thêm vào ghi chép sẽ tập hợp ở đây, theo thứ tự Kinh Thánh.",
+    "tipVerse": "Viết “John 3:16” trong ghi chép: câu Kinh Thánh được gợi ý kèm nội dung.",
+    "tipMoment": "Khi nghe bài giảng, hãy giữ lại phút bạn đang nghe: chạm một lần để phát lại.",
+    "tipPractice": "Viết điều bạn quyết định làm, chọn lời nhắc và đánh dấu khi đã làm xong.",
+    "saved": "Đã lưu",
+    "resume": "Viết tiếp ghi chép của tôi"
+  },
+  "sermons": {
+    "title": "Bài giảng của tôi",
+    "moreSubtitle": "Chuẩn bị, giảng và lưu giữ các sứ điệp của bạn",
+    "add": "Bài giảng mới",
+    "search": "Tìm bài giảng…",
+    "empty": "Chuẩn bị sứ điệp tiếp theo tại đây: dàn ý, câu Kinh Thánh, ghi chú. Rồi giảng ngay từ điện thoại.",
+    "none": "Không có bài giảng phù hợp.",
+    "untitled": "Không có tiêu đề",
+    "starts": {
+      "title": "Bắt đầu với",
+      "message": "Sứ điệp ba điểm",
+      "study": "Học Kinh Thánh",
+      "blank": "Trang trắng"
+    },
+    "outline": {
+      "intro": "Mở đầu",
+      "first": "Điểm thứ nhất",
+      "second": "Điểm thứ hai",
+      "third": "Điểm thứ ba",
+      "conclusion": "Kết luận và kêu gọi",
+      "says": "Bản văn nói gì",
+      "means": "Điều đó có nghĩa gì",
+      "changes": "Điều đó thay đổi gì cho chúng ta"
+    },
+    "titleHint": "Tiêu đề sứ điệp",
+    "placeHint": "Ở đâu? (không bắt buộc)",
+    "pointHint": "Tiêu đề phần này",
+    "textHint": "Viết ở đây…",
+    "point": "Điểm",
+    "passage": "Câu Kinh Thánh",
+    "length": "Thời lượng dự kiến",
+    "estimate": "Khoảng {time} để giảng",
+    "move": "Di chuyển",
+    "preach": "Giảng",
+    "left": "Còn {time}",
+    "over": "Quá {time}",
+    "nextPoint": "Điểm tiếp theo",
+    "previousPoint": "Điểm trước",
+    "finishTitle": "Bạn đã giảng xong chưa?",
+    "note": "Ghi lại rằng tôi đã giảng",
+    "leave": "Thoát mà không ghi",
+    "noted": "Đã ghi lại",
+    "deleteTitle": "Xóa bài giảng này?",
+    "tooLong": "Bài giảng này quá dài: hãy bắt đầu phần tiếp theo trong bài khác.",
+    "limitTitle": "Nhiều bài giảng hơn với Premium",
+    "limitText": "Không có Premium, bạn chuẩn bị mỗi lần một bài giảng, và bài bạn đang có vẫn là của bạn. Với Premium: bao nhiêu tùy ý, kèm PDF để in.",
+    "preached(plural, param=n)": {
+      "other": "Đã giảng {n} lần"
+    }
+  },
   "finances": {
     "reminderTitle": "Tổng kết tài chính của bạn",
     "reminderBody": "Tháng sắp kết thúc: hãy dành hai phút để xem lại trước mặt Đức Chúa Trời.",
@@ -3914,7 +4007,8 @@
     "edit": "Sửa",
     "editTitle": "Sửa thông tin sách",
     "save": "Lưu",
-    "saved": "Đã cập nhật sách."
+    "saved": "Đã cập nhật sách.",
+    "already": "Cuốn sách này đã có trong sách bạn đọc."
   },
   "games": {
     "soonTitle": "Trò chơi sắp ra mắt",
@@ -4306,6 +4400,32 @@
         "title": "Thông báo",
         "text": "Tin tức từ các lãnh đạo của bạn đến ở đây, kèm hình ảnh và tệp PDF."
       }
+    }
+  },
+  "books": {
+    "title": "Sách",
+    "moreSubtitle": "Danh mục của ZTF Books",
+    "search": "Tên sách, tác giả hoặc chủ đề",
+    "free": "Miễn phí",
+    "freeRow": "Đọc miễn phí",
+    "newest": "Sách mới",
+    "series": "Bộ sách",
+    "topics": "Chủ đề",
+    "none": "Không có sách phù hợp.",
+    "language": "Ngôn ngữ của sách",
+    "allLanguages": "Tất cả ngôn ngữ",
+    "source": "Danh mục của ZTF Books",
+    "about": "Về cuốn sách",
+    "readMore": "Đọc thêm",
+    "editions": "Bằng ngôn ngữ khác",
+    "readFree": "Đọc miễn phí",
+    "freeNote": "Miễn phí trên trang ZTF Books.",
+    "openApp": "Xem ứng dụng ZTF Books",
+    "appNote": "Cuốn sách này được đọc trong ứng dụng ZTF Books.",
+    "bookPage": "Xem trang của cuốn sách",
+    "addReading": "Thêm vào sách tôi đọc",
+    "count(plural, param=n)": {
+      "other": "{n} cuốn sách"
     }
   }
 }

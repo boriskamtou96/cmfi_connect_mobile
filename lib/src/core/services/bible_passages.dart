@@ -57,6 +57,15 @@ class ChosenPassage {
   };
 }
 
+/// A reference written as people write it (« Jean 3.16 »), where it is in the
+/// text, and the passage it names.
+typedef WrittenReference = ({
+  int start,
+  int end,
+  String osis,
+  String reference,
+});
+
 /// What the meditation asks of the Bible: `verses` doesn't know `bible`, the
 /// app plugs it in (`lib/bible_passages.dart`).
 abstract interface class BiblePassages {
@@ -65,8 +74,13 @@ abstract interface class BiblePassages {
   Future<ChosenPassage?> load(String osis);
 
   /// The member picks a book, a chapter and verses; null when they give up.
-  /// Throws [PassageUnavailable] when the chapter can't be read.
-  Future<ChosenPassage?> pick(BuildContext context);
+  /// Throws [PassageUnavailable] when the chapter can't be read. [action] is
+  /// what the last button says (« Méditer » by default).
+  Future<ChosenPassage?> pick(BuildContext context, {String? action});
+
+  /// The reference with a verse that [text] ends with, null without one: a
+  /// note offers the verse as soon as it is typed.
+  Future<WrittenReference?> written(String text);
 
   /// Learn the passage by heart; false when it was there already.
   Future<bool> memorize({
@@ -83,7 +97,11 @@ class NoBiblePassages implements BiblePassages {
   Future<ChosenPassage?> load(String osis) async => null;
 
   @override
-  Future<ChosenPassage?> pick(BuildContext context) async => null;
+  Future<ChosenPassage?> pick(BuildContext context, {String? action}) async =>
+      null;
+
+  @override
+  Future<WrittenReference?> written(String text) async => null;
 
   @override
   Future<bool> memorize({

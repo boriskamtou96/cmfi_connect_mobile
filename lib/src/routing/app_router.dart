@@ -27,6 +27,10 @@ import '../features/bible/presentation/memory_review_screen.dart';
 import '../features/bible/presentation/memory_screen.dart';
 import '../features/bible/presentation/note_editor_screen.dart';
 import '../features/bible/presentation/verse_images_screen.dart';
+import '../features/books/domain/books_query.dart';
+import '../features/books/presentation/book_list_screen.dart';
+import '../features/books/presentation/book_screen.dart';
+import '../features/books/presentation/books_screen.dart';
 import '../features/disciples/presentation/disciple_reports_screen.dart';
 import '../features/disciples/presentation/disciples_screen.dart';
 import '../features/disciples/presentation/received_reports_screen.dart';
@@ -100,12 +104,17 @@ import '../features/reports/presentation/report_sending_screen.dart';
 import '../features/reports/presentation/reports_screen.dart';
 import '../features/search/presentation/search_screen.dart';
 import '../features/seek_first/presentation/seek_first_screen.dart';
+import '../features/sermons/presentation/preach_screen.dart';
+import '../features/sermons/presentation/sermon_editor_screen.dart';
+import '../features/sermons/presentation/sermons_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/shell/presentation/app_shell_screen.dart';
 import '../features/shell/presentation/menu_screen.dart';
 import '../features/souls/presentation/soul_form_screen.dart';
 import '../features/souls/presentation/soul_screen.dart';
 import '../features/souls/presentation/souls_screen.dart';
+import '../features/teachings/presentation/notebook/note_page_screen.dart';
+import '../features/teachings/presentation/notebook/notebook_screen.dart';
 import '../features/teachings/presentation/teaching_player_screen.dart';
 import '../features/teachings/presentation/teachings_screen.dart';
 import '../features/verses/presentation/meditation_screen.dart';
@@ -322,6 +331,13 @@ class AppRouter extends RootStackRouter {
       page: DocumentsRoute.page,
       guards: [authGuard],
     ),
+    AutoRoute(path: '/books', page: BooksRoute.page, guards: [authGuard]),
+    AutoRoute(
+      path: '/books/list',
+      page: BookListRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(path: '/books/:id', page: BookRoute.page, guards: [authGuard]),
     AutoRoute(
       path: '/teachings',
       page: TeachingsRoute.page,
@@ -333,6 +349,23 @@ class AppRouter extends RootStackRouter {
       guards: [authGuard],
     ),
     AutoRoute(path: '/souls', page: SoulsRoute.page, guards: [authGuard]),
+    AutoRoute(path: '/notebook', page: NotebookRoute.page, guards: [authGuard]),
+    AutoRoute(
+      path: '/notebook/page',
+      page: NotePageRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(path: '/sermons', page: SermonsRoute.page, guards: [authGuard]),
+    AutoRoute(
+      path: '/sermons/edit',
+      page: SermonEditorRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/sermons/preach',
+      page: PreachRoute.page,
+      guards: [authGuard],
+    ),
     AutoRoute(path: '/fasts', page: FastsRoute.page, guards: [authGuard]),
     AutoRoute(path: '/finances', page: FinancesRoute.page, guards: [authGuard]),
     AutoRoute(

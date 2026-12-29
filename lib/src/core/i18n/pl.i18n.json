@@ -1392,7 +1392,9 @@
       "statsText": "Jak rosną, tydzień po tygodniu.",
       "offlineText": "Słuchaj przesłań gdziekolwiek.",
       "supportText": "Aplikacja żyje i rośnie dla całej wspólnoty."
-    }
+    },
+    "sermonsTitle": "Twoje notatki i kazania",
+    "sermonsText": "Tyle notatek i kazań, ile chcesz, wraz z PDF."
   },
   "homeWidget": {
     "title": "Dziś",
@@ -3384,6 +3386,100 @@
     "prayerBody": "Poświęć chwilę, aby pomodlić się za dzisiejszą osobę.",
     "prayerChannel": "Modlitwa za dusze"
   },
+  "notebook": {
+    "title": "Mój notatnik",
+    "moreSubtitle": "Nabożeństwa, nauczania, to, co zachowujesz",
+    "add": "Nowa notatka",
+    "search": "Szukaj w moich notatkach…",
+    "empty": "Zapisz tu, co zachowujesz z nabożeństwa lub nauczania i co chcesz wprowadzić w życie.",
+    "none": "Żadna notatka nie pasuje.",
+    "speakerHint": "Kto mówił? (opcjonalnie)",
+    "practice": "Do wprowadzenia w życie",
+    "practiceHint": "Co postanawiam zrobić",
+    "practiceShort": "Do zrobienia",
+    "momentHint": "Co stąd zachowujesz…",
+    "listenFrom": "Słuchaj od {time}",
+    "take": "Rób notatki",
+    "deleteTitle": "Usunąć tę notatkę?",
+    "tooLong": "Ta notatka jest za długa: dalszy ciąg zacznij w nowej.",
+    "limitTitle": "Więcej notatek z Premium",
+    "limitText": "Bez Premium zachowujesz 5 notatek, a te, które masz, pozostają twoje. Z Premium: ile chcesz, także w PDF do druku.",
+    "heading": "Nagłówek",
+    "key": "Do zapamiętania",
+    "keyHint": "Co chcę zapamiętać",
+    "list": "Lista",
+    "hideKeyboard": "Zamknij klawiaturę",
+    "momentAt": "Zanotuj przy {time}",
+    "undo": "Cofnij ostatnią zmianę",
+    "redo": "Ponów",
+    "arrange": "Zmień kolejność",
+    "pin": "Przypnij",
+    "unpin": "Odepnij",
+    "pinned": "Przypięte",
+    "reread": "Przeczytaj ponownie",
+    "verses": "Wersety",
+    "practiceDone": "Zrobione",
+    "practiceEmpty": "W notatce dotknij przycisku praktyki: to, co postanawiasz zrobić, zbiera się tutaj, a jeśli chcesz, z przypomnieniem.",
+    "versesEmpty": "Wersety dodane do notatek zbierają się tutaj, w kolejności Biblii.",
+    "tipVerse": "Napisz w notatce „John 3:16”: werset zostanie zaproponowany wraz z tekstem.",
+    "tipMoment": "Podczas nauczania zachowaj minutę, której słuchasz: jedno dotknięcie odtworzy ją ponownie.",
+    "tipPractice": "Zapisz, co postanawiasz zrobić, wybierz przypomnienie i odhacz, gdy to zrobisz.",
+    "saved": "Zapisano",
+    "resume": "Kontynuuj moją notatkę"
+  },
+  "sermons": {
+    "title": "Moje kazania",
+    "moreSubtitle": "Przygotowuj, głoś i zachowuj swoje przesłania",
+    "add": "Nowe kazanie",
+    "search": "Szukaj kazania…",
+    "empty": "Przygotuj tu swoje następne przesłanie: plan, wersety, notatki. Potem głoś je prosto z telefonu.",
+    "none": "Żadne kazanie nie pasuje.",
+    "untitled": "Bez tytułu",
+    "starts": {
+      "title": "Zacznij od",
+      "message": "Przesłanie w trzech punktach",
+      "study": "Studium biblijne",
+      "blank": "Pusta strona"
+    },
+    "outline": {
+      "intro": "Wstęp",
+      "first": "Pierwszy punkt",
+      "second": "Drugi punkt",
+      "third": "Trzeci punkt",
+      "conclusion": "Zakończenie i wezwanie",
+      "says": "Co mówi tekst",
+      "means": "Co to znaczy",
+      "changes": "Co to zmienia dla nas"
+    },
+    "titleHint": "Tytuł przesłania",
+    "placeHint": "Gdzie? (opcjonalnie)",
+    "pointHint": "Tytuł tej części",
+    "textHint": "Pisz tutaj…",
+    "point": "Punkt",
+    "passage": "Werset",
+    "length": "Planowany czas",
+    "estimate": "Około {time} głoszenia",
+    "move": "Przenieś",
+    "preach": "Głoś",
+    "left": "Zostało {time}",
+    "over": "{time} ponad czas",
+    "nextPoint": "Następny punkt",
+    "previousPoint": "Poprzedni punkt",
+    "finishTitle": "To już koniec?",
+    "note": "Zapisz, że zostało wygłoszone",
+    "leave": "Wyjdź bez zapisywania",
+    "noted": "Zapisano",
+    "deleteTitle": "Usunąć to kazanie?",
+    "tooLong": "To kazanie jest za długie: zacznij dalszy ciąg w innym.",
+    "limitTitle": "Więcej kazań z Premium",
+    "limitText": "Bez Premium przygotowujesz jedno kazanie naraz, a to, które masz, pozostaje twoje. Z Premium: ile chcesz, także w PDF do druku.",
+    "preached(plural, param=n)": {
+      "one": "Wygłoszone {n} raz",
+      "few": "Wygłoszone {n} razy",
+      "many": "Wygłoszone {n} razy",
+      "other": "Wygłoszone {n} razy"
+    }
+  },
   "finances": {
     "reminderTitle": "Twój przegląd finansów",
     "reminderBody": "Miesiąc dobiega końca: poświęć dwie minuty, by przejrzeć go przed Bogiem.",
@@ -4385,7 +4481,8 @@
     "edit": "Edytuj",
     "editTitle": "Edytuj książkę",
     "save": "Zapisz",
-    "saved": "Książka zaktualizowana."
+    "saved": "Książka zaktualizowana.",
+    "already": "Ta książka jest już w twoich lekturach."
   },
   "games": {
     "soonTitle": "Gry już wkrótce",
@@ -4813,6 +4910,35 @@
         "title": "Ogłoszenia",
         "text": "Wieści od twoich przywódców trafiają tutaj, wraz z ich obrazami i plikami PDF."
       }
+    }
+  },
+  "books": {
+    "title": "Książki",
+    "moreSubtitle": "Katalog ZTF Books",
+    "search": "Tytuł, autor lub temat",
+    "free": "Za darmo",
+    "freeRow": "Do czytania za darmo",
+    "newest": "Nowości",
+    "series": "Serie",
+    "topics": "Tematy",
+    "none": "Brak pasujących książek.",
+    "language": "Język książek",
+    "allLanguages": "Wszystkie języki",
+    "source": "Katalog ZTF Books",
+    "about": "O książce",
+    "readMore": "Czytaj dalej",
+    "editions": "W innych językach",
+    "readFree": "Czytaj za darmo",
+    "freeNote": "Za darmo na stronie ZTF Books.",
+    "openApp": "Zobacz aplikację ZTF Books",
+    "appNote": "Tę książkę czyta się w aplikacji ZTF Books.",
+    "bookPage": "Zobacz stronę książki",
+    "addReading": "Dodaj do moich lektur",
+    "count(plural, param=n)": {
+      "one": "{n} książka",
+      "few": "{n} książki",
+      "many": "{n} książek",
+      "other": "{n} książki"
     }
   }
 }

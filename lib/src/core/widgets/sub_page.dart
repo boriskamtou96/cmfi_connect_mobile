@@ -10,6 +10,7 @@ class SubPage extends StatelessWidget {
     required this.child,
     this.bottom,
     this.actions = const [],
+    this.underHomeBar = false,
     super.key,
   });
 
@@ -19,6 +20,10 @@ class SubPage extends StatelessWidget {
   /// Icon buttons at the end of the title row.
   final List<Widget> actions;
 
+  /// The content goes on under the home indicator, and leaves that room at its
+  /// own end (`MediaQuery.paddingOf(context).bottom`).
+  final bool underHomeBar;
+
   /// Pinned under the content (e.g. the main button of a form).
   final Widget? bottom;
 
@@ -26,7 +31,7 @@ class SubPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        bottom: bottom == null,
+        bottom: bottom == null && !underHomeBar,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

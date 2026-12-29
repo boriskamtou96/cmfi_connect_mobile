@@ -1320,7 +1320,9 @@
       "statsText": "A sua evolução, semana após semana.",
       "offlineText": "Ouve as mensagens em qualquer lugar.",
       "supportText": "A app vive e cresce para toda a comunidade."
-    }
+    },
+    "sermonsTitle": "As tuas notas e pregações",
+    "sermonsText": "Quantas notas e pregações quiseres, com os PDF."
   },
   "homeWidget": {
     "title": "Hoje",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Tira um momento para orar pela pessoa do dia.",
     "prayerChannel": "Oração pelas almas"
   },
+  "notebook": {
+    "title": "O meu caderno de notas",
+    "moreSubtitle": "Cultos, ensinos, o que guardas",
+    "add": "Nova nota",
+    "search": "Procurar nas minhas notas…",
+    "empty": "Anota aqui o que guardas de um culto ou de um ensino, e o que queres pôr em prática.",
+    "none": "Nenhuma nota corresponde.",
+    "speakerHint": "Quem falou? (opcional)",
+    "practice": "Para pôr em prática",
+    "practiceHint": "O que decido fazer",
+    "practiceShort": "A praticar",
+    "momentHint": "O que guardas daqui…",
+    "listenFrom": "Ouvir a partir de {time}",
+    "take": "Tomar notas",
+    "deleteTitle": "Eliminar esta nota?",
+    "tooLong": "Esta nota é demasiado longa: continua noutra.",
+    "limitTitle": "Mais notas com Premium",
+    "limitText": "Sem Premium, guardas 5 notas, e as que tens continuam a ser tuas. Com Premium: quantas quiseres, e em PDF para imprimir.",
+    "heading": "Título",
+    "key": "Para reter",
+    "keyHint": "O que quero reter",
+    "list": "Lista",
+    "hideKeyboard": "Fechar o teclado",
+    "momentAt": "Anotar em {time}",
+    "undo": "Anular a última alteração",
+    "redo": "Refazer",
+    "arrange": "Reordenar",
+    "pin": "Afixar",
+    "unpin": "Desafixar",
+    "pinned": "Afixadas",
+    "reread": "Para reler",
+    "verses": "Versículos",
+    "practiceDone": "Feitas",
+    "practiceEmpty": "Numa nota, toca no botão de prática: o que decides fazer reúne-se aqui, com um lembrete se quiseres.",
+    "versesEmpty": "Os versículos que juntas às tuas notas reúnem-se aqui, na ordem da Bíblia.",
+    "tipVerse": "Escreve «João 3:16» numa nota: o versículo é-te proposto, com o seu texto.",
+    "tipMoment": "Durante um ensino, guarda o minuto que ouves: um toque volta a reproduzi-lo.",
+    "tipPractice": "Escreve o que decides fazer, escolhe um lembrete e assinala quando estiver feito.",
+    "saved": "Guardado",
+    "resume": "Continuar a minha nota"
+  },
+  "sermons": {
+    "title": "As minhas pregações",
+    "moreSubtitle": "Prepara, prega e guarda as tuas mensagens",
+    "add": "Nova pregação",
+    "search": "Procurar uma pregação…",
+    "empty": "Prepara aqui a tua próxima mensagem: o teu plano, os versículos, as tuas notas. Depois, prega-a a partir do telemóvel.",
+    "none": "Nenhuma pregação corresponde.",
+    "untitled": "Sem título",
+    "starts": {
+      "title": "Começar com",
+      "message": "Uma mensagem em três pontos",
+      "study": "Um estudo bíblico",
+      "blank": "Uma página em branco"
+    },
+    "outline": {
+      "intro": "Introdução",
+      "first": "Primeiro ponto",
+      "second": "Segundo ponto",
+      "third": "Terceiro ponto",
+      "conclusion": "Conclusão e apelo",
+      "says": "O que diz o texto",
+      "means": "O que significa",
+      "changes": "O que muda para nós"
+    },
+    "titleHint": "Título da mensagem",
+    "placeHint": "Onde? (opcional)",
+    "pointHint": "Título desta parte",
+    "textHint": "Escreve aqui…",
+    "point": "Ponto",
+    "passage": "Versículo",
+    "length": "Duração prevista",
+    "estimate": "Cerca de {time} a pregar",
+    "move": "Mover",
+    "preach": "Pregar",
+    "left": "Faltam {time}",
+    "over": "{time} a mais",
+    "nextPoint": "Ponto seguinte",
+    "previousPoint": "Ponto anterior",
+    "finishTitle": "Já terminaste?",
+    "note": "Anotar que a preguei",
+    "leave": "Sair sem anotar",
+    "noted": "Anotado",
+    "deleteTitle": "Eliminar esta pregação?",
+    "tooLong": "Esta pregação é demasiado longa: começa a continuação noutra.",
+    "limitTitle": "Mais pregações com Premium",
+    "limitText": "Sem Premium, preparas uma pregação de cada vez, e a que tens continua a ser tua. Com Premium: quantas quiseres, e em PDF para imprimir.",
+    "preached(plural, param=n)": {
+      "one": "Pregada {n} vez",
+      "other": "Pregada {n} vezes"
+    }
+  },
   "finances": {
     "reminderTitle": "O teu balanço financeiro",
     "reminderBody": "O mês está a acabar: tira dois minutos para fazer o balanço diante de Deus.",
@@ -4072,7 +4166,8 @@
     "edit": "Editar",
     "editTitle": "Editar o livro",
     "save": "Guardar",
-    "saved": "Livro alterado."
+    "saved": "Livro alterado.",
+    "already": "Este livro já está nas tuas leituras."
   },
   "games": {
     "soonTitle": "Os jogos chegam em breve",
@@ -4476,6 +4571,33 @@
         "title": "Os anúncios",
         "text": "As notícias dos teus responsáveis chegam aqui, com as suas imagens e os seus PDF."
       }
+    }
+  },
+  "books": {
+    "title": "Livros",
+    "moreSubtitle": "O catálogo da ZTF Books",
+    "search": "Título, autor ou tema",
+    "free": "Grátis",
+    "freeRow": "Para ler gratuitamente",
+    "newest": "Novidades",
+    "series": "Séries",
+    "topics": "Temas",
+    "none": "Nenhum livro corresponde.",
+    "language": "Língua dos livros",
+    "allLanguages": "Todas as línguas",
+    "source": "Catálogo da ZTF Books",
+    "about": "Sobre o livro",
+    "readMore": "Ler mais",
+    "editions": "Noutras línguas",
+    "readFree": "Ler gratuitamente",
+    "freeNote": "Oferecido no site da ZTF Books.",
+    "openApp": "Ver a app ZTF Books",
+    "appNote": "Este livro lê-se na app ZTF Books.",
+    "bookPage": "Ver a página do livro",
+    "addReading": "Adicionar às minhas leituras",
+    "count(plural, param=n)": {
+      "one": "{n} livro",
+      "other": "{n} livros"
     }
   }
 }

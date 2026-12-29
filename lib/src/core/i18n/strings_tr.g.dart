@@ -85,6 +85,8 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$tr meditation = _Translations$meditation$tr._(_root);
 	@override late final _Translations$memorize$tr memorize = _Translations$memorize$tr._(_root);
 	@override late final _Translations$souls$tr souls = _Translations$souls$tr._(_root);
+	@override late final _Translations$notebook$tr notebook = _Translations$notebook$tr._(_root);
+	@override late final _Translations$sermons$tr sermons = _Translations$sermons$tr._(_root);
 	@override late final _Translations$finances$tr finances = _Translations$finances$tr._(_root);
 	@override late final _Translations$fasts$tr fasts = _Translations$fasts$tr._(_root);
 	@override late final _Translations$received$tr received = _Translations$received$tr._(_root);
@@ -100,6 +102,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$tr sheetImport = _Translations$sheetImport$tr._(_root);
 	@override late final _Translations$donation$tr donation = _Translations$donation$tr._(_root);
 	@override late final _Translations$tour$tr tour = _Translations$tour$tr._(_root);
+	@override late final _Translations$books$tr books = _Translations$books$tr._(_root);
 }
 
 // Path: app
@@ -896,6 +899,8 @@ class _Translations$premium$tr extends Translations$premium$fr {
 	@override String get exportTitle => 'Raporunu dışa ve içe aktar';
 	@override String get exportText => 'Haftalık ya da aylık, PDF veya Excel olarak.';
 	@override late final _Translations$premium$welcome$tr welcome = _Translations$premium$welcome$tr._(_root);
+	@override String get sermonsTitle => 'Notların ve vaazların';
+	@override String get sermonsText => 'İstediğin kadar not ve vaaz, PDF\'leriyle birlikte.';
 }
 
 // Path: homeWidget
@@ -2078,6 +2083,98 @@ class _Translations$souls$tr extends Translations$souls$fr {
 	@override String get prayerChannel => 'Canlar için dua';
 }
 
+// Path: notebook
+class _Translations$notebook$tr extends Translations$notebook$fr {
+	_Translations$notebook$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Not defterim';
+	@override String get moreSubtitle => 'İbadetler, öğretiler, aklında kalanlar';
+	@override String get add => 'Yeni not';
+	@override String get search => 'Notlarımda ara…';
+	@override String get empty => 'Bir ibadetten veya öğretiden aklında kalanları ve uygulamak istediklerini buraya yaz.';
+	@override String get none => 'Eşleşen not yok.';
+	@override String get speakerHint => 'Kim konuştu? (isteğe bağlı)';
+	@override String get practice => 'Uygulanacaklar';
+	@override String get practiceHint => 'Yapmaya karar verdiğim şey';
+	@override String get practiceShort => 'Uygula';
+	@override String get momentHint => 'Buradan aklında kalan…';
+	@override String listenFrom({required Object time}) => '${time} noktasından dinle';
+	@override String get take => 'Not al';
+	@override String get deleteTitle => 'Bu not silinsin mi?';
+	@override String get tooLong => 'Bu not çok uzun: devamını başka bir nota yaz.';
+	@override String get limitTitle => 'Premium ile daha fazla not';
+	@override String get limitText => 'Premium olmadan 5 not saklarsın ve sahip oldukların senin kalır. Premium ile: istediğin kadar, yazdırmak için PDF olarak da.';
+	@override String get heading => 'Başlık';
+	@override String get key => 'Hatırlanacak';
+	@override String get keyHint => 'Hatırlamak istediğim şey';
+	@override String get list => 'Liste';
+	@override String get hideKeyboard => 'Klavyeyi kapat';
+	@override String momentAt({required Object time}) => '${time} için not al';
+	@override String get undo => 'Son değişikliği geri al';
+	@override String get redo => 'Yinele';
+	@override String get arrange => 'Yeniden sırala';
+	@override String get pin => 'Sabitle';
+	@override String get unpin => 'Sabitlemeyi kaldır';
+	@override String get pinned => 'Sabitlenenler';
+	@override String get reread => 'Yeniden oku';
+	@override String get verses => 'Ayetler';
+	@override String get practiceDone => 'Yapılanlar';
+	@override String get practiceEmpty => 'Bir notta “Uygula”ya dokun: yapmaya karar verdiklerin burada toplanır, istersen hatırlatıcıyla.';
+	@override String get versesEmpty => 'Notlarına eklediğin ayetler burada Kutsal Kitap sırasıyla toplanır.';
+	@override String get tipVerse => 'Bir nota “John 3:16” yaz: ayet, metniyle birlikte önerilir.';
+	@override String get tipMoment => 'Bir öğreti sırasında duyduğun dakikayı sakla: bir dokunuşla yeniden çalar.';
+	@override String get tipPractice => 'Yapmaya karar verdiğini yaz, bir hatırlatıcı seç, yapınca işaretle.';
+	@override String get saved => 'Kaydedildi';
+	@override String get resume => 'Notuma devam et';
+}
+
+// Path: sermons
+class _Translations$sermons$tr extends Translations$sermons$fr {
+	_Translations$sermons$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Vaazlarım';
+	@override String get moreSubtitle => 'Mesajlarını hazırla, vaaz et ve sakla';
+	@override String get add => 'Yeni vaaz';
+	@override String get search => 'Vaaz ara…';
+	@override String get empty => 'Bir sonraki mesajını burada hazırla: planın, ayetler, notların. Sonra telefonundan vaaz et.';
+	@override String get none => 'Eşleşen vaaz yok.';
+	@override String get untitled => 'Başlıksız';
+	@override late final _Translations$sermons$starts$tr starts = _Translations$sermons$starts$tr._(_root);
+	@override late final _Translations$sermons$outline$tr outline = _Translations$sermons$outline$tr._(_root);
+	@override String get titleHint => 'Mesajın başlığı';
+	@override String get placeHint => 'Nerede? (isteğe bağlı)';
+	@override String get pointHint => 'Bu bölümün başlığı';
+	@override String get textHint => 'Buraya yaz…';
+	@override String get point => 'Nokta';
+	@override String get passage => 'Ayet';
+	@override String get length => 'Planlanan süre';
+	@override String estimate({required Object time}) => 'Yaklaşık ${time} vaaz';
+	@override String get move => 'Taşı';
+	@override String get preach => 'Vaaz et';
+	@override String left({required Object time}) => '${time} kaldı';
+	@override String over({required Object time}) => '${time} aşıldı';
+	@override String get nextPoint => 'Sonraki nokta';
+	@override String get previousPoint => 'Önceki nokta';
+	@override String get finishTitle => 'Bitirdin mi?';
+	@override String get note => 'Vaaz ettiğimi not et';
+	@override String get leave => 'Not etmeden çık';
+	@override String get noted => 'Not edildi';
+	@override String get deleteTitle => 'Bu vaaz silinsin mi?';
+	@override String get tooLong => 'Bu vaaz çok uzun: devamına başka bir vaazda başla.';
+	@override String get limitTitle => 'Premium ile daha çok vaaz';
+	@override String get limitText => 'Premium olmadan her seferinde bir vaaz hazırlarsın ve elindeki vaaz senin kalır. Premium ile: istediğin kadar, üstelik yazdırmak için PDF olarak.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} kez vaaz edildi',
+		other: '${n} kez vaaz edildi',
+	);
+}
+
 // Path: finances
 class _Translations$finances$tr extends Translations$finances$fr {
 	_Translations$finances$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -2515,6 +2612,7 @@ class _Translations$reading$tr extends Translations$reading$fr {
 	@override String get editTitle => 'Kitabı düzenle';
 	@override String get save => 'Kaydet';
 	@override String get saved => 'Kitap güncellendi.';
+	@override String get already => 'Bu kitap zaten okumalarında.';
 }
 
 // Path: games
@@ -2719,6 +2817,40 @@ class _Translations$tour$tr extends Translations$tour$fr {
 	@override String get replayed => 'Tamam: her alan bir sonraki ziyaretinde kendini yeniden tanıtacak.';
 	@override late final _Translations$tour$spaces$tr spaces = _Translations$tour$spaces$tr._(_root);
 	@override late final _Translations$tour$steps$tr steps = _Translations$tour$steps$tr._(_root);
+}
+
+// Path: books
+class _Translations$books$tr extends Translations$books$fr {
+	_Translations$books$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kitaplar';
+	@override String get moreSubtitle => 'ZTF Books kataloğu';
+	@override String get search => 'Başlık, yazar veya konu';
+	@override String get free => 'Ücretsiz';
+	@override String get freeRow => 'Ücretsiz okunacaklar';
+	@override String get newest => 'Yeniler';
+	@override String get series => 'Seriler';
+	@override String get topics => 'Konular';
+	@override String get none => 'Eşleşen kitap yok.';
+	@override String get language => 'Kitapların dili';
+	@override String get allLanguages => 'Tüm diller';
+	@override String get source => 'ZTF Books kataloğu';
+	@override String get about => 'Kitap hakkında';
+	@override String get readMore => 'Devamını oku';
+	@override String get editions => 'Diğer dillerde';
+	@override String get readFree => 'Ücretsiz oku';
+	@override String get freeNote => 'ZTF Books sitesinde ücretsiz sunulur.';
+	@override String get openApp => 'ZTF Books uygulamasını gör';
+	@override String get appNote => 'Bu kitap ZTF Books uygulamasında okunur.';
+	@override String get bookPage => 'Kitabın sayfasını gör';
+	@override String get addReading => 'Okumalarıma ekle';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n} kitap',
+		other: '${n} kitap',
+	);
 }
 
 // Path: welcome.seek
@@ -4497,6 +4629,36 @@ class _Translations$souls$csv$tr extends Translations$souls$csv$fr {
 	@override String get stage => 'Aşama';
 	@override String get next => 'Sonraki görüşme';
 	@override String get notes => 'Notlar';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$tr extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Şununla başla';
+	@override String get message => 'Üç noktalı bir mesaj';
+	@override String get study => 'Kutsal Kitap çalışması';
+	@override String get blank => 'Boş sayfa';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$tr extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Giriş';
+	@override String get first => 'Birinci nokta';
+	@override String get second => 'İkinci nokta';
+	@override String get third => 'Üçüncü nokta';
+	@override String get conclusion => 'Sonuç ve çağrı';
+	@override String get says => 'Metin ne diyor';
+	@override String get means => 'Ne anlama geliyor';
+	@override String get changes => 'Bizim için neyi değiştiriyor';
 }
 
 // Path: finances.envelopes
@@ -7539,6 +7701,8 @@ extension on TranslationsTr {
 			'premium.welcome.statsText' => 'Hafta hafta nasıl büyüdükleri.',
 			'premium.welcome.offlineText' => 'Mesajları her yerde dinle.',
 			'premium.welcome.supportText' => 'Uygulama tüm kardeşlik için yaşıyor ve büyüyor.',
+			'premium.sermonsTitle' => 'Notların ve vaazların',
+			'premium.sermonsText' => 'İstediğin kadar not ve vaaz, PDF\'leriyle birlikte.',
 			'homeWidget.title' => 'Bugün',
 			'homeWidget.done' => 'Tamam',
 			'homeWidget.todo' => 'Doldurulacak',
@@ -8009,10 +8173,10 @@ extension on TranslationsTr {
 			'bible.searchThemesAll' => 'Tümünü gör',
 			'bible.open' => ({required Object reference}) => '${reference} bölümünü aç',
 			'bible.previous' => 'Önceki bölüm',
-			'bible.next' => 'Sonraki bölüm',
-			'bible.markRead' => 'Bu bölümü okudum',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Sonraki bölüm',
+			'bible.markRead' => 'Bu bölümü okudum',
 			'bible.markedRead' => 'Bugün okundu',
 			'bible.markReadHint' => 'Raporundaki "Kutsal Kitap okuma" öğesine 1 bölüm ekler.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Rapor: bugün ${n} bölüm okundu', other: 'Rapor: bugün ${n} bölüm okundu', ), 
@@ -8523,10 +8687,10 @@ extension on TranslationsTr {
 			'documents.admin.edit' => 'Belgeyi düzenle',
 			'documents.admin.empty' => 'Henüz belge yok. Bir tane yayımlamak için « Yeni belge »ye dokun.',
 			'documents.admin.file' => 'Dosya',
-			'documents.admin.pickFile' => 'Bir PDF ya da Word dosyası seç',
-			'documents.admin.fileHint' => 'Dosyalar\'dan ya da telefonundan · en fazla 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Bir PDF ya da Word dosyası seç',
+			'documents.admin.fileHint' => 'Dosyalar\'dan ya da telefonundan · en fazla 10 MB',
 			'documents.admin.replace' => 'Değiştir',
 			'documents.admin.uploading' => 'Dosya gönderiliyor…',
 			'documents.admin.tooLarge' => 'Bu dosya çok büyük (en fazla 10 MB).',
@@ -8897,6 +9061,87 @@ extension on TranslationsTr {
 			'souls.prayerTitle' => 'Bir can için dua et',
 			'souls.prayerBody' => 'Bugünün kişisi için dua etmek üzere bir an ayır.',
 			'souls.prayerChannel' => 'Canlar için dua',
+			'notebook.title' => 'Not defterim',
+			'notebook.moreSubtitle' => 'İbadetler, öğretiler, aklında kalanlar',
+			'notebook.add' => 'Yeni not',
+			'notebook.search' => 'Notlarımda ara…',
+			'notebook.empty' => 'Bir ibadetten veya öğretiden aklında kalanları ve uygulamak istediklerini buraya yaz.',
+			'notebook.none' => 'Eşleşen not yok.',
+			'notebook.speakerHint' => 'Kim konuştu? (isteğe bağlı)',
+			'notebook.practice' => 'Uygulanacaklar',
+			'notebook.practiceHint' => 'Yapmaya karar verdiğim şey',
+			'notebook.practiceShort' => 'Uygula',
+			'notebook.momentHint' => 'Buradan aklında kalan…',
+			'notebook.listenFrom' => ({required Object time}) => '${time} noktasından dinle',
+			'notebook.take' => 'Not al',
+			'notebook.deleteTitle' => 'Bu not silinsin mi?',
+			'notebook.tooLong' => 'Bu not çok uzun: devamını başka bir nota yaz.',
+			'notebook.limitTitle' => 'Premium ile daha fazla not',
+			'notebook.limitText' => 'Premium olmadan 5 not saklarsın ve sahip oldukların senin kalır. Premium ile: istediğin kadar, yazdırmak için PDF olarak da.',
+			'notebook.heading' => 'Başlık',
+			'notebook.key' => 'Hatırlanacak',
+			'notebook.keyHint' => 'Hatırlamak istediğim şey',
+			'notebook.list' => 'Liste',
+			'notebook.hideKeyboard' => 'Klavyeyi kapat',
+			'notebook.momentAt' => ({required Object time}) => '${time} için not al',
+			'notebook.undo' => 'Son değişikliği geri al',
+			'notebook.redo' => 'Yinele',
+			'notebook.arrange' => 'Yeniden sırala',
+			'notebook.pin' => 'Sabitle',
+			'notebook.unpin' => 'Sabitlemeyi kaldır',
+			'notebook.pinned' => 'Sabitlenenler',
+			'notebook.reread' => 'Yeniden oku',
+			'notebook.verses' => 'Ayetler',
+			'notebook.practiceDone' => 'Yapılanlar',
+			'notebook.practiceEmpty' => 'Bir notta “Uygula”ya dokun: yapmaya karar verdiklerin burada toplanır, istersen hatırlatıcıyla.',
+			'notebook.versesEmpty' => 'Notlarına eklediğin ayetler burada Kutsal Kitap sırasıyla toplanır.',
+			'notebook.tipVerse' => 'Bir nota “John 3:16” yaz: ayet, metniyle birlikte önerilir.',
+			'notebook.tipMoment' => 'Bir öğreti sırasında duyduğun dakikayı sakla: bir dokunuşla yeniden çalar.',
+			'notebook.tipPractice' => 'Yapmaya karar verdiğini yaz, bir hatırlatıcı seç, yapınca işaretle.',
+			'notebook.saved' => 'Kaydedildi',
+			'notebook.resume' => 'Notuma devam et',
+			'sermons.title' => 'Vaazlarım',
+			'sermons.moreSubtitle' => 'Mesajlarını hazırla, vaaz et ve sakla',
+			'sermons.add' => 'Yeni vaaz',
+			'sermons.search' => 'Vaaz ara…',
+			'sermons.empty' => 'Bir sonraki mesajını burada hazırla: planın, ayetler, notların. Sonra telefonundan vaaz et.',
+			'sermons.none' => 'Eşleşen vaaz yok.',
+			'sermons.untitled' => 'Başlıksız',
+			'sermons.starts.title' => 'Şununla başla',
+			'sermons.starts.message' => 'Üç noktalı bir mesaj',
+			'sermons.starts.study' => 'Kutsal Kitap çalışması',
+			'sermons.starts.blank' => 'Boş sayfa',
+			'sermons.outline.intro' => 'Giriş',
+			'sermons.outline.first' => 'Birinci nokta',
+			'sermons.outline.second' => 'İkinci nokta',
+			'sermons.outline.third' => 'Üçüncü nokta',
+			'sermons.outline.conclusion' => 'Sonuç ve çağrı',
+			'sermons.outline.says' => 'Metin ne diyor',
+			'sermons.outline.means' => 'Ne anlama geliyor',
+			'sermons.outline.changes' => 'Bizim için neyi değiştiriyor',
+			'sermons.titleHint' => 'Mesajın başlığı',
+			'sermons.placeHint' => 'Nerede? (isteğe bağlı)',
+			'sermons.pointHint' => 'Bu bölümün başlığı',
+			'sermons.textHint' => 'Buraya yaz…',
+			'sermons.point' => 'Nokta',
+			'sermons.passage' => 'Ayet',
+			'sermons.length' => 'Planlanan süre',
+			'sermons.estimate' => ({required Object time}) => 'Yaklaşık ${time} vaaz',
+			'sermons.move' => 'Taşı',
+			'sermons.preach' => 'Vaaz et',
+			'sermons.left' => ({required Object time}) => '${time} kaldı',
+			'sermons.over' => ({required Object time}) => '${time} aşıldı',
+			'sermons.nextPoint' => 'Sonraki nokta',
+			'sermons.previousPoint' => 'Önceki nokta',
+			'sermons.finishTitle' => 'Bitirdin mi?',
+			'sermons.note' => 'Vaaz ettiğimi not et',
+			'sermons.leave' => 'Not etmeden çık',
+			'sermons.noted' => 'Not edildi',
+			'sermons.deleteTitle' => 'Bu vaaz silinsin mi?',
+			'sermons.tooLong' => 'Bu vaaz çok uzun: devamına başka bir vaazda başla.',
+			'sermons.limitTitle' => 'Premium ile daha çok vaaz',
+			'sermons.limitText' => 'Premium olmadan her seferinde bir vaaz hazırlarsın ve elindeki vaaz senin kalır. Premium ile: istediğin kadar, üstelik yazdırmak için PDF olarak.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kez vaaz edildi', other: '${n} kez vaaz edildi', ), 
 			'finances.reminderTitle' => 'Finansal değerlendirmen',
 			'finances.reminderBody' => 'Ay bitiyor: Tanrı\'nın önünde onu gözden geçirmek için iki dakika ayır.',
 			'finances.reminderChannel' => 'Aylık finansal değerlendirme',
@@ -8956,6 +9201,8 @@ extension on TranslationsTr {
 			'finances.addEnvelope' => 'Zarf ekle',
 			'finances.envelopeName' => 'Zarfın adı',
 			'finances.savingsTitle' => 'Birikim',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => 'Bu ay gelirinin ${percent} kadarı',
 			'finances.savingsGoal' => ({required Object percent}) => 'Hedef: ${percent}',
 			'finances.savingsBalance' => 'Toplam birikim',
@@ -9039,8 +9286,6 @@ extension on TranslationsTr {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Tanrı\'ya verilen',
 			'finances.report.faithful' => 'Ondalıkta sadık',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Bağış',
 			'finances.report.savings' => 'Birikim',
 			'finances.report.debts' => 'Borçlar',
@@ -9470,6 +9715,8 @@ extension on TranslationsTr {
 			'gamification.cap.intro' => 'Hafta için bir hedef seç. Hedef senin; hafta bitince biter, hiçbir şey elinden alınmaz.',
 			'gamification.cap.none' => 'Bu hafta hedef yok.',
 			'gamification.cap.noneText' => 'Bu da olur: istediğin zaman bir tane seçebilirsin.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.choose' => 'Hedef seç',
 			'gamification.cap.change' => 'Değiştir',
 			'gamification.cap.progress' => ({required Object target, required Object done}) => '${target} içinden ${done}',
@@ -9553,8 +9800,6 @@ extension on TranslationsTr {
 			'reading.finished' => 'Bitenler',
 			'reading.setAside' => 'Kenara konanlar',
 			'reading.empty' => 'Henüz kitap yok',
-			_ => null,
-		} ?? switch (path) {
 			'reading.emptyText' => 'Okuduğun kitabı ekle: raporundaki sayfalar onu ilerletecek.',
 			'reading.page' => ({required Object total, required Object page}) => '${total} sayfanın ${page}. sayfası',
 			'reading.finishedOn' => ({required Object date}) => '${date} tarihinde bitti',
@@ -9600,6 +9845,7 @@ extension on TranslationsTr {
 			'reading.editTitle' => 'Kitabı düzenle',
 			'reading.save' => 'Kaydet',
 			'reading.saved' => 'Kitap güncellendi.',
+			'reading.already' => 'Bu kitap zaten okumalarında.',
 			'games.soonTitle' => 'Oyunlar yakında geliyor',
 			'games.soonText' => 'Sözü oynayarak öğren: seviyeler, puanlar ve üyeler arasında bir sıralama. Biraz daha sabır!',
 			'games.start' => 'Başla',
@@ -9866,6 +10112,28 @@ extension on TranslationsTr {
 			'tour.steps.documentsCategories.text' => 'Kitaplığa konu konu göz at.',
 			'tour.steps.notificationsInbox.title' => 'Duyurular',
 			'tour.steps.notificationsInbox.text' => 'Önderlerinden haberler resimleri ve PDF\'leriyle buraya gelir.',
+			'books.title' => 'Kitaplar',
+			'books.moreSubtitle' => 'ZTF Books kataloğu',
+			'books.search' => 'Başlık, yazar veya konu',
+			'books.free' => 'Ücretsiz',
+			'books.freeRow' => 'Ücretsiz okunacaklar',
+			'books.newest' => 'Yeniler',
+			'books.series' => 'Seriler',
+			'books.topics' => 'Konular',
+			'books.none' => 'Eşleşen kitap yok.',
+			'books.language' => 'Kitapların dili',
+			'books.allLanguages' => 'Tüm diller',
+			'books.source' => 'ZTF Books kataloğu',
+			'books.about' => 'Kitap hakkında',
+			'books.readMore' => 'Devamını oku',
+			'books.editions' => 'Diğer dillerde',
+			'books.readFree' => 'Ücretsiz oku',
+			'books.freeNote' => 'ZTF Books sitesinde ücretsiz sunulur.',
+			'books.openApp' => 'ZTF Books uygulamasını gör',
+			'books.appNote' => 'Bu kitap ZTF Books uygulamasında okunur.',
+			'books.bookPage' => 'Kitabın sayfasını gör',
+			'books.addReading' => 'Okumalarıma ekle',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kitap', other: '${n} kitap', ), 
 			_ => null,
 		};
 	}

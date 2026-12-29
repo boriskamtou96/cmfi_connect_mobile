@@ -85,6 +85,8 @@ class TranslationsHe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$he meditation = _Translations$meditation$he._(_root);
 	@override late final _Translations$memorize$he memorize = _Translations$memorize$he._(_root);
 	@override late final _Translations$souls$he souls = _Translations$souls$he._(_root);
+	@override late final _Translations$notebook$he notebook = _Translations$notebook$he._(_root);
+	@override late final _Translations$sermons$he sermons = _Translations$sermons$he._(_root);
 	@override late final _Translations$finances$he finances = _Translations$finances$he._(_root);
 	@override late final _Translations$fasts$he fasts = _Translations$fasts$he._(_root);
 	@override late final _Translations$received$he received = _Translations$received$he._(_root);
@@ -100,6 +102,7 @@ class TranslationsHe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$he sheetImport = _Translations$sheetImport$he._(_root);
 	@override late final _Translations$donation$he donation = _Translations$donation$he._(_root);
 	@override late final _Translations$tour$he tour = _Translations$tour$he._(_root);
+	@override late final _Translations$books$he books = _Translations$books$he._(_root);
 }
 
 // Path: app
@@ -917,6 +920,8 @@ class _Translations$premium$he extends Translations$premium$fr {
 	@override String get exportTitle => 'ייצא וייבא את הדוח שלך';
 	@override String get exportText => 'לפי שבוע או לפי חודש, כ-PDF או כ-Excel.';
 	@override late final _Translations$premium$welcome$he welcome = _Translations$premium$welcome$he._(_root);
+	@override String get sermonsTitle => 'הרשימות והדרשות שלך';
+	@override String get sermonsText => 'כמה רשימות ודרשות שתרצה/י, עם קובצי PDF.';
 }
 
 // Path: homeWidget
@@ -2170,6 +2175,99 @@ class _Translations$souls$he extends Translations$souls$fr {
 	@override String get prayerChannel => 'תפילה עבור נפשות';
 }
 
+// Path: notebook
+class _Translations$notebook$he extends Translations$notebook$fr {
+	_Translations$notebook$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'פנקס הרשימות שלי';
+	@override String get moreSubtitle => 'אסיפות, לימודים ומה שנשאר איתך';
+	@override String get add => 'רשימה חדשה';
+	@override String get search => 'חיפוש ברשימות שלי…';
+	@override String get empty => 'כאן רושמים מה נשאר איתך מאסיפה או מלימוד, ומה ברצונך ליישם.';
+	@override String get none => 'אין רשימה מתאימה.';
+	@override String get speakerHint => 'מי דיבר? (לא חובה)';
+	@override String get practice => 'ליישום';
+	@override String get practiceHint => 'מה אני מחליט/ה לעשות';
+	@override String get practiceShort => 'ליישום';
+	@override String get momentHint => 'מה נשאר איתך מכאן…';
+	@override String listenFrom({required Object time}) => 'האזנה מ-${time}';
+	@override String get take => 'רישום הערות';
+	@override String get deleteTitle => 'למחוק את הרשימה הזאת?';
+	@override String get tooLong => 'הרשימה הזאת ארוכה מדי: אפשר להמשיך ברשימה אחרת.';
+	@override String get limitTitle => 'עוד רשימות עם Premium';
+	@override String get limitText => 'בלי Premium נשמרות 5 רשימות, ואלה שכבר יש לך נשארות שלך. עם Premium: כמה שתרצה/י, וגם כ-PDF להדפסה.';
+	@override String get heading => 'כותרת';
+	@override String get key => 'לזכור';
+	@override String get keyHint => 'מה חשוב לי לזכור';
+	@override String get list => 'רשימה';
+	@override String get hideKeyboard => 'סגירת המקלדת';
+	@override String momentAt({required Object time}) => 'לרשום ב-${time}';
+	@override String get undo => 'ביטול השינוי האחרון';
+	@override String get redo => 'ביצוע מחדש';
+	@override String get arrange => 'סידור מחדש';
+	@override String get pin => 'הצמדה';
+	@override String get unpin => 'ביטול הצמדה';
+	@override String get pinned => 'מוצמדות';
+	@override String get reread => 'לקרוא שוב';
+	@override String get verses => 'פסוקים';
+	@override String get practiceDone => 'בוצעו';
+	@override String get practiceEmpty => 'ברשימה, נגיעה ב״ליישום״: מה שמחליטים לעשות נאסף כאן, עם תזכורת לפי הרצון.';
+	@override String get versesEmpty => 'הפסוקים שנוספים לרשימות נאספים כאן, לפי סדר הכתובים.';
+	@override String get tipVerse => 'כותבים ”John 3:16“ ברשימה, והפסוק מוצע עם הטקסט שלו.';
+	@override String get tipMoment => 'במהלך לימוד אפשר לשמור את הדקה שנשמעת: נגיעה אחת משמיעה אותה שוב.';
+	@override String get tipPractice => 'כותבים מה מחליטים לעשות, בוחרים תזכורת ומסמנים כשזה בוצע.';
+	@override String get saved => 'נשמר';
+	@override String get resume => 'להמשיך את הרשימה שלי';
+}
+
+// Path: sermons
+class _Translations$sermons$he extends Translations$sermons$fr {
+	_Translations$sermons$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'הדרשות שלי';
+	@override String get moreSubtitle => 'הכנה, הטפה ושמירה של המסרים שלך';
+	@override String get add => 'דרשה חדשה';
+	@override String get search => 'חיפוש דרשה…';
+	@override String get empty => 'כאן מכינים את המסר הבא: ראשי פרקים, פסוקים והערות. אחר כך אפשר לשאת אותו ישר מהטלפון.';
+	@override String get none => 'אין דרשה מתאימה.';
+	@override String get untitled => 'ללא כותרת';
+	@override late final _Translations$sermons$starts$he starts = _Translations$sermons$starts$he._(_root);
+	@override late final _Translations$sermons$outline$he outline = _Translations$sermons$outline$he._(_root);
+	@override String get titleHint => 'כותרת המסר';
+	@override String get placeHint => 'איפה? (לא חובה)';
+	@override String get pointHint => 'כותרת החלק הזה';
+	@override String get textHint => 'לכתוב כאן…';
+	@override String get point => 'נקודה';
+	@override String get passage => 'פסוק';
+	@override String get length => 'משך מתוכנן';
+	@override String estimate({required Object time}) => 'כ־${time} של דרשה';
+	@override String get move => 'הזזה';
+	@override String get preach => 'לדרוש';
+	@override String left({required Object time}) => 'נותרו ${time}';
+	@override String over({required Object time}) => 'חריגה של ${time}';
+	@override String get nextPoint => 'הנקודה הבאה';
+	@override String get previousPoint => 'הנקודה הקודמת';
+	@override String get finishTitle => 'סיימת?';
+	@override String get note => 'לציין שנשאתי אותה';
+	@override String get leave => 'לצאת בלי לציין';
+	@override String get noted => 'נרשם';
+	@override String get deleteTitle => 'למחוק את הדרשה הזו?';
+	@override String get tooLong => 'הדרשה הזו ארוכה מדי: אפשר להתחיל את ההמשך בדרשה אחרת.';
+	@override String get limitTitle => 'עוד דרשות עם Premium';
+	@override String get limitText => 'בלי Premium מכינים דרשה אחת בכל פעם, וזו שיש לך נשארת שלך. עם Premium: כמה שרוצים, וגם כ־PDF להדפסה.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'נישאה פעם אחת',
+		two: 'נישאה פעמיים',
+		other: 'נישאה ${n} פעמים',
+	);
+}
+
 // Path: finances
 class _Translations$finances$he extends Translations$finances$fr {
 	_Translations$finances$he._(TranslationsHe root) : this._root = root, super.internal(root);
@@ -2618,6 +2716,7 @@ class _Translations$reading$he extends Translations$reading$fr {
 	@override String get editTitle => 'ערוך את הספר';
 	@override String get save => 'שמור';
 	@override String get saved => 'הספר עודכן.';
+	@override String get already => 'הספר הזה כבר בקריאה שלך.';
 }
 
 // Path: games
@@ -2834,6 +2933,41 @@ class _Translations$tour$he extends Translations$tour$fr {
 	@override String get replayed => 'בוצע: כל מרחב יציג את עצמו שוב בביקור הבא שלך.';
 	@override late final _Translations$tour$spaces$he spaces = _Translations$tour$spaces$he._(_root);
 	@override late final _Translations$tour$steps$he steps = _Translations$tour$steps$he._(_root);
+}
+
+// Path: books
+class _Translations$books$he extends Translations$books$fr {
+	_Translations$books$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ספרים';
+	@override String get moreSubtitle => 'הקטלוג של ZTF Books';
+	@override String get search => 'כותרת, מחבר או נושא';
+	@override String get free => 'חינם';
+	@override String get freeRow => 'לקריאה חינם';
+	@override String get newest => 'חדשים';
+	@override String get series => 'סדרות';
+	@override String get topics => 'נושאים';
+	@override String get none => 'אין ספר מתאים.';
+	@override String get language => 'שפת הספרים';
+	@override String get allLanguages => 'כל השפות';
+	@override String get source => 'הקטלוג של ZTF Books';
+	@override String get about => 'על הספר';
+	@override String get readMore => 'להמשך קריאה';
+	@override String get editions => 'בשפות אחרות';
+	@override String get readFree => 'קריאה חינם';
+	@override String get freeNote => 'מוצע חינם באתר ZTF Books.';
+	@override String get openApp => 'לאפליקציית ZTF Books';
+	@override String get appNote => 'את הספר הזה קוראים באפליקציית ZTF Books.';
+	@override String get bookPage => 'לעמוד הספר';
+	@override String get addReading => 'הוספה לקריאה שלי';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'ספר אחד',
+		two: 'שני ספרים',
+		other: '${n} ספרים',
+	);
 }
 
 // Path: welcome.seek
@@ -4638,6 +4772,36 @@ class _Translations$souls$csv$he extends Translations$souls$csv$fr {
 	@override String get stage => 'שלב';
 	@override String get next => 'קשר הבא';
 	@override String get notes => 'הערות';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$he extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'להתחיל עם';
+	@override String get message => 'מסר בשלוש נקודות';
+	@override String get study => 'לימוד תנ״ך';
+	@override String get blank => 'דף ריק';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$he extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'מבוא';
+	@override String get first => 'נקודה ראשונה';
+	@override String get second => 'נקודה שנייה';
+	@override String get third => 'נקודה שלישית';
+	@override String get conclusion => 'סיכום וקריאה';
+	@override String get says => 'מה הטקסט אומר';
+	@override String get means => 'מה המשמעות';
+	@override String get changes => 'מה זה משנה עבורנו';
 }
 
 // Path: finances.envelopes
@@ -7709,6 +7873,8 @@ extension on TranslationsHe {
 			'premium.welcome.statsText' => 'איך הם גדלים, משבוע לשבוע.',
 			'premium.welcome.offlineText' => 'האזן למסרים בכל מקום.',
 			'premium.welcome.supportText' => 'האפליקציה חיה וגדלה עבור כל האחווה.',
+			'premium.sermonsTitle' => 'הרשימות והדרשות שלך',
+			'premium.sermonsText' => 'כמה רשימות ודרשות שתרצה/י, עם קובצי PDF.',
 			'homeWidget.title' => 'היום',
 			'homeWidget.done' => 'הושלם',
 			'homeWidget.todo' => 'למילוי',
@@ -8179,10 +8345,10 @@ extension on TranslationsHe {
 			'bible.searchThemesAll' => 'הצג הכול',
 			'bible.open' => ({required Object reference}) => 'פתח את ${reference}',
 			'bible.previous' => 'הפרק הקודם',
-			'bible.next' => 'הפרק הבא',
-			'bible.markRead' => 'קראתי את הפרק הזה',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'הפרק הבא',
+			'bible.markRead' => 'קראתי את הפרק הזה',
 			'bible.markedRead' => 'נקרא היום',
 			'bible.markReadHint' => 'מוסיף פרק אחד ל"קריאת המקרא" בדוח שלך.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'דוח: פרק אחד נקרא היום', two: 'דוח: שני פרקים נקראו היום', other: 'דוח: ${n} פרקים נקראו היום', ), 
@@ -8693,10 +8859,10 @@ extension on TranslationsHe {
 			'documents.admin.edit' => 'ערוך מסמך',
 			'documents.admin.empty' => 'עדיין אין מסמך. הקש על «מסמך חדש» כדי לפרסם אחד.',
 			'documents.admin.file' => 'קובץ',
-			'documents.admin.pickFile' => 'בחר קובץ PDF או Word',
-			'documents.admin.fileHint' => 'מ"קבצים" או מהטלפון שלך · 10 MB לכל היותר',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'בחר קובץ PDF או Word',
+			'documents.admin.fileHint' => 'מ"קבצים" או מהטלפון שלך · 10 MB לכל היותר',
 			'documents.admin.replace' => 'החלף',
 			'documents.admin.uploading' => 'שולח את הקובץ…',
 			'documents.admin.tooLarge' => 'הקובץ הזה גדול מדי (10 MB לכל היותר).',
@@ -9067,6 +9233,87 @@ extension on TranslationsHe {
 			'souls.prayerTitle' => 'התפלל עבור נפש',
 			'souls.prayerBody' => 'הקדש רגע להתפלל עבור האדם של היום.',
 			'souls.prayerChannel' => 'תפילה עבור נפשות',
+			'notebook.title' => 'פנקס הרשימות שלי',
+			'notebook.moreSubtitle' => 'אסיפות, לימודים ומה שנשאר איתך',
+			'notebook.add' => 'רשימה חדשה',
+			'notebook.search' => 'חיפוש ברשימות שלי…',
+			'notebook.empty' => 'כאן רושמים מה נשאר איתך מאסיפה או מלימוד, ומה ברצונך ליישם.',
+			'notebook.none' => 'אין רשימה מתאימה.',
+			'notebook.speakerHint' => 'מי דיבר? (לא חובה)',
+			'notebook.practice' => 'ליישום',
+			'notebook.practiceHint' => 'מה אני מחליט/ה לעשות',
+			'notebook.practiceShort' => 'ליישום',
+			'notebook.momentHint' => 'מה נשאר איתך מכאן…',
+			'notebook.listenFrom' => ({required Object time}) => 'האזנה מ-${time}',
+			'notebook.take' => 'רישום הערות',
+			'notebook.deleteTitle' => 'למחוק את הרשימה הזאת?',
+			'notebook.tooLong' => 'הרשימה הזאת ארוכה מדי: אפשר להמשיך ברשימה אחרת.',
+			'notebook.limitTitle' => 'עוד רשימות עם Premium',
+			'notebook.limitText' => 'בלי Premium נשמרות 5 רשימות, ואלה שכבר יש לך נשארות שלך. עם Premium: כמה שתרצה/י, וגם כ-PDF להדפסה.',
+			'notebook.heading' => 'כותרת',
+			'notebook.key' => 'לזכור',
+			'notebook.keyHint' => 'מה חשוב לי לזכור',
+			'notebook.list' => 'רשימה',
+			'notebook.hideKeyboard' => 'סגירת המקלדת',
+			'notebook.momentAt' => ({required Object time}) => 'לרשום ב-${time}',
+			'notebook.undo' => 'ביטול השינוי האחרון',
+			'notebook.redo' => 'ביצוע מחדש',
+			'notebook.arrange' => 'סידור מחדש',
+			'notebook.pin' => 'הצמדה',
+			'notebook.unpin' => 'ביטול הצמדה',
+			'notebook.pinned' => 'מוצמדות',
+			'notebook.reread' => 'לקרוא שוב',
+			'notebook.verses' => 'פסוקים',
+			'notebook.practiceDone' => 'בוצעו',
+			'notebook.practiceEmpty' => 'ברשימה, נגיעה ב״ליישום״: מה שמחליטים לעשות נאסף כאן, עם תזכורת לפי הרצון.',
+			'notebook.versesEmpty' => 'הפסוקים שנוספים לרשימות נאספים כאן, לפי סדר הכתובים.',
+			'notebook.tipVerse' => 'כותבים ”John 3:16“ ברשימה, והפסוק מוצע עם הטקסט שלו.',
+			'notebook.tipMoment' => 'במהלך לימוד אפשר לשמור את הדקה שנשמעת: נגיעה אחת משמיעה אותה שוב.',
+			'notebook.tipPractice' => 'כותבים מה מחליטים לעשות, בוחרים תזכורת ומסמנים כשזה בוצע.',
+			'notebook.saved' => 'נשמר',
+			'notebook.resume' => 'להמשיך את הרשימה שלי',
+			'sermons.title' => 'הדרשות שלי',
+			'sermons.moreSubtitle' => 'הכנה, הטפה ושמירה של המסרים שלך',
+			'sermons.add' => 'דרשה חדשה',
+			'sermons.search' => 'חיפוש דרשה…',
+			'sermons.empty' => 'כאן מכינים את המסר הבא: ראשי פרקים, פסוקים והערות. אחר כך אפשר לשאת אותו ישר מהטלפון.',
+			'sermons.none' => 'אין דרשה מתאימה.',
+			'sermons.untitled' => 'ללא כותרת',
+			'sermons.starts.title' => 'להתחיל עם',
+			'sermons.starts.message' => 'מסר בשלוש נקודות',
+			'sermons.starts.study' => 'לימוד תנ״ך',
+			'sermons.starts.blank' => 'דף ריק',
+			'sermons.outline.intro' => 'מבוא',
+			'sermons.outline.first' => 'נקודה ראשונה',
+			'sermons.outline.second' => 'נקודה שנייה',
+			'sermons.outline.third' => 'נקודה שלישית',
+			'sermons.outline.conclusion' => 'סיכום וקריאה',
+			'sermons.outline.says' => 'מה הטקסט אומר',
+			'sermons.outline.means' => 'מה המשמעות',
+			'sermons.outline.changes' => 'מה זה משנה עבורנו',
+			'sermons.titleHint' => 'כותרת המסר',
+			'sermons.placeHint' => 'איפה? (לא חובה)',
+			'sermons.pointHint' => 'כותרת החלק הזה',
+			'sermons.textHint' => 'לכתוב כאן…',
+			'sermons.point' => 'נקודה',
+			'sermons.passage' => 'פסוק',
+			'sermons.length' => 'משך מתוכנן',
+			'sermons.estimate' => ({required Object time}) => 'כ־${time} של דרשה',
+			'sermons.move' => 'הזזה',
+			'sermons.preach' => 'לדרוש',
+			'sermons.left' => ({required Object time}) => 'נותרו ${time}',
+			'sermons.over' => ({required Object time}) => 'חריגה של ${time}',
+			'sermons.nextPoint' => 'הנקודה הבאה',
+			'sermons.previousPoint' => 'הנקודה הקודמת',
+			'sermons.finishTitle' => 'סיימת?',
+			'sermons.note' => 'לציין שנשאתי אותה',
+			'sermons.leave' => 'לצאת בלי לציין',
+			'sermons.noted' => 'נרשם',
+			'sermons.deleteTitle' => 'למחוק את הדרשה הזו?',
+			'sermons.tooLong' => 'הדרשה הזו ארוכה מדי: אפשר להתחיל את ההמשך בדרשה אחרת.',
+			'sermons.limitTitle' => 'עוד דרשות עם Premium',
+			'sermons.limitText' => 'בלי Premium מכינים דרשה אחת בכל פעם, וזו שיש לך נשארת שלך. עם Premium: כמה שרוצים, וגם כ־PDF להדפסה.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נישאה פעם אחת', two: 'נישאה פעמיים', other: 'נישאה ${n} פעמים', ), 
 			'finances.reminderTitle' => 'הסקירה הכספית שלך',
 			'finances.reminderBody' => 'החודש מסתיים: הקדש שתי דקות לסקור אותו לפני אלוהים.',
 			'finances.reminderChannel' => 'סקירה כספית חודשית',
@@ -9126,6 +9373,8 @@ extension on TranslationsHe {
 			'finances.addEnvelope' => 'הוסף מעטפה',
 			'finances.envelopeName' => 'שם המעטפה',
 			'finances.savingsTitle' => 'חיסכון',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} מההכנסות שלך החודש',
 			'finances.savingsGoal' => ({required Object percent}) => 'יעד: ${percent}',
 			'finances.savingsBalance' => 'סך הכול חסוך',
@@ -9209,8 +9458,6 @@ extension on TranslationsHe {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'ניתן לאלוהים',
 			'finances.report.faithful' => 'נאמן במעשר',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'תרומה',
 			'finances.report.savings' => 'חיסכון',
 			'finances.report.debts' => 'חובות',
@@ -9640,6 +9887,8 @@ extension on TranslationsHe {
 			'gamification.cap.title' => 'היעד של השבוע',
 			'gamification.cap.intro' => 'בחר יעד לשבוע. הוא שלך, והוא מסתיים עם השבוע, בלי לקחת ממך דבר.',
 			'gamification.cap.none' => 'אין יעד השבוע.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.noneText' => 'גם זה בסדר: אפשר לבחור יעד מתי שתרצה.',
 			'gamification.cap.choose' => 'בחר יעד',
 			'gamification.cap.change' => 'שנה',
@@ -9723,8 +9972,6 @@ extension on TranslationsHe {
 			'reading.reading' => 'בקריאה',
 			'reading.finished' => 'הסתיימו',
 			'reading.setAside' => 'הונחו בצד',
-			_ => null,
-		} ?? switch (path) {
 			'reading.empty' => 'עדיין אין ספר',
 			'reading.emptyText' => 'הוסף את הספר שאתה קורא: העמודים בדוח שלך יקדמו אותו.',
 			'reading.page' => ({required Object page, required Object total}) => 'עמוד ${page} מתוך ${total}',
@@ -9771,6 +10018,7 @@ extension on TranslationsHe {
 			'reading.editTitle' => 'ערוך את הספר',
 			'reading.save' => 'שמור',
 			'reading.saved' => 'הספר עודכן.',
+			'reading.already' => 'הספר הזה כבר בקריאה שלך.',
 			'games.soonTitle' => 'משחקים בקרוב',
 			'games.soonText' => 'למד את הדבר תוך כדי משחק: שלבים, נקודות ולוח מובילים בין החברים. עוד קצת סבלנות!',
 			'games.start' => 'התחל',
@@ -10037,6 +10285,28 @@ extension on TranslationsHe {
 			'tour.steps.documentsCategories.text' => 'עיין בספרייה נושא אחר נושא.',
 			'tour.steps.notificationsInbox.title' => 'הודעות',
 			'tour.steps.notificationsInbox.text' => 'חדשות מהמנהיגים שלך מגיעות לכאן, עם התמונות וקובצי ה-PDF שלהם.',
+			'books.title' => 'ספרים',
+			'books.moreSubtitle' => 'הקטלוג של ZTF Books',
+			'books.search' => 'כותרת, מחבר או נושא',
+			'books.free' => 'חינם',
+			'books.freeRow' => 'לקריאה חינם',
+			'books.newest' => 'חדשים',
+			'books.series' => 'סדרות',
+			'books.topics' => 'נושאים',
+			'books.none' => 'אין ספר מתאים.',
+			'books.language' => 'שפת הספרים',
+			'books.allLanguages' => 'כל השפות',
+			'books.source' => 'הקטלוג של ZTF Books',
+			'books.about' => 'על הספר',
+			'books.readMore' => 'להמשך קריאה',
+			'books.editions' => 'בשפות אחרות',
+			'books.readFree' => 'קריאה חינם',
+			'books.freeNote' => 'מוצע חינם באתר ZTF Books.',
+			'books.openApp' => 'לאפליקציית ZTF Books',
+			'books.appNote' => 'את הספר הזה קוראים באפליקציית ZTF Books.',
+			'books.bookPage' => 'לעמוד הספר',
+			'books.addReading' => 'הוספה לקריאה שלי',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'ספר אחד', two: 'שני ספרים', other: '${n} ספרים', ), 
 			_ => null,
 		};
 	}

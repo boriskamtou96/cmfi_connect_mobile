@@ -85,6 +85,8 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$hi meditation = _Translations$meditation$hi._(_root);
 	@override late final _Translations$memorize$hi memorize = _Translations$memorize$hi._(_root);
 	@override late final _Translations$souls$hi souls = _Translations$souls$hi._(_root);
+	@override late final _Translations$notebook$hi notebook = _Translations$notebook$hi._(_root);
+	@override late final _Translations$sermons$hi sermons = _Translations$sermons$hi._(_root);
 	@override late final _Translations$finances$hi finances = _Translations$finances$hi._(_root);
 	@override late final _Translations$fasts$hi fasts = _Translations$fasts$hi._(_root);
 	@override late final _Translations$received$hi received = _Translations$received$hi._(_root);
@@ -100,6 +102,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$hi sheetImport = _Translations$sheetImport$hi._(_root);
 	@override late final _Translations$donation$hi donation = _Translations$donation$hi._(_root);
 	@override late final _Translations$tour$hi tour = _Translations$tour$hi._(_root);
+	@override late final _Translations$books$hi books = _Translations$books$hi._(_root);
 }
 
 // Path: app
@@ -895,6 +898,8 @@ class _Translations$premium$hi extends Translations$premium$fr {
 	@override String get exportTitle => 'अपनी रिपोर्ट निर्यात और आयात करो';
 	@override String get exportText => 'हफ़्ते या महीने की, PDF या Excel में।';
 	@override late final _Translations$premium$welcome$hi welcome = _Translations$premium$welcome$hi._(_root);
+	@override String get sermonsTitle => 'तुम्हारे नोट्स और उपदेश';
+	@override String get sermonsText => 'जितने चाहो उतने नोट्स और उपदेश, PDF के साथ।';
 }
 
 // Path: homeWidget
@@ -2074,6 +2079,98 @@ class _Translations$souls$hi extends Translations$souls$fr {
 	@override String get prayerChannel => 'आत्माओं के लिए प्रार्थना';
 }
 
+// Path: notebook
+class _Translations$notebook$hi extends Translations$notebook$fr {
+	_Translations$notebook$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'मेरी नोटबुक';
+	@override String get moreSubtitle => 'आराधना, शिक्षाएँ, जो तुम याद रखते हो';
+	@override String get add => 'नया नोट';
+	@override String get search => 'मेरे नोट्स में खोजो…';
+	@override String get empty => 'यहाँ लिखो कि किसी आराधना या शिक्षा से तुमने क्या पाया, और क्या अमल में लाना चाहते हो।';
+	@override String get none => 'कोई नोट मेल नहीं खाता।';
+	@override String get speakerHint => 'किसने सिखाया? (वैकल्पिक)';
+	@override String get practice => 'अमल में लाना है';
+	@override String get practiceHint => 'मैं क्या करने का निर्णय लेता/लेती हूँ';
+	@override String get practiceShort => 'अमल करना है';
+	@override String get momentHint => 'यहाँ से तुमने क्या पाया…';
+	@override String listenFrom({required Object time}) => '${time} से सुनो';
+	@override String get take => 'नोट्स लो';
+	@override String get deleteTitle => 'यह नोट मिटाना है?';
+	@override String get tooLong => 'यह नोट बहुत लंबा है: बाकी दूसरे नोट में लिखो।';
+	@override String get limitTitle => 'Premium के साथ और नोट्स';
+	@override String get limitText => 'Premium के बिना तुम 5 नोट्स रख सकते हो, और जो तुम्हारे पास हैं वे तुम्हारे ही रहेंगे। Premium के साथ: जितने चाहो, और छापने के लिए PDF में भी।';
+	@override String get heading => 'शीर्षक';
+	@override String get key => 'याद रखने लायक';
+	@override String get keyHint => 'जो मैं याद रखना चाहता/चाहती हूँ';
+	@override String get list => 'सूची';
+	@override String get hideKeyboard => 'कीबोर्ड बंद करो';
+	@override String momentAt({required Object time}) => '${time} पर लिखो';
+	@override String get undo => 'पिछला बदलाव वापस लो';
+	@override String get redo => 'फिर से करो';
+	@override String get arrange => 'क्रम बदलो';
+	@override String get pin => 'पिन करो';
+	@override String get unpin => 'पिन हटाओ';
+	@override String get pinned => 'पिन किए हुए';
+	@override String get reread => 'फिर पढ़ो';
+	@override String get verses => 'वचन';
+	@override String get practiceDone => 'पूरे हुए';
+	@override String get practiceEmpty => 'किसी नोट में «अमल करना है» छुओ: जो तुम करने का निर्णय लेते हो वह यहाँ जमा होता है, चाहो तो याद दिलाने के साथ।';
+	@override String get versesEmpty => 'जो वचन तुम अपने नोट्स में जोड़ते हो, वे यहाँ बाइबल के क्रम में मिलते हैं।';
+	@override String get tipVerse => 'नोट में «यूहन्ना 3:16» लिखो: वचन अपने पाठ के साथ सुझाया जाएगा।';
+	@override String get tipMoment => 'शिक्षा सुनते समय, जो मिनट सुन रहे हो उसे रख लो: एक स्पर्श से वह फिर बजेगा।';
+	@override String get tipPractice => 'जो करने का निर्णय लो उसे लिखो, याद दिलाने का समय चुनो, और पूरा होने पर निशान लगाओ।';
+	@override String get saved => 'सहेजा गया';
+	@override String get resume => 'मेरा नोट जारी रखो';
+}
+
+// Path: sermons
+class _Translations$sermons$hi extends Translations$sermons$fr {
+	_Translations$sermons$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'मेरे उपदेश';
+	@override String get moreSubtitle => 'अपने संदेश तैयार करो, सुनाओ और सँभालकर रखो';
+	@override String get add => 'नया उपदेश';
+	@override String get search => 'उपदेश खोजो…';
+	@override String get empty => 'अपना अगला संदेश यहाँ तैयार करो: रूपरेखा, वचन और नोट्स। फिर इसे अपने फ़ोन से सुनाओ।';
+	@override String get none => 'कोई उपदेश नहीं मिला।';
+	@override String get untitled => 'बिना शीर्षक';
+	@override late final _Translations$sermons$starts$hi starts = _Translations$sermons$starts$hi._(_root);
+	@override late final _Translations$sermons$outline$hi outline = _Translations$sermons$outline$hi._(_root);
+	@override String get titleHint => 'संदेश का शीर्षक';
+	@override String get placeHint => 'कहाँ? (वैकल्पिक)';
+	@override String get pointHint => 'इस भाग का शीर्षक';
+	@override String get textHint => 'यहाँ लिखो…';
+	@override String get point => 'बिंदु';
+	@override String get passage => 'वचन';
+	@override String get length => 'तय अवधि';
+	@override String estimate({required Object time}) => 'सुनाने में लगभग ${time}';
+	@override String get move => 'खिसकाओ';
+	@override String get preach => 'प्रचार करो';
+	@override String left({required Object time}) => '${time} बाकी';
+	@override String over({required Object time}) => '${time} ज़्यादा';
+	@override String get nextPoint => 'अगला बिंदु';
+	@override String get previousPoint => 'पिछला बिंदु';
+	@override String get finishTitle => 'क्या तुमने पूरा कर लिया?';
+	@override String get note => 'लिख लो कि मैंने इसे सुनाया';
+	@override String get leave => 'बिना लिखे निकलो';
+	@override String get noted => 'लिख लिया';
+	@override String get deleteTitle => 'यह उपदेश हटाएँ?';
+	@override String get tooLong => 'यह उपदेश बहुत लंबा है: बाकी हिस्सा दूसरे में शुरू करो।';
+	@override String get limitTitle => 'Premium के साथ और उपदेश';
+	@override String get limitText => 'Premium के बिना तुम एक समय में एक उपदेश तैयार करते हो, और जो तुम्हारे पास है वह तुम्हारा ही रहता है। Premium के साथ: जितने चाहो, और छापने के लिए PDF में।';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} बार सुनाया',
+		other: '${n} बार सुनाया',
+	);
+}
+
 // Path: finances
 class _Translations$finances$hi extends Translations$finances$fr {
 	_Translations$finances$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -2511,6 +2608,7 @@ class _Translations$reading$hi extends Translations$reading$fr {
 	@override String get editTitle => 'किताब बदलें';
 	@override String get save => 'सहेजें';
 	@override String get saved => 'किताब बदली गई।';
+	@override String get already => 'यह पुस्तक पहले से तुम्हारी पढ़ाई में है।';
 }
 
 // Path: games
@@ -2715,6 +2813,40 @@ class _Translations$tour$hi extends Translations$tour$fr {
 	@override String get replayed => 'हो गया: अगली बार खोलने पर हर हिस्सा फिर से अपना परिचय देगा।';
 	@override late final _Translations$tour$spaces$hi spaces = _Translations$tour$spaces$hi._(_root);
 	@override late final _Translations$tour$steps$hi steps = _Translations$tour$steps$hi._(_root);
+}
+
+// Path: books
+class _Translations$books$hi extends Translations$books$fr {
+	_Translations$books$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'पुस्तकें';
+	@override String get moreSubtitle => 'ZTF Books की सूची';
+	@override String get search => 'शीर्षक, लेखक या विषय';
+	@override String get free => 'मुफ़्त';
+	@override String get freeRow => 'मुफ़्त पढ़ने के लिए';
+	@override String get newest => 'नई पुस्तकें';
+	@override String get series => 'शृंखलाएँ';
+	@override String get topics => 'विषय';
+	@override String get none => 'कोई पुस्तक मेल नहीं खाती।';
+	@override String get language => 'पुस्तकों की भाषा';
+	@override String get allLanguages => 'सभी भाषाएँ';
+	@override String get source => 'ZTF Books की सूची';
+	@override String get about => 'पुस्तक के बारे में';
+	@override String get readMore => 'और पढ़ो';
+	@override String get editions => 'अन्य भाषाओं में';
+	@override String get readFree => 'मुफ़्त पढ़ो';
+	@override String get freeNote => 'ZTF Books की साइट पर मुफ़्त उपलब्ध।';
+	@override String get openApp => 'ZTF Books ऐप देखो';
+	@override String get appNote => 'यह पुस्तक ZTF Books ऐप में पढ़ी जाती है।';
+	@override String get bookPage => 'पुस्तक का पेज देखो';
+	@override String get addReading => 'मेरी पढ़ाई में जोड़ो';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} पुस्तक',
+		other: '${n} पुस्तकें',
+	);
 }
 
 // Path: welcome.seek
@@ -4493,6 +4625,36 @@ class _Translations$souls$csv$hi extends Translations$souls$csv$fr {
 	@override String get stage => 'चरण';
 	@override String get next => 'अगला संपर्क';
 	@override String get notes => 'नोट';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$hi extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'इससे शुरू करो';
+	@override String get message => 'तीन बिंदुओं का संदेश';
+	@override String get study => 'बाइबल अध्ययन';
+	@override String get blank => 'खाली पन्ना';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$hi extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'परिचय';
+	@override String get first => 'पहला बिंदु';
+	@override String get second => 'दूसरा बिंदु';
+	@override String get third => 'तीसरा बिंदु';
+	@override String get conclusion => 'निष्कर्ष और बुलाहट';
+	@override String get says => 'वचन क्या कहता है';
+	@override String get means => 'इसका क्या अर्थ है';
+	@override String get changes => 'यह हमारे लिए क्या बदलता है';
 }
 
 // Path: finances.envelopes
@@ -7524,6 +7686,8 @@ extension on TranslationsHi {
 			'premium.welcome.statsText' => 'हफ़्ते दर हफ़्ते उनकी प्रगति।',
 			'premium.welcome.offlineText' => 'संदेश कहीं भी सुनो।',
 			'premium.welcome.supportText' => 'ऐप पूरी संगति के लिए चलता और बढ़ता है।',
+			'premium.sermonsTitle' => 'तुम्हारे नोट्स और उपदेश',
+			'premium.sermonsText' => 'जितने चाहो उतने नोट्स और उपदेश, PDF के साथ।',
 			'homeWidget.title' => 'आज',
 			'homeWidget.done' => 'हो गया',
 			'homeWidget.todo' => 'भरना बाकी',
@@ -7994,10 +8158,10 @@ extension on TranslationsHi {
 			'bible.searchThemesAll' => 'सभी देखें',
 			'bible.open' => ({required Object reference}) => '${reference} खोलें',
 			'bible.previous' => 'पिछला अध्याय',
-			'bible.next' => 'अगला अध्याय',
-			'bible.markRead' => 'मैंने यह अध्याय पढ़ लिया',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'अगला अध्याय',
+			'bible.markRead' => 'मैंने यह अध्याय पढ़ लिया',
 			'bible.markedRead' => 'आज पढ़ा गया',
 			'bible.markReadHint' => 'आपकी रिपोर्ट में “बाइबल पठन” में 1 अध्याय जोड़ता है।',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'रिपोर्ट: आज ${n} अध्याय पढ़ा', other: 'रिपोर्ट: आज ${n} अध्याय पढ़े', ), 
@@ -8508,10 +8672,10 @@ extension on TranslationsHi {
 			'documents.admin.edit' => 'दस्तावेज़ संपादित करें',
 			'documents.admin.empty' => 'अभी कोई दस्तावेज़ नहीं। प्रकाशित करने के लिए « नया दस्तावेज़ » दबाएँ।',
 			'documents.admin.file' => 'फ़ाइल',
-			'documents.admin.pickFile' => 'PDF या Word फ़ाइल चुनें',
-			'documents.admin.fileHint' => 'फ़ाइलें या आपके फ़ोन से · अधिकतम 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'PDF या Word फ़ाइल चुनें',
+			'documents.admin.fileHint' => 'फ़ाइलें या आपके फ़ोन से · अधिकतम 10 MB',
 			'documents.admin.replace' => 'बदलें',
 			'documents.admin.uploading' => 'फ़ाइल भेजी जा रही है…',
 			'documents.admin.tooLarge' => 'यह फ़ाइल बहुत बड़ी है (अधिकतम 10 MB)।',
@@ -8882,6 +9046,87 @@ extension on TranslationsHi {
 			'souls.prayerTitle' => 'एक आत्मा के लिए प्रार्थना करो',
 			'souls.prayerBody' => 'आज के व्यक्ति के लिए प्रार्थना करने को कुछ समय निकालो।',
 			'souls.prayerChannel' => 'आत्माओं के लिए प्रार्थना',
+			'notebook.title' => 'मेरी नोटबुक',
+			'notebook.moreSubtitle' => 'आराधना, शिक्षाएँ, जो तुम याद रखते हो',
+			'notebook.add' => 'नया नोट',
+			'notebook.search' => 'मेरे नोट्स में खोजो…',
+			'notebook.empty' => 'यहाँ लिखो कि किसी आराधना या शिक्षा से तुमने क्या पाया, और क्या अमल में लाना चाहते हो।',
+			'notebook.none' => 'कोई नोट मेल नहीं खाता।',
+			'notebook.speakerHint' => 'किसने सिखाया? (वैकल्पिक)',
+			'notebook.practice' => 'अमल में लाना है',
+			'notebook.practiceHint' => 'मैं क्या करने का निर्णय लेता/लेती हूँ',
+			'notebook.practiceShort' => 'अमल करना है',
+			'notebook.momentHint' => 'यहाँ से तुमने क्या पाया…',
+			'notebook.listenFrom' => ({required Object time}) => '${time} से सुनो',
+			'notebook.take' => 'नोट्स लो',
+			'notebook.deleteTitle' => 'यह नोट मिटाना है?',
+			'notebook.tooLong' => 'यह नोट बहुत लंबा है: बाकी दूसरे नोट में लिखो।',
+			'notebook.limitTitle' => 'Premium के साथ और नोट्स',
+			'notebook.limitText' => 'Premium के बिना तुम 5 नोट्स रख सकते हो, और जो तुम्हारे पास हैं वे तुम्हारे ही रहेंगे। Premium के साथ: जितने चाहो, और छापने के लिए PDF में भी।',
+			'notebook.heading' => 'शीर्षक',
+			'notebook.key' => 'याद रखने लायक',
+			'notebook.keyHint' => 'जो मैं याद रखना चाहता/चाहती हूँ',
+			'notebook.list' => 'सूची',
+			'notebook.hideKeyboard' => 'कीबोर्ड बंद करो',
+			'notebook.momentAt' => ({required Object time}) => '${time} पर लिखो',
+			'notebook.undo' => 'पिछला बदलाव वापस लो',
+			'notebook.redo' => 'फिर से करो',
+			'notebook.arrange' => 'क्रम बदलो',
+			'notebook.pin' => 'पिन करो',
+			'notebook.unpin' => 'पिन हटाओ',
+			'notebook.pinned' => 'पिन किए हुए',
+			'notebook.reread' => 'फिर पढ़ो',
+			'notebook.verses' => 'वचन',
+			'notebook.practiceDone' => 'पूरे हुए',
+			'notebook.practiceEmpty' => 'किसी नोट में «अमल करना है» छुओ: जो तुम करने का निर्णय लेते हो वह यहाँ जमा होता है, चाहो तो याद दिलाने के साथ।',
+			'notebook.versesEmpty' => 'जो वचन तुम अपने नोट्स में जोड़ते हो, वे यहाँ बाइबल के क्रम में मिलते हैं।',
+			'notebook.tipVerse' => 'नोट में «यूहन्ना 3:16» लिखो: वचन अपने पाठ के साथ सुझाया जाएगा।',
+			'notebook.tipMoment' => 'शिक्षा सुनते समय, जो मिनट सुन रहे हो उसे रख लो: एक स्पर्श से वह फिर बजेगा।',
+			'notebook.tipPractice' => 'जो करने का निर्णय लो उसे लिखो, याद दिलाने का समय चुनो, और पूरा होने पर निशान लगाओ।',
+			'notebook.saved' => 'सहेजा गया',
+			'notebook.resume' => 'मेरा नोट जारी रखो',
+			'sermons.title' => 'मेरे उपदेश',
+			'sermons.moreSubtitle' => 'अपने संदेश तैयार करो, सुनाओ और सँभालकर रखो',
+			'sermons.add' => 'नया उपदेश',
+			'sermons.search' => 'उपदेश खोजो…',
+			'sermons.empty' => 'अपना अगला संदेश यहाँ तैयार करो: रूपरेखा, वचन और नोट्स। फिर इसे अपने फ़ोन से सुनाओ।',
+			'sermons.none' => 'कोई उपदेश नहीं मिला।',
+			'sermons.untitled' => 'बिना शीर्षक',
+			'sermons.starts.title' => 'इससे शुरू करो',
+			'sermons.starts.message' => 'तीन बिंदुओं का संदेश',
+			'sermons.starts.study' => 'बाइबल अध्ययन',
+			'sermons.starts.blank' => 'खाली पन्ना',
+			'sermons.outline.intro' => 'परिचय',
+			'sermons.outline.first' => 'पहला बिंदु',
+			'sermons.outline.second' => 'दूसरा बिंदु',
+			'sermons.outline.third' => 'तीसरा बिंदु',
+			'sermons.outline.conclusion' => 'निष्कर्ष और बुलाहट',
+			'sermons.outline.says' => 'वचन क्या कहता है',
+			'sermons.outline.means' => 'इसका क्या अर्थ है',
+			'sermons.outline.changes' => 'यह हमारे लिए क्या बदलता है',
+			'sermons.titleHint' => 'संदेश का शीर्षक',
+			'sermons.placeHint' => 'कहाँ? (वैकल्पिक)',
+			'sermons.pointHint' => 'इस भाग का शीर्षक',
+			'sermons.textHint' => 'यहाँ लिखो…',
+			'sermons.point' => 'बिंदु',
+			'sermons.passage' => 'वचन',
+			'sermons.length' => 'तय अवधि',
+			'sermons.estimate' => ({required Object time}) => 'सुनाने में लगभग ${time}',
+			'sermons.move' => 'खिसकाओ',
+			'sermons.preach' => 'प्रचार करो',
+			'sermons.left' => ({required Object time}) => '${time} बाकी',
+			'sermons.over' => ({required Object time}) => '${time} ज़्यादा',
+			'sermons.nextPoint' => 'अगला बिंदु',
+			'sermons.previousPoint' => 'पिछला बिंदु',
+			'sermons.finishTitle' => 'क्या तुमने पूरा कर लिया?',
+			'sermons.note' => 'लिख लो कि मैंने इसे सुनाया',
+			'sermons.leave' => 'बिना लिखे निकलो',
+			'sermons.noted' => 'लिख लिया',
+			'sermons.deleteTitle' => 'यह उपदेश हटाएँ?',
+			'sermons.tooLong' => 'यह उपदेश बहुत लंबा है: बाकी हिस्सा दूसरे में शुरू करो।',
+			'sermons.limitTitle' => 'Premium के साथ और उपदेश',
+			'sermons.limitText' => 'Premium के बिना तुम एक समय में एक उपदेश तैयार करते हो, और जो तुम्हारे पास है वह तुम्हारा ही रहता है। Premium के साथ: जितने चाहो, और छापने के लिए PDF में।',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} बार सुनाया', other: '${n} बार सुनाया', ), 
 			'finances.reminderTitle' => 'तुम्हारा वित्तीय हिसाब',
 			'finances.reminderBody' => 'महीना ख़त्म हो रहा है: परमेश्वर के सामने अपना हिसाब देखने के लिए दो मिनट निकालो।',
 			'finances.reminderChannel' => 'महीने का वित्तीय हिसाब',
@@ -8941,6 +9186,8 @@ extension on TranslationsHi {
 			'finances.addEnvelope' => 'लिफ़ाफ़ा जोड़ो',
 			'finances.envelopeName' => 'लिफ़ाफ़े का नाम',
 			'finances.savingsTitle' => 'बचत',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => 'इस महीने तुम्हारी आय का ${percent}',
 			'finances.savingsGoal' => ({required Object percent}) => 'लक्ष्य: ${percent}',
 			'finances.savingsBalance' => 'कुल बचत',
@@ -9024,8 +9271,6 @@ extension on TranslationsHi {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'परमेश्वर को दिया',
 			'finances.report.faithful' => 'दशमांश में विश्वासयोग्य',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'भेंट',
 			'finances.report.savings' => 'बचत',
 			'finances.report.debts' => 'कर्ज़',
@@ -9455,6 +9700,8 @@ extension on TranslationsHi {
 			'gamification.cap.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} रिपोर्ट वाला दिन बाकी', other: '${n} रिपोर्ट वाले दिन बाकी', ), 
 			'gamification.cap.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रार्थना-समय बाकी', other: '${n} प्रार्थना-समय बाकी', ), 
 			'gamification.cap.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय बाकी', other: '${n} अध्याय बाकी', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.suggestReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} रिपोर्ट वाला दिन', other: '${n} रिपोर्ट वाले दिन', ), 
 			'gamification.cap.suggestRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रार्थना-समय', other: '${n} प्रार्थना-समय', ), 
 			'gamification.cap.suggestChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 
@@ -9538,8 +9785,6 @@ extension on TranslationsHi {
 			'reading.pick' => 'तुम कौन सी किताब पढ़ रहे हो?',
 			'reading.mine' => 'मेरी चालू किताबें',
 			'reading.choose' => 'पढ़ी गई किताब चुनें',
-			_ => null,
-		} ?? switch (path) {
 			'reading.change' => 'बदलें',
 			'reading.current' => 'चालू किताब',
 			'reading.readUpTo' => ({required Object page}) => 'पन्ना ${page} तक पढ़ चुके',
@@ -9574,6 +9819,7 @@ extension on TranslationsHi {
 			'reading.editTitle' => 'किताब बदलें',
 			'reading.save' => 'सहेजें',
 			'reading.saved' => 'किताब बदली गई।',
+			'reading.already' => 'यह पुस्तक पहले से तुम्हारी पढ़ाई में है।',
 			'games.soonTitle' => 'खेल जल्द आ रहे हैं',
 			'games.soonText' => 'खेलते हुए वचन सीखो: स्तर, अंक और सदस्यों के बीच लीडरबोर्ड। बस थोड़ा और धैर्य रखो!',
 			'games.start' => 'शुरू करो',
@@ -9840,6 +10086,28 @@ extension on TranslationsHi {
 			'tour.steps.documentsCategories.text' => 'पुस्तकालय को विषय दर विषय देखो।',
 			'tour.steps.notificationsInbox.title' => 'घोषणाएँ',
 			'tour.steps.notificationsInbox.text' => 'तुम्हारे अगुवों की खबरें यहाँ आती हैं, उनकी तस्वीरों और PDF के साथ।',
+			'books.title' => 'पुस्तकें',
+			'books.moreSubtitle' => 'ZTF Books की सूची',
+			'books.search' => 'शीर्षक, लेखक या विषय',
+			'books.free' => 'मुफ़्त',
+			'books.freeRow' => 'मुफ़्त पढ़ने के लिए',
+			'books.newest' => 'नई पुस्तकें',
+			'books.series' => 'शृंखलाएँ',
+			'books.topics' => 'विषय',
+			'books.none' => 'कोई पुस्तक मेल नहीं खाती।',
+			'books.language' => 'पुस्तकों की भाषा',
+			'books.allLanguages' => 'सभी भाषाएँ',
+			'books.source' => 'ZTF Books की सूची',
+			'books.about' => 'पुस्तक के बारे में',
+			'books.readMore' => 'और पढ़ो',
+			'books.editions' => 'अन्य भाषाओं में',
+			'books.readFree' => 'मुफ़्त पढ़ो',
+			'books.freeNote' => 'ZTF Books की साइट पर मुफ़्त उपलब्ध।',
+			'books.openApp' => 'ZTF Books ऐप देखो',
+			'books.appNote' => 'यह पुस्तक ZTF Books ऐप में पढ़ी जाती है।',
+			'books.bookPage' => 'पुस्तक का पेज देखो',
+			'books.addReading' => 'मेरी पढ़ाई में जोड़ो',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पुस्तक', other: '${n} पुस्तकें', ), 
 			_ => null,
 		};
 	}

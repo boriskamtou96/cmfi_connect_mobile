@@ -1320,7 +1320,9 @@
       "statsText": "Hur de växer, vecka för vecka.",
       "offlineText": "Lyssna på budskapen var som helst.",
       "supportText": "Appen lever och växer för hela gemenskapen."
-    }
+    },
+    "sermonsTitle": "Dina anteckningar, dina predikningar",
+    "sermonsText": "Så många anteckningar och predikningar du vill, med PDF:er."
   },
   "homeWidget": {
     "title": "Idag",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Ta en stund och be för dagens person.",
     "prayerChannel": "Bön för själar"
   },
+  "notebook": {
+    "title": "Min anteckningsbok",
+    "moreSubtitle": "Gudstjänster, undervisning, det du tar med dig",
+    "add": "Ny anteckning",
+    "search": "Sök i mina anteckningar…",
+    "empty": "Skriv här vad du tar med dig från en gudstjänst eller en undervisning, och vad du vill omsätta i praktiken.",
+    "none": "Ingen anteckning matchar.",
+    "speakerHint": "Vem talade? (valfritt)",
+    "practice": "Att omsätta i praktiken",
+    "practiceHint": "Det jag bestämmer mig för att göra",
+    "practiceShort": "I praktiken",
+    "momentHint": "Det du tar med dig härifrån…",
+    "listenFrom": "Lyssna från {time}",
+    "take": "Anteckna",
+    "deleteTitle": "Ta bort den här anteckningen?",
+    "tooLong": "Anteckningen är för lång: fortsätt i en ny.",
+    "limitTitle": "Fler anteckningar med Premium",
+    "limitText": "Utan Premium behåller du 5 anteckningar, och de du har förblir dina. Med Premium: så många du vill, även som PDF att skriva ut.",
+    "heading": "Rubrik",
+    "key": "Att minnas",
+    "keyHint": "Det jag vill minnas",
+    "list": "Lista",
+    "hideKeyboard": "Stäng tangentbordet",
+    "momentAt": "Anteckna vid {time}",
+    "undo": "Ångra senaste ändringen",
+    "redo": "Gör om",
+    "arrange": "Ändra ordning",
+    "pin": "Fäst",
+    "unpin": "Lossa",
+    "pinned": "Fästa",
+    "reread": "Läs igen",
+    "verses": "Verser",
+    "practiceDone": "Gjorda",
+    "practiceEmpty": "Tryck på praktikknappen i en anteckning: det du bestämmer dig för att göra samlas här, med en påminnelse om du vill.",
+    "versesEmpty": "Verserna du lägger till i dina anteckningar samlas här, i Bibelns ordning.",
+    "tipVerse": "Skriv ”John 3:16” i en anteckning: versen föreslås med sin text.",
+    "tipMoment": "Spara minuten du hör under en undervisning: ett tryck spelar upp den igen.",
+    "tipPractice": "Skriv det du bestämmer dig för att göra, välj en påminnelse och bocka av när det är gjort.",
+    "saved": "Sparat",
+    "resume": "Fortsätt min anteckning"
+  },
+  "sermons": {
+    "title": "Mina predikningar",
+    "moreSubtitle": "Förbered, predika och spara dina budskap",
+    "add": "Ny predikan",
+    "search": "Sök en predikan…",
+    "empty": "Förbered ditt nästa budskap här: din disposition, verserna, dina anteckningar. Predika det sedan från telefonen.",
+    "none": "Ingen predikan matchar.",
+    "untitled": "Utan titel",
+    "starts": {
+      "title": "Börja med",
+      "message": "Ett budskap i tre punkter",
+      "study": "Ett bibelstudium",
+      "blank": "En tom sida"
+    },
+    "outline": {
+      "intro": "Inledning",
+      "first": "Första punkten",
+      "second": "Andra punkten",
+      "third": "Tredje punkten",
+      "conclusion": "Avslutning och kallelse",
+      "says": "Vad texten säger",
+      "means": "Vad det betyder",
+      "changes": "Vad det förändrar för oss"
+    },
+    "titleHint": "Budskapets titel",
+    "placeHint": "Var? (valfritt)",
+    "pointHint": "Titel på den här delen",
+    "textHint": "Skriv här…",
+    "point": "Punkt",
+    "passage": "Vers",
+    "length": "Planerad längd",
+    "estimate": "Ungefär {time} att predika",
+    "move": "Flytta",
+    "preach": "Predika",
+    "left": "{time} kvar",
+    "over": "{time} över",
+    "nextPoint": "Nästa punkt",
+    "previousPoint": "Föregående punkt",
+    "finishTitle": "Är du klar?",
+    "note": "Notera att jag har predikat den",
+    "leave": "Lämna utan att notera",
+    "noted": "Noterat",
+    "deleteTitle": "Ta bort den här predikan?",
+    "tooLong": "Den här predikan är för lång: börja fortsättningen i en annan.",
+    "limitTitle": "Fler predikningar med Premium",
+    "limitText": "Utan Premium förbereder du en predikan i taget, och den du har förblir din. Med Premium: så många du vill, och som PDF att skriva ut.",
+    "preached(plural, param=n)": {
+      "one": "Predikad {n} gång",
+      "other": "Predikad {n} gånger"
+    }
+  },
   "finances": {
     "reminderTitle": "Din ekonomiska genomgång",
     "reminderBody": "Månaden tar slut: ta två minuter och gå igenom den inför Gud.",
@@ -4070,7 +4164,8 @@
     "edit": "Redigera",
     "editTitle": "Redigera boken",
     "save": "Spara",
-    "saved": "Boken har uppdaterats."
+    "saved": "Boken har uppdaterats.",
+    "already": "Den här boken finns redan i din läsning."
   },
   "games": {
     "soonTitle": "Spelen kommer snart",
@@ -4474,6 +4569,33 @@
         "title": "Meddelanden",
         "text": "Nyheter från dina ledare kommer hit, med deras bilder och PDF-filer."
       }
+    }
+  },
+  "books": {
+    "title": "Böcker",
+    "moreSubtitle": "Katalogen från ZTF Books",
+    "search": "Titel, författare eller tema",
+    "free": "Gratis",
+    "freeRow": "Läs gratis",
+    "newest": "Nyheter",
+    "series": "Serier",
+    "topics": "Teman",
+    "none": "Ingen bok matchar.",
+    "language": "Böckernas språk",
+    "allLanguages": "Alla språk",
+    "source": "Katalogen från ZTF Books",
+    "about": "Om boken",
+    "readMore": "Läs mer",
+    "editions": "På andra språk",
+    "readFree": "Läs gratis",
+    "freeNote": "Gratis på ZTF Books webbplats.",
+    "openApp": "Visa appen ZTF Books",
+    "appNote": "Den här boken läses i appen ZTF Books.",
+    "bookPage": "Visa bokens sida",
+    "addReading": "Lägg till i min läsning",
+    "count(plural, param=n)": {
+      "one": "{n} bok",
+      "other": "{n} böcker"
     }
   }
 }

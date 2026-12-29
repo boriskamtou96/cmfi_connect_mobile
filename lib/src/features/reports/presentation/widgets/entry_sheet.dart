@@ -14,6 +14,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/date_extensions.dart';
 import '../../../../core/widgets/adaptive_pickers.dart';
+import '../../../../core/widgets/book_cover.dart';
 import '../../../../core/widgets/code_chip.dart';
 import '../../../../core/widgets/rolling_text.dart';
 import '../../application/reading_books.dart';
@@ -21,7 +22,6 @@ import '../../application/report_item_texts.dart';
 import '../../domain/daily_report.dart';
 import '../../domain/reading_book.dart';
 import '../../domain/standard_item.dart';
-import '../reading/book_cover.dart';
 import '../reading/book_sheets.dart';
 
 /// What the sheet answers: the new values, or null values to clear the item.

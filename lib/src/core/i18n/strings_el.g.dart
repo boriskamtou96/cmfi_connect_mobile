@@ -85,6 +85,8 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$el meditation = _Translations$meditation$el._(_root);
 	@override late final _Translations$memorize$el memorize = _Translations$memorize$el._(_root);
 	@override late final _Translations$souls$el souls = _Translations$souls$el._(_root);
+	@override late final _Translations$notebook$el notebook = _Translations$notebook$el._(_root);
+	@override late final _Translations$sermons$el sermons = _Translations$sermons$el._(_root);
 	@override late final _Translations$finances$el finances = _Translations$finances$el._(_root);
 	@override late final _Translations$fasts$el fasts = _Translations$fasts$el._(_root);
 	@override late final _Translations$received$el received = _Translations$received$el._(_root);
@@ -100,6 +102,7 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$el sheetImport = _Translations$sheetImport$el._(_root);
 	@override late final _Translations$donation$el donation = _Translations$donation$el._(_root);
 	@override late final _Translations$tour$el tour = _Translations$tour$el._(_root);
+	@override late final _Translations$books$el books = _Translations$books$el._(_root);
 }
 
 // Path: app
@@ -896,6 +899,8 @@ class _Translations$premium$el extends Translations$premium$fr {
 	@override String get exportTitle => 'Εξαγωγή και εισαγωγή της αναφοράς σου';
 	@override String get exportText => 'Ανά εβδομάδα ή ανά μήνα, σε PDF ή Excel.';
 	@override late final _Translations$premium$welcome$el welcome = _Translations$premium$welcome$el._(_root);
+	@override String get sermonsTitle => 'Σημειώσεις και κηρύγματα';
+	@override String get sermonsText => 'Όσες σημειώσεις και κηρύγματα θέλεις, με τα PDF τους.';
 }
 
 // Path: homeWidget
@@ -2078,6 +2083,98 @@ class _Translations$souls$el extends Translations$souls$fr {
 	@override String get prayerChannel => 'Προσευχή για ψυχές';
 }
 
+// Path: notebook
+class _Translations$notebook$el extends Translations$notebook$fr {
+	_Translations$notebook$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Το σημειωματάριό μου';
+	@override String get moreSubtitle => 'Συναθροίσεις, διδασκαλίες, ό,τι κρατάς';
+	@override String get add => 'Νέα σημείωση';
+	@override String get search => 'Αναζήτηση στις σημειώσεις μου…';
+	@override String get empty => 'Γράψε εδώ ό,τι κρατάς από μια συνάθροιση ή μια διδασκαλία και ό,τι θέλεις να κάνεις πράξη.';
+	@override String get none => 'Καμία σημείωση δεν ταιριάζει.';
+	@override String get speakerHint => 'Ποιος μίλησε; (προαιρετικό)';
+	@override String get practice => 'Να γίνουν πράξη';
+	@override String get practiceHint => 'Τι αποφασίζω να κάνω';
+	@override String get practiceShort => 'Για πράξη';
+	@override String get momentHint => 'Τι κρατάς από εδώ…';
+	@override String listenFrom({required Object time}) => 'Άκουσε από το ${time}';
+	@override String get take => 'Κράτα σημειώσεις';
+	@override String get deleteTitle => 'Διαγραφή αυτής της σημείωσης;';
+	@override String get tooLong => 'Αυτή η σημείωση είναι πολύ μεγάλη: συνέχισε σε μια άλλη.';
+	@override String get limitTitle => 'Περισσότερες σημειώσεις με το Premium';
+	@override String get limitText => 'Χωρίς Premium κρατάς 5 σημειώσεις, και όσες έχεις παραμένουν δικές σου. Με το Premium: όσες θέλεις, και σε PDF για εκτύπωση.';
+	@override String get heading => 'Τίτλος';
+	@override String get key => 'Να θυμάμαι';
+	@override String get keyHint => 'Τι θέλω να θυμάμαι';
+	@override String get list => 'Λίστα';
+	@override String get hideKeyboard => 'Κλείσιμο πληκτρολογίου';
+	@override String momentAt({required Object time}) => 'Σημείωσε στο ${time}';
+	@override String get undo => 'Αναίρεση τελευταίας αλλαγής';
+	@override String get redo => 'Επανάληψη';
+	@override String get arrange => 'Αναδιάταξη';
+	@override String get pin => 'Καρφίτσωμα';
+	@override String get unpin => 'Ξεκαρφίτσωμα';
+	@override String get pinned => 'Καρφιτσωμένες';
+	@override String get reread => 'Διάβασε ξανά';
+	@override String get verses => 'Εδάφια';
+	@override String get practiceDone => 'Έγιναν';
+	@override String get practiceEmpty => 'Σε μια σημείωση, πάτησε «Για πράξη»: ό,τι αποφασίζεις να κάνεις μαζεύεται εδώ, με υπενθύμιση αν θέλεις.';
+	@override String get versesEmpty => 'Τα εδάφια που προσθέτεις στις σημειώσεις σου μαζεύονται εδώ, με τη σειρά της Βίβλου.';
+	@override String get tipVerse => 'Γράψε «John 3:16» σε μια σημείωση: σου προτείνεται το εδάφιο με το κείμενό του.';
+	@override String get tipMoment => 'Σε μια διδασκαλία, κράτησε το λεπτό που ακούς: ένα πάτημα το ξαναπαίζει.';
+	@override String get tipPractice => 'Γράψε τι αποφασίζεις να κάνεις, διάλεξε υπενθύμιση και σημείωσέ το όταν γίνει.';
+	@override String get saved => 'Αποθηκεύτηκε';
+	@override String get resume => 'Συνέχισε τη σημείωσή μου';
+}
+
+// Path: sermons
+class _Translations$sermons$el extends Translations$sermons$fr {
+	_Translations$sermons$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Τα κηρύγματά μου';
+	@override String get moreSubtitle => 'Ετοίμασε, κήρυξε και κράτησε τα μηνύματά σου';
+	@override String get add => 'Νέο κήρυγμα';
+	@override String get search => 'Αναζήτησε κήρυγμα…';
+	@override String get empty => 'Ετοίμασε εδώ το επόμενο μήνυμά σου: το σχέδιο, τα εδάφια, τις σημειώσεις σου. Μετά κήρυξέ το από το κινητό σου.';
+	@override String get none => 'Κανένα κήρυγμα δεν ταιριάζει.';
+	@override String get untitled => 'Χωρίς τίτλο';
+	@override late final _Translations$sermons$starts$el starts = _Translations$sermons$starts$el._(_root);
+	@override late final _Translations$sermons$outline$el outline = _Translations$sermons$outline$el._(_root);
+	@override String get titleHint => 'Τίτλος του μηνύματος';
+	@override String get placeHint => 'Πού; (προαιρετικό)';
+	@override String get pointHint => 'Τίτλος αυτού του μέρους';
+	@override String get textHint => 'Γράψε εδώ…';
+	@override String get point => 'Σημείο';
+	@override String get passage => 'Εδάφιο';
+	@override String get length => 'Προβλεπόμενη διάρκεια';
+	@override String estimate({required Object time}) => 'Περίπου ${time} κηρύγματος';
+	@override String get move => 'Μετακίνηση';
+	@override String get preach => 'Κήρυξε';
+	@override String left({required Object time}) => 'Απομένουν ${time}';
+	@override String over({required Object time}) => '${time} παραπάνω';
+	@override String get nextPoint => 'Επόμενο σημείο';
+	@override String get previousPoint => 'Προηγούμενο σημείο';
+	@override String get finishTitle => 'Τελείωσες;';
+	@override String get note => 'Σημείωσε ότι το κήρυξα';
+	@override String get leave => 'Έξοδος χωρίς σημείωση';
+	@override String get noted => 'Σημειώθηκε';
+	@override String get deleteTitle => 'Διαγραφή αυτού του κηρύγματος;';
+	@override String get tooLong => 'Αυτό το κήρυγμα είναι πολύ μεγάλο: ξεκίνα τη συνέχεια σε άλλο.';
+	@override String get limitTitle => 'Περισσότερα κηρύγματα με Premium';
+	@override String get limitText => 'Χωρίς Premium ετοιμάζεις ένα κήρυγμα τη φορά, και αυτό που έχεις παραμένει δικό σου. Με Premium: όσα θέλεις, και σε PDF για εκτύπωση.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: 'Κηρύχθηκε ${n} φορά',
+		other: 'Κηρύχθηκε ${n} φορές',
+	);
+}
+
 // Path: finances
 class _Translations$finances$el extends Translations$finances$fr {
 	_Translations$finances$el._(TranslationsEl root) : this._root = root, super.internal(root);
@@ -2515,6 +2612,7 @@ class _Translations$reading$el extends Translations$reading$fr {
 	@override String get editTitle => 'Επεξεργασία του βιβλίου';
 	@override String get save => 'Αποθήκευση';
 	@override String get saved => 'Το βιβλίο ενημερώθηκε.';
+	@override String get already => 'Αυτό το βιβλίο είναι ήδη στα αναγνώσματά σου.';
 }
 
 // Path: games
@@ -2719,6 +2817,40 @@ class _Translations$tour$el extends Translations$tour$fr {
 	@override String get replayed => 'Έγινε: κάθε χώρος θα συστηθεί ξανά στην επόμενη επίσκεψή σου.';
 	@override late final _Translations$tour$spaces$el spaces = _Translations$tour$spaces$el._(_root);
 	@override late final _Translations$tour$steps$el steps = _Translations$tour$steps$el._(_root);
+}
+
+// Path: books
+class _Translations$books$el extends Translations$books$fr {
+	_Translations$books$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Βιβλία';
+	@override String get moreSubtitle => 'Ο κατάλογος του ZTF Books';
+	@override String get search => 'Τίτλος, συγγραφέας ή θέμα';
+	@override String get free => 'Δωρεάν';
+	@override String get freeRow => 'Για δωρεάν ανάγνωση';
+	@override String get newest => 'Νέα';
+	@override String get series => 'Σειρές';
+	@override String get topics => 'Θέματα';
+	@override String get none => 'Κανένα βιβλίο δεν ταιριάζει.';
+	@override String get language => 'Γλώσσα των βιβλίων';
+	@override String get allLanguages => 'Όλες οι γλώσσες';
+	@override String get source => 'Κατάλογος του ZTF Books';
+	@override String get about => 'Για το βιβλίο';
+	@override String get readMore => 'Διάβασε περισσότερα';
+	@override String get editions => 'Σε άλλες γλώσσες';
+	@override String get readFree => 'Διάβασε δωρεάν';
+	@override String get freeNote => 'Προσφέρεται στον ιστότοπο του ZTF Books.';
+	@override String get openApp => 'Δες την εφαρμογή ZTF Books';
+	@override String get appNote => 'Αυτό το βιβλίο διαβάζεται στην εφαρμογή ZTF Books.';
+	@override String get bookPage => 'Δες τη σελίδα του βιβλίου';
+	@override String get addReading => 'Προσθήκη στα αναγνώσματά μου';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} βιβλίο',
+		other: '${n} βιβλία',
+	);
 }
 
 // Path: welcome.seek
@@ -4497,6 +4629,36 @@ class _Translations$souls$csv$el extends Translations$souls$csv$fr {
 	@override String get stage => 'Στάδιο';
 	@override String get next => 'Επόμενη επικοινωνία';
 	@override String get notes => 'Σημειώσεις';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$el extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ξεκίνα με';
+	@override String get message => 'Μήνυμα σε τρία σημεία';
+	@override String get study => 'Μελέτη της Βίβλου';
+	@override String get blank => 'Κενή σελίδα';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$el extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Εισαγωγή';
+	@override String get first => 'Πρώτο σημείο';
+	@override String get second => 'Δεύτερο σημείο';
+	@override String get third => 'Τρίτο σημείο';
+	@override String get conclusion => 'Συμπέρασμα και κάλεσμα';
+	@override String get says => 'Τι λέει το κείμενο';
+	@override String get means => 'Τι σημαίνει';
+	@override String get changes => 'Τι αλλάζει για εμάς';
 }
 
 // Path: finances.envelopes
@@ -7538,6 +7700,8 @@ extension on TranslationsEl {
 			'premium.welcome.statsText' => 'Πώς μεγαλώνουν, εβδομάδα με την εβδομάδα.',
 			'premium.welcome.offlineText' => 'Άκουσε τα μηνύματα οπουδήποτε.',
 			'premium.welcome.supportText' => 'Η εφαρμογή ζει και μεγαλώνει για όλη την κοινωνία των πιστών.',
+			'premium.sermonsTitle' => 'Σημειώσεις και κηρύγματα',
+			'premium.sermonsText' => 'Όσες σημειώσεις και κηρύγματα θέλεις, με τα PDF τους.',
 			'homeWidget.title' => 'Σήμερα',
 			'homeWidget.done' => 'Έτοιμο',
 			'homeWidget.todo' => 'Προς συμπλήρωση',
@@ -8008,10 +8172,10 @@ extension on TranslationsEl {
 			'bible.searchThemesAll' => 'Δες όλα',
 			'bible.open' => ({required Object reference}) => 'Άνοιγμα: ${reference}',
 			'bible.previous' => 'Προηγούμενο κεφάλαιο',
-			'bible.next' => 'Επόμενο κεφάλαιο',
-			'bible.markRead' => 'Διάβασα αυτό το κεφάλαιο',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Επόμενο κεφάλαιο',
+			'bible.markRead' => 'Διάβασα αυτό το κεφάλαιο',
 			'bible.markedRead' => 'Διαβάστηκε σήμερα',
 			'bible.markReadHint' => 'Προσθέτει 1 κεφάλαιο στην «Ανάγνωση Βίβλου» της αναφοράς σου.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Αναφορά: ${n} κεφάλαιο διαβάστηκε σήμερα', other: 'Αναφορά: ${n} κεφάλαια διαβάστηκαν σήμερα', ), 
@@ -8522,10 +8686,10 @@ extension on TranslationsEl {
 			'documents.admin.edit' => 'Επεξεργασία εγγράφου',
 			'documents.admin.empty' => 'Δεν υπάρχει ακόμη έγγραφο. Πάτησε «Νέο έγγραφο» για να δημοσιεύσεις ένα.',
 			'documents.admin.file' => 'Αρχείο',
-			'documents.admin.pickFile' => 'Διάλεξε ένα αρχείο PDF ή Word',
-			'documents.admin.fileHint' => 'Από τα Αρχεία ή το τηλέφωνό σου · έως 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Διάλεξε ένα αρχείο PDF ή Word',
+			'documents.admin.fileHint' => 'Από τα Αρχεία ή το τηλέφωνό σου · έως 10 MB',
 			'documents.admin.replace' => 'Αντικατάσταση',
 			'documents.admin.uploading' => 'Αποστολή του αρχείου…',
 			'documents.admin.tooLarge' => 'Αυτό το αρχείο είναι πολύ μεγάλο (έως 10 MB).',
@@ -8896,6 +9060,87 @@ extension on TranslationsEl {
 			'souls.prayerTitle' => 'Προσευχήσου για μια ψυχή',
 			'souls.prayerBody' => 'Αφιέρωσε μια στιγμή να προσευχηθείς για το άτομο της ημέρας.',
 			'souls.prayerChannel' => 'Προσευχή για ψυχές',
+			'notebook.title' => 'Το σημειωματάριό μου',
+			'notebook.moreSubtitle' => 'Συναθροίσεις, διδασκαλίες, ό,τι κρατάς',
+			'notebook.add' => 'Νέα σημείωση',
+			'notebook.search' => 'Αναζήτηση στις σημειώσεις μου…',
+			'notebook.empty' => 'Γράψε εδώ ό,τι κρατάς από μια συνάθροιση ή μια διδασκαλία και ό,τι θέλεις να κάνεις πράξη.',
+			'notebook.none' => 'Καμία σημείωση δεν ταιριάζει.',
+			'notebook.speakerHint' => 'Ποιος μίλησε; (προαιρετικό)',
+			'notebook.practice' => 'Να γίνουν πράξη',
+			'notebook.practiceHint' => 'Τι αποφασίζω να κάνω',
+			'notebook.practiceShort' => 'Για πράξη',
+			'notebook.momentHint' => 'Τι κρατάς από εδώ…',
+			'notebook.listenFrom' => ({required Object time}) => 'Άκουσε από το ${time}',
+			'notebook.take' => 'Κράτα σημειώσεις',
+			'notebook.deleteTitle' => 'Διαγραφή αυτής της σημείωσης;',
+			'notebook.tooLong' => 'Αυτή η σημείωση είναι πολύ μεγάλη: συνέχισε σε μια άλλη.',
+			'notebook.limitTitle' => 'Περισσότερες σημειώσεις με το Premium',
+			'notebook.limitText' => 'Χωρίς Premium κρατάς 5 σημειώσεις, και όσες έχεις παραμένουν δικές σου. Με το Premium: όσες θέλεις, και σε PDF για εκτύπωση.',
+			'notebook.heading' => 'Τίτλος',
+			'notebook.key' => 'Να θυμάμαι',
+			'notebook.keyHint' => 'Τι θέλω να θυμάμαι',
+			'notebook.list' => 'Λίστα',
+			'notebook.hideKeyboard' => 'Κλείσιμο πληκτρολογίου',
+			'notebook.momentAt' => ({required Object time}) => 'Σημείωσε στο ${time}',
+			'notebook.undo' => 'Αναίρεση τελευταίας αλλαγής',
+			'notebook.redo' => 'Επανάληψη',
+			'notebook.arrange' => 'Αναδιάταξη',
+			'notebook.pin' => 'Καρφίτσωμα',
+			'notebook.unpin' => 'Ξεκαρφίτσωμα',
+			'notebook.pinned' => 'Καρφιτσωμένες',
+			'notebook.reread' => 'Διάβασε ξανά',
+			'notebook.verses' => 'Εδάφια',
+			'notebook.practiceDone' => 'Έγιναν',
+			'notebook.practiceEmpty' => 'Σε μια σημείωση, πάτησε «Για πράξη»: ό,τι αποφασίζεις να κάνεις μαζεύεται εδώ, με υπενθύμιση αν θέλεις.',
+			'notebook.versesEmpty' => 'Τα εδάφια που προσθέτεις στις σημειώσεις σου μαζεύονται εδώ, με τη σειρά της Βίβλου.',
+			'notebook.tipVerse' => 'Γράψε «John 3:16» σε μια σημείωση: σου προτείνεται το εδάφιο με το κείμενό του.',
+			'notebook.tipMoment' => 'Σε μια διδασκαλία, κράτησε το λεπτό που ακούς: ένα πάτημα το ξαναπαίζει.',
+			'notebook.tipPractice' => 'Γράψε τι αποφασίζεις να κάνεις, διάλεξε υπενθύμιση και σημείωσέ το όταν γίνει.',
+			'notebook.saved' => 'Αποθηκεύτηκε',
+			'notebook.resume' => 'Συνέχισε τη σημείωσή μου',
+			'sermons.title' => 'Τα κηρύγματά μου',
+			'sermons.moreSubtitle' => 'Ετοίμασε, κήρυξε και κράτησε τα μηνύματά σου',
+			'sermons.add' => 'Νέο κήρυγμα',
+			'sermons.search' => 'Αναζήτησε κήρυγμα…',
+			'sermons.empty' => 'Ετοίμασε εδώ το επόμενο μήνυμά σου: το σχέδιο, τα εδάφια, τις σημειώσεις σου. Μετά κήρυξέ το από το κινητό σου.',
+			'sermons.none' => 'Κανένα κήρυγμα δεν ταιριάζει.',
+			'sermons.untitled' => 'Χωρίς τίτλο',
+			'sermons.starts.title' => 'Ξεκίνα με',
+			'sermons.starts.message' => 'Μήνυμα σε τρία σημεία',
+			'sermons.starts.study' => 'Μελέτη της Βίβλου',
+			'sermons.starts.blank' => 'Κενή σελίδα',
+			'sermons.outline.intro' => 'Εισαγωγή',
+			'sermons.outline.first' => 'Πρώτο σημείο',
+			'sermons.outline.second' => 'Δεύτερο σημείο',
+			'sermons.outline.third' => 'Τρίτο σημείο',
+			'sermons.outline.conclusion' => 'Συμπέρασμα και κάλεσμα',
+			'sermons.outline.says' => 'Τι λέει το κείμενο',
+			'sermons.outline.means' => 'Τι σημαίνει',
+			'sermons.outline.changes' => 'Τι αλλάζει για εμάς',
+			'sermons.titleHint' => 'Τίτλος του μηνύματος',
+			'sermons.placeHint' => 'Πού; (προαιρετικό)',
+			'sermons.pointHint' => 'Τίτλος αυτού του μέρους',
+			'sermons.textHint' => 'Γράψε εδώ…',
+			'sermons.point' => 'Σημείο',
+			'sermons.passage' => 'Εδάφιο',
+			'sermons.length' => 'Προβλεπόμενη διάρκεια',
+			'sermons.estimate' => ({required Object time}) => 'Περίπου ${time} κηρύγματος',
+			'sermons.move' => 'Μετακίνηση',
+			'sermons.preach' => 'Κήρυξε',
+			'sermons.left' => ({required Object time}) => 'Απομένουν ${time}',
+			'sermons.over' => ({required Object time}) => '${time} παραπάνω',
+			'sermons.nextPoint' => 'Επόμενο σημείο',
+			'sermons.previousPoint' => 'Προηγούμενο σημείο',
+			'sermons.finishTitle' => 'Τελείωσες;',
+			'sermons.note' => 'Σημείωσε ότι το κήρυξα',
+			'sermons.leave' => 'Έξοδος χωρίς σημείωση',
+			'sermons.noted' => 'Σημειώθηκε',
+			'sermons.deleteTitle' => 'Διαγραφή αυτού του κηρύγματος;',
+			'sermons.tooLong' => 'Αυτό το κήρυγμα είναι πολύ μεγάλο: ξεκίνα τη συνέχεια σε άλλο.',
+			'sermons.limitTitle' => 'Περισσότερα κηρύγματα με Premium',
+			'sermons.limitText' => 'Χωρίς Premium ετοιμάζεις ένα κήρυγμα τη φορά, και αυτό που έχεις παραμένει δικό σου. Με Premium: όσα θέλεις, και σε PDF για εκτύπωση.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Κηρύχθηκε ${n} φορά', other: 'Κηρύχθηκε ${n} φορές', ), 
 			'finances.reminderTitle' => 'Ο οικονομικός σου απολογισμός',
 			'finances.reminderBody' => 'Ο μήνας τελειώνει: αφιέρωσε δύο λεπτά για να τον εξετάσεις ενώπιον του Θεού.',
 			'finances.reminderChannel' => 'Μηνιαίος οικονομικός απολογισμός',
@@ -8955,6 +9200,8 @@ extension on TranslationsEl {
 			'finances.addEnvelope' => 'Προσθήκη φακέλου',
 			'finances.envelopeName' => 'Όνομα φακέλου',
 			'finances.savingsTitle' => 'Αποταμίευση',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} του εισοδήματός σου αυτόν τον μήνα',
 			'finances.savingsGoal' => ({required Object percent}) => 'Στόχος: ${percent}',
 			'finances.savingsBalance' => 'Σύνολο αποταμίευσης',
@@ -9038,8 +9285,6 @@ extension on TranslationsEl {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Δόθηκαν στον Θεό',
 			'finances.report.faithful' => 'Πιστός στο δέκατο',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Προσφορά',
 			'finances.report.savings' => 'Αποταμίευση',
 			'finances.report.debts' => 'Χρέη',
@@ -9469,6 +9714,8 @@ extension on TranslationsEl {
 			'gamification.cap.none' => 'Κανένας στόχος αυτή την εβδομάδα.',
 			'gamification.cap.noneText' => 'Κι αυτό είναι εντάξει: μπορείς να διαλέξεις έναν όποτε θέλεις.',
 			'gamification.cap.choose' => 'Διάλεξε έναν στόχο',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.change' => 'Αλλαγή',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} από ${target}',
 			'gamification.cap.kept' => 'Ο στόχος τηρήθηκε. Μπράβο!',
@@ -9552,8 +9799,6 @@ extension on TranslationsEl {
 			'reading.setAside' => 'Στην άκρη',
 			'reading.empty' => 'Κανένα βιβλίο ακόμη',
 			'reading.emptyText' => 'Πρόσθεσε το βιβλίο που διαβάζεις: οι σελίδες της αναφοράς σου θα το προχωρούν.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Σελίδα ${page} από ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Ολοκληρώθηκε στις ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'βιβλίο τον μήνα ${month}', other: 'βιβλία τον μήνα ${month}', ), 
@@ -9598,6 +9843,7 @@ extension on TranslationsEl {
 			'reading.editTitle' => 'Επεξεργασία του βιβλίου',
 			'reading.save' => 'Αποθήκευση',
 			'reading.saved' => 'Το βιβλίο ενημερώθηκε.',
+			'reading.already' => 'Αυτό το βιβλίο είναι ήδη στα αναγνώσματά σου.',
 			'games.soonTitle' => 'Τα παιχνίδια έρχονται σύντομα',
 			'games.soonText' => 'Μάθε τον Λόγο παίζοντας: επίπεδα, πόντοι και πίνακας κατάταξης μεταξύ των μελών. Λίγη υπομονή ακόμη!',
 			'games.start' => 'Έναρξη',
@@ -9864,6 +10110,28 @@ extension on TranslationsEl {
 			'tour.steps.documentsCategories.text' => 'Περιηγήσου στη βιβλιοθήκη θέμα προς θέμα.',
 			'tour.steps.notificationsInbox.title' => 'Ανακοινώσεις',
 			'tour.steps.notificationsInbox.text' => 'Τα νέα από τους ηγέτες σου φτάνουν εδώ, με τις εικόνες και τα PDF τους.',
+			'books.title' => 'Βιβλία',
+			'books.moreSubtitle' => 'Ο κατάλογος του ZTF Books',
+			'books.search' => 'Τίτλος, συγγραφέας ή θέμα',
+			'books.free' => 'Δωρεάν',
+			'books.freeRow' => 'Για δωρεάν ανάγνωση',
+			'books.newest' => 'Νέα',
+			'books.series' => 'Σειρές',
+			'books.topics' => 'Θέματα',
+			'books.none' => 'Κανένα βιβλίο δεν ταιριάζει.',
+			'books.language' => 'Γλώσσα των βιβλίων',
+			'books.allLanguages' => 'Όλες οι γλώσσες',
+			'books.source' => 'Κατάλογος του ZTF Books',
+			'books.about' => 'Για το βιβλίο',
+			'books.readMore' => 'Διάβασε περισσότερα',
+			'books.editions' => 'Σε άλλες γλώσσες',
+			'books.readFree' => 'Διάβασε δωρεάν',
+			'books.freeNote' => 'Προσφέρεται στον ιστότοπο του ZTF Books.',
+			'books.openApp' => 'Δες την εφαρμογή ZTF Books',
+			'books.appNote' => 'Αυτό το βιβλίο διαβάζεται στην εφαρμογή ZTF Books.',
+			'books.bookPage' => 'Δες τη σελίδα του βιβλίου',
+			'books.addReading' => 'Προσθήκη στα αναγνώσματά μου',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} βιβλίο', other: '${n} βιβλία', ), 
 			_ => null,
 		};
 	}

@@ -127,6 +127,11 @@ void main() {
       await tester.tap(find.text('Annuler'));
       await tester.pumpAndSettle();
       expect(app.storage.token, 't');
+
+      // the network comes back: the month's summary stops trying again
+      app.reportsApi.offline = false;
+      await tester.pump(const Duration(seconds: 7));
+      await tester.pumpAndSettle();
     });
   });
 

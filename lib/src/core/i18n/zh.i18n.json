@@ -1285,7 +1285,9 @@
       "statsText": "一周又一周的进步。",
       "offlineText": "随时随地收听信息。",
       "supportText": "让应用为整个团契持续成长。"
-    }
+    },
+    "sermonsTitle": "你的笔记和讲道",
+    "sermonsText": "笔记和讲道数量不限，并可导出 PDF。"
   },
   "homeWidget": {
     "title": "今天",
@@ -3024,6 +3026,97 @@
     "prayerBody": "花点时间为今天的这个人祷告。",
     "prayerChannel": "为灵魂代祷"
   },
+  "notebook": {
+    "title": "我的笔记本",
+    "moreSubtitle": "聚会、教导、你的领受",
+    "add": "新建笔记",
+    "search": "搜索我的笔记…",
+    "empty": "在这里记下你从聚会或教导中领受的，以及你想要实践的。",
+    "none": "没有匹配的笔记。",
+    "speakerHint": "讲员是谁？（可选）",
+    "practice": "要实践的",
+    "practiceHint": "我决定要做的",
+    "practiceShort": "去实践",
+    "momentHint": "你在这里的领受…",
+    "listenFrom": "从 {time} 开始听",
+    "take": "做笔记",
+    "deleteTitle": "删除这条笔记？",
+    "tooLong": "这条笔记太长了：请在另一条里继续。",
+    "limitTitle": "Premium 让你记更多笔记",
+    "limitText": "没有 Premium，你可以保留 5 条笔记，已有的仍然属于你。有了 Premium：想记多少就记多少，还可导出 PDF 打印。",
+    "heading": "标题",
+    "key": "要记住的",
+    "keyHint": "我想记住的",
+    "list": "列表",
+    "hideKeyboard": "收起键盘",
+    "momentAt": "在 {time} 记下",
+    "undo": "撤销上一步更改",
+    "redo": "重做",
+    "arrange": "重新排序",
+    "pin": "置顶",
+    "unpin": "取消置顶",
+    "pinned": "已置顶",
+    "reread": "重温",
+    "verses": "经文",
+    "practiceDone": "已完成",
+    "practiceEmpty": "在笔记里点“去实践”：你决定要做的会汇集在这里，还可以设置提醒。",
+    "versesEmpty": "你加进笔记的经文会按圣经的顺序汇集在这里。",
+    "tipVerse": "在笔记里写“约翰福音 3:16”：就会为你提供这节经文的内容。",
+    "tipMoment": "听教导时，记下你听到的那一分钟：轻点一下即可重听。",
+    "tipPractice": "写下你决定要做的，选一个提醒，完成后打勾。",
+    "saved": "已保存",
+    "resume": "继续我的笔记"
+  },
+  "sermons": {
+    "title": "我的讲道",
+    "moreSubtitle": "预备、宣讲并保存你的信息",
+    "add": "新的讲道",
+    "search": "搜索讲道…",
+    "empty": "在这里预备你的下一篇信息：大纲、经文和笔记，然后用手机宣讲。",
+    "none": "没有匹配的讲道。",
+    "untitled": "无标题",
+    "starts": {
+      "title": "从这里开始",
+      "message": "三点式信息",
+      "study": "查经",
+      "blank": "空白页"
+    },
+    "outline": {
+      "intro": "引言",
+      "first": "第一点",
+      "second": "第二点",
+      "third": "第三点",
+      "conclusion": "结论与呼召",
+      "says": "经文说了什么",
+      "means": "这是什么意思",
+      "changes": "这如何改变我们"
+    },
+    "titleHint": "信息标题",
+    "placeHint": "在哪里？（可选）",
+    "pointHint": "这一部分的标题",
+    "textHint": "在这里写…",
+    "point": "要点",
+    "passage": "经文",
+    "length": "预计时长",
+    "estimate": "宣讲约需 {time}",
+    "move": "移动",
+    "preach": "宣讲",
+    "left": "还剩 {time}",
+    "over": "超出 {time}",
+    "nextPoint": "下一点",
+    "previousPoint": "上一点",
+    "finishTitle": "你讲完了吗？",
+    "note": "记录我已宣讲",
+    "leave": "不记录直接离开",
+    "noted": "已记录",
+    "deleteTitle": "删除这篇讲道？",
+    "tooLong": "这篇讲道太长了：请在另一篇中继续。",
+    "limitTitle": "用 Premium 预备更多讲道",
+    "limitText": "没有 Premium 时，你一次预备一篇讲道，已有的仍然属于你。有了 Premium：数量不限，还可导出 PDF 打印。",
+    "preached(plural, param=n)": {
+      "other": "已宣讲 {n} 次"
+    }
+  },
   "finances": {
     "reminderTitle": "你的财务总结",
     "reminderBody": "本月即将结束：花两分钟在神面前回顾你的财务。",
@@ -3924,7 +4017,8 @@
     "edit": "编辑",
     "editTitle": "编辑书籍",
     "save": "保存",
-    "saved": "书籍已更新。"
+    "saved": "书籍已更新。",
+    "already": "这本书已在你的阅读中。"
   },
   "games": {
     "soonTitle": "游戏即将上线",
@@ -4316,6 +4410,32 @@
         "title": "公告",
         "text": "负责人的消息会出现在这里，附带图片和 PDF。"
       }
+    }
+  },
+  "books": {
+    "title": "图书",
+    "moreSubtitle": "ZTF Books 书目",
+    "search": "书名、作者或主题",
+    "free": "免费",
+    "freeRow": "免费阅读",
+    "newest": "新书",
+    "series": "系列",
+    "topics": "主题",
+    "none": "没有符合的图书。",
+    "language": "图书语言",
+    "allLanguages": "所有语言",
+    "source": "ZTF Books 书目",
+    "about": "关于本书",
+    "readMore": "阅读更多",
+    "editions": "其他语言版本",
+    "readFree": "免费阅读",
+    "freeNote": "在 ZTF Books 网站免费提供。",
+    "openApp": "查看 ZTF Books 应用",
+    "appNote": "本书可在 ZTF Books 应用中阅读。",
+    "bookPage": "查看图书页面",
+    "addReading": "加入我的阅读",
+    "count(plural, param=n)": {
+      "other": "{n} 本书"
     }
   }
 }

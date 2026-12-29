@@ -87,6 +87,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$meditation$fr meditation = Translations$meditation$fr.internal(_root);
 	late final Translations$memorize$fr memorize = Translations$memorize$fr.internal(_root);
 	late final Translations$souls$fr souls = Translations$souls$fr.internal(_root);
+	late final Translations$notebook$fr notebook = Translations$notebook$fr.internal(_root);
+	late final Translations$sermons$fr sermons = Translations$sermons$fr.internal(_root);
 	late final Translations$finances$fr finances = Translations$finances$fr.internal(_root);
 	late final Translations$fasts$fr fasts = Translations$fasts$fr.internal(_root);
 	late final Translations$received$fr received = Translations$received$fr.internal(_root);
@@ -102,6 +104,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$sheetImport$fr sheetImport = Translations$sheetImport$fr.internal(_root);
 	late final Translations$donation$fr donation = Translations$donation$fr.internal(_root);
 	late final Translations$tour$fr tour = Translations$tour$fr.internal(_root);
+	late final Translations$books$fr books = Translations$books$fr.internal(_root);
 }
 
 // Path: app
@@ -1844,6 +1847,12 @@ class Translations$premium$fr {
 	String get exportText => 'Par semaine ou par mois, en PDF ou Excel.';
 
 	late final Translations$premium$welcome$fr welcome = Translations$premium$welcome$fr.internal(_root);
+
+	/// fr: 'Tes notes, tes prédications'
+	String get sermonsTitle => 'Tes notes, tes prédications';
+
+	/// fr: 'Autant de notes et de prédications que tu veux, avec les PDF.'
+	String get sermonsText => 'Autant de notes et de prédications que tu veux, avec les PDF.';
 }
 
 // Path: homeWidget
@@ -4414,6 +4423,237 @@ class Translations$souls$fr {
 	String get prayerChannel => 'Prière pour les âmes';
 }
 
+// Path: notebook
+class Translations$notebook$fr {
+	Translations$notebook$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Mon cahier de notes'
+	String get title => 'Mon cahier de notes';
+
+	/// fr: 'Cultes, enseignements, ce que tu retiens'
+	String get moreSubtitle => 'Cultes, enseignements, ce que tu retiens';
+
+	/// fr: 'Nouvelle note'
+	String get add => 'Nouvelle note';
+
+	/// fr: 'Chercher dans mes notes…'
+	String get search => 'Chercher dans mes notes…';
+
+	/// fr: 'Note ici ce que tu retiens d'un culte ou d'un enseignement, et ce que tu veux mettre en pratique.'
+	String get empty => 'Note ici ce que tu retiens d\'un culte ou d\'un enseignement, et ce que tu veux mettre en pratique.';
+
+	/// fr: 'Aucune note ne correspond.'
+	String get none => 'Aucune note ne correspond.';
+
+	/// fr: 'Qui a parlé ? (facultatif)'
+	String get speakerHint => 'Qui a parlé ? (facultatif)';
+
+	/// fr: 'À mettre en pratique'
+	String get practice => 'À mettre en pratique';
+
+	/// fr: 'Ce que je décide de faire'
+	String get practiceHint => 'Ce que je décide de faire';
+
+	/// fr: 'À pratiquer'
+	String get practiceShort => 'À pratiquer';
+
+	/// fr: 'Ce que tu retiens ici…'
+	String get momentHint => 'Ce que tu retiens ici…';
+
+	/// fr: 'Écouter à partir de {time}'
+	String listenFrom({required Object time}) => 'Écouter à partir de ${time}';
+
+	/// fr: 'Prendre des notes'
+	String get take => 'Prendre des notes';
+
+	/// fr: 'Supprimer cette note ?'
+	String get deleteTitle => 'Supprimer cette note ?';
+
+	/// fr: 'Cette note est trop longue : commence la suite dans une autre.'
+	String get tooLong => 'Cette note est trop longue : commence la suite dans une autre.';
+
+	/// fr: 'Plus de notes avec Premium'
+	String get limitTitle => 'Plus de notes avec Premium';
+
+	/// fr: 'Sans Premium, tu gardes 5 notes, et celles que tu as restent à toi. Avec Premium : autant que tu veux, et en PDF à imprimer.'
+	String get limitText => 'Sans Premium, tu gardes 5 notes, et celles que tu as restent à toi. Avec Premium : autant que tu veux, et en PDF à imprimer.';
+
+	/// fr: 'Titre'
+	String get heading => 'Titre';
+
+	/// fr: 'À retenir'
+	String get key => 'À retenir';
+
+	/// fr: 'Ce que je veux retenir'
+	String get keyHint => 'Ce que je veux retenir';
+
+	/// fr: 'Liste'
+	String get list => 'Liste';
+
+	/// fr: 'Fermer le clavier'
+	String get hideKeyboard => 'Fermer le clavier';
+
+	/// fr: 'Noter à {time}'
+	String momentAt({required Object time}) => 'Noter à ${time}';
+
+	/// fr: 'Annuler la dernière modification'
+	String get undo => 'Annuler la dernière modification';
+
+	/// fr: 'Rétablir'
+	String get redo => 'Rétablir';
+
+	/// fr: 'Réorganiser'
+	String get arrange => 'Réorganiser';
+
+	/// fr: 'Épingler'
+	String get pin => 'Épingler';
+
+	/// fr: 'Ne plus épingler'
+	String get unpin => 'Ne plus épingler';
+
+	/// fr: 'Épinglées'
+	String get pinned => 'Épinglées';
+
+	/// fr: 'À relire'
+	String get reread => 'À relire';
+
+	/// fr: 'Versets'
+	String get verses => 'Versets';
+
+	/// fr: 'Faites'
+	String get practiceDone => 'Faites';
+
+	/// fr: 'Dans une note, touche « À pratiquer » : ce que tu décides de faire se retrouve ici, avec un rappel si tu veux.'
+	String get practiceEmpty => 'Dans une note, touche « À pratiquer » : ce que tu décides de faire se retrouve ici, avec un rappel si tu veux.';
+
+	/// fr: 'Les versets que tu ajoutes à tes notes se retrouvent ici, dans l'ordre de la Bible.'
+	String get versesEmpty => 'Les versets que tu ajoutes à tes notes se retrouvent ici, dans l\'ordre de la Bible.';
+
+	/// fr: 'Écris « Jean 3.16 » dans une note : le verset t'est proposé, avec son texte.'
+	String get tipVerse => 'Écris « Jean 3.16 » dans une note : le verset t\'est proposé, avec son texte.';
+
+	/// fr: 'Pendant un enseignement, garde la minute que tu entends : un toucher la rejoue.'
+	String get tipMoment => 'Pendant un enseignement, garde la minute que tu entends : un toucher la rejoue.';
+
+	/// fr: 'Note ce que tu décides de faire, choisis un rappel, coche quand c'est fait.'
+	String get tipPractice => 'Note ce que tu décides de faire, choisis un rappel, coche quand c\'est fait.';
+
+	/// fr: 'Enregistré'
+	String get saved => 'Enregistré';
+
+	/// fr: 'Reprendre ma note'
+	String get resume => 'Reprendre ma note';
+}
+
+// Path: sermons
+class Translations$sermons$fr {
+	Translations$sermons$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Mes prédications'
+	String get title => 'Mes prédications';
+
+	/// fr: 'Prépare, prêche et garde tes messages'
+	String get moreSubtitle => 'Prépare, prêche et garde tes messages';
+
+	/// fr: 'Nouvelle prédication'
+	String get add => 'Nouvelle prédication';
+
+	/// fr: 'Chercher une prédication…'
+	String get search => 'Chercher une prédication…';
+
+	/// fr: 'Prépare ici ton prochain message : ton plan, les versets, tes notes. Puis prêche-le depuis ton téléphone.'
+	String get empty => 'Prépare ici ton prochain message : ton plan, les versets, tes notes. Puis prêche-le depuis ton téléphone.';
+
+	/// fr: 'Aucune prédication ne correspond.'
+	String get none => 'Aucune prédication ne correspond.';
+
+	/// fr: 'Sans titre'
+	String get untitled => 'Sans titre';
+
+	late final Translations$sermons$starts$fr starts = Translations$sermons$starts$fr.internal(_root);
+	late final Translations$sermons$outline$fr outline = Translations$sermons$outline$fr.internal(_root);
+
+	/// fr: 'Titre du message'
+	String get titleHint => 'Titre du message';
+
+	/// fr: 'Où ? (facultatif)'
+	String get placeHint => 'Où ? (facultatif)';
+
+	/// fr: 'Titre de cette partie'
+	String get pointHint => 'Titre de cette partie';
+
+	/// fr: 'Écris ici…'
+	String get textHint => 'Écris ici…';
+
+	/// fr: 'Point'
+	String get point => 'Point';
+
+	/// fr: 'Verset'
+	String get passage => 'Verset';
+
+	/// fr: 'Durée prévue'
+	String get length => 'Durée prévue';
+
+	/// fr: 'Environ {time} à prêcher'
+	String estimate({required Object time}) => 'Environ ${time} à prêcher';
+
+	/// fr: 'Déplacer'
+	String get move => 'Déplacer';
+
+	/// fr: 'Prêcher'
+	String get preach => 'Prêcher';
+
+	/// fr: 'Reste {time}'
+	String left({required Object time}) => 'Reste ${time}';
+
+	/// fr: '{time} de plus'
+	String over({required Object time}) => '${time} de plus';
+
+	/// fr: 'Point suivant'
+	String get nextPoint => 'Point suivant';
+
+	/// fr: 'Point précédent'
+	String get previousPoint => 'Point précédent';
+
+	/// fr: 'As-tu terminé ?'
+	String get finishTitle => 'As-tu terminé ?';
+
+	/// fr: 'Noter que je l'ai prêchée'
+	String get note => 'Noter que je l\'ai prêchée';
+
+	/// fr: 'Quitter sans noter'
+	String get leave => 'Quitter sans noter';
+
+	/// fr: 'C'est noté'
+	String get noted => 'C\'est noté';
+
+	/// fr: 'Supprimer cette prédication ?'
+	String get deleteTitle => 'Supprimer cette prédication ?';
+
+	/// fr: 'Cette prédication est trop longue : commence la suite dans une autre.'
+	String get tooLong => 'Cette prédication est trop longue : commence la suite dans une autre.';
+
+	/// fr: 'Plus de prédications avec Premium'
+	String get limitTitle => 'Plus de prédications avec Premium';
+
+	/// fr: 'Sans Premium, tu prépares une prédication à la fois, et celle que tu as reste à toi. Avec Premium : autant que tu veux, et en PDF à imprimer.'
+	String get limitText => 'Sans Premium, tu prépares une prédication à la fois, et celle que tu as reste à toi. Avec Premium : autant que tu veux, et en PDF à imprimer.';
+
+	/// fr: '(one) {Prêchée {n} fois} (other) {Prêchée {n} fois}'
+	String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: 'Prêchée ${n} fois',
+		other: 'Prêchée ${n} fois',
+	);
+}
+
 // Path: finances
 class Translations$finances$fr {
 	Translations$finances$fr.internal(this._root);
@@ -5391,6 +5631,9 @@ class Translations$reading$fr {
 
 	/// fr: 'Livre modifié.'
 	String get saved => 'Livre modifié.';
+
+	/// fr: 'Ce livre est déjà dans tes lectures.'
+	String get already => 'Ce livre est déjà dans tes lectures.';
 }
 
 // Path: games
@@ -5855,6 +6098,84 @@ class Translations$tour$fr {
 
 	late final Translations$tour$spaces$fr spaces = Translations$tour$spaces$fr.internal(_root);
 	late final Translations$tour$steps$fr steps = Translations$tour$steps$fr.internal(_root);
+}
+
+// Path: books
+class Translations$books$fr {
+	Translations$books$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Livres'
+	String get title => 'Livres';
+
+	/// fr: 'Le catalogue de ZTF Books'
+	String get moreSubtitle => 'Le catalogue de ZTF Books';
+
+	/// fr: 'Titre, auteur ou thème'
+	String get search => 'Titre, auteur ou thème';
+
+	/// fr: 'Gratuit'
+	String get free => 'Gratuit';
+
+	/// fr: 'À lire gratuitement'
+	String get freeRow => 'À lire gratuitement';
+
+	/// fr: 'Nouveautés'
+	String get newest => 'Nouveautés';
+
+	/// fr: 'Séries'
+	String get series => 'Séries';
+
+	/// fr: 'Thèmes'
+	String get topics => 'Thèmes';
+
+	/// fr: 'Aucun livre ne correspond.'
+	String get none => 'Aucun livre ne correspond.';
+
+	/// fr: 'Langue des livres'
+	String get language => 'Langue des livres';
+
+	/// fr: 'Toutes les langues'
+	String get allLanguages => 'Toutes les langues';
+
+	/// fr: 'Catalogue de ZTF Books'
+	String get source => 'Catalogue de ZTF Books';
+
+	/// fr: 'À propos du livre'
+	String get about => 'À propos du livre';
+
+	/// fr: 'Lire la suite'
+	String get readMore => 'Lire la suite';
+
+	/// fr: 'Dans d'autres langues'
+	String get editions => 'Dans d\'autres langues';
+
+	/// fr: 'Lire gratuitement'
+	String get readFree => 'Lire gratuitement';
+
+	/// fr: 'Offert sur le site de ZTF Books.'
+	String get freeNote => 'Offert sur le site de ZTF Books.';
+
+	/// fr: 'Voir l'app ZTF Books'
+	String get openApp => 'Voir l\'app ZTF Books';
+
+	/// fr: 'Ce livre se lit dans l'app ZTF Books.'
+	String get appNote => 'Ce livre se lit dans l\'app ZTF Books.';
+
+	/// fr: 'Voir la page du livre'
+	String get bookPage => 'Voir la page du livre';
+
+	/// fr: 'Ajouter à mes lectures'
+	String get addReading => 'Ajouter à mes lectures';
+
+	/// fr: '(one) {{n} livre} (other) {{n} livres}'
+	String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: '${n} livre',
+		other: '${n} livres',
+	);
 }
 
 // Path: welcome.seek
@@ -9554,6 +9875,60 @@ class Translations$souls$csv$fr {
 
 	/// fr: 'Notes'
 	String get notes => 'Notes';
+}
+
+// Path: sermons.starts
+class Translations$sermons$starts$fr {
+	Translations$sermons$starts$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Commencer avec'
+	String get title => 'Commencer avec';
+
+	/// fr: 'Un message en trois points'
+	String get message => 'Un message en trois points';
+
+	/// fr: 'Une étude biblique'
+	String get study => 'Une étude biblique';
+
+	/// fr: 'Une page blanche'
+	String get blank => 'Une page blanche';
+}
+
+// Path: sermons.outline
+class Translations$sermons$outline$fr {
+	Translations$sermons$outline$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Introduction'
+	String get intro => 'Introduction';
+
+	/// fr: 'Premier point'
+	String get first => 'Premier point';
+
+	/// fr: 'Deuxième point'
+	String get second => 'Deuxième point';
+
+	/// fr: 'Troisième point'
+	String get third => 'Troisième point';
+
+	/// fr: 'Conclusion et appel'
+	String get conclusion => 'Conclusion et appel';
+
+	/// fr: 'Ce que dit le texte'
+	String get says => 'Ce que dit le texte';
+
+	/// fr: 'Ce que cela veut dire'
+	String get means => 'Ce que cela veut dire';
+
+	/// fr: 'Ce que cela change pour nous'
+	String get changes => 'Ce que cela change pour nous';
 }
 
 // Path: finances.envelopes
@@ -13825,6 +14200,8 @@ extension on Translations {
 			'premium.welcome.statsText' => 'Leur évolution, semaine après semaine.',
 			'premium.welcome.offlineText' => 'Écoute les messages partout.',
 			'premium.welcome.supportText' => 'L\'app vit et grandit pour toute la communauté.',
+			'premium.sermonsTitle' => 'Tes notes, tes prédications',
+			'premium.sermonsText' => 'Autant de notes et de prédications que tu veux, avec les PDF.',
 			'homeWidget.title' => 'Aujourd\'hui',
 			'homeWidget.done' => 'Fait',
 			'homeWidget.todo' => 'À remplir',
@@ -14295,10 +14672,10 @@ extension on Translations {
 			'bible.searchThemesAll' => 'Voir tout',
 			'bible.open' => ({required Object reference}) => 'Ouvrir ${reference}',
 			'bible.previous' => 'Chapitre précédent',
-			'bible.next' => 'Chapitre suivant',
-			'bible.markRead' => 'J\'ai lu ce chapitre',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Chapitre suivant',
+			'bible.markRead' => 'J\'ai lu ce chapitre',
 			'bible.markedRead' => 'Lu aujourd\'hui',
 			'bible.markReadHint' => 'Ajoute 1 chapitre à « Lecture biblique » dans ton compte rendu.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Compte rendu : ${n} chapitre lu aujourd\'hui', other: 'Compte rendu : ${n} chapitres lus aujourd\'hui', ), 
@@ -14809,10 +15186,10 @@ extension on Translations {
 			'documents.admin.edit' => 'Modifier le document',
 			'documents.admin.empty' => 'Aucun document pour l\'instant. Touche « Nouveau document » pour en publier un.',
 			'documents.admin.file' => 'Fichier',
-			'documents.admin.pickFile' => 'Choisir un PDF ou un Word',
-			'documents.admin.fileHint' => 'Depuis Fichiers ou ton téléphone · 10 Mo au plus',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Choisir un PDF ou un Word',
+			'documents.admin.fileHint' => 'Depuis Fichiers ou ton téléphone · 10 Mo au plus',
 			'documents.admin.replace' => 'Remplacer',
 			'documents.admin.uploading' => 'Envoi du fichier…',
 			'documents.admin.tooLarge' => 'Ce fichier est trop lourd (10 Mo au plus).',
@@ -15183,6 +15560,87 @@ extension on Translations {
 			'souls.prayerTitle' => 'Prie pour une âme',
 			'souls.prayerBody' => 'Prends un moment pour prier pour la personne du jour.',
 			'souls.prayerChannel' => 'Prière pour les âmes',
+			'notebook.title' => 'Mon cahier de notes',
+			'notebook.moreSubtitle' => 'Cultes, enseignements, ce que tu retiens',
+			'notebook.add' => 'Nouvelle note',
+			'notebook.search' => 'Chercher dans mes notes…',
+			'notebook.empty' => 'Note ici ce que tu retiens d\'un culte ou d\'un enseignement, et ce que tu veux mettre en pratique.',
+			'notebook.none' => 'Aucune note ne correspond.',
+			'notebook.speakerHint' => 'Qui a parlé ? (facultatif)',
+			'notebook.practice' => 'À mettre en pratique',
+			'notebook.practiceHint' => 'Ce que je décide de faire',
+			'notebook.practiceShort' => 'À pratiquer',
+			'notebook.momentHint' => 'Ce que tu retiens ici…',
+			'notebook.listenFrom' => ({required Object time}) => 'Écouter à partir de ${time}',
+			'notebook.take' => 'Prendre des notes',
+			'notebook.deleteTitle' => 'Supprimer cette note ?',
+			'notebook.tooLong' => 'Cette note est trop longue : commence la suite dans une autre.',
+			'notebook.limitTitle' => 'Plus de notes avec Premium',
+			'notebook.limitText' => 'Sans Premium, tu gardes 5 notes, et celles que tu as restent à toi. Avec Premium : autant que tu veux, et en PDF à imprimer.',
+			'notebook.heading' => 'Titre',
+			'notebook.key' => 'À retenir',
+			'notebook.keyHint' => 'Ce que je veux retenir',
+			'notebook.list' => 'Liste',
+			'notebook.hideKeyboard' => 'Fermer le clavier',
+			'notebook.momentAt' => ({required Object time}) => 'Noter à ${time}',
+			'notebook.undo' => 'Annuler la dernière modification',
+			'notebook.redo' => 'Rétablir',
+			'notebook.arrange' => 'Réorganiser',
+			'notebook.pin' => 'Épingler',
+			'notebook.unpin' => 'Ne plus épingler',
+			'notebook.pinned' => 'Épinglées',
+			'notebook.reread' => 'À relire',
+			'notebook.verses' => 'Versets',
+			'notebook.practiceDone' => 'Faites',
+			'notebook.practiceEmpty' => 'Dans une note, touche « À pratiquer » : ce que tu décides de faire se retrouve ici, avec un rappel si tu veux.',
+			'notebook.versesEmpty' => 'Les versets que tu ajoutes à tes notes se retrouvent ici, dans l\'ordre de la Bible.',
+			'notebook.tipVerse' => 'Écris « Jean 3.16 » dans une note : le verset t\'est proposé, avec son texte.',
+			'notebook.tipMoment' => 'Pendant un enseignement, garde la minute que tu entends : un toucher la rejoue.',
+			'notebook.tipPractice' => 'Note ce que tu décides de faire, choisis un rappel, coche quand c\'est fait.',
+			'notebook.saved' => 'Enregistré',
+			'notebook.resume' => 'Reprendre ma note',
+			'sermons.title' => 'Mes prédications',
+			'sermons.moreSubtitle' => 'Prépare, prêche et garde tes messages',
+			'sermons.add' => 'Nouvelle prédication',
+			'sermons.search' => 'Chercher une prédication…',
+			'sermons.empty' => 'Prépare ici ton prochain message : ton plan, les versets, tes notes. Puis prêche-le depuis ton téléphone.',
+			'sermons.none' => 'Aucune prédication ne correspond.',
+			'sermons.untitled' => 'Sans titre',
+			'sermons.starts.title' => 'Commencer avec',
+			'sermons.starts.message' => 'Un message en trois points',
+			'sermons.starts.study' => 'Une étude biblique',
+			'sermons.starts.blank' => 'Une page blanche',
+			'sermons.outline.intro' => 'Introduction',
+			'sermons.outline.first' => 'Premier point',
+			'sermons.outline.second' => 'Deuxième point',
+			'sermons.outline.third' => 'Troisième point',
+			'sermons.outline.conclusion' => 'Conclusion et appel',
+			'sermons.outline.says' => 'Ce que dit le texte',
+			'sermons.outline.means' => 'Ce que cela veut dire',
+			'sermons.outline.changes' => 'Ce que cela change pour nous',
+			'sermons.titleHint' => 'Titre du message',
+			'sermons.placeHint' => 'Où ? (facultatif)',
+			'sermons.pointHint' => 'Titre de cette partie',
+			'sermons.textHint' => 'Écris ici…',
+			'sermons.point' => 'Point',
+			'sermons.passage' => 'Verset',
+			'sermons.length' => 'Durée prévue',
+			'sermons.estimate' => ({required Object time}) => 'Environ ${time} à prêcher',
+			'sermons.move' => 'Déplacer',
+			'sermons.preach' => 'Prêcher',
+			'sermons.left' => ({required Object time}) => 'Reste ${time}',
+			'sermons.over' => ({required Object time}) => '${time} de plus',
+			'sermons.nextPoint' => 'Point suivant',
+			'sermons.previousPoint' => 'Point précédent',
+			'sermons.finishTitle' => 'As-tu terminé ?',
+			'sermons.note' => 'Noter que je l\'ai prêchée',
+			'sermons.leave' => 'Quitter sans noter',
+			'sermons.noted' => 'C\'est noté',
+			'sermons.deleteTitle' => 'Supprimer cette prédication ?',
+			'sermons.tooLong' => 'Cette prédication est trop longue : commence la suite dans une autre.',
+			'sermons.limitTitle' => 'Plus de prédications avec Premium',
+			'sermons.limitText' => 'Sans Premium, tu prépares une prédication à la fois, et celle que tu as reste à toi. Avec Premium : autant que tu veux, et en PDF à imprimer.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Prêchée ${n} fois', other: 'Prêchée ${n} fois', ), 
 			'finances.reminderTitle' => 'Ton bilan financier',
 			'finances.reminderBody' => 'Le mois s\'achève : prends deux minutes pour faire ton bilan devant Dieu.',
 			'finances.reminderChannel' => 'Bilan financier du mois',
@@ -15242,6 +15700,8 @@ extension on Translations {
 			'finances.addEnvelope' => 'Ajouter une enveloppe',
 			'finances.envelopeName' => 'Nom de l\'enveloppe',
 			'finances.savingsTitle' => 'Épargne',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} de tes revenus ce mois',
 			'finances.savingsGoal' => ({required Object percent}) => 'Objectif : ${percent}',
 			'finances.savingsBalance' => 'Total épargné',
@@ -15325,8 +15785,6 @@ extension on Translations {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label} : ${value}',
 			'finances.report.given' => 'Donné à Dieu',
 			'finances.report.faithful' => 'Fidèle dans la dîme',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Offrande',
 			'finances.report.savings' => 'Épargne',
 			'finances.report.debts' => 'Dettes',
@@ -15756,6 +16214,8 @@ extension on Translations {
 			'gamification.cap.none' => 'Pas de cap cette semaine.',
 			'gamification.cap.noneText' => 'C\'est très bien aussi : tu peux en choisir un quand tu veux.',
 			'gamification.cap.choose' => 'Choisir un cap',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.change' => 'Changer',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} sur ${target}',
 			'gamification.cap.kept' => 'Cap tenu. Bravo !',
@@ -15839,8 +16299,6 @@ extension on Translations {
 			'reading.setAside' => 'Mis de côté',
 			'reading.empty' => 'Aucun livre pour l\'instant',
 			'reading.emptyText' => 'Ajoute le livre que tu lis : les pages de ton compte rendu le feront avancer.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Page ${page} sur ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Fini le ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'livre en ${month}', other: 'livres en ${month}', ), 
@@ -15885,6 +16343,7 @@ extension on Translations {
 			'reading.editTitle' => 'Modifier le livre',
 			'reading.save' => 'Enregistrer',
 			'reading.saved' => 'Livre modifié.',
+			'reading.already' => 'Ce livre est déjà dans tes lectures.',
 			'games.soonTitle' => 'Les jeux arrivent bientôt',
 			'games.soonText' => 'Apprends la Parole en jouant : des niveaux, des points et un classement entre membres. Encore un peu de patience !',
 			'games.start' => 'Commencer',
@@ -16151,6 +16610,28 @@ extension on Translations {
 			'tour.steps.documentsCategories.text' => 'Parcours la bibliothèque thème par thème.',
 			'tour.steps.notificationsInbox.title' => 'Les annonces',
 			'tour.steps.notificationsInbox.text' => 'Les nouvelles de tes responsables arrivent ici, avec leurs images et leurs PDF.',
+			'books.title' => 'Livres',
+			'books.moreSubtitle' => 'Le catalogue de ZTF Books',
+			'books.search' => 'Titre, auteur ou thème',
+			'books.free' => 'Gratuit',
+			'books.freeRow' => 'À lire gratuitement',
+			'books.newest' => 'Nouveautés',
+			'books.series' => 'Séries',
+			'books.topics' => 'Thèmes',
+			'books.none' => 'Aucun livre ne correspond.',
+			'books.language' => 'Langue des livres',
+			'books.allLanguages' => 'Toutes les langues',
+			'books.source' => 'Catalogue de ZTF Books',
+			'books.about' => 'À propos du livre',
+			'books.readMore' => 'Lire la suite',
+			'books.editions' => 'Dans d\'autres langues',
+			'books.readFree' => 'Lire gratuitement',
+			'books.freeNote' => 'Offert sur le site de ZTF Books.',
+			'books.openApp' => 'Voir l\'app ZTF Books',
+			'books.appNote' => 'Ce livre se lit dans l\'app ZTF Books.',
+			'books.bookPage' => 'Voir la page du livre',
+			'books.addReading' => 'Ajouter à mes lectures',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} livre', other: '${n} livres', ), 
 			_ => null,
 		};
 	}

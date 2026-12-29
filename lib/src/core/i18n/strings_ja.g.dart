@@ -85,6 +85,8 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$ja meditation = _Translations$meditation$ja._(_root);
 	@override late final _Translations$memorize$ja memorize = _Translations$memorize$ja._(_root);
 	@override late final _Translations$souls$ja souls = _Translations$souls$ja._(_root);
+	@override late final _Translations$notebook$ja notebook = _Translations$notebook$ja._(_root);
+	@override late final _Translations$sermons$ja sermons = _Translations$sermons$ja._(_root);
 	@override late final _Translations$finances$ja finances = _Translations$finances$ja._(_root);
 	@override late final _Translations$fasts$ja fasts = _Translations$fasts$ja._(_root);
 	@override late final _Translations$received$ja received = _Translations$received$ja._(_root);
@@ -100,6 +102,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$ja sheetImport = _Translations$sheetImport$ja._(_root);
 	@override late final _Translations$donation$ja donation = _Translations$donation$ja._(_root);
 	@override late final _Translations$tour$ja tour = _Translations$tour$ja._(_root);
+	@override late final _Translations$books$ja books = _Translations$books$ja._(_root);
 }
 
 // Path: app
@@ -875,6 +878,8 @@ class _Translations$premium$ja extends Translations$premium$fr {
 	@override String get exportTitle => '報告のエクスポートとインポート';
 	@override String get exportText => '週ごと、月ごとに、PDFやExcelで。';
 	@override late final _Translations$premium$welcome$ja welcome = _Translations$premium$welcome$ja._(_root);
+	@override String get sermonsTitle => 'あなたのノートと説教';
+	@override String get sermonsText => 'ノートも説教も好きなだけ、PDF付きで。';
 }
 
 // Path: homeWidget
@@ -1986,6 +1991,97 @@ class _Translations$souls$ja extends Translations$souls$fr {
 	@override String get prayerChannel => '魂のための祈り';
 }
 
+// Path: notebook
+class _Translations$notebook$ja extends Translations$notebook$fr {
+	_Translations$notebook$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '私のノート';
+	@override String get moreSubtitle => '礼拝、教え、心に残ったこと';
+	@override String get add => '新しいノート';
+	@override String get search => 'ノートを検索…';
+	@override String get empty => '礼拝や教えで心に残ったこと、実践したいことをここに書きましょう。';
+	@override String get none => '一致するノートがありません。';
+	@override String get speakerHint => '話した人（任意）';
+	@override String get practice => '実践すること';
+	@override String get practiceHint => '私が決めたこと';
+	@override String get practiceShort => '実践';
+	@override String get momentHint => 'ここで心に残ったこと…';
+	@override String listenFrom({required Object time}) => '${time}から聴く';
+	@override String get take => 'メモを取る';
+	@override String get deleteTitle => 'このノートを削除しますか？';
+	@override String get tooLong => 'このノートは長すぎます。続きは別のノートに書いてください。';
+	@override String get limitTitle => 'Premiumでもっとノートを';
+	@override String get limitText => 'Premiumなしでは5件のノートを保存でき、今あるノートはそのまま残ります。Premiumなら好きなだけ、印刷用のPDFにもできます。';
+	@override String get heading => '見出し';
+	@override String get key => '心に留める';
+	@override String get keyHint => '心に留めたいこと';
+	@override String get list => 'リスト';
+	@override String get hideKeyboard => 'キーボードを閉じる';
+	@override String momentAt({required Object time}) => '${time}でメモ';
+	@override String get undo => '直前の変更を取り消す';
+	@override String get redo => 'やり直す';
+	@override String get arrange => '並べ替え';
+	@override String get pin => 'ピン留め';
+	@override String get unpin => 'ピン留めを外す';
+	@override String get pinned => 'ピン留め済み';
+	@override String get reread => '読み返す';
+	@override String get verses => '聖句';
+	@override String get practiceDone => '完了';
+	@override String get practiceEmpty => 'ノートで「実践」をタップすると、決めたことがここに集まります。リマインダーも付けられます。';
+	@override String get versesEmpty => 'ノートに加えた聖句が、聖書の順にここに集まります。';
+	@override String get tipVerse => 'ノートに「John 3:16」と書くと、その聖句が本文付きで提案されます。';
+	@override String get tipMoment => '教えを聴きながら、その時の時間を残せます。タップするともう一度再生されます。';
+	@override String get tipPractice => '決めたことを書き、リマインダーを選び、できたらチェックを付けましょう。';
+	@override String get saved => '保存済み';
+	@override String get resume => 'ノートの続きを書く';
+}
+
+// Path: sermons
+class _Translations$sermons$ja extends Translations$sermons$fr {
+	_Translations$sermons$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'わたしの説教';
+	@override String get moreSubtitle => 'メッセージを準備し、語り、残そう';
+	@override String get add => '新しい説教';
+	@override String get search => '説教を検索…';
+	@override String get empty => '次のメッセージをここで準備しよう。構成、聖句、メモをまとめて、スマホを見ながら語れます。';
+	@override String get none => '一致する説教はありません。';
+	@override String get untitled => '無題';
+	@override late final _Translations$sermons$starts$ja starts = _Translations$sermons$starts$ja._(_root);
+	@override late final _Translations$sermons$outline$ja outline = _Translations$sermons$outline$ja._(_root);
+	@override String get titleHint => 'メッセージの題';
+	@override String get placeHint => '場所(任意)';
+	@override String get pointHint => 'この部分の題';
+	@override String get textHint => 'ここに書く…';
+	@override String get point => 'ポイント';
+	@override String get passage => '聖句';
+	@override String get length => '予定時間';
+	@override String estimate({required Object time}) => '説教時間は約${time}';
+	@override String get move => '移動';
+	@override String get preach => '説教する';
+	@override String left({required Object time}) => '残り ${time}';
+	@override String over({required Object time}) => '${time} 超過';
+	@override String get nextPoint => '次のポイント';
+	@override String get previousPoint => '前のポイント';
+	@override String get finishTitle => '終わりましたか？';
+	@override String get note => '説教したことを記録';
+	@override String get leave => '記録せずに終了';
+	@override String get noted => '記録しました';
+	@override String get deleteTitle => 'この説教を削除しますか？';
+	@override String get tooLong => 'この説教は長すぎます。続きは別の説教で始めてください。';
+	@override String get limitTitle => 'Premiumでもっと説教を';
+	@override String get limitText => 'Premiumがない場合、準備できる説教は一度に一つです。今ある説教はずっとあなたのものです。Premiumなら、いくつでも準備でき、印刷用のPDFにもできます。';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n}回説教しました',
+	);
+}
+
 // Path: finances
 class _Translations$finances$ja extends Translations$finances$fr {
 	_Translations$finances$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -2412,6 +2508,7 @@ class _Translations$reading$ja extends Translations$reading$fr {
 	@override String get editTitle => '本を編集';
 	@override String get save => '保存';
 	@override String get saved => '本を更新しました。';
+	@override String get already => 'この本はすでに読書リストにあります。';
 }
 
 // Path: games
@@ -2604,6 +2701,39 @@ class _Translations$tour$ja extends Translations$tour$fr {
 	@override String get replayed => '完了しました。次に開いたとき、各画面がまた案内します。';
 	@override late final _Translations$tour$spaces$ja spaces = _Translations$tour$spaces$ja._(_root);
 	@override late final _Translations$tour$steps$ja steps = _Translations$tour$steps$ja._(_root);
+}
+
+// Path: books
+class _Translations$books$ja extends Translations$books$fr {
+	_Translations$books$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '本';
+	@override String get moreSubtitle => 'ZTF Books のカタログ';
+	@override String get search => 'タイトル、著者、テーマ';
+	@override String get free => '無料';
+	@override String get freeRow => '無料で読める本';
+	@override String get newest => '新着';
+	@override String get series => 'シリーズ';
+	@override String get topics => 'テーマ';
+	@override String get none => '該当する本はありません。';
+	@override String get language => '本の言語';
+	@override String get allLanguages => 'すべての言語';
+	@override String get source => 'ZTF Books のカタログ';
+	@override String get about => 'この本について';
+	@override String get readMore => '続きを読む';
+	@override String get editions => 'ほかの言語で読む';
+	@override String get readFree => '無料で読む';
+	@override String get freeNote => 'ZTF Books のサイトで無料で提供されています。';
+	@override String get openApp => 'ZTF Books アプリを見る';
+	@override String get appNote => 'この本は ZTF Books アプリで読めます。';
+	@override String get bookPage => '本のページを見る';
+	@override String get addReading => '自分の読書に追加';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n}冊',
+	);
 }
 
 // Path: welcome.seek
@@ -4356,6 +4486,36 @@ class _Translations$souls$csv$ja extends Translations$souls$csv$fr {
 	@override String get stage => '状態';
 	@override String get next => '次の連絡';
 	@override String get notes => 'メモ';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$ja extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '始め方';
+	@override String get message => '三つのポイントのメッセージ';
+	@override String get study => '聖書の学び';
+	@override String get blank => '白紙のページ';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$ja extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => '導入';
+	@override String get first => '第一のポイント';
+	@override String get second => '第二のポイント';
+	@override String get third => '第三のポイント';
+	@override String get conclusion => '結論と招き';
+	@override String get says => '本文が語っていること';
+	@override String get means => 'その意味';
+	@override String get changes => 'わたしたちがどう変わるか';
 }
 
 // Path: finances.envelopes
@@ -7374,6 +7534,8 @@ extension on TranslationsJa {
 			'premium.welcome.statsText' => '週ごとの成長を見よう。',
 			'premium.welcome.offlineText' => 'メッセージをどこでも聴けます。',
 			'premium.welcome.supportText' => '交わり全体のために、アプリが生き、育ちます。',
+			'premium.sermonsTitle' => 'あなたのノートと説教',
+			'premium.sermonsText' => 'ノートも説教も好きなだけ、PDF付きで。',
 			'homeWidget.title' => '今日',
 			'homeWidget.done' => '完了',
 			'homeWidget.todo' => '未記入',
@@ -7844,10 +8006,10 @@ extension on TranslationsJa {
 			'bible.searchThemesAll' => 'すべて見る',
 			'bible.open' => ({required Object reference}) => '${reference}を開く',
 			'bible.previous' => '前の章',
-			'bible.next' => '次の章',
-			'bible.markRead' => 'この章を読んだ',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => '次の章',
+			'bible.markRead' => 'この章を読んだ',
 			'bible.markedRead' => '今日読みました',
 			'bible.markReadHint' => '報告の「聖書通読」に1章を加えます。',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '報告: 今日${n}章読みました', ), 
@@ -8358,10 +8520,10 @@ extension on TranslationsJa {
 			'documents.admin.edit' => '資料を編集',
 			'documents.admin.empty' => 'まだ資料がありません。「新しい資料」をタップして公開しよう。',
 			'documents.admin.file' => 'ファイル',
-			'documents.admin.pickFile' => 'PDFかWordのファイルを選ぶ',
-			'documents.admin.fileHint' => '「ファイル」かスマホから · 最大10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'PDFかWordのファイルを選ぶ',
+			'documents.admin.fileHint' => '「ファイル」かスマホから · 最大10 MB',
 			'documents.admin.replace' => '差し替える',
 			'documents.admin.uploading' => 'ファイルを送信中…',
 			'documents.admin.tooLarge' => 'このファイルは大きすぎます(最大10 MB)。',
@@ -8732,6 +8894,87 @@ extension on TranslationsJa {
 			'souls.prayerTitle' => 'ひとりの魂のために祈る',
 			'souls.prayerBody' => '今日の人のために、少し祈る時間を持とう。',
 			'souls.prayerChannel' => '魂のための祈り',
+			'notebook.title' => '私のノート',
+			'notebook.moreSubtitle' => '礼拝、教え、心に残ったこと',
+			'notebook.add' => '新しいノート',
+			'notebook.search' => 'ノートを検索…',
+			'notebook.empty' => '礼拝や教えで心に残ったこと、実践したいことをここに書きましょう。',
+			'notebook.none' => '一致するノートがありません。',
+			'notebook.speakerHint' => '話した人（任意）',
+			'notebook.practice' => '実践すること',
+			'notebook.practiceHint' => '私が決めたこと',
+			'notebook.practiceShort' => '実践',
+			'notebook.momentHint' => 'ここで心に残ったこと…',
+			'notebook.listenFrom' => ({required Object time}) => '${time}から聴く',
+			'notebook.take' => 'メモを取る',
+			'notebook.deleteTitle' => 'このノートを削除しますか？',
+			'notebook.tooLong' => 'このノートは長すぎます。続きは別のノートに書いてください。',
+			'notebook.limitTitle' => 'Premiumでもっとノートを',
+			'notebook.limitText' => 'Premiumなしでは5件のノートを保存でき、今あるノートはそのまま残ります。Premiumなら好きなだけ、印刷用のPDFにもできます。',
+			'notebook.heading' => '見出し',
+			'notebook.key' => '心に留める',
+			'notebook.keyHint' => '心に留めたいこと',
+			'notebook.list' => 'リスト',
+			'notebook.hideKeyboard' => 'キーボードを閉じる',
+			'notebook.momentAt' => ({required Object time}) => '${time}でメモ',
+			'notebook.undo' => '直前の変更を取り消す',
+			'notebook.redo' => 'やり直す',
+			'notebook.arrange' => '並べ替え',
+			'notebook.pin' => 'ピン留め',
+			'notebook.unpin' => 'ピン留めを外す',
+			'notebook.pinned' => 'ピン留め済み',
+			'notebook.reread' => '読み返す',
+			'notebook.verses' => '聖句',
+			'notebook.practiceDone' => '完了',
+			'notebook.practiceEmpty' => 'ノートで「実践」をタップすると、決めたことがここに集まります。リマインダーも付けられます。',
+			'notebook.versesEmpty' => 'ノートに加えた聖句が、聖書の順にここに集まります。',
+			'notebook.tipVerse' => 'ノートに「John 3:16」と書くと、その聖句が本文付きで提案されます。',
+			'notebook.tipMoment' => '教えを聴きながら、その時の時間を残せます。タップするともう一度再生されます。',
+			'notebook.tipPractice' => '決めたことを書き、リマインダーを選び、できたらチェックを付けましょう。',
+			'notebook.saved' => '保存済み',
+			'notebook.resume' => 'ノートの続きを書く',
+			'sermons.title' => 'わたしの説教',
+			'sermons.moreSubtitle' => 'メッセージを準備し、語り、残そう',
+			'sermons.add' => '新しい説教',
+			'sermons.search' => '説教を検索…',
+			'sermons.empty' => '次のメッセージをここで準備しよう。構成、聖句、メモをまとめて、スマホを見ながら語れます。',
+			'sermons.none' => '一致する説教はありません。',
+			'sermons.untitled' => '無題',
+			'sermons.starts.title' => '始め方',
+			'sermons.starts.message' => '三つのポイントのメッセージ',
+			'sermons.starts.study' => '聖書の学び',
+			'sermons.starts.blank' => '白紙のページ',
+			'sermons.outline.intro' => '導入',
+			'sermons.outline.first' => '第一のポイント',
+			'sermons.outline.second' => '第二のポイント',
+			'sermons.outline.third' => '第三のポイント',
+			'sermons.outline.conclusion' => '結論と招き',
+			'sermons.outline.says' => '本文が語っていること',
+			'sermons.outline.means' => 'その意味',
+			'sermons.outline.changes' => 'わたしたちがどう変わるか',
+			'sermons.titleHint' => 'メッセージの題',
+			'sermons.placeHint' => '場所(任意)',
+			'sermons.pointHint' => 'この部分の題',
+			'sermons.textHint' => 'ここに書く…',
+			'sermons.point' => 'ポイント',
+			'sermons.passage' => '聖句',
+			'sermons.length' => '予定時間',
+			'sermons.estimate' => ({required Object time}) => '説教時間は約${time}',
+			'sermons.move' => '移動',
+			'sermons.preach' => '説教する',
+			'sermons.left' => ({required Object time}) => '残り ${time}',
+			'sermons.over' => ({required Object time}) => '${time} 超過',
+			'sermons.nextPoint' => '次のポイント',
+			'sermons.previousPoint' => '前のポイント',
+			'sermons.finishTitle' => '終わりましたか？',
+			'sermons.note' => '説教したことを記録',
+			'sermons.leave' => '記録せずに終了',
+			'sermons.noted' => '記録しました',
+			'sermons.deleteTitle' => 'この説教を削除しますか？',
+			'sermons.tooLong' => 'この説教は長すぎます。続きは別の説教で始めてください。',
+			'sermons.limitTitle' => 'Premiumでもっと説教を',
+			'sermons.limitText' => 'Premiumがない場合、準備できる説教は一度に一つです。今ある説教はずっとあなたのものです。Premiumなら、いくつでも準備でき、印刷用のPDFにもできます。',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}回説教しました', ), 
 			'finances.reminderTitle' => '家計のふり返り',
 			'finances.reminderBody' => '月末です。2分だけ取って、神の前で今月をふり返ろう。',
 			'finances.reminderChannel' => '毎月の家計ふり返り',
@@ -8791,6 +9034,8 @@ extension on TranslationsJa {
 			'finances.addEnvelope' => '封筒を追加',
 			'finances.envelopeName' => '封筒の名前',
 			'finances.savingsTitle' => '貯金',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '今月の収入の${percent}',
 			'finances.savingsGoal' => ({required Object percent}) => '目標: ${percent}',
 			'finances.savingsBalance' => '貯金の合計',
@@ -8874,8 +9119,6 @@ extension on TranslationsJa {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => '神にささげた',
 			'finances.report.faithful' => '十分の一献金に忠実',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => '献金',
 			'finances.report.savings' => '貯金',
 			'finances.report.debts' => '借金',
@@ -9305,6 +9548,8 @@ extension on TranslationsJa {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あとリトリート${n}回', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}章', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと魂${n}人', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.title' => '今週の目標',
 			'gamification.cap.intro' => '今週の目標を選ぼう。目標はあなたのもので、週の終わりに終了し、何も取り上げられません。',
 			'gamification.cap.none' => '今週の目標はありません。',
@@ -9388,8 +9633,6 @@ extension on TranslationsJa {
 			'reading.moreSubtitle' => '1ページずつ読み進める本',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '読書中の本${n}冊', ), 
 			'reading.add' => '本を追加',
-			_ => null,
-		} ?? switch (path) {
 			'reading.reading' => '読書中',
 			'reading.finished' => '読了',
 			'reading.setAside' => '保留',
@@ -9439,6 +9682,7 @@ extension on TranslationsJa {
 			'reading.editTitle' => '本を編集',
 			'reading.save' => '保存',
 			'reading.saved' => '本を更新しました。',
+			'reading.already' => 'この本はすでに読書リストにあります。',
 			'games.soonTitle' => 'ゲームは近日公開',
 			'games.soonText' => '遊びながら御言葉を学ぼう。レベル、ポイント、メンバー同士のランキング。もう少しだけお待ちください!',
 			'games.start' => '始める',
@@ -9705,6 +9949,28 @@ extension on TranslationsJa {
 			'tour.steps.documentsCategories.text' => 'テーマごとにライブラリを見て回れます。',
 			'tour.steps.notificationsInbox.title' => 'お知らせ',
 			'tour.steps.notificationsInbox.text' => 'リーダーたちのお知らせが、画像やPDFとともにここに届きます。',
+			'books.title' => '本',
+			'books.moreSubtitle' => 'ZTF Books のカタログ',
+			'books.search' => 'タイトル、著者、テーマ',
+			'books.free' => '無料',
+			'books.freeRow' => '無料で読める本',
+			'books.newest' => '新着',
+			'books.series' => 'シリーズ',
+			'books.topics' => 'テーマ',
+			'books.none' => '該当する本はありません。',
+			'books.language' => '本の言語',
+			'books.allLanguages' => 'すべての言語',
+			'books.source' => 'ZTF Books のカタログ',
+			'books.about' => 'この本について',
+			'books.readMore' => '続きを読む',
+			'books.editions' => 'ほかの言語で読む',
+			'books.readFree' => '無料で読む',
+			'books.freeNote' => 'ZTF Books のサイトで無料で提供されています。',
+			'books.openApp' => 'ZTF Books アプリを見る',
+			'books.appNote' => 'この本は ZTF Books アプリで読めます。',
+			'books.bookPage' => '本のページを見る',
+			'books.addReading' => '自分の読書に追加',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}冊', ), 
 			_ => null,
 		};
 	}

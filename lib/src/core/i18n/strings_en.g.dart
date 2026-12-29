@@ -85,6 +85,8 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$en meditation = _Translations$meditation$en._(_root);
 	@override late final _Translations$memorize$en memorize = _Translations$memorize$en._(_root);
 	@override late final _Translations$souls$en souls = _Translations$souls$en._(_root);
+	@override late final _Translations$notebook$en notebook = _Translations$notebook$en._(_root);
+	@override late final _Translations$sermons$en sermons = _Translations$sermons$en._(_root);
 	@override late final _Translations$finances$en finances = _Translations$finances$en._(_root);
 	@override late final _Translations$fasts$en fasts = _Translations$fasts$en._(_root);
 	@override late final _Translations$received$en received = _Translations$received$en._(_root);
@@ -100,6 +102,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$en sheetImport = _Translations$sheetImport$en._(_root);
 	@override late final _Translations$donation$en donation = _Translations$donation$en._(_root);
 	@override late final _Translations$tour$en tour = _Translations$tour$en._(_root);
+	@override late final _Translations$books$en books = _Translations$books$en._(_root);
 }
 
 // Path: app
@@ -896,6 +899,8 @@ class _Translations$premium$en extends Translations$premium$fr {
 	@override String get exportTitle => 'Export and import your report';
 	@override String get exportText => 'By week or by month, as PDF or Excel.';
 	@override late final _Translations$premium$welcome$en welcome = _Translations$premium$welcome$en._(_root);
+	@override String get sermonsTitle => 'Your notes, your sermons';
+	@override String get sermonsText => 'As many notes and sermons as you want, with their PDFs.';
 }
 
 // Path: homeWidget
@@ -2078,6 +2083,98 @@ class _Translations$souls$en extends Translations$souls$fr {
 	@override String get prayerChannel => 'Prayer for souls';
 }
 
+// Path: notebook
+class _Translations$notebook$en extends Translations$notebook$fr {
+	_Translations$notebook$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'My notebook';
+	@override String get moreSubtitle => 'Services, teachings, what you keep';
+	@override String get add => 'New note';
+	@override String get search => 'Search my notes…';
+	@override String get empty => 'Write down here what you keep from a service or a teaching, and what you want to put into practice.';
+	@override String get none => 'No note matches.';
+	@override String get speakerHint => 'Who spoke? (optional)';
+	@override String get practice => 'To put into practice';
+	@override String get practiceHint => 'What I decide to do';
+	@override String get practiceShort => 'To practise';
+	@override String get momentHint => 'What you keep from here…';
+	@override String listenFrom({required Object time}) => 'Listen from ${time}';
+	@override String get take => 'Take notes';
+	@override String get deleteTitle => 'Delete this note?';
+	@override String get tooLong => 'This note is too long: start the rest in another one.';
+	@override String get limitTitle => 'More notes with Premium';
+	@override String get limitText => 'Without Premium, you keep 5 notes, and the ones you have stay yours. With Premium: as many as you want, and as PDFs to print.';
+	@override String get heading => 'Heading';
+	@override String get key => 'To remember';
+	@override String get keyHint => 'What I want to remember';
+	@override String get list => 'List';
+	@override String get hideKeyboard => 'Close the keyboard';
+	@override String momentAt({required Object time}) => 'Note at ${time}';
+	@override String get undo => 'Undo the last change';
+	@override String get redo => 'Redo';
+	@override String get arrange => 'Rearrange';
+	@override String get pin => 'Pin';
+	@override String get unpin => 'Unpin';
+	@override String get pinned => 'Pinned';
+	@override String get reread => 'Read again';
+	@override String get verses => 'Verses';
+	@override String get practiceDone => 'Done';
+	@override String get practiceEmpty => 'In a note, tap “To practise”: what you decide to do comes together here, with a reminder if you like.';
+	@override String get versesEmpty => 'The verses you add to your notes come together here, in the order of the Bible.';
+	@override String get tipVerse => 'Write “John 3:16” in a note: the verse is offered to you, with its text.';
+	@override String get tipMoment => 'During a teaching, keep the minute you hear: one tap plays it again.';
+	@override String get tipPractice => 'Write what you decide to do, choose a reminder, tick it once done.';
+	@override String get saved => 'Saved';
+	@override String get resume => 'Continue my note';
+}
+
+// Path: sermons
+class _Translations$sermons$en extends Translations$sermons$fr {
+	_Translations$sermons$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'My sermons';
+	@override String get moreSubtitle => 'Prepare, preach and keep your messages';
+	@override String get add => 'New sermon';
+	@override String get search => 'Search for a sermon…';
+	@override String get empty => 'Prepare your next message here: your outline, the verses, your notes. Then preach it from your phone.';
+	@override String get none => 'No sermon matches.';
+	@override String get untitled => 'Untitled';
+	@override late final _Translations$sermons$starts$en starts = _Translations$sermons$starts$en._(_root);
+	@override late final _Translations$sermons$outline$en outline = _Translations$sermons$outline$en._(_root);
+	@override String get titleHint => 'Title of the message';
+	@override String get placeHint => 'Where? (optional)';
+	@override String get pointHint => 'Title of this part';
+	@override String get textHint => 'Write here…';
+	@override String get point => 'Point';
+	@override String get passage => 'Verse';
+	@override String get length => 'Planned length';
+	@override String estimate({required Object time}) => 'About ${time} to preach';
+	@override String get move => 'Move';
+	@override String get preach => 'Preach';
+	@override String left({required Object time}) => '${time} left';
+	@override String over({required Object time}) => '${time} over';
+	@override String get nextPoint => 'Next point';
+	@override String get previousPoint => 'Previous point';
+	@override String get finishTitle => 'Have you finished?';
+	@override String get note => 'Note that I preached it';
+	@override String get leave => 'Leave without noting';
+	@override String get noted => 'Noted';
+	@override String get deleteTitle => 'Delete this sermon?';
+	@override String get tooLong => 'This sermon is too long: start the rest in another one.';
+	@override String get limitTitle => 'More sermons with Premium';
+	@override String get limitText => 'Without Premium, you prepare one sermon at a time, and the one you have stays yours. With Premium: as many as you want, and as PDFs to print.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'Preached ${n} time',
+		other: 'Preached ${n} times',
+	);
+}
+
 // Path: finances
 class _Translations$finances$en extends Translations$finances$fr {
 	_Translations$finances$en._(TranslationsEn root) : this._root = root, super.internal(root);
@@ -2515,6 +2612,7 @@ class _Translations$reading$en extends Translations$reading$fr {
 	@override String get editTitle => 'Edit the book';
 	@override String get save => 'Save';
 	@override String get saved => 'Book updated.';
+	@override String get already => 'This book is already in your reading.';
 }
 
 // Path: games
@@ -2719,6 +2817,40 @@ class _Translations$tour$en extends Translations$tour$fr {
 	@override String get replayed => 'Done: each space will introduce itself again on your next visit.';
 	@override late final _Translations$tour$spaces$en spaces = _Translations$tour$spaces$en._(_root);
 	@override late final _Translations$tour$steps$en steps = _Translations$tour$steps$en._(_root);
+}
+
+// Path: books
+class _Translations$books$en extends Translations$books$fr {
+	_Translations$books$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Books';
+	@override String get moreSubtitle => 'The ZTF Books catalogue';
+	@override String get search => 'Title, author or topic';
+	@override String get free => 'Free';
+	@override String get freeRow => 'Free to read';
+	@override String get newest => 'New';
+	@override String get series => 'Series';
+	@override String get topics => 'Topics';
+	@override String get none => 'No book matches.';
+	@override String get language => 'Language of the books';
+	@override String get allLanguages => 'All languages';
+	@override String get source => 'ZTF Books catalogue';
+	@override String get about => 'About this book';
+	@override String get readMore => 'Read more';
+	@override String get editions => 'In other languages';
+	@override String get readFree => 'Read for free';
+	@override String get freeNote => 'Offered on the ZTF Books website.';
+	@override String get openApp => 'See the ZTF Books app';
+	@override String get appNote => 'This book is read in the ZTF Books app.';
+	@override String get bookPage => 'See the book\'s page';
+	@override String get addReading => 'Add to my reading';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} book',
+		other: '${n} books',
+	);
 }
 
 // Path: welcome.seek
@@ -4497,6 +4629,36 @@ class _Translations$souls$csv$en extends Translations$souls$csv$fr {
 	@override String get stage => 'Stage';
 	@override String get next => 'Next contact';
 	@override String get notes => 'Notes';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$en extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Start with';
+	@override String get message => 'A three-point message';
+	@override String get study => 'A Bible study';
+	@override String get blank => 'A blank page';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$en extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Introduction';
+	@override String get first => 'First point';
+	@override String get second => 'Second point';
+	@override String get third => 'Third point';
+	@override String get conclusion => 'Conclusion and call';
+	@override String get says => 'What the text says';
+	@override String get means => 'What it means';
+	@override String get changes => 'What it changes for us';
 }
 
 // Path: finances.envelopes
@@ -7538,6 +7700,8 @@ extension on TranslationsEn {
 			'premium.welcome.statsText' => 'How they grow, week after week.',
 			'premium.welcome.offlineText' => 'Listen to the messages anywhere.',
 			'premium.welcome.supportText' => 'The app lives and grows for the whole fellowship.',
+			'premium.sermonsTitle' => 'Your notes, your sermons',
+			'premium.sermonsText' => 'As many notes and sermons as you want, with their PDFs.',
 			'homeWidget.title' => 'Today',
 			'homeWidget.done' => 'Done',
 			'homeWidget.todo' => 'To fill in',
@@ -8008,10 +8172,10 @@ extension on TranslationsEn {
 			'bible.searchThemesAll' => 'See all',
 			'bible.open' => ({required Object reference}) => 'Open ${reference}',
 			'bible.previous' => 'Previous chapter',
-			'bible.next' => 'Next chapter',
-			'bible.markRead' => 'I read this chapter',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Next chapter',
+			'bible.markRead' => 'I read this chapter',
 			'bible.markedRead' => 'Read today',
 			'bible.markReadHint' => 'Adds 1 chapter to "Bible reading" in your report.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Report: ${n} chapter read today', other: 'Report: ${n} chapters read today', ), 
@@ -8522,10 +8686,10 @@ extension on TranslationsEn {
 			'documents.admin.edit' => 'Edit document',
 			'documents.admin.empty' => 'No document yet. Tap « New document » to publish one.',
 			'documents.admin.file' => 'File',
-			'documents.admin.pickFile' => 'Choose a PDF or a Word file',
-			'documents.admin.fileHint' => 'From Files or your phone · 10 MB at most',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Choose a PDF or a Word file',
+			'documents.admin.fileHint' => 'From Files or your phone · 10 MB at most',
 			'documents.admin.replace' => 'Replace',
 			'documents.admin.uploading' => 'Sending the file…',
 			'documents.admin.tooLarge' => 'This file is too large (10 MB at most).',
@@ -8896,6 +9060,87 @@ extension on TranslationsEn {
 			'souls.prayerTitle' => 'Pray for a soul',
 			'souls.prayerBody' => 'Take a moment to pray for today\'s person.',
 			'souls.prayerChannel' => 'Prayer for souls',
+			'notebook.title' => 'My notebook',
+			'notebook.moreSubtitle' => 'Services, teachings, what you keep',
+			'notebook.add' => 'New note',
+			'notebook.search' => 'Search my notes…',
+			'notebook.empty' => 'Write down here what you keep from a service or a teaching, and what you want to put into practice.',
+			'notebook.none' => 'No note matches.',
+			'notebook.speakerHint' => 'Who spoke? (optional)',
+			'notebook.practice' => 'To put into practice',
+			'notebook.practiceHint' => 'What I decide to do',
+			'notebook.practiceShort' => 'To practise',
+			'notebook.momentHint' => 'What you keep from here…',
+			'notebook.listenFrom' => ({required Object time}) => 'Listen from ${time}',
+			'notebook.take' => 'Take notes',
+			'notebook.deleteTitle' => 'Delete this note?',
+			'notebook.tooLong' => 'This note is too long: start the rest in another one.',
+			'notebook.limitTitle' => 'More notes with Premium',
+			'notebook.limitText' => 'Without Premium, you keep 5 notes, and the ones you have stay yours. With Premium: as many as you want, and as PDFs to print.',
+			'notebook.heading' => 'Heading',
+			'notebook.key' => 'To remember',
+			'notebook.keyHint' => 'What I want to remember',
+			'notebook.list' => 'List',
+			'notebook.hideKeyboard' => 'Close the keyboard',
+			'notebook.momentAt' => ({required Object time}) => 'Note at ${time}',
+			'notebook.undo' => 'Undo the last change',
+			'notebook.redo' => 'Redo',
+			'notebook.arrange' => 'Rearrange',
+			'notebook.pin' => 'Pin',
+			'notebook.unpin' => 'Unpin',
+			'notebook.pinned' => 'Pinned',
+			'notebook.reread' => 'Read again',
+			'notebook.verses' => 'Verses',
+			'notebook.practiceDone' => 'Done',
+			'notebook.practiceEmpty' => 'In a note, tap “To practise”: what you decide to do comes together here, with a reminder if you like.',
+			'notebook.versesEmpty' => 'The verses you add to your notes come together here, in the order of the Bible.',
+			'notebook.tipVerse' => 'Write “John 3:16” in a note: the verse is offered to you, with its text.',
+			'notebook.tipMoment' => 'During a teaching, keep the minute you hear: one tap plays it again.',
+			'notebook.tipPractice' => 'Write what you decide to do, choose a reminder, tick it once done.',
+			'notebook.saved' => 'Saved',
+			'notebook.resume' => 'Continue my note',
+			'sermons.title' => 'My sermons',
+			'sermons.moreSubtitle' => 'Prepare, preach and keep your messages',
+			'sermons.add' => 'New sermon',
+			'sermons.search' => 'Search for a sermon…',
+			'sermons.empty' => 'Prepare your next message here: your outline, the verses, your notes. Then preach it from your phone.',
+			'sermons.none' => 'No sermon matches.',
+			'sermons.untitled' => 'Untitled',
+			'sermons.starts.title' => 'Start with',
+			'sermons.starts.message' => 'A three-point message',
+			'sermons.starts.study' => 'A Bible study',
+			'sermons.starts.blank' => 'A blank page',
+			'sermons.outline.intro' => 'Introduction',
+			'sermons.outline.first' => 'First point',
+			'sermons.outline.second' => 'Second point',
+			'sermons.outline.third' => 'Third point',
+			'sermons.outline.conclusion' => 'Conclusion and call',
+			'sermons.outline.says' => 'What the text says',
+			'sermons.outline.means' => 'What it means',
+			'sermons.outline.changes' => 'What it changes for us',
+			'sermons.titleHint' => 'Title of the message',
+			'sermons.placeHint' => 'Where? (optional)',
+			'sermons.pointHint' => 'Title of this part',
+			'sermons.textHint' => 'Write here…',
+			'sermons.point' => 'Point',
+			'sermons.passage' => 'Verse',
+			'sermons.length' => 'Planned length',
+			'sermons.estimate' => ({required Object time}) => 'About ${time} to preach',
+			'sermons.move' => 'Move',
+			'sermons.preach' => 'Preach',
+			'sermons.left' => ({required Object time}) => '${time} left',
+			'sermons.over' => ({required Object time}) => '${time} over',
+			'sermons.nextPoint' => 'Next point',
+			'sermons.previousPoint' => 'Previous point',
+			'sermons.finishTitle' => 'Have you finished?',
+			'sermons.note' => 'Note that I preached it',
+			'sermons.leave' => 'Leave without noting',
+			'sermons.noted' => 'Noted',
+			'sermons.deleteTitle' => 'Delete this sermon?',
+			'sermons.tooLong' => 'This sermon is too long: start the rest in another one.',
+			'sermons.limitTitle' => 'More sermons with Premium',
+			'sermons.limitText' => 'Without Premium, you prepare one sermon at a time, and the one you have stays yours. With Premium: as many as you want, and as PDFs to print.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'Preached ${n} time', other: 'Preached ${n} times', ), 
 			'finances.reminderTitle' => 'Your financial review',
 			'finances.reminderBody' => 'The month is ending: take two minutes to review it before God.',
 			'finances.reminderChannel' => 'Monthly financial review',
@@ -8955,6 +9200,8 @@ extension on TranslationsEn {
 			'finances.addEnvelope' => 'Add an envelope',
 			'finances.envelopeName' => 'Envelope name',
 			'finances.savingsTitle' => 'Savings',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} of your income this month',
 			'finances.savingsGoal' => ({required Object percent}) => 'Goal: ${percent}',
 			'finances.savingsBalance' => 'Total saved',
@@ -9038,8 +9285,6 @@ extension on TranslationsEn {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Given to God',
 			'finances.report.faithful' => 'Faithful in the tithe',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Offering',
 			'finances.report.savings' => 'Savings',
 			'finances.report.debts' => 'Debts',
@@ -9469,6 +9714,8 @@ extension on TranslationsEn {
 			'gamification.cap.none' => 'No goal this week.',
 			'gamification.cap.noneText' => 'That is fine too: you can pick one whenever you like.',
 			'gamification.cap.choose' => 'Pick a goal',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.change' => 'Change',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} of ${target}',
 			'gamification.cap.kept' => 'Goal kept. Well done!',
@@ -9552,8 +9799,6 @@ extension on TranslationsEn {
 			'reading.setAside' => 'Set aside',
 			'reading.empty' => 'No book yet',
 			'reading.emptyText' => 'Add the book you\'re reading: the pages of your report will move it forward.',
-			_ => null,
-		} ?? switch (path) {
 			'reading.page' => ({required Object page, required Object total}) => 'Page ${page} of ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Finished on ${date}',
 			'reading.monthBooks' => ({required num n, required Object month}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'book in ${month}', other: 'books in ${month}', ), 
@@ -9598,6 +9843,7 @@ extension on TranslationsEn {
 			'reading.editTitle' => 'Edit the book',
 			'reading.save' => 'Save',
 			'reading.saved' => 'Book updated.',
+			'reading.already' => 'This book is already in your reading.',
 			'games.soonTitle' => 'Games are coming soon',
 			'games.soonText' => 'Learn the Word while playing: levels, points and a leaderboard among members. Just a little more patience!',
 			'games.start' => 'Start',
@@ -9864,6 +10110,28 @@ extension on TranslationsEn {
 			'tour.steps.documentsCategories.text' => 'Browse the library topic by topic.',
 			'tour.steps.notificationsInbox.title' => 'Announcements',
 			'tour.steps.notificationsInbox.text' => 'News from your leaders arrives here, with their pictures and PDFs.',
+			'books.title' => 'Books',
+			'books.moreSubtitle' => 'The ZTF Books catalogue',
+			'books.search' => 'Title, author or topic',
+			'books.free' => 'Free',
+			'books.freeRow' => 'Free to read',
+			'books.newest' => 'New',
+			'books.series' => 'Series',
+			'books.topics' => 'Topics',
+			'books.none' => 'No book matches.',
+			'books.language' => 'Language of the books',
+			'books.allLanguages' => 'All languages',
+			'books.source' => 'ZTF Books catalogue',
+			'books.about' => 'About this book',
+			'books.readMore' => 'Read more',
+			'books.editions' => 'In other languages',
+			'books.readFree' => 'Read for free',
+			'books.freeNote' => 'Offered on the ZTF Books website.',
+			'books.openApp' => 'See the ZTF Books app',
+			'books.appNote' => 'This book is read in the ZTF Books app.',
+			'books.bookPage' => 'See the book\'s page',
+			'books.addReading' => 'Add to my reading',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} book', other: '${n} books', ), 
 			_ => null,
 		};
 	}

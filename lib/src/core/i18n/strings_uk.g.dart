@@ -85,6 +85,8 @@ class TranslationsUk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$uk meditation = _Translations$meditation$uk._(_root);
 	@override late final _Translations$memorize$uk memorize = _Translations$memorize$uk._(_root);
 	@override late final _Translations$souls$uk souls = _Translations$souls$uk._(_root);
+	@override late final _Translations$notebook$uk notebook = _Translations$notebook$uk._(_root);
+	@override late final _Translations$sermons$uk sermons = _Translations$sermons$uk._(_root);
 	@override late final _Translations$finances$uk finances = _Translations$finances$uk._(_root);
 	@override late final _Translations$fasts$uk fasts = _Translations$fasts$uk._(_root);
 	@override late final _Translations$received$uk received = _Translations$received$uk._(_root);
@@ -100,6 +102,7 @@ class TranslationsUk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$uk sheetImport = _Translations$sheetImport$uk._(_root);
 	@override late final _Translations$donation$uk donation = _Translations$donation$uk._(_root);
 	@override late final _Translations$tour$uk tour = _Translations$tour$uk._(_root);
+	@override late final _Translations$books$uk books = _Translations$books$uk._(_root);
 }
 
 // Path: app
@@ -938,6 +941,8 @@ class _Translations$premium$uk extends Translations$premium$fr {
 	@override String get exportTitle => 'Експорт та імпорт твого звіту';
 	@override String get exportText => 'За тиждень або за місяць, у форматі PDF чи Excel.';
 	@override late final _Translations$premium$welcome$uk welcome = _Translations$premium$welcome$uk._(_root);
+	@override String get sermonsTitle => 'Твої записи та проповіді';
+	@override String get sermonsText => 'Скільки хочеш записів і проповідей, разом із PDF.';
 }
 
 // Path: homeWidget
@@ -2262,6 +2267,100 @@ class _Translations$souls$uk extends Translations$souls$fr {
 	@override String get prayerChannel => 'Молитва за душі';
 }
 
+// Path: notebook
+class _Translations$notebook$uk extends Translations$notebook$fr {
+	_Translations$notebook$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Мій зошит';
+	@override String get moreSubtitle => 'Служіння, навчання, що ти береш із собою';
+	@override String get add => 'Новий запис';
+	@override String get search => 'Шукати в моїх записах…';
+	@override String get empty => 'Записуй тут, що ти береш зі служіння чи навчання і що хочеш застосувати на ділі.';
+	@override String get none => 'Нічого не знайдено.';
+	@override String get speakerHint => 'Хто говорив? (необов\'язково)';
+	@override String get practice => 'Застосувати на ділі';
+	@override String get practiceHint => 'Що я вирішую зробити';
+	@override String get practiceShort => 'Застосувати';
+	@override String get momentHint => 'Що ти береш звідси…';
+	@override String listenFrom({required Object time}) => 'Слухати з ${time}';
+	@override String get take => 'Робити записи';
+	@override String get deleteTitle => 'Видалити цей запис?';
+	@override String get tooLong => 'Цей запис задовгий: продовж в іншому.';
+	@override String get limitTitle => 'Більше записів із Premium';
+	@override String get limitText => 'Без Premium ти зберігаєш 5 записів, і ті, що маєш, залишаються твоїми. З Premium — скільки хочеш, і в PDF для друку.';
+	@override String get heading => 'Заголовок';
+	@override String get key => 'Запам\'ятати';
+	@override String get keyHint => 'Що я хочу запам\'ятати';
+	@override String get list => 'Список';
+	@override String get hideKeyboard => 'Закрити клавіатуру';
+	@override String momentAt({required Object time}) => 'Записати на ${time}';
+	@override String get undo => 'Скасувати останню зміну';
+	@override String get redo => 'Повторити';
+	@override String get arrange => 'Змінити порядок';
+	@override String get pin => 'Закріпити';
+	@override String get unpin => 'Відкріпити';
+	@override String get pinned => 'Закріплені';
+	@override String get reread => 'Перечитати';
+	@override String get verses => 'Вірші';
+	@override String get practiceDone => 'Зроблено';
+	@override String get practiceEmpty => 'У записі торкнися кнопки застосування: те, що ти вирішуєш зробити, збирається тут, за бажання з нагадуванням.';
+	@override String get versesEmpty => 'Вірші, які ти додаєш до записів, збираються тут у порядку Біблії.';
+	@override String get tipVerse => 'Напиши «John 3:16» у записі: вірш буде запропоновано разом із текстом.';
+	@override String get tipMoment => 'Слухаючи навчання, збережи хвилину, яку чуєш: один дотик відтворить її знову.';
+	@override String get tipPractice => 'Запиши, що вирішуєш зробити, вибери нагадування й познач, коли зробиш.';
+	@override String get saved => 'Збережено';
+	@override String get resume => 'Продовжити запис';
+}
+
+// Path: sermons
+class _Translations$sermons$uk extends Translations$sermons$fr {
+	_Translations$sermons$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Мої проповіді';
+	@override String get moreSubtitle => 'Готуй, проповідуй і зберігай свої послання';
+	@override String get add => 'Нова проповідь';
+	@override String get search => 'Шукати проповідь…';
+	@override String get empty => 'Підготуй тут своє наступне послання: план, вірші, нотатки. А потім проповідуй просто з телефона.';
+	@override String get none => 'Жодна проповідь не підходить.';
+	@override String get untitled => 'Без назви';
+	@override late final _Translations$sermons$starts$uk starts = _Translations$sermons$starts$uk._(_root);
+	@override late final _Translations$sermons$outline$uk outline = _Translations$sermons$outline$uk._(_root);
+	@override String get titleHint => 'Назва послання';
+	@override String get placeHint => 'Де? (необов\'язково)';
+	@override String get pointHint => 'Назва цієї частини';
+	@override String get textHint => 'Пиши тут…';
+	@override String get point => 'Пункт';
+	@override String get passage => 'Вірш';
+	@override String get length => 'Запланована тривалість';
+	@override String estimate({required Object time}) => 'Приблизно ${time} проповіді';
+	@override String get move => 'Перемістити';
+	@override String get preach => 'Проповідувати';
+	@override String left({required Object time}) => 'Залишилося ${time}';
+	@override String over({required Object time}) => 'Понад час: ${time}';
+	@override String get nextPoint => 'Наступний пункт';
+	@override String get previousPoint => 'Попередній пункт';
+	@override String get finishTitle => 'Проповідь завершено?';
+	@override String get note => 'Позначити, що проповідь виголошено';
+	@override String get leave => 'Вийти без позначки';
+	@override String get noted => 'Позначено';
+	@override String get deleteTitle => 'Видалити цю проповідь?';
+	@override String get tooLong => 'Ця проповідь задовга: почни продовження в іншій.';
+	@override String get limitTitle => 'Більше проповідей з Premium';
+	@override String get limitText => 'Без Premium ти готуєш одну проповідь за раз, і та, що ти маєш, залишається твоєю. З Premium — скільки завгодно, і в PDF для друку.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: 'Виголошено ${n} раз',
+		few: 'Виголошено ${n} рази',
+		many: 'Виголошено ${n} разів',
+		other: 'Виголошено ${n} разу',
+	);
+}
+
 // Path: finances
 class _Translations$finances$uk extends Translations$finances$fr {
 	_Translations$finances$uk._(TranslationsUk root) : this._root = root, super.internal(root);
@@ -2721,6 +2820,7 @@ class _Translations$reading$uk extends Translations$reading$fr {
 	@override String get editTitle => 'Редагувати книгу';
 	@override String get save => 'Зберегти';
 	@override String get saved => 'Книгу оновлено.';
+	@override String get already => 'Ця книга вже є у твоєму читанні.';
 }
 
 // Path: games
@@ -2949,6 +3049,42 @@ class _Translations$tour$uk extends Translations$tour$fr {
 	@override String get replayed => 'Готово: кожен розділ знову представиться під час твого наступного візиту.';
 	@override late final _Translations$tour$spaces$uk spaces = _Translations$tour$spaces$uk._(_root);
 	@override late final _Translations$tour$steps$uk steps = _Translations$tour$steps$uk._(_root);
+}
+
+// Path: books
+class _Translations$books$uk extends Translations$books$fr {
+	_Translations$books$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Книги';
+	@override String get moreSubtitle => 'Каталог ZTF Books';
+	@override String get search => 'Назва, автор або тема';
+	@override String get free => 'Безкоштовно';
+	@override String get freeRow => 'Читати безкоштовно';
+	@override String get newest => 'Новинки';
+	@override String get series => 'Серії';
+	@override String get topics => 'Теми';
+	@override String get none => 'Відповідних книг немає.';
+	@override String get language => 'Мова книг';
+	@override String get allLanguages => 'Усі мови';
+	@override String get source => 'Каталог ZTF Books';
+	@override String get about => 'Про книгу';
+	@override String get readMore => 'Читати далі';
+	@override String get editions => 'Іншими мовами';
+	@override String get readFree => 'Читати безкоштовно';
+	@override String get freeNote => 'Безкоштовно на сайті ZTF Books.';
+	@override String get openApp => 'Переглянути застосунок ZTF Books';
+	@override String get appNote => 'Цю книгу читають у застосунку ZTF Books.';
+	@override String get bookPage => 'Переглянути сторінку книги';
+	@override String get addReading => 'Додати до мого читання';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: '${n} книга',
+		few: '${n} книги',
+		many: '${n} книг',
+		other: '${n} книги',
+	);
 }
 
 // Path: welcome.seek
@@ -4779,6 +4915,36 @@ class _Translations$souls$csv$uk extends Translations$souls$csv$fr {
 	@override String get stage => 'Етап';
 	@override String get next => 'Наступний контакт';
 	@override String get notes => 'Нотатки';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$uk extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Почати з';
+	@override String get message => 'Послання з трьох пунктів';
+	@override String get study => 'Вивчення Біблії';
+	@override String get blank => 'Чиста сторінка';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$uk extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Вступ';
+	@override String get first => 'Перший пункт';
+	@override String get second => 'Другий пункт';
+	@override String get third => 'Третій пункт';
+	@override String get conclusion => 'Висновок і заклик';
+	@override String get says => 'Що говорить текст';
+	@override String get means => 'Що це означає';
+	@override String get changes => 'Що це змінює для нас';
 }
 
 // Path: finances.envelopes
@@ -7877,6 +8043,8 @@ extension on TranslationsUk {
 			'premium.welcome.statsText' => 'Як вони зростають тиждень за тижнем.',
 			'premium.welcome.offlineText' => 'Слухай проповіді будь-де.',
 			'premium.welcome.supportText' => 'Застосунок живе й розвивається для всієї спільноти.',
+			'premium.sermonsTitle' => 'Твої записи та проповіді',
+			'premium.sermonsText' => 'Скільки хочеш записів і проповідей, разом із PDF.',
 			'homeWidget.title' => 'Сьогодні',
 			'homeWidget.done' => 'Готово',
 			'homeWidget.todo' => 'Заповнити',
@@ -8347,10 +8515,10 @@ extension on TranslationsUk {
 			'bible.searchThemesAll' => 'Показати все',
 			'bible.open' => ({required Object reference}) => 'Відкрити ${reference}',
 			'bible.previous' => 'Попередній розділ',
-			'bible.next' => 'Наступний розділ',
-			'bible.markRead' => 'Я прочитав(ла) цей розділ',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Наступний розділ',
+			'bible.markRead' => 'Я прочитав(ла) цей розділ',
 			'bible.markedRead' => 'Прочитано сьогодні',
 			'bible.markReadHint' => 'Додає 1 розділ до «Читання Біблії» у твоєму звіті.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Звіт: сьогодні прочитано ${n} розділ', few: 'Звіт: сьогодні прочитано ${n} розділи', many: 'Звіт: сьогодні прочитано ${n} розділів', other: 'Звіт: сьогодні прочитано ${n} розділу', ), 
@@ -8861,10 +9029,10 @@ extension on TranslationsUk {
 			'documents.admin.edit' => 'Редагувати документ',
 			'documents.admin.empty' => 'Документів ще немає. Торкнись «Новий документ», щоб опублікувати перший.',
 			'documents.admin.file' => 'Файл',
-			'documents.admin.pickFile' => 'Вибери файл PDF або Word',
-			'documents.admin.fileHint' => 'З «Файлів» або з телефона · не більше 10 МБ',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Вибери файл PDF або Word',
+			'documents.admin.fileHint' => 'З «Файлів» або з телефона · не більше 10 МБ',
 			'documents.admin.replace' => 'Замінити',
 			'documents.admin.uploading' => 'Надсилання файлу…',
 			'documents.admin.tooLarge' => 'Цей файл завеликий (не більше 10 МБ).',
@@ -9235,6 +9403,87 @@ extension on TranslationsUk {
 			'souls.prayerTitle' => 'Помолись за душу',
 			'souls.prayerBody' => 'Знайди хвилинку, щоб помолитися за сьогоднішню людину.',
 			'souls.prayerChannel' => 'Молитва за душі',
+			'notebook.title' => 'Мій зошит',
+			'notebook.moreSubtitle' => 'Служіння, навчання, що ти береш із собою',
+			'notebook.add' => 'Новий запис',
+			'notebook.search' => 'Шукати в моїх записах…',
+			'notebook.empty' => 'Записуй тут, що ти береш зі служіння чи навчання і що хочеш застосувати на ділі.',
+			'notebook.none' => 'Нічого не знайдено.',
+			'notebook.speakerHint' => 'Хто говорив? (необов\'язково)',
+			'notebook.practice' => 'Застосувати на ділі',
+			'notebook.practiceHint' => 'Що я вирішую зробити',
+			'notebook.practiceShort' => 'Застосувати',
+			'notebook.momentHint' => 'Що ти береш звідси…',
+			'notebook.listenFrom' => ({required Object time}) => 'Слухати з ${time}',
+			'notebook.take' => 'Робити записи',
+			'notebook.deleteTitle' => 'Видалити цей запис?',
+			'notebook.tooLong' => 'Цей запис задовгий: продовж в іншому.',
+			'notebook.limitTitle' => 'Більше записів із Premium',
+			'notebook.limitText' => 'Без Premium ти зберігаєш 5 записів, і ті, що маєш, залишаються твоїми. З Premium — скільки хочеш, і в PDF для друку.',
+			'notebook.heading' => 'Заголовок',
+			'notebook.key' => 'Запам\'ятати',
+			'notebook.keyHint' => 'Що я хочу запам\'ятати',
+			'notebook.list' => 'Список',
+			'notebook.hideKeyboard' => 'Закрити клавіатуру',
+			'notebook.momentAt' => ({required Object time}) => 'Записати на ${time}',
+			'notebook.undo' => 'Скасувати останню зміну',
+			'notebook.redo' => 'Повторити',
+			'notebook.arrange' => 'Змінити порядок',
+			'notebook.pin' => 'Закріпити',
+			'notebook.unpin' => 'Відкріпити',
+			'notebook.pinned' => 'Закріплені',
+			'notebook.reread' => 'Перечитати',
+			'notebook.verses' => 'Вірші',
+			'notebook.practiceDone' => 'Зроблено',
+			'notebook.practiceEmpty' => 'У записі торкнися кнопки застосування: те, що ти вирішуєш зробити, збирається тут, за бажання з нагадуванням.',
+			'notebook.versesEmpty' => 'Вірші, які ти додаєш до записів, збираються тут у порядку Біблії.',
+			'notebook.tipVerse' => 'Напиши «John 3:16» у записі: вірш буде запропоновано разом із текстом.',
+			'notebook.tipMoment' => 'Слухаючи навчання, збережи хвилину, яку чуєш: один дотик відтворить її знову.',
+			'notebook.tipPractice' => 'Запиши, що вирішуєш зробити, вибери нагадування й познач, коли зробиш.',
+			'notebook.saved' => 'Збережено',
+			'notebook.resume' => 'Продовжити запис',
+			'sermons.title' => 'Мої проповіді',
+			'sermons.moreSubtitle' => 'Готуй, проповідуй і зберігай свої послання',
+			'sermons.add' => 'Нова проповідь',
+			'sermons.search' => 'Шукати проповідь…',
+			'sermons.empty' => 'Підготуй тут своє наступне послання: план, вірші, нотатки. А потім проповідуй просто з телефона.',
+			'sermons.none' => 'Жодна проповідь не підходить.',
+			'sermons.untitled' => 'Без назви',
+			'sermons.starts.title' => 'Почати з',
+			'sermons.starts.message' => 'Послання з трьох пунктів',
+			'sermons.starts.study' => 'Вивчення Біблії',
+			'sermons.starts.blank' => 'Чиста сторінка',
+			'sermons.outline.intro' => 'Вступ',
+			'sermons.outline.first' => 'Перший пункт',
+			'sermons.outline.second' => 'Другий пункт',
+			'sermons.outline.third' => 'Третій пункт',
+			'sermons.outline.conclusion' => 'Висновок і заклик',
+			'sermons.outline.says' => 'Що говорить текст',
+			'sermons.outline.means' => 'Що це означає',
+			'sermons.outline.changes' => 'Що це змінює для нас',
+			'sermons.titleHint' => 'Назва послання',
+			'sermons.placeHint' => 'Де? (необов\'язково)',
+			'sermons.pointHint' => 'Назва цієї частини',
+			'sermons.textHint' => 'Пиши тут…',
+			'sermons.point' => 'Пункт',
+			'sermons.passage' => 'Вірш',
+			'sermons.length' => 'Запланована тривалість',
+			'sermons.estimate' => ({required Object time}) => 'Приблизно ${time} проповіді',
+			'sermons.move' => 'Перемістити',
+			'sermons.preach' => 'Проповідувати',
+			'sermons.left' => ({required Object time}) => 'Залишилося ${time}',
+			'sermons.over' => ({required Object time}) => 'Понад час: ${time}',
+			'sermons.nextPoint' => 'Наступний пункт',
+			'sermons.previousPoint' => 'Попередній пункт',
+			'sermons.finishTitle' => 'Проповідь завершено?',
+			'sermons.note' => 'Позначити, що проповідь виголошено',
+			'sermons.leave' => 'Вийти без позначки',
+			'sermons.noted' => 'Позначено',
+			'sermons.deleteTitle' => 'Видалити цю проповідь?',
+			'sermons.tooLong' => 'Ця проповідь задовга: почни продовження в іншій.',
+			'sermons.limitTitle' => 'Більше проповідей з Premium',
+			'sermons.limitText' => 'Без Premium ти готуєш одну проповідь за раз, і та, що ти маєш, залишається твоєю. З Premium — скільки завгодно, і в PDF для друку.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Виголошено ${n} раз', few: 'Виголошено ${n} рази', many: 'Виголошено ${n} разів', other: 'Виголошено ${n} разу', ), 
 			'finances.reminderTitle' => 'Твій фінансовий підсумок',
 			'finances.reminderBody' => 'Місяць добігає кінця: виділи дві хвилини, щоб переглянути його перед Богом.',
 			'finances.reminderChannel' => 'Щомісячний фінансовий підсумок',
@@ -9294,6 +9543,8 @@ extension on TranslationsUk {
 			'finances.addEnvelope' => 'Додати конверт',
 			'finances.envelopeName' => 'Назва конверта',
 			'finances.savingsTitle' => 'Заощадження',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} твого доходу цього місяця',
 			'finances.savingsGoal' => ({required Object percent}) => 'Мета: ${percent}',
 			'finances.savingsBalance' => 'Усього заощаджено',
@@ -9377,8 +9628,6 @@ extension on TranslationsUk {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Віддано Богові',
 			'finances.report.faithful' => 'Вірний у десятині',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Пожертва',
 			'finances.report.savings' => 'Заощадження',
 			'finances.report.debts' => 'Борги',
@@ -9808,6 +10057,8 @@ extension on TranslationsUk {
 			'gamification.cap.intro' => 'Вибери мету на тиждень. Вона твоя і завершується разом із тижнем, нічого не забираючи.',
 			'gamification.cap.none' => 'Цього тижня мети немає.',
 			'gamification.cap.noneText' => 'І це нормально: обрати її можна будь-коли.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.choose' => 'Вибрати мету',
 			'gamification.cap.change' => 'Змінити',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} з ${target}',
@@ -9891,8 +10142,6 @@ extension on TranslationsUk {
 			'reading.finished' => 'Прочитано',
 			'reading.setAside' => 'Відкладено',
 			'reading.empty' => 'Книг ще немає',
-			_ => null,
-		} ?? switch (path) {
 			'reading.emptyText' => 'Додай книгу, яку читаєш: сторінки з твого звіту просуватимуть її вперед.',
 			'reading.page' => ({required Object page, required Object total}) => 'Сторінка ${page} з ${total}',
 			'reading.finishedOn' => ({required Object date}) => 'Прочитано ${date}',
@@ -9938,6 +10187,7 @@ extension on TranslationsUk {
 			'reading.editTitle' => 'Редагувати книгу',
 			'reading.save' => 'Зберегти',
 			'reading.saved' => 'Книгу оновлено.',
+			'reading.already' => 'Ця книга вже є у твоєму читанні.',
 			'games.soonTitle' => 'Ігри скоро з\'являться',
 			'games.soonText' => 'Вивчай Слово, граючи: рівні, бали й рейтинг серед учасників. Ще трохи терпіння!',
 			'games.start' => 'Почати',
@@ -10204,6 +10454,28 @@ extension on TranslationsUk {
 			'tour.steps.documentsCategories.text' => 'Переглядай бібліотеку тема за темою.',
 			'tour.steps.notificationsInbox.title' => 'Оголошення',
 			'tour.steps.notificationsInbox.text' => 'Новини від твоїх лідерів надходять сюди, з їхніми зображеннями та PDF.',
+			'books.title' => 'Книги',
+			'books.moreSubtitle' => 'Каталог ZTF Books',
+			'books.search' => 'Назва, автор або тема',
+			'books.free' => 'Безкоштовно',
+			'books.freeRow' => 'Читати безкоштовно',
+			'books.newest' => 'Новинки',
+			'books.series' => 'Серії',
+			'books.topics' => 'Теми',
+			'books.none' => 'Відповідних книг немає.',
+			'books.language' => 'Мова книг',
+			'books.allLanguages' => 'Усі мови',
+			'books.source' => 'Каталог ZTF Books',
+			'books.about' => 'Про книгу',
+			'books.readMore' => 'Читати далі',
+			'books.editions' => 'Іншими мовами',
+			'books.readFree' => 'Читати безкоштовно',
+			'books.freeNote' => 'Безкоштовно на сайті ZTF Books.',
+			'books.openApp' => 'Переглянути застосунок ZTF Books',
+			'books.appNote' => 'Цю книгу читають у застосунку ZTF Books.',
+			'books.bookPage' => 'Переглянути сторінку книги',
+			'books.addReading' => 'Додати до мого читання',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} книга', few: '${n} книги', many: '${n} книг', other: '${n} книги', ), 
 			_ => null,
 		};
 	}

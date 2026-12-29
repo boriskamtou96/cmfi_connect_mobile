@@ -53,6 +53,8 @@ import 'package:cmfi_connect/src/features/bible/domain/ambience.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_api.dart';
 import 'package:cmfi_connect/src/features/bible/infrastructure/bible_storage.dart';
 import 'package:cmfi_connect/src/features/bible/presentation/listening/ambient_orb.dart';
+import 'package:cmfi_connect/src/features/books/application/books_in_app.dart';
+import 'package:cmfi_connect/src/features/books/infrastructure/books_api.dart';
 import 'package:cmfi_connect/src/features/disciples/infrastructure/disciples_api.dart';
 import 'package:cmfi_connect/src/features/documents/infrastructure/documents_api.dart';
 import 'package:cmfi_connect/src/features/events/infrastructure/events_api.dart';
@@ -147,6 +149,7 @@ class TestApp {
     required this.bibleStorage,
     required this.appShield,
     required this.documentsApi,
+    required this.booksApi,
     required this.biometrics,
     required this.savedLogin,
     required this.teachingsApi,
@@ -217,6 +220,7 @@ class TestApp {
   final FakeBibleStorage bibleStorage;
   final FakeAppShield appShield;
   final FakeDocumentsApi documentsApi;
+  final FakeBooksApi booksApi;
   final FakeBiometrics biometrics;
   final FakeSavedLoginStorage savedLogin;
   final FakeTeachingsApi teachingsApi;
@@ -269,6 +273,8 @@ Future<TestApp> pumpApp(
   FakeMinistryApi? ministryApi,
   FakeAppShield? appShield,
   FakeDocumentsApi? documentsApi,
+  // null: the bookshop stays off, as in the app without its switch
+  FakeBooksApi? booksApi,
   FakeBiometrics? biometrics,
   FakeSavedLoginStorage? savedLogin,
   FakeTeachingsApi? teachingsApi,
@@ -377,6 +383,7 @@ Future<TestApp> pumpApp(
   final ministry = ministryApi ?? FakeMinistryApi();
   final shield = appShield ?? FakeAppShield();
   final library = documentsApi ?? FakeDocumentsApi();
+  final books = booksApi ?? FakeBooksApi();
   final faceId = biometrics ?? FakeBiometrics();
   final keychain = savedLogin ?? FakeSavedLoginStorage();
   final review = storeReview ?? FakeStoreReview();
@@ -456,6 +463,8 @@ Future<TestApp> pumpApp(
       ministryApiProvider.overrideWithValue(ministry),
       appShieldProvider.overrideWith((ref) async => shield),
       documentsApiProvider.overrideWithValue(library),
+      booksApiProvider.overrideWithValue(books),
+      booksInAppProvider.overrideWithBuild((ref, _) => booksApi != null),
       biometricsProvider.overrideWithValue(faceId),
       savedLoginStorageProvider.overrideWithValue(keychain),
       teachingsApiProvider.overrideWithValue(teachings),
@@ -560,6 +569,7 @@ Future<TestApp> pumpApp(
     bibleStorage: bibleStorage,
     appShield: shield,
     documentsApi: library,
+    booksApi: books,
     biometrics: faceId,
     savedLogin: keychain,
     teachingsApi: teachings,

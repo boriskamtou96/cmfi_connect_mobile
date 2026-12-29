@@ -43,7 +43,11 @@ class _FakePassages implements BiblePassages {
       osis == _romans.osis ? _romans : null;
 
   @override
-  Future<ChosenPassage?> pick(BuildContext context) async => _romans;
+  Future<ChosenPassage?> pick(BuildContext context, {String? action}) async =>
+      _romans;
+
+  @override
+  Future<WrittenReference?> written(String text) async => null;
 
   @override
   Future<bool> memorize({

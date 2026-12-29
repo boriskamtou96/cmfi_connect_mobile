@@ -85,6 +85,8 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$ro meditation = _Translations$meditation$ro._(_root);
 	@override late final _Translations$memorize$ro memorize = _Translations$memorize$ro._(_root);
 	@override late final _Translations$souls$ro souls = _Translations$souls$ro._(_root);
+	@override late final _Translations$notebook$ro notebook = _Translations$notebook$ro._(_root);
+	@override late final _Translations$sermons$ro sermons = _Translations$sermons$ro._(_root);
 	@override late final _Translations$finances$ro finances = _Translations$finances$ro._(_root);
 	@override late final _Translations$fasts$ro fasts = _Translations$fasts$ro._(_root);
 	@override late final _Translations$received$ro received = _Translations$received$ro._(_root);
@@ -100,6 +102,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$ro sheetImport = _Translations$sheetImport$ro._(_root);
 	@override late final _Translations$donation$ro donation = _Translations$donation$ro._(_root);
 	@override late final _Translations$tour$ro tour = _Translations$tour$ro._(_root);
+	@override late final _Translations$books$ro books = _Translations$books$ro._(_root);
 }
 
 // Path: app
@@ -917,6 +920,8 @@ class _Translations$premium$ro extends Translations$premium$fr {
 	@override String get exportTitle => 'Exportă și importă raportul tău';
 	@override String get exportText => 'Pe săptămână sau pe lună, ca PDF sau Excel.';
 	@override late final _Translations$premium$welcome$ro welcome = _Translations$premium$welcome$ro._(_root);
+	@override String get sermonsTitle => 'Notițele și predicile tale';
+	@override String get sermonsText => 'Câte notițe și predici vrei, cu PDF-urile lor.';
 }
 
 // Path: homeWidget
@@ -2170,6 +2175,99 @@ class _Translations$souls$ro extends Translations$souls$fr {
 	@override String get prayerChannel => 'Rugăciune pentru suflete';
 }
 
+// Path: notebook
+class _Translations$notebook$ro extends Translations$notebook$fr {
+	_Translations$notebook$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Caietul meu de notițe';
+	@override String get moreSubtitle => 'Servicii divine, învățături, ce păstrezi';
+	@override String get add => 'Notiță nouă';
+	@override String get search => 'Caută în notițele mele…';
+	@override String get empty => 'Notează aici ce păstrezi dintr-un serviciu divin sau dintr-o învățătură și ce vrei să pui în practică.';
+	@override String get none => 'Nicio notiță nu corespunde.';
+	@override String get speakerHint => 'Cine a vorbit? (opțional)';
+	@override String get practice => 'De pus în practică';
+	@override String get practiceHint => 'Ce hotărăsc să fac';
+	@override String get practiceShort => 'De practicat';
+	@override String get momentHint => 'Ce păstrezi de aici…';
+	@override String listenFrom({required Object time}) => 'Ascultă de la ${time}';
+	@override String get take => 'Ia notițe';
+	@override String get deleteTitle => 'Ștergi această notiță?';
+	@override String get tooLong => 'Această notiță este prea lungă: continuă în alta.';
+	@override String get limitTitle => 'Mai multe notițe cu Premium';
+	@override String get limitText => 'Fără Premium păstrezi 5 notițe, iar cele pe care le ai rămân ale tale. Cu Premium: câte vrei, și în PDF pentru tipărit.';
+	@override String get heading => 'Titlu';
+	@override String get key => 'De reținut';
+	@override String get keyHint => 'Ce vreau să rețin';
+	@override String get list => 'Listă';
+	@override String get hideKeyboard => 'Închide tastatura';
+	@override String momentAt({required Object time}) => 'Notează la ${time}';
+	@override String get undo => 'Anulează ultima modificare';
+	@override String get redo => 'Refă';
+	@override String get arrange => 'Rearanjează';
+	@override String get pin => 'Fixează';
+	@override String get unpin => 'Nu mai fixa';
+	@override String get pinned => 'Fixate';
+	@override String get reread => 'De recitit';
+	@override String get verses => 'Versete';
+	@override String get practiceDone => 'Făcute';
+	@override String get practiceEmpty => 'Într-o notiță, atinge butonul de practică: ce hotărăști să faci se adună aici, cu un memento dacă vrei.';
+	@override String get versesEmpty => 'Versetele pe care le adaugi în notițe se adună aici, în ordinea Bibliei.';
+	@override String get tipVerse => 'Scrie „John 3:16” într-o notiță: versetul îți este propus, cu textul lui.';
+	@override String get tipMoment => 'În timpul unei învățături, păstrează minutul pe care îl auzi: o atingere îl redă din nou.';
+	@override String get tipPractice => 'Scrie ce hotărăști să faci, alege un memento și bifează când ai făcut.';
+	@override String get saved => 'Salvat';
+	@override String get resume => 'Continuă notița mea';
+}
+
+// Path: sermons
+class _Translations$sermons$ro extends Translations$sermons$fr {
+	_Translations$sermons$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Predicile mele';
+	@override String get moreSubtitle => 'Pregătește, predică și păstrează mesajele tale';
+	@override String get add => 'Predică nouă';
+	@override String get search => 'Caută o predică…';
+	@override String get empty => 'Pregătește aici următorul tău mesaj: planul, versetele, notițele. Apoi predică-l de pe telefon.';
+	@override String get none => 'Nicio predică nu corespunde.';
+	@override String get untitled => 'Fără titlu';
+	@override late final _Translations$sermons$starts$ro starts = _Translations$sermons$starts$ro._(_root);
+	@override late final _Translations$sermons$outline$ro outline = _Translations$sermons$outline$ro._(_root);
+	@override String get titleHint => 'Titlul mesajului';
+	@override String get placeHint => 'Unde? (opțional)';
+	@override String get pointHint => 'Titlul acestei părți';
+	@override String get textHint => 'Scrie aici…';
+	@override String get point => 'Punct';
+	@override String get passage => 'Verset';
+	@override String get length => 'Durata prevăzută';
+	@override String estimate({required Object time}) => 'Aproximativ ${time} de predicat';
+	@override String get move => 'Mută';
+	@override String get preach => 'Predică';
+	@override String left({required Object time}) => 'Au rămas ${time}';
+	@override String over({required Object time}) => '${time} în plus';
+	@override String get nextPoint => 'Punctul următor';
+	@override String get previousPoint => 'Punctul anterior';
+	@override String get finishTitle => 'Ai terminat?';
+	@override String get note => 'Notează că am predicat-o';
+	@override String get leave => 'Ieși fără a nota';
+	@override String get noted => 'Notat';
+	@override String get deleteTitle => 'Ștergi această predică?';
+	@override String get tooLong => 'Această predică este prea lungă: începe continuarea în alta.';
+	@override String get limitTitle => 'Mai multe predici cu Premium';
+	@override String get limitText => 'Fără Premium pregătești câte o predică pe rând, iar cea pe care o ai rămâne a ta. Cu Premium: câte vrei, și în PDF pentru tipărit.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: 'Predicată o dată',
+		few: 'Predicată de ${n} ori',
+		other: 'Predicată de ${n} de ori',
+	);
+}
+
 // Path: finances
 class _Translations$finances$ro extends Translations$finances$fr {
 	_Translations$finances$ro._(TranslationsRo root) : this._root = root, super.internal(root);
@@ -2618,6 +2716,7 @@ class _Translations$reading$ro extends Translations$reading$fr {
 	@override String get editTitle => 'Modifică cartea';
 	@override String get save => 'Salvează';
 	@override String get saved => 'Carte actualizată.';
+	@override String get already => 'Această carte este deja în lecturile tale.';
 }
 
 // Path: games
@@ -2834,6 +2933,41 @@ class _Translations$tour$ro extends Translations$tour$fr {
 	@override String get replayed => 'Gata: fiecare spațiu se va prezenta din nou la următoarea ta vizită.';
 	@override late final _Translations$tour$spaces$ro spaces = _Translations$tour$spaces$ro._(_root);
 	@override late final _Translations$tour$steps$ro steps = _Translations$tour$steps$ro._(_root);
+}
+
+// Path: books
+class _Translations$books$ro extends Translations$books$fr {
+	_Translations$books$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Cărți';
+	@override String get moreSubtitle => 'Catalogul ZTF Books';
+	@override String get search => 'Titlu, autor sau temă';
+	@override String get free => 'Gratuit';
+	@override String get freeRow => 'De citit gratuit';
+	@override String get newest => 'Noutăți';
+	@override String get series => 'Serii';
+	@override String get topics => 'Teme';
+	@override String get none => 'Nicio carte nu corespunde.';
+	@override String get language => 'Limba cărților';
+	@override String get allLanguages => 'Toate limbile';
+	@override String get source => 'Catalogul ZTF Books';
+	@override String get about => 'Despre carte';
+	@override String get readMore => 'Citește mai mult';
+	@override String get editions => 'În alte limbi';
+	@override String get readFree => 'Citește gratuit';
+	@override String get freeNote => 'Oferită pe site-ul ZTF Books.';
+	@override String get openApp => 'Vezi aplicația ZTF Books';
+	@override String get appNote => 'Această carte se citește în aplicația ZTF Books.';
+	@override String get bookPage => 'Vezi pagina cărții';
+	@override String get addReading => 'Adaugă la lecturile mele';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} carte',
+		few: '${n} cărți',
+		other: '${n} de cărți',
+	);
 }
 
 // Path: welcome.seek
@@ -4638,6 +4772,36 @@ class _Translations$souls$csv$ro extends Translations$souls$csv$fr {
 	@override String get stage => 'Etapă';
 	@override String get next => 'Următorul contact';
 	@override String get notes => 'Note';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$ro extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Începe cu';
+	@override String get message => 'Un mesaj în trei puncte';
+	@override String get study => 'Un studiu biblic';
+	@override String get blank => 'O pagină goală';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$ro extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Introducere';
+	@override String get first => 'Primul punct';
+	@override String get second => 'Al doilea punct';
+	@override String get third => 'Al treilea punct';
+	@override String get conclusion => 'Concluzie și chemare';
+	@override String get says => 'Ce spune textul';
+	@override String get means => 'Ce înseamnă';
+	@override String get changes => 'Ce schimbă pentru noi';
 }
 
 // Path: finances.envelopes
@@ -7709,6 +7873,8 @@ extension on TranslationsRo {
 			'premium.welcome.statsText' => 'Cum cresc ele, săptămână după săptămână.',
 			'premium.welcome.offlineText' => 'Ascultă mesajele oriunde.',
 			'premium.welcome.supportText' => 'Aplicația trăiește și crește pentru întreaga frăție.',
+			'premium.sermonsTitle' => 'Notițele și predicile tale',
+			'premium.sermonsText' => 'Câte notițe și predici vrei, cu PDF-urile lor.',
 			'homeWidget.title' => 'Azi',
 			'homeWidget.done' => 'Gata',
 			'homeWidget.todo' => 'De completat',
@@ -8179,10 +8345,10 @@ extension on TranslationsRo {
 			'bible.searchThemesAll' => 'Vezi tot',
 			'bible.open' => ({required Object reference}) => 'Deschide ${reference}',
 			'bible.previous' => 'Capitolul anterior',
-			'bible.next' => 'Capitolul următor',
-			'bible.markRead' => 'Am citit acest capitol',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Capitolul următor',
+			'bible.markRead' => 'Am citit acest capitol',
 			'bible.markedRead' => 'Citit azi',
 			'bible.markReadHint' => 'Adaugă 1 capitol la „Citirea Bibliei” în raportul tău.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Raport: ${n} capitol citit azi', few: 'Raport: ${n} capitole citite azi', other: 'Raport: ${n} de capitole citite azi', ), 
@@ -8693,10 +8859,10 @@ extension on TranslationsRo {
 			'documents.admin.edit' => 'Modifică documentul',
 			'documents.admin.empty' => 'Încă niciun document. Atinge « Document nou » ca să publici unul.',
 			'documents.admin.file' => 'Fișier',
-			'documents.admin.pickFile' => 'Alege un PDF sau un fișier Word',
-			'documents.admin.fileHint' => 'Din Fișiere sau de pe telefon · cel mult 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Alege un PDF sau un fișier Word',
+			'documents.admin.fileHint' => 'Din Fișiere sau de pe telefon · cel mult 10 MB',
 			'documents.admin.replace' => 'Înlocuiește',
 			'documents.admin.uploading' => 'Se trimite fișierul…',
 			'documents.admin.tooLarge' => 'Acest fișier este prea mare (maximum 10 MB).',
@@ -9067,6 +9233,87 @@ extension on TranslationsRo {
 			'souls.prayerTitle' => 'Roagă-te pentru un suflet',
 			'souls.prayerBody' => 'Ia un moment ca să te rogi pentru persoana de azi.',
 			'souls.prayerChannel' => 'Rugăciune pentru suflete',
+			'notebook.title' => 'Caietul meu de notițe',
+			'notebook.moreSubtitle' => 'Servicii divine, învățături, ce păstrezi',
+			'notebook.add' => 'Notiță nouă',
+			'notebook.search' => 'Caută în notițele mele…',
+			'notebook.empty' => 'Notează aici ce păstrezi dintr-un serviciu divin sau dintr-o învățătură și ce vrei să pui în practică.',
+			'notebook.none' => 'Nicio notiță nu corespunde.',
+			'notebook.speakerHint' => 'Cine a vorbit? (opțional)',
+			'notebook.practice' => 'De pus în practică',
+			'notebook.practiceHint' => 'Ce hotărăsc să fac',
+			'notebook.practiceShort' => 'De practicat',
+			'notebook.momentHint' => 'Ce păstrezi de aici…',
+			'notebook.listenFrom' => ({required Object time}) => 'Ascultă de la ${time}',
+			'notebook.take' => 'Ia notițe',
+			'notebook.deleteTitle' => 'Ștergi această notiță?',
+			'notebook.tooLong' => 'Această notiță este prea lungă: continuă în alta.',
+			'notebook.limitTitle' => 'Mai multe notițe cu Premium',
+			'notebook.limitText' => 'Fără Premium păstrezi 5 notițe, iar cele pe care le ai rămân ale tale. Cu Premium: câte vrei, și în PDF pentru tipărit.',
+			'notebook.heading' => 'Titlu',
+			'notebook.key' => 'De reținut',
+			'notebook.keyHint' => 'Ce vreau să rețin',
+			'notebook.list' => 'Listă',
+			'notebook.hideKeyboard' => 'Închide tastatura',
+			'notebook.momentAt' => ({required Object time}) => 'Notează la ${time}',
+			'notebook.undo' => 'Anulează ultima modificare',
+			'notebook.redo' => 'Refă',
+			'notebook.arrange' => 'Rearanjează',
+			'notebook.pin' => 'Fixează',
+			'notebook.unpin' => 'Nu mai fixa',
+			'notebook.pinned' => 'Fixate',
+			'notebook.reread' => 'De recitit',
+			'notebook.verses' => 'Versete',
+			'notebook.practiceDone' => 'Făcute',
+			'notebook.practiceEmpty' => 'Într-o notiță, atinge butonul de practică: ce hotărăști să faci se adună aici, cu un memento dacă vrei.',
+			'notebook.versesEmpty' => 'Versetele pe care le adaugi în notițe se adună aici, în ordinea Bibliei.',
+			'notebook.tipVerse' => 'Scrie „John 3:16” într-o notiță: versetul îți este propus, cu textul lui.',
+			'notebook.tipMoment' => 'În timpul unei învățături, păstrează minutul pe care îl auzi: o atingere îl redă din nou.',
+			'notebook.tipPractice' => 'Scrie ce hotărăști să faci, alege un memento și bifează când ai făcut.',
+			'notebook.saved' => 'Salvat',
+			'notebook.resume' => 'Continuă notița mea',
+			'sermons.title' => 'Predicile mele',
+			'sermons.moreSubtitle' => 'Pregătește, predică și păstrează mesajele tale',
+			'sermons.add' => 'Predică nouă',
+			'sermons.search' => 'Caută o predică…',
+			'sermons.empty' => 'Pregătește aici următorul tău mesaj: planul, versetele, notițele. Apoi predică-l de pe telefon.',
+			'sermons.none' => 'Nicio predică nu corespunde.',
+			'sermons.untitled' => 'Fără titlu',
+			'sermons.starts.title' => 'Începe cu',
+			'sermons.starts.message' => 'Un mesaj în trei puncte',
+			'sermons.starts.study' => 'Un studiu biblic',
+			'sermons.starts.blank' => 'O pagină goală',
+			'sermons.outline.intro' => 'Introducere',
+			'sermons.outline.first' => 'Primul punct',
+			'sermons.outline.second' => 'Al doilea punct',
+			'sermons.outline.third' => 'Al treilea punct',
+			'sermons.outline.conclusion' => 'Concluzie și chemare',
+			'sermons.outline.says' => 'Ce spune textul',
+			'sermons.outline.means' => 'Ce înseamnă',
+			'sermons.outline.changes' => 'Ce schimbă pentru noi',
+			'sermons.titleHint' => 'Titlul mesajului',
+			'sermons.placeHint' => 'Unde? (opțional)',
+			'sermons.pointHint' => 'Titlul acestei părți',
+			'sermons.textHint' => 'Scrie aici…',
+			'sermons.point' => 'Punct',
+			'sermons.passage' => 'Verset',
+			'sermons.length' => 'Durata prevăzută',
+			'sermons.estimate' => ({required Object time}) => 'Aproximativ ${time} de predicat',
+			'sermons.move' => 'Mută',
+			'sermons.preach' => 'Predică',
+			'sermons.left' => ({required Object time}) => 'Au rămas ${time}',
+			'sermons.over' => ({required Object time}) => '${time} în plus',
+			'sermons.nextPoint' => 'Punctul următor',
+			'sermons.previousPoint' => 'Punctul anterior',
+			'sermons.finishTitle' => 'Ai terminat?',
+			'sermons.note' => 'Notează că am predicat-o',
+			'sermons.leave' => 'Ieși fără a nota',
+			'sermons.noted' => 'Notat',
+			'sermons.deleteTitle' => 'Ștergi această predică?',
+			'sermons.tooLong' => 'Această predică este prea lungă: începe continuarea în alta.',
+			'sermons.limitTitle' => 'Mai multe predici cu Premium',
+			'sermons.limitText' => 'Fără Premium pregătești câte o predică pe rând, iar cea pe care o ai rămâne a ta. Cu Premium: câte vrei, și în PDF pentru tipărit.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Predicată o dată', few: 'Predicată de ${n} ori', other: 'Predicată de ${n} de ori', ), 
 			'finances.reminderTitle' => 'Bilanțul tău financiar',
 			'finances.reminderBody' => 'Luna se încheie: ia două minute ca să faci bilanțul ei înaintea lui Dumnezeu.',
 			'finances.reminderChannel' => 'Bilanț financiar lunar',
@@ -9126,6 +9373,8 @@ extension on TranslationsRo {
 			'finances.addEnvelope' => 'Adaugă un plic',
 			'finances.envelopeName' => 'Numele plicului',
 			'finances.savingsTitle' => 'Economii',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} din veniturile tale luna aceasta',
 			'finances.savingsGoal' => ({required Object percent}) => 'Obiectiv: ${percent}',
 			'finances.savingsBalance' => 'Total economisit',
@@ -9209,8 +9458,6 @@ extension on TranslationsRo {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Dat lui Dumnezeu',
 			'finances.report.faithful' => 'Credincios în zeciuială',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Dar',
 			'finances.report.savings' => 'Economii',
 			'finances.report.debts' => 'Datorii',
@@ -9640,6 +9887,8 @@ extension on TranslationsRo {
 			'gamification.cap.title' => 'Obiectivul săptămânii',
 			'gamification.cap.intro' => 'Alege un obiectiv pentru săptămână. Este al tău și se încheie odată cu săptămâna, fără să-ți ia nimic.',
 			'gamification.cap.none' => 'Niciun obiectiv săptămâna aceasta.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.noneText' => 'Și asta e în regulă: poți alege unul oricând vrei.',
 			'gamification.cap.choose' => 'Alege un obiectiv',
 			'gamification.cap.change' => 'Schimbă',
@@ -9723,8 +9972,6 @@ extension on TranslationsRo {
 			'reading.reading' => 'În curs',
 			'reading.finished' => 'Terminate',
 			'reading.setAside' => 'Lăsate deoparte',
-			_ => null,
-		} ?? switch (path) {
 			'reading.empty' => 'Încă nicio carte',
 			'reading.emptyText' => 'Adaugă cartea pe care o citești: paginile din raportul tău o vor face să avanseze.',
 			'reading.page' => ({required Object page, required Object total}) => 'Pagina ${page} din ${total}',
@@ -9771,6 +10018,7 @@ extension on TranslationsRo {
 			'reading.editTitle' => 'Modifică cartea',
 			'reading.save' => 'Salvează',
 			'reading.saved' => 'Carte actualizată.',
+			'reading.already' => 'Această carte este deja în lecturile tale.',
 			'games.soonTitle' => 'Jocurile vin în curând',
 			'games.soonText' => 'Învață Cuvântul jucându-te: niveluri, puncte și un clasament între membri. Încă puțină răbdare!',
 			'games.start' => 'Începe',
@@ -10037,6 +10285,28 @@ extension on TranslationsRo {
 			'tour.steps.documentsCategories.text' => 'Răsfoiește biblioteca subiect după subiect.',
 			'tour.steps.notificationsInbox.title' => 'Anunțuri',
 			'tour.steps.notificationsInbox.text' => 'Veștile de la liderii tăi ajung aici, cu imaginile și PDF-urile lor.',
+			'books.title' => 'Cărți',
+			'books.moreSubtitle' => 'Catalogul ZTF Books',
+			'books.search' => 'Titlu, autor sau temă',
+			'books.free' => 'Gratuit',
+			'books.freeRow' => 'De citit gratuit',
+			'books.newest' => 'Noutăți',
+			'books.series' => 'Serii',
+			'books.topics' => 'Teme',
+			'books.none' => 'Nicio carte nu corespunde.',
+			'books.language' => 'Limba cărților',
+			'books.allLanguages' => 'Toate limbile',
+			'books.source' => 'Catalogul ZTF Books',
+			'books.about' => 'Despre carte',
+			'books.readMore' => 'Citește mai mult',
+			'books.editions' => 'În alte limbi',
+			'books.readFree' => 'Citește gratuit',
+			'books.freeNote' => 'Oferită pe site-ul ZTF Books.',
+			'books.openApp' => 'Vezi aplicația ZTF Books',
+			'books.appNote' => 'Această carte se citește în aplicația ZTF Books.',
+			'books.bookPage' => 'Vezi pagina cărții',
+			'books.addReading' => 'Adaugă la lecturile mele',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} carte', few: '${n} cărți', other: '${n} de cărți', ), 
 			_ => null,
 		};
 	}

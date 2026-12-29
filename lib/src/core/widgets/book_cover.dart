@@ -1,19 +1,23 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../../../../core/services/media_images.dart';
-import '../../../../core/theme/app_colors.dart';
+import '../services/media_images.dart';
+import '../theme/app_colors.dart';
 
 /// A book's cover: the one found for its title and author (kept on the phone
 /// once downloaded, like the other images), else drawn in the colors of the
 /// modules (the same for a title every time), with its spine and a line of
-/// gold. [showTitle]: the title written on a drawn cover (big covers).
+/// gold. [showTitle]: the title written on a drawn cover (big covers). [whole]:
+/// a cover of the catalogue, at its own proportions, its corners all alike.
 class BookCover extends ConsumerWidget {
   const BookCover({
     required this.title,
     this.coverUrl = '',
     this.width = 40,
     this.showTitle = false,
+    this.whole = false,
     super.key,
   });
 
@@ -21,6 +25,10 @@ class BookCover extends ConsumerWidget {
   final String coverUrl;
   final double width;
   final bool showTitle;
+  final bool whole;
+
+  /// The height of a [whole] cover for its width.
+  static const wholeRatio = 1.5;
 
   // night, prayer, hymns, reports, bible, events
   static const _colors = [
@@ -34,11 +42,13 @@ class BookCover extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final height = width * 1.42;
-    final radius = BorderRadius.horizontal(
-      left: Radius.circular(width * 0.08),
-      right: Radius.circular(width * 0.16),
-    );
+    final height = width * (whole ? wholeRatio : 1.42);
+    final radius = whole
+        ? BorderRadius.circular(6)
+        : BorderRadius.horizontal(
+            left: Radius.circular(width * 0.08),
+            right: Radius.circular(width * 0.16),
+          );
     final color =
         _colors[title.runes.fold<int>(0, (sum, rune) => sum + rune) %
             _colors.length];
@@ -93,7 +103,7 @@ class BookCover extends ConsumerWidget {
           boxShadow: [
             BoxShadow(
               color: AppColors.ink.withValues(alpha: 0.14),
-              blurRadius: width * 0.18,
+              blurRadius: math.min(width * 0.18, 24),
               offset: Offset(0, width * 0.06),
             ),
           ],

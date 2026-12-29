@@ -1320,7 +1320,9 @@
       "statsText": "Maendeleo ya malengo yako, wiki baada ya wiki.",
       "offlineText": "Sikiliza jumbe popote.",
       "supportText": "Programu inaishi na kukua kwa ajili ya jumuiya nzima."
-    }
+    },
+    "sermonsTitle": "Maandishi na mahubiri yako",
+    "sermonsText": "Maandishi na mahubiri mengi upendavyo, pamoja na PDF."
   },
   "homeWidget": {
     "title": "Leo",
@@ -3136,6 +3138,98 @@
     "prayerBody": "Chukua muda kumwombea mtu wa leo.",
     "prayerChannel": "Maombi kwa ajili ya roho za watu"
   },
+  "notebook": {
+    "title": "Daftari langu la maandishi",
+    "moreSubtitle": "Ibada, mafundisho, unachokumbuka",
+    "add": "Andiko jipya",
+    "search": "Tafuta katika maandishi yangu…",
+    "empty": "Andika hapa unachokumbuka kutoka kwenye ibada au fundisho, na unachotaka kukitenda.",
+    "none": "Hakuna andiko linalolingana.",
+    "speakerHint": "Nani alizungumza? (si lazima)",
+    "practice": "Ya kutenda",
+    "practiceHint": "Ninachoamua kufanya",
+    "practiceShort": "Ya kutenda",
+    "momentHint": "Unachokumbuka hapa…",
+    "listenFrom": "Sikiliza kuanzia {time}",
+    "take": "Andika maelezo",
+    "deleteTitle": "Ufute andiko hili?",
+    "tooLong": "Andiko hili ni refu mno: endelea katika lingine.",
+    "limitTitle": "Maandishi zaidi kwa Premium",
+    "limitText": "Bila Premium unahifadhi maandishi 5, na uliyo nayo yanabaki yako. Kwa Premium: mengi upendavyo, na kwa PDF ya kuchapisha.",
+    "heading": "Kichwa",
+    "key": "Ya kukumbuka",
+    "keyHint": "Ninachotaka kukumbuka",
+    "list": "Orodha",
+    "hideKeyboard": "Funga kibodi",
+    "momentAt": "Andika kwenye {time}",
+    "undo": "Tengua badiliko la mwisho",
+    "redo": "Rudia",
+    "arrange": "Panga upya",
+    "pin": "Bandika",
+    "unpin": "Bandua",
+    "pinned": "Yaliyobandikwa",
+    "reread": "Soma tena",
+    "verses": "Mistari",
+    "practiceDone": "Yaliyofanyika",
+    "practiceEmpty": "Katika andiko, gusa “Ya kutenda”: unachoamua kufanya hukusanyika hapa, pamoja na kikumbusho ukitaka.",
+    "versesEmpty": "Mistari unayoongeza kwenye maandishi yako hukusanyika hapa, kwa mpangilio wa Biblia.",
+    "tipVerse": "Andika “Yohana 3:16” katika andiko: utapendekezewa mstari pamoja na maneno yake.",
+    "tipMoment": "Wakati wa fundisho, hifadhi dakika unayosikia: mguso mmoja huicheza tena.",
+    "tipPractice": "Andika unachoamua kufanya, chagua kikumbusho, weka alama kikifanyika.",
+    "saved": "Imehifadhiwa",
+    "resume": "Endelea na andiko langu"
+  },
+  "sermons": {
+    "title": "Mahubiri yangu",
+    "moreSubtitle": "Andaa, hubiri na uhifadhi ujumbe wako",
+    "add": "Hubiri jipya",
+    "search": "Tafuta hubiri…",
+    "empty": "Andaa hapa ujumbe wako unaofuata: mpango wako, mistari, maandishi yako. Kisha uhubiri ukitumia simu yako.",
+    "none": "Hakuna hubiri linalolingana.",
+    "untitled": "Bila kichwa",
+    "starts": {
+      "title": "Anza na",
+      "message": "Ujumbe wa hoja tatu",
+      "study": "Somo la Biblia",
+      "blank": "Ukurasa mtupu"
+    },
+    "outline": {
+      "intro": "Utangulizi",
+      "first": "Hoja ya kwanza",
+      "second": "Hoja ya pili",
+      "third": "Hoja ya tatu",
+      "conclusion": "Hitimisho na mwito",
+      "says": "Andiko linasema nini",
+      "means": "Lina maana gani",
+      "changes": "Linabadilisha nini kwetu"
+    },
+    "titleHint": "Kichwa cha ujumbe",
+    "placeHint": "Wapi? (si lazima)",
+    "pointHint": "Kichwa cha sehemu hii",
+    "textHint": "Andika hapa…",
+    "point": "Hoja",
+    "passage": "Mstari",
+    "length": "Muda uliopangwa",
+    "estimate": "Takriban {time} kuhubiri",
+    "move": "Sogeza",
+    "preach": "Hubiri",
+    "left": "Zimebaki {time}",
+    "over": "{time} zaidi",
+    "nextPoint": "Hoja inayofuata",
+    "previousPoint": "Hoja iliyotangulia",
+    "finishTitle": "Je, umemaliza?",
+    "note": "Andika kwamba nimelihubiri",
+    "leave": "Ondoka bila kuandika",
+    "noted": "Imeandikwa",
+    "deleteTitle": "Ufute hubiri hili?",
+    "tooLong": "Hubiri hili ni refu mno: anza sehemu iliyobaki katika lingine.",
+    "limitTitle": "Mahubiri zaidi na Premium",
+    "limitText": "Bila Premium, unaandaa hubiri moja kwa wakati mmoja, na ulilo nalo linabaki lako. Na Premium: mengi upendavyo, na kwa PDF ya kuchapisha.",
+    "preached(plural, param=n)": {
+      "one": "Limehubiriwa mara {n}",
+      "other": "Limehubiriwa mara {n}"
+    }
+  },
   "finances": {
     "reminderTitle": "Tathmini yako ya fedha",
     "reminderBody": "Mwezi unaisha: chukua dakika mbili kuutathmini mbele za Mungu.",
@@ -4070,7 +4164,8 @@
     "edit": "Hariri",
     "editTitle": "Hariri kitabu",
     "save": "Hifadhi",
-    "saved": "Kitabu kimehaririwa."
+    "saved": "Kitabu kimehaririwa.",
+    "already": "Kitabu hiki tayari kiko kwenye usomaji wako."
   },
   "games": {
     "soonTitle": "Michezo inakuja hivi karibuni",
@@ -4474,6 +4569,33 @@
         "title": "Matangazo",
         "text": "Habari kutoka kwa viongozi wako zinafika hapa, pamoja na picha zao na PDF zao."
       }
+    }
+  },
+  "books": {
+    "title": "Vitabu",
+    "moreSubtitle": "Orodha ya vitabu vya ZTF Books",
+    "search": "Kichwa, mwandishi au mada",
+    "free": "Bure",
+    "freeRow": "Vya kusoma bure",
+    "newest": "Vipya",
+    "series": "Mifululizo",
+    "topics": "Mada",
+    "none": "Hakuna kitabu kinacholingana.",
+    "language": "Lugha ya vitabu",
+    "allLanguages": "Lugha zote",
+    "source": "Orodha ya vitabu vya ZTF Books",
+    "about": "Kuhusu kitabu",
+    "readMore": "Soma zaidi",
+    "editions": "Katika lugha nyingine",
+    "readFree": "Soma bure",
+    "freeNote": "Kinatolewa bure kwenye tovuti ya ZTF Books.",
+    "openApp": "Tazama programu ya ZTF Books",
+    "appNote": "Kitabu hiki kinasomwa kwenye programu ya ZTF Books.",
+    "bookPage": "Tazama ukurasa wa kitabu",
+    "addReading": "Ongeza kwenye usomaji wangu",
+    "count(plural, param=n)": {
+      "one": "Kitabu {n}",
+      "other": "Vitabu {n}"
     }
   }
 }

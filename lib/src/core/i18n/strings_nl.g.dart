@@ -85,6 +85,8 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$meditation$nl meditation = _Translations$meditation$nl._(_root);
 	@override late final _Translations$memorize$nl memorize = _Translations$memorize$nl._(_root);
 	@override late final _Translations$souls$nl souls = _Translations$souls$nl._(_root);
+	@override late final _Translations$notebook$nl notebook = _Translations$notebook$nl._(_root);
+	@override late final _Translations$sermons$nl sermons = _Translations$sermons$nl._(_root);
 	@override late final _Translations$finances$nl finances = _Translations$finances$nl._(_root);
 	@override late final _Translations$fasts$nl fasts = _Translations$fasts$nl._(_root);
 	@override late final _Translations$received$nl received = _Translations$received$nl._(_root);
@@ -100,6 +102,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$sheetImport$nl sheetImport = _Translations$sheetImport$nl._(_root);
 	@override late final _Translations$donation$nl donation = _Translations$donation$nl._(_root);
 	@override late final _Translations$tour$nl tour = _Translations$tour$nl._(_root);
+	@override late final _Translations$books$nl books = _Translations$books$nl._(_root);
 }
 
 // Path: app
@@ -896,6 +899,8 @@ class _Translations$premium$nl extends Translations$premium$fr {
 	@override String get exportTitle => 'Je rapport exporteren en importeren';
 	@override String get exportText => 'Per week of per maand, als pdf of Excel.';
 	@override late final _Translations$premium$welcome$nl welcome = _Translations$premium$welcome$nl._(_root);
+	@override String get sermonsTitle => 'Je notities, je preken';
+	@override String get sermonsText => 'Zoveel notities en preken als je wilt, met de pdf\'s.';
 }
 
 // Path: homeWidget
@@ -2078,6 +2083,98 @@ class _Translations$souls$nl extends Translations$souls$fr {
 	@override String get prayerChannel => 'Gebed voor zielen';
 }
 
+// Path: notebook
+class _Translations$notebook$nl extends Translations$notebook$fr {
+	_Translations$notebook$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mijn notitieboek';
+	@override String get moreSubtitle => 'Diensten, onderwijs, wat je bijblijft';
+	@override String get add => 'Nieuwe notitie';
+	@override String get search => 'Zoeken in mijn notities…';
+	@override String get empty => 'Schrijf hier op wat je bijblijft van een dienst of een onderwijzing, en wat je in praktijk wilt brengen.';
+	@override String get none => 'Geen enkele notitie komt overeen.';
+	@override String get speakerHint => 'Wie sprak er? (optioneel)';
+	@override String get practice => 'In praktijk brengen';
+	@override String get practiceHint => 'Wat ik besluit te doen';
+	@override String get practiceShort => 'Toepassen';
+	@override String get momentHint => 'Wat je hier bijblijft…';
+	@override String listenFrom({required Object time}) => 'Luisteren vanaf ${time}';
+	@override String get take => 'Notities maken';
+	@override String get deleteTitle => 'Deze notitie verwijderen?';
+	@override String get tooLong => 'Deze notitie is te lang: begin het vervolg in een andere.';
+	@override String get limitTitle => 'Meer notities met Premium';
+	@override String get limitText => 'Zonder Premium bewaar je 5 notities, en wat je hebt blijft van jou. Met Premium: zoveel je wilt, ook als pdf om af te drukken.';
+	@override String get heading => 'Kop';
+	@override String get key => 'Om te onthouden';
+	@override String get keyHint => 'Wat ik wil onthouden';
+	@override String get list => 'Lijst';
+	@override String get hideKeyboard => 'Toetsenbord sluiten';
+	@override String momentAt({required Object time}) => 'Noteer bij ${time}';
+	@override String get undo => 'Laatste wijziging ongedaan maken';
+	@override String get redo => 'Opnieuw';
+	@override String get arrange => 'Herschikken';
+	@override String get pin => 'Vastzetten';
+	@override String get unpin => 'Losmaken';
+	@override String get pinned => 'Vastgezet';
+	@override String get reread => 'Opnieuw lezen';
+	@override String get verses => 'Verzen';
+	@override String get practiceDone => 'Gedaan';
+	@override String get practiceEmpty => 'Tik in een notitie op de knop voor de praktijk: wat je besluit te doen, komt hier samen, met een herinnering als je wilt.';
+	@override String get versesEmpty => 'De verzen die je aan je notities toevoegt, komen hier samen, in de volgorde van de Bijbel.';
+	@override String get tipVerse => 'Schrijf ‘John 3:16’ in een notitie: het vers wordt voorgesteld, met de tekst.';
+	@override String get tipMoment => 'Bewaar tijdens een onderwijzing de minuut die je hoort: één tik speelt hem opnieuw af.';
+	@override String get tipPractice => 'Schrijf wat je besluit te doen, kies een herinnering en vink het af als het gedaan is.';
+	@override String get saved => 'Opgeslagen';
+	@override String get resume => 'Verder met mijn notitie';
+}
+
+// Path: sermons
+class _Translations$sermons$nl extends Translations$sermons$fr {
+	_Translations$sermons$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mijn preken';
+	@override String get moreSubtitle => 'Bereid je boodschappen voor, preek en bewaar ze';
+	@override String get add => 'Nieuwe preek';
+	@override String get search => 'Zoek een preek…';
+	@override String get empty => 'Bereid hier je volgende boodschap voor: je opzet, de verzen, je notities. Preek hem daarna vanaf je telefoon.';
+	@override String get none => 'Geen preek gevonden.';
+	@override String get untitled => 'Zonder titel';
+	@override late final _Translations$sermons$starts$nl starts = _Translations$sermons$starts$nl._(_root);
+	@override late final _Translations$sermons$outline$nl outline = _Translations$sermons$outline$nl._(_root);
+	@override String get titleHint => 'Titel van de boodschap';
+	@override String get placeHint => 'Waar? (optioneel)';
+	@override String get pointHint => 'Titel van dit deel';
+	@override String get textHint => 'Schrijf hier…';
+	@override String get point => 'Punt';
+	@override String get passage => 'Vers';
+	@override String get length => 'Geplande duur';
+	@override String estimate({required Object time}) => 'Ongeveer ${time} preken';
+	@override String get move => 'Verplaatsen';
+	@override String get preach => 'Preken';
+	@override String left({required Object time}) => 'Nog ${time}';
+	@override String over({required Object time}) => '${time} over tijd';
+	@override String get nextPoint => 'Volgend punt';
+	@override String get previousPoint => 'Vorig punt';
+	@override String get finishTitle => 'Ben je klaar?';
+	@override String get note => 'Noteren dat ik hem gepreekt heb';
+	@override String get leave => 'Verlaten zonder te noteren';
+	@override String get noted => 'Genoteerd';
+	@override String get deleteTitle => 'Deze preek verwijderen?';
+	@override String get tooLong => 'Deze preek is te lang: begin het vervolg in een andere.';
+	@override String get limitTitle => 'Meer preken met Premium';
+	@override String get limitText => 'Zonder Premium bereid je één preek tegelijk voor, en de preek die je hebt, blijft van jou. Met Premium: zoveel je wilt, ook als PDF om te printen.';
+	@override String preached({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
+		one: '${n} keer gepreekt',
+		other: '${n} keer gepreekt',
+	);
+}
+
 // Path: finances
 class _Translations$finances$nl extends Translations$finances$fr {
 	_Translations$finances$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -2515,6 +2612,7 @@ class _Translations$reading$nl extends Translations$reading$fr {
 	@override String get editTitle => 'Het boek bewerken';
 	@override String get save => 'Opslaan';
 	@override String get saved => 'Boek bijgewerkt.';
+	@override String get already => 'Dit boek staat al bij je boeken.';
 }
 
 // Path: games
@@ -2719,6 +2817,40 @@ class _Translations$tour$nl extends Translations$tour$fr {
 	@override String get replayed => 'Klaar: elke ruimte stelt zich bij je volgende bezoek opnieuw voor.';
 	@override late final _Translations$tour$spaces$nl spaces = _Translations$tour$spaces$nl._(_root);
 	@override late final _Translations$tour$steps$nl steps = _Translations$tour$steps$nl._(_root);
+}
+
+// Path: books
+class _Translations$books$nl extends Translations$books$fr {
+	_Translations$books$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Boeken';
+	@override String get moreSubtitle => 'De catalogus van ZTF Books';
+	@override String get search => 'Titel, auteur of thema';
+	@override String get free => 'Gratis';
+	@override String get freeRow => 'Gratis te lezen';
+	@override String get newest => 'Nieuw';
+	@override String get series => 'Reeksen';
+	@override String get topics => 'Thema\'s';
+	@override String get none => 'Geen boek gevonden.';
+	@override String get language => 'Taal van de boeken';
+	@override String get allLanguages => 'Alle talen';
+	@override String get source => 'Catalogus van ZTF Books';
+	@override String get about => 'Over dit boek';
+	@override String get readMore => 'Meer lezen';
+	@override String get editions => 'In andere talen';
+	@override String get readFree => 'Gratis lezen';
+	@override String get freeNote => 'Gratis op de site van ZTF Books.';
+	@override String get openApp => 'Bekijk de app ZTF Books';
+	@override String get appNote => 'Dit boek lees je in de app ZTF Books.';
+	@override String get bookPage => 'Bekijk de pagina van het boek';
+	@override String get addReading => 'Toevoegen aan mijn boeken';
+	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
+		one: '${n} boek',
+		other: '${n} boeken',
+	);
 }
 
 // Path: welcome.seek
@@ -4497,6 +4629,36 @@ class _Translations$souls$csv$nl extends Translations$souls$csv$fr {
 	@override String get stage => 'Fase';
 	@override String get next => 'Volgend contact';
 	@override String get notes => 'Notities';
+}
+
+// Path: sermons.starts
+class _Translations$sermons$starts$nl extends Translations$sermons$starts$fr {
+	_Translations$sermons$starts$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Beginnen met';
+	@override String get message => 'Een boodschap in drie punten';
+	@override String get study => 'Een Bijbelstudie';
+	@override String get blank => 'Een lege pagina';
+}
+
+// Path: sermons.outline
+class _Translations$sermons$outline$nl extends Translations$sermons$outline$fr {
+	_Translations$sermons$outline$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Inleiding';
+	@override String get first => 'Eerste punt';
+	@override String get second => 'Tweede punt';
+	@override String get third => 'Derde punt';
+	@override String get conclusion => 'Slot en oproep';
+	@override String get says => 'Wat de tekst zegt';
+	@override String get means => 'Wat het betekent';
+	@override String get changes => 'Wat het voor ons verandert';
 }
 
 // Path: finances.envelopes
@@ -7540,6 +7702,8 @@ extension on TranslationsNl {
 			'premium.welcome.statsText' => 'Hoe ze groeien, week na week.',
 			'premium.welcome.offlineText' => 'Luister overal naar de boodschappen.',
 			'premium.welcome.supportText' => 'De app leeft en groeit voor de hele gemeenschap.',
+			'premium.sermonsTitle' => 'Je notities, je preken',
+			'premium.sermonsText' => 'Zoveel notities en preken als je wilt, met de pdf\'s.',
 			'homeWidget.title' => 'Vandaag',
 			'homeWidget.done' => 'Klaar',
 			'homeWidget.todo' => 'In te vullen',
@@ -8010,10 +8174,10 @@ extension on TranslationsNl {
 			'bible.searchThemesAll' => 'Alles bekijken',
 			'bible.open' => ({required Object reference}) => '${reference} openen',
 			'bible.previous' => 'Vorig hoofdstuk',
-			'bible.next' => 'Volgend hoofdstuk',
-			'bible.markRead' => 'Ik heb dit hoofdstuk gelezen',
 			_ => null,
 		} ?? switch (path) {
+			'bible.next' => 'Volgend hoofdstuk',
+			'bible.markRead' => 'Ik heb dit hoofdstuk gelezen',
 			'bible.markedRead' => 'Vandaag gelezen',
 			'bible.markReadHint' => 'Voegt 1 hoofdstuk toe aan "Bijbellezen" in je rapport.',
 			'bible.addedToReport' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Rapport: ${n} hoofdstuk vandaag gelezen', other: 'Rapport: ${n} hoofdstukken vandaag gelezen', ), 
@@ -8524,10 +8688,10 @@ extension on TranslationsNl {
 			'documents.admin.edit' => 'Document bewerken',
 			'documents.admin.empty' => 'Nog geen document. Tik op « Nieuw document » om er een te publiceren.',
 			'documents.admin.file' => 'Bestand',
-			'documents.admin.pickFile' => 'Kies een pdf- of Word-bestand',
-			'documents.admin.fileHint' => 'Uit Bestanden of je telefoon · maximaal 10 MB',
 			_ => null,
 		} ?? switch (path) {
+			'documents.admin.pickFile' => 'Kies een pdf- of Word-bestand',
+			'documents.admin.fileHint' => 'Uit Bestanden of je telefoon · maximaal 10 MB',
 			'documents.admin.replace' => 'Vervangen',
 			'documents.admin.uploading' => 'Bestand wordt verzonden…',
 			'documents.admin.tooLarge' => 'Dit bestand is te groot (maximaal 10 MB).',
@@ -8898,6 +9062,87 @@ extension on TranslationsNl {
 			'souls.prayerTitle' => 'Bid voor een ziel',
 			'souls.prayerBody' => 'Neem even de tijd om te bidden voor de persoon van vandaag.',
 			'souls.prayerChannel' => 'Gebed voor zielen',
+			'notebook.title' => 'Mijn notitieboek',
+			'notebook.moreSubtitle' => 'Diensten, onderwijs, wat je bijblijft',
+			'notebook.add' => 'Nieuwe notitie',
+			'notebook.search' => 'Zoeken in mijn notities…',
+			'notebook.empty' => 'Schrijf hier op wat je bijblijft van een dienst of een onderwijzing, en wat je in praktijk wilt brengen.',
+			'notebook.none' => 'Geen enkele notitie komt overeen.',
+			'notebook.speakerHint' => 'Wie sprak er? (optioneel)',
+			'notebook.practice' => 'In praktijk brengen',
+			'notebook.practiceHint' => 'Wat ik besluit te doen',
+			'notebook.practiceShort' => 'Toepassen',
+			'notebook.momentHint' => 'Wat je hier bijblijft…',
+			'notebook.listenFrom' => ({required Object time}) => 'Luisteren vanaf ${time}',
+			'notebook.take' => 'Notities maken',
+			'notebook.deleteTitle' => 'Deze notitie verwijderen?',
+			'notebook.tooLong' => 'Deze notitie is te lang: begin het vervolg in een andere.',
+			'notebook.limitTitle' => 'Meer notities met Premium',
+			'notebook.limitText' => 'Zonder Premium bewaar je 5 notities, en wat je hebt blijft van jou. Met Premium: zoveel je wilt, ook als pdf om af te drukken.',
+			'notebook.heading' => 'Kop',
+			'notebook.key' => 'Om te onthouden',
+			'notebook.keyHint' => 'Wat ik wil onthouden',
+			'notebook.list' => 'Lijst',
+			'notebook.hideKeyboard' => 'Toetsenbord sluiten',
+			'notebook.momentAt' => ({required Object time}) => 'Noteer bij ${time}',
+			'notebook.undo' => 'Laatste wijziging ongedaan maken',
+			'notebook.redo' => 'Opnieuw',
+			'notebook.arrange' => 'Herschikken',
+			'notebook.pin' => 'Vastzetten',
+			'notebook.unpin' => 'Losmaken',
+			'notebook.pinned' => 'Vastgezet',
+			'notebook.reread' => 'Opnieuw lezen',
+			'notebook.verses' => 'Verzen',
+			'notebook.practiceDone' => 'Gedaan',
+			'notebook.practiceEmpty' => 'Tik in een notitie op de knop voor de praktijk: wat je besluit te doen, komt hier samen, met een herinnering als je wilt.',
+			'notebook.versesEmpty' => 'De verzen die je aan je notities toevoegt, komen hier samen, in de volgorde van de Bijbel.',
+			'notebook.tipVerse' => 'Schrijf ‘John 3:16’ in een notitie: het vers wordt voorgesteld, met de tekst.',
+			'notebook.tipMoment' => 'Bewaar tijdens een onderwijzing de minuut die je hoort: één tik speelt hem opnieuw af.',
+			'notebook.tipPractice' => 'Schrijf wat je besluit te doen, kies een herinnering en vink het af als het gedaan is.',
+			'notebook.saved' => 'Opgeslagen',
+			'notebook.resume' => 'Verder met mijn notitie',
+			'sermons.title' => 'Mijn preken',
+			'sermons.moreSubtitle' => 'Bereid je boodschappen voor, preek en bewaar ze',
+			'sermons.add' => 'Nieuwe preek',
+			'sermons.search' => 'Zoek een preek…',
+			'sermons.empty' => 'Bereid hier je volgende boodschap voor: je opzet, de verzen, je notities. Preek hem daarna vanaf je telefoon.',
+			'sermons.none' => 'Geen preek gevonden.',
+			'sermons.untitled' => 'Zonder titel',
+			'sermons.starts.title' => 'Beginnen met',
+			'sermons.starts.message' => 'Een boodschap in drie punten',
+			'sermons.starts.study' => 'Een Bijbelstudie',
+			'sermons.starts.blank' => 'Een lege pagina',
+			'sermons.outline.intro' => 'Inleiding',
+			'sermons.outline.first' => 'Eerste punt',
+			'sermons.outline.second' => 'Tweede punt',
+			'sermons.outline.third' => 'Derde punt',
+			'sermons.outline.conclusion' => 'Slot en oproep',
+			'sermons.outline.says' => 'Wat de tekst zegt',
+			'sermons.outline.means' => 'Wat het betekent',
+			'sermons.outline.changes' => 'Wat het voor ons verandert',
+			'sermons.titleHint' => 'Titel van de boodschap',
+			'sermons.placeHint' => 'Waar? (optioneel)',
+			'sermons.pointHint' => 'Titel van dit deel',
+			'sermons.textHint' => 'Schrijf hier…',
+			'sermons.point' => 'Punt',
+			'sermons.passage' => 'Vers',
+			'sermons.length' => 'Geplande duur',
+			'sermons.estimate' => ({required Object time}) => 'Ongeveer ${time} preken',
+			'sermons.move' => 'Verplaatsen',
+			'sermons.preach' => 'Preken',
+			'sermons.left' => ({required Object time}) => 'Nog ${time}',
+			'sermons.over' => ({required Object time}) => '${time} over tijd',
+			'sermons.nextPoint' => 'Volgend punt',
+			'sermons.previousPoint' => 'Vorig punt',
+			'sermons.finishTitle' => 'Ben je klaar?',
+			'sermons.note' => 'Noteren dat ik hem gepreekt heb',
+			'sermons.leave' => 'Verlaten zonder te noteren',
+			'sermons.noted' => 'Genoteerd',
+			'sermons.deleteTitle' => 'Deze preek verwijderen?',
+			'sermons.tooLong' => 'Deze preek is te lang: begin het vervolg in een andere.',
+			'sermons.limitTitle' => 'Meer preken met Premium',
+			'sermons.limitText' => 'Zonder Premium bereid je één preek tegelijk voor, en de preek die je hebt, blijft van jou. Met Premium: zoveel je wilt, ook als PDF om te printen.',
+			'sermons.preached' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} keer gepreekt', other: '${n} keer gepreekt', ), 
 			'finances.reminderTitle' => 'Je financiële terugblik',
 			'finances.reminderBody' => 'De maand loopt ten einde: neem twee minuten om haar voor Gods aangezicht door te nemen.',
 			'finances.reminderChannel' => 'Maandelijkse financiële terugblik',
@@ -8957,6 +9202,8 @@ extension on TranslationsNl {
 			'finances.addEnvelope' => 'Een envelop toevoegen',
 			'finances.envelopeName' => 'Naam van de envelop',
 			'finances.savingsTitle' => 'Sparen',
+			_ => null,
+		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} van je inkomen deze maand',
 			'finances.savingsGoal' => ({required Object percent}) => 'Doel: ${percent}',
 			'finances.savingsBalance' => 'Totaal gespaard',
@@ -9040,8 +9287,6 @@ extension on TranslationsNl {
 			'finances.report.line' => ({required Object label, required Object value}) => '${label}: ${value}',
 			'finances.report.given' => 'Aan God gegeven',
 			'finances.report.faithful' => 'Trouw in de tiende',
-			_ => null,
-		} ?? switch (path) {
 			'finances.report.offering' => 'Gave',
 			'finances.report.savings' => 'Sparen',
 			'finances.report.debts' => 'Schulden',
@@ -9471,6 +9716,8 @@ extension on TranslationsNl {
 			'gamification.cap.title' => 'Het doel van deze week',
 			'gamification.cap.intro' => 'Kies een doel voor de week. Het is van jou, en het eindigt met de week, zonder iets af te nemen.',
 			'gamification.cap.none' => 'Geen doel deze week.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.noneText' => 'Ook goed: je kunt er altijd een kiezen wanneer je wilt.',
 			'gamification.cap.choose' => 'Kies een doel',
 			'gamification.cap.change' => 'Wijzigen',
@@ -9554,8 +9801,6 @@ extension on TranslationsNl {
 			'reading.reading' => 'Bezig',
 			'reading.finished' => 'Uitgelezen',
 			'reading.setAside' => 'Opzij gelegd',
-			_ => null,
-		} ?? switch (path) {
 			'reading.empty' => 'Nog geen boek',
 			'reading.emptyText' => 'Voeg het boek toe dat je leest: de pagina\'s van je rapport schuiven het vooruit.',
 			'reading.page' => ({required Object page, required Object total}) => 'Pagina ${page} van ${total}',
@@ -9602,6 +9847,7 @@ extension on TranslationsNl {
 			'reading.editTitle' => 'Het boek bewerken',
 			'reading.save' => 'Opslaan',
 			'reading.saved' => 'Boek bijgewerkt.',
+			'reading.already' => 'Dit boek staat al bij je boeken.',
 			'games.soonTitle' => 'Spelletjes komen binnenkort',
 			'games.soonText' => 'Leer het Woord al spelend: levels, punten en een ranglijst onder de leden. Nog even geduld!',
 			'games.start' => 'Beginnen',
@@ -9868,6 +10114,28 @@ extension on TranslationsNl {
 			'tour.steps.documentsCategories.text' => 'Blader door de bibliotheek, onderwerp voor onderwerp.',
 			'tour.steps.notificationsInbox.title' => 'Mededelingen',
 			'tour.steps.notificationsInbox.text' => 'Nieuws van je leiders komt hier binnen, met hun afbeeldingen en pdf\'s.',
+			'books.title' => 'Boeken',
+			'books.moreSubtitle' => 'De catalogus van ZTF Books',
+			'books.search' => 'Titel, auteur of thema',
+			'books.free' => 'Gratis',
+			'books.freeRow' => 'Gratis te lezen',
+			'books.newest' => 'Nieuw',
+			'books.series' => 'Reeksen',
+			'books.topics' => 'Thema\'s',
+			'books.none' => 'Geen boek gevonden.',
+			'books.language' => 'Taal van de boeken',
+			'books.allLanguages' => 'Alle talen',
+			'books.source' => 'Catalogus van ZTF Books',
+			'books.about' => 'Over dit boek',
+			'books.readMore' => 'Meer lezen',
+			'books.editions' => 'In andere talen',
+			'books.readFree' => 'Gratis lezen',
+			'books.freeNote' => 'Gratis op de site van ZTF Books.',
+			'books.openApp' => 'Bekijk de app ZTF Books',
+			'books.appNote' => 'Dit boek lees je in de app ZTF Books.',
+			'books.bookPage' => 'Bekijk de pagina van het boek',
+			'books.addReading' => 'Toevoegen aan mijn boeken',
+			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} boek', other: '${n} boeken', ), 
 			_ => null,
 		};
 	}

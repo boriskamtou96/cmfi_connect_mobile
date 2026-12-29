@@ -15,6 +15,7 @@ import '../../../../core/utils/date_format.dart';
 import '../../../../core/widgets/adaptive_dialogs.dart';
 import '../../../../core/widgets/animated_progress_bar.dart';
 import '../../../../core/widgets/app_toast.dart';
+import '../../../../core/widgets/book_cover.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../core/widgets/skeleton.dart';
@@ -22,7 +23,6 @@ import '../../../../core/widgets/sub_page.dart';
 import '../../../../routing/app_router.dart';
 import '../../application/reading_books.dart';
 import '../../domain/reading_book.dart';
-import 'book_cover.dart';
 import 'book_sheets.dart';
 
 /// Profil › Mon cheminement › Mes lectures: the books finished this month,
@@ -42,7 +42,7 @@ class ReadingScreen extends ConsumerWidget {
       actions: [
         IconButton.filledTonal(
           tooltip: t.add,
-          onPressed: () => context.router.push(const AddBookRoute()),
+          onPressed: () => context.router.push(AddBookRoute()),
           icon: const Icon(AppIcons.add),
         ),
       ],

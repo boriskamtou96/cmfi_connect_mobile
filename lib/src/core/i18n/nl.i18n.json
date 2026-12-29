@@ -2400,7 +2400,13 @@
       "tithe": "tiende",
       "offering": "gave",
       "separator": ", "
-    }
+    },
+    "options": "Opties voor {name}",
+    "remove": "Verwijderen uit mijn discipelen",
+    "removeTitle": "{name} verwijderen uit je discipelen?",
+    "removeText": "Je ziet de verslagen van deze persoon niet meer en je bent niet langer een van diens geestelijke leiders. Deze persoon kan het je later opnieuw vragen.",
+    "removeConfirm": "Verwijderen",
+    "removed": "{name} is niet langer een van je discipelen."
   },
   "weekStory": {
     "title": "Jouw week met God",

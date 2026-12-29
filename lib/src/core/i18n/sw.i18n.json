@@ -2400,7 +2400,13 @@
       "tithe": "zaka",
       "offering": "sadaka",
       "separator": ", "
-    }
+    },
+    "options": "Chaguo za {name}",
+    "remove": "Ondoa kwenye wanafunzi wangu",
+    "removeTitle": "Ungependa kumwondoa {name} kwenye wanafunzi wako?",
+    "removeText": "Hutaona tena ripoti zake na hutakuwa tena mmoja wa viongozi wake wa kiroho. Anaweza kukuomba tena baadaye.",
+    "removeConfirm": "Ondoa",
+    "removed": "{name} si mwanafunzi wako tena."
   },
   "weekStory": {
     "title": "Wiki yako na Mungu",

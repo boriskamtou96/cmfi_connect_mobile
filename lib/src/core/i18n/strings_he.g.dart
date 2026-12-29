@@ -1449,6 +1449,12 @@ class _Translations$disciples$he extends Translations$disciples$fr {
 		other: '${n} ימים בלי דוח',
 	);
 	@override late final _Translations$disciples$finances$he finances = _Translations$disciples$finances$he._(_root);
+	@override String options({required Object name}) => 'אפשרויות עבור ${name}';
+	@override String get remove => 'הסרה מהתלמידים שלי';
+	@override String removeTitle({required Object name}) => 'להסיר את ${name} מהתלמידים שלך?';
+	@override String get removeText => 'לא תראה עוד את הדיווחים שלו/ה ולא תהיה עוד אחד מהמנהיגים הרוחניים שלו/ה. אפשר יהיה לבקש ממך שוב בהמשך.';
+	@override String get removeConfirm => 'הסרה';
+	@override String removed({required Object name}) => '${name} כבר לא בין התלמידים שלך.';
 }
 
 // Path: weekStory
@@ -8711,6 +8717,12 @@ extension on TranslationsHe {
 			'disciples.finances.tithe' => 'מעשר',
 			'disciples.finances.offering' => 'תרומה',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'אפשרויות עבור ${name}',
+			'disciples.remove' => 'הסרה מהתלמידים שלי',
+			'disciples.removeTitle' => ({required Object name}) => 'להסיר את ${name} מהתלמידים שלך?',
+			'disciples.removeText' => 'לא תראה עוד את הדיווחים שלו/ה ולא תהיה עוד אחד מהמנהיגים הרוחניים שלו/ה. אפשר יהיה לבקש ממך שוב בהמשך.',
+			'disciples.removeConfirm' => 'הסרה',
+			'disciples.removed' => ({required Object name}) => '${name} כבר לא בין התלמידים שלך.',
 			'weekStory.title' => 'השבוע שלך עם אלוהים',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} עד ${to}',
 			'weekStory.intro' => 'הבט לאחור על מה שחווית עם האדון השבוע.',
@@ -8853,14 +8865,14 @@ extension on TranslationsHe {
 			'documents.share' => 'שתף',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'מסמך אחד', two: 'שני מסמכים', other: '${n} מסמכים', ), 
 			'documents.more' => 'הצג עוד',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'נהל מסמכים',
 			'documents.admin.manage' => 'נהל מסמכים',
 			'documents.admin.create' => 'מסמך חדש',
 			'documents.admin.edit' => 'ערוך מסמך',
 			'documents.admin.empty' => 'עדיין אין מסמך. הקש על «מסמך חדש» כדי לפרסם אחד.',
 			'documents.admin.file' => 'קובץ',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'בחר קובץ PDF או Word',
 			'documents.admin.fileHint' => 'מ"קבצים" או מהטלפון שלך · 10 MB לכל היותר',
 			'documents.admin.replace' => 'החלף',
@@ -9367,14 +9379,14 @@ extension on TranslationsHe {
 			'finances.offeringGiven' => 'תרומה',
 			'finances.faithful' => 'נאמן במעשר',
 			'finances.left' => ({required Object amount}) => 'נותרו ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'חריגה של ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'מתוכנן עבור ״${name}״',
 			'finances.plannedLabel' => 'הסכום המתוכנן החודש',
 			'finances.addEnvelope' => 'הוסף מעטפה',
 			'finances.envelopeName' => 'שם המעטפה',
 			'finances.savingsTitle' => 'חיסכון',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} מההכנסות שלך החודש',
 			'finances.savingsGoal' => ({required Object percent}) => 'יעד: ${percent}',
 			'finances.savingsBalance' => 'סך הכול חסוך',
@@ -9881,14 +9893,14 @@ extension on TranslationsHe {
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר צעד אחד', two: 'נותרו שני צעדים', other: 'נותרו ${n} צעדים', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר יום אחד', two: 'נותרו יומיים', other: 'נותרו ${n} ימים', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר יום מלא אחד', two: 'נותרו שני ימים מלאים', other: 'נותרו ${n} ימים מלאים', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר ריטריט אחד', two: 'נותרו שני ריטריטים', other: 'נותרו ${n} ריטריטים', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר פרק אחד', two: 'נותרו שני פרקים', other: 'נותרו ${n} פרקים', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותרה נפש אחת', two: 'נותרו שתי נפשות', other: 'נותרו ${n} נפשות', ), 
 			'gamification.cap.title' => 'היעד של השבוע',
 			'gamification.cap.intro' => 'בחר יעד לשבוע. הוא שלך, והוא מסתיים עם השבוע, בלי לקחת ממך דבר.',
 			'gamification.cap.none' => 'אין יעד השבוע.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.noneText' => 'גם זה בסדר: אפשר לבחור יעד מתי שתרצה.',
 			'gamification.cap.choose' => 'בחר יעד',
 			'gamification.cap.change' => 'שנה',

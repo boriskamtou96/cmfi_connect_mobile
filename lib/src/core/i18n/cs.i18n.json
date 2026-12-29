@@ -2469,7 +2469,13 @@
       "tithe": "desátek",
       "offering": "dar",
       "separator": ", "
-    }
+    },
+    "options": "Možnosti pro {name}",
+    "remove": "Odebrat z mých učedníků",
+    "removeTitle": "Odebrat {name} z tvých učedníků?",
+    "removeText": "Už neuvidíš zprávy této osoby a nebudeš už jednou z jejích autorit. Později tě může požádat znovu.",
+    "removeConfirm": "Odebrat",
+    "removed": "{name} už nepatří mezi tvé učedníky."
   },
   "weekStory": {
     "title": "Tvůj týden s Bohem",

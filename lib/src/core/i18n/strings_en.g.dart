@@ -1411,6 +1411,12 @@ class _Translations$disciples$en extends Translations$disciples$fr {
 		other: '${n} days without a report',
 	);
 	@override late final _Translations$disciples$finances$en finances = _Translations$disciples$finances$en._(_root);
+	@override String options({required Object name}) => 'Options for ${name}';
+	@override String get remove => 'Remove from my disciples';
+	@override String removeTitle({required Object name}) => 'Remove ${name} from your disciples?';
+	@override String get removeText => 'You won\'t see their reports anymore and you\'ll no longer be one of their authorities. They can ask you again later.';
+	@override String get removeConfirm => 'Remove';
+	@override String removed({required Object name}) => '${name} is no longer one of your disciples.';
 }
 
 // Path: weekStory
@@ -8538,6 +8544,12 @@ extension on TranslationsEn {
 			'disciples.finances.tithe' => 'tithe',
 			'disciples.finances.offering' => 'offering',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Options for ${name}',
+			'disciples.remove' => 'Remove from my disciples',
+			'disciples.removeTitle' => ({required Object name}) => 'Remove ${name} from your disciples?',
+			'disciples.removeText' => 'You won\'t see their reports anymore and you\'ll no longer be one of their authorities. They can ask you again later.',
+			'disciples.removeConfirm' => 'Remove',
+			'disciples.removed' => ({required Object name}) => '${name} is no longer one of your disciples.',
 			'weekStory.title' => 'Your week with God',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} to ${to}',
 			'weekStory.intro' => 'Look back on what you lived with the Lord this week.',
@@ -8680,14 +8692,14 @@ extension on TranslationsEn {
 			'documents.share' => 'Share',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} document', other: '${n} documents', ), 
 			'documents.more' => 'Show more',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Manage documents',
 			'documents.admin.manage' => 'Manage documents',
 			'documents.admin.create' => 'New document',
 			'documents.admin.edit' => 'Edit document',
 			'documents.admin.empty' => 'No document yet. Tap « New document » to publish one.',
 			'documents.admin.file' => 'File',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Choose a PDF or a Word file',
 			'documents.admin.fileHint' => 'From Files or your phone · 10 MB at most',
 			'documents.admin.replace' => 'Replace',
@@ -9194,14 +9206,14 @@ extension on TranslationsEn {
 			'finances.offeringGiven' => 'Offering',
 			'finances.faithful' => 'Faithful in the tithe',
 			'finances.left' => ({required Object amount}) => '${amount} left',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Over by ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Planned for “${name}”',
 			'finances.plannedLabel' => 'Amount planned this month',
 			'finances.addEnvelope' => 'Add an envelope',
 			'finances.envelopeName' => 'Envelope name',
 			'finances.savingsTitle' => 'Savings',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} of your income this month',
 			'finances.savingsGoal' => ({required Object percent}) => 'Goal: ${percent}',
 			'finances.savingsBalance' => 'Total saved',
@@ -9708,14 +9720,14 @@ extension on TranslationsEn {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} full day to go', other: '${n} full days to go', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} retreat to go', other: '${n} retreats to go', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} chapter to go', other: '${n} chapters to go', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} soul to go', other: '${n} souls to go', ), 
 			'gamification.cap.title' => 'This week\'s goal',
 			'gamification.cap.intro' => 'Pick a goal for the week. It is yours, and it ends with the week, without taking anything away.',
 			'gamification.cap.none' => 'No goal this week.',
 			'gamification.cap.noneText' => 'That is fine too: you can pick one whenever you like.',
 			'gamification.cap.choose' => 'Pick a goal',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.change' => 'Change',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} of ${target}',
 			'gamification.cap.kept' => 'Goal kept. Well done!',

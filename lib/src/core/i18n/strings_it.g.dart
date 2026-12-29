@@ -1411,6 +1411,12 @@ class _Translations$disciples$it extends Translations$disciples$fr {
 		other: '${n} giorni senza rapporto',
 	);
 	@override late final _Translations$disciples$finances$it finances = _Translations$disciples$finances$it._(_root);
+	@override String options({required Object name}) => 'Opzioni per ${name}';
+	@override String get remove => 'Rimuovi dai miei discepoli';
+	@override String removeTitle({required Object name}) => 'Rimuovere ${name} dai tuoi discepoli?';
+	@override String get removeText => 'Non vedrai più i suoi resoconti e non sarai più una delle sue autorità. Questa persona potrà chiedertelo di nuovo più avanti.';
+	@override String get removeConfirm => 'Rimuovi';
+	@override String removed({required Object name}) => '${name} non fa più parte dei tuoi discepoli.';
 }
 
 // Path: weekStory
@@ -8538,6 +8544,12 @@ extension on TranslationsIt {
 			'disciples.finances.tithe' => 'decima',
 			'disciples.finances.offering' => 'offerta',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Opzioni per ${name}',
+			'disciples.remove' => 'Rimuovi dai miei discepoli',
+			'disciples.removeTitle' => ({required Object name}) => 'Rimuovere ${name} dai tuoi discepoli?',
+			'disciples.removeText' => 'Non vedrai più i suoi resoconti e non sarai più una delle sue autorità. Questa persona potrà chiedertelo di nuovo più avanti.',
+			'disciples.removeConfirm' => 'Rimuovi',
+			'disciples.removed' => ({required Object name}) => '${name} non fa più parte dei tuoi discepoli.',
 			'weekStory.title' => 'La tua settimana con Dio',
 			'weekStory.range' => ({required Object from, required Object to}) => 'dal ${from} al ${to}',
 			'weekStory.intro' => 'Ripercorri ciò che hai vissuto con il Signore questa settimana.',
@@ -8680,14 +8692,14 @@ extension on TranslationsIt {
 			'documents.share' => 'Condividi',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} documento', other: '${n} documenti', ), 
 			'documents.more' => 'Mostra altro',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Gestisci i documenti',
 			'documents.admin.manage' => 'Gestisci i documenti',
 			'documents.admin.create' => 'Nuovo documento',
 			'documents.admin.edit' => 'Modifica il documento',
 			'documents.admin.empty' => 'Ancora nessun documento. Tocca « Nuovo documento » per pubblicarne uno.',
 			'documents.admin.file' => 'File',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Scegli un PDF o un file Word',
 			'documents.admin.fileHint' => 'Da File o dal tuo telefono · massimo 10 MB',
 			'documents.admin.replace' => 'Sostituisci',
@@ -9194,14 +9206,14 @@ extension on TranslationsIt {
 			'finances.offeringGiven' => 'Offerta',
 			'finances.faithful' => 'Fedele nella decima',
 			'finances.left' => ({required Object amount}) => '${amount} rimasti',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Superato di ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Previsto per «${name}»',
 			'finances.plannedLabel' => 'Importo previsto questo mese',
 			'finances.addEnvelope' => 'Aggiungi una busta',
 			'finances.envelopeName' => 'Nome della busta',
 			'finances.savingsTitle' => 'Risparmi',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} delle tue entrate questo mese',
 			'finances.savingsGoal' => ({required Object percent}) => 'Obiettivo: ${percent}',
 			'finances.savingsBalance' => 'Totale risparmiato',
@@ -9708,14 +9720,14 @@ extension on TranslationsIt {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: 'Manca ${n} giorno completo', other: 'Mancano ${n} giorni completi', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: 'Manca ${n} ritiro', other: 'Mancano ${n} ritiri', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: 'Manca ${n} capitolo', other: 'Mancano ${n} capitoli', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: 'Manca ${n} anima', other: 'Mancano ${n} anime', ), 
 			'gamification.cap.title' => 'L\'obiettivo della settimana',
 			'gamification.cap.intro' => 'Scegli un obiettivo per la settimana. È tuo, e finisce con la settimana, senza toglierti nulla.',
 			'gamification.cap.none' => 'Nessun obiettivo questa settimana.',
 			'gamification.cap.noneText' => 'Va bene anche così: puoi sceglierne uno quando vuoi.',
 			'gamification.cap.choose' => 'Scegli un obiettivo',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.change' => 'Cambia',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} su ${target}',
 			'gamification.cap.kept' => 'Obiettivo mantenuto. Bravo!',

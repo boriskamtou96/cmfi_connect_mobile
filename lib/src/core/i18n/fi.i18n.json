@@ -2400,7 +2400,13 @@
       "tithe": "kymmenykset",
       "offering": "uhrilahja",
       "separator": ", "
-    }
+    },
+    "options": "Valinnat: {name}",
+    "remove": "Poista opetuslapsistani",
+    "removeTitle": "Poistetaanko {name} opetuslapsistasi?",
+    "removeText": "Et enää näe hänen raporttejaan etkä ole enää yksi hänen hengellisistä johtajistaan. Hän voi pyytää sinua uudelleen myöhemmin.",
+    "removeConfirm": "Poista",
+    "removed": "{name} ei ole enää opetuslapsesi."
   },
   "weekStory": {
     "title": "Viikkosi Jumalan kanssa",

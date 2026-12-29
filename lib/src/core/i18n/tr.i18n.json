@@ -2400,7 +2400,13 @@
       "tithe": "ondalık",
       "offering": "bağış",
       "separator": ", "
-    }
+    },
+    "options": "{name} için seçenekler",
+    "remove": "Öğrencilerimden çıkar",
+    "removeTitle": "{name} öğrencilerinden çıkarılsın mı?",
+    "removeText": "Artık bu kişinin raporlarını görmeyeceksin ve onun ruhsal önderlerinden biri olmayacaksın. Daha sonra sana yeniden istek gönderebilir.",
+    "removeConfirm": "Çıkar",
+    "removed": "{name} artık öğrencilerin arasında değil."
   },
   "weekStory": {
     "title": "Tanrı ile haftan",

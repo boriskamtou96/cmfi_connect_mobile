@@ -1487,6 +1487,12 @@ class _Translations$disciples$uk extends Translations$disciples$fr {
 		other: '${n} дня без звіту',
 	);
 	@override late final _Translations$disciples$finances$uk finances = _Translations$disciples$finances$uk._(_root);
+	@override String options({required Object name}) => 'Дії для ${name}';
+	@override String get remove => 'Прибрати з моїх учнів';
+	@override String removeTitle({required Object name}) => 'Прибрати ${name} з твоїх учнів?';
+	@override String get removeText => 'Ти більше не бачитимеш звітів цієї людини й перестанеш бути одним з її наставників. Пізніше вона зможе знову надіслати тобі запит.';
+	@override String get removeConfirm => 'Прибрати';
+	@override String removed({required Object name}) => '${name} більше не серед твоїх учнів.';
 }
 
 // Path: weekStory
@@ -8881,6 +8887,12 @@ extension on TranslationsUk {
 			'disciples.finances.tithe' => 'десятина',
 			'disciples.finances.offering' => 'пожертва',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Дії для ${name}',
+			'disciples.remove' => 'Прибрати з моїх учнів',
+			'disciples.removeTitle' => ({required Object name}) => 'Прибрати ${name} з твоїх учнів?',
+			'disciples.removeText' => 'Ти більше не бачитимеш звітів цієї людини й перестанеш бути одним з її наставників. Пізніше вона зможе знову надіслати тобі запит.',
+			'disciples.removeConfirm' => 'Прибрати',
+			'disciples.removed' => ({required Object name}) => '${name} більше не серед твоїх учнів.',
 			'weekStory.title' => 'Твій тиждень з Богом',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} – ${to}',
 			'weekStory.intro' => 'Озирнись на те, що ти пережив(ла) з Господом цього тижня.',
@@ -9023,14 +9035,14 @@ extension on TranslationsUk {
 			'documents.share' => 'Поділитися',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} документ', few: '${n} документи', many: '${n} документів', other: '${n} документа', ), 
 			'documents.more' => 'Показати більше',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Керування документами',
 			'documents.admin.manage' => 'Керувати документами',
 			'documents.admin.create' => 'Новий документ',
 			'documents.admin.edit' => 'Редагувати документ',
 			'documents.admin.empty' => 'Документів ще немає. Торкнись «Новий документ», щоб опублікувати перший.',
 			'documents.admin.file' => 'Файл',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Вибери файл PDF або Word',
 			'documents.admin.fileHint' => 'З «Файлів» або з телефона · не більше 10 МБ',
 			'documents.admin.replace' => 'Замінити',
@@ -9537,14 +9549,14 @@ extension on TranslationsUk {
 			'finances.offeringGiven' => 'Пожертва',
 			'finances.faithful' => 'Вірний у десятині',
 			'finances.left' => ({required Object amount}) => 'Залишилося ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Перевищено на ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Заплановано на «${name}»',
 			'finances.plannedLabel' => 'Сума, запланована на цей місяць',
 			'finances.addEnvelope' => 'Додати конверт',
 			'finances.envelopeName' => 'Назва конверта',
 			'finances.savingsTitle' => 'Заощадження',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} твого доходу цього місяця',
 			'finances.savingsGoal' => ({required Object percent}) => 'Мета: ${percent}',
 			'finances.savingsBalance' => 'Усього заощаджено',
@@ -10051,14 +10063,14 @@ extension on TranslationsUk {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} день', few: 'Лишилось ${n} дні', many: 'Лишилось ${n} днів', other: 'Лишилось ${n} дня', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} повний день', few: 'Лишилось ${n} повні дні', many: 'Лишилось ${n} повних днів', other: 'Лишилось ${n} повного дня', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} ретрит', few: 'Лишилось ${n} ретрити', many: 'Лишилось ${n} ретритів', other: 'Лишилось ${n} ретриту', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} розділ', few: 'Лишилось ${n} розділи', many: 'Лишилось ${n} розділів', other: 'Лишилось ${n} розділу', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишилась ${n} душа', few: 'Лишилось ${n} душі', many: 'Лишилось ${n} душ', other: 'Лишилось ${n} душі', ), 
 			'gamification.cap.title' => 'Мета цього тижня',
 			'gamification.cap.intro' => 'Вибери мету на тиждень. Вона твоя і завершується разом із тижнем, нічого не забираючи.',
 			'gamification.cap.none' => 'Цього тижня мети немає.',
 			'gamification.cap.noneText' => 'І це нормально: обрати її можна будь-коли.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.choose' => 'Вибрати мету',
 			'gamification.cap.change' => 'Змінити',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} з ${target}',

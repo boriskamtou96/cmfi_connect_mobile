@@ -2400,7 +2400,13 @@
       "tithe": "tithe",
       "offering": "offering",
       "separator": ", "
-    }
+    },
+    "options": "Options for {name}",
+    "remove": "Remove from my disciples",
+    "removeTitle": "Remove {name} from your disciples?",
+    "removeText": "You won't see their reports anymore and you'll no longer be one of their authorities. They can ask you again later.",
+    "removeConfirm": "Remove",
+    "removed": "{name} is no longer one of your disciples."
   },
   "weekStory": {
     "title": "Your week with God",

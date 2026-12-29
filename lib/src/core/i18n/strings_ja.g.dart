@@ -1373,6 +1373,12 @@ class _Translations$disciples$ja extends Translations$disciples$fr {
 		other: '報告のない日が${n}日',
 	);
 	@override late final _Translations$disciples$finances$ja finances = _Translations$disciples$finances$ja._(_root);
+	@override String options({required Object name}) => '${name} のオプション';
+	@override String get remove => '弟子から外す';
+	@override String removeTitle({required Object name}) => '${name} を弟子から外しますか？';
+	@override String get removeText => 'この人の報告は見られなくなり、あなたはこの人のリーダーではなくなります。この人は後で再び申請できます。';
+	@override String get removeConfirm => '外す';
+	@override String removed({required Object name}) => '${name} はあなたの弟子ではなくなりました。';
 }
 
 // Path: weekStory
@@ -8372,6 +8378,12 @@ extension on TranslationsJa {
 			'disciples.finances.tithe' => '十分の一献金',
 			'disciples.finances.offering' => '献金',
 			'disciples.finances.separator' => '、',
+			'disciples.options' => ({required Object name}) => '${name} のオプション',
+			'disciples.remove' => '弟子から外す',
+			'disciples.removeTitle' => ({required Object name}) => '${name} を弟子から外しますか？',
+			'disciples.removeText' => 'この人の報告は見られなくなり、あなたはこの人のリーダーではなくなります。この人は後で再び申請できます。',
+			'disciples.removeConfirm' => '外す',
+			'disciples.removed' => ({required Object name}) => '${name} はあなたの弟子ではなくなりました。',
 			'weekStory.title' => '神とともに過ごした今週',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from}から${to}まで',
 			'weekStory.intro' => '今週、主とともに過ごしたことを振り返ろう。',
@@ -8514,14 +8526,14 @@ extension on TranslationsJa {
 			'documents.share' => '共有',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '資料${n}件', ), 
 			'documents.more' => 'もっと見る',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => '資料を管理',
 			'documents.admin.manage' => '資料を管理',
 			'documents.admin.create' => '新しい資料',
 			'documents.admin.edit' => '資料を編集',
 			'documents.admin.empty' => 'まだ資料がありません。「新しい資料」をタップして公開しよう。',
 			'documents.admin.file' => 'ファイル',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'PDFかWordのファイルを選ぶ',
 			'documents.admin.fileHint' => '「ファイル」かスマホから · 最大10 MB',
 			'documents.admin.replace' => '差し替える',
@@ -9028,14 +9040,14 @@ extension on TranslationsJa {
 			'finances.offeringGiven' => '献金',
 			'finances.faithful' => '十分の一献金に忠実',
 			'finances.left' => ({required Object amount}) => '残り ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} 超過',
 			'finances.plannedTitle' => ({required Object name}) => '「${name}」の予定',
 			'finances.plannedLabel' => '今月の予定額',
 			'finances.addEnvelope' => '封筒を追加',
 			'finances.envelopeName' => '封筒の名前',
 			'finances.savingsTitle' => '貯金',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '今月の収入の${percent}',
 			'finances.savingsGoal' => ({required Object percent}) => '目標: ${percent}',
 			'finances.savingsBalance' => '貯金の合計',
@@ -9542,14 +9554,14 @@ extension on TranslationsJa {
 			'gamification.next.allReached' => 'あなたが挑戦できる節目をすべて達成しました。道は、日々続いていきます。',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'カード${total}枚中${n}枚', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと報告${n}回', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}ステップ', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}日', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと完全な日${n}日', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あとリトリート${n}回', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}章', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと魂${n}人', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => '今週の目標',
 			'gamification.cap.intro' => '今週の目標を選ぼう。目標はあなたのもので、週の終わりに終了し、何も取り上げられません。',
 			'gamification.cap.none' => '今週の目標はありません。',

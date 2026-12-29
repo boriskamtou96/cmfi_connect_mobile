@@ -2538,7 +2538,13 @@
       "tithe": "dziesięcina",
       "offering": "ofiara",
       "separator": ", "
-    }
+    },
+    "options": "Opcje dla {name}",
+    "remove": "Usuń z moich uczniów",
+    "removeTitle": "Usunąć {name} z twoich uczniów?",
+    "removeText": "Nie będziesz już widzieć raportów tej osoby i przestaniesz być jednym z jej przywódców duchowych. Może poprosić cię ponownie później.",
+    "removeConfirm": "Usuń",
+    "removed": "{name} nie należy już do twoich uczniów."
   },
   "weekStory": {
     "title": "Twój tydzień z Bogiem",

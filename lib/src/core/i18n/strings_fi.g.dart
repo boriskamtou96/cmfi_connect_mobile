@@ -1411,6 +1411,12 @@ class _Translations$disciples$fi extends Translations$disciples$fr {
 		other: '${n} päivää ilman raporttia',
 	);
 	@override late final _Translations$disciples$finances$fi finances = _Translations$disciples$finances$fi._(_root);
+	@override String options({required Object name}) => 'Valinnat: ${name}';
+	@override String get remove => 'Poista opetuslapsistani';
+	@override String removeTitle({required Object name}) => 'Poistetaanko ${name} opetuslapsistasi?';
+	@override String get removeText => 'Et enää näe hänen raporttejaan etkä ole enää yksi hänen hengellisistä johtajistaan. Hän voi pyytää sinua uudelleen myöhemmin.';
+	@override String get removeConfirm => 'Poista';
+	@override String removed({required Object name}) => '${name} ei ole enää opetuslapsesi.';
 }
 
 // Path: weekStory
@@ -8538,6 +8544,12 @@ extension on TranslationsFi {
 			'disciples.finances.tithe' => 'kymmenykset',
 			'disciples.finances.offering' => 'uhrilahja',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Valinnat: ${name}',
+			'disciples.remove' => 'Poista opetuslapsistani',
+			'disciples.removeTitle' => ({required Object name}) => 'Poistetaanko ${name} opetuslapsistasi?',
+			'disciples.removeText' => 'Et enää näe hänen raporttejaan etkä ole enää yksi hänen hengellisistä johtajistaan. Hän voi pyytää sinua uudelleen myöhemmin.',
+			'disciples.removeConfirm' => 'Poista',
+			'disciples.removed' => ({required Object name}) => '${name} ei ole enää opetuslapsesi.',
 			'weekStory.title' => 'Viikkosi Jumalan kanssa',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} – ${to}',
 			'weekStory.intro' => 'Katso taaksepäin, mitä koit Herran kanssa tällä viikolla.',
@@ -8680,14 +8692,14 @@ extension on TranslationsFi {
 			'documents.share' => 'Jaa',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} asiakirja', other: '${n} asiakirjaa', ), 
 			'documents.more' => 'Näytä lisää',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Hallitse asiakirjoja',
 			'documents.admin.manage' => 'Hallitse asiakirjoja',
 			'documents.admin.create' => 'Uusi asiakirja',
 			'documents.admin.edit' => 'Muokkaa asiakirjaa',
 			'documents.admin.empty' => 'Ei vielä asiakirjoja. Napauta « Uusi asiakirja » julkaistaksesi yhden.',
 			'documents.admin.file' => 'Tiedosto',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Valitse PDF- tai Word-tiedosto',
 			'documents.admin.fileHint' => 'Tiedostoista tai puhelimestasi · enintään 10 Mt',
 			'documents.admin.replace' => 'Korvaa',
@@ -9194,14 +9206,14 @@ extension on TranslationsFi {
 			'finances.offeringGiven' => 'Uhrilahja',
 			'finances.faithful' => 'Uskollinen kymmenyksissä',
 			'finances.left' => ({required Object amount}) => '${amount} jäljellä',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Ylitys ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Suunniteltu: ”${name}”',
 			'finances.plannedLabel' => 'Tälle kuulle suunniteltu summa',
 			'finances.addEnvelope' => 'Lisää kirjekuori',
 			'finances.envelopeName' => 'Kirjekuoren nimi',
 			'finances.savingsTitle' => 'Säästöt',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} tuloistasi tässä kuussa',
 			'finances.savingsGoal' => ({required Object percent}) => 'Tavoite: ${percent}',
 			'finances.savingsBalance' => 'Säästetty yhteensä',
@@ -9708,14 +9720,14 @@ extension on TranslationsFi {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} täysi päivä jäljellä', other: '${n} täyttä päivää jäljellä', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} retriitti jäljellä', other: '${n} retriittiä jäljellä', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku jäljellä', other: '${n} lukua jäljellä', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} sielu jäljellä', other: '${n} sielua jäljellä', ), 
 			'gamification.cap.title' => 'Tämän viikon tavoite',
 			'gamification.cap.intro' => 'Valitse viikon tavoite. Se on sinun, ja se päättyy viikon mukana viemättä sinulta mitään.',
 			'gamification.cap.none' => 'Ei tavoitetta tällä viikolla.',
 			'gamification.cap.noneText' => 'Sekin on hyvä: voit valita sellaisen milloin haluat.',
 			'gamification.cap.choose' => 'Valitse tavoite',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.change' => 'Muuta',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done}/${target}',
 			'gamification.cap.kept' => 'Tavoite täytetty. Hyvin tehty!',

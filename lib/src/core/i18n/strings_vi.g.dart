@@ -1373,6 +1373,12 @@ class _Translations$disciples$vi extends Translations$disciples$fr {
 		other: '${n} ngày chưa có báo cáo',
 	);
 	@override late final _Translations$disciples$finances$vi finances = _Translations$disciples$finances$vi._(_root);
+	@override String options({required Object name}) => 'Tùy chọn cho ${name}';
+	@override String get remove => 'Xóa khỏi môn đồ của tôi';
+	@override String removeTitle({required Object name}) => 'Xóa ${name} khỏi môn đồ của bạn?';
+	@override String get removeText => 'Bạn sẽ không còn thấy báo cáo của người này và không còn là một trong những người lãnh đạo thuộc linh của họ. Họ có thể gửi lại yêu cầu cho bạn sau.';
+	@override String get removeConfirm => 'Xóa';
+	@override String removed({required Object name}) => '${name} không còn là môn đồ của bạn.';
 }
 
 // Path: weekStory
@@ -8368,6 +8374,12 @@ extension on TranslationsVi {
 			'disciples.finances.tithe' => 'phần mười',
 			'disciples.finances.offering' => 'dâng hiến',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Tùy chọn cho ${name}',
+			'disciples.remove' => 'Xóa khỏi môn đồ của tôi',
+			'disciples.removeTitle' => ({required Object name}) => 'Xóa ${name} khỏi môn đồ của bạn?',
+			'disciples.removeText' => 'Bạn sẽ không còn thấy báo cáo của người này và không còn là một trong những người lãnh đạo thuộc linh của họ. Họ có thể gửi lại yêu cầu cho bạn sau.',
+			'disciples.removeConfirm' => 'Xóa',
+			'disciples.removed' => ({required Object name}) => '${name} không còn là môn đồ của bạn.',
 			'weekStory.title' => 'Tuần của bạn với Đức Chúa Trời',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} đến ${to}',
 			'weekStory.intro' => 'Nhìn lại những gì bạn đã sống với Chúa trong tuần này.',
@@ -8510,14 +8522,14 @@ extension on TranslationsVi {
 			'documents.share' => 'Chia sẻ',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} tài liệu', ), 
 			'documents.more' => 'Xem thêm',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Quản lý tài liệu',
 			'documents.admin.manage' => 'Quản lý tài liệu',
 			'documents.admin.create' => 'Tài liệu mới',
 			'documents.admin.edit' => 'Sửa tài liệu',
 			'documents.admin.empty' => 'Chưa có tài liệu nào. Chạm vào « Tài liệu mới » để đăng một tài liệu.',
 			'documents.admin.file' => 'Tệp',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Chọn tệp PDF hoặc Word',
 			'documents.admin.fileHint' => 'Từ Tệp hoặc điện thoại của bạn · tối đa 10 MB',
 			'documents.admin.replace' => 'Thay thế',
@@ -9024,14 +9036,14 @@ extension on TranslationsVi {
 			'finances.offeringGiven' => 'Của lễ',
 			'finances.faithful' => 'Trung tín trong phần mười',
 			'finances.left' => ({required Object amount}) => 'Còn ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Vượt ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Dự trù cho “${name}”',
 			'finances.plannedLabel' => 'Số tiền dự trù tháng này',
 			'finances.addEnvelope' => 'Thêm phong bì',
 			'finances.envelopeName' => 'Tên phong bì',
 			'finances.savingsTitle' => 'Tiết kiệm',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} thu nhập của bạn tháng này',
 			'finances.savingsGoal' => ({required Object percent}) => 'Mục tiêu: ${percent}',
 			'finances.savingsBalance' => 'Tổng tiết kiệm',
@@ -9538,14 +9550,14 @@ extension on TranslationsVi {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} ngày nữa', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} ngày trọn vẹn nữa', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} giờ tĩnh nguyện nữa', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} chương nữa', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} linh hồn nữa', ), 
 			'gamification.cap.title' => 'Mục tiêu của tuần này',
 			'gamification.cap.intro' => 'Hãy chọn một mục tiêu cho tuần này. Mục tiêu là của bạn, và kết thúc cùng với tuần, không lấy đi điều gì của bạn.',
 			'gamification.cap.none' => 'Tuần này chưa có mục tiêu.',
 			'gamification.cap.noneText' => 'Cũng không sao: bạn có thể chọn bất cứ lúc nào.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.choose' => 'Chọn một mục tiêu',
 			'gamification.cap.change' => 'Thay đổi',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done}/${target}',

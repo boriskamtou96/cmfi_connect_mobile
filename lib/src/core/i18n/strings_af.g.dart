@@ -1411,6 +1411,12 @@ class _Translations$disciples$af extends Translations$disciples$fr {
 		other: '${n} dae sonder verslag',
 	);
 	@override late final _Translations$disciples$finances$af finances = _Translations$disciples$finances$af._(_root);
+	@override String options({required Object name}) => 'Opsies vir ${name}';
+	@override String get remove => 'Verwyder uit my dissipels';
+	@override String removeTitle({required Object name}) => 'Verwyder ${name} uit jou dissipels?';
+	@override String get removeText => 'Jy sal nie meer hul verslae sien nie en jy sal nie meer een van hul geestelike leiers wees nie. Hulle kan jou later weer vra.';
+	@override String get removeConfirm => 'Verwyder';
+	@override String removed({required Object name}) => '${name} is nie meer een van jou dissipels nie.';
 }
 
 // Path: weekStory
@@ -8538,6 +8544,12 @@ extension on TranslationsAf {
 			'disciples.finances.tithe' => 'tiende',
 			'disciples.finances.offering' => 'offergawe',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Opsies vir ${name}',
+			'disciples.remove' => 'Verwyder uit my dissipels',
+			'disciples.removeTitle' => ({required Object name}) => 'Verwyder ${name} uit jou dissipels?',
+			'disciples.removeText' => 'Jy sal nie meer hul verslae sien nie en jy sal nie meer een van hul geestelike leiers wees nie. Hulle kan jou later weer vra.',
+			'disciples.removeConfirm' => 'Verwyder',
+			'disciples.removed' => ({required Object name}) => '${name} is nie meer een van jou dissipels nie.',
 			'weekStory.title' => 'Jou week met God',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} tot ${to}',
 			'weekStory.intro' => 'Kyk terug op wat jy hierdie week saam met die Here beleef het.',
@@ -8680,14 +8692,14 @@ extension on TranslationsAf {
 			'documents.share' => 'Deel',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} dokument', other: '${n} dokumente', ), 
 			'documents.more' => 'Wys meer',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Bestuur dokumente',
 			'documents.admin.manage' => 'Bestuur dokumente',
 			'documents.admin.create' => 'Nuwe dokument',
 			'documents.admin.edit' => 'Wysig dokument',
 			'documents.admin.empty' => 'Nog geen dokument nie. Tik « Nuwe dokument » om een te publiseer.',
 			'documents.admin.file' => 'Lêer',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Kies \'n PDF of \'n Word-lêer',
 			'documents.admin.fileHint' => 'Vanaf Lêers of jou foon · hoogstens 10 MB',
 			'documents.admin.replace' => 'Vervang',
@@ -9194,14 +9206,14 @@ extension on TranslationsAf {
 			'finances.offeringGiven' => 'Offergawe',
 			'finances.faithful' => 'Getrou in die tiende',
 			'finances.left' => ({required Object amount}) => '${amount} oor',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} oor die perk',
 			'finances.plannedTitle' => ({required Object name}) => 'Beplan vir “${name}”',
 			'finances.plannedLabel' => 'Bedrag beplan hierdie maand',
 			'finances.addEnvelope' => 'Voeg \'n koevert by',
 			'finances.envelopeName' => 'Naam van die koevert',
 			'finances.savingsTitle' => 'Spaargeld',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} van jou inkomste hierdie maand',
 			'finances.savingsGoal' => ({required Object percent}) => 'Doelwit: ${percent}',
 			'finances.savingsBalance' => 'Totaal gespaar',
@@ -9708,14 +9720,14 @@ extension on TranslationsAf {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} volle dag', other: 'nog ${n} volle dae', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} retraite', other: 'nog ${n} retraites', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} hoofstuk', other: 'nog ${n} hoofstukke', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} siel', other: 'nog ${n} siele', ), 
 			'gamification.cap.title' => 'Hierdie week se doelwit',
 			'gamification.cap.intro' => 'Kies \'n doelwit vir die week. Dit is joune, en dit eindig met die week, sonder om iets weg te neem.',
 			'gamification.cap.none' => 'Geen doelwit hierdie week nie.',
 			'gamification.cap.noneText' => 'Dit is ook reg: jy kan een kies wanneer jy wil.',
 			'gamification.cap.choose' => 'Kies \'n doelwit',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.change' => 'Verander',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} van ${target}',
 			'gamification.cap.kept' => 'Doelwit gehou. Goed gedaan!',

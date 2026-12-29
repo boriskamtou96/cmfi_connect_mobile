@@ -2400,7 +2400,13 @@
       "tithe": "tized",
       "offering": "adomány",
       "separator": ", "
-    }
+    },
+    "options": "{name} lehetőségei",
+    "remove": "Eltávolítás a tanítványaim közül",
+    "removeTitle": "Eltávolítod {name} nevű tanítványodat?",
+    "removeText": "Többé nem látod a beszámolóit, és nem leszel többé az egyik lelki vezetője. Később újra kérheti tőled.",
+    "removeConfirm": "Eltávolítás",
+    "removed": "{name} már nem tartozik a tanítványaid közé."
   },
   "weekStory": {
     "title": "A heted Istennel",

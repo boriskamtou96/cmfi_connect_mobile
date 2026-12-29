@@ -1411,6 +1411,12 @@ class _Translations$disciples$sw extends Translations$disciples$fr {
 		other: 'Siku ${n} bila ripoti',
 	);
 	@override late final _Translations$disciples$finances$sw finances = _Translations$disciples$finances$sw._(_root);
+	@override String options({required Object name}) => 'Chaguo za ${name}';
+	@override String get remove => 'Ondoa kwenye wanafunzi wangu';
+	@override String removeTitle({required Object name}) => 'Ungependa kumwondoa ${name} kwenye wanafunzi wako?';
+	@override String get removeText => 'Hutaona tena ripoti zake na hutakuwa tena mmoja wa viongozi wake wa kiroho. Anaweza kukuomba tena baadaye.';
+	@override String get removeConfirm => 'Ondoa';
+	@override String removed({required Object name}) => '${name} si mwanafunzi wako tena.';
 }
 
 // Path: weekStory
@@ -8538,6 +8544,12 @@ extension on TranslationsSw {
 			'disciples.finances.tithe' => 'zaka',
 			'disciples.finances.offering' => 'sadaka',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Chaguo za ${name}',
+			'disciples.remove' => 'Ondoa kwenye wanafunzi wangu',
+			'disciples.removeTitle' => ({required Object name}) => 'Ungependa kumwondoa ${name} kwenye wanafunzi wako?',
+			'disciples.removeText' => 'Hutaona tena ripoti zake na hutakuwa tena mmoja wa viongozi wake wa kiroho. Anaweza kukuomba tena baadaye.',
+			'disciples.removeConfirm' => 'Ondoa',
+			'disciples.removed' => ({required Object name}) => '${name} si mwanafunzi wako tena.',
 			'weekStory.title' => 'Wiki yako na Mungu',
 			'weekStory.range' => ({required Object from, required Object to}) => 'Kuanzia ${from} hadi ${to}',
 			'weekStory.intro' => 'Tazama tena yale uliyoishi pamoja na Bwana wiki hii.',
@@ -8680,14 +8692,14 @@ extension on TranslationsSw {
 			'documents.share' => 'Shiriki',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'hati ${n}', other: 'hati ${n}', ), 
 			'documents.more' => 'Ona zaidi',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Simamia hati',
 			'documents.admin.manage' => 'Simamia hati',
 			'documents.admin.create' => 'Hati mpya',
 			'documents.admin.edit' => 'Hariri hati',
 			'documents.admin.empty' => 'Bado hakuna hati. Gusa « Hati mpya » ili kuchapisha moja.',
 			'documents.admin.file' => 'Faili',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Chagua PDF au Word',
 			'documents.admin.fileHint' => 'Kutoka Faili au simu yako · MB 10 zaidi',
 			'documents.admin.replace' => 'Badilisha',
@@ -9194,14 +9206,14 @@ extension on TranslationsSw {
 			'finances.offeringGiven' => 'Sadaka',
 			'finances.faithful' => 'Mwaminifu katika zaka',
 			'finances.left' => ({required Object amount}) => 'Imebaki ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Umezidi kwa ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Kilichopangwa kwa “${name}”',
 			'finances.plannedLabel' => 'Kiasi kilichopangwa mwezi huu',
 			'finances.addEnvelope' => 'Ongeza bahasha',
 			'finances.envelopeName' => 'Jina la bahasha',
 			'finances.savingsTitle' => 'Akiba',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} ya mapato yako mwezi huu',
 			'finances.savingsGoal' => ({required Object percent}) => 'Lengo: ${percent}',
 			'finances.savingsBalance' => 'Jumla ya akiba',
@@ -9708,14 +9720,14 @@ extension on TranslationsSw {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado siku ${n} kamili', other: 'Bado siku ${n} kamili', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado mafungo ${n} ya maombi', other: 'Bado mafungo ${n} ya maombi', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado sura ${n}', other: 'Bado sura ${n}', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado roho ${n}', other: 'Bado roho ${n}', ), 
 			'gamification.cap.title' => 'Lengo la wiki',
 			'gamification.cap.intro' => 'Chagua lengo la wiki hii. Ni lako, na linaisha pamoja na wiki, bila kukunyang\'anya chochote.',
 			'gamification.cap.none' => 'Hakuna lengo wiki hii.',
 			'gamification.cap.noneText' => 'Hilo pia ni sawa kabisa: unaweza kuchagua moja wakati wowote.',
 			'gamification.cap.choose' => 'Chagua lengo',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.change' => 'Badilisha',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} kati ya ${target}',
 			'gamification.cap.kept' => 'Lengo limetimizwa. Hongera!',

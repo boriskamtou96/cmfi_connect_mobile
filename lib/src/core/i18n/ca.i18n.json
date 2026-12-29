@@ -2400,7 +2400,13 @@
       "tithe": "delme",
       "offering": "ofrena",
       "separator": ", "
-    }
+    },
+    "options": "Opcions per a {name}",
+    "remove": "Treure dels meus deixebles",
+    "removeTitle": "Vols treure {name} dels teus deixebles?",
+    "removeText": "Ja no veuràs els seus informes i deixaràs de ser una de les seves autoritats. Aquesta persona t'ho podrà tornar a demanar més endavant.",
+    "removeConfirm": "Treure",
+    "removed": "{name} ja no forma part dels teus deixebles."
   },
   "weekStory": {
     "title": "La teva setmana amb Déu",

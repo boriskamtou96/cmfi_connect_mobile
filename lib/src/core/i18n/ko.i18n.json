@@ -2331,7 +2331,13 @@
       "tithe": "십일조",
       "offering": "헌금",
       "separator": ", "
-    }
+    },
+    "options": "{name} 옵션",
+    "remove": "내 제자에서 제외",
+    "removeTitle": "{name} 님을 제자에서 제외할까요?",
+    "removeText": "이 사람의 보고서를 더 이상 볼 수 없고, 이 사람의 영적 리더에서도 빠지게 됩니다. 나중에 다시 요청할 수 있어요.",
+    "removeConfirm": "제외",
+    "removed": "{name} 님은 이제 내 제자가 아니에요."
   },
   "weekStory": {
     "title": "하나님과 함께한 한 주",

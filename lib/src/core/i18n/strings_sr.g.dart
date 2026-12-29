@@ -1449,6 +1449,12 @@ class _Translations$disciples$sr extends Translations$disciples$fr {
 		other: '${n} дана без извештаја',
 	);
 	@override late final _Translations$disciples$finances$sr finances = _Translations$disciples$finances$sr._(_root);
+	@override String options({required Object name}) => 'Опције за ${name}';
+	@override String get remove => 'Уклони из мојих ученика';
+	@override String removeTitle({required Object name}) => 'Уклонити ${name} из твојих ученика?';
+	@override String get removeText => 'Више нећеш видети извештаје ове особе и више нећеш бити један од њених духовних вођа. Касније може поново да те замоли.';
+	@override String get removeConfirm => 'Уклони';
+	@override String removed({required Object name}) => '${name} више није међу твојим ученицима.';
 }
 
 // Path: weekStory
@@ -8710,6 +8716,12 @@ extension on TranslationsSr {
 			'disciples.finances.tithe' => 'десетак',
 			'disciples.finances.offering' => 'прилог',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Опције за ${name}',
+			'disciples.remove' => 'Уклони из мојих ученика',
+			'disciples.removeTitle' => ({required Object name}) => 'Уклонити ${name} из твојих ученика?',
+			'disciples.removeText' => 'Више нећеш видети извештаје ове особе и више нећеш бити један од њених духовних вођа. Касније може поново да те замоли.',
+			'disciples.removeConfirm' => 'Уклони',
+			'disciples.removed' => ({required Object name}) => '${name} више није међу твојим ученицима.',
 			'weekStory.title' => 'Твоја недеља с Богом',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} до ${to}',
 			'weekStory.intro' => 'Осврни се на оно што си проживео/ла с Господом ове недеље.',
@@ -8852,14 +8864,14 @@ extension on TranslationsSr {
 			'documents.share' => 'Подели',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} документ', few: '${n} документа', other: '${n} докумената', ), 
 			'documents.more' => 'Прикажи још',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Управљај документима',
 			'documents.admin.manage' => 'Управљај документима',
 			'documents.admin.create' => 'Нови документ',
 			'documents.admin.edit' => 'Измени документ',
 			'documents.admin.empty' => 'Још нема докумената. Додирни „Нови документ“ да објавиш један.',
 			'documents.admin.file' => 'Датотека',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Изабери PDF или Word датотеку',
 			'documents.admin.fileHint' => 'Из Датотека или са телефона · највише 10 MB',
 			'documents.admin.replace' => 'Замени',
@@ -9366,14 +9378,14 @@ extension on TranslationsSr {
 			'finances.offeringGiven' => 'Прилог',
 			'finances.faithful' => 'Веран у десетку',
 			'finances.left' => ({required Object amount}) => 'Преостало ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Прекорачено за ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Планирано за „${name}“',
 			'finances.plannedLabel' => 'Износ планиран за овај месец',
 			'finances.addEnvelope' => 'Додај коверту',
 			'finances.envelopeName' => 'Назив коверте',
 			'finances.savingsTitle' => 'Штедња',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} твојих прихода овог месеца',
 			'finances.savingsGoal' => ({required Object percent}) => 'Циљ: ${percent}',
 			'finances.savingsBalance' => 'Укупно уштеђено',
@@ -9880,14 +9892,14 @@ extension on TranslationsSr {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остао је ${n} дан', few: 'Остала су ${n} дана', other: 'Остало је ${n} дана', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остао је ${n} пун дан', few: 'Остала су ${n} пуна дана', other: 'Остало је ${n} пуних дана', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остао је ${n} ретрит', few: 'Остала су ${n} ретрита', other: 'Остало је ${n} ретрита', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остало је ${n} поглавље', few: 'Остала су ${n} поглавља', other: 'Остало је ${n} поглавља', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остала је ${n} душа', few: 'Остале су ${n} душе', other: 'Остало је ${n} душа', ), 
 			'gamification.cap.title' => 'Циљ ове недеље',
 			'gamification.cap.intro' => 'Изабери циљ за недељу. Он је твој и завршава се с недељом, не одузимајући ништа.',
 			'gamification.cap.none' => 'Нема циља ове недеље.',
 			'gamification.cap.noneText' => 'И то је у реду: можеш га изабрати кад год желиш.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.choose' => 'Изабери циљ',
 			'gamification.cap.change' => 'Промени',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} од ${target}',

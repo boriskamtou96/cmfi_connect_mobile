@@ -2331,7 +2331,13 @@
       "tithe": "十分の一献金",
       "offering": "献金",
       "separator": "、"
-    }
+    },
+    "options": "{name} のオプション",
+    "remove": "弟子から外す",
+    "removeTitle": "{name} を弟子から外しますか？",
+    "removeText": "この人の報告は見られなくなり、あなたはこの人のリーダーではなくなります。この人は後で再び申請できます。",
+    "removeConfirm": "外す",
+    "removed": "{name} はあなたの弟子ではなくなりました。"
   },
   "weekStory": {
     "title": "神とともに過ごした今週",

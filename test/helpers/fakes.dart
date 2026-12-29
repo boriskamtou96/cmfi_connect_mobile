@@ -2877,6 +2877,22 @@ class FakeDisciplesApi implements DisciplesApi {
     );
   }
 
+  /// The links removed.
+  final removed = <int>[];
+
+  /// The answer to a removal waits for it, when set.
+  Completer<void>? removing;
+
+  @override
+  Future<void> remove(int authorityId) async {
+    removed.add(authorityId);
+    await removing?.future;
+    disciples = [
+      for (final disciple in disciples)
+        if (disciple.authorityId != authorityId) disciple,
+    ];
+  }
+
   /// The pages asked, with their search.
   final pages = <({String search, int page})>[];
 

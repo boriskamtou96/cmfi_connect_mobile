@@ -1411,6 +1411,12 @@ class _Translations$disciples$hu extends Translations$disciples$fr {
 		other: '${n} nap jelentés nélkül',
 	);
 	@override late final _Translations$disciples$finances$hu finances = _Translations$disciples$finances$hu._(_root);
+	@override String options({required Object name}) => '${name} lehetőségei';
+	@override String get remove => 'Eltávolítás a tanítványaim közül';
+	@override String removeTitle({required Object name}) => 'Eltávolítod ${name} nevű tanítványodat?';
+	@override String get removeText => 'Többé nem látod a beszámolóit, és nem leszel többé az egyik lelki vezetője. Később újra kérheti tőled.';
+	@override String get removeConfirm => 'Eltávolítás';
+	@override String removed({required Object name}) => '${name} már nem tartozik a tanítványaid közé.';
 }
 
 // Path: weekStory
@@ -8540,6 +8546,12 @@ extension on TranslationsHu {
 			'disciples.finances.tithe' => 'tized',
 			'disciples.finances.offering' => 'adomány',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => '${name} lehetőségei',
+			'disciples.remove' => 'Eltávolítás a tanítványaim közül',
+			'disciples.removeTitle' => ({required Object name}) => 'Eltávolítod ${name} nevű tanítványodat?',
+			'disciples.removeText' => 'Többé nem látod a beszámolóit, és nem leszel többé az egyik lelki vezetője. Később újra kérheti tőled.',
+			'disciples.removeConfirm' => 'Eltávolítás',
+			'disciples.removed' => ({required Object name}) => '${name} már nem tartozik a tanítványaid közé.',
 			'weekStory.title' => 'A heted Istennel',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} – ${to}',
 			'weekStory.intro' => 'Tekints vissza arra, amit ezen a héten az Úrral éltél át.',
@@ -8682,14 +8694,14 @@ extension on TranslationsHu {
 			'documents.share' => 'Megosztás',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} dokumentum', other: '${n} dokumentum', ), 
 			'documents.more' => 'Több megjelenítése',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Dokumentumok kezelése',
 			'documents.admin.manage' => 'Dokumentumok kezelése',
 			'documents.admin.create' => 'Új dokumentum',
 			'documents.admin.edit' => 'Dokumentum szerkesztése',
 			'documents.admin.empty' => 'Még nincs dokumentum. Koppints az „Új dokumentum” gombra egy közzétételhez.',
 			'documents.admin.file' => 'Fájl',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Válassz egy PDF- vagy Word-fájlt',
 			'documents.admin.fileHint' => 'A Fájlokból vagy a telefonodról · legfeljebb 10 MB',
 			'documents.admin.replace' => 'Csere',
@@ -9196,14 +9208,14 @@ extension on TranslationsHu {
 			'finances.offeringGiven' => 'Adomány',
 			'finances.faithful' => 'Hűséges a tizedben',
 			'finances.left' => ({required Object amount}) => '${amount} maradt',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Túllépés: ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Tervezett: „${name}”',
 			'finances.plannedLabel' => 'E hónapra tervezett összeg',
 			'finances.addEnvelope' => 'Boríték hozzáadása',
 			'finances.envelopeName' => 'Boríték neve',
 			'finances.savingsTitle' => 'Megtakarítás',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => 'A jövedelmed ${percent}-a ebben a hónapban',
 			'finances.savingsGoal' => ({required Object percent}) => 'Cél: ${percent}',
 			'finances.savingsBalance' => 'Összes megtakarítás',
@@ -9710,14 +9722,14 @@ extension on TranslationsHu {
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} lépés', other: 'még ${n} lépés', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} nap', other: 'még ${n} nap', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} teljes nap', other: 'még ${n} teljes nap', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} lelkigyakorlat', other: 'még ${n} lelkigyakorlat', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} fejezet', other: 'még ${n} fejezet', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} lélek', other: 'még ${n} lélek', ), 
 			'gamification.cap.title' => 'A heti célod',
 			'gamification.cap.intro' => 'Válassz egy célt a hétre. A tiéd, és a héttel véget ér, anélkül, hogy bármit elvenne.',
 			'gamification.cap.none' => 'Ezen a héten nincs cél.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.noneText' => 'Ez is rendben van: bármikor választhatsz egyet.',
 			'gamification.cap.choose' => 'Válassz egy célt',
 			'gamification.cap.change' => 'Módosítás',

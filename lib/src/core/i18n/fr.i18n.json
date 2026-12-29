@@ -2399,7 +2399,13 @@
       "tithe": "dîme",
       "offering": "offrande",
       "separator": ", "
-    }
+    },
+    "options": "Options pour {name}",
+    "remove": "Retirer de mes disciples",
+    "removeTitle": "Retirer {name} de tes disciples ?",
+    "removeText": "Tu ne verras plus ses comptes rendus et tu ne feras plus partie de ses autorités. Cette personne pourra te le redemander plus tard.",
+    "removeConfirm": "Retirer",
+    "removed": "{name} ne fait plus partie de tes disciples."
   },
   "weekStory": {
     "title": "Ta semaine avec Dieu",

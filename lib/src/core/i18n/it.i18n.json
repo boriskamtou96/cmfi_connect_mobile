@@ -2400,7 +2400,13 @@
       "tithe": "decima",
       "offering": "offerta",
       "separator": ", "
-    }
+    },
+    "options": "Opzioni per {name}",
+    "remove": "Rimuovi dai miei discepoli",
+    "removeTitle": "Rimuovere {name} dai tuoi discepoli?",
+    "removeText": "Non vedrai più i suoi resoconti e non sarai più una delle sue autorità. Questa persona potrà chiedertelo di nuovo più avanti.",
+    "removeConfirm": "Rimuovi",
+    "removed": "{name} non fa più parte dei tuoi discepoli."
   },
   "weekStory": {
     "title": "La tua settimana con Dio",

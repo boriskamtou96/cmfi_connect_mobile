@@ -1410,6 +1410,12 @@ class _Translations$disciples$es extends Translations$disciples$fr {
 		other: '${n} días sin informe',
 	);
 	@override late final _Translations$disciples$finances$es finances = _Translations$disciples$finances$es._(_root);
+	@override String options({required Object name}) => 'Opciones para ${name}';
+	@override String get remove => 'Quitar de mis discípulos';
+	@override String removeTitle({required Object name}) => '¿Quitar a ${name} de tus discípulos?';
+	@override String get removeText => 'Ya no verás sus informes y dejarás de ser una de sus autoridades. Esta persona podrá volver a pedírtelo más adelante.';
+	@override String get removeConfirm => 'Quitar';
+	@override String removed({required Object name}) => '${name} ya no es uno de tus discípulos.';
 }
 
 // Path: weekStory
@@ -8533,6 +8539,12 @@ extension on TranslationsEs {
 			'disciples.finances.tithe' => 'diezmo',
 			'disciples.finances.offering' => 'ofrenda',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Opciones para ${name}',
+			'disciples.remove' => 'Quitar de mis discípulos',
+			'disciples.removeTitle' => ({required Object name}) => '¿Quitar a ${name} de tus discípulos?',
+			'disciples.removeText' => 'Ya no verás sus informes y dejarás de ser una de sus autoridades. Esta persona podrá volver a pedírtelo más adelante.',
+			'disciples.removeConfirm' => 'Quitar',
+			'disciples.removed' => ({required Object name}) => '${name} ya no es uno de tus discípulos.',
 			'weekStory.title' => 'Tu semana con Dios',
 			'weekStory.range' => ({required Object from, required Object to}) => 'Del ${from} al ${to}',
 			'weekStory.intro' => 'Repasa lo que viviste con el Señor esta semana.',
@@ -8675,14 +8687,14 @@ extension on TranslationsEs {
 			'documents.share' => 'Compartir',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} documento', other: '${n} documentos', ), 
 			'documents.more' => 'Ver más',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Gestionar documentos',
 			'documents.admin.manage' => 'Gestionar documentos',
 			'documents.admin.create' => 'Nuevo documento',
 			'documents.admin.edit' => 'Editar documento',
 			'documents.admin.empty' => 'Aún no hay documentos. Toca « Nuevo documento » para publicar uno.',
 			'documents.admin.file' => 'Archivo',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Elegir un PDF o un Word',
 			'documents.admin.fileHint' => 'Desde Archivos o tu teléfono · 10 MB como máximo',
 			'documents.admin.replace' => 'Reemplazar',
@@ -9189,14 +9201,14 @@ extension on TranslationsEs {
 			'finances.offeringGiven' => 'Ofrenda',
 			'finances.faithful' => 'Fiel en el diezmo',
 			'finances.left' => ({required Object amount}) => 'Quedan ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Excedido en ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Previsto para «${name}»',
 			'finances.plannedLabel' => 'Monto previsto este mes',
 			'finances.addEnvelope' => 'Añadir un sobre',
 			'finances.envelopeName' => 'Nombre del sobre',
 			'finances.savingsTitle' => 'Ahorro',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} de tus ingresos este mes',
 			'finances.savingsGoal' => ({required Object percent}) => 'Meta: ${percent}',
 			'finances.savingsBalance' => 'Total ahorrado',
@@ -9703,14 +9715,14 @@ extension on TranslationsEs {
 			'gamification.cap.title' => 'La meta de la semana',
 			'gamification.cap.intro' => 'Elige una meta para esta semana. Es tuya, y termina con la semana, sin quitarte nada.',
 			'gamification.cap.none' => 'Sin meta esta semana.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.noneText' => 'También está bien: puedes elegir una cuando quieras.',
 			'gamification.cap.choose' => 'Elegir una meta',
 			'gamification.cap.change' => 'Cambiar',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} de ${target}',
 			'gamification.cap.kept' => 'Meta cumplida. ¡Bien hecho!',
 			'gamification.cap.missed' => ({required Object done, required Object target}) => '${done} de ${target}: la meta termina aquí, sin penalización.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.sheetTitle' => 'Tu meta de la semana',
 			'gamification.cap.sheetText' => 'Un solo compromiso, elegido por ti. Puedes cambiarlo o dejarlo pasar: nada se te reprocha.',
 			'gamification.cap.skip' => 'Esta semana no',

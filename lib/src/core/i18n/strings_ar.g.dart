@@ -1558,6 +1558,12 @@ class _Translations$disciples$ar extends Translations$disciples$fr {
 		other: '${n} يوم بلا تقرير',
 	);
 	@override late final _Translations$disciples$finances$ar finances = _Translations$disciples$finances$ar._(_root);
+	@override String options({required Object name}) => 'خيارات ${name}';
+	@override String get remove => 'إزالة من تلاميذي';
+	@override String removeTitle({required Object name}) => 'هل تريد إزالة ${name} من تلاميذك؟';
+	@override String get removeText => 'لن ترى تقاريره بعد الآن، ولن تكون من سلطاته الروحية. يمكنه أن يطلب منك ذلك مجددًا لاحقًا.';
+	@override String get removeConfirm => 'إزالة';
+	@override String removed({required Object name}) => 'لم يعد ${name} من تلاميذك.';
 }
 
 // Path: weekStory
@@ -9112,6 +9118,12 @@ extension on TranslationsAr {
 			'disciples.finances.tithe' => 'العشور',
 			'disciples.finances.offering' => 'التقدمة',
 			'disciples.finances.separator' => '، ',
+			'disciples.options' => ({required Object name}) => 'خيارات ${name}',
+			'disciples.remove' => 'إزالة من تلاميذي',
+			'disciples.removeTitle' => ({required Object name}) => 'هل تريد إزالة ${name} من تلاميذك؟',
+			'disciples.removeText' => 'لن ترى تقاريره بعد الآن، ولن تكون من سلطاته الروحية. يمكنه أن يطلب منك ذلك مجددًا لاحقًا.',
+			'disciples.removeConfirm' => 'إزالة',
+			'disciples.removed' => ({required Object name}) => 'لم يعد ${name} من تلاميذك.',
 			'weekStory.title' => 'أسبوعك مع الله',
 			'weekStory.range' => ({required Object from, required Object to}) => 'من ${from} إلى ${to}',
 			'weekStory.intro' => 'استعد ما عشته مع الرب هذا الأسبوع.',
@@ -9254,14 +9266,14 @@ extension on TranslationsAr {
 			'documents.share' => 'مشاركة',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} مستند', one: 'مستند واحد', two: 'مستندان', few: '${n} مستندات', many: '${n} مستندًا', other: '${n} مستند', ), 
 			'documents.more' => 'عرض المزيد',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'إدارة المستندات',
 			'documents.admin.manage' => 'إدارة المستندات',
 			'documents.admin.create' => 'مستند جديد',
 			'documents.admin.edit' => 'تعديل المستند',
 			'documents.admin.empty' => 'لا توجد مستندات بعد. المس « مستند جديد » لنشر واحد.',
 			'documents.admin.file' => 'الملف',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'اختر ملف PDF أو Word',
 			'documents.admin.fileHint' => 'من الملفات أو من هاتفك · 10 ميغابايت كحد أقصى',
 			'documents.admin.replace' => 'استبدال',
@@ -9768,14 +9780,14 @@ extension on TranslationsAr {
 			'finances.offeringGiven' => 'التقدمة',
 			'finances.faithful' => 'أمين في العشور',
 			'finances.left' => ({required Object amount}) => 'المتبقي ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'تجاوز بـ ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'المخطط لـ «${name}»',
 			'finances.plannedLabel' => 'المبلغ المخطط هذا الشهر',
 			'finances.addEnvelope' => 'إضافة ظرف',
 			'finances.envelopeName' => 'اسم الظرف',
 			'finances.savingsTitle' => 'الادخار',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} من مداخيلك هذا الشهر',
 			'finances.savingsGoal' => ({required Object percent}) => 'الهدف: ${percent}',
 			'finances.savingsBalance' => 'إجمالي المدخرات',
@@ -10282,14 +10294,14 @@ extension on TranslationsAr {
 			'gamification.cap.title' => 'هدف الأسبوع',
 			'gamification.cap.intro' => 'اختر هدفًا لهذا الأسبوع. هو لك، وينتهي مع الأسبوع، دون أن ينتزع منك شيئًا.',
 			'gamification.cap.none' => 'لا هدف هذا الأسبوع.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.noneText' => 'هذا حسن أيضًا: يمكنك اختيار هدف متى شئت.',
 			'gamification.cap.choose' => 'اختر هدفًا',
 			'gamification.cap.change' => 'تغيير',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} من ${target}',
 			'gamification.cap.kept' => 'تحقق الهدف. أحسنت!',
 			'gamification.cap.missed' => ({required Object done, required Object target}) => '${done} من ${target}: ينتهي الهدف هنا، دون عقوبة.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.sheetTitle' => 'هدفك لهذا الأسبوع',
 			'gamification.cap.sheetText' => 'التزام واحد، تختاره أنت. يمكنك تغييره أو تركه: لا لوم عليك.',
 			'gamification.cap.skip' => 'ليس هذا الأسبوع',

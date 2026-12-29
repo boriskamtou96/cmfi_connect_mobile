@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -16,6 +17,7 @@ import 'package:cmfi_connect/src/features/disciples/presentation/disciples_scree
 import 'package:cmfi_connect/src/features/disciples/presentation/received_reports_screen.dart';
 import 'package:cmfi_connect/src/features/members/domain/member.dart';
 import 'package:cmfi_connect/src/features/reports/presentation/widgets/entry_sheet.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -150,6 +152,90 @@ void main() {
       expect(find.text('Marie'), findsOneWidget);
       expect(find.text('Ne partage pas ses comptes rendus'), findsOneWidget);
     });
+
+    Future<(FakeDisciplesApi, TestApp)> openDisciples(
+      WidgetTester tester,
+    ) async {
+      final api = FakeDisciplesApi([paul, marie]);
+      final app = await pumpApp(tester, token: 't', disciplesApi: api);
+      await openMenu(tester);
+      await scrollTo(tester, find.text('Mes disciples'));
+      await tester.tap(find.text('Mes disciples'));
+      await tester.pumpAndSettle();
+      return (api, app);
+    }
+
+    testWidgets('removed from the list, once confirmed', (tester) async {
+      final (api, app) = await openDisciples(tester);
+      expect(find.text('2 DISCIPLES'), findsOneWidget);
+
+      // even one who doesn't share has their « ⋮ »
+      await tester.tap(find.byTooltip('Options pour Marie'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Retirer de mes disciples'));
+      await tester.pumpAndSettle();
+      expect(find.text('Retirer Marie de tes disciples ?'), findsOneWidget);
+
+      // cancelled: nothing goes
+      await tester.tap(find.text('Annuler'));
+      await tester.pumpAndSettle();
+      expect(api.removed, isEmpty);
+      expect(find.text('Marie'), findsOneWidget);
+
+      await tester.tap(find.byTooltip('Options pour Marie'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Retirer de mes disciples'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Retirer'));
+      await tester.pumpAndSettle();
+
+      expect(api.removed, [12]);
+      expect(find.text('Marie'), findsNothing);
+      expect(find.text('Paul Ndi'), findsOneWidget);
+      expect(find.text('1 DISCIPLE'), findsOneWidget);
+      expect(app.toasts.messages, [
+        'Marie ne fait plus partie de tes disciples.',
+      ]);
+    });
+
+    testWidgets('the page left before the answer: no error', (tester) async {
+      final (api, _) = await openDisciples(tester);
+      final answer = api.removing = Completer<void>();
+
+      await tester.tap(find.byTooltip('Options pour Marie'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Retirer de mes disciples'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Retirer'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(AppBackButton).last);
+      await tester.pumpAndSettle();
+      expect(find.byType(DisciplesScreen), findsNothing);
+
+      answer.complete();
+      await tester.pumpAndSettle();
+      expect(api.removed, [12]);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets(
+      'on iPhone: an action sheet, then an alert',
+      (tester) async {
+        final (api, _) = await openDisciples(tester);
+
+        await tester.tap(find.byTooltip('Options pour Paul Ndi'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Retirer de mes disciples'));
+        await tester.pumpAndSettle();
+        expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+        await tester.tap(find.text('Retirer'));
+        await tester.pumpAndSettle();
+
+        expect(api.removed, [11]);
+        expect(find.text('Paul Ndi'), findsNothing);
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.iOS),
+    );
   });
 
   testWidgets('the disciple turns off what their disciple maker sees', (

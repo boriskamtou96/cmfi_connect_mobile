@@ -2400,7 +2400,13 @@
       "tithe": "dízimo",
       "offering": "oferta",
       "separator": ", "
-    }
+    },
+    "options": "Opções para {name}",
+    "remove": "Remover dos meus discípulos",
+    "removeTitle": "Remover {name} dos teus discípulos?",
+    "removeText": "Deixarás de ver os seus relatórios e deixarás de ser uma das suas autoridades. Esta pessoa poderá voltar a pedir-te mais tarde.",
+    "removeConfirm": "Remover",
+    "removed": "{name} já não faz parte dos teus discípulos."
   },
   "weekStory": {
     "title": "A tua semana com Deus",

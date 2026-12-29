@@ -1411,6 +1411,12 @@ class _Translations$disciples$tr extends Translations$disciples$fr {
 		other: 'Raporsuz ${n} gün',
 	);
 	@override late final _Translations$disciples$finances$tr finances = _Translations$disciples$finances$tr._(_root);
+	@override String options({required Object name}) => '${name} için seçenekler';
+	@override String get remove => 'Öğrencilerimden çıkar';
+	@override String removeTitle({required Object name}) => '${name} öğrencilerinden çıkarılsın mı?';
+	@override String get removeText => 'Artık bu kişinin raporlarını görmeyeceksin ve onun ruhsal önderlerinden biri olmayacaksın. Daha sonra sana yeniden istek gönderebilir.';
+	@override String get removeConfirm => 'Çıkar';
+	@override String removed({required Object name}) => '${name} artık öğrencilerin arasında değil.';
 }
 
 // Path: weekStory
@@ -8539,6 +8545,12 @@ extension on TranslationsTr {
 			'disciples.finances.tithe' => 'ondalık',
 			'disciples.finances.offering' => 'bağış',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => '${name} için seçenekler',
+			'disciples.remove' => 'Öğrencilerimden çıkar',
+			'disciples.removeTitle' => ({required Object name}) => '${name} öğrencilerinden çıkarılsın mı?',
+			'disciples.removeText' => 'Artık bu kişinin raporlarını görmeyeceksin ve onun ruhsal önderlerinden biri olmayacaksın. Daha sonra sana yeniden istek gönderebilir.',
+			'disciples.removeConfirm' => 'Çıkar',
+			'disciples.removed' => ({required Object name}) => '${name} artık öğrencilerin arasında değil.',
 			'weekStory.title' => 'Tanrı ile haftan',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} – ${to}',
 			'weekStory.intro' => 'Bu hafta Rab ile yaşadıklarına bir bak.',
@@ -8681,14 +8693,14 @@ extension on TranslationsTr {
 			'documents.share' => 'Paylaş',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} belge', other: '${n} belge', ), 
 			'documents.more' => 'Daha fazla göster',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Belgeleri yönet',
 			'documents.admin.manage' => 'Belgeleri yönet',
 			'documents.admin.create' => 'Yeni belge',
 			'documents.admin.edit' => 'Belgeyi düzenle',
 			'documents.admin.empty' => 'Henüz belge yok. Bir tane yayımlamak için « Yeni belge »ye dokun.',
 			'documents.admin.file' => 'Dosya',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Bir PDF ya da Word dosyası seç',
 			'documents.admin.fileHint' => 'Dosyalar\'dan ya da telefonundan · en fazla 10 MB',
 			'documents.admin.replace' => 'Değiştir',
@@ -9195,14 +9207,14 @@ extension on TranslationsTr {
 			'finances.offeringGiven' => 'Bağış',
 			'finances.faithful' => 'Ondalıkta sadık',
 			'finances.left' => ({required Object amount}) => '${amount} kaldı',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} aşıldı',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” için planlanan',
 			'finances.plannedLabel' => 'Bu ay planlanan tutar',
 			'finances.addEnvelope' => 'Zarf ekle',
 			'finances.envelopeName' => 'Zarfın adı',
 			'finances.savingsTitle' => 'Birikim',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => 'Bu ay gelirinin ${percent} kadarı',
 			'finances.savingsGoal' => ({required Object percent}) => 'Hedef: ${percent}',
 			'finances.savingsBalance' => 'Toplam birikim',
@@ -9709,14 +9721,14 @@ extension on TranslationsTr {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} gün kaldı', other: '${n} gün kaldı', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} tam gün kaldı', other: '${n} tam gün kaldı', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} inziva kaldı', other: '${n} inziva kaldı', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm kaldı', other: '${n} bölüm kaldı', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} can kaldı', other: '${n} can kaldı', ), 
 			'gamification.cap.title' => 'Bu haftanın hedefi',
 			'gamification.cap.intro' => 'Hafta için bir hedef seç. Hedef senin; hafta bitince biter, hiçbir şey elinden alınmaz.',
 			'gamification.cap.none' => 'Bu hafta hedef yok.',
 			'gamification.cap.noneText' => 'Bu da olur: istediğin zaman bir tane seçebilirsin.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.choose' => 'Hedef seç',
 			'gamification.cap.change' => 'Değiştir',
 			'gamification.cap.progress' => ({required Object target, required Object done}) => '${target} içinden ${done}',

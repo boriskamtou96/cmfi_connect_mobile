@@ -1411,6 +1411,12 @@ class _Translations$disciples$nb extends Translations$disciples$fr {
 		other: '${n} dager uten rapport',
 	);
 	@override late final _Translations$disciples$finances$nb finances = _Translations$disciples$finances$nb._(_root);
+	@override String options({required Object name}) => 'Valg for ${name}';
+	@override String get remove => 'Fjern fra mine disipler';
+	@override String removeTitle({required Object name}) => 'Vil du fjerne ${name} fra disiplene dine?';
+	@override String get removeText => 'Du vil ikke lenger se rapportene til denne personen, og du er ikke lenger en av personens åndelige ledere. Personen kan spørre deg igjen senere.';
+	@override String get removeConfirm => 'Fjern';
+	@override String removed({required Object name}) => '${name} er ikke lenger en av disiplene dine.';
 }
 
 // Path: weekStory
@@ -8535,6 +8541,12 @@ extension on TranslationsNb {
 			'disciples.finances.tithe' => 'tiende',
 			'disciples.finances.offering' => 'offergave',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Valg for ${name}',
+			'disciples.remove' => 'Fjern fra mine disipler',
+			'disciples.removeTitle' => ({required Object name}) => 'Vil du fjerne ${name} fra disiplene dine?',
+			'disciples.removeText' => 'Du vil ikke lenger se rapportene til denne personen, og du er ikke lenger en av personens åndelige ledere. Personen kan spørre deg igjen senere.',
+			'disciples.removeConfirm' => 'Fjern',
+			'disciples.removed' => ({required Object name}) => '${name} er ikke lenger en av disiplene dine.',
 			'weekStory.title' => 'Uken din med Gud',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} til ${to}',
 			'weekStory.intro' => 'Se tilbake på det du opplevde med Herren denne uken.',
@@ -8677,14 +8689,14 @@ extension on TranslationsNb {
 			'documents.share' => 'Del',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} dokument', other: '${n} dokumenter', ), 
 			'documents.more' => 'Vis flere',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Administrer dokumenter',
 			'documents.admin.manage' => 'Administrer dokumenter',
 			'documents.admin.create' => 'Nytt dokument',
 			'documents.admin.edit' => 'Rediger dokument',
 			'documents.admin.empty' => 'Ingen dokumenter ennå. Trykk på «Nytt dokument» for å publisere ett.',
 			'documents.admin.file' => 'Fil',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Velg en PDF- eller Word-fil',
 			'documents.admin.fileHint' => 'Fra Filer eller telefonen din · maks. 10 MB',
 			'documents.admin.replace' => 'Erstatt',
@@ -9191,14 +9203,14 @@ extension on TranslationsNb {
 			'finances.offeringGiven' => 'Offergave',
 			'finances.faithful' => 'Trofast i tienden',
 			'finances.left' => ({required Object amount}) => '${amount} igjen',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} over',
 			'finances.plannedTitle' => ({required Object name}) => 'Planlagt for «${name}»',
 			'finances.plannedLabel' => 'Planlagt beløp denne måneden',
 			'finances.addEnvelope' => 'Legg til en konvolutt',
 			'finances.envelopeName' => 'Navn på konvolutten',
 			'finances.savingsTitle' => 'Sparing',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} av inntekten din denne måneden',
 			'finances.savingsGoal' => ({required Object percent}) => 'Mål: ${percent}',
 			'finances.savingsBalance' => 'Totalt spart',
@@ -9705,14 +9717,14 @@ extension on TranslationsNb {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} sjel igjen', other: '${n} sjeler igjen', ), 
 			'gamification.cap.title' => 'Ukens mål',
 			'gamification.cap.intro' => 'Velg et mål for uken. Det er ditt, og det tar slutt med uken, uten å ta noe fra deg.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.none' => 'Ikke noe mål denne uken.',
 			'gamification.cap.noneText' => 'Det er også greit: du kan velge ett når du vil.',
 			'gamification.cap.choose' => 'Velg et mål',
 			'gamification.cap.change' => 'Endre',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} av ${target}',
 			'gamification.cap.kept' => 'Målet er holdt. Bra jobbet!',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.missed' => ({required Object done, required Object target}) => '${done} av ${target}: målet slutter her, uten straff.',
 			'gamification.cap.sheetTitle' => 'Ditt mål for uken',
 			'gamification.cap.sheetText' => 'Bare én forpliktelse, valgt av deg. Du kan endre den eller slippe den: ingenting holdes mot deg.',

@@ -2400,7 +2400,13 @@
       "tithe": "tionde",
       "offering": "offergåva",
       "separator": ", "
-    }
+    },
+    "options": "Alternativ för {name}",
+    "remove": "Ta bort från mina lärjungar",
+    "removeTitle": "Ta bort {name} från dina lärjungar?",
+    "removeText": "Du ser inte längre personens rapporter och är inte längre en av personens andliga ledare. Personen kan fråga dig igen senare.",
+    "removeConfirm": "Ta bort",
+    "removed": "{name} är inte längre en av dina lärjungar."
   },
   "weekStory": {
     "title": "Din vecka med Gud",

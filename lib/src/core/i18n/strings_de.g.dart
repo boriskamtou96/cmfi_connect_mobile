@@ -1410,6 +1410,12 @@ class _Translations$disciples$de extends Translations$disciples$fr {
 		other: '${n} Tage ohne Bericht',
 	);
 	@override late final _Translations$disciples$finances$de finances = _Translations$disciples$finances$de._(_root);
+	@override String options({required Object name}) => 'Optionen für ${name}';
+	@override String get remove => 'Aus meinen Jüngern entfernen';
+	@override String removeTitle({required Object name}) => '${name} aus deinen Jüngern entfernen?';
+	@override String get removeText => 'Du siehst die Berichte dieser Person nicht mehr und gehörst nicht mehr zu ihren geistlichen Leitern. Sie kann dich später erneut fragen.';
+	@override String get removeConfirm => 'Entfernen';
+	@override String removed({required Object name}) => '${name} gehört nicht mehr zu deinen Jüngern.';
 }
 
 // Path: weekStory
@@ -8529,6 +8535,12 @@ extension on TranslationsDe {
 			'disciples.finances.tithe' => 'Zehnter',
 			'disciples.finances.offering' => 'Opfergabe',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Optionen für ${name}',
+			'disciples.remove' => 'Aus meinen Jüngern entfernen',
+			'disciples.removeTitle' => ({required Object name}) => '${name} aus deinen Jüngern entfernen?',
+			'disciples.removeText' => 'Du siehst die Berichte dieser Person nicht mehr und gehörst nicht mehr zu ihren geistlichen Leitern. Sie kann dich später erneut fragen.',
+			'disciples.removeConfirm' => 'Entfernen',
+			'disciples.removed' => ({required Object name}) => '${name} gehört nicht mehr zu deinen Jüngern.',
 			'weekStory.title' => 'Deine Woche mit Gott',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} bis ${to}',
 			'weekStory.intro' => 'Schau zurück auf das, was du diese Woche mit dem Herrn erlebt hast.',
@@ -8671,14 +8683,14 @@ extension on TranslationsDe {
 			'documents.share' => 'Teilen',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Dokument', other: '${n} Dokumente', ), 
 			'documents.more' => 'Mehr anzeigen',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Dokumente verwalten',
 			'documents.admin.manage' => 'Dokumente verwalten',
 			'documents.admin.create' => 'Neues Dokument',
 			'documents.admin.edit' => 'Dokument bearbeiten',
 			'documents.admin.empty' => 'Noch kein Dokument. Tippe auf « Neues Dokument », um eines zu veröffentlichen.',
 			'documents.admin.file' => 'Datei',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'PDF- oder Word-Datei wählen',
 			'documents.admin.fileHint' => 'Aus Dateien oder deinem Telefon · höchstens 10 MB',
 			'documents.admin.replace' => 'Ersetzen',
@@ -9185,14 +9197,14 @@ extension on TranslationsDe {
 			'finances.offeringGiven' => 'Opfer',
 			'finances.faithful' => 'Treu im Zehnten',
 			'finances.left' => ({required Object amount}) => 'Noch ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Überschritten um ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Geplant für „${name}“',
 			'finances.plannedLabel' => 'Geplanter Betrag diesen Monat',
 			'finances.addEnvelope' => 'Umschlag hinzufügen',
 			'finances.envelopeName' => 'Name des Umschlags',
 			'finances.savingsTitle' => 'Ersparnisse',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} deiner Einnahmen diesen Monat',
 			'finances.savingsGoal' => ({required Object percent}) => 'Ziel: ${percent}',
 			'finances.savingsBalance' => 'Insgesamt gespart',
@@ -9699,14 +9711,14 @@ extension on TranslationsDe {
 			'gamification.cap.choose' => 'Ziel wählen',
 			'gamification.cap.change' => 'Ändern',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} von ${target}',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.kept' => 'Ziel erreicht. Gut gemacht!',
 			'gamification.cap.missed' => ({required Object done, required Object target}) => '${done} von ${target}: Das Ziel endet hier, ohne Strafe.',
 			'gamification.cap.sheetTitle' => 'Dein Ziel für die Woche',
 			'gamification.cap.sheetText' => 'Eine einzige Verpflichtung, von dir gewählt. Du kannst sie ändern oder sein lassen: Niemand macht dir Vorwürfe.',
 			'gamification.cap.skip' => 'Diese Woche nicht',
 			'gamification.cap.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Noch ${n} Tag mit Bericht', other: 'Noch ${n} Tage mit Bericht', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Noch ${n} Gebetszeit', other: 'Noch ${n} Gebetszeiten', ), 
 			'gamification.cap.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Noch ${n} Kapitel', other: 'Noch ${n} Kapitel', ), 
 			'gamification.cap.suggestReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Tag mit Bericht', other: '${n} Tage mit Bericht', ), 

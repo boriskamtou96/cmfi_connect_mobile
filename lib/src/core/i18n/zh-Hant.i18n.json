@@ -2331,7 +2331,13 @@
       "tithe": "十一奉獻",
       "offering": "奉獻",
       "separator": "、"
-    }
+    },
+    "options": "{name} 的選項",
+    "remove": "從我的門徒中移除",
+    "removeTitle": "要將 {name} 從你的門徒中移除嗎？",
+    "removeText": "你將不再看到此人的報告，也不再是其屬靈帶領者之一。此人以後可以再次向你提出請求。",
+    "removeConfirm": "移除",
+    "removed": "{name} 已不再是你的門徒。"
   },
   "weekStory": {
     "title": "你與神同在的一週",

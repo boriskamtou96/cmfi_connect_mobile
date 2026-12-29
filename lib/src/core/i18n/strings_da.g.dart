@@ -1411,6 +1411,12 @@ class _Translations$disciples$da extends Translations$disciples$fr {
 		other: '${n} dage uden rapport',
 	);
 	@override late final _Translations$disciples$finances$da finances = _Translations$disciples$finances$da._(_root);
+	@override String options({required Object name}) => 'Muligheder for ${name}';
+	@override String get remove => 'Fjern fra mine disciple';
+	@override String removeTitle({required Object name}) => 'Vil du fjerne ${name} fra dine disciple?';
+	@override String get removeText => 'Du vil ikke længere se personens rapporter, og du er ikke længere en af personens åndelige ledere. Personen kan spørge dig igen senere.';
+	@override String get removeConfirm => 'Fjern';
+	@override String removed({required Object name}) => '${name} er ikke længere en af dine disciple.';
 }
 
 // Path: weekStory
@@ -8538,6 +8544,12 @@ extension on TranslationsDa {
 			'disciples.finances.tithe' => 'tiende',
 			'disciples.finances.offering' => 'gave',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Muligheder for ${name}',
+			'disciples.remove' => 'Fjern fra mine disciple',
+			'disciples.removeTitle' => ({required Object name}) => 'Vil du fjerne ${name} fra dine disciple?',
+			'disciples.removeText' => 'Du vil ikke længere se personens rapporter, og du er ikke længere en af personens åndelige ledere. Personen kan spørge dig igen senere.',
+			'disciples.removeConfirm' => 'Fjern',
+			'disciples.removed' => ({required Object name}) => '${name} er ikke længere en af dine disciple.',
 			'weekStory.title' => 'Din uge med Gud',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} til ${to}',
 			'weekStory.intro' => 'Se tilbage på det, du oplevede med Herren i denne uge.',
@@ -8680,14 +8692,14 @@ extension on TranslationsDa {
 			'documents.share' => 'Del',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} dokument', other: '${n} dokumenter', ), 
 			'documents.more' => 'Vis mere',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Administrér dokumenter',
 			'documents.admin.manage' => 'Administrér dokumenter',
 			'documents.admin.create' => 'Nyt dokument',
 			'documents.admin.edit' => 'Redigér dokument',
 			'documents.admin.empty' => 'Intet dokument endnu. Tryk på « Nyt dokument » for at udgive et.',
 			'documents.admin.file' => 'Fil',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Vælg en PDF- eller Word-fil',
 			'documents.admin.fileHint' => 'Fra Filer eller din telefon · højst 10 MB',
 			'documents.admin.replace' => 'Erstat',
@@ -9194,14 +9206,14 @@ extension on TranslationsDa {
 			'finances.offeringGiven' => 'Gave',
 			'finances.faithful' => 'Trofast i tienden',
 			'finances.left' => ({required Object amount}) => '${amount} tilbage',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Overskredet med ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Planlagt til »${name}«',
 			'finances.plannedLabel' => 'Planlagt beløb denne måned',
 			'finances.addEnvelope' => 'Tilføj en kuvert',
 			'finances.envelopeName' => 'Kuvertens navn',
 			'finances.savingsTitle' => 'Opsparing',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} af din indkomst denne måned',
 			'finances.savingsGoal' => ({required Object percent}) => 'Mål: ${percent}',
 			'finances.savingsBalance' => 'Sparet op i alt',
@@ -9708,14 +9720,14 @@ extension on TranslationsDa {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} hel dag tilbage', other: '${n} hele dage tilbage', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} retræte tilbage', other: '${n} retræter tilbage', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} kapitel tilbage', other: '${n} kapitler tilbage', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} sjæl tilbage', other: '${n} sjæle tilbage', ), 
 			'gamification.cap.title' => 'Ugens mål',
 			'gamification.cap.intro' => 'Vælg et mål for ugen. Det er dit, og det slutter med ugen, uden at tage noget fra dig.',
 			'gamification.cap.none' => 'Intet mål denne uge.',
 			'gamification.cap.noneText' => 'Det er også fint: du kan vælge et, når du vil.',
 			'gamification.cap.choose' => 'Vælg et mål',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.change' => 'Ændr',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} af ${target}',
 			'gamification.cap.kept' => 'Målet er holdt. Godt gået!',

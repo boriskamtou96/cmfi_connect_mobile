@@ -1449,6 +1449,12 @@ class _Translations$disciples$ro extends Translations$disciples$fr {
 		other: '${n} de zile fără raport',
 	);
 	@override late final _Translations$disciples$finances$ro finances = _Translations$disciples$finances$ro._(_root);
+	@override String options({required Object name}) => 'Opțiuni pentru ${name}';
+	@override String get remove => 'Elimină din ucenicii mei';
+	@override String removeTitle({required Object name}) => 'Elimini pe ${name} din ucenicii tăi?';
+	@override String get removeText => 'Nu vei mai vedea rapoartele acestei persoane și nu vei mai fi una dintre autoritățile ei. Te poate ruga din nou mai târziu.';
+	@override String get removeConfirm => 'Elimină';
+	@override String removed({required Object name}) => '${name} nu mai face parte din ucenicii tăi.';
 }
 
 // Path: weekStory
@@ -8711,6 +8717,12 @@ extension on TranslationsRo {
 			'disciples.finances.tithe' => 'zeciuială',
 			'disciples.finances.offering' => 'dar',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Opțiuni pentru ${name}',
+			'disciples.remove' => 'Elimină din ucenicii mei',
+			'disciples.removeTitle' => ({required Object name}) => 'Elimini pe ${name} din ucenicii tăi?',
+			'disciples.removeText' => 'Nu vei mai vedea rapoartele acestei persoane și nu vei mai fi una dintre autoritățile ei. Te poate ruga din nou mai târziu.',
+			'disciples.removeConfirm' => 'Elimină',
+			'disciples.removed' => ({required Object name}) => '${name} nu mai face parte din ucenicii tăi.',
 			'weekStory.title' => 'Săptămâna ta cu Dumnezeu',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} – ${to}',
 			'weekStory.intro' => 'Privește înapoi la ce ai trăit cu Domnul săptămâna aceasta.',
@@ -8853,14 +8865,14 @@ extension on TranslationsRo {
 			'documents.share' => 'Distribuie',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} document', few: '${n} documente', other: '${n} de documente', ), 
 			'documents.more' => 'Arată mai multe',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Gestionează documentele',
 			'documents.admin.manage' => 'Gestionează documentele',
 			'documents.admin.create' => 'Document nou',
 			'documents.admin.edit' => 'Modifică documentul',
 			'documents.admin.empty' => 'Încă niciun document. Atinge « Document nou » ca să publici unul.',
 			'documents.admin.file' => 'Fișier',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Alege un PDF sau un fișier Word',
 			'documents.admin.fileHint' => 'Din Fișiere sau de pe telefon · cel mult 10 MB',
 			'documents.admin.replace' => 'Înlocuiește',
@@ -9367,14 +9379,14 @@ extension on TranslationsRo {
 			'finances.offeringGiven' => 'Dar',
 			'finances.faithful' => 'Credincios în zeciuială',
 			'finances.left' => ({required Object amount}) => 'Mai rămân ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Depășit cu ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Planificat pentru „${name}”',
 			'finances.plannedLabel' => 'Suma planificată luna aceasta',
 			'finances.addEnvelope' => 'Adaugă un plic',
 			'finances.envelopeName' => 'Numele plicului',
 			'finances.savingsTitle' => 'Economii',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} din veniturile tale luna aceasta',
 			'finances.savingsGoal' => ({required Object percent}) => 'Obiectiv: ${percent}',
 			'finances.savingsBalance' => 'Total economisit',
@@ -9881,14 +9893,14 @@ extension on TranslationsRo {
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} pas', few: 'Mai au ${n} pași', other: 'Mai au ${n} de pași', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} zi', few: 'Mai au ${n} zile', other: 'Mai au ${n} de zile', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} zi plină', few: 'Mai au ${n} zile pline', other: 'Mai au ${n} de zile pline', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} retragere', few: 'Mai au ${n} retrageri', other: 'Mai au ${n} de retrageri', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} capitol', few: 'Mai au ${n} capitole', other: 'Mai au ${n} de capitole', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} suflet', few: 'Mai au ${n} suflete', other: 'Mai au ${n} de suflete', ), 
 			'gamification.cap.title' => 'Obiectivul săptămânii',
 			'gamification.cap.intro' => 'Alege un obiectiv pentru săptămână. Este al tău și se încheie odată cu săptămâna, fără să-ți ia nimic.',
 			'gamification.cap.none' => 'Niciun obiectiv săptămâna aceasta.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.noneText' => 'Și asta e în regulă: poți alege unul oricând vrei.',
 			'gamification.cap.choose' => 'Alege un obiectiv',
 			'gamification.cap.change' => 'Schimbă',

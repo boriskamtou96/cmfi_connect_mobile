@@ -2331,7 +2331,13 @@
       "tithe": "phần mười",
       "offering": "dâng hiến",
       "separator": ", "
-    }
+    },
+    "options": "Tùy chọn cho {name}",
+    "remove": "Xóa khỏi môn đồ của tôi",
+    "removeTitle": "Xóa {name} khỏi môn đồ của bạn?",
+    "removeText": "Bạn sẽ không còn thấy báo cáo của người này và không còn là một trong những người lãnh đạo thuộc linh của họ. Họ có thể gửi lại yêu cầu cho bạn sau.",
+    "removeConfirm": "Xóa",
+    "removed": "{name} không còn là môn đồ của bạn."
   },
   "weekStory": {
     "title": "Tuần của bạn với Đức Chúa Trời",

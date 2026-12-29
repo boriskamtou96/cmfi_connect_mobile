@@ -2400,7 +2400,13 @@
       "tithe": "tiende",
       "offering": "gave",
       "separator": ", "
-    }
+    },
+    "options": "Muligheder for {name}",
+    "remove": "Fjern fra mine disciple",
+    "removeTitle": "Vil du fjerne {name} fra dine disciple?",
+    "removeText": "Du vil ikke længere se personens rapporter, og du er ikke længere en af personens åndelige ledere. Personen kan spørge dig igen senere.",
+    "removeConfirm": "Fjern",
+    "removed": "{name} er ikke længere en af dine disciple."
   },
   "weekStory": {
     "title": "Din uge med Gud",

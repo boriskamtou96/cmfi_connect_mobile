@@ -1411,6 +1411,12 @@ class _Translations$disciples$ca extends Translations$disciples$fr {
 		other: '${n} dies sense informe',
 	);
 	@override late final _Translations$disciples$finances$ca finances = _Translations$disciples$finances$ca._(_root);
+	@override String options({required Object name}) => 'Opcions per a ${name}';
+	@override String get remove => 'Treure dels meus deixebles';
+	@override String removeTitle({required Object name}) => 'Vols treure ${name} dels teus deixebles?';
+	@override String get removeText => 'Ja no veuràs els seus informes i deixaràs de ser una de les seves autoritats. Aquesta persona t\'ho podrà tornar a demanar més endavant.';
+	@override String get removeConfirm => 'Treure';
+	@override String removed({required Object name}) => '${name} ja no forma part dels teus deixebles.';
 }
 
 // Path: weekStory
@@ -8538,6 +8544,12 @@ extension on TranslationsCa {
 			'disciples.finances.tithe' => 'delme',
 			'disciples.finances.offering' => 'ofrena',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Opcions per a ${name}',
+			'disciples.remove' => 'Treure dels meus deixebles',
+			'disciples.removeTitle' => ({required Object name}) => 'Vols treure ${name} dels teus deixebles?',
+			'disciples.removeText' => 'Ja no veuràs els seus informes i deixaràs de ser una de les seves autoritats. Aquesta persona t\'ho podrà tornar a demanar més endavant.',
+			'disciples.removeConfirm' => 'Treure',
+			'disciples.removed' => ({required Object name}) => '${name} ja no forma part dels teus deixebles.',
 			'weekStory.title' => 'La teva setmana amb Déu',
 			'weekStory.range' => ({required Object from, required Object to}) => 'Del ${from} al ${to}',
 			'weekStory.intro' => 'Repassa el que has viscut amb el Senyor aquesta setmana.',
@@ -8680,14 +8692,14 @@ extension on TranslationsCa {
 			'documents.share' => 'Comparteix',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} document', other: '${n} documents', ), 
 			'documents.more' => 'Mostra\'n més',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Gestiona els documents',
 			'documents.admin.manage' => 'Gestiona els documents',
 			'documents.admin.create' => 'Document nou',
 			'documents.admin.edit' => 'Edita el document',
 			'documents.admin.empty' => 'Encara no hi ha cap document. Toca «Document nou» per publicar-ne un.',
 			'documents.admin.file' => 'Fitxer',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Tria un fitxer PDF o Word',
 			'documents.admin.fileHint' => 'Des de Fitxers o el telèfon · 10 MB com a màxim',
 			'documents.admin.replace' => 'Substitueix',
@@ -9194,14 +9206,14 @@ extension on TranslationsCa {
 			'finances.offeringGiven' => 'Ofrena',
 			'finances.faithful' => 'Fidel en el delme',
 			'finances.left' => ({required Object amount}) => 'Queden ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Superat en ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Previst per a «${name}»',
 			'finances.plannedLabel' => 'Import previst aquest mes',
 			'finances.addEnvelope' => 'Afegeix un sobre',
 			'finances.envelopeName' => 'Nom del sobre',
 			'finances.savingsTitle' => 'Estalvi',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} dels teus ingressos aquest mes',
 			'finances.savingsGoal' => ({required Object percent}) => 'Objectiu: ${percent}',
 			'finances.savingsBalance' => 'Total estalviat',
@@ -9708,14 +9720,14 @@ extension on TranslationsCa {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} dia complet', other: 'Falten ${n} dies complets', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} retir', other: 'Falten ${n} retirs', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} capítol', other: 'Falten ${n} capítols', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} ànima', other: 'Falten ${n} ànimes', ), 
 			'gamification.cap.title' => 'L\'objectiu d\'aquesta setmana',
 			'gamification.cap.intro' => 'Tria un objectiu per a la setmana. És teu, i s\'acaba amb la setmana, sense treure\'t res.',
 			'gamification.cap.none' => 'Cap objectiu aquesta setmana.',
 			'gamification.cap.noneText' => 'També està bé: en pots triar un quan vulguis.',
 			'gamification.cap.choose' => 'Tria un objectiu',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.change' => 'Canvia',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} de ${target}',
 			'gamification.cap.kept' => 'Objectiu complert. Molt bé!',

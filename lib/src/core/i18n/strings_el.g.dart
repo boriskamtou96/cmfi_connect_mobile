@@ -1411,6 +1411,12 @@ class _Translations$disciples$el extends Translations$disciples$fr {
 		other: '${n} ημέρες χωρίς αναφορά',
 	);
 	@override late final _Translations$disciples$finances$el finances = _Translations$disciples$finances$el._(_root);
+	@override String options({required Object name}) => 'Επιλογές για ${name}';
+	@override String get remove => 'Αφαίρεση από τους μαθητές μου';
+	@override String removeTitle({required Object name}) => 'Να αφαιρεθεί ο/η ${name} από τους μαθητές σου;';
+	@override String get removeText => 'Δεν θα βλέπεις πλέον τις αναφορές του/της και δεν θα είσαι πια μία από τις πνευματικές του/της αρχές. Μπορεί να σου το ζητήσει ξανά αργότερα.';
+	@override String get removeConfirm => 'Αφαίρεση';
+	@override String removed({required Object name}) => 'Ο/Η ${name} δεν είναι πλέον μαθητής σου.';
 }
 
 // Path: weekStory
@@ -8538,6 +8544,12 @@ extension on TranslationsEl {
 			'disciples.finances.tithe' => 'δέκατο',
 			'disciples.finances.offering' => 'προσφορά',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Επιλογές για ${name}',
+			'disciples.remove' => 'Αφαίρεση από τους μαθητές μου',
+			'disciples.removeTitle' => ({required Object name}) => 'Να αφαιρεθεί ο/η ${name} από τους μαθητές σου;',
+			'disciples.removeText' => 'Δεν θα βλέπεις πλέον τις αναφορές του/της και δεν θα είσαι πια μία από τις πνευματικές του/της αρχές. Μπορεί να σου το ζητήσει ξανά αργότερα.',
+			'disciples.removeConfirm' => 'Αφαίρεση',
+			'disciples.removed' => ({required Object name}) => 'Ο/Η ${name} δεν είναι πλέον μαθητής σου.',
 			'weekStory.title' => 'Η εβδομάδα σου με τον Θεό',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} έως ${to}',
 			'weekStory.intro' => 'Κοίταξε πίσω σε όσα έζησες με τον Κύριο αυτή την εβδομάδα.',
@@ -8680,14 +8692,14 @@ extension on TranslationsEl {
 			'documents.share' => 'Κοινοποίηση',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} έγγραφο', other: '${n} έγγραφα', ), 
 			'documents.more' => 'Δες περισσότερα',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Διαχείριση εγγράφων',
 			'documents.admin.manage' => 'Διαχείριση εγγράφων',
 			'documents.admin.create' => 'Νέο έγγραφο',
 			'documents.admin.edit' => 'Επεξεργασία εγγράφου',
 			'documents.admin.empty' => 'Δεν υπάρχει ακόμη έγγραφο. Πάτησε «Νέο έγγραφο» για να δημοσιεύσεις ένα.',
 			'documents.admin.file' => 'Αρχείο',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Διάλεξε ένα αρχείο PDF ή Word',
 			'documents.admin.fileHint' => 'Από τα Αρχεία ή το τηλέφωνό σου · έως 10 MB',
 			'documents.admin.replace' => 'Αντικατάσταση',
@@ -9194,14 +9206,14 @@ extension on TranslationsEl {
 			'finances.offeringGiven' => 'Προσφορά',
 			'finances.faithful' => 'Πιστός στο δέκατο',
 			'finances.left' => ({required Object amount}) => 'Απομένουν ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Υπέρβαση κατά ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Προγραμματισμένο για «${name}»',
 			'finances.plannedLabel' => 'Προγραμματισμένο ποσό αυτόν τον μήνα',
 			'finances.addEnvelope' => 'Προσθήκη φακέλου',
 			'finances.envelopeName' => 'Όνομα φακέλου',
 			'finances.savingsTitle' => 'Αποταμίευση',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} του εισοδήματός σου αυτόν τον μήνα',
 			'finances.savingsGoal' => ({required Object percent}) => 'Στόχος: ${percent}',
 			'finances.savingsBalance' => 'Σύνολο αποταμίευσης',
@@ -9708,14 +9720,14 @@ extension on TranslationsEl {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} πλήρης ημέρα', other: 'Μένουν ${n} πλήρεις ημέρες', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} αναχώρηση', other: 'Μένουν ${n} αναχωρήσεις', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} κεφάλαιο', other: 'Μένουν ${n} κεφάλαια', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} ψυχή', other: 'Μένουν ${n} ψυχές', ), 
 			'gamification.cap.title' => 'Ο στόχος της εβδομάδας',
 			'gamification.cap.intro' => 'Διάλεξε έναν στόχο για την εβδομάδα. Είναι δικός σου και τελειώνει με την εβδομάδα, χωρίς να σου αφαιρεί τίποτα.',
 			'gamification.cap.none' => 'Κανένας στόχος αυτή την εβδομάδα.',
 			'gamification.cap.noneText' => 'Κι αυτό είναι εντάξει: μπορείς να διαλέξεις έναν όποτε θέλεις.',
 			'gamification.cap.choose' => 'Διάλεξε έναν στόχο',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.change' => 'Αλλαγή',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} από ${target}',
 			'gamification.cap.kept' => 'Ο στόχος τηρήθηκε. Μπράβο!',

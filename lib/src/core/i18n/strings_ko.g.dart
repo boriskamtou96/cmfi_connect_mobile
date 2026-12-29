@@ -1373,6 +1373,12 @@ class _Translations$disciples$ko extends Translations$disciples$fr {
 		other: '보고서 없는 날 ${n}일',
 	);
 	@override late final _Translations$disciples$finances$ko finances = _Translations$disciples$finances$ko._(_root);
+	@override String options({required Object name}) => '${name} 옵션';
+	@override String get remove => '내 제자에서 제외';
+	@override String removeTitle({required Object name}) => '${name} 님을 제자에서 제외할까요?';
+	@override String get removeText => '이 사람의 보고서를 더 이상 볼 수 없고, 이 사람의 영적 리더에서도 빠지게 됩니다. 나중에 다시 요청할 수 있어요.';
+	@override String get removeConfirm => '제외';
+	@override String removed({required Object name}) => '${name} 님은 이제 내 제자가 아니에요.';
 }
 
 // Path: weekStory
@@ -8371,6 +8377,12 @@ extension on TranslationsKo {
 			'disciples.finances.tithe' => '십일조',
 			'disciples.finances.offering' => '헌금',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => '${name} 옵션',
+			'disciples.remove' => '내 제자에서 제외',
+			'disciples.removeTitle' => ({required Object name}) => '${name} 님을 제자에서 제외할까요?',
+			'disciples.removeText' => '이 사람의 보고서를 더 이상 볼 수 없고, 이 사람의 영적 리더에서도 빠지게 됩니다. 나중에 다시 요청할 수 있어요.',
+			'disciples.removeConfirm' => '제외',
+			'disciples.removed' => ({required Object name}) => '${name} 님은 이제 내 제자가 아니에요.',
 			'weekStory.title' => '하나님과 함께한 한 주',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} ~ ${to}',
 			'weekStory.intro' => '이번 주 주님과 함께한 시간을 돌아보세요.',
@@ -8513,14 +8525,14 @@ extension on TranslationsKo {
 			'documents.share' => '공유',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '문서 ${n}개', ), 
 			'documents.more' => '더 보기',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => '문서 관리',
 			'documents.admin.manage' => '문서 관리',
 			'documents.admin.create' => '새 문서',
 			'documents.admin.edit' => '문서 수정',
 			'documents.admin.empty' => '아직 문서가 없어요. "새 문서"를 눌러 올려 보세요.',
 			'documents.admin.file' => '파일',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'PDF 또는 Word 파일 선택',
 			'documents.admin.fileHint' => '파일 앱 또는 휴대폰에서 · 최대 10MB',
 			'documents.admin.replace' => '바꾸기',
@@ -9027,14 +9039,14 @@ extension on TranslationsKo {
 			'finances.offeringGiven' => '헌금',
 			'finances.faithful' => '십일조에 신실함',
 			'finances.left' => ({required Object amount}) => '${amount} 남음',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} 초과',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” 계획',
 			'finances.plannedLabel' => '이번 달 계획 금액',
 			'finances.addEnvelope' => '봉투 추가',
 			'finances.envelopeName' => '봉투 이름',
 			'finances.savingsTitle' => '저축',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '이번 달 수입의 ${percent}',
 			'finances.savingsGoal' => ({required Object percent}) => '목표: ${percent}',
 			'finances.savingsBalance' => '총 저축액',
@@ -9541,14 +9553,14 @@ extension on TranslationsKo {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '카드 ${total}장 중 ${n}장', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '보고서 ${n}개 남음', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}단계 남음', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}일 남음', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '온전한 하루 ${n}번 남음', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '수양회 ${n}번 남음', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장 남음', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '영혼 ${n}명 남음', ), 
 			'gamification.cap.title' => '이번 주 목표',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.intro' => '이번 주의 목표를 골라 보세요. 나만의 목표이고, 한 주가 끝나면 함께 끝나며 아무것도 빼앗지 않아요.',
 			'gamification.cap.none' => '이번 주 목표가 없어요.',
 			'gamification.cap.noneText' => '그것도 괜찮아요. 언제든 원할 때 고르면 돼요.',

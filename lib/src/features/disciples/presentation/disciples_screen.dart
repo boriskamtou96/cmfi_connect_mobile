@@ -6,9 +6,13 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
+import '../../../core/network/app_exception_message.dart';
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/date_extensions.dart';
+import '../../../core/widgets/adaptive_dialogs.dart';
+import '../../../core/widgets/adaptive_menus.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/dove_mascot.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/section_card.dart';
@@ -20,6 +24,7 @@ import '../application/disciples.dart';
 import '../application/overdue.dart';
 import '../application/received_reports.dart';
 import '../domain/disciple.dart';
+import '../infrastructure/disciples_api.dart';
 import 'widgets/overdue_section.dart';
 import 'widgets/presence_strip.dart';
 
@@ -292,8 +297,9 @@ class _RowSkeleton extends StatelessWidget {
 /// A disciple: picture and name; when they share, their last report and
 /// their last 14 days, and a touch opens their reports; when they don't, a
 /// lock says so. Their role is only said when the user is one of their
-/// authorities (being their disciple maker is the usual case).
-class _DiscipleRow extends StatelessWidget {
+/// authorities (being their disciple maker is the usual case). Its « ⋮ »
+/// lets the user stop accompanying them, once confirmed.
+class _DiscipleRow extends ConsumerWidget {
   const _DiscipleRow({required this.disciple});
 
   final Disciple disciple;
@@ -303,8 +309,41 @@ class _DiscipleRow extends StatelessWidget {
   /// The days shown on the row.
   static const _days = 14;
 
+  /// Asks, then removes the link: the list, « À relancer » and the reports
+  /// received are read again.
+  Future<void> _remove(BuildContext context, WidgetRef ref) async {
+    final t = context.t.disciples;
+    final strings = context.t;
+    final name = disciple.member.fullName;
+    final toast = ref.read(toasterProvider).of(context);
+    // the row may be gone (page left, list scrolled) when the answer comes
+    final container = ProviderScope.containerOf(context, listen: false);
+    final confirmed = await showConfirmDialog(
+      context,
+      title: t.removeTitle(name: name),
+      text: t.removeText,
+      confirmLabel: t.removeConfirm,
+      destructive: true,
+    );
+    if (!confirmed) {
+      return;
+    }
+    try {
+      await container.read(disciplesApiProvider).remove(disciple.authorityId);
+      toast.success(t.removed(name: name));
+    } on Object catch (error) {
+      toast.error(userMessageFor(error, strings));
+    } finally {
+      // gone already (NOT_FOUND) or not: the server says who is left
+      container
+        ..invalidate(disciplesListProvider)
+        ..invalidate(overdueDisciplesProvider)
+        ..invalidate(receivedReportsProvider);
+    }
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t.disciples;
     final scheme = Theme.of(context).colorScheme;
     final member = disciple.member;
@@ -381,16 +420,32 @@ class _DiscipleRow extends StatelessWidget {
                 ],
               ),
             ),
+            AdaptiveMenuButton<_RowAction>(
+              tooltip: t.options(name: member.fullName),
+              title: member.fullName,
+              actions: [
+                AdaptiveAction(
+                  value: _RowAction.remove,
+                  label: t.remove,
+                  icon: AppIcons.userRemove,
+                  destructive: true,
+                ),
+              ],
+              onSelected: (action) => switch (action) {
+                _RowAction.remove => _remove(context, ref),
+              },
+            ),
             if (regularity != null)
-              Icon(AppIcons.chevronRight, color: scheme.onSurfaceVariant)
-            else
-              const SizedBox(width: AppSpacing.sm),
+              Icon(AppIcons.chevronRight, color: scheme.onSurfaceVariant),
           ],
         ),
       ),
     );
   }
 }
+
+/// What the « ⋮ » of a disciple offers.
+enum _RowAction { remove }
 
 /// « Compte rendu rempli hier », « Dernier compte rendu il y a 5 jours »…
 String lastReportOf(BuildContext context, DateTime? lastDay) {

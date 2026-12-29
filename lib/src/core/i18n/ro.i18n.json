@@ -2469,7 +2469,13 @@
       "tithe": "zeciuială",
       "offering": "dar",
       "separator": ", "
-    }
+    },
+    "options": "Opțiuni pentru {name}",
+    "remove": "Elimină din ucenicii mei",
+    "removeTitle": "Elimini pe {name} din ucenicii tăi?",
+    "removeText": "Nu vei mai vedea rapoartele acestei persoane și nu vei mai fi una dintre autoritățile ei. Te poate ruga din nou mai târziu.",
+    "removeConfirm": "Elimină",
+    "removed": "{name} nu mai face parte din ucenicii tăi."
   },
   "weekStory": {
     "title": "Săptămâna ta cu Dumnezeu",

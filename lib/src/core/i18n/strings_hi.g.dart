@@ -1407,6 +1407,12 @@ class _Translations$disciples$hi extends Translations$disciples$fr {
 		other: '${n} दिन बिना रिपोर्ट',
 	);
 	@override late final _Translations$disciples$finances$hi finances = _Translations$disciples$finances$hi._(_root);
+	@override String options({required Object name}) => '${name} के विकल्प';
+	@override String get remove => 'मेरे शिष्यों से हटाओ';
+	@override String removeTitle({required Object name}) => 'क्या ${name} को अपने शिष्यों से हटाना है?';
+	@override String get removeText => 'तुम अब उनकी रिपोर्ट नहीं देख पाओगे और उनके आत्मिक अगुवों में नहीं रहोगे। वे बाद में तुमसे फिर अनुरोध कर सकते हैं।';
+	@override String get removeConfirm => 'हटाओ';
+	@override String removed({required Object name}) => '${name} अब तुम्हारे शिष्यों में नहीं है।';
 }
 
 // Path: weekStory
@@ -8524,6 +8530,12 @@ extension on TranslationsHi {
 			'disciples.finances.tithe' => 'दशमांश',
 			'disciples.finances.offering' => 'भेंट',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => '${name} के विकल्प',
+			'disciples.remove' => 'मेरे शिष्यों से हटाओ',
+			'disciples.removeTitle' => ({required Object name}) => 'क्या ${name} को अपने शिष्यों से हटाना है?',
+			'disciples.removeText' => 'तुम अब उनकी रिपोर्ट नहीं देख पाओगे और उनके आत्मिक अगुवों में नहीं रहोगे। वे बाद में तुमसे फिर अनुरोध कर सकते हैं।',
+			'disciples.removeConfirm' => 'हटाओ',
+			'disciples.removed' => ({required Object name}) => '${name} अब तुम्हारे शिष्यों में नहीं है।',
 			'weekStory.title' => 'परमेश्वर के साथ तुम्हारा हफ़्ता',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} से ${to} तक',
 			'weekStory.intro' => 'इस हफ़्ते प्रभु के साथ जो जिया, उसे फिर से देखो।',
@@ -8666,14 +8678,14 @@ extension on TranslationsHi {
 			'documents.share' => 'साझा करें',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दस्तावेज़', other: '${n} दस्तावेज़', ), 
 			'documents.more' => 'और देखें',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'दस्तावेज़ प्रबंधित करें',
 			'documents.admin.manage' => 'दस्तावेज़ प्रबंधित करें',
 			'documents.admin.create' => 'नया दस्तावेज़',
 			'documents.admin.edit' => 'दस्तावेज़ संपादित करें',
 			'documents.admin.empty' => 'अभी कोई दस्तावेज़ नहीं। प्रकाशित करने के लिए « नया दस्तावेज़ » दबाएँ।',
 			'documents.admin.file' => 'फ़ाइल',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'PDF या Word फ़ाइल चुनें',
 			'documents.admin.fileHint' => 'फ़ाइलें या आपके फ़ोन से · अधिकतम 10 MB',
 			'documents.admin.replace' => 'बदलें',
@@ -9180,14 +9192,14 @@ extension on TranslationsHi {
 			'finances.offeringGiven' => 'भेंट',
 			'finances.faithful' => 'दशमांश में विश्वासयोग्य',
 			'finances.left' => ({required Object amount}) => '${amount} बाकी',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} से ज़्यादा',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” के लिए तय',
 			'finances.plannedLabel' => 'इस महीने तय राशि',
 			'finances.addEnvelope' => 'लिफ़ाफ़ा जोड़ो',
 			'finances.envelopeName' => 'लिफ़ाफ़े का नाम',
 			'finances.savingsTitle' => 'बचत',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => 'इस महीने तुम्हारी आय का ${percent}',
 			'finances.savingsGoal' => ({required Object percent}) => 'लक्ष्य: ${percent}',
 			'finances.savingsBalance' => 'कुल बचत',
@@ -9694,14 +9706,14 @@ extension on TranslationsHi {
 			'gamification.cap.progress' => ({required Object target, required Object done}) => '${target} में से ${done}',
 			'gamification.cap.kept' => 'लक्ष्य पूरा। शाबाश!',
 			'gamification.cap.missed' => ({required Object target, required Object done}) => '${target} में से ${done}: लक्ष्य यहीं ख़त्म, बिना किसी दंड के।',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.sheetTitle' => 'इस सप्ताह तुम्हारा लक्ष्य',
 			'gamification.cap.sheetText' => 'एक ही वचन, तुम्हारा चुना हुआ। तुम इसे बदल सकते हो या छोड़ सकते हो: कोई उलाहना नहीं।',
 			'gamification.cap.skip' => 'इस सप्ताह नहीं',
 			'gamification.cap.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} रिपोर्ट वाला दिन बाकी', other: '${n} रिपोर्ट वाले दिन बाकी', ), 
 			'gamification.cap.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रार्थना-समय बाकी', other: '${n} प्रार्थना-समय बाकी', ), 
 			'gamification.cap.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय बाकी', other: '${n} अध्याय बाकी', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.suggestReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} रिपोर्ट वाला दिन', other: '${n} रिपोर्ट वाले दिन', ), 
 			'gamification.cap.suggestRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} प्रार्थना-समय', other: '${n} प्रार्थना-समय', ), 
 			'gamification.cap.suggestChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} अध्याय', other: '${n} अध्याय', ), 

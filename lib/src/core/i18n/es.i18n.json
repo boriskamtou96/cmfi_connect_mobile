@@ -2399,7 +2399,13 @@
       "tithe": "diezmo",
       "offering": "ofrenda",
       "separator": ", "
-    }
+    },
+    "options": "Opciones para {name}",
+    "remove": "Quitar de mis discípulos",
+    "removeTitle": "¿Quitar a {name} de tus discípulos?",
+    "removeText": "Ya no verás sus informes y dejarás de ser una de sus autoridades. Esta persona podrá volver a pedírtelo más adelante.",
+    "removeConfirm": "Quitar",
+    "removed": "{name} ya no es uno de tus discípulos."
   },
   "weekStory": {
     "title": "Tu semana con Dios",

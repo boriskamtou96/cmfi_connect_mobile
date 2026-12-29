@@ -48,6 +48,13 @@ class DisciplesApi {
     );
   });
 
+  /// The user stops accompanying [authorityId] (an item of [list]): the
+  /// link goes on both sides, with the reports it carried. NOT_FOUND when it
+  /// is already gone.
+  Future<void> remove(int authorityId) => apiCall(() async {
+    await _dio.delete<void>('/disciples/$authorityId');
+  });
+
   /// The disciples who share their reports and have none for [days] days or
   /// more, the longest without first.
   Future<Overdue> overdue({required DateTime today, int days = 3}) =>

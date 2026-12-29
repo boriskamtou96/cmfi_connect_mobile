@@ -1449,6 +1449,12 @@ class _Translations$disciples$cs extends Translations$disciples$fr {
 		other: '${n} dní bez hlášení',
 	);
 	@override late final _Translations$disciples$finances$cs finances = _Translations$disciples$finances$cs._(_root);
+	@override String options({required Object name}) => 'Možnosti pro ${name}';
+	@override String get remove => 'Odebrat z mých učedníků';
+	@override String removeTitle({required Object name}) => 'Odebrat ${name} z tvých učedníků?';
+	@override String get removeText => 'Už neuvidíš zprávy této osoby a nebudeš už jednou z jejích autorit. Později tě může požádat znovu.';
+	@override String get removeConfirm => 'Odebrat';
+	@override String removed({required Object name}) => '${name} už nepatří mezi tvé učedníky.';
 }
 
 // Path: weekStory
@@ -8709,6 +8715,12 @@ extension on TranslationsCs {
 			'disciples.finances.tithe' => 'desátek',
 			'disciples.finances.offering' => 'dar',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Možnosti pro ${name}',
+			'disciples.remove' => 'Odebrat z mých učedníků',
+			'disciples.removeTitle' => ({required Object name}) => 'Odebrat ${name} z tvých učedníků?',
+			'disciples.removeText' => 'Už neuvidíš zprávy této osoby a nebudeš už jednou z jejích autorit. Později tě může požádat znovu.',
+			'disciples.removeConfirm' => 'Odebrat',
+			'disciples.removed' => ({required Object name}) => '${name} už nepatří mezi tvé učedníky.',
 			'weekStory.title' => 'Tvůj týden s Bohem',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} až ${to}',
 			'weekStory.intro' => 'Ohlédni se za tím, co jsi tento týden prožil s Pánem.',
@@ -8851,14 +8863,14 @@ extension on TranslationsCs {
 			'documents.share' => 'Sdílet',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} dokument', few: '${n} dokumenty', other: '${n} dokumentů', ), 
 			'documents.more' => 'Zobrazit více',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Spravovat dokumenty',
 			'documents.admin.manage' => 'Spravovat dokumenty',
 			'documents.admin.create' => 'Nový dokument',
 			'documents.admin.edit' => 'Upravit dokument',
 			'documents.admin.empty' => 'Zatím žádný dokument. Klepni na „Nový dokument“ a zveřejni ho.',
 			'documents.admin.file' => 'Soubor',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Vyber soubor PDF nebo Word',
 			'documents.admin.fileHint' => 'Ze Souborů nebo z telefonu · nejvýše 10 MB',
 			'documents.admin.replace' => 'Nahradit',
@@ -9365,14 +9377,14 @@ extension on TranslationsCs {
 			'finances.offeringGiven' => 'Dar',
 			'finances.faithful' => 'Věrný v desátku',
 			'finances.left' => ({required Object amount}) => 'Zbývá ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Překročeno o ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Plánováno pro „${name}“',
 			'finances.plannedLabel' => 'Částka plánovaná na tento měsíc',
 			'finances.addEnvelope' => 'Přidat obálku',
 			'finances.envelopeName' => 'Název obálky',
 			'finances.savingsTitle' => 'Úspory',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} tvých příjmů tento měsíc',
 			'finances.savingsGoal' => ({required Object percent}) => 'Cíl: ${percent}',
 			'finances.savingsBalance' => 'Celkem ušetřeno',
@@ -9879,14 +9891,14 @@ extension on TranslationsCs {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} celý den', few: 'Zbývají ${n} celé dny', other: 'Zbývá ${n} celých dnů', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} chvíle modlitby', few: 'Zbývají ${n} chvíle modlitby', other: 'Zbývá ${n} chvílí modlitby', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} kapitola', few: 'Zbývají ${n} kapitoly', other: 'Zbývá ${n} kapitol', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} duše', few: 'Zbývají ${n} duše', other: 'Zbývá ${n} duší', ), 
 			'gamification.cap.title' => 'Cíl tohoto týdne',
 			'gamification.cap.intro' => 'Vyber si cíl na týden. Je tvůj a s týdnem končí, aniž by ti cokoli ubral.',
 			'gamification.cap.none' => 'Tento týden žádný cíl.',
 			'gamification.cap.noneText' => 'Taky dobře: můžeš si ho vybrat, kdy budeš chtít.',
 			'gamification.cap.choose' => 'Vybrat cíl',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.change' => 'Změnit',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} z ${target}',
 			'gamification.cap.kept' => 'Cíl splněn. Výborně!',

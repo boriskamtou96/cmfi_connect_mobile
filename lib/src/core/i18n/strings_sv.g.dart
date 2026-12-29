@@ -1411,6 +1411,12 @@ class _Translations$disciples$sv extends Translations$disciples$fr {
 		other: '${n} dagar utan rapport',
 	);
 	@override late final _Translations$disciples$finances$sv finances = _Translations$disciples$finances$sv._(_root);
+	@override String options({required Object name}) => 'Alternativ för ${name}';
+	@override String get remove => 'Ta bort från mina lärjungar';
+	@override String removeTitle({required Object name}) => 'Ta bort ${name} från dina lärjungar?';
+	@override String get removeText => 'Du ser inte längre personens rapporter och är inte längre en av personens andliga ledare. Personen kan fråga dig igen senare.';
+	@override String get removeConfirm => 'Ta bort';
+	@override String removed({required Object name}) => '${name} är inte längre en av dina lärjungar.';
 }
 
 // Path: weekStory
@@ -8538,6 +8544,12 @@ extension on TranslationsSv {
 			'disciples.finances.tithe' => 'tionde',
 			'disciples.finances.offering' => 'offergåva',
 			'disciples.finances.separator' => ', ',
+			'disciples.options' => ({required Object name}) => 'Alternativ för ${name}',
+			'disciples.remove' => 'Ta bort från mina lärjungar',
+			'disciples.removeTitle' => ({required Object name}) => 'Ta bort ${name} från dina lärjungar?',
+			'disciples.removeText' => 'Du ser inte längre personens rapporter och är inte längre en av personens andliga ledare. Personen kan fråga dig igen senare.',
+			'disciples.removeConfirm' => 'Ta bort',
+			'disciples.removed' => ({required Object name}) => '${name} är inte längre en av dina lärjungar.',
 			'weekStory.title' => 'Din vecka med Gud',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} till ${to}',
 			'weekStory.intro' => 'Se tillbaka på vad du har upplevt med Herren den här veckan.',
@@ -8680,14 +8692,14 @@ extension on TranslationsSv {
 			'documents.share' => 'Dela',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} dokument', other: '${n} dokument', ), 
 			'documents.more' => 'Visa fler',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => 'Hantera dokument',
 			'documents.admin.manage' => 'Hantera dokument',
 			'documents.admin.create' => 'Nytt dokument',
 			'documents.admin.edit' => 'Redigera dokument',
 			'documents.admin.empty' => 'Inget dokument ännu. Tryck på ”Nytt dokument” för att publicera ett.',
 			'documents.admin.file' => 'Fil',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => 'Välj en PDF- eller Word-fil',
 			'documents.admin.fileHint' => 'Från Filer eller din telefon · högst 10 MB',
 			'documents.admin.replace' => 'Ersätt',
@@ -9194,14 +9206,14 @@ extension on TranslationsSv {
 			'finances.offeringGiven' => 'Offergåva',
 			'finances.faithful' => 'Trogen i tiondet',
 			'finances.left' => ({required Object amount}) => '${amount} kvar',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} över',
 			'finances.plannedTitle' => ({required Object name}) => 'Planerat för ”${name}”',
 			'finances.plannedLabel' => 'Planerat belopp den här månaden',
 			'finances.addEnvelope' => 'Lägg till ett kuvert',
 			'finances.envelopeName' => 'Kuvertets namn',
 			'finances.savingsTitle' => 'Sparande',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} av dina inkomster den här månaden',
 			'finances.savingsGoal' => ({required Object percent}) => 'Mål: ${percent}',
 			'finances.savingsBalance' => 'Totalt sparat',
@@ -9708,14 +9720,14 @@ extension on TranslationsSv {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} hel dag kvar', other: '${n} hela dagar kvar', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} retreat kvar', other: '${n} retreater kvar', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} kapitel kvar', other: '${n} kapitel kvar', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} själ kvar', other: '${n} själar kvar', ), 
 			'gamification.cap.title' => 'Veckans mål',
 			'gamification.cap.intro' => 'Välj ett mål för veckan. Det är ditt, och det tar slut med veckan, utan att ta något ifrån dig.',
 			'gamification.cap.none' => 'Inget mål den här veckan.',
 			'gamification.cap.noneText' => 'Det är också helt okej: du kan välja ett när du vill.',
 			'gamification.cap.choose' => 'Välj ett mål',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.change' => 'Ändra',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} av ${target}',
 			'gamification.cap.kept' => 'Målet hölls. Bra jobbat!',

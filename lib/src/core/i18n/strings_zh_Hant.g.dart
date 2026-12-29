@@ -1374,6 +1374,12 @@ class _Translations$disciples$zh_Hant extends Translations$disciples$zh {
 		other: '${n} 天沒有報告',
 	);
 	@override late final _Translations$disciples$finances$zh_Hant finances = _Translations$disciples$finances$zh_Hant._(_root);
+	@override String options({required Object name}) => '${name} 的選項';
+	@override String get remove => '從我的門徒中移除';
+	@override String removeTitle({required Object name}) => '要將 ${name} 從你的門徒中移除嗎？';
+	@override String get removeText => '你將不再看到此人的報告，也不再是其屬靈帶領者之一。此人以後可以再次向你提出請求。';
+	@override String get removeConfirm => '移除';
+	@override String removed({required Object name}) => '${name} 已不再是你的門徒。';
 }
 
 // Path: weekStory
@@ -8369,6 +8375,12 @@ extension on TranslationsZhHant {
 			'disciples.finances.tithe' => '十一奉獻',
 			'disciples.finances.offering' => '奉獻',
 			'disciples.finances.separator' => '、',
+			'disciples.options' => ({required Object name}) => '${name} 的選項',
+			'disciples.remove' => '從我的門徒中移除',
+			'disciples.removeTitle' => ({required Object name}) => '要將 ${name} 從你的門徒中移除嗎？',
+			'disciples.removeText' => '你將不再看到此人的報告，也不再是其屬靈帶領者之一。此人以後可以再次向你提出請求。',
+			'disciples.removeConfirm' => '移除',
+			'disciples.removed' => ({required Object name}) => '${name} 已不再是你的門徒。',
 			'weekStory.title' => '你與神同在的一週',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from} 到 ${to}',
 			'weekStory.intro' => '回顧你這週與主同行的點點滴滴。',
@@ -8511,14 +8523,14 @@ extension on TranslationsZhHant {
 			'documents.share' => '分享',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 份文件', ), 
 			'documents.more' => '顯示更多',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => '管理文件',
 			'documents.admin.manage' => '管理文件',
 			'documents.admin.create' => '新增文件',
 			'documents.admin.edit' => '編輯文件',
 			'documents.admin.empty' => '還沒有文件。點「新增文件」來發佈第一份。',
 			'documents.admin.file' => '檔案',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => '選擇 PDF 或 Word 檔案',
 			'documents.admin.fileHint' => '從「檔案」或你的手機選取 · 最大 10 MB',
 			'documents.admin.replace' => '更換',
@@ -9025,14 +9037,14 @@ extension on TranslationsZhHant {
 			'finances.offeringGiven' => '奉獻',
 			'finances.faithful' => '在十一奉獻上忠心',
 			'finances.left' => ({required Object amount}) => '還剩 ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '超出 ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => '「${name}」的預算',
 			'finances.plannedLabel' => '本月預算金額',
 			'finances.addEnvelope' => '新增信封',
 			'finances.envelopeName' => '信封名稱',
 			'finances.savingsTitle' => '儲蓄',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '本月收入的 ${percent}',
 			'finances.savingsGoal' => ({required Object percent}) => '目標：${percent}',
 			'finances.savingsBalance' => '總儲蓄',
@@ -9539,14 +9551,14 @@ extension on TranslationsZhHant {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 天', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 個完整的日子', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 次退修', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 章', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 個靈魂', ), 
 			'gamification.cap.title' => '本週目標',
 			'gamification.cap.intro' => '為這一週選一個目標。它屬於你，會隨著這一週結束，也不會拿走你任何東西。',
 			'gamification.cap.none' => '本週沒有目標。',
 			'gamification.cap.noneText' => '這樣也很好：你隨時都可以選一個。',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.choose' => '選擇目標',
 			'gamification.cap.change' => '更改',
 			'gamification.cap.progress' => ({required Object target, required Object done}) => '${target} 中完成 ${done}',

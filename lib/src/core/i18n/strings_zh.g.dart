@@ -1371,6 +1371,12 @@ class Translations$disciples$zh extends Translations$disciples$fr {
 		other: '${n} 天没有报告',
 	);
 	@override late final Translations$disciples$finances$zh finances = Translations$disciples$finances$zh.internal(_root);
+	@override String options({required Object name}) => '${name} 的选项';
+	@override String get remove => '从我的门徒中移除';
+	@override String removeTitle({required Object name}) => '要将 ${name} 从你的门徒中移除吗？';
+	@override String get removeText => '你将不再看到此人的报告，也不再是其属灵带领者之一。此人以后可以再次向你提出请求。';
+	@override String get removeConfirm => '移除';
+	@override String removed({required Object name}) => '${name} 已不再是你的门徒。';
 }
 
 // Path: weekStory
@@ -8378,6 +8384,12 @@ extension on TranslationsZh {
 			'disciples.finances.tithe' => '十一奉献',
 			'disciples.finances.offering' => '奉献',
 			'disciples.finances.separator' => '、',
+			'disciples.options' => ({required Object name}) => '${name} 的选项',
+			'disciples.remove' => '从我的门徒中移除',
+			'disciples.removeTitle' => ({required Object name}) => '要将 ${name} 从你的门徒中移除吗？',
+			'disciples.removeText' => '你将不再看到此人的报告，也不再是其属灵带领者之一。此人以后可以再次向你提出请求。',
+			'disciples.removeConfirm' => '移除',
+			'disciples.removed' => ({required Object name}) => '${name} 已不再是你的门徒。',
 			'weekStory.title' => '你与神同在的一周',
 			'weekStory.range' => ({required Object from, required Object to}) => '${from}至${to}',
 			'weekStory.intro' => '回顾这一周你与主同在的点滴。',
@@ -8520,14 +8532,14 @@ extension on TranslationsZh {
 			'documents.share' => '分享',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 个文件', ), 
 			'documents.more' => '查看更多',
+			_ => null,
+		} ?? switch (path) {
 			'documents.admin.title' => '管理文件',
 			'documents.admin.manage' => '管理文件',
 			'documents.admin.create' => '新建文件',
 			'documents.admin.edit' => '编辑文件',
 			'documents.admin.empty' => '还没有文件。点按「新建文件」发布一份。',
 			'documents.admin.file' => '文件',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.pickFile' => '选择 PDF 或 Word 文件',
 			'documents.admin.fileHint' => '来自“文件”或你的手机 · 最大 10 MB',
 			'documents.admin.replace' => '替换',
@@ -9034,14 +9046,14 @@ extension on TranslationsZh {
 			'finances.offeringGiven' => '奉献',
 			'finances.faithful' => '在十一上忠心',
 			'finances.left' => ({required Object amount}) => '剩余 ${amount}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '超出 ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}”的计划',
 			'finances.plannedLabel' => '本月计划金额',
 			'finances.addEnvelope' => '添加信封',
 			'finances.envelopeName' => '信封名称',
 			'finances.savingsTitle' => '储蓄',
-			_ => null,
-		} ?? switch (path) {
 			'finances.savedThisMonth' => ({required Object percent}) => '本月收入的 ${percent}',
 			'finances.savingsGoal' => ({required Object percent}) => '目标：${percent}',
 			'finances.savingsBalance' => '储蓄总额',
@@ -9548,14 +9560,14 @@ extension on TranslationsZh {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '还差 ${n} 个灵魂', ), 
 			'gamification.cap.title' => '本周目标',
 			'gamification.cap.intro' => '为这一周选一个目标。它属于你，随这一周结束，不会拿走你什么。',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.none' => '本周没有目标。',
 			'gamification.cap.noneText' => '这样也很好：你想选的时候随时可以选。',
 			'gamification.cap.choose' => '选择目标',
 			'gamification.cap.change' => '更改',
 			'gamification.cap.progress' => ({required Object target, required Object done}) => '${target} 中的 ${done}',
 			'gamification.cap.kept' => '目标达成。做得好！',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.missed' => ({required Object target, required Object done}) => '${target} 中的 ${done}：目标到此结束，没有惩罚。',
 			'gamification.cap.sheetTitle' => '你本周的目标',
 			'gamification.cap.sheetText' => '只选一个承诺，由你决定。你可以更改，也可以放下：没有人责怪你。',

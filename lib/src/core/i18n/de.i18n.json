@@ -2399,7 +2399,13 @@
       "tithe": "Zehnter",
       "offering": "Opfergabe",
       "separator": ", "
-    }
+    },
+    "options": "Optionen für {name}",
+    "remove": "Aus meinen Jüngern entfernen",
+    "removeTitle": "{name} aus deinen Jüngern entfernen?",
+    "removeText": "Du siehst die Berichte dieser Person nicht mehr und gehörst nicht mehr zu ihren geistlichen Leitern. Sie kann dich später erneut fragen.",
+    "removeConfirm": "Entfernen",
+    "removed": "{name} gehört nicht mehr zu deinen Jüngern."
   },
   "weekStory": {
     "title": "Deine Woche mit Gott",

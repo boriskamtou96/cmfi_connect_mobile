@@ -3070,8 +3070,11 @@ class _Translations$books$uk extends Translations$books$fr {
 	@override String get free => 'Безкоштовно';
 	@override String get freeRow => 'Читати безкоштовно';
 	@override String get newest => 'Новинки';
+	@override String get dailyWord => 'Слово дня';
+	@override String get authors => 'Автори';
 	@override String get series => 'Серії';
 	@override String get topics => 'Теми';
+	@override String get otherTopics => 'Інші теми';
 	@override String get none => 'Відповідних книг немає.';
 	@override String get language => 'Мова книг';
 	@override String get allLanguages => 'Усі мови';
@@ -3084,6 +3087,8 @@ class _Translations$books$uk extends Translations$books$fr {
 	@override String get openApp => 'Переглянути застосунок ZTF Books';
 	@override String get appNote => 'Цю книгу читають у застосунку ZTF Books.';
 	@override String get bookPage => 'Переглянути сторінку книги';
+	@override String get authorPage => 'Відкрити сторінку на ZTF Books';
+	@override String get seeBook => 'Відкрити книгу';
 	@override String get addReading => 'Додати до мого читання';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
 		one: '${n} книга',
@@ -10472,8 +10477,11 @@ extension on TranslationsUk {
 			'books.free' => 'Безкоштовно',
 			'books.freeRow' => 'Читати безкоштовно',
 			'books.newest' => 'Новинки',
+			'books.dailyWord' => 'Слово дня',
+			'books.authors' => 'Автори',
 			'books.series' => 'Серії',
 			'books.topics' => 'Теми',
+			'books.otherTopics' => 'Інші теми',
 			'books.none' => 'Відповідних книг немає.',
 			'books.language' => 'Мова книг',
 			'books.allLanguages' => 'Усі мови',
@@ -10486,6 +10494,8 @@ extension on TranslationsUk {
 			'books.openApp' => 'Переглянути застосунок ZTF Books',
 			'books.appNote' => 'Цю книгу читають у застосунку ZTF Books.',
 			'books.bookPage' => 'Переглянути сторінку книги',
+			'books.authorPage' => 'Відкрити сторінку на ZTF Books',
+			'books.seeBook' => 'Відкрити книгу',
 			'books.addReading' => 'Додати до мого читання',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} книга', few: '${n} книги', many: '${n} книг', other: '${n} книги', ), 
 			_ => null,

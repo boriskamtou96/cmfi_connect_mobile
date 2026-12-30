@@ -82,4 +82,70 @@ void main() {
     expect(details.sameSeries.single.id, 'les-enfants');
     expect(details.editions.single.languageName, 'English');
   });
+
+  test('the Daily Word and the authors come with the front', () async {
+    server.onGet(
+      '/books/home',
+      (reply) => reply.reply(200, {
+        'status': 'success',
+        'content': {
+          'language': 'fr',
+          'daily_word': {
+            'date': '2026-12-30',
+            'language': 'fr',
+            'text': 'Aimer.',
+            'theme': '',
+            'attribution': 'Parole du jour tirée de…',
+            'url': 'https://web.ztfbooks.com/word/fr/2026-12-30',
+            'book_id': 'un-foyer',
+          },
+          'authors': [
+            {'id': 'ztf', 'name': 'Zacharias T. Fomum', 'photo_url': 'p'},
+          ],
+        },
+      }),
+      queryParameters: {'language': 'fr'},
+    );
+    final home = await BooksApi(dio).home(language: 'fr');
+    expect(home.dailyWord!.bookId, 'un-foyer');
+    expect(home.authors.single.photoUrl, 'p');
+    expect(home.authors.single.initials, 'ZF');
+  });
+
+  test('a server from before the Daily Word', () async {
+    server.onGet(
+      '/books/home',
+      (reply) => reply.reply(200, {
+        'status': 'success',
+        'content': {'language': 'fr'},
+      }),
+    );
+    final home = await BooksApi(dio).home();
+    expect(home.dailyWord, isNull);
+    expect(home.authors, isEmpty);
+  });
+
+  test('an author, the series and the topics', () async {
+    void give(String path, Object content) => server.onGet(
+      path,
+      (reply) => reply.reply(200, {'status': 'success', 'content': content}),
+      queryParameters: {'language': 'fr'},
+    );
+    give('/books/authors/ztf', {'id': 'ztf', 'name': 'Z', 'bio': 'Un homme.'});
+    give('/books/series', [
+      {'id': 's', 'name': 'La voie', 'count': 2, 'description': 'Suivre.'},
+    ]);
+    give('/books/topics', [
+      {
+        'name': 'Prière et jeûne',
+        'topics': [
+          {'id': 'prayer', 'name': 'Prière', 'count': 3},
+        ],
+      },
+    ]);
+    final api = BooksApi(dio);
+    expect((await api.author('ztf', language: 'fr')).bio, 'Un homme.');
+    expect((await api.series(language: 'fr')).single.description, 'Suivre.');
+    expect((await api.topics(language: 'fr')).single.topics.single.count, 3);
+  });
 }

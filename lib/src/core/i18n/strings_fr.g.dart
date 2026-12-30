@@ -6144,11 +6144,20 @@ class Translations$books$fr {
 	/// fr: 'Nouveautés'
 	String get newest => 'Nouveautés';
 
+	/// fr: 'Parole du jour'
+	String get dailyWord => 'Parole du jour';
+
+	/// fr: 'Auteurs'
+	String get authors => 'Auteurs';
+
 	/// fr: 'Séries'
 	String get series => 'Séries';
 
 	/// fr: 'Thèmes'
 	String get topics => 'Thèmes';
+
+	/// fr: 'Autres thèmes'
+	String get otherTopics => 'Autres thèmes';
 
 	/// fr: 'Aucun livre ne correspond.'
 	String get none => 'Aucun livre ne correspond.';
@@ -6185,6 +6194,12 @@ class Translations$books$fr {
 
 	/// fr: 'Voir la page du livre'
 	String get bookPage => 'Voir la page du livre';
+
+	/// fr: 'Voir sa page sur ZTF Books'
+	String get authorPage => 'Voir sa page sur ZTF Books';
+
+	/// fr: 'Voir le livre'
+	String get seeBook => 'Voir le livre';
 
 	/// fr: 'Ajouter à mes lectures'
 	String get addReading => 'Ajouter à mes lectures';
@@ -16640,8 +16655,11 @@ extension on Translations {
 			'books.free' => 'Gratuit',
 			'books.freeRow' => 'À lire gratuitement',
 			'books.newest' => 'Nouveautés',
+			'books.dailyWord' => 'Parole du jour',
+			'books.authors' => 'Auteurs',
 			'books.series' => 'Séries',
 			'books.topics' => 'Thèmes',
+			'books.otherTopics' => 'Autres thèmes',
 			'books.none' => 'Aucun livre ne correspond.',
 			'books.language' => 'Langue des livres',
 			'books.allLanguages' => 'Toutes les langues',
@@ -16654,6 +16672,8 @@ extension on Translations {
 			'books.openApp' => 'Voir l\'app ZTF Books',
 			'books.appNote' => 'Ce livre se lit dans l\'app ZTF Books.',
 			'books.bookPage' => 'Voir la page du livre',
+			'books.authorPage' => 'Voir sa page sur ZTF Books',
+			'books.seeBook' => 'Voir le livre',
 			'books.addReading' => 'Ajouter à mes lectures',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} livre', other: '${n} livres', ), 
 			_ => null,

@@ -2838,8 +2838,11 @@ class _Translations$books$da extends Translations$books$fr {
 	@override String get free => 'Gratis';
 	@override String get freeRow => 'Læs gratis';
 	@override String get newest => 'Nyheder';
+	@override String get dailyWord => 'Dagens ord';
+	@override String get authors => 'Forfattere';
 	@override String get series => 'Serier';
 	@override String get topics => 'Emner';
+	@override String get otherTopics => 'Andre emner';
 	@override String get none => 'Ingen bog passer.';
 	@override String get language => 'Bøgernes sprog';
 	@override String get allLanguages => 'Alle sprog';
@@ -2852,6 +2855,8 @@ class _Translations$books$da extends Translations$books$fr {
 	@override String get openApp => 'Se appen ZTF Books';
 	@override String get appNote => 'Denne bog læses i appen ZTF Books.';
 	@override String get bookPage => 'Se bogens side';
+	@override String get authorPage => 'Se siden på ZTF Books';
+	@override String get seeBook => 'Se bogen';
 	@override String get addReading => 'Føj til min læsning';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
 		one: '${n} bog',
@@ -10128,8 +10133,11 @@ extension on TranslationsDa {
 			'books.free' => 'Gratis',
 			'books.freeRow' => 'Læs gratis',
 			'books.newest' => 'Nyheder',
+			'books.dailyWord' => 'Dagens ord',
+			'books.authors' => 'Forfattere',
 			'books.series' => 'Serier',
 			'books.topics' => 'Emner',
+			'books.otherTopics' => 'Andre emner',
 			'books.none' => 'Ingen bog passer.',
 			'books.language' => 'Bøgernes sprog',
 			'books.allLanguages' => 'Alle sprog',
@@ -10142,6 +10150,8 @@ extension on TranslationsDa {
 			'books.openApp' => 'Se appen ZTF Books',
 			'books.appNote' => 'Denne bog læses i appen ZTF Books.',
 			'books.bookPage' => 'Se bogens side',
+			'books.authorPage' => 'Se siden på ZTF Books',
+			'books.seeBook' => 'Se bogen',
 			'books.addReading' => 'Føj til min læsning',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} bog', other: '${n} bøger', ), 
 			_ => null,

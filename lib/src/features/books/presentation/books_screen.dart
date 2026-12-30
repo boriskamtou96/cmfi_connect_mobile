@@ -17,9 +17,11 @@ import '../application/books.dart';
 import '../domain/books_query.dart';
 import '../domain/catalog_book.dart';
 import 'book_widgets.dart';
+import 'daily_word_card.dart';
 
 /// Vous › Découvrir › Livres: the ZTF Books catalogue. One book put
-/// forward, the free ones, the new ones, the series, the topics; a search takes the place of all that.
+/// forward, the Daily Word, the free ones, the new ones, the authors, the
+/// series, the topics; a search takes the place of all that.
 @RoutePage()
 class BooksScreen extends HookConsumerWidget {
   const BooksScreen({super.key});
@@ -293,6 +295,10 @@ class _Shelves extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (home.featured case final book?) _Featured(book: book),
+        if (home.dailyWord case final word?) ...[
+          BooksHeading(t.dailyWord),
+          DailyWordCard(word: word),
+        ],
         if (free.isNotEmpty) ...[
           BooksHeading(
             t.freeRow,
@@ -304,8 +310,16 @@ class _Shelves extends StatelessWidget {
           BooksHeading(t.newest, onAll: () => open(t.newest, query)),
           BookRow(books: newest),
         ],
+        if (home.authors.isNotEmpty) ...[
+          BooksHeading(t.authors),
+          _Authors(authors: home.authors, language: home.language),
+        ],
         if (home.series.isNotEmpty) ...[
-          BooksHeading(t.series),
+          BooksHeading(
+            t.series,
+            onAll: () =>
+                context.router.push(BookSeriesRoute(language: home.language)),
+          ),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             clipBehavior: Clip.none,
@@ -318,8 +332,13 @@ class _Shelves extends StatelessWidget {
                   for (final series in home.series)
                     _SeriesCard(
                       series: series,
-                      onTap: () =>
-                          open(series.name, query.copyWith(series: series.id)),
+                      onTap: () => context.router.push(
+                        BookListRoute(
+                          title: series.name,
+                          about: series.description,
+                          query: query.copyWith(series: series.id),
+                        ),
+                      ),
                     ),
                 ],
               ),
@@ -327,7 +346,11 @@ class _Shelves extends StatelessWidget {
           ),
         ],
         if (home.topics.isNotEmpty) ...[
-          BooksHeading(t.topics),
+          BooksHeading(
+            t.topics,
+            onAll: () =>
+                context.router.push(BookTopicsRoute(language: home.language)),
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             child: Wrap(
@@ -465,6 +488,78 @@ class _Featured extends StatelessWidget {
   }
 }
 
+/// The authors, the one with the most books first.
+class _Authors extends StatelessWidget {
+  const _Authors({required this.authors, required this.language});
+
+  final List<BookAuthor> authors;
+  final String language;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      clipBehavior: Clip.none,
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final author in authors)
+            SizedBox(
+              width: 120,
+              child: MergeSemantics(
+                child: Semantics(
+                  button: true,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
+                    onTap: () => context.router.push(
+                      BookAuthorRoute(
+                        id: author.id,
+                        name: author.name,
+                        language: language,
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppSpacing.xs),
+                      child: Column(
+                        children: [
+                          AuthorPhoto(author: author, size: 88),
+                          const SizedBox(height: AppSpacing.sm),
+                          Text(
+                            author.name,
+                            textAlign: TextAlign.center,
+                            textDirection: contentDirection(author.name),
+                            style: const TextStyle(
+                              fontSize: 14.5,
+                              height: 1.25,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          if (author.count > 0) ...[
+                            const SizedBox(height: 2),
+                            Text(
+                              context.t.books.count(n: author.count),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: scheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 /// A series: three of its covers fanned out, its name, how many books.
 class _SeriesCard extends StatelessWidget {
   const _SeriesCard({required this.series, required this.onTap});
@@ -475,22 +570,6 @@ class _SeriesCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final covers = series.covers.take(3).toList();
-    // drawn behind first: the first cover comes on top
-    final fan = [
-      for (var index = covers.length - 1; index >= 0; index--)
-        PositionedDirectional(
-          start: index * 40,
-          bottom: 0,
-          child: BookCover(
-            title: '${series.name}$index',
-            coverUrl: covers[index],
-            width: 68 - index * 6,
-            whole: true,
-          ),
-        ),
-    ];
-
     return SizedBox(
       width: 188,
       child: MergeSemantics(
@@ -507,21 +586,7 @@ class _SeriesCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      height: 102,
-                      width: double.infinity,
-                      child: Stack(
-                        children: covers.isEmpty
-                            ? [
-                                BookCover(
-                                  title: series.name,
-                                  width: 68,
-                                  whole: true,
-                                ),
-                              ]
-                            : fan,
-                      ),
-                    ),
+                    SeriesFan(series: series),
                     const SizedBox(height: AppSpacing.lg),
                     Text(
                       series.name,

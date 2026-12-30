@@ -2838,8 +2838,11 @@ class _Translations$books$tr extends Translations$books$fr {
 	@override String get free => 'Ücretsiz';
 	@override String get freeRow => 'Ücretsiz okunacaklar';
 	@override String get newest => 'Yeniler';
+	@override String get dailyWord => 'Günün sözü';
+	@override String get authors => 'Yazarlar';
 	@override String get series => 'Seriler';
 	@override String get topics => 'Konular';
+	@override String get otherTopics => 'Diğer konular';
 	@override String get none => 'Eşleşen kitap yok.';
 	@override String get language => 'Kitapların dili';
 	@override String get allLanguages => 'Tüm diller';
@@ -2852,6 +2855,8 @@ class _Translations$books$tr extends Translations$books$fr {
 	@override String get openApp => 'ZTF Books uygulamasını gör';
 	@override String get appNote => 'Bu kitap ZTF Books uygulamasında okunur.';
 	@override String get bookPage => 'Kitabın sayfasını gör';
+	@override String get authorPage => 'ZTF Books sayfasını gör';
+	@override String get seeBook => 'Kitabı gör';
 	@override String get addReading => 'Okumalarıma ekle';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
 		one: '${n} kitap',
@@ -10130,8 +10135,11 @@ extension on TranslationsTr {
 			'books.free' => 'Ücretsiz',
 			'books.freeRow' => 'Ücretsiz okunacaklar',
 			'books.newest' => 'Yeniler',
+			'books.dailyWord' => 'Günün sözü',
+			'books.authors' => 'Yazarlar',
 			'books.series' => 'Seriler',
 			'books.topics' => 'Konular',
+			'books.otherTopics' => 'Diğer konular',
 			'books.none' => 'Eşleşen kitap yok.',
 			'books.language' => 'Kitapların dili',
 			'books.allLanguages' => 'Tüm diller',
@@ -10144,6 +10152,8 @@ extension on TranslationsTr {
 			'books.openApp' => 'ZTF Books uygulamasını gör',
 			'books.appNote' => 'Bu kitap ZTF Books uygulamasında okunur.',
 			'books.bookPage' => 'Kitabın sayfasını gör',
+			'books.authorPage' => 'ZTF Books sayfasını gör',
+			'books.seeBook' => 'Kitabı gör',
 			'books.addReading' => 'Okumalarıma ekle',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kitap', other: '${n} kitap', ), 
 			_ => null,

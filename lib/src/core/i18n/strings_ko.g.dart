@@ -2722,8 +2722,11 @@ class _Translations$books$ko extends Translations$books$fr {
 	@override String get free => '무료';
 	@override String get freeRow => '무료로 읽기 좋은 책';
 	@override String get newest => '새 책';
+	@override String get dailyWord => '오늘의 말씀';
+	@override String get authors => '저자';
 	@override String get series => '시리즈';
 	@override String get topics => '주제';
+	@override String get otherTopics => '기타 주제';
 	@override String get none => '맞는 책이 없습니다.';
 	@override String get language => '책의 언어';
 	@override String get allLanguages => '모든 언어';
@@ -2736,6 +2739,8 @@ class _Translations$books$ko extends Translations$books$fr {
 	@override String get openApp => 'ZTF Books 앱 보기';
 	@override String get appNote => '이 책은 ZTF Books 앱에서 읽을 수 있습니다.';
 	@override String get bookPage => '책 페이지 보기';
+	@override String get authorPage => 'ZTF Books에서 페이지 보기';
+	@override String get seeBook => '책 보기';
 	@override String get addReading => '내 독서에 추가';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '책 ${n}권',
@@ -9965,8 +9970,11 @@ extension on TranslationsKo {
 			'books.free' => '무료',
 			'books.freeRow' => '무료로 읽기 좋은 책',
 			'books.newest' => '새 책',
+			'books.dailyWord' => '오늘의 말씀',
+			'books.authors' => '저자',
 			'books.series' => '시리즈',
 			'books.topics' => '주제',
+			'books.otherTopics' => '기타 주제',
 			'books.none' => '맞는 책이 없습니다.',
 			'books.language' => '책의 언어',
 			'books.allLanguages' => '모든 언어',
@@ -9979,6 +9987,8 @@ extension on TranslationsKo {
 			'books.openApp' => 'ZTF Books 앱 보기',
 			'books.appNote' => '이 책은 ZTF Books 앱에서 읽을 수 있습니다.',
 			'books.bookPage' => '책 페이지 보기',
+			'books.authorPage' => 'ZTF Books에서 페이지 보기',
+			'books.seeBook' => '책 보기',
 			'books.addReading' => '내 독서에 추가',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '책 ${n}권', ), 
 			_ => null,

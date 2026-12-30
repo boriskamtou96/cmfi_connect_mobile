@@ -2838,8 +2838,11 @@ class _Translations$books$nb extends Translations$books$fr {
 	@override String get free => 'Gratis';
 	@override String get freeRow => 'Gratis å lese';
 	@override String get newest => 'Nyheter';
+	@override String get dailyWord => 'Dagens ord';
+	@override String get authors => 'Forfattere';
 	@override String get series => 'Serier';
 	@override String get topics => 'Temaer';
+	@override String get otherTopics => 'Andre emner';
 	@override String get none => 'Ingen bok passer.';
 	@override String get language => 'Språk på bøkene';
 	@override String get allLanguages => 'Alle språk';
@@ -2852,6 +2855,8 @@ class _Translations$books$nb extends Translations$books$fr {
 	@override String get openApp => 'Se appen ZTF Books';
 	@override String get appNote => 'Denne boken leses i appen ZTF Books.';
 	@override String get bookPage => 'Se siden til boken';
+	@override String get authorPage => 'Se siden på ZTF Books';
+	@override String get seeBook => 'Se boken';
 	@override String get addReading => 'Legg til i lesingen min';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
 		one: '${n} bok',
@@ -10122,8 +10127,11 @@ extension on TranslationsNb {
 			'books.free' => 'Gratis',
 			'books.freeRow' => 'Gratis å lese',
 			'books.newest' => 'Nyheter',
+			'books.dailyWord' => 'Dagens ord',
+			'books.authors' => 'Forfattere',
 			'books.series' => 'Serier',
 			'books.topics' => 'Temaer',
+			'books.otherTopics' => 'Andre emner',
 			'books.none' => 'Ingen bok passer.',
 			'books.language' => 'Språk på bøkene',
 			'books.allLanguages' => 'Alle språk',
@@ -10136,6 +10144,8 @@ extension on TranslationsNb {
 			'books.openApp' => 'Se appen ZTF Books',
 			'books.appNote' => 'Denne boken leses i appen ZTF Books.',
 			'books.bookPage' => 'Se siden til boken',
+			'books.authorPage' => 'Se siden på ZTF Books',
+			'books.seeBook' => 'Se boken',
 			'books.addReading' => 'Legg til i lesingen min',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} bok', other: '${n} bøker', ), 
 			_ => null,

@@ -1,6 +1,7 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/widgets/book_cover.dart';
 import 'package:cmfi_connect/src/features/books/domain/catalog_book.dart';
+import 'package:cmfi_connect/src/features/books/presentation/book_author_screen.dart';
 import 'package:cmfi_connect/src/features/books/presentation/book_list_screen.dart';
 import 'package:cmfi_connect/src/features/books/presentation/book_screen.dart';
 import 'package:cmfi_connect/src/features/books/presentation/book_widgets.dart';
@@ -64,7 +65,7 @@ void main() {
 
     await tester.tap(find.text('Français'));
     await tester.pumpAndSettle();
-    expect(find.text('3 livres'), findsOneWidget);
+    expect(find.widgetWithText(ListTile, '3 livres'), findsOneWidget);
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
@@ -181,6 +182,112 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('English'), findsOneWidget);
     expect(find.text('The way of life'), findsWidgets);
+  });
+
+  testWidgets('the Daily Word: whole, with its attribution and its page', (
+    tester,
+  ) async {
+    final app = await pumpApp(tester, token: 't', booksApi: FakeBooksApi());
+    await openBooks(tester);
+    const word = FakeBooksApi.sampleWord;
+
+    await scrollTo(tester, find.text(word.attribution));
+    expect(find.text('Parole du jour'), findsOneWidget);
+    final shown = tester.widget<Text>(find.text(word.text));
+    expect(shown.maxLines, isNull);
+    await tester.tap(find.text(word.attribution));
+    await tester.pumpAndSettle();
+    // the link as given, with the partner code
+    expect(app.links.opened.last.toString(), word.url);
+
+    await scrollTo(tester, find.text('Partager'));
+    await tester.tap(find.text('Partager'));
+    await tester.pumpAndSettle();
+    expect(
+      app.share.texts.last,
+      startsWith('${word.text}\n\n${word.attribution}\n${word.url}\n'),
+    );
+
+    await tester.tap(find.text('Voir le livre'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BookScreen), findsOneWidget);
+    expect(find.text('Un foyer modèle'), findsWidgets);
+  });
+
+  testWidgets('no Daily Word: nothing in its place', (tester) async {
+    await pumpApp(
+      tester,
+      token: 't',
+      booksApi: FakeBooksApi()..dailyWord = null,
+    );
+    await openBooks(tester);
+    expect(find.text('Parole du jour', skipOffstage: false), findsNothing);
+    expect(find.text('Nouveautés', skipOffstage: false), findsOneWidget);
+  });
+
+  testWidgets('an author: who they are, their books, their page', (
+    tester,
+  ) async {
+    final app = await pumpApp(tester, token: 't', booksApi: FakeBooksApi());
+    await openBooks(tester);
+    final author = find.descendant(
+      of: find.byType(BooksScreen),
+      matching: find.text('ZF'),
+    );
+    await scrollTo(tester, author);
+    await tester.tap(author);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(BookAuthorScreen), findsOneWidget);
+    expect(app.booksApi.authorsAsked, ['z-t-fomum fr']);
+    expect(app.booksApi.queriesAsked.last.author, 'z-t-fomum');
+    expect(find.text('Un scientifique et un homme de prière.'), findsOneWidget);
+    expect(find.text('3 livres'), findsOneWidget);
+    await tester.tap(find.text('Voir sa page sur ZTF Books'));
+    await tester.pumpAndSettle();
+    expect(
+      app.links.opened.last.toString(),
+      'https://web.ztfbooks.com/author/z-t-fomum',
+    );
+  });
+
+  testWidgets('the author of a book, from its page', (tester) async {
+    await pumpApp(tester, token: 't', booksApi: FakeBooksApi());
+    await openBooks(tester);
+    await openBook(tester, 'Un foyer modèle');
+    await tester.tap(find.text('Zacharias Tanee Fomum').first);
+    await tester.pumpAndSettle();
+    expect(find.byType(BookAuthorScreen), findsOneWidget);
+  });
+
+  testWidgets('all the series, and what one is about', (tester) async {
+    await pumpApp(tester, token: 't', booksApi: FakeBooksApi());
+    await openBooks(tester);
+    await scrollTo(tester, find.text('Séries'));
+    await tester.tap(find.bySemanticsLabel('Tout voir, Séries'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mettre Dieu au centre de la maison.'), findsOneWidget);
+    await tester.tap(find.text('La vie de famille').last);
+    await tester.pumpAndSettle();
+    expect(find.byType(BookListScreen), findsOneWidget);
+    expect(find.text('Mettre Dieu au centre de la maison.'), findsOneWidget);
+    expect(find.text('2 livres'), findsOneWidget);
+  });
+
+  testWidgets('all the topics, in their categories', (tester) async {
+    final app = await pumpApp(tester, token: 't', booksApi: FakeBooksApi());
+    await openBooks(tester);
+    await scrollTo(tester, find.text('Thèmes'));
+    await tester.tap(find.bySemanticsLabel('Tout voir, Thèmes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Prière et jeûne'), findsOneWidget);
+    // those of no category
+    expect(find.text('Autres thèmes'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ActionChip, 'Prière'));
+    await tester.pumpAndSettle();
+    expect(app.booksApi.queriesAsked.last.topic, 'priere');
+    expect(tile("L'école de la prière"), findsWidgets);
+    expect(tile('Un foyer modèle'), findsNothing);
   });
 
   testWidgets('added to « Mes lectures » in two taps', (tester) async {

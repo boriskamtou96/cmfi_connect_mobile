@@ -39,6 +39,18 @@ Future<BooksHome> booksHome(Ref ref) => ref
 Future<BookDetails> bookDetails(Ref ref, String id) =>
     ref.watch(booksApiProvider).book(id);
 
+@riverpod
+Future<BookAuthor> bookAuthor(Ref ref, String id, String language) =>
+    ref.watch(booksApiProvider).author(id, language: language);
+
+@riverpod
+Future<List<BookGroup>> bookSeries(Ref ref, String language) =>
+    ref.watch(booksApiProvider).series(language: language);
+
+@riverpod
+Future<List<TopicCategory>> bookTopics(Ref ref, String language) =>
+    ref.watch(booksApiProvider).topics(language: language);
+
 @freezed
 abstract class BooksState with _$BooksState {
   const factory BooksState({

@@ -5,6 +5,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/utils/text_direction.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../application/books.dart';
 import '../domain/books_query.dart';
@@ -14,9 +15,17 @@ import 'book_widgets.dart';
 /// names it, « Gratuit » narrows it.
 @RoutePage()
 class BookListScreen extends HookConsumerWidget {
-  const BookListScreen({required this.title, required this.query, super.key});
+  const BookListScreen({
+    required this.title,
+    required this.query,
+    this.about = '',
+    super.key,
+  });
 
   final String title;
+
+  /// A few words on it (a series).
+  final String about;
   final BooksQuery query;
 
   @override
@@ -37,6 +46,23 @@ class BookListScreen extends HookConsumerWidget {
         child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
+            if (about.isNotEmpty)
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    AppSpacing.lg,
+                    AppSpacing.sm,
+                    AppSpacing.lg,
+                    AppSpacing.xs,
+                  ),
+                  child: Text(
+                    about,
+                    textDirection: contentDirection(about),
+                    textAlign: pageStart(context),
+                    style: const TextStyle(fontSize: 16, height: 1.45),
+                  ),
+                ),
+              ),
             if (!query.freeOnly)
               SliverToBoxAdapter(
                 child: Padding(

@@ -3070,8 +3070,11 @@ class _Translations$books$ru extends Translations$books$fr {
 	@override String get free => 'Бесплатно';
 	@override String get freeRow => 'Читать бесплатно';
 	@override String get newest => 'Новинки';
+	@override String get dailyWord => 'Слово дня';
+	@override String get authors => 'Авторы';
 	@override String get series => 'Серии';
 	@override String get topics => 'Темы';
+	@override String get otherTopics => 'Другие темы';
 	@override String get none => 'Подходящих книг нет.';
 	@override String get language => 'Язык книг';
 	@override String get allLanguages => 'Все языки';
@@ -3084,6 +3087,8 @@ class _Translations$books$ru extends Translations$books$fr {
 	@override String get openApp => 'Открыть страницу приложения ZTF Books';
 	@override String get appNote => 'Эту книгу читают в приложении ZTF Books.';
 	@override String get bookPage => 'Открыть страницу книги';
+	@override String get authorPage => 'Открыть страницу на ZTF Books';
+	@override String get seeBook => 'Открыть книгу';
 	@override String get addReading => 'Добавить в моё чтение';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
 		one: '${n} книга',
@@ -10472,8 +10477,11 @@ extension on TranslationsRu {
 			'books.free' => 'Бесплатно',
 			'books.freeRow' => 'Читать бесплатно',
 			'books.newest' => 'Новинки',
+			'books.dailyWord' => 'Слово дня',
+			'books.authors' => 'Авторы',
 			'books.series' => 'Серии',
 			'books.topics' => 'Темы',
+			'books.otherTopics' => 'Другие темы',
 			'books.none' => 'Подходящих книг нет.',
 			'books.language' => 'Язык книг',
 			'books.allLanguages' => 'Все языки',
@@ -10486,6 +10494,8 @@ extension on TranslationsRu {
 			'books.openApp' => 'Открыть страницу приложения ZTF Books',
 			'books.appNote' => 'Эту книгу читают в приложении ZTF Books.',
 			'books.bookPage' => 'Открыть страницу книги',
+			'books.authorPage' => 'Открыть страницу на ZTF Books',
+			'books.seeBook' => 'Открыть книгу',
 			'books.addReading' => 'Добавить в моё чтение',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} книга', few: '${n} книги', many: '${n} книг', other: '${n} книги', ), 
 			_ => null,

@@ -3207,8 +3207,11 @@ class _Translations$books$ar extends Translations$books$fr {
 	@override String get free => 'مجاني';
 	@override String get freeRow => 'للقراءة مجانًا';
 	@override String get newest => 'الجديد';
+	@override String get dailyWord => 'كلمة اليوم';
+	@override String get authors => 'المؤلفون';
 	@override String get series => 'السلاسل';
 	@override String get topics => 'المواضيع';
+	@override String get otherTopics => 'مواضيع أخرى';
 	@override String get none => 'لا يوجد كتاب مطابق.';
 	@override String get language => 'لغة الكتب';
 	@override String get allLanguages => 'كل اللغات';
@@ -3221,6 +3224,8 @@ class _Translations$books$ar extends Translations$books$fr {
 	@override String get openApp => 'عرض تطبيق ZTF Books';
 	@override String get appNote => 'يُقرأ هذا الكتاب في تطبيق ZTF Books.';
 	@override String get bookPage => 'عرض صفحة الكتاب';
+	@override String get authorPage => 'عرض الصفحة على ZTF Books';
+	@override String get seeBook => 'عرض الكتاب';
 	@override String get addReading => 'أضف إلى قراءاتي';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: 'لا كتب',
@@ -10698,8 +10703,11 @@ extension on TranslationsAr {
 			'books.free' => 'مجاني',
 			'books.freeRow' => 'للقراءة مجانًا',
 			'books.newest' => 'الجديد',
+			'books.dailyWord' => 'كلمة اليوم',
+			'books.authors' => 'المؤلفون',
 			'books.series' => 'السلاسل',
 			'books.topics' => 'المواضيع',
+			'books.otherTopics' => 'مواضيع أخرى',
 			'books.none' => 'لا يوجد كتاب مطابق.',
 			'books.language' => 'لغة الكتب',
 			'books.allLanguages' => 'كل اللغات',
@@ -10712,6 +10720,8 @@ extension on TranslationsAr {
 			'books.openApp' => 'عرض تطبيق ZTF Books',
 			'books.appNote' => 'يُقرأ هذا الكتاب في تطبيق ZTF Books.',
 			'books.bookPage' => 'عرض صفحة الكتاب',
+			'books.authorPage' => 'عرض الصفحة على ZTF Books',
+			'books.seeBook' => 'عرض الكتاب',
 			'books.addReading' => 'أضف إلى قراءاتي',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا كتب', one: 'كتاب واحد', two: 'كتابان', few: '${n} كتب', many: '${n} كتابًا', other: '${n} كتاب', ), 
 			_ => null,

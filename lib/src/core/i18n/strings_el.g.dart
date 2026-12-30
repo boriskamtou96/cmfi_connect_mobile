@@ -2838,8 +2838,11 @@ class _Translations$books$el extends Translations$books$fr {
 	@override String get free => 'Δωρεάν';
 	@override String get freeRow => 'Για δωρεάν ανάγνωση';
 	@override String get newest => 'Νέα';
+	@override String get dailyWord => 'Λόγος της ημέρας';
+	@override String get authors => 'Συγγραφείς';
 	@override String get series => 'Σειρές';
 	@override String get topics => 'Θέματα';
+	@override String get otherTopics => 'Άλλα θέματα';
 	@override String get none => 'Κανένα βιβλίο δεν ταιριάζει.';
 	@override String get language => 'Γλώσσα των βιβλίων';
 	@override String get allLanguages => 'Όλες οι γλώσσες';
@@ -2852,6 +2855,8 @@ class _Translations$books$el extends Translations$books$fr {
 	@override String get openApp => 'Δες την εφαρμογή ZTF Books';
 	@override String get appNote => 'Αυτό το βιβλίο διαβάζεται στην εφαρμογή ZTF Books.';
 	@override String get bookPage => 'Δες τη σελίδα του βιβλίου';
+	@override String get authorPage => 'Δες τη σελίδα στο ZTF Books';
+	@override String get seeBook => 'Δες το βιβλίο';
 	@override String get addReading => 'Προσθήκη στα αναγνώσματά μου';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
 		one: '${n} βιβλίο',
@@ -10128,8 +10133,11 @@ extension on TranslationsEl {
 			'books.free' => 'Δωρεάν',
 			'books.freeRow' => 'Για δωρεάν ανάγνωση',
 			'books.newest' => 'Νέα',
+			'books.dailyWord' => 'Λόγος της ημέρας',
+			'books.authors' => 'Συγγραφείς',
 			'books.series' => 'Σειρές',
 			'books.topics' => 'Θέματα',
+			'books.otherTopics' => 'Άλλα θέματα',
 			'books.none' => 'Κανένα βιβλίο δεν ταιριάζει.',
 			'books.language' => 'Γλώσσα των βιβλίων',
 			'books.allLanguages' => 'Όλες οι γλώσσες',
@@ -10142,6 +10150,8 @@ extension on TranslationsEl {
 			'books.openApp' => 'Δες την εφαρμογή ZTF Books',
 			'books.appNote' => 'Αυτό το βιβλίο διαβάζεται στην εφαρμογή ZTF Books.',
 			'books.bookPage' => 'Δες τη σελίδα του βιβλίου',
+			'books.authorPage' => 'Δες τη σελίδα στο ZTF Books',
+			'books.seeBook' => 'Δες το βιβλίο',
 			'books.addReading' => 'Προσθήκη στα αναγνώσματά μου',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} βιβλίο', other: '${n} βιβλία', ), 
 			_ => null,

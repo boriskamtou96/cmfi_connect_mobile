@@ -109,13 +109,25 @@ class _Page extends HookConsumerWidget {
               children: [
                 _Head(
                   book: book,
-                  onAuthor: () => open(
-                    book.author,
-                    BooksQuery(author: book.author, language: book.language),
+                  onAuthor: () => context.router.push(
+                    BookAuthorRoute(
+                      // a server from before the authors finds by the name
+                      id: book.authorId.isEmpty ? book.author : book.authorId,
+                      name: book.author,
+                      language: book.language,
+                    ),
                   ),
                 ),
                 _Actions(book: book),
-                if (book.description.isNotEmpty) _About(text: book.description),
+                if (book.description.isNotEmpty) ...[
+                  BooksHeading(context.t.books.about),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                    ),
+                    child: FoldedText(book.description),
+                  ),
+                ],
                 if (book.topics.isNotEmpty)
                   Padding(
                     padding: const EdgeInsetsDirectional.fromSTEB(
@@ -504,68 +516,6 @@ class _Actions extends ConsumerWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// « À propos du livre »: its first lines, the rest on a tap.
-class _About extends HookWidget {
-  const _About({required this.text});
-
-  final String text;
-
-  static const _lines = 7;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.t.books;
-    final open = useState(false);
-    const style = TextStyle(fontSize: 16, height: 1.5);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        BooksHeading(t.about),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final base = DefaultTextStyle.of(context).style.merge(style);
-              final painter = TextPainter(
-                text: TextSpan(text: text, style: base),
-                maxLines: _lines,
-                textDirection: contentDirection(text),
-                textScaler: MediaQuery.textScalerOf(context),
-              )..layout(maxWidth: constraints.maxWidth);
-              final long = painter.didExceedMaxLines;
-              painter.dispose();
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    text,
-                    maxLines: open.value || !long ? null : _lines,
-                    overflow: open.value || !long
-                        ? null
-                        : TextOverflow.ellipsis,
-                    textDirection: contentDirection(text),
-                    style: style,
-                  ),
-                  if (long && !open.value)
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: TextButton(
-                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                        onPressed: () => open.value = true,
-                        child: Text(t.readMore),
-                      ),
-                    ),
-                ],
-              );
-            },
-          ),
-        ),
-      ],
     );
   }
 }

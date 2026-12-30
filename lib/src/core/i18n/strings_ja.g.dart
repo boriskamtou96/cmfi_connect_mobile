@@ -2722,8 +2722,11 @@ class _Translations$books$ja extends Translations$books$fr {
 	@override String get free => '無料';
 	@override String get freeRow => '無料で読める本';
 	@override String get newest => '新着';
+	@override String get dailyWord => '今日のことば';
+	@override String get authors => '著者';
 	@override String get series => 'シリーズ';
 	@override String get topics => 'テーマ';
+	@override String get otherTopics => 'その他のテーマ';
 	@override String get none => '該当する本はありません。';
 	@override String get language => '本の言語';
 	@override String get allLanguages => 'すべての言語';
@@ -2736,6 +2739,8 @@ class _Translations$books$ja extends Translations$books$fr {
 	@override String get openApp => 'ZTF Books アプリを見る';
 	@override String get appNote => 'この本は ZTF Books アプリで読めます。';
 	@override String get bookPage => '本のページを見る';
+	@override String get authorPage => 'ZTF Books のページを見る';
+	@override String get seeBook => '本を見る';
 	@override String get addReading => '自分の読書に追加';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n}冊',
@@ -9967,8 +9972,11 @@ extension on TranslationsJa {
 			'books.free' => '無料',
 			'books.freeRow' => '無料で読める本',
 			'books.newest' => '新着',
+			'books.dailyWord' => '今日のことば',
+			'books.authors' => '著者',
 			'books.series' => 'シリーズ',
 			'books.topics' => 'テーマ',
+			'books.otherTopics' => 'その他のテーマ',
 			'books.none' => '該当する本はありません。',
 			'books.language' => '本の言語',
 			'books.allLanguages' => 'すべての言語',
@@ -9981,6 +9989,8 @@ extension on TranslationsJa {
 			'books.openApp' => 'ZTF Books アプリを見る',
 			'books.appNote' => 'この本は ZTF Books アプリで読めます。',
 			'books.bookPage' => '本のページを見る',
+			'books.authorPage' => 'ZTF Books のページを見る',
+			'books.seeBook' => '本を見る',
 			'books.addReading' => '自分の読書に追加',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}冊', ), 
 			_ => null,

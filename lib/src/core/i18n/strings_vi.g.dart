@@ -2722,8 +2722,11 @@ class _Translations$books$vi extends Translations$books$fr {
 	@override String get free => 'Miễn phí';
 	@override String get freeRow => 'Đọc miễn phí';
 	@override String get newest => 'Sách mới';
+	@override String get dailyWord => 'Lời mỗi ngày';
+	@override String get authors => 'Tác giả';
 	@override String get series => 'Bộ sách';
 	@override String get topics => 'Chủ đề';
+	@override String get otherTopics => 'Chủ đề khác';
 	@override String get none => 'Không có sách phù hợp.';
 	@override String get language => 'Ngôn ngữ của sách';
 	@override String get allLanguages => 'Tất cả ngôn ngữ';
@@ -2736,6 +2739,8 @@ class _Translations$books$vi extends Translations$books$fr {
 	@override String get openApp => 'Xem ứng dụng ZTF Books';
 	@override String get appNote => 'Cuốn sách này được đọc trong ứng dụng ZTF Books.';
 	@override String get bookPage => 'Xem trang của cuốn sách';
+	@override String get authorPage => 'Xem trang trên ZTF Books';
+	@override String get seeBook => 'Xem sách';
 	@override String get addReading => 'Thêm vào sách tôi đọc';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} cuốn sách',
@@ -9959,8 +9964,11 @@ extension on TranslationsVi {
 			'books.free' => 'Miễn phí',
 			'books.freeRow' => 'Đọc miễn phí',
 			'books.newest' => 'Sách mới',
+			'books.dailyWord' => 'Lời mỗi ngày',
+			'books.authors' => 'Tác giả',
 			'books.series' => 'Bộ sách',
 			'books.topics' => 'Chủ đề',
+			'books.otherTopics' => 'Chủ đề khác',
 			'books.none' => 'Không có sách phù hợp.',
 			'books.language' => 'Ngôn ngữ của sách',
 			'books.allLanguages' => 'Tất cả ngôn ngữ',
@@ -9973,6 +9981,8 @@ extension on TranslationsVi {
 			'books.openApp' => 'Xem ứng dụng ZTF Books',
 			'books.appNote' => 'Cuốn sách này được đọc trong ứng dụng ZTF Books.',
 			'books.bookPage' => 'Xem trang của cuốn sách',
+			'books.authorPage' => 'Xem trang trên ZTF Books',
+			'books.seeBook' => 'Xem sách',
 			'books.addReading' => 'Thêm vào sách tôi đọc',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} cuốn sách', ), 
 			_ => null,

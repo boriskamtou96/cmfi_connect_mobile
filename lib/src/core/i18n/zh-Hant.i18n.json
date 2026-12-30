@@ -4415,8 +4415,11 @@
     "free": "免費",
     "freeRow": "免費閱讀",
     "newest": "新書",
+    "dailyWord": "每日話語",
+    "authors": "作者",
     "series": "系列",
     "topics": "主題",
+    "otherTopics": "其他主題",
     "none": "沒有符合的書籍。",
     "language": "書籍語言",
     "allLanguages": "所有語言",
@@ -4429,6 +4432,8 @@
     "openApp": "查看 ZTF Books 應用程式",
     "appNote": "本書可在 ZTF Books 應用程式中閱讀。",
     "bookPage": "查看書籍頁面",
+    "authorPage": "在 ZTF Books 查看主頁",
+    "seeBook": "查看書籍",
     "addReading": "加入我的閱讀",
     "count(plural, param=n)": {
       "other": "{n} 本書"

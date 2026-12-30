@@ -57,8 +57,23 @@ Appliqué le 29/12/2026 sur la branche `dev`, avec l'accord de l'utilisateur ; e
 - `api/reading.go` : « Mes lectures » accepte leurs couvertures.
 - Aucune migration.
 
-L'accès de production se demande à part, à ZTF Books (« Account › Developer »).
+L'accès de production est accordé depuis le 29/12/2026 : 300 appels par minute, sans limite par jour. La clé `ztf_live_…` se crée dans « Account › Developer » et va dans le `.env` du serveur de production.
+
+## Toutes les API (30/12/2026)
+
+Demande de l'utilisateur : intégrer toutes les API. Il manquait la Parole du jour, les auteurs, les séries, les catégories de thèmes et les photos d'auteurs.
+
+| ZTF Books | Notre serveur | L'app |
+|---|---|---|
+| `/daily-word` | `daily_word` dans `/v1/books/home` | Carte « Parole du jour » |
+| `/authors`, `/authors/{id}`, `/author-photos` | `authors` dans l'accueil, `/v1/books/authors/:id` | Rangée « Auteurs », page d'un auteur |
+| `/series` | `/v1/books/series`, avec une présentation | « Séries › Tout voir » |
+| `/categories` (contient les thèmes de `/topics`) | `/v1/books/topics` | « Thèmes › Tout voir » |
+
+- Leurs conditions pour la Parole du jour : le texte et sa mention, entiers, ensemble, dans leur langue, avec le lien donné. La carte ne coupe jamais le texte ; la mention ouvre sa page ; le partage envoie les trois. En français pour les livres français, sinon en anglais.
+- Auteurs, séries et catégories sont lus une fois par jour, après les livres : s'ils échouent, les livres restent là. La Parole est lue une fois par jour et par langue ; en cas de panne, celle de la veille reste (vu pour de vrai le 30/12/2026 : leur service a répondu 502, l'app a gardé les livres).
+- Une présentation de série qui répète son nom n'est pas montrée.
 
 ## Tests
 
-`test/features/books/` : l'interrupteur, les rayons, la langue, la recherche, un livre gratuit et un livre payant (sans prix), « Mes lectures », la pagination et sa panne, hors ligne, 200 % en français et en arabe, le JSON de l'API.
+`test/features/books/` : l'interrupteur, les rayons, la langue, la recherche, un livre gratuit et un livre payant (sans prix), « Mes lectures », la pagination et sa panne, hors ligne, 200 % en français et en arabe, le JSON de l'API, la Parole du jour (entière, sa mention, son lien, son partage), un auteur, toutes les séries, tous les thèmes.

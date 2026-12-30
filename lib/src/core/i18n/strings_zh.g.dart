@@ -2735,8 +2735,11 @@ class Translations$books$zh extends Translations$books$fr {
 	@override String get free => '免费';
 	@override String get freeRow => '免费阅读';
 	@override String get newest => '新书';
+	@override String get dailyWord => '每日话语';
+	@override String get authors => '作者';
 	@override String get series => '系列';
 	@override String get topics => '主题';
+	@override String get otherTopics => '其他主题';
 	@override String get none => '没有符合的图书。';
 	@override String get language => '图书语言';
 	@override String get allLanguages => '所有语言';
@@ -2749,6 +2752,8 @@ class Translations$books$zh extends Translations$books$fr {
 	@override String get openApp => '查看 ZTF Books 应用';
 	@override String get appNote => '本书可在 ZTF Books 应用中阅读。';
 	@override String get bookPage => '查看图书页面';
+	@override String get authorPage => '在 ZTF Books 查看主页';
+	@override String get seeBook => '查看图书';
 	@override String get addReading => '加入我的阅读';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 本书',
@@ -9965,8 +9970,11 @@ extension on TranslationsZh {
 			'books.free' => '免费',
 			'books.freeRow' => '免费阅读',
 			'books.newest' => '新书',
+			'books.dailyWord' => '每日话语',
+			'books.authors' => '作者',
 			'books.series' => '系列',
 			'books.topics' => '主题',
+			'books.otherTopics' => '其他主题',
 			'books.none' => '没有符合的图书。',
 			'books.language' => '图书语言',
 			'books.allLanguages' => '所有语言',
@@ -9979,6 +9987,8 @@ extension on TranslationsZh {
 			'books.openApp' => '查看 ZTF Books 应用',
 			'books.appNote' => '本书可在 ZTF Books 应用中阅读。',
 			'books.bookPage' => '查看图书页面',
+			'books.authorPage' => '在 ZTF Books 查看主页',
+			'books.seeBook' => '查看图书',
 			'books.addReading' => '加入我的阅读',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 本书', ), 
 			_ => null,

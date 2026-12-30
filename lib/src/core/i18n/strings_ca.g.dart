@@ -2838,8 +2838,11 @@ class _Translations$books$ca extends Translations$books$fr {
 	@override String get free => 'Gratuït';
 	@override String get freeRow => 'Per llegir gratis';
 	@override String get newest => 'Novetats';
+	@override String get dailyWord => 'Paraula del dia';
+	@override String get authors => 'Autors';
 	@override String get series => 'Sèries';
 	@override String get topics => 'Temes';
+	@override String get otherTopics => 'Altres temes';
 	@override String get none => 'Cap llibre no coincideix.';
 	@override String get language => 'Llengua dels llibres';
 	@override String get allLanguages => 'Totes les llengües';
@@ -2852,6 +2855,8 @@ class _Translations$books$ca extends Translations$books$fr {
 	@override String get openApp => 'Veure l\'app ZTF Books';
 	@override String get appNote => 'Aquest llibre es llegeix a l\'app ZTF Books.';
 	@override String get bookPage => 'Veure la pàgina del llibre';
+	@override String get authorPage => 'Veure la seva pàgina a ZTF Books';
+	@override String get seeBook => 'Veure el llibre';
 	@override String get addReading => 'Afegeix a les meves lectures';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
 		one: '${n} llibre',
@@ -10128,8 +10133,11 @@ extension on TranslationsCa {
 			'books.free' => 'Gratuït',
 			'books.freeRow' => 'Per llegir gratis',
 			'books.newest' => 'Novetats',
+			'books.dailyWord' => 'Paraula del dia',
+			'books.authors' => 'Autors',
 			'books.series' => 'Sèries',
 			'books.topics' => 'Temes',
+			'books.otherTopics' => 'Altres temes',
 			'books.none' => 'Cap llibre no coincideix.',
 			'books.language' => 'Llengua dels llibres',
 			'books.allLanguages' => 'Totes les llengües',
@@ -10142,6 +10150,8 @@ extension on TranslationsCa {
 			'books.openApp' => 'Veure l\'app ZTF Books',
 			'books.appNote' => 'Aquest llibre es llegeix a l\'app ZTF Books.',
 			'books.bookPage' => 'Veure la pàgina del llibre',
+			'books.authorPage' => 'Veure la seva pàgina a ZTF Books',
+			'books.seeBook' => 'Veure el llibre',
 			'books.addReading' => 'Afegeix a les meves lectures',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} llibre', other: '${n} llibres', ), 
 			_ => null,

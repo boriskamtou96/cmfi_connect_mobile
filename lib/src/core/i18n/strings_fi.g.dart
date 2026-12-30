@@ -2838,8 +2838,11 @@ class _Translations$books$fi extends Translations$books$fr {
 	@override String get free => 'Ilmainen';
 	@override String get freeRow => 'Ilmaiseksi luettavissa';
 	@override String get newest => 'Uutuudet';
+	@override String get dailyWord => 'Päivän sana';
+	@override String get authors => 'Kirjailijat';
 	@override String get series => 'Sarjat';
 	@override String get topics => 'Aiheet';
+	@override String get otherTopics => 'Muut aiheet';
 	@override String get none => 'Yksikään kirja ei täsmää.';
 	@override String get language => 'Kirjojen kieli';
 	@override String get allLanguages => 'Kaikki kielet';
@@ -2852,6 +2855,8 @@ class _Translations$books$fi extends Translations$books$fr {
 	@override String get openApp => 'Näytä ZTF Books -sovellus';
 	@override String get appNote => 'Tämä kirja luetaan ZTF Books -sovelluksessa.';
 	@override String get bookPage => 'Näytä kirjan sivu';
+	@override String get authorPage => 'Katso sivu ZTF Booksissa';
+	@override String get seeBook => 'Katso kirja';
 	@override String get addReading => 'Lisää lukemisiini';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
 		one: '${n} kirja',
@@ -10128,8 +10133,11 @@ extension on TranslationsFi {
 			'books.free' => 'Ilmainen',
 			'books.freeRow' => 'Ilmaiseksi luettavissa',
 			'books.newest' => 'Uutuudet',
+			'books.dailyWord' => 'Päivän sana',
+			'books.authors' => 'Kirjailijat',
 			'books.series' => 'Sarjat',
 			'books.topics' => 'Aiheet',
+			'books.otherTopics' => 'Muut aiheet',
 			'books.none' => 'Yksikään kirja ei täsmää.',
 			'books.language' => 'Kirjojen kieli',
 			'books.allLanguages' => 'Kaikki kielet',
@@ -10142,6 +10150,8 @@ extension on TranslationsFi {
 			'books.openApp' => 'Näytä ZTF Books -sovellus',
 			'books.appNote' => 'Tämä kirja luetaan ZTF Books -sovelluksessa.',
 			'books.bookPage' => 'Näytä kirjan sivu',
+			'books.authorPage' => 'Katso sivu ZTF Booksissa',
+			'books.seeBook' => 'Katso kirja',
 			'books.addReading' => 'Lisää lukemisiini',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} kirja', other: '${n} kirjaa', ), 
 			_ => null,

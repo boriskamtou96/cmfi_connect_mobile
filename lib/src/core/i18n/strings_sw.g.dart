@@ -2838,8 +2838,11 @@ class _Translations$books$sw extends Translations$books$fr {
 	@override String get free => 'Bure';
 	@override String get freeRow => 'Vya kusoma bure';
 	@override String get newest => 'Vipya';
+	@override String get dailyWord => 'Neno la siku';
+	@override String get authors => 'Waandishi';
 	@override String get series => 'Mifululizo';
 	@override String get topics => 'Mada';
+	@override String get otherTopics => 'Mada nyingine';
 	@override String get none => 'Hakuna kitabu kinacholingana.';
 	@override String get language => 'Lugha ya vitabu';
 	@override String get allLanguages => 'Lugha zote';
@@ -2852,6 +2855,8 @@ class _Translations$books$sw extends Translations$books$fr {
 	@override String get openApp => 'Tazama programu ya ZTF Books';
 	@override String get appNote => 'Kitabu hiki kinasomwa kwenye programu ya ZTF Books.';
 	@override String get bookPage => 'Tazama ukurasa wa kitabu';
+	@override String get authorPage => 'Tazama ukurasa kwenye ZTF Books';
+	@override String get seeBook => 'Tazama kitabu';
 	@override String get addReading => 'Ongeza kwenye usomaji wangu';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
 		one: 'Kitabu ${n}',
@@ -10128,8 +10133,11 @@ extension on TranslationsSw {
 			'books.free' => 'Bure',
 			'books.freeRow' => 'Vya kusoma bure',
 			'books.newest' => 'Vipya',
+			'books.dailyWord' => 'Neno la siku',
+			'books.authors' => 'Waandishi',
 			'books.series' => 'Mifululizo',
 			'books.topics' => 'Mada',
+			'books.otherTopics' => 'Mada nyingine',
 			'books.none' => 'Hakuna kitabu kinacholingana.',
 			'books.language' => 'Lugha ya vitabu',
 			'books.allLanguages' => 'Lugha zote',
@@ -10142,6 +10150,8 @@ extension on TranslationsSw {
 			'books.openApp' => 'Tazama programu ya ZTF Books',
 			'books.appNote' => 'Kitabu hiki kinasomwa kwenye programu ya ZTF Books.',
 			'books.bookPage' => 'Tazama ukurasa wa kitabu',
+			'books.authorPage' => 'Tazama ukurasa kwenye ZTF Books',
+			'books.seeBook' => 'Tazama kitabu',
 			'books.addReading' => 'Ongeza kwenye usomaji wangu',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Kitabu ${n}', other: 'Vitabu ${n}', ), 
 			_ => null,

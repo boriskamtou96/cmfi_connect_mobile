@@ -4415,8 +4415,11 @@
     "free": "Miễn phí",
     "freeRow": "Đọc miễn phí",
     "newest": "Sách mới",
+    "dailyWord": "Lời mỗi ngày",
+    "authors": "Tác giả",
     "series": "Bộ sách",
     "topics": "Chủ đề",
+    "otherTopics": "Chủ đề khác",
     "none": "Không có sách phù hợp.",
     "language": "Ngôn ngữ của sách",
     "allLanguages": "Tất cả ngôn ngữ",
@@ -4429,6 +4432,8 @@
     "openApp": "Xem ứng dụng ZTF Books",
     "appNote": "Cuốn sách này được đọc trong ứng dụng ZTF Books.",
     "bookPage": "Xem trang của cuốn sách",
+    "authorPage": "Xem trang trên ZTF Books",
+    "seeBook": "Xem sách",
     "addReading": "Thêm vào sách tôi đọc",
     "count(plural, param=n)": {
       "other": "{n} cuốn sách"

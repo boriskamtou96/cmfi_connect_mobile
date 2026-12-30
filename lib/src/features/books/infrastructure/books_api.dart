@@ -52,6 +52,42 @@ class BooksApi {
     );
     return BookDetails.fromJson(response.content);
   });
+
+  /// Who they are, in French or in English after [language], and how many
+  /// books they have in it.
+  Future<BookAuthor> author(String id, {String language = ''}) =>
+      apiCall(() async {
+        final response = await _dio.get<Map<String, dynamic>>(
+          '/books/authors/${Uri.encodeComponent(id)}',
+          queryParameters: {if (language.isNotEmpty) 'language': language},
+        );
+        return BookAuthor.fromJson(response.content);
+      });
+
+  /// All the series with books in [language], the biggest first.
+  Future<List<BookGroup>> series({String language = ''}) => apiCall(() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      '/books/series',
+      queryParameters: {if (language.isNotEmpty) 'language': language},
+    );
+    return [
+      for (final json in response.contentList)
+        BookGroup.fromJson(json as Map<String, dynamic>),
+    ];
+  });
+
+  /// All the topics with books in [language], in their categories.
+  Future<List<TopicCategory>> topics({String language = ''}) =>
+      apiCall(() async {
+        final response = await _dio.get<Map<String, dynamic>>(
+          '/books/topics',
+          queryParameters: {if (language.isNotEmpty) 'language': language},
+        );
+        return [
+          for (final json in response.contentList)
+            TopicCategory.fromJson(json as Map<String, dynamic>),
+        ];
+      });
 }
 
 @Riverpod(keepAlive: true)

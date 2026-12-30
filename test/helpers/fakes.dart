@@ -5044,6 +5044,17 @@ class FakeBooksApi implements BooksApi {
 
   /// The same book in other languages, by its id.
   final editions = <String, List<BookEdition>>{};
+  DailyWord? dailyWord = sampleWord;
+  final authorsAsked = <String>[];
+
+  static const sampleWord = DailyWord(
+    text: 'Nous sommes appelés à aimer par la foi.',
+    attribution:
+        'Parole du jour tirée de « Un foyer modèle » de Zacharias Tanee '
+        'Fomum, sur ZTF Books.',
+    url: 'https://web.ztfbooks.com/word/fr/2026-12-30?utm_source=cmfi',
+    bookId: 'un-foyer-modele',
+  );
   final homesAsked = <String>[];
   final queriesAsked = <BooksQuery>[];
   final pagesAsked = <int>[];
@@ -5056,6 +5067,7 @@ class FakeBooksApi implements BooksApi {
       id: 'un-foyer-modele',
       title: 'Un foyer modèle',
       author: 'Zacharias Tanee Fomum',
+      authorId: 'z-t-fomum',
       language: 'fr',
       languageName: 'Français',
       series: 'La vie de famille',
@@ -5072,6 +5084,7 @@ class FakeBooksApi implements BooksApi {
       id: 'les-enfants',
       title: 'Les enfants, un héritage',
       author: 'Zacharias Tanee Fomum',
+      authorId: 'z-t-fomum',
       language: 'fr',
       languageName: 'Français',
       series: 'La vie de famille',
@@ -5085,6 +5098,7 @@ class FakeBooksApi implements BooksApi {
       id: 'l-ecole-de-la-priere',
       title: "L'école de la prière",
       author: 'Zacharias Tanee Fomum',
+      authorId: 'z-t-fomum',
       language: 'fr',
       languageName: 'Français',
       pages: 210,
@@ -5095,6 +5109,7 @@ class FakeBooksApi implements BooksApi {
       id: 'the-way-of-life',
       title: 'The way of life',
       author: 'Zacharias Tanee Fomum',
+      authorId: 'z-t-fomum',
       language: 'en',
       languageName: 'English',
       free: true,
@@ -5130,6 +5145,8 @@ class FakeBooksApi implements BooksApi {
           BookLanguage(code: code, name: name, count: _in(code).length),
       ],
       featured: shown.firstOrNull,
+      dailyWord: dailyWord,
+      authors: _authors(shown),
       free: [
         for (final book in shown)
           if (book.free) book,
@@ -5141,6 +5158,7 @@ class FakeBooksApi implements BooksApi {
             id: 'vie-de-famille',
             name: 'La vie de famille',
             count: 2,
+            description: 'Mettre Dieu au centre de la maison.',
             covers: [
               for (final book in shown)
                 if (book.seriesId.isNotEmpty) book.coverUrl,
@@ -5151,6 +5169,40 @@ class FakeBooksApi implements BooksApi {
         if (shown.isNotEmpty) ...const [_family, _prayer],
       ],
     );
+  }
+
+  List<BookAuthor> _authors(List<CatalogBook> shown) => [
+    if (shown.any((book) => book.authorId.isNotEmpty))
+      BookAuthor(
+        id: 'z-t-fomum',
+        name: 'Zacharias Tanee Fomum',
+        count: shown.where((book) => book.authorId.isNotEmpty).length,
+      ),
+  ];
+
+  @override
+  Future<BookAuthor> author(String id, {String language = ''}) async {
+    authorsAsked.add('$id $language');
+    _check();
+    return _authors(_in(language)).single.copyWith(
+      bio: 'Un scientifique et un homme de prière.',
+      url: 'https://web.ztfbooks.com/author/z-t-fomum',
+    );
+  }
+
+  @override
+  Future<List<BookGroup>> series({String language = ''}) async {
+    _check();
+    return (await home(language: language)).series;
+  }
+
+  @override
+  Future<List<TopicCategory>> topics({String language = ''}) async {
+    _check();
+    return const [
+      TopicCategory(name: 'Prière et jeûne', topics: [_prayer]),
+      TopicCategory(topics: [_family]),
+    ];
   }
 
   @override
@@ -5172,7 +5224,7 @@ class FakeBooksApi implements BooksApi {
         if ((words.isEmpty ||
                 '${book.title} ${book.author}'.toLowerCase().contains(words)) &&
             (query.series.isEmpty || book.seriesId == query.series) &&
-            (query.author.isEmpty || book.author == query.author) &&
+            (query.author.isEmpty || book.authorId == query.author) &&
             (query.topic.isEmpty ||
                 book.topics.any((topic) => topic.id == query.topic)) &&
             (!query.freeOnly || book.free))

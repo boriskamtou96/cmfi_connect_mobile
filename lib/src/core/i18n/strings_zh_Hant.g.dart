@@ -2723,8 +2723,11 @@ class _Translations$books$zh_Hant extends Translations$books$zh {
 	@override String get free => '免費';
 	@override String get freeRow => '免費閱讀';
 	@override String get newest => '新書';
+	@override String get dailyWord => '每日話語';
+	@override String get authors => '作者';
 	@override String get series => '系列';
 	@override String get topics => '主題';
+	@override String get otherTopics => '其他主題';
 	@override String get none => '沒有符合的書籍。';
 	@override String get language => '書籍語言';
 	@override String get allLanguages => '所有語言';
@@ -2737,6 +2740,8 @@ class _Translations$books$zh_Hant extends Translations$books$zh {
 	@override String get openApp => '查看 ZTF Books 應用程式';
 	@override String get appNote => '本書可在 ZTF Books 應用程式中閱讀。';
 	@override String get bookPage => '查看書籍頁面';
+	@override String get authorPage => '在 ZTF Books 查看主頁';
+	@override String get seeBook => '查看書籍';
 	@override String get addReading => '加入我的閱讀';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 本書',
@@ -9960,8 +9965,11 @@ extension on TranslationsZhHant {
 			'books.free' => '免費',
 			'books.freeRow' => '免費閱讀',
 			'books.newest' => '新書',
+			'books.dailyWord' => '每日話語',
+			'books.authors' => '作者',
 			'books.series' => '系列',
 			'books.topics' => '主題',
+			'books.otherTopics' => '其他主題',
 			'books.none' => '沒有符合的書籍。',
 			'books.language' => '書籍語言',
 			'books.allLanguages' => '所有語言',
@@ -9974,6 +9982,8 @@ extension on TranslationsZhHant {
 			'books.openApp' => '查看 ZTF Books 應用程式',
 			'books.appNote' => '本書可在 ZTF Books 應用程式中閱讀。',
 			'books.bookPage' => '查看書籍頁面',
+			'books.authorPage' => '在 ZTF Books 查看主頁',
+			'books.seeBook' => '查看書籍',
 			'books.addReading' => '加入我的閱讀',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 本書', ), 
 			_ => null,

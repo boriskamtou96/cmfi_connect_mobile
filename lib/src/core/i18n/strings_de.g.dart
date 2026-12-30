@@ -2837,8 +2837,11 @@ class _Translations$books$de extends Translations$books$fr {
 	@override String get free => 'Kostenlos';
 	@override String get freeRow => 'Kostenlos lesen';
 	@override String get newest => 'Neuheiten';
+	@override String get dailyWord => 'Wort des Tages';
+	@override String get authors => 'Autoren';
 	@override String get series => 'Reihen';
 	@override String get topics => 'Themen';
+	@override String get otherTopics => 'Weitere Themen';
 	@override String get none => 'Kein passendes Buch.';
 	@override String get language => 'Sprache der Bücher';
 	@override String get allLanguages => 'Alle Sprachen';
@@ -2851,6 +2854,8 @@ class _Translations$books$de extends Translations$books$fr {
 	@override String get openApp => 'Zur App ZTF Books';
 	@override String get appNote => 'Dieses Buch liest du in der App ZTF Books.';
 	@override String get bookPage => 'Zur Seite des Buches';
+	@override String get authorPage => 'Seite auf ZTF Books ansehen';
+	@override String get seeBook => 'Buch ansehen';
 	@override String get addReading => 'Zu meinen Büchern hinzufügen';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: '${n} Buch',
@@ -10111,8 +10116,11 @@ extension on TranslationsDe {
 			'books.free' => 'Kostenlos',
 			'books.freeRow' => 'Kostenlos lesen',
 			'books.newest' => 'Neuheiten',
+			'books.dailyWord' => 'Wort des Tages',
+			'books.authors' => 'Autoren',
 			'books.series' => 'Reihen',
 			'books.topics' => 'Themen',
+			'books.otherTopics' => 'Weitere Themen',
 			'books.none' => 'Kein passendes Buch.',
 			'books.language' => 'Sprache der Bücher',
 			'books.allLanguages' => 'Alle Sprachen',
@@ -10125,6 +10133,8 @@ extension on TranslationsDe {
 			'books.openApp' => 'Zur App ZTF Books',
 			'books.appNote' => 'Dieses Buch liest du in der App ZTF Books.',
 			'books.bookPage' => 'Zur Seite des Buches',
+			'books.authorPage' => 'Seite auf ZTF Books ansehen',
+			'books.seeBook' => 'Buch ansehen',
 			'books.addReading' => 'Zu meinen Büchern hinzufügen',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Buch', other: '${n} Bücher', ), 
 			_ => null,

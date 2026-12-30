@@ -4418,8 +4418,11 @@
     "free": "무료",
     "freeRow": "무료로 읽기 좋은 책",
     "newest": "새 책",
+    "dailyWord": "오늘의 말씀",
+    "authors": "저자",
     "series": "시리즈",
     "topics": "주제",
+    "otherTopics": "기타 주제",
     "none": "맞는 책이 없습니다.",
     "language": "책의 언어",
     "allLanguages": "모든 언어",
@@ -4432,6 +4435,8 @@
     "openApp": "ZTF Books 앱 보기",
     "appNote": "이 책은 ZTF Books 앱에서 읽을 수 있습니다.",
     "bookPage": "책 페이지 보기",
+    "authorPage": "ZTF Books에서 페이지 보기",
+    "seeBook": "책 보기",
     "addReading": "내 독서에 추가",
     "count(plural, param=n)": {
       "other": "책 {n}권"

@@ -28,8 +28,11 @@ import '../features/bible/presentation/memory_screen.dart';
 import '../features/bible/presentation/note_editor_screen.dart';
 import '../features/bible/presentation/verse_images_screen.dart';
 import '../features/books/domain/books_query.dart';
+import '../features/books/presentation/book_author_screen.dart';
 import '../features/books/presentation/book_list_screen.dart';
 import '../features/books/presentation/book_screen.dart';
+import '../features/books/presentation/book_series_screen.dart';
+import '../features/books/presentation/book_topics_screen.dart';
 import '../features/books/presentation/books_screen.dart';
 import '../features/disciples/presentation/disciple_reports_screen.dart';
 import '../features/disciples/presentation/disciples_screen.dart';
@@ -335,6 +338,21 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/books/list',
       page: BookListRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/books/series',
+      page: BookSeriesRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/books/topics',
+      page: BookTopicsRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/books/authors/:id',
+      page: BookAuthorRoute.page,
       guards: [authGuard],
     ),
     AutoRoute(path: '/books/:id', page: BookRoute.page, guards: [authGuard]),

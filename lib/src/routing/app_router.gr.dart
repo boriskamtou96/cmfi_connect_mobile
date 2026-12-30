@@ -424,16 +424,103 @@ class BlockedMembersRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [BookAuthorScreen]
+class BookAuthorRoute extends PageRouteInfo<BookAuthorRouteArgs> {
+  BookAuthorRoute({
+    required String id,
+    String name = '',
+    String language = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         BookAuthorRoute.name,
+         args: BookAuthorRouteArgs(
+           id: id,
+           name: name,
+           language: language,
+           key: key,
+         ),
+         rawPathParams: {'id': id},
+         rawQueryParams: {'language': language},
+         initialChildren: children,
+       );
+
+  static const String name = 'BookAuthorRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final pathParams = data.inheritedPathParams;
+      final queryParams = data.queryParams;
+      final args = data.argsAs<BookAuthorRouteArgs>(
+        orElse: () => BookAuthorRouteArgs(
+          id: pathParams.getString('id'),
+          language: queryParams.getString('language', ''),
+        ),
+      );
+      return BookAuthorScreen(
+        id: args.id,
+        name: args.name,
+        language: args.language,
+        key: args.key,
+      );
+    },
+  );
+}
+
+class BookAuthorRouteArgs {
+  const BookAuthorRouteArgs({
+    required this.id,
+    this.name = '',
+    this.language = '',
+    this.key,
+  });
+
+  final String id;
+
+  final String name;
+
+  final String language;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BookAuthorRouteArgs{id: $id, name: $name, language: $language, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BookAuthorRouteArgs) return false;
+    return id == other.id &&
+        name == other.name &&
+        language == other.language &&
+        key == other.key;
+  }
+
+  @override
+  int get hashCode =>
+      id.hashCode ^ name.hashCode ^ language.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [BookListScreen]
 class BookListRoute extends PageRouteInfo<BookListRouteArgs> {
   BookListRoute({
     required String title,
     required BooksQuery query,
+    String about = '',
     Key? key,
     List<PageRouteInfo>? children,
   }) : super(
          BookListRoute.name,
-         args: BookListRouteArgs(title: title, query: query, key: key),
+         args: BookListRouteArgs(
+           title: title,
+           query: query,
+           about: about,
+           key: key,
+         ),
          initialChildren: children,
        );
 
@@ -446,6 +533,7 @@ class BookListRoute extends PageRouteInfo<BookListRouteArgs> {
       return BookListScreen(
         title: args.title,
         query: args.query,
+        about: args.about,
         key: args.key,
       );
     },
@@ -453,28 +541,39 @@ class BookListRoute extends PageRouteInfo<BookListRouteArgs> {
 }
 
 class BookListRouteArgs {
-  const BookListRouteArgs({required this.title, required this.query, this.key});
+  const BookListRouteArgs({
+    required this.title,
+    required this.query,
+    this.about = '',
+    this.key,
+  });
 
   final String title;
 
   final BooksQuery query;
 
+  final String about;
+
   final Key? key;
 
   @override
   String toString() {
-    return 'BookListRouteArgs{title: $title, query: $query, key: $key}';
+    return 'BookListRouteArgs{title: $title, query: $query, about: $about, key: $key}';
   }
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! BookListRouteArgs) return false;
-    return title == other.title && query == other.query && key == other.key;
+    return title == other.title &&
+        query == other.query &&
+        about == other.about &&
+        key == other.key;
   }
 
   @override
-  int get hashCode => title.hashCode ^ query.hashCode ^ key.hashCode;
+  int get hashCode =>
+      title.hashCode ^ query.hashCode ^ about.hashCode ^ key.hashCode;
 }
 
 /// generated route for
@@ -523,6 +622,112 @@ class BookRouteArgs {
 
   @override
   int get hashCode => id.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [BookSeriesScreen]
+class BookSeriesRoute extends PageRouteInfo<BookSeriesRouteArgs> {
+  BookSeriesRoute({
+    String language = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         BookSeriesRoute.name,
+         args: BookSeriesRouteArgs(language: language, key: key),
+         rawQueryParams: {'language': language},
+         initialChildren: children,
+       );
+
+  static const String name = 'BookSeriesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<BookSeriesRouteArgs>(
+        orElse: () => BookSeriesRouteArgs(
+          language: queryParams.getString('language', ''),
+        ),
+      );
+      return BookSeriesScreen(language: args.language, key: args.key);
+    },
+  );
+}
+
+class BookSeriesRouteArgs {
+  const BookSeriesRouteArgs({this.language = '', this.key});
+
+  final String language;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BookSeriesRouteArgs{language: $language, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BookSeriesRouteArgs) return false;
+    return language == other.language && key == other.key;
+  }
+
+  @override
+  int get hashCode => language.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [BookTopicsScreen]
+class BookTopicsRoute extends PageRouteInfo<BookTopicsRouteArgs> {
+  BookTopicsRoute({
+    String language = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         BookTopicsRoute.name,
+         args: BookTopicsRouteArgs(language: language, key: key),
+         rawQueryParams: {'language': language},
+         initialChildren: children,
+       );
+
+  static const String name = 'BookTopicsRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<BookTopicsRouteArgs>(
+        orElse: () => BookTopicsRouteArgs(
+          language: queryParams.getString('language', ''),
+        ),
+      );
+      return BookTopicsScreen(language: args.language, key: args.key);
+    },
+  );
+}
+
+class BookTopicsRouteArgs {
+  const BookTopicsRouteArgs({this.language = '', this.key});
+
+  final String language;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'BookTopicsRouteArgs{language: $language, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! BookTopicsRouteArgs) return false;
+    return language == other.language && key == other.key;
+  }
+
+  @override
+  int get hashCode => language.hashCode ^ key.hashCode;
 }
 
 /// generated route for

@@ -2954,8 +2954,11 @@ class _Translations$books$ro extends Translations$books$fr {
 	@override String get free => 'Gratuit';
 	@override String get freeRow => 'De citit gratuit';
 	@override String get newest => 'Noutăți';
+	@override String get dailyWord => 'Cuvântul zilei';
+	@override String get authors => 'Autori';
 	@override String get series => 'Serii';
 	@override String get topics => 'Teme';
+	@override String get otherTopics => 'Alte teme';
 	@override String get none => 'Nicio carte nu corespunde.';
 	@override String get language => 'Limba cărților';
 	@override String get allLanguages => 'Toate limbile';
@@ -2968,6 +2971,8 @@ class _Translations$books$ro extends Translations$books$fr {
 	@override String get openApp => 'Vezi aplicația ZTF Books';
 	@override String get appNote => 'Această carte se citește în aplicația ZTF Books.';
 	@override String get bookPage => 'Vezi pagina cărții';
+	@override String get authorPage => 'Vezi pagina pe ZTF Books';
+	@override String get seeBook => 'Vezi cartea';
 	@override String get addReading => 'Adaugă la lecturile mele';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
 		one: '${n} carte',
@@ -10303,8 +10308,11 @@ extension on TranslationsRo {
 			'books.free' => 'Gratuit',
 			'books.freeRow' => 'De citit gratuit',
 			'books.newest' => 'Noutăți',
+			'books.dailyWord' => 'Cuvântul zilei',
+			'books.authors' => 'Autori',
 			'books.series' => 'Serii',
 			'books.topics' => 'Teme',
+			'books.otherTopics' => 'Alte teme',
 			'books.none' => 'Nicio carte nu corespunde.',
 			'books.language' => 'Limba cărților',
 			'books.allLanguages' => 'Toate limbile',
@@ -10317,6 +10325,8 @@ extension on TranslationsRo {
 			'books.openApp' => 'Vezi aplicația ZTF Books',
 			'books.appNote' => 'Această carte se citește în aplicația ZTF Books.',
 			'books.bookPage' => 'Vezi pagina cărții',
+			'books.authorPage' => 'Vezi pagina pe ZTF Books',
+			'books.seeBook' => 'Vezi cartea',
 			'books.addReading' => 'Adaugă la lecturile mele',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} carte', few: '${n} cărți', other: '${n} de cărți', ), 
 			_ => null,

@@ -2834,8 +2834,11 @@ class _Translations$books$hi extends Translations$books$fr {
 	@override String get free => 'मुफ़्त';
 	@override String get freeRow => 'मुफ़्त पढ़ने के लिए';
 	@override String get newest => 'नई पुस्तकें';
+	@override String get dailyWord => 'आज का वचन';
+	@override String get authors => 'लेखक';
 	@override String get series => 'शृंखलाएँ';
 	@override String get topics => 'विषय';
+	@override String get otherTopics => 'अन्य विषय';
 	@override String get none => 'कोई पुस्तक मेल नहीं खाती।';
 	@override String get language => 'पुस्तकों की भाषा';
 	@override String get allLanguages => 'सभी भाषाएँ';
@@ -2848,6 +2851,8 @@ class _Translations$books$hi extends Translations$books$fr {
 	@override String get openApp => 'ZTF Books ऐप देखो';
 	@override String get appNote => 'यह पुस्तक ZTF Books ऐप में पढ़ी जाती है।';
 	@override String get bookPage => 'पुस्तक का पेज देखो';
+	@override String get authorPage => 'ZTF Books पर पेज देखें';
+	@override String get seeBook => 'पुस्तक देखें';
 	@override String get addReading => 'मेरी पढ़ाई में जोड़ो';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} पुस्तक',
@@ -10104,8 +10109,11 @@ extension on TranslationsHi {
 			'books.free' => 'मुफ़्त',
 			'books.freeRow' => 'मुफ़्त पढ़ने के लिए',
 			'books.newest' => 'नई पुस्तकें',
+			'books.dailyWord' => 'आज का वचन',
+			'books.authors' => 'लेखक',
 			'books.series' => 'शृंखलाएँ',
 			'books.topics' => 'विषय',
+			'books.otherTopics' => 'अन्य विषय',
 			'books.none' => 'कोई पुस्तक मेल नहीं खाती।',
 			'books.language' => 'पुस्तकों की भाषा',
 			'books.allLanguages' => 'सभी भाषाएँ',
@@ -10118,6 +10126,8 @@ extension on TranslationsHi {
 			'books.openApp' => 'ZTF Books ऐप देखो',
 			'books.appNote' => 'यह पुस्तक ZTF Books ऐप में पढ़ी जाती है।',
 			'books.bookPage' => 'पुस्तक का पेज देखो',
+			'books.authorPage' => 'ZTF Books पर पेज देखें',
+			'books.seeBook' => 'पुस्तक देखें',
 			'books.addReading' => 'मेरी पढ़ाई में जोड़ो',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पुस्तक', other: '${n} पुस्तकें', ), 
 			_ => null,

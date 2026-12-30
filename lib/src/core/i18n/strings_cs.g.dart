@@ -2954,8 +2954,11 @@ class _Translations$books$cs extends Translations$books$fr {
 	@override String get free => 'Zdarma';
 	@override String get freeRow => 'Ke čtení zdarma';
 	@override String get newest => 'Novinky';
+	@override String get dailyWord => 'Slovo na den';
+	@override String get authors => 'Autoři';
 	@override String get series => 'Série';
 	@override String get topics => 'Témata';
+	@override String get otherTopics => 'Další témata';
 	@override String get none => 'Žádná kniha neodpovídá.';
 	@override String get language => 'Jazyk knih';
 	@override String get allLanguages => 'Všechny jazyky';
@@ -2968,6 +2971,8 @@ class _Translations$books$cs extends Translations$books$fr {
 	@override String get openApp => 'Zobrazit aplikaci ZTF Books';
 	@override String get appNote => 'Tato kniha se čte v aplikaci ZTF Books.';
 	@override String get bookPage => 'Zobrazit stránku knihy';
+	@override String get authorPage => 'Zobrazit stránku na ZTF Books';
+	@override String get seeBook => 'Zobrazit knihu';
 	@override String get addReading => 'Přidat do mé četby';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
 		one: '${n} kniha',
@@ -10299,8 +10304,11 @@ extension on TranslationsCs {
 			'books.free' => 'Zdarma',
 			'books.freeRow' => 'Ke čtení zdarma',
 			'books.newest' => 'Novinky',
+			'books.dailyWord' => 'Slovo na den',
+			'books.authors' => 'Autoři',
 			'books.series' => 'Série',
 			'books.topics' => 'Témata',
+			'books.otherTopics' => 'Další témata',
 			'books.none' => 'Žádná kniha neodpovídá.',
 			'books.language' => 'Jazyk knih',
 			'books.allLanguages' => 'Všechny jazyky',
@@ -10313,6 +10321,8 @@ extension on TranslationsCs {
 			'books.openApp' => 'Zobrazit aplikaci ZTF Books',
 			'books.appNote' => 'Tato kniha se čte v aplikaci ZTF Books.',
 			'books.bookPage' => 'Zobrazit stránku knihy',
+			'books.authorPage' => 'Zobrazit stránku na ZTF Books',
+			'books.seeBook' => 'Zobrazit knihu',
 			'books.addReading' => 'Přidat do mé četby',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kniha', few: '${n} knihy', other: '${n} knih', ), 
 			_ => null,

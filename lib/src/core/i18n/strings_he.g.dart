@@ -2954,8 +2954,11 @@ class _Translations$books$he extends Translations$books$fr {
 	@override String get free => 'חינם';
 	@override String get freeRow => 'לקריאה חינם';
 	@override String get newest => 'חדשים';
+	@override String get dailyWord => 'המילה היומית';
+	@override String get authors => 'מחברים';
 	@override String get series => 'סדרות';
 	@override String get topics => 'נושאים';
+	@override String get otherTopics => 'נושאים נוספים';
 	@override String get none => 'אין ספר מתאים.';
 	@override String get language => 'שפת הספרים';
 	@override String get allLanguages => 'כל השפות';
@@ -2968,6 +2971,8 @@ class _Translations$books$he extends Translations$books$fr {
 	@override String get openApp => 'לאפליקציית ZTF Books';
 	@override String get appNote => 'את הספר הזה קוראים באפליקציית ZTF Books.';
 	@override String get bookPage => 'לעמוד הספר';
+	@override String get authorPage => 'לעמוד באתר ZTF Books';
+	@override String get seeBook => 'לספר';
 	@override String get addReading => 'הוספה לקריאה שלי';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
 		one: 'ספר אחד',
@@ -10303,8 +10308,11 @@ extension on TranslationsHe {
 			'books.free' => 'חינם',
 			'books.freeRow' => 'לקריאה חינם',
 			'books.newest' => 'חדשים',
+			'books.dailyWord' => 'המילה היומית',
+			'books.authors' => 'מחברים',
 			'books.series' => 'סדרות',
 			'books.topics' => 'נושאים',
+			'books.otherTopics' => 'נושאים נוספים',
 			'books.none' => 'אין ספר מתאים.',
 			'books.language' => 'שפת הספרים',
 			'books.allLanguages' => 'כל השפות',
@@ -10317,6 +10325,8 @@ extension on TranslationsHe {
 			'books.openApp' => 'לאפליקציית ZTF Books',
 			'books.appNote' => 'את הספר הזה קוראים באפליקציית ZTF Books.',
 			'books.bookPage' => 'לעמוד הספר',
+			'books.authorPage' => 'לעמוד באתר ZTF Books',
+			'books.seeBook' => 'לספר',
 			'books.addReading' => 'הוספה לקריאה שלי',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'ספר אחד', two: 'שני ספרים', other: '${n} ספרים', ), 
 			_ => null,

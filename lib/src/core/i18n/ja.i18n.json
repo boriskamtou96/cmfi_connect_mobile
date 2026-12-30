@@ -4419,8 +4419,11 @@
     "free": "無料",
     "freeRow": "無料で読める本",
     "newest": "新着",
+    "dailyWord": "今日のことば",
+    "authors": "著者",
     "series": "シリーズ",
     "topics": "テーマ",
+    "otherTopics": "その他のテーマ",
     "none": "該当する本はありません。",
     "language": "本の言語",
     "allLanguages": "すべての言語",
@@ -4433,6 +4436,8 @@
     "openApp": "ZTF Books アプリを見る",
     "appNote": "この本は ZTF Books アプリで読めます。",
     "bookPage": "本のページを見る",
+    "authorPage": "ZTF Books のページを見る",
+    "seeBook": "本を見る",
     "addReading": "自分の読書に追加",
     "count(plural, param=n)": {
       "other": "{n}冊"

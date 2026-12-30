@@ -6,11 +6,15 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/i18n/strings.g.dart';
+import '../../../core/services/link_launcher.dart';
+import '../../../core/services/media_images.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/text_direction.dart';
 import '../../../core/widgets/adaptive.dart';
+import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/book_cover.dart';
 import '../../../core/widgets/error_view.dart';
+import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../routing/app_router.dart';
 import '../application/books.dart';
@@ -171,6 +175,142 @@ class BookTile extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// The covers of a series fanned out, the first on top.
+class SeriesFan extends StatelessWidget {
+  const SeriesFan({required this.series, this.width = 68, super.key});
+
+  final BookGroup series;
+
+  /// Of the first cover.
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final covers = series.covers.take(3).toList();
+    return SizedBox(
+      height: width * BookCover.wholeRatio,
+      width: width * (1 + 2 * 0.5),
+      child: Stack(
+        children: covers.isEmpty
+            ? [BookCover(title: series.name, width: width, whole: true)]
+            : [
+                // drawn behind first: the first cover comes on top
+                for (var index = covers.length - 1; index >= 0; index--)
+                  PositionedDirectional(
+                    start: index * width * 0.59,
+                    bottom: 0,
+                    child: BookCover(
+                      title: '${series.name}$index',
+                      coverUrl: covers[index],
+                      width: width * (1 - index * 0.09),
+                      whole: true,
+                    ),
+                  ),
+              ],
+      ),
+    );
+  }
+}
+
+/// The photo of an author, their initials without one. Decorative: the name
+/// is next to it.
+class AuthorPhoto extends ConsumerWidget {
+  const AuthorPhoto({required this.author, required this.size, super.key});
+
+  final BookAuthor author;
+  final double size;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final initials = ExcludeSemantics(
+      child: InitialsAvatar(initials: author.initials, size: size),
+    );
+    if (author.photoUrl.isEmpty) {
+      return initials;
+    }
+    return ClipOval(
+      child: SizedBox.square(
+        dimension: size,
+        child: ColoredBox(
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+          child: Image(
+            image: ref.watch(mediaImagesProvider).of(author.photoUrl),
+            fit: BoxFit.cover,
+            // the face, on a photo taller than wide
+            alignment: Alignment.topCenter,
+            excludeFromSemantics: true,
+            gaplessPlayback: true,
+            errorBuilder: (_, _, _) => initials,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A few lines of [text], the rest on a tap.
+class FoldedText extends HookWidget {
+  const FoldedText(this.text, {this.lines = 7, super.key});
+
+  final String text;
+  final int lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final open = useState(false);
+    const style = TextStyle(fontSize: 16, height: 1.5);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final base = DefaultTextStyle.of(context).style.merge(style);
+        final painter = TextPainter(
+          text: TextSpan(text: text, style: base),
+          maxLines: lines,
+          textDirection: contentDirection(text),
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout(maxWidth: constraints.maxWidth);
+        final long = painter.didExceedMaxLines;
+        painter.dispose();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              text,
+              maxLines: open.value || !long ? null : lines,
+              overflow: open.value || !long ? null : TextOverflow.ellipsis,
+              textDirection: contentDirection(text),
+              style: style,
+            ),
+            if (long && !open.value)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton(
+                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                  onPressed: () => open.value = true,
+                  child: Text(context.t.books.readMore),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Opens a page of ZTF Books in the browser of the phone (what is sold there
+/// isn't sold in the app), and says it when nothing could.
+Future<void> openOnZtfBooks(
+  BuildContext context,
+  WidgetRef ref,
+  String url,
+) async {
+  final toast = ref.read(toasterProvider).of(context);
+  final failed = context.t.events.linkFailed;
+  if (!await ref.read(linkLauncherProvider).open(Uri.parse(url))) {
+    toast.error(failed);
   }
 }
 

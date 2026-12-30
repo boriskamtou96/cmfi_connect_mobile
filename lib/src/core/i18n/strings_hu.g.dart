@@ -2838,8 +2838,11 @@ class _Translations$books$hu extends Translations$books$fr {
 	@override String get free => 'Ingyenes';
 	@override String get freeRow => 'Ingyen olvasható';
 	@override String get newest => 'Újdonságok';
+	@override String get dailyWord => 'A nap szava';
+	@override String get authors => 'Szerzők';
 	@override String get series => 'Sorozatok';
 	@override String get topics => 'Témák';
+	@override String get otherTopics => 'További témák';
 	@override String get none => 'Nincs megfelelő könyv.';
 	@override String get language => 'A könyvek nyelve';
 	@override String get allLanguages => 'Minden nyelv';
@@ -2852,6 +2855,8 @@ class _Translations$books$hu extends Translations$books$fr {
 	@override String get openApp => 'A ZTF Books alkalmazás megnyitása';
 	@override String get appNote => 'Ez a könyv a ZTF Books alkalmazásban olvasható.';
 	@override String get bookPage => 'A könyv oldalának megnyitása';
+	@override String get authorPage => 'Oldal megtekintése a ZTF Bookson';
+	@override String get seeBook => 'Könyv megtekintése';
 	@override String get addReading => 'Hozzáadás az olvasmányaimhoz';
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: '${n} könyv',
@@ -10132,8 +10137,11 @@ extension on TranslationsHu {
 			'books.free' => 'Ingyenes',
 			'books.freeRow' => 'Ingyen olvasható',
 			'books.newest' => 'Újdonságok',
+			'books.dailyWord' => 'A nap szava',
+			'books.authors' => 'Szerzők',
 			'books.series' => 'Sorozatok',
 			'books.topics' => 'Témák',
+			'books.otherTopics' => 'További témák',
 			'books.none' => 'Nincs megfelelő könyv.',
 			'books.language' => 'A könyvek nyelve',
 			'books.allLanguages' => 'Minden nyelv',
@@ -10146,6 +10154,8 @@ extension on TranslationsHu {
 			'books.openApp' => 'A ZTF Books alkalmazás megnyitása',
 			'books.appNote' => 'Ez a könyv a ZTF Books alkalmazásban olvasható.',
 			'books.bookPage' => 'A könyv oldalának megnyitása',
+			'books.authorPage' => 'Oldal megtekintése a ZTF Bookson',
+			'books.seeBook' => 'Könyv megtekintése',
 			'books.addReading' => 'Hozzáadás az olvasmányaimhoz',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} könyv', other: '${n} könyv', ), 
 			_ => null,

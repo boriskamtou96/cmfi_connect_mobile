@@ -5059,6 +5059,7 @@ class Translations$finances$fr {
 	late final Translations$finances$categoryWords$fr categoryWords = Translations$finances$categoryWords$fr.internal(_root);
 	late final Translations$finances$export$fr export = Translations$finances$export$fr.internal(_root);
 	late final Translations$finances$offline$fr offline = Translations$finances$offline$fr.internal(_root);
+	late final Translations$finances$clear$fr clear = Translations$finances$clear$fr.internal(_root);
 }
 
 // Path: fasts
@@ -10767,6 +10768,42 @@ class Translations$finances$offline$fr {
 	String get logoutText => 'Des changements faits sans réseau dans Mes finances n\'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus.';
 }
 
+// Path: finances.clear
+class Translations$finances$clear$fr {
+	Translations$finances$clear$fr.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// fr: 'Remettre {month} à zéro'
+	String action({required Object month}) => 'Remettre ${month} à zéro';
+
+	/// fr: 'Remettre {month} à zéro ?'
+	String title({required Object month}) => 'Remettre ${month} à zéro ?';
+
+	/// fr: '(one) {Le mouvement de ce mois sera effacé.} (other) {Les {n} mouvements de ce mois seront effacés : revenus, dons, dépenses et épargne.}'
+	String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n,
+		one: 'Le mouvement de ce mois sera effacé.',
+		other: 'Les ${n} mouvements de ce mois seront effacés : revenus, dons, dépenses et épargne.',
+	);
+
+	/// fr: 'Les montants prévus que tu as changés pour ce mois reviennent à leur part.'
+	String get amounts => 'Les montants prévus que tu as changés pour ce mois reviennent à leur part.';
+
+	/// fr: 'Tes enveloppes, tes engagements, tes dettes et les mouvements des autres mois restent.'
+	String get kept => 'Tes enveloppes, tes engagements, tes dettes et les mouvements des autres mois restent.';
+
+	/// fr: 'Remettre à zéro'
+	String get confirm => 'Remettre à zéro';
+
+	/// fr: 'Le mois est remis à zéro'
+	String get done => 'Le mois est remis à zéro';
+
+	/// fr: 'Annuler'
+	String get undo => 'Annuler';
+}
+
 // Path: journey.groups
 class Translations$journey$groups$fr {
 	Translations$journey$groups$fr.internal(this._root);
@@ -16118,6 +16155,14 @@ extension on Translations {
 			'finances.offline.refused' => 'Un changement fait sans réseau n\'a pas été accepté. Il a été annulé.',
 			'finances.offline.logoutTitle' => 'Mes finances pas encore envoyées',
 			'finances.offline.logoutText' => 'Des changements faits sans réseau dans Mes finances n\'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus.',
+			'finances.clear.action' => ({required Object month}) => 'Remettre ${month} à zéro',
+			'finances.clear.title' => ({required Object month}) => 'Remettre ${month} à zéro ?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Le mouvement de ce mois sera effacé.', other: 'Les ${n} mouvements de ce mois seront effacés : revenus, dons, dépenses et épargne.', ), 
+			'finances.clear.amounts' => 'Les montants prévus que tu as changés pour ce mois reviennent à leur part.',
+			'finances.clear.kept' => 'Tes enveloppes, tes engagements, tes dettes et les mouvements des autres mois restent.',
+			'finances.clear.confirm' => 'Remettre à zéro',
+			'finances.clear.done' => 'Le mois est remis à zéro',
+			'finances.clear.undo' => 'Annuler',
 			'fasts.title' => 'Mes jeûnes',
 			'fasts.intro' => 'Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.',
 			'fasts.kind' => 'Ton jeûne',
@@ -16245,6 +16290,8 @@ extension on Translations {
 			'gamification.next.eyebrow' => 'Prochain jalon',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} sur ${total}',
 			'gamification.next.allReached' => 'Tu as atteint tous les jalons ouverts. Le chemin continue, jour après jour.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} carte sur ${total}', other: '${n} cartes sur ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Encore ${n} compte rendu', other: 'Encore ${n} comptes rendus', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Encore ${n} pas', other: 'Encore ${n} pas', ), 
@@ -16253,8 +16300,6 @@ extension on Translations {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Encore ${n} retraite', other: 'Encore ${n} retraites', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Encore ${n} chapitre', other: 'Encore ${n} chapitres', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: 'Encore ${n} âme', other: 'Encore ${n} âmes', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => 'Le cap de la semaine',
 			'gamification.cap.intro' => 'Choisis un cap pour cette semaine. Il t\'appartient, et il s\'arrête avec la semaine, sans rien te retirer.',
 			'gamification.cap.none' => 'Pas de cap cette semaine.',

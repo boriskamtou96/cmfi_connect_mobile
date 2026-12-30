@@ -2236,6 +2236,7 @@ class _Translations$finances$ko extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$ko categoryWords = _Translations$finances$categoryWords$ko._(_root);
 	@override late final _Translations$finances$export$ko export = _Translations$finances$export$ko._(_root);
 	@override late final _Translations$finances$offline$ko offline = _Translations$finances$offline$ko._(_root);
+	@override late final _Translations$finances$clear$ko clear = _Translations$finances$clear$ko._(_root);
 }
 
 // Path: fasts
@@ -4984,6 +4985,25 @@ class _Translations$finances$offline$ko extends Translations$finances$offline$fr
 	@override String get refused => '네트워크 없이 한 변경이 받아들여지지 않아 취소되었어요.';
 	@override String get logoutTitle => '내 재정이 아직 전송되지 않았어요';
 	@override String get logoutText => '네트워크 없이 내 재정에서 한 변경이 아직 전송되지 않았어요. 지금 로그아웃하면 사라져요.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$ko extends Translations$finances$clear$fr {
+	_Translations$finances$clear$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => '${month} 초기화';
+	@override String title({required Object month}) => '${month}을 초기화할까요?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '이 달의 기록 ${n}개(수입, 헌금, 지출, 저축)가 삭제돼요.',
+	);
+	@override String get amounts => '이 달에만 바꾼 계획 금액은 원래 비율로 돌아가요.';
+	@override String get kept => '봉투, 다짐, 빚, 다른 달의 기록은 그대로 남아요.';
+	@override String get confirm => '초기화';
+	@override String get done => '이 달을 초기화했어요';
+	@override String get undo => '되돌리기';
 }
 
 // Path: journey.groups
@@ -9441,6 +9461,14 @@ extension on TranslationsKo {
 			'finances.offline.refused' => '네트워크 없이 한 변경이 받아들여지지 않아 취소되었어요.',
 			'finances.offline.logoutTitle' => '내 재정이 아직 전송되지 않았어요',
 			'finances.offline.logoutText' => '네트워크 없이 내 재정에서 한 변경이 아직 전송되지 않았어요. 지금 로그아웃하면 사라져요.',
+			'finances.clear.action' => ({required Object month}) => '${month} 초기화',
+			'finances.clear.title' => ({required Object month}) => '${month}을 초기화할까요?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '이 달의 기록 ${n}개(수입, 헌금, 지출, 저축)가 삭제돼요.', ), 
+			'finances.clear.amounts' => '이 달에만 바꾼 계획 금액은 원래 비율로 돌아가요.',
+			'finances.clear.kept' => '봉투, 다짐, 빚, 다른 달의 기록은 그대로 남아요.',
+			'finances.clear.confirm' => '초기화',
+			'finances.clear.done' => '이 달을 초기화했어요',
+			'finances.clear.undo' => '되돌리기',
 			'fasts.title' => '나의 금식',
 			'fasts.intro' => '하나님을 위해 자신을 구별해요. 금식의 종류와 금식하는 이유를 정해 보세요. 지킨 날마다 보고서에 기록돼요.',
 			'fasts.kind' => '나의 금식',
@@ -9564,6 +9592,8 @@ extension on TranslationsKo {
 			'journey.grace.ok' => '감사해요!',
 			'gamification.tabs.path' => '여정',
 			'gamification.tabs.cards' => '내 카드',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.title' => '다음 이정표',
 			'gamification.next.eyebrow' => '다음 이정표',
 			'gamification.next.family' => ({required Object total, required Object done}) => '${total}개 중 ${done}개',
@@ -9572,8 +9602,6 @@ extension on TranslationsKo {
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '보고서 ${n}개 남음', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}단계 남음', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}일 남음', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '온전한 하루 ${n}번 남음', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '수양회 ${n}번 남음', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장 남음', ), 

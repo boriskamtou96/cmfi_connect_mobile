@@ -2424,6 +2424,7 @@ class _Translations$finances$he extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$he categoryWords = _Translations$finances$categoryWords$he._(_root);
 	@override late final _Translations$finances$export$he export = _Translations$finances$export$he._(_root);
 	@override late final _Translations$finances$offline$he offline = _Translations$finances$offline$he._(_root);
+	@override late final _Translations$finances$clear$he clear = _Translations$finances$clear$he._(_root);
 }
 
 // Path: fasts
@@ -5272,6 +5273,27 @@ class _Translations$finances$offline$he extends Translations$finances$offline$fr
 	@override String get refused => 'שינוי שנעשה בלי רשת לא התקבל. הוא בוטל.';
 	@override String get logoutTitle => 'הכספים שלי עדיין לא נשלחו';
 	@override String get logoutText => 'שינויים שנעשו בלי רשת בכספים שלי עדיין לא נשלחו. אם תתנתק עכשיו, הם יאבדו.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$he extends Translations$finances$clear$fr {
+	_Translations$finances$clear$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'איפוס ${month}';
+	@override String title({required Object month}) => 'לאפס את ${month}?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'התנועה של החודש הזה תימחק.',
+		two: 'שתי התנועות של החודש הזה יימחקו.',
+		other: '${n} התנועות של החודש הזה יימחקו: הכנסות, נתינה, הוצאות וחיסכון.',
+	);
+	@override String get amounts => 'הסכומים המתוכננים ששינית לחודש הזה יחזרו לחלקם.';
+	@override String get kept => 'המעטפות, ההתחייבויות, החובות שלך והתנועות של החודשים האחרים נשארים.';
+	@override String get confirm => 'איפוס';
+	@override String get done => 'החודש אופס';
+	@override String get undo => 'בטל';
 }
 
 // Path: journey.groups
@@ -9777,6 +9799,14 @@ extension on TranslationsHe {
 			'finances.offline.refused' => 'שינוי שנעשה בלי רשת לא התקבל. הוא בוטל.',
 			'finances.offline.logoutTitle' => 'הכספים שלי עדיין לא נשלחו',
 			'finances.offline.logoutText' => 'שינויים שנעשו בלי רשת בכספים שלי עדיין לא נשלחו. אם תתנתק עכשיו, הם יאבדו.',
+			'finances.clear.action' => ({required Object month}) => 'איפוס ${month}',
+			'finances.clear.title' => ({required Object month}) => 'לאפס את ${month}?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'התנועה של החודש הזה תימחק.', two: 'שתי התנועות של החודש הזה יימחקו.', other: '${n} התנועות של החודש הזה יימחקו: הכנסות, נתינה, הוצאות וחיסכון.', ), 
+			'finances.clear.amounts' => 'הסכומים המתוכננים ששינית לחודש הזה יחזרו לחלקם.',
+			'finances.clear.kept' => 'המעטפות, ההתחייבויות, החובות שלך והתנועות של החודשים האחרים נשארים.',
+			'finances.clear.confirm' => 'איפוס',
+			'finances.clear.done' => 'החודש אופס',
+			'finances.clear.undo' => 'בטל',
 			'fasts.title' => 'הצומות שלי',
 			'fasts.intro' => 'הבדל את עצמך לאלוהים: בחר את הצום שלך ואת מה שאתה צם עבורו. כל יום שנשמר נספר בדוח שלך.',
 			'fasts.kind' => 'הצום שלך',
@@ -9902,6 +9932,8 @@ extension on TranslationsHe {
 			'gamification.tabs.cards' => 'הכרטיסים שלי',
 			'gamification.next.title' => 'אבן הדרך הבאה שלך',
 			'gamification.next.eyebrow' => 'אבן הדרך הבאה',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} מתוך ${total}',
 			'gamification.next.allReached' => 'הגעת לכל אבני הדרך הפתוחות לפניך. הדרך נמשכת, יום אחר יום.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'כרטיס אחד מתוך ${total}', two: 'שני כרטיסים מתוך ${total}', other: '${n} כרטיסים מתוך ${total}', ), 
@@ -9910,8 +9942,6 @@ extension on TranslationsHe {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר יום אחד', two: 'נותרו יומיים', other: 'נותרו ${n} ימים', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר יום מלא אחד', two: 'נותרו שני ימים מלאים', other: 'נותרו ${n} ימים מלאים', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר ריטריט אחד', two: 'נותרו שני ריטריטים', other: 'נותרו ${n} ריטריטים', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר פרק אחד', two: 'נותרו שני פרקים', other: 'נותרו ${n} פרקים', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותרה נפש אחת', two: 'נותרו שתי נפשות', other: 'נותרו ${n} נפשות', ), 
 			'gamification.cap.title' => 'היעד של השבוע',

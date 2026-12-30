@@ -3738,6 +3738,19 @@
       "refused": "En ændring lavet uden netværk blev ikke accepteret. Den er fortrudt.",
       "logoutTitle": "Min økonomi er ikke sendt endnu",
       "logoutText": "Ændringer lavet uden netværk i Min økonomi er ikke sendt endnu. Hvis du logger ud nu, går de tabt."
+    },
+    "clear": {
+      "action": "Nulstil {month}",
+      "title": "Nulstil {month}?",
+      "entries(plural, param=n)": {
+        "one": "Månedens {n} postering bliver slettet.",
+        "other": "Månedens {n} posteringer bliver slettet: indtægter, gaver, udgifter og opsparing."
+      },
+      "amounts": "De planlagte beløb, du har ændret for denne måned, går tilbage til deres andel.",
+      "kept": "Dine kuverter, dine forpligtelser, din gæld og de andre måneders posteringer bliver.",
+      "confirm": "Nulstil",
+      "done": "Måneden er nulstillet",
+      "undo": "Fortryd"
     }
   },
   "fasts": {

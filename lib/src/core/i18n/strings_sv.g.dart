@@ -2330,6 +2330,7 @@ class _Translations$finances$sv extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$sv categoryWords = _Translations$finances$categoryWords$sv._(_root);
 	@override late final _Translations$finances$export$sv export = _Translations$finances$export$sv._(_root);
 	@override late final _Translations$finances$offline$sv offline = _Translations$finances$offline$sv._(_root);
+	@override late final _Translations$finances$clear$sv clear = _Translations$finances$clear$sv._(_root);
 }
 
 // Path: fasts
@@ -5125,6 +5126,26 @@ class _Translations$finances$offline$sv extends Translations$finances$offline$fr
 	@override String get refused => 'En ändring som gjordes utan nätverk godtogs inte. Den har ångrats.';
 	@override String get logoutTitle => 'Min ekonomi inte skickad än';
 	@override String get logoutText => 'Ändringar som gjorts utan nätverk i Min ekonomi har inte skickats än. Om du loggar ut nu går de förlorade.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$sv extends Translations$finances$clear$fr {
+	_Translations$finances$clear$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Nollställ ${month}';
+	@override String title({required Object month}) => 'Nollställa ${month}?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
+		one: 'Månadens ${n} post raderas.',
+		other: 'Månadens ${n} poster raderas: inkomster, gåvor, utgifter och sparande.',
+	);
+	@override String get amounts => 'De planerade beloppen som du har ändrat för den här månaden går tillbaka till sin andel.';
+	@override String get kept => 'Dina kuvert, dina åtaganden, dina skulder och de andra månadernas poster finns kvar.';
+	@override String get confirm => 'Nollställ';
+	@override String get done => 'Månaden är nollställd';
+	@override String get undo => 'Ångra';
 }
 
 // Path: journey.groups
@@ -9603,6 +9624,14 @@ extension on TranslationsSv {
 			'finances.offline.refused' => 'En ändring som gjordes utan nätverk godtogs inte. Den har ångrats.',
 			'finances.offline.logoutTitle' => 'Min ekonomi inte skickad än',
 			'finances.offline.logoutText' => 'Ändringar som gjorts utan nätverk i Min ekonomi har inte skickats än. Om du loggar ut nu går de förlorade.',
+			'finances.clear.action' => ({required Object month}) => 'Nollställ ${month}',
+			'finances.clear.title' => ({required Object month}) => 'Nollställa ${month}?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: 'Månadens ${n} post raderas.', other: 'Månadens ${n} poster raderas: inkomster, gåvor, utgifter och sparande.', ), 
+			'finances.clear.amounts' => 'De planerade beloppen som du har ändrat för den här månaden går tillbaka till sin andel.',
+			'finances.clear.kept' => 'Dina kuvert, dina åtaganden, dina skulder och de andra månadernas poster finns kvar.',
+			'finances.clear.confirm' => 'Nollställ',
+			'finances.clear.done' => 'Månaden är nollställd',
+			'finances.clear.undo' => 'Ångra',
 			'fasts.title' => 'Mina fastor',
 			'fasts.intro' => 'Avskilj dig för Gud: välj din fasta och vad du fastar för. Varje dag du håller räknas i din rapport.',
 			'fasts.kind' => 'Din fasta',
@@ -9730,6 +9759,8 @@ extension on TranslationsSv {
 			'gamification.next.eyebrow' => 'Nästa milstolpe',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} av ${total}',
 			'gamification.next.allReached' => 'Du har nått alla milstolpar som står öppna för dig. Vägen fortsätter, dag efter dag.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} kort av ${total}', other: '${n} kort av ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} rapport kvar', other: '${n} rapporter kvar', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} steg kvar', other: '${n} steg kvar', ), 
@@ -9738,8 +9769,6 @@ extension on TranslationsSv {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} retreat kvar', other: '${n} retreater kvar', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} kapitel kvar', other: '${n} kapitel kvar', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} själ kvar', other: '${n} själar kvar', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => 'Veckans mål',
 			'gamification.cap.intro' => 'Välj ett mål för veckan. Det är ditt, och det tar slut med veckan, utan att ta något ifrån dig.',
 			'gamification.cap.none' => 'Inget mål den här veckan.',

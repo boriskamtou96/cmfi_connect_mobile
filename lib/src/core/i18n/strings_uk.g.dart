@@ -2518,6 +2518,7 @@ class _Translations$finances$uk extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$uk categoryWords = _Translations$finances$categoryWords$uk._(_root);
 	@override late final _Translations$finances$export$uk export = _Translations$finances$export$uk._(_root);
 	@override late final _Translations$finances$offline$uk offline = _Translations$finances$offline$uk._(_root);
+	@override late final _Translations$finances$clear$uk clear = _Translations$finances$clear$uk._(_root);
 }
 
 // Path: fasts
@@ -5416,6 +5417,28 @@ class _Translations$finances$offline$uk extends Translations$finances$offline$fr
 	@override String get refused => 'Зміну, зроблену без мережі, не прийнято. Її скасовано.';
 	@override String get logoutTitle => 'Мої фінанси ще не надіслано';
 	@override String get logoutText => 'Зміни, зроблені без мережі в розділі «Мої фінанси», ще не надіслано. Якщо вийти зараз, вони будуть втрачені.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$uk extends Translations$finances$clear$fr {
+	_Translations$finances$clear$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Обнулити ${month}';
+	@override String title({required Object month}) => 'Обнулити ${month}?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
+		one: 'Буде видалено ${n} запис цього місяця.',
+		few: 'Буде видалено ${n} записи цього місяця: дохід, пожертви, витрати й заощадження.',
+		many: 'Буде видалено ${n} записів цього місяця: дохід, пожертви, витрати й заощадження.',
+		other: 'Буде видалено ${n} запису цього місяця: дохід, пожертви, витрати й заощадження.',
+	);
+	@override String get amounts => 'Заплановані суми, змінені лише на цей місяць, повернуться до своєї частки.';
+	@override String get kept => 'Твої конверти, зобов\'язання, борги та записи інших місяців залишаться.';
+	@override String get confirm => 'Обнулити';
+	@override String get done => 'Місяць обнулено';
+	@override String get undo => 'Скасувати';
 }
 
 // Path: journey.groups
@@ -9945,6 +9968,14 @@ extension on TranslationsUk {
 			'finances.offline.refused' => 'Зміну, зроблену без мережі, не прийнято. Її скасовано.',
 			'finances.offline.logoutTitle' => 'Мої фінанси ще не надіслано',
 			'finances.offline.logoutText' => 'Зміни, зроблені без мережі в розділі «Мої фінанси», ще не надіслано. Якщо вийти зараз, вони будуть втрачені.',
+			'finances.clear.action' => ({required Object month}) => 'Обнулити ${month}',
+			'finances.clear.title' => ({required Object month}) => 'Обнулити ${month}?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Буде видалено ${n} запис цього місяця.', few: 'Буде видалено ${n} записи цього місяця: дохід, пожертви, витрати й заощадження.', many: 'Буде видалено ${n} записів цього місяця: дохід, пожертви, витрати й заощадження.', other: 'Буде видалено ${n} запису цього місяця: дохід, пожертви, витрати й заощадження.', ), 
+			'finances.clear.amounts' => 'Заплановані суми, змінені лише на цей місяць, повернуться до своєї частки.',
+			'finances.clear.kept' => 'Твої конверти, зобов\'язання, борги та записи інших місяців залишаться.',
+			'finances.clear.confirm' => 'Обнулити',
+			'finances.clear.done' => 'Місяць обнулено',
+			'finances.clear.undo' => 'Скасувати',
 			'fasts.title' => 'Мої пости',
 			'fasts.intro' => 'Відділи себе для Бога: вибери свій піст і те, за що постиш. Кожен виконаний день зараховується у твоєму звіті.',
 			'fasts.kind' => 'Твій піст',
@@ -10071,6 +10102,8 @@ extension on TranslationsUk {
 			'gamification.next.title' => 'Твоя наступна віха',
 			'gamification.next.eyebrow' => 'Наступна віха',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} з ${total}',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.allReached' => 'Ти досягнув(ла) усіх доступних тобі віх. Шлях триває, день за днем.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} картка з ${total}', few: '${n} картки з ${total}', many: '${n} карток з ${total}', other: '${n} картки з ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} звіт', few: 'Лишилось ${n} звіти', many: 'Лишилось ${n} звітів', other: 'Лишилось ${n} звіту', ), 
@@ -10079,8 +10112,6 @@ extension on TranslationsUk {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} повний день', few: 'Лишилось ${n} повні дні', many: 'Лишилось ${n} повних днів', other: 'Лишилось ${n} повного дня', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} ретрит', few: 'Лишилось ${n} ретрити', many: 'Лишилось ${n} ретритів', other: 'Лишилось ${n} ретриту', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} розділ', few: 'Лишилось ${n} розділи', many: 'Лишилось ${n} розділів', other: 'Лишилось ${n} розділу', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишилась ${n} душа', few: 'Лишилось ${n} душі', many: 'Лишилось ${n} душ', other: 'Лишилось ${n} душі', ), 
 			'gamification.cap.title' => 'Мета цього тижня',
 			'gamification.cap.intro' => 'Вибери мету на тиждень. Вона твоя і завершується разом із тижнем, нічого не забираючи.',

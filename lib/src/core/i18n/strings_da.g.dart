@@ -2330,6 +2330,7 @@ class _Translations$finances$da extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$da categoryWords = _Translations$finances$categoryWords$da._(_root);
 	@override late final _Translations$finances$export$da export = _Translations$finances$export$da._(_root);
 	@override late final _Translations$finances$offline$da offline = _Translations$finances$offline$da._(_root);
+	@override late final _Translations$finances$clear$da clear = _Translations$finances$clear$da._(_root);
 }
 
 // Path: fasts
@@ -5125,6 +5126,26 @@ class _Translations$finances$offline$da extends Translations$finances$offline$fr
 	@override String get refused => 'En ændring lavet uden netværk blev ikke accepteret. Den er fortrudt.';
 	@override String get logoutTitle => 'Min økonomi er ikke sendt endnu';
 	@override String get logoutText => 'Ændringer lavet uden netværk i Min økonomi er ikke sendt endnu. Hvis du logger ud nu, går de tabt.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$da extends Translations$finances$clear$fr {
+	_Translations$finances$clear$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Nulstil ${month}';
+	@override String title({required Object month}) => 'Nulstil ${month}?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
+		one: 'Månedens ${n} postering bliver slettet.',
+		other: 'Månedens ${n} posteringer bliver slettet: indtægter, gaver, udgifter og opsparing.',
+	);
+	@override String get amounts => 'De planlagte beløb, du har ændret for denne måned, går tilbage til deres andel.';
+	@override String get kept => 'Dine kuverter, dine forpligtelser, din gæld og de andre måneders posteringer bliver.';
+	@override String get confirm => 'Nulstil';
+	@override String get done => 'Måneden er nulstillet';
+	@override String get undo => 'Fortryd';
 }
 
 // Path: journey.groups
@@ -9603,6 +9624,14 @@ extension on TranslationsDa {
 			'finances.offline.refused' => 'En ændring lavet uden netværk blev ikke accepteret. Den er fortrudt.',
 			'finances.offline.logoutTitle' => 'Min økonomi er ikke sendt endnu',
 			'finances.offline.logoutText' => 'Ændringer lavet uden netværk i Min økonomi er ikke sendt endnu. Hvis du logger ud nu, går de tabt.',
+			'finances.clear.action' => ({required Object month}) => 'Nulstil ${month}',
+			'finances.clear.title' => ({required Object month}) => 'Nulstil ${month}?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: 'Månedens ${n} postering bliver slettet.', other: 'Månedens ${n} posteringer bliver slettet: indtægter, gaver, udgifter og opsparing.', ), 
+			'finances.clear.amounts' => 'De planlagte beløb, du har ændret for denne måned, går tilbage til deres andel.',
+			'finances.clear.kept' => 'Dine kuverter, dine forpligtelser, din gæld og de andre måneders posteringer bliver.',
+			'finances.clear.confirm' => 'Nulstil',
+			'finances.clear.done' => 'Måneden er nulstillet',
+			'finances.clear.undo' => 'Fortryd',
 			'fasts.title' => 'Mine faster',
 			'fasts.intro' => 'Sæt dig selv til side for Gud: vælg din faste, og hvad du faster for. Hver dag, du holder, tæller i din rapport.',
 			'fasts.kind' => 'Din faste',
@@ -9730,6 +9759,8 @@ extension on TranslationsDa {
 			'gamification.next.eyebrow' => 'Næste mærkepunkt',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} af ${total}',
 			'gamification.next.allReached' => 'Du har nået alle de mærkepunkter, der er åbne for dig. Vejen fortsætter, dag efter dag.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} kort af ${total}', other: '${n} kort af ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} rapport tilbage', other: '${n} rapporter tilbage', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} trin tilbage', other: '${n} trin tilbage', ), 
@@ -9738,8 +9769,6 @@ extension on TranslationsDa {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} retræte tilbage', other: '${n} retræter tilbage', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} kapitel tilbage', other: '${n} kapitler tilbage', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} sjæl tilbage', other: '${n} sjæle tilbage', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => 'Ugens mål',
 			'gamification.cap.intro' => 'Vælg et mål for ugen. Det er dit, og det slutter med ugen, uden at tage noget fra dig.',
 			'gamification.cap.none' => 'Intet mål denne uge.',

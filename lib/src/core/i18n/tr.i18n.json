@@ -3739,6 +3739,19 @@
       "refused": "Ağ olmadan yapılan bir değişiklik kabul edilmedi. Geri alındı.",
       "logoutTitle": "Finanslarım henüz gönderilmedi",
       "logoutText": "Finanslarım'da ağ olmadan yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar."
+    },
+    "clear": {
+      "action": "{month} ayını sıfırla",
+      "title": "{month} ayı sıfırlansın mı?",
+      "entries(plural, param=n)": {
+        "one": "Bu ayın {n} kaydı silinecek.",
+        "other": "Bu ayın {n} kaydı silinecek: gelir, bağışlar, giderler ve birikim."
+      },
+      "amounts": "Bu ay için değiştirdiğin planlanan tutarlar kendi paylarına döner.",
+      "kept": "Zarfların, taahhütlerin, borçların ve diğer ayların kayıtları kalır.",
+      "confirm": "Sıfırla",
+      "done": "Ay sıfırlandı",
+      "undo": "Geri al"
     }
   },
   "fasts": {

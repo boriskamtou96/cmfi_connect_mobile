@@ -2237,6 +2237,7 @@ class _Translations$finances$zh_Hant extends Translations$finances$zh {
 	@override late final _Translations$finances$categoryWords$zh_Hant categoryWords = _Translations$finances$categoryWords$zh_Hant._(_root);
 	@override late final _Translations$finances$export$zh_Hant export = _Translations$finances$export$zh_Hant._(_root);
 	@override late final _Translations$finances$offline$zh_Hant offline = _Translations$finances$offline$zh_Hant._(_root);
+	@override late final _Translations$finances$clear$zh_Hant clear = _Translations$finances$clear$zh_Hant._(_root);
 }
 
 // Path: fasts
@@ -4982,6 +4983,25 @@ class _Translations$finances$offline$zh_Hant extends Translations$finances$offli
 	@override String get refused => '一項在沒有網路時做的變更未被接受，已經撤銷。';
 	@override String get logoutTitle => '我的財務尚未傳送';
 	@override String get logoutText => '在沒有網路時於「我的財務」所做的變更尚未傳送。如果現在登出，這些變更將會遺失。';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$zh_Hant extends Translations$finances$clear$zh {
+	_Translations$finances$clear$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => '將${month}歸零';
+	@override String title({required Object month}) => '要將${month}歸零嗎？';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '本月的 ${n} 筆紀錄將被刪除：收入、奉獻、支出和儲蓄。',
+	);
+	@override String get amounts => '你為本月改過的計畫金額會恢復為原來的比例。';
+	@override String get kept => '你的信封、承諾、債務和其他月份的紀錄都會保留。';
+	@override String get confirm => '歸零';
+	@override String get done => '本月已歸零';
+	@override String get undo => '復原';
 }
 
 // Path: journey.groups
@@ -9436,6 +9456,14 @@ extension on TranslationsZhHant {
 			'finances.offline.refused' => '一項在沒有網路時做的變更未被接受，已經撤銷。',
 			'finances.offline.logoutTitle' => '我的財務尚未傳送',
 			'finances.offline.logoutText' => '在沒有網路時於「我的財務」所做的變更尚未傳送。如果現在登出，這些變更將會遺失。',
+			'finances.clear.action' => ({required Object month}) => '將${month}歸零',
+			'finances.clear.title' => ({required Object month}) => '要將${month}歸零嗎？',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '本月的 ${n} 筆紀錄將被刪除：收入、奉獻、支出和儲蓄。', ), 
+			'finances.clear.amounts' => '你為本月改過的計畫金額會恢復為原來的比例。',
+			'finances.clear.kept' => '你的信封、承諾、債務和其他月份的紀錄都會保留。',
+			'finances.clear.confirm' => '歸零',
+			'finances.clear.done' => '本月已歸零',
+			'finances.clear.undo' => '復原',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '為神分別出來：選擇你的禁食方式和禁食的目的。每守住一天，都會計入你的報告。',
 			'fasts.kind' => '你的禁食',
@@ -9562,6 +9590,8 @@ extension on TranslationsZhHant {
 			'gamification.next.title' => '你的下一個里程碑',
 			'gamification.next.eyebrow' => '下一個里程碑',
 			'gamification.next.family' => ({required Object total, required Object done}) => '${total} 個中完成 ${done} 個',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.allReached' => '你已經達成所有開放的里程碑。這條路還會繼續，一天接著一天。',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${total} 張中有 ${n} 張卡片', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 份報告', ), 
@@ -9570,8 +9600,6 @@ extension on TranslationsZhHant {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 個完整的日子', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 次退修', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 章', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 個靈魂', ), 
 			'gamification.cap.title' => '本週目標',
 			'gamification.cap.intro' => '為這一週選一個目標。它屬於你，會隨著這一週結束，也不會拿走你任何東西。',

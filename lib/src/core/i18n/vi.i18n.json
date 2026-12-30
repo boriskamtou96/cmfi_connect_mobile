@@ -3610,6 +3610,18 @@
       "refused": "Một thay đổi thực hiện khi không có mạng đã không được chấp nhận. Thay đổi đó đã được hủy.",
       "logoutTitle": "Tài chính của tôi chưa được gửi",
       "logoutText": "Các thay đổi thực hiện khi không có mạng trong Tài chính của tôi chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất."
+    },
+    "clear": {
+      "action": "Đặt lại {month} về 0",
+      "title": "Đặt lại {month} về 0?",
+      "entries(plural, param=n)": {
+        "other": "{n} khoản ghi của tháng này sẽ bị xóa: thu nhập, dâng hiến, chi tiêu và tiết kiệm."
+      },
+      "amounts": "Các số tiền dự kiến bạn đã đổi cho tháng này trở về phần ban đầu.",
+      "kept": "Các phong bì, cam kết, khoản nợ và khoản ghi của các tháng khác vẫn còn.",
+      "confirm": "Đặt lại về 0",
+      "done": "Tháng này đã về 0",
+      "undo": "Hoàn tác"
     }
   },
   "fasts": {

@@ -2330,6 +2330,7 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$en categoryWords = _Translations$finances$categoryWords$en._(_root);
 	@override late final _Translations$finances$export$en export = _Translations$finances$export$en._(_root);
 	@override late final _Translations$finances$offline$en offline = _Translations$finances$offline$en._(_root);
+	@override late final _Translations$finances$clear$en clear = _Translations$finances$clear$en._(_root);
 }
 
 // Path: fasts
@@ -5125,6 +5126,26 @@ class _Translations$finances$offline$en extends Translations$finances$offline$fr
 	@override String get refused => 'A change made without network was not accepted. It has been undone.';
 	@override String get logoutTitle => 'My finances not sent yet';
 	@override String get logoutText => 'Changes made without network in My finances have not been sent yet. If you sign out now, they will be lost.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$en extends Translations$finances$clear$fr {
+	_Translations$finances$clear$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Reset ${month}';
+	@override String title({required Object month}) => 'Reset ${month}?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: 'The ${n} entry of this month will be deleted.',
+		other: 'The ${n} entries of this month will be deleted: income, giving, expenses and savings.',
+	);
+	@override String get amounts => 'The planned amounts you changed for this month go back to their share.';
+	@override String get kept => 'Your envelopes, your commitments, your debts and the entries of the other months stay.';
+	@override String get confirm => 'Reset';
+	@override String get done => 'The month is back to zero';
+	@override String get undo => 'Undo';
 }
 
 // Path: journey.groups
@@ -9603,6 +9624,14 @@ extension on TranslationsEn {
 			'finances.offline.refused' => 'A change made without network was not accepted. It has been undone.',
 			'finances.offline.logoutTitle' => 'My finances not sent yet',
 			'finances.offline.logoutText' => 'Changes made without network in My finances have not been sent yet. If you sign out now, they will be lost.',
+			'finances.clear.action' => ({required Object month}) => 'Reset ${month}',
+			'finances.clear.title' => ({required Object month}) => 'Reset ${month}?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: 'The ${n} entry of this month will be deleted.', other: 'The ${n} entries of this month will be deleted: income, giving, expenses and savings.', ), 
+			'finances.clear.amounts' => 'The planned amounts you changed for this month go back to their share.',
+			'finances.clear.kept' => 'Your envelopes, your commitments, your debts and the entries of the other months stay.',
+			'finances.clear.confirm' => 'Reset',
+			'finances.clear.done' => 'The month is back to zero',
+			'finances.clear.undo' => 'Undo',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
 			'fasts.kind' => 'Your fast',
@@ -9730,6 +9759,8 @@ extension on TranslationsEn {
 			'gamification.next.eyebrow' => 'Next milestone',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} of ${total}',
 			'gamification.next.allReached' => 'You have reached every milestone open to you. The path goes on, day after day.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} card of ${total}', other: '${n} cards of ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} report to go', other: '${n} reports to go', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} step to go', other: '${n} steps to go', ), 
@@ -9738,8 +9769,6 @@ extension on TranslationsEn {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} retreat to go', other: '${n} retreats to go', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} chapter to go', other: '${n} chapters to go', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} soul to go', other: '${n} souls to go', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => 'This week\'s goal',
 			'gamification.cap.intro' => 'Pick a goal for the week. It is yours, and it ends with the week, without taking anything away.',
 			'gamification.cap.none' => 'No goal this week.',

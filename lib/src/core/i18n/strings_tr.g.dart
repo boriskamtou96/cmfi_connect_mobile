@@ -2330,6 +2330,7 @@ class _Translations$finances$tr extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$tr categoryWords = _Translations$finances$categoryWords$tr._(_root);
 	@override late final _Translations$finances$export$tr export = _Translations$finances$export$tr._(_root);
 	@override late final _Translations$finances$offline$tr offline = _Translations$finances$offline$tr._(_root);
+	@override late final _Translations$finances$clear$tr clear = _Translations$finances$clear$tr._(_root);
 }
 
 // Path: fasts
@@ -5126,6 +5127,26 @@ class _Translations$finances$offline$tr extends Translations$finances$offline$fr
 	@override String get refused => 'Ağ olmadan yapılan bir değişiklik kabul edilmedi. Geri alındı.';
 	@override String get logoutTitle => 'Finanslarım henüz gönderilmedi';
 	@override String get logoutText => 'Finanslarım\'da ağ olmadan yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$tr extends Translations$finances$clear$fr {
+	_Translations$finances$clear$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => '${month} ayını sıfırla';
+	@override String title({required Object month}) => '${month} ayı sıfırlansın mı?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: 'Bu ayın ${n} kaydı silinecek.',
+		other: 'Bu ayın ${n} kaydı silinecek: gelir, bağışlar, giderler ve birikim.',
+	);
+	@override String get amounts => 'Bu ay için değiştirdiğin planlanan tutarlar kendi paylarına döner.';
+	@override String get kept => 'Zarfların, taahhütlerin, borçların ve diğer ayların kayıtları kalır.';
+	@override String get confirm => 'Sıfırla';
+	@override String get done => 'Ay sıfırlandı';
+	@override String get undo => 'Geri al';
 }
 
 // Path: journey.groups
@@ -9605,6 +9626,14 @@ extension on TranslationsTr {
 			'finances.offline.refused' => 'Ağ olmadan yapılan bir değişiklik kabul edilmedi. Geri alındı.',
 			'finances.offline.logoutTitle' => 'Finanslarım henüz gönderilmedi',
 			'finances.offline.logoutText' => 'Finanslarım\'da ağ olmadan yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.',
+			'finances.clear.action' => ({required Object month}) => '${month} ayını sıfırla',
+			'finances.clear.title' => ({required Object month}) => '${month} ayı sıfırlansın mı?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bu ayın ${n} kaydı silinecek.', other: 'Bu ayın ${n} kaydı silinecek: gelir, bağışlar, giderler ve birikim.', ), 
+			'finances.clear.amounts' => 'Bu ay için değiştirdiğin planlanan tutarlar kendi paylarına döner.',
+			'finances.clear.kept' => 'Zarfların, taahhütlerin, borçların ve diğer ayların kayıtları kalır.',
+			'finances.clear.confirm' => 'Sıfırla',
+			'finances.clear.done' => 'Ay sıfırlandı',
+			'finances.clear.undo' => 'Geri al',
 			'fasts.title' => 'Oruçlarım',
 			'fasts.intro' => 'Kendini Tanrı için ayır: orucunu ve ne için oruç tuttuğunu seç. Tutulan her gün raporunda sayılır.',
 			'fasts.kind' => 'Orucun',
@@ -9731,6 +9760,8 @@ extension on TranslationsTr {
 			'gamification.next.title' => 'Sıradaki dönüm noktan',
 			'gamification.next.eyebrow' => 'Sıradaki dönüm noktası',
 			'gamification.next.family' => ({required Object total, required Object done}) => '${total} içinden ${done}',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.allReached' => 'Sana açık tüm dönüm noktalarına ulaştın. Yol gün be gün sürüyor.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${total} kartın ${n} tanesi', other: '${total} kartın ${n} tanesi', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} rapor kaldı', other: '${n} rapor kaldı', ), 
@@ -9739,8 +9770,6 @@ extension on TranslationsTr {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} tam gün kaldı', other: '${n} tam gün kaldı', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} inziva kaldı', other: '${n} inziva kaldı', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm kaldı', other: '${n} bölüm kaldı', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} can kaldı', other: '${n} can kaldı', ), 
 			'gamification.cap.title' => 'Bu haftanın hedefi',
 			'gamification.cap.intro' => 'Hafta için bir hedef seç. Hedef senin; hafta bitince biter, hiçbir şey elinden alınmaz.',

@@ -2330,6 +2330,7 @@ class _Translations$finances$fi extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$fi categoryWords = _Translations$finances$categoryWords$fi._(_root);
 	@override late final _Translations$finances$export$fi export = _Translations$finances$export$fi._(_root);
 	@override late final _Translations$finances$offline$fi offline = _Translations$finances$offline$fi._(_root);
+	@override late final _Translations$finances$clear$fi clear = _Translations$finances$clear$fi._(_root);
 }
 
 // Path: fasts
@@ -5125,6 +5126,26 @@ class _Translations$finances$offline$fi extends Translations$finances$offline$fr
 	@override String get refused => 'Ilman verkkoa tehtyä muutosta ei hyväksytty. Se peruttiin.';
 	@override String get logoutTitle => 'Talouteni ei vielä lähetetty';
 	@override String get logoutText => 'Ilman verkkoa Talouteni-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$fi extends Translations$finances$clear$fr {
+	_Translations$finances$clear$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Nollaa ${month}';
+	@override String title({required Object month}) => 'Nollataanko ${month}?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: 'Tämän kuun ${n} kirjaus poistetaan.',
+		other: 'Tämän kuun ${n} kirjausta poistetaan: tulot, lahjat, menot ja säästöt.',
+	);
+	@override String get amounts => 'Tälle kuulle muuttamasi suunnitellut summat palaavat osuuteensa.';
+	@override String get kept => 'Kirjekuoresi, sitoumuksesi, velkasi ja muiden kuukausien kirjaukset säilyvät.';
+	@override String get confirm => 'Nollaa';
+	@override String get done => 'Kuukausi on nollattu';
+	@override String get undo => 'Kumoa';
 }
 
 // Path: journey.groups
@@ -9603,6 +9624,14 @@ extension on TranslationsFi {
 			'finances.offline.refused' => 'Ilman verkkoa tehtyä muutosta ei hyväksytty. Se peruttiin.',
 			'finances.offline.logoutTitle' => 'Talouteni ei vielä lähetetty',
 			'finances.offline.logoutText' => 'Ilman verkkoa Talouteni-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään.',
+			'finances.clear.action' => ({required Object month}) => 'Nollaa ${month}',
+			'finances.clear.title' => ({required Object month}) => 'Nollataanko ${month}?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'Tämän kuun ${n} kirjaus poistetaan.', other: 'Tämän kuun ${n} kirjausta poistetaan: tulot, lahjat, menot ja säästöt.', ), 
+			'finances.clear.amounts' => 'Tälle kuulle muuttamasi suunnitellut summat palaavat osuuteensa.',
+			'finances.clear.kept' => 'Kirjekuoresi, sitoumuksesi, velkasi ja muiden kuukausien kirjaukset säilyvät.',
+			'finances.clear.confirm' => 'Nollaa',
+			'finances.clear.done' => 'Kuukausi on nollattu',
+			'finances.clear.undo' => 'Kumoa',
 			'fasts.title' => 'Paastoni',
 			'fasts.intro' => 'Erota itsesi Jumalalle: valitse paastosi ja se, minkä puolesta paastoat. Jokainen pidetty päivä lasketaan raportissasi.',
 			'fasts.kind' => 'Paastosi',
@@ -9730,6 +9759,8 @@ extension on TranslationsFi {
 			'gamification.next.eyebrow' => 'Seuraava etappi',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done}/${total}',
 			'gamification.next.allReached' => 'Olet saavuttanut kaikki sinulle avoimet etapit. Polku jatkuu päivä päivältä.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} kortti ${total}:sta', other: '${n} korttia ${total}:sta', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} raportti jäljellä', other: '${n} raporttia jäljellä', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} askel jäljellä', other: '${n} askelta jäljellä', ), 
@@ -9738,8 +9769,6 @@ extension on TranslationsFi {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} retriitti jäljellä', other: '${n} retriittiä jäljellä', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku jäljellä', other: '${n} lukua jäljellä', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} sielu jäljellä', other: '${n} sielua jäljellä', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => 'Tämän viikon tavoite',
 			'gamification.cap.intro' => 'Valitse viikon tavoite. Se on sinun, ja se päättyy viikon mukana viemättä sinulta mitään.',
 			'gamification.cap.none' => 'Ei tavoitetta tällä viikolla.',

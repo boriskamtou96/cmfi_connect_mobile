@@ -173,6 +173,13 @@ class FinanceMonthController extends _$FinanceMonthController {
   Future<void> remove(int id) =>
       _change(RemoveEntry(at: DateTime.now(), id: id));
 
+  /// « Remettre à zéro »: every entry of the month taken away
+  /// ([FinanceLedger.clearMonth]); [bringBack] undoes it until the next
+  /// change or the page closed.
+  Future<void> clear() => _ledger.clearMonth(financeMonthKey(month));
+
+  Future<void> bringBack() => _ledger.bringBackCleared();
+
   /// What is planned in [envelopeId] this month (0: nothing); null gives
   /// the month back to the share of the envelope.
   Future<void> setPlanned(int envelopeId, int? planned) => _change(

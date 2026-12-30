@@ -3738,6 +3738,19 @@
       "refused": "Ilman verkkoa tehtyä muutosta ei hyväksytty. Se peruttiin.",
       "logoutTitle": "Talouteni ei vielä lähetetty",
       "logoutText": "Ilman verkkoa Talouteni-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään."
+    },
+    "clear": {
+      "action": "Nollaa {month}",
+      "title": "Nollataanko {month}?",
+      "entries(plural, param=n)": {
+        "one": "Tämän kuun {n} kirjaus poistetaan.",
+        "other": "Tämän kuun {n} kirjausta poistetaan: tulot, lahjat, menot ja säästöt."
+      },
+      "amounts": "Tälle kuulle muuttamasi suunnitellut summat palaavat osuuteensa.",
+      "kept": "Kirjekuoresi, sitoumuksesi, velkasi ja muiden kuukausien kirjaukset säilyvät.",
+      "confirm": "Nollaa",
+      "done": "Kuukausi on nollattu",
+      "undo": "Kumoa"
     }
   },
   "fasts": {

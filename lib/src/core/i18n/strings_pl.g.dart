@@ -2518,6 +2518,7 @@ class _Translations$finances$pl extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$pl categoryWords = _Translations$finances$categoryWords$pl._(_root);
 	@override late final _Translations$finances$export$pl export = _Translations$finances$export$pl._(_root);
 	@override late final _Translations$finances$offline$pl offline = _Translations$finances$offline$pl._(_root);
+	@override late final _Translations$finances$clear$pl clear = _Translations$finances$clear$pl._(_root);
 }
 
 // Path: fasts
@@ -5416,6 +5417,28 @@ class _Translations$finances$offline$pl extends Translations$finances$offline$fr
 	@override String get refused => 'Zmiana wprowadzona bez sieci nie została przyjęta. Została cofnięta.';
 	@override String get logoutTitle => 'Moje finanse jeszcze niewysłane';
 	@override String get logoutText => 'Zmiany wprowadzone bez sieci w Moje finanse nie zostały jeszcze wysłane. Jeśli wylogujesz się teraz, zostaną utracone.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$pl extends Translations$finances$clear$fr {
+	_Translations$finances$clear$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Wyzeruj ${month}';
+	@override String title({required Object month}) => 'Wyzerować ${month}?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n,
+		one: '${n} wpis z tego miesiąca zostanie usunięty.',
+		few: '${n} wpisy z tego miesiąca zostaną usunięte: dochody, dary, wydatki i oszczędności.',
+		many: '${n} wpisów z tego miesiąca zostanie usuniętych: dochody, dary, wydatki i oszczędności.',
+		other: '${n} wpisu z tego miesiąca zostanie usunięte: dochody, dary, wydatki i oszczędności.',
+	);
+	@override String get amounts => 'Zaplanowane kwoty zmienione na ten miesiąc wrócą do swojej części.';
+	@override String get kept => 'Twoje koperty, zobowiązania, długi i wpisy z innych miesięcy zostaną.';
+	@override String get confirm => 'Wyzeruj';
+	@override String get done => 'Miesiąc został wyzerowany';
+	@override String get undo => 'Cofnij';
 }
 
 // Path: journey.groups
@@ -9945,6 +9968,14 @@ extension on TranslationsPl {
 			'finances.offline.refused' => 'Zmiana wprowadzona bez sieci nie została przyjęta. Została cofnięta.',
 			'finances.offline.logoutTitle' => 'Moje finanse jeszcze niewysłane',
 			'finances.offline.logoutText' => 'Zmiany wprowadzone bez sieci w Moje finanse nie zostały jeszcze wysłane. Jeśli wylogujesz się teraz, zostaną utracone.',
+			'finances.clear.action' => ({required Object month}) => 'Wyzeruj ${month}',
+			'finances.clear.title' => ({required Object month}) => 'Wyzerować ${month}?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} wpis z tego miesiąca zostanie usunięty.', few: '${n} wpisy z tego miesiąca zostaną usunięte: dochody, dary, wydatki i oszczędności.', many: '${n} wpisów z tego miesiąca zostanie usuniętych: dochody, dary, wydatki i oszczędności.', other: '${n} wpisu z tego miesiąca zostanie usunięte: dochody, dary, wydatki i oszczędności.', ), 
+			'finances.clear.amounts' => 'Zaplanowane kwoty zmienione na ten miesiąc wrócą do swojej części.',
+			'finances.clear.kept' => 'Twoje koperty, zobowiązania, długi i wpisy z innych miesięcy zostaną.',
+			'finances.clear.confirm' => 'Wyzeruj',
+			'finances.clear.done' => 'Miesiąc został wyzerowany',
+			'finances.clear.undo' => 'Cofnij',
 			'fasts.title' => 'Moje posty',
 			'fasts.intro' => 'Oddziel się dla Boga: wybierz swój post i intencję postu. Każdy zachowany dzień liczy się w twoim raporcie.',
 			'fasts.kind' => 'Twój post',
@@ -10071,6 +10102,8 @@ extension on TranslationsPl {
 			'gamification.next.title' => 'Twój następny etap',
 			'gamification.next.eyebrow' => 'Następny etap',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} z ${total}',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.allReached' => 'Osiągnąłeś każdy dostępny dla ciebie etap. Droga trwa dalej, dzień po dniu.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} karta z ${total}', few: '${n} karty z ${total}', many: '${n} kart z ${total}', other: '${n} karty z ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: 'Został ${n} raport', few: 'Zostały ${n} raporty', many: 'Zostało ${n} raportów', other: 'Zostało ${n} raportu', ), 
@@ -10079,8 +10112,6 @@ extension on TranslationsPl {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: 'Został ${n} pełny dzień', few: 'Zostały ${n} pełne dni', many: 'Zostało ${n} pełnych dni', other: 'Zostało ${n} pełnego dnia', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: 'Do odbycia rekolekcji: ${n}', few: 'Do odbycia rekolekcji: ${n}', many: 'Do odbycia rekolekcji: ${n}', other: 'Do odbycia rekolekcji: ${n}', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: 'Został ${n} rozdział', few: 'Zostały ${n} rozdziały', many: 'Zostało ${n} rozdziałów', other: 'Zostało ${n} rozdziału', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: 'Została ${n} dusza', few: 'Zostały ${n} dusze', many: 'Zostało ${n} dusz', other: 'Zostało ${n} duszy', ), 
 			'gamification.cap.title' => 'Cel tego tygodnia',
 			'gamification.cap.intro' => 'Wybierz cel na ten tydzień. Jest twój i kończy się wraz z tygodniem, niczego ci nie odbierając.',

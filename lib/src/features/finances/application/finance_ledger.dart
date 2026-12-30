@@ -45,7 +45,8 @@ class FinanceLedger extends _$FinanceLedger {
   var _epoch = 0;
   Future<void>? _sending;
 
-  /// The last try stopped on the network: nothing to retry before it comes
+  /// The last try stopped on the network (or none was made since the app
+  /// opened with changes that wait): nothing to retry before it comes
   /// back.
   var _stopped = false;
   final _serverErrors = <int, int>{};
@@ -54,6 +55,11 @@ class FinanceLedger extends _$FinanceLedger {
   /// refusal is told by it, not by [FinanceRefusals].
   final _awaited = <int>{};
   final _refused = <int, AppException>{};
+
+  /// The month put back to zero that can still be brought back
+  /// ([clearMonth]), and the rows of its changes: always the last ones of
+  /// the line, shown as done, kept from the server until [settleCleared].
+  ({String month, Set<int> rows})? _cleared;
 
   OfflineStore get _store => ref.read(offlineStoreProvider);
   FinancesApi get _api => ref.read(financesApiProvider);
@@ -68,6 +74,7 @@ class FinanceLedger extends _$FinanceLedger {
     _serverErrors.clear();
     _refused.clear();
     _awaited.clear();
+    _cleared = null;
     if (status != SessionStatus.authenticated) {
       return _base;
     }
@@ -110,6 +117,8 @@ class FinanceLedger extends _$FinanceLedger {
       ..._ids.keys,
       for (final waiting in _waiting) ...waiting.change.makes,
     ].reduce((a, b) => a < b ? a : b);
+    // left by the last launch: they wait until a try says otherwise
+    _stopped = _waiting.isNotEmpty;
     if (_waiting.isNotEmpty) {
       // after this build: send() changes the state
       Timer.run(() {
@@ -126,6 +135,18 @@ class FinanceLedger extends _$FinanceLedger {
 
   /// The changes not yet taken by the server.
   int waitingCount() => _waiting.length;
+
+  /// Those the network keeps from the server: none while they are being
+  /// sent, nor the ones of a month that can still be brought back.
+  int waitingForNetwork() =>
+      _stopped ? _waiting.where((w) => !_canBringBack(w)).length : 0;
+
+  /// The month ("2026-12") put back to zero that [bringBackCleared] can
+  /// still bring back.
+  String? clearedMonth() => _cleared?.month;
+
+  bool _canBringBack(_Waiting waiting) =>
+      _cleared?.rows.contains(waiting.row) ?? false;
 
   FinanceBook get _view =>
       _waiting.fold(_base, (book, waiting) => book.apply(waiting.change));
@@ -213,12 +234,23 @@ class FinanceLedger extends _$FinanceLedger {
   /// [change] made on the phone (kept, shown at once), then sent with
   /// those that wait. Throws when the server refuses it for good (it is
   /// then undone); without network it waits, and this returns.
+  ///
+  /// Made after a month was put back to zero, it makes that final: the
+  /// removals go first, one by one, and this does not wait for them (a
+  /// refusal is then told by [FinanceRefusals]).
   Future<void> change(FinanceChange change) async {
     await future;
     final mapped = change.withIds(_ids);
     _check(mapped);
+    final behind = _cleared != null;
+    _cleared = null;
     final row = await _store.add(area, _account, jsonEncode(mapped.toJson()));
     _waiting = [..._waiting, (row: row, change: mapped, attempts: 0)];
+    if (behind) {
+      _show();
+      unawaited(send());
+      return;
+    }
     _awaited.add(row);
     _show();
     try {
@@ -233,6 +265,61 @@ class FinanceLedger extends _$FinanceLedger {
     if (refused != null) {
       throw refused;
     }
+  }
+
+  /// « Remettre à zéro »: takes every entry of [month] ("2026-12") away
+  /// ([monthClearing]), shown at once. Nothing is deleted on the server
+  /// yet, so that [bringBackCleared] gives back exactly what was there; the
+  /// next change, or leaving the page ([settleCleared]), sends it. The app
+  /// closed meanwhile, it goes at the next launch.
+  Future<void> clearMonth(String month) async {
+    await future;
+    settleCleared();
+    final copy = _view.month(month);
+    final changes = copy == null
+        ? const <FinanceChange>[]
+        : monthClearing(copy, DateTime.now());
+    if (changes.isEmpty) {
+      return;
+    }
+    final rows = await _store.addAll(area, _account, [
+      for (final change in changes) jsonEncode(change.toJson()),
+    ]);
+    _cleared = (month: month, rows: {...rows});
+    _waiting = [
+      ..._waiting,
+      for (final (i, change) in changes.indexed)
+        // an entry sent meanwhile has its id of the server
+        (row: rows[i], change: change.withIds(_ids), attempts: 0),
+    ];
+    _show();
+  }
+
+  /// « Annuler »: the month put back to zero as it was.
+  Future<void> bringBackCleared() async {
+    final cleared = _cleared;
+    if (cleared == null) {
+      return;
+    }
+    _cleared = null;
+    _waiting = [..._waiting.where((w) => !cleared.rows.contains(w.row))];
+    _show();
+    await _store.removeAll(cleared.rows);
+  }
+
+  /// The month put back to zero stays so: its removals are sent.
+  void settleCleared() {
+    if (_cleared == null) {
+      return;
+    }
+    _cleared = null;
+    // not at once: also called while the page is being taken down
+    scheduleMicrotask(() {
+      if (ref.mounted) {
+        _show();
+        unawaited(send());
+      }
+    });
   }
 
   /// What the server would refuse, refused here too (without network as
@@ -274,7 +361,7 @@ class FinanceLedger extends _$FinanceLedger {
     if (running != null) {
       return running;
     }
-    if (_waiting.isEmpty) {
+    if (!_hasNext) {
       return Future.value();
     }
     final sending = _sendAll();
@@ -282,13 +369,18 @@ class FinanceLedger extends _$FinanceLedger {
     return sending.whenComplete(() => _sending = null);
   }
 
+  /// Something to send: not the changes of a month that can still be
+  /// brought back.
+  bool get _hasNext => _waiting.isNotEmpty && !_canBringBack(_waiting.first);
+
   Future<void> _sendAll() async {
     var taken = false;
     _stopped = false;
-    while (ref.mounted && _waiting.isNotEmpty) {
+    while (ref.mounted && _hasNext) {
       final outcome = await _sendFirst();
       if (outcome == null) {
         _stopped = true;
+        _show();
         break;
       }
       taken = taken || outcome;
@@ -567,17 +659,23 @@ class FinanceLedger extends _$FinanceLedger {
 
   /// The changes that wait name the ids the server just gave.
   Future<void> _remap() async {
-    final next = <_Waiting>[];
     for (final waiting in _waiting) {
-      final change = waiting.change.withIds(_ids);
       final before = jsonEncode(waiting.change.toJson());
-      final after = jsonEncode(change.toJson());
+      final after = jsonEncode(waiting.change.withIds(_ids).toJson());
       if (before != after) {
         await _store.update(waiting.row, data: after);
       }
-      next.add((row: waiting.row, change: change, attempts: waiting.attempts));
     }
-    _waiting = next;
+    // the line as it is now: a change may have come, or been brought back,
+    // while the others were written
+    _waiting = [
+      for (final waiting in _waiting)
+        (
+          row: waiting.row,
+          change: waiting.change.withIds(_ids),
+          attempts: waiting.attempts,
+        ),
+    ];
     await _store.keep(area, _account, {_idsKey: _encodeIds()});
   }
 
@@ -695,6 +793,7 @@ class FinanceLedger extends _$FinanceLedger {
     await ref.read(financesStorageProvider).clear();
     _base = const FinanceBook();
     _waiting = [];
+    _cleared = null;
     _ids = {};
   }
 }
@@ -723,5 +822,13 @@ class FinanceRefusals extends _$FinanceRefusals {
 @riverpod
 int financeWaiting(Ref ref) {
   ref.watch(financeLedgerProvider);
-  return ref.read(financeLedgerProvider.notifier).waitingCount();
+  return ref.read(financeLedgerProvider.notifier).waitingForNetwork();
+}
+
+/// The month ("2026-12") just put back to zero, while it can be brought
+/// back; null otherwise.
+@riverpod
+String? financeCleared(Ref ref) {
+  ref.watch(financeLedgerProvider);
+  return ref.read(financeLedgerProvider.notifier).clearedMonth();
 }

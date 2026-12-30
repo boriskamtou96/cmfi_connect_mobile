@@ -124,7 +124,7 @@ final class FinanceMonthControllerProvider
 }
 
 String _$financeMonthControllerHash() =>
-    r'da9cdf39e5f67c4d5a34bf6d83063c1b985e1798';
+    r'49db3d9c65a9c35b9f20302357ccca9c83e2a61e';
 
 /// One month of accounts (pass its first day), read on the phone first
 /// ([FinanceLedger]: the copy, with the changes that wait), from the

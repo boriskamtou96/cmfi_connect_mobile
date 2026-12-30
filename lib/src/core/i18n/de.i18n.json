@@ -3729,6 +3729,19 @@
       "refused": "Eine ohne Netz gemachte Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.",
       "logoutTitle": "Meine Finanzen noch nicht gesendet",
       "logoutText": "Ohne Netz gemachte Änderungen in Meine Finanzen wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren."
+    },
+    "clear": {
+      "action": "{month} zurücksetzen",
+      "title": "{month} zurücksetzen?",
+      "entries(plural, param=n)": {
+        "one": "Die Buchung dieses Monats wird gelöscht.",
+        "other": "Die {n} Buchungen dieses Monats werden gelöscht: Einnahmen, Gaben, Ausgaben und Erspartes."
+      },
+      "amounts": "Die geplanten Beträge, die du für diesen Monat geändert hast, gehen auf ihren Anteil zurück.",
+      "kept": "Deine Umschläge, deine Verpflichtungen, deine Schulden und die Buchungen der anderen Monate bleiben.",
+      "confirm": "Zurücksetzen",
+      "done": "Der Monat steht wieder auf null",
+      "undo": "Rückgängig"
     }
   },
   "fasts": {

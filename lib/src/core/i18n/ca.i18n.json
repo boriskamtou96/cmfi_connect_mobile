@@ -3738,6 +3738,19 @@
       "refused": "Un canvi fet sense xarxa no s'ha acceptat. S'ha desfet.",
       "logoutTitle": "Les meves finances encara no enviades",
       "logoutText": "Els canvis fets sense xarxa a Les meves finances encara no s'han enviat. Si tanques la sessió ara, es perdran."
+    },
+    "clear": {
+      "action": "Posa {month} a zero",
+      "title": "Vols posar {month} a zero?",
+      "entries(plural, param=n)": {
+        "one": "S'eliminarà el moviment d'aquest mes.",
+        "other": "S'eliminaran els {n} moviments d'aquest mes: ingressos, ofrenes, despeses i estalvi."
+      },
+      "amounts": "Els imports previstos que has canviat per a aquest mes tornen a la seva part.",
+      "kept": "Els teus sobres, els teus compromisos, els teus deutes i els moviments dels altres mesos es queden.",
+      "confirm": "Posa a zero",
+      "done": "El mes està a zero",
+      "undo": "Desfés"
     }
   },
   "fasts": {

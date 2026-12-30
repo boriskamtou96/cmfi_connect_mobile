@@ -3733,6 +3733,19 @@
       "refused": "Un cambio hecho sin red no fue aceptado. Se ha deshecho.",
       "logoutTitle": "Mis finanzas aún no enviadas",
       "logoutText": "Los cambios hechos sin red en Mis finanzas aún no se han enviado. Si cierras sesión ahora, se perderán."
+    },
+    "clear": {
+      "action": "Poner {month} a cero",
+      "title": "¿Poner {month} a cero?",
+      "entries(plural, param=n)": {
+        "one": "Se borrará el movimiento de este mes.",
+        "other": "Se borrarán los {n} movimientos de este mes: ingresos, ofrendas, gastos y ahorro."
+      },
+      "amounts": "Los importes previstos que cambiaste para este mes vuelven a su parte.",
+      "kept": "Tus sobres, tus compromisos, tus deudas y los movimientos de los demás meses se quedan.",
+      "confirm": "Poner a cero",
+      "done": "El mes está a cero",
+      "undo": "Deshacer"
     }
   },
   "fasts": {

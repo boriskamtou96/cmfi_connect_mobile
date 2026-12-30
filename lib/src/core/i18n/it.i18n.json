@@ -3738,6 +3738,19 @@
       "refused": "Una modifica fatta senza rete non è stata accettata. È stata annullata.",
       "logoutTitle": "Le mie finanze non ancora inviate",
       "logoutText": "Le modifiche fatte senza rete in Le mie finanze non sono ancora state inviate. Se esci ora, andranno perse."
+    },
+    "clear": {
+      "action": "Azzera {month}",
+      "title": "Azzerare {month}?",
+      "entries(plural, param=n)": {
+        "one": "Il movimento di questo mese sarà eliminato.",
+        "other": "I {n} movimenti di questo mese saranno eliminati: entrate, offerte, spese e risparmi."
+      },
+      "amounts": "Gli importi previsti che hai cambiato per questo mese tornano alla loro quota.",
+      "kept": "Le tue buste, i tuoi impegni, i tuoi debiti e i movimenti degli altri mesi restano.",
+      "confirm": "Azzera",
+      "done": "Il mese è azzerato",
+      "undo": "Annulla"
     }
   },
   "fasts": {

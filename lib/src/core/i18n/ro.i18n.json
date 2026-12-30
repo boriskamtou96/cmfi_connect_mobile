@@ -3869,6 +3869,20 @@
       "refused": "O modificare făcută fără rețea nu a fost acceptată. A fost anulată.",
       "logoutTitle": "Finanțele mele încă netrimise",
       "logoutText": "Modificările făcute fără rețea în Finanțele mele nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde."
+    },
+    "clear": {
+      "action": "Resetează {month}",
+      "title": "Resetezi {month}?",
+      "entries(plural, param=n)": {
+        "one": "Înregistrarea din această lună va fi ștearsă.",
+        "few": "Cele {n} înregistrări din această lună vor fi șterse: venituri, daruri, cheltuieli și economii.",
+        "other": "Cele {n} de înregistrări din această lună vor fi șterse: venituri, daruri, cheltuieli și economii."
+      },
+      "amounts": "Sumele prevăzute pe care le-ai schimbat pentru această lună revin la partea lor.",
+      "kept": "Plicurile, angajamentele, datoriile tale și înregistrările din celelalte luni rămân.",
+      "confirm": "Resetează",
+      "done": "Luna a revenit la zero",
+      "undo": "Anulează"
     }
   },
   "fasts": {

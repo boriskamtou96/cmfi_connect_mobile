@@ -3738,6 +3738,19 @@
       "refused": "En ändring som gjordes utan nätverk godtogs inte. Den har ångrats.",
       "logoutTitle": "Min ekonomi inte skickad än",
       "logoutText": "Ändringar som gjorts utan nätverk i Min ekonomi har inte skickats än. Om du loggar ut nu går de förlorade."
+    },
+    "clear": {
+      "action": "Nollställ {month}",
+      "title": "Nollställa {month}?",
+      "entries(plural, param=n)": {
+        "one": "Månadens {n} post raderas.",
+        "other": "Månadens {n} poster raderas: inkomster, gåvor, utgifter och sparande."
+      },
+      "amounts": "De planerade beloppen som du har ändrat för den här månaden går tillbaka till sin andel.",
+      "kept": "Dina kuvert, dina åtaganden, dina skulder och de andra månadernas poster finns kvar.",
+      "confirm": "Nollställ",
+      "done": "Månaden är nollställd",
+      "undo": "Ångra"
     }
   },
   "fasts": {

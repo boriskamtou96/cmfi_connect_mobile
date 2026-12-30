@@ -2424,6 +2424,7 @@ class _Translations$finances$sr extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$sr categoryWords = _Translations$finances$categoryWords$sr._(_root);
 	@override late final _Translations$finances$export$sr export = _Translations$finances$export$sr._(_root);
 	@override late final _Translations$finances$offline$sr offline = _Translations$finances$offline$sr._(_root);
+	@override late final _Translations$finances$clear$sr clear = _Translations$finances$clear$sr._(_root);
 }
 
 // Path: fasts
@@ -5271,6 +5272,27 @@ class _Translations$finances$offline$sr extends Translations$finances$offline$fr
 	@override String get refused => 'Измена направљена без мреже није прихваћена. Поништена је.';
 	@override String get logoutTitle => 'Моје финансије још нису послате';
 	@override String get logoutText => 'Измене направљене без мреже у Мојим финансијама још нису послате. Ако се сада одјавиш, биће изгубљене.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$sr extends Translations$finances$clear$fr {
+	_Translations$finances$clear$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Врати ${month} на нулу';
+	@override String title({required Object month}) => 'Вратити ${month} на нулу?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: 'Биће обрисана ${n} ставка овог месеца.',
+		few: 'Биће обрисане ${n} ставке овог месеца: приходи, дарови, трошкови и штедња.',
+		other: 'Биће обрисано ${n} ставки овог месеца: приходи, дарови, трошкови и штедња.',
+	);
+	@override String get amounts => 'Планирани износи промењени само за овај месец враћају се на свој део.';
+	@override String get kept => 'Твоје коверте, обавезе, дугови и ставке других месеци остају.';
+	@override String get confirm => 'Врати на нулу';
+	@override String get done => 'Месец је враћен на нулу';
+	@override String get undo => 'Поништи';
 }
 
 // Path: journey.groups
@@ -9775,6 +9797,14 @@ extension on TranslationsSr {
 			'finances.offline.refused' => 'Измена направљена без мреже није прихваћена. Поништена је.',
 			'finances.offline.logoutTitle' => 'Моје финансије још нису послате',
 			'finances.offline.logoutText' => 'Измене направљене без мреже у Мојим финансијама још нису послате. Ако се сада одјавиш, биће изгубљене.',
+			'finances.clear.action' => ({required Object month}) => 'Врати ${month} на нулу',
+			'finances.clear.title' => ({required Object month}) => 'Вратити ${month} на нулу?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Биће обрисана ${n} ставка овог месеца.', few: 'Биће обрисане ${n} ставке овог месеца: приходи, дарови, трошкови и штедња.', other: 'Биће обрисано ${n} ставки овог месеца: приходи, дарови, трошкови и штедња.', ), 
+			'finances.clear.amounts' => 'Планирани износи промењени само за овај месец враћају се на свој део.',
+			'finances.clear.kept' => 'Твоје коверте, обавезе, дугови и ставке других месеци остају.',
+			'finances.clear.confirm' => 'Врати на нулу',
+			'finances.clear.done' => 'Месец је враћен на нулу',
+			'finances.clear.undo' => 'Поништи',
 			'fasts.title' => 'Моји постови',
 			'fasts.intro' => 'Одвој се за Бога: изабери свој пост и за шта постиш. Сваки одржани дан рачуна се у твом извештају.',
 			'fasts.kind' => 'Твој пост',
@@ -9901,6 +9931,8 @@ extension on TranslationsSr {
 			'gamification.next.title' => 'Твој следећи подвиг',
 			'gamification.next.eyebrow' => 'Следећи подвиг',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} од ${total}',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.allReached' => 'Достигао/ла си сваки подвиг који ти је отворен. Пут се наставља, дан за даном.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} картица од ${total}', few: '${n} картице од ${total}', other: '${n} картица од ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остао је ${n} извештај', few: 'Остала су ${n} извештаја', other: 'Остало је ${n} извештаја', ), 
@@ -9909,8 +9941,6 @@ extension on TranslationsSr {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остао је ${n} пун дан', few: 'Остала су ${n} пуна дана', other: 'Остало је ${n} пуних дана', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остао је ${n} ретрит', few: 'Остала су ${n} ретрита', other: 'Остало је ${n} ретрита', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остало је ${n} поглавље', few: 'Остала су ${n} поглавља', other: 'Остало је ${n} поглавља', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остала је ${n} душа', few: 'Остале су ${n} душе', other: 'Остало је ${n} душа', ), 
 			'gamification.cap.title' => 'Циљ ове недеље',
 			'gamification.cap.intro' => 'Изабери циљ за недељу. Он је твој и завршава се с недељом, не одузимајући ништа.',

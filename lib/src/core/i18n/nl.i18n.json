@@ -3740,6 +3740,19 @@
       "refused": "Een wijziging zonder netwerk is niet geaccepteerd. Ze is ongedaan gemaakt.",
       "logoutTitle": "Mijn financiën nog niet verzonden",
       "logoutText": "Wijzigingen die zonder netwerk in Mijn financiën zijn gemaakt, zijn nog niet verzonden. Als je je nu afmeldt, gaan ze verloren."
+    },
+    "clear": {
+      "action": "{month} op nul zetten",
+      "title": "{month} op nul zetten?",
+      "entries(plural, param=n)": {
+        "one": "De boeking van deze maand wordt verwijderd.",
+        "other": "De {n} boekingen van deze maand worden verwijderd: inkomsten, giften, uitgaven en spaargeld."
+      },
+      "amounts": "De geplande bedragen die je voor deze maand hebt gewijzigd, gaan terug naar hun deel.",
+      "kept": "Je enveloppen, je voornemens, je schulden en de boekingen van de andere maanden blijven.",
+      "confirm": "Op nul zetten",
+      "done": "De maand staat weer op nul",
+      "undo": "Ongedaan maken"
     }
   },
   "fasts": {

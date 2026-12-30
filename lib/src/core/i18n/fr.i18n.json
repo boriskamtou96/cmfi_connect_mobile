@@ -3737,6 +3737,19 @@
       "refused": "Un changement fait sans réseau n'a pas été accepté. Il a été annulé.",
       "logoutTitle": "Mes finances pas encore envoyées",
       "logoutText": "Des changements faits sans réseau dans Mes finances n'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus."
+    },
+    "clear": {
+      "action": "Remettre {month} à zéro",
+      "title": "Remettre {month} à zéro ?",
+      "entries(plural, param=n)": {
+        "one": "Le mouvement de ce mois sera effacé.",
+        "other": "Les {n} mouvements de ce mois seront effacés : revenus, dons, dépenses et épargne."
+      },
+      "amounts": "Les montants prévus que tu as changés pour ce mois reviennent à leur part.",
+      "kept": "Tes enveloppes, tes engagements, tes dettes et les mouvements des autres mois restent.",
+      "confirm": "Remettre à zéro",
+      "done": "Le mois est remis à zéro",
+      "undo": "Annuler"
     }
   },
   "fasts": {

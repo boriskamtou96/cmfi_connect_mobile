@@ -2247,6 +2247,7 @@ class Translations$finances$zh extends Translations$finances$fr {
 	@override late final Translations$finances$categoryWords$zh categoryWords = Translations$finances$categoryWords$zh.internal(_root);
 	@override late final Translations$finances$export$zh export = Translations$finances$export$zh.internal(_root);
 	@override late final Translations$finances$offline$zh offline = Translations$finances$offline$zh.internal(_root);
+	@override late final Translations$finances$clear$zh clear = Translations$finances$clear$zh.internal(_root);
 }
 
 // Path: fasts
@@ -4990,6 +4991,25 @@ class Translations$finances$offline$zh extends Translations$finances$offline$fr 
 	@override String get refused => '一项在没有网络时做的更改未被接受，已被撤销。';
 	@override String get logoutTitle => '我的财务尚未发送';
 	@override String get logoutText => '在没有网络时于“我的财务”所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。';
+}
+
+// Path: finances.clear
+class Translations$finances$clear$zh extends Translations$finances$clear$fr {
+	Translations$finances$clear$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => '将${month}清零';
+	@override String title({required Object month}) => '将${month}清零？';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '本月的 ${n} 条记录将被删除：收入、奉献、支出和储蓄。',
+	);
+	@override String get amounts => '你为本月改过的计划金额会恢复为原来的比例。';
+	@override String get kept => '你的信封、承诺、债务和其他月份的记录都会保留。';
+	@override String get confirm => '清零';
+	@override String get done => '本月已清零';
+	@override String get undo => '撤销';
 }
 
 // Path: journey.groups
@@ -9440,6 +9460,14 @@ extension on TranslationsZh {
 			'finances.offline.refused' => '一项在没有网络时做的更改未被接受，已被撤销。',
 			'finances.offline.logoutTitle' => '我的财务尚未发送',
 			'finances.offline.logoutText' => '在没有网络时于“我的财务”所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。',
+			'finances.clear.action' => ({required Object month}) => '将${month}清零',
+			'finances.clear.title' => ({required Object month}) => '将${month}清零？',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '本月的 ${n} 条记录将被删除：收入、奉献、支出和储蓄。', ), 
+			'finances.clear.amounts' => '你为本月改过的计划金额会恢复为原来的比例。',
+			'finances.clear.kept' => '你的信封、承诺、债务和其他月份的记录都会保留。',
+			'finances.clear.confirm' => '清零',
+			'finances.clear.done' => '本月已清零',
+			'finances.clear.undo' => '撤销',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
 			'fasts.kind' => '你的禁食',
@@ -9570,6 +9598,8 @@ extension on TranslationsZh {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${total} 张中的 ${n} 张', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '还差 ${n} 份报告', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '还差 ${n} 步', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '还差 ${n} 天', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '还差 ${n} 个完整的日子', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '还差 ${n} 次退修', ), 
@@ -9578,8 +9608,6 @@ extension on TranslationsZh {
 			'gamification.cap.title' => '本周目标',
 			'gamification.cap.intro' => '为这一周选一个目标。它属于你，随这一周结束，不会拿走你什么。',
 			'gamification.cap.none' => '本周没有目标。',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.noneText' => '这样也很好：你想选的时候随时可以选。',
 			'gamification.cap.choose' => '选择目标',
 			'gamification.cap.change' => '更改',

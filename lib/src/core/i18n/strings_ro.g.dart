@@ -2424,6 +2424,7 @@ class _Translations$finances$ro extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$ro categoryWords = _Translations$finances$categoryWords$ro._(_root);
 	@override late final _Translations$finances$export$ro export = _Translations$finances$export$ro._(_root);
 	@override late final _Translations$finances$offline$ro offline = _Translations$finances$offline$ro._(_root);
+	@override late final _Translations$finances$clear$ro clear = _Translations$finances$clear$ro._(_root);
 }
 
 // Path: fasts
@@ -5272,6 +5273,27 @@ class _Translations$finances$offline$ro extends Translations$finances$offline$fr
 	@override String get refused => 'O modificare făcută fără rețea nu a fost acceptată. A fost anulată.';
 	@override String get logoutTitle => 'Finanțele mele încă netrimise';
 	@override String get logoutText => 'Modificările făcute fără rețea în Finanțele mele nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$ro extends Translations$finances$clear$fr {
+	_Translations$finances$clear$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Resetează ${month}';
+	@override String title({required Object month}) => 'Resetezi ${month}?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: 'Înregistrarea din această lună va fi ștearsă.',
+		few: 'Cele ${n} înregistrări din această lună vor fi șterse: venituri, daruri, cheltuieli și economii.',
+		other: 'Cele ${n} de înregistrări din această lună vor fi șterse: venituri, daruri, cheltuieli și economii.',
+	);
+	@override String get amounts => 'Sumele prevăzute pe care le-ai schimbat pentru această lună revin la partea lor.';
+	@override String get kept => 'Plicurile, angajamentele, datoriile tale și înregistrările din celelalte luni rămân.';
+	@override String get confirm => 'Resetează';
+	@override String get done => 'Luna a revenit la zero';
+	@override String get undo => 'Anulează';
 }
 
 // Path: journey.groups
@@ -9777,6 +9799,14 @@ extension on TranslationsRo {
 			'finances.offline.refused' => 'O modificare făcută fără rețea nu a fost acceptată. A fost anulată.',
 			'finances.offline.logoutTitle' => 'Finanțele mele încă netrimise',
 			'finances.offline.logoutText' => 'Modificările făcute fără rețea în Finanțele mele nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde.',
+			'finances.clear.action' => ({required Object month}) => 'Resetează ${month}',
+			'finances.clear.title' => ({required Object month}) => 'Resetezi ${month}?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Înregistrarea din această lună va fi ștearsă.', few: 'Cele ${n} înregistrări din această lună vor fi șterse: venituri, daruri, cheltuieli și economii.', other: 'Cele ${n} de înregistrări din această lună vor fi șterse: venituri, daruri, cheltuieli și economii.', ), 
+			'finances.clear.amounts' => 'Sumele prevăzute pe care le-ai schimbat pentru această lună revin la partea lor.',
+			'finances.clear.kept' => 'Plicurile, angajamentele, datoriile tale și înregistrările din celelalte luni rămân.',
+			'finances.clear.confirm' => 'Resetează',
+			'finances.clear.done' => 'Luna a revenit la zero',
+			'finances.clear.undo' => 'Anulează',
 			'fasts.title' => 'Posturile mele',
 			'fasts.intro' => 'Pune-te deoparte pentru Dumnezeu: alege-ți postul și pentru ce postești. Fiecare zi ținută contează în raportul tău.',
 			'fasts.kind' => 'Postul tău',
@@ -9902,6 +9932,8 @@ extension on TranslationsRo {
 			'gamification.tabs.cards' => 'Cardurile mele',
 			'gamification.next.title' => 'Următoarea ta etapă',
 			'gamification.next.eyebrow' => 'Următoarea etapă',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} din ${total}',
 			'gamification.next.allReached' => 'Ai atins toate etapele deschise pentru tine. Drumul continuă, zi după zi.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} card din ${total}', few: '${n} carduri din ${total}', other: '${n} de carduri din ${total}', ), 
@@ -9910,8 +9942,6 @@ extension on TranslationsRo {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} zi', few: 'Mai au ${n} zile', other: 'Mai au ${n} de zile', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} zi plină', few: 'Mai au ${n} zile pline', other: 'Mai au ${n} de zile pline', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} retragere', few: 'Mai au ${n} retrageri', other: 'Mai au ${n} de retrageri', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} capitol', few: 'Mai au ${n} capitole', other: 'Mai au ${n} de capitole', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} suflet', few: 'Mai au ${n} suflete', other: 'Mai au ${n} de suflete', ), 
 			'gamification.cap.title' => 'Obiectivul săptămânii',

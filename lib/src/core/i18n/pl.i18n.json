@@ -3997,6 +3997,21 @@
       "refused": "Zmiana wprowadzona bez sieci nie została przyjęta. Została cofnięta.",
       "logoutTitle": "Moje finanse jeszcze niewysłane",
       "logoutText": "Zmiany wprowadzone bez sieci w Moje finanse nie zostały jeszcze wysłane. Jeśli wylogujesz się teraz, zostaną utracone."
+    },
+    "clear": {
+      "action": "Wyzeruj {month}",
+      "title": "Wyzerować {month}?",
+      "entries(plural, param=n)": {
+        "one": "{n} wpis z tego miesiąca zostanie usunięty.",
+        "few": "{n} wpisy z tego miesiąca zostaną usunięte: dochody, dary, wydatki i oszczędności.",
+        "many": "{n} wpisów z tego miesiąca zostanie usuniętych: dochody, dary, wydatki i oszczędności.",
+        "other": "{n} wpisu z tego miesiąca zostanie usunięte: dochody, dary, wydatki i oszczędności."
+      },
+      "amounts": "Zaplanowane kwoty zmienione na ten miesiąc wrócą do swojej części.",
+      "kept": "Twoje koperty, zobowiązania, długi i wpisy z innych miesięcy zostaną.",
+      "confirm": "Wyzeruj",
+      "done": "Miesiąc został wyzerowany",
+      "undo": "Cofnij"
     }
   },
   "fasts": {

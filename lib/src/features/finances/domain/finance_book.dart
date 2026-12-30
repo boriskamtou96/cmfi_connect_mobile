@@ -18,6 +18,24 @@ String newFinanceClientId() {
       '${hex.sublist(10).join()}';
 }
 
+/// What puts [month] back to zero: each of its entries removed, and the
+/// amounts planned for this month only given back to the share of their
+/// envelope. The envelopes, the commitments, the debts and the entries of
+/// the other months stay, like the amount of an envelope planned by hand
+/// (it is the envelope's, carried from month to month). Empty when there
+/// is nothing to take away.
+List<FinanceChange> monthClearing(FinanceMonth month, DateTime at) => [
+  for (final entry in month.entries) RemoveEntry(at: at, id: entry.id!),
+  for (final envelope in month.envelopes)
+    if (envelope.adjusted && envelope.hasShare && !envelope.archived)
+      SetPlanned(
+        at: at,
+        month: month.month,
+        envelopeId: envelope.id,
+        planned: null,
+      ),
+];
+
 /// Mes finances as the phone knows it: the last copies the server gave
 /// (the profile, the months read, the debts), with the changes made since
 /// then laid on top ([apply]). The server stays the reference: what is
@@ -341,7 +359,24 @@ class FinanceBook {
 
   FinanceBook _removeEntry(int id) {
     final before = _entry(id);
-    return before == null ? this : _shift(before, -1)._unlistEntry(id);
+    if (before == null) {
+      return this;
+    }
+    final book = _shift(before, -1)._unlistEntry(id);
+    final month = book.months[financeMonthKey(before.day)];
+    if (month == null ||
+        !month.envelopes.any((e) => e.archived && e.spent <= 0)) {
+      return book;
+    }
+    // an archived envelope only shows in the months it has expenses in
+    return book._put([
+      month.copyWith(
+        envelopes: [
+          for (final envelope in month.envelopes)
+            if (!envelope.archived || envelope.spent > 0) envelope,
+        ],
+      ),
+    ]);
   }
 
   // ——— the envelopes ———

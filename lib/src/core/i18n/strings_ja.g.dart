@@ -2236,6 +2236,7 @@ class _Translations$finances$ja extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$ja categoryWords = _Translations$finances$categoryWords$ja._(_root);
 	@override late final _Translations$finances$export$ja export = _Translations$finances$export$ja._(_root);
 	@override late final _Translations$finances$offline$ja offline = _Translations$finances$offline$ja._(_root);
+	@override late final _Translations$finances$clear$ja clear = _Translations$finances$clear$ja._(_root);
 }
 
 // Path: fasts
@@ -4985,6 +4986,25 @@ class _Translations$finances$offline$ja extends Translations$finances$offline$fr
 	@override String get refused => 'ネットワークなしで行った変更が受け付けられませんでした。取り消されました。';
 	@override String get logoutTitle => 'わたしの家計はまだ送信されていません';
 	@override String get logoutText => 'ネットワークなしで「わたしの家計」に行った変更がまだ送信されていません。今ログアウトすると失われます。';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$ja extends Translations$finances$clear$fr {
+	_Translations$finances$clear$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => '${month}をゼロに戻す';
+	@override String title({required Object month}) => '${month}をゼロに戻しますか?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '今月の記録 ${n} 件(収入、ささげ物、支出、貯蓄)を削除します。',
+	);
+	@override String get amounts => '今月だけ変えた予定額は、元の割合に戻ります。';
+	@override String get kept => '封筒、決心、借金、ほかの月の記録は残ります。';
+	@override String get confirm => 'ゼロに戻す';
+	@override String get done => 'この月をゼロに戻しました';
+	@override String get undo => '元に戻す';
 }
 
 // Path: journey.groups
@@ -9443,6 +9463,14 @@ extension on TranslationsJa {
 			'finances.offline.refused' => 'ネットワークなしで行った変更が受け付けられませんでした。取り消されました。',
 			'finances.offline.logoutTitle' => 'わたしの家計はまだ送信されていません',
 			'finances.offline.logoutText' => 'ネットワークなしで「わたしの家計」に行った変更がまだ送信されていません。今ログアウトすると失われます。',
+			'finances.clear.action' => ({required Object month}) => '${month}をゼロに戻す',
+			'finances.clear.title' => ({required Object month}) => '${month}をゼロに戻しますか?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '今月の記録 ${n} 件(収入、ささげ物、支出、貯蓄)を削除します。', ), 
+			'finances.clear.amounts' => '今月だけ変えた予定額は、元の割合に戻ります。',
+			'finances.clear.kept' => '封筒、決心、借金、ほかの月の記録は残ります。',
+			'finances.clear.confirm' => 'ゼロに戻す',
+			'finances.clear.done' => 'この月をゼロに戻しました',
+			'finances.clear.undo' => '元に戻す',
 			'fasts.title' => '私の断食',
 			'fasts.intro' => '神のために自分を聖別しよう。断食の種類と、何のために断食するかを選んでね。守った日は報告に数えられます。',
 			'fasts.kind' => 'あなたの断食',
@@ -9565,6 +9593,8 @@ extension on TranslationsJa {
 			'journey.grace.text' => ({required Object day}) => '${day}は記入しませんでしたが、連続記録は続きます。毎週1日の恵みの日が、記録を守ってくれます。明日は新しいスタートです。',
 			'journey.grace.ok' => 'ありがとう!',
 			'gamification.tabs.path' => '歩みの道',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.tabs.cards' => 'マイカード',
 			'gamification.next.title' => '次の節目',
 			'gamification.next.eyebrow' => '次の節目',
@@ -9573,8 +9603,6 @@ extension on TranslationsJa {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'カード${total}枚中${n}枚', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと報告${n}回', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}ステップ', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}日', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと完全な日${n}日', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あとリトリート${n}回', ), 

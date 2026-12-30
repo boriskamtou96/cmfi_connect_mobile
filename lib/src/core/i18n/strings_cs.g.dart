@@ -2424,6 +2424,7 @@ class _Translations$finances$cs extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$cs categoryWords = _Translations$finances$categoryWords$cs._(_root);
 	@override late final _Translations$finances$export$cs export = _Translations$finances$export$cs._(_root);
 	@override late final _Translations$finances$offline$cs offline = _Translations$finances$offline$cs._(_root);
+	@override late final _Translations$finances$clear$cs clear = _Translations$finances$clear$cs._(_root);
 }
 
 // Path: fasts
@@ -5270,6 +5271,27 @@ class _Translations$finances$offline$cs extends Translations$finances$offline$fr
 	@override String get refused => 'Změna provedená bez sítě nebyla přijata. Byla vrácena.';
 	@override String get logoutTitle => 'Moje finance ještě nejsou odeslané';
 	@override String get logoutText => 'Změny provedené bez sítě v Moje finance ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$cs extends Translations$finances$clear$fr {
+	_Translations$finances$clear$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Vynulovat ${month}';
+	@override String title({required Object month}) => 'Vynulovat ${month}?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: 'Bude smazán ${n} záznam tohoto měsíce.',
+		few: 'Budou smazány ${n} záznamy tohoto měsíce: příjmy, dary, výdaje a úspory.',
+		other: 'Bude smazáno ${n} záznamů tohoto měsíce: příjmy, dary, výdaje a úspory.',
+	);
+	@override String get amounts => 'Plánované částky změněné jen pro tento měsíc se vrátí ke svému podílu.';
+	@override String get kept => 'Tvé obálky, závazky, dluhy a záznamy ostatních měsíců zůstanou.';
+	@override String get confirm => 'Vynulovat';
+	@override String get done => 'Měsíc je vynulovaný';
+	@override String get undo => 'Vrátit zpět';
 }
 
 // Path: journey.groups
@@ -9773,6 +9795,14 @@ extension on TranslationsCs {
 			'finances.offline.refused' => 'Změna provedená bez sítě nebyla přijata. Byla vrácena.',
 			'finances.offline.logoutTitle' => 'Moje finance ještě nejsou odeslané',
 			'finances.offline.logoutText' => 'Změny provedené bez sítě v Moje finance ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.',
+			'finances.clear.action' => ({required Object month}) => 'Vynulovat ${month}',
+			'finances.clear.title' => ({required Object month}) => 'Vynulovat ${month}?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Bude smazán ${n} záznam tohoto měsíce.', few: 'Budou smazány ${n} záznamy tohoto měsíce: příjmy, dary, výdaje a úspory.', other: 'Bude smazáno ${n} záznamů tohoto měsíce: příjmy, dary, výdaje a úspory.', ), 
+			'finances.clear.amounts' => 'Plánované částky změněné jen pro tento měsíc se vrátí ke svému podílu.',
+			'finances.clear.kept' => 'Tvé obálky, závazky, dluhy a záznamy ostatních měsíců zůstanou.',
+			'finances.clear.confirm' => 'Vynulovat',
+			'finances.clear.done' => 'Měsíc je vynulovaný',
+			'finances.clear.undo' => 'Vrátit zpět',
 			'fasts.title' => 'Mé posty',
 			'fasts.intro' => 'Oddělte se pro Boha: vyber si svůj půst a za co se postíš. Každý dodržený den se počítá do tvého hlášení.',
 			'fasts.kind' => 'Tvůj půst',
@@ -9900,6 +9930,8 @@ extension on TranslationsCs {
 			'gamification.next.eyebrow' => 'Další milník',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} z ${total}',
 			'gamification.next.allReached' => 'Dosáhl jsi všech milníků, které jsou ti otevřeny. Cesta pokračuje, den za dnem.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} karta z ${total}', few: '${n} karty z ${total}', other: '${n} karet z ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} hlášení', few: 'Zbývají ${n} hlášení', other: 'Zbývá ${n} hlášení', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} krok', few: 'Zbývají ${n} kroky', other: 'Zbývá ${n} kroků', ), 
@@ -9908,8 +9940,6 @@ extension on TranslationsCs {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} chvíle modlitby', few: 'Zbývají ${n} chvíle modlitby', other: 'Zbývá ${n} chvílí modlitby', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} kapitola', few: 'Zbývají ${n} kapitoly', other: 'Zbývá ${n} kapitol', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} duše', few: 'Zbývají ${n} duše', other: 'Zbývá ${n} duší', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => 'Cíl tohoto týdne',
 			'gamification.cap.intro' => 'Vyber si cíl na týden. Je tvůj a s týdnem končí, aniž by ti cokoli ubral.',
 			'gamification.cap.none' => 'Tento týden žádný cíl.',

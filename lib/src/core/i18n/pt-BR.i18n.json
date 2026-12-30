@@ -3741,6 +3741,19 @@
       "refused": "Uma alteração feita sem rede não foi aceita. Ela foi desfeita.",
       "logoutTitle": "Minhas finanças ainda não enviadas",
       "logoutText": "Alterações feitas sem rede em Minhas finanças ainda não foram enviadas. Se você sair agora, elas serão perdidas."
+    },
+    "clear": {
+      "action": "Zerar {month}",
+      "title": "Zerar {month}?",
+      "entries(plural, param=n)": {
+        "one": "O lançamento deste mês será excluído.",
+        "other": "Os {n} lançamentos deste mês serão excluídos: renda, ofertas, despesas e poupança."
+      },
+      "amounts": "Os valores previstos que você mudou para este mês voltam à sua parte.",
+      "kept": "Seus envelopes, seus compromissos, suas dívidas e os lançamentos dos outros meses ficam.",
+      "confirm": "Zerar",
+      "done": "O mês foi zerado",
+      "undo": "Desfazer"
     }
   },
   "fasts": {

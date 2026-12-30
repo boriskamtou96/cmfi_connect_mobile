@@ -2624,6 +2624,7 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$ar categoryWords = _Translations$finances$categoryWords$ar._(_root);
 	@override late final _Translations$finances$export$ar export = _Translations$finances$export$ar._(_root);
 	@override late final _Translations$finances$offline$ar offline = _Translations$finances$offline$ar._(_root);
+	@override late final _Translations$finances$clear$ar clear = _Translations$finances$clear$ar._(_root);
 }
 
 // Path: fasts
@@ -5604,6 +5605,30 @@ class _Translations$finances$offline$ar extends Translations$finances$offline$fr
 	@override String get refused => 'لم يُقبل تغيير أُجري دون شبكة، وقد أُلغي.';
 	@override String get logoutTitle => 'أموالي لم تُرسل بعد';
 	@override String get logoutText => 'لم تُرسل بعد تغييرات أُجريت دون شبكة في أموالي. إذا سجّلت الخروج الآن، فستضيع.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$ar extends Translations$finances$clear$fr {
+	_Translations$finances$clear$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'تصفير ${month}';
+	@override String title({required Object month}) => 'تصفير ${month}؟';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'ستُحذف حركات هذا الشهر (${n}).',
+		one: 'ستُحذف حركة هذا الشهر.',
+		two: 'ستُحذف حركتا هذا الشهر.',
+		few: 'ستُحذف ${n} حركات من هذا الشهر: المداخيل والعطايا والمصاريف والادخار.',
+		many: 'ستُحذف ${n} حركةً من هذا الشهر: المداخيل والعطايا والمصاريف والادخار.',
+		other: 'ستُحذف ${n} حركة من هذا الشهر: المداخيل والعطايا والمصاريف والادخار.',
+	);
+	@override String get amounts => 'المبالغ المخططة التي غيّرتها لهذا الشهر تعود إلى نسبتها.';
+	@override String get kept => 'تبقى ظروفك والتزاماتك وديونك وحركات الأشهر الأخرى.';
+	@override String get confirm => 'تصفير';
+	@override String get done => 'عاد الشهر إلى الصفر';
+	@override String get undo => 'تراجع';
 }
 
 // Path: journey.groups
@@ -10173,6 +10198,14 @@ extension on TranslationsAr {
 			'finances.offline.refused' => 'لم يُقبل تغيير أُجري دون شبكة، وقد أُلغي.',
 			'finances.offline.logoutTitle' => 'أموالي لم تُرسل بعد',
 			'finances.offline.logoutText' => 'لم تُرسل بعد تغييرات أُجريت دون شبكة في أموالي. إذا سجّلت الخروج الآن، فستضيع.',
+			'finances.clear.action' => ({required Object month}) => 'تصفير ${month}',
+			'finances.clear.title' => ({required Object month}) => 'تصفير ${month}؟',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'ستُحذف حركات هذا الشهر (${n}).', one: 'ستُحذف حركة هذا الشهر.', two: 'ستُحذف حركتا هذا الشهر.', few: 'ستُحذف ${n} حركات من هذا الشهر: المداخيل والعطايا والمصاريف والادخار.', many: 'ستُحذف ${n} حركةً من هذا الشهر: المداخيل والعطايا والمصاريف والادخار.', other: 'ستُحذف ${n} حركة من هذا الشهر: المداخيل والعطايا والمصاريف والادخار.', ), 
+			'finances.clear.amounts' => 'المبالغ المخططة التي غيّرتها لهذا الشهر تعود إلى نسبتها.',
+			'finances.clear.kept' => 'تبقى ظروفك والتزاماتك وديونك وحركات الأشهر الأخرى.',
+			'finances.clear.confirm' => 'تصفير',
+			'finances.clear.done' => 'عاد الشهر إلى الصفر',
+			'finances.clear.undo' => 'تراجع',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.kind' => 'صومك',
@@ -10304,6 +10337,8 @@ extension on TranslationsAr {
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا تقارير متبقية', one: 'بقي تقرير واحد', two: 'بقي تقريران', few: 'بقيت ${n} تقارير', many: 'بقي ${n} تقريرًا', other: 'بقي ${n} تقرير', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا خطوات متبقية', one: 'بقيت خطوة واحدة', two: 'بقيت خطوتان', few: 'بقيت ${n} خطوات', many: 'بقيت ${n} خطوة', other: 'بقيت ${n} خطوة', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أيام متبقية', one: 'بقي يوم واحد', two: 'بقي يومان', few: 'بقيت ${n} أيام', many: 'بقي ${n} يومًا', other: 'بقي ${n} يوم', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أيام كاملة متبقية', one: 'بقي يوم كامل واحد', two: 'بقي يومان كاملان', few: 'بقيت ${n} أيام كاملة', many: 'بقي ${n} يومًا كاملًا', other: 'بقي ${n} يوم كامل', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا خلوات متبقية', one: 'بقيت خلوة واحدة', two: 'بقيت خلتان', few: 'بقيت ${n} خلوات', many: 'بقيت ${n} خلوة', other: 'بقيت ${n} خلوة', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا إصحاحات متبقية', one: 'بقي إصحاح واحد', two: 'بقي إصحاحان', few: 'بقيت ${n} إصحاحات', many: 'بقي ${n} إصحاحًا', other: 'بقي ${n} إصحاح', ), 
@@ -10312,8 +10347,6 @@ extension on TranslationsAr {
 			'gamification.cap.intro' => 'اختر هدفًا لهذا الأسبوع. هو لك، وينتهي مع الأسبوع، دون أن ينتزع منك شيئًا.',
 			'gamification.cap.none' => 'لا هدف هذا الأسبوع.',
 			'gamification.cap.noneText' => 'هذا حسن أيضًا: يمكنك اختيار هدف متى شئت.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.choose' => 'اختر هدفًا',
 			'gamification.cap.change' => 'تغيير',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} من ${target}',

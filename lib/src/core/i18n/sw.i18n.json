@@ -3738,6 +3738,19 @@
       "refused": "Badiliko lililofanywa bila mtandao halikukubaliwa. Limefutwa.",
       "logoutTitle": "Fedha zangu bado hazijatumwa",
       "logoutText": "Mabadiliko yaliyofanywa bila mtandao katika Fedha zangu bado hayajatumwa. Ukitoka sasa, yatapotea."
+    },
+    "clear": {
+      "action": "Rudisha {month} sifuri",
+      "title": "Rudisha {month} sifuri?",
+      "entries(plural, param=n)": {
+        "one": "Ingizo {n} la mwezi huu litafutwa.",
+        "other": "Maingizo {n} ya mwezi huu yatafutwa: mapato, matoleo, matumizi na akiba."
+      },
+      "amounts": "Kiasi kilichopangwa ulichobadilisha kwa mwezi huu kinarudi kwenye sehemu yake.",
+      "kept": "Bahasha zako, ahadi zako, madeni yako na maingizo ya miezi mingine yanabaki.",
+      "confirm": "Rudisha sifuri",
+      "done": "Mwezi umerudi sifuri",
+      "undo": "Tendua"
     }
   },
   "fasts": {

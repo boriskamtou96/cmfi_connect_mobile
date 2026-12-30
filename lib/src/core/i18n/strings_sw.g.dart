@@ -2330,6 +2330,7 @@ class _Translations$finances$sw extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$sw categoryWords = _Translations$finances$categoryWords$sw._(_root);
 	@override late final _Translations$finances$export$sw export = _Translations$finances$export$sw._(_root);
 	@override late final _Translations$finances$offline$sw offline = _Translations$finances$offline$sw._(_root);
+	@override late final _Translations$finances$clear$sw clear = _Translations$finances$clear$sw._(_root);
 }
 
 // Path: fasts
@@ -5125,6 +5126,26 @@ class _Translations$finances$offline$sw extends Translations$finances$offline$fr
 	@override String get refused => 'Badiliko lililofanywa bila mtandao halikukubaliwa. Limefutwa.';
 	@override String get logoutTitle => 'Fedha zangu bado hazijatumwa';
 	@override String get logoutText => 'Mabadiliko yaliyofanywa bila mtandao katika Fedha zangu bado hayajatumwa. Ukitoka sasa, yatapotea.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$sw extends Translations$finances$clear$fr {
+	_Translations$finances$clear$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Rudisha ${month} sifuri';
+	@override String title({required Object month}) => 'Rudisha ${month} sifuri?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
+		one: 'Ingizo ${n} la mwezi huu litafutwa.',
+		other: 'Maingizo ${n} ya mwezi huu yatafutwa: mapato, matoleo, matumizi na akiba.',
+	);
+	@override String get amounts => 'Kiasi kilichopangwa ulichobadilisha kwa mwezi huu kinarudi kwenye sehemu yake.';
+	@override String get kept => 'Bahasha zako, ahadi zako, madeni yako na maingizo ya miezi mingine yanabaki.';
+	@override String get confirm => 'Rudisha sifuri';
+	@override String get done => 'Mwezi umerudi sifuri';
+	@override String get undo => 'Tendua';
 }
 
 // Path: journey.groups
@@ -9603,6 +9624,14 @@ extension on TranslationsSw {
 			'finances.offline.refused' => 'Badiliko lililofanywa bila mtandao halikukubaliwa. Limefutwa.',
 			'finances.offline.logoutTitle' => 'Fedha zangu bado hazijatumwa',
 			'finances.offline.logoutText' => 'Mabadiliko yaliyofanywa bila mtandao katika Fedha zangu bado hayajatumwa. Ukitoka sasa, yatapotea.',
+			'finances.clear.action' => ({required Object month}) => 'Rudisha ${month} sifuri',
+			'finances.clear.title' => ({required Object month}) => 'Rudisha ${month} sifuri?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Ingizo ${n} la mwezi huu litafutwa.', other: 'Maingizo ${n} ya mwezi huu yatafutwa: mapato, matoleo, matumizi na akiba.', ), 
+			'finances.clear.amounts' => 'Kiasi kilichopangwa ulichobadilisha kwa mwezi huu kinarudi kwenye sehemu yake.',
+			'finances.clear.kept' => 'Bahasha zako, ahadi zako, madeni yako na maingizo ya miezi mingine yanabaki.',
+			'finances.clear.confirm' => 'Rudisha sifuri',
+			'finances.clear.done' => 'Mwezi umerudi sifuri',
+			'finances.clear.undo' => 'Tendua',
 			'fasts.title' => 'Mifungo yangu',
 			'fasts.intro' => 'Jitenge kwa ajili ya Mungu: chagua mfungo wako na sababu ya kufunga. Kila siku unayoikamilisha inahesabiwa kwenye ripoti yako.',
 			'fasts.kind' => 'Mfungo wako',
@@ -9730,6 +9759,8 @@ extension on TranslationsSw {
 			'gamification.next.eyebrow' => 'Hatua muhimu inayofuata',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} kati ya ${total}',
 			'gamification.next.allReached' => 'Umefikia hatua zote muhimu zilizo wazi. Njia inaendelea, siku baada ya siku.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Kadi ${n} kati ya ${total}', other: 'Kadi ${n} kati ya ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado ripoti ${n}', other: 'Bado ripoti ${n}', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado hatua ${n}', other: 'Bado hatua ${n}', ), 
@@ -9738,8 +9769,6 @@ extension on TranslationsSw {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado mafungo ${n} ya maombi', other: 'Bado mafungo ${n} ya maombi', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado sura ${n}', other: 'Bado sura ${n}', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado roho ${n}', other: 'Bado roho ${n}', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => 'Lengo la wiki',
 			'gamification.cap.intro' => 'Chagua lengo la wiki hii. Ni lako, na linaisha pamoja na wiki, bila kukunyang\'anya chochote.',
 			'gamification.cap.none' => 'Hakuna lengo wiki hii.',

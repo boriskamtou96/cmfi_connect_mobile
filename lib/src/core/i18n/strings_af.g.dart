@@ -2330,6 +2330,7 @@ class _Translations$finances$af extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$af categoryWords = _Translations$finances$categoryWords$af._(_root);
 	@override late final _Translations$finances$export$af export = _Translations$finances$export$af._(_root);
 	@override late final _Translations$finances$offline$af offline = _Translations$finances$offline$af._(_root);
+	@override late final _Translations$finances$clear$af clear = _Translations$finances$clear$af._(_root);
 }
 
 // Path: fasts
@@ -5125,6 +5126,26 @@ class _Translations$finances$offline$af extends Translations$finances$offline$fr
 	@override String get refused => '\'n Verandering wat sonder netwerk gemaak is, is nie aanvaar nie. Dit is ongedaan gemaak.';
 	@override String get logoutTitle => 'My finansies nog nie gestuur nie';
 	@override String get logoutText => 'Veranderinge wat sonder netwerk in My finansies gemaak is, is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$af extends Translations$finances$clear$fr {
+	_Translations$finances$clear$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Stel ${month} terug na nul';
+	@override String title({required Object month}) => 'Stel ${month} terug na nul?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: 'Die ${n} inskrywing van hierdie maand sal uitgevee word.',
+		other: 'Die ${n} inskrywings van hierdie maand sal uitgevee word: inkomste, gawes, uitgawes en spaargeld.',
+	);
+	@override String get amounts => 'Die beplande bedrae wat jy vir hierdie maand verander het, gaan terug na hul deel.';
+	@override String get kept => 'Jou koeverte, jou verbintenisse, jou skuld en die inskrywings van die ander maande bly.';
+	@override String get confirm => 'Stel terug';
+	@override String get done => 'Die maand is terug na nul';
+	@override String get undo => 'Maak ongedaan';
 }
 
 // Path: journey.groups
@@ -9603,6 +9624,14 @@ extension on TranslationsAf {
 			'finances.offline.refused' => '\'n Verandering wat sonder netwerk gemaak is, is nie aanvaar nie. Dit is ongedaan gemaak.',
 			'finances.offline.logoutTitle' => 'My finansies nog nie gestuur nie',
 			'finances.offline.logoutText' => 'Veranderinge wat sonder netwerk in My finansies gemaak is, is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan.',
+			'finances.clear.action' => ({required Object month}) => 'Stel ${month} terug na nul',
+			'finances.clear.title' => ({required Object month}) => 'Stel ${month} terug na nul?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'Die ${n} inskrywing van hierdie maand sal uitgevee word.', other: 'Die ${n} inskrywings van hierdie maand sal uitgevee word: inkomste, gawes, uitgawes en spaargeld.', ), 
+			'finances.clear.amounts' => 'Die beplande bedrae wat jy vir hierdie maand verander het, gaan terug na hul deel.',
+			'finances.clear.kept' => 'Jou koeverte, jou verbintenisse, jou skuld en die inskrywings van die ander maande bly.',
+			'finances.clear.confirm' => 'Stel terug',
+			'finances.clear.done' => 'Die maand is terug na nul',
+			'finances.clear.undo' => 'Maak ongedaan',
 			'fasts.title' => 'My vasdae',
 			'fasts.intro' => 'Sonder jou af vir God: kies jou vas en waarvoor jy vas. Elke dag wat jy hou, tel in jou verslag.',
 			'fasts.kind' => 'Jou vas',
@@ -9730,6 +9759,8 @@ extension on TranslationsAf {
 			'gamification.next.eyebrow' => 'Volgende mylpaal',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} van ${total}',
 			'gamification.next.allReached' => 'Jy het elke mylpaal bereik wat vir jou oop is. Die pad gaan voort, dag na dag.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} kaart van ${total}', other: '${n} kaarte van ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} verslag', other: 'nog ${n} verslae', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} stap', other: 'nog ${n} stappe', ), 
@@ -9738,8 +9769,6 @@ extension on TranslationsAf {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} retraite', other: 'nog ${n} retraites', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} hoofstuk', other: 'nog ${n} hoofstukke', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} siel', other: 'nog ${n} siele', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => 'Hierdie week se doelwit',
 			'gamification.cap.intro' => 'Kies \'n doelwit vir die week. Dit is joune, en dit eindig met die week, sonder om iets weg te neem.',
 			'gamification.cap.none' => 'Geen doelwit hierdie week nie.',

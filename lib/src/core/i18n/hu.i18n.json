@@ -3740,6 +3740,19 @@
       "refused": "Egy hálózat nélkül végzett módosítást nem fogadtak el. Visszavontuk.",
       "logoutTitle": "Pénzügyeim még nincsenek elküldve",
       "logoutText": "A Pénzügyeimben hálózat nélkül végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek."
+    },
+    "clear": {
+      "action": "{month} nullázása",
+      "title": "Nullázod ezt a hónapot: {month}?",
+      "entries(plural, param=n)": {
+        "one": "Ennek a hónapnak a(z) {n} tétele törlődik.",
+        "other": "Ennek a hónapnak a(z) {n} tétele törlődik: jövedelem, adományok, kiadások és megtakarítás."
+      },
+      "amounts": "Az erre a hónapra módosított tervezett összegek visszaállnak a saját részükre.",
+      "kept": "A borítékjaid, a vállalásaid, az adósságaid és a többi hónap tételei megmaradnak.",
+      "confirm": "Nullázás",
+      "done": "A hónap nullázva",
+      "undo": "Visszavonás"
     }
   },
   "fasts": {

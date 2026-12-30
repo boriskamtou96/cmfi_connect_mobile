@@ -2330,6 +2330,7 @@ class _Translations$finances$nl extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$nl categoryWords = _Translations$finances$categoryWords$nl._(_root);
 	@override late final _Translations$finances$export$nl export = _Translations$finances$export$nl._(_root);
 	@override late final _Translations$finances$offline$nl offline = _Translations$finances$offline$nl._(_root);
+	@override late final _Translations$finances$clear$nl clear = _Translations$finances$clear$nl._(_root);
 }
 
 // Path: fasts
@@ -5127,6 +5128,26 @@ class _Translations$finances$offline$nl extends Translations$finances$offline$fr
 	@override String get refused => 'Een wijziging zonder netwerk is niet geaccepteerd. Ze is ongedaan gemaakt.';
 	@override String get logoutTitle => 'Mijn financiën nog niet verzonden';
 	@override String get logoutText => 'Wijzigingen die zonder netwerk in Mijn financiën zijn gemaakt, zijn nog niet verzonden. Als je je nu afmeldt, gaan ze verloren.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$nl extends Translations$finances$clear$fr {
+	_Translations$finances$clear$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => '${month} op nul zetten';
+	@override String title({required Object month}) => '${month} op nul zetten?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
+		one: 'De boeking van deze maand wordt verwijderd.',
+		other: 'De ${n} boekingen van deze maand worden verwijderd: inkomsten, giften, uitgaven en spaargeld.',
+	);
+	@override String get amounts => 'De geplande bedragen die je voor deze maand hebt gewijzigd, gaan terug naar hun deel.';
+	@override String get kept => 'Je enveloppen, je voornemens, je schulden en de boekingen van de andere maanden blijven.';
+	@override String get confirm => 'Op nul zetten';
+	@override String get done => 'De maand staat weer op nul';
+	@override String get undo => 'Ongedaan maken';
 }
 
 // Path: journey.groups
@@ -9607,6 +9628,14 @@ extension on TranslationsNl {
 			'finances.offline.refused' => 'Een wijziging zonder netwerk is niet geaccepteerd. Ze is ongedaan gemaakt.',
 			'finances.offline.logoutTitle' => 'Mijn financiën nog niet verzonden',
 			'finances.offline.logoutText' => 'Wijzigingen die zonder netwerk in Mijn financiën zijn gemaakt, zijn nog niet verzonden. Als je je nu afmeldt, gaan ze verloren.',
+			'finances.clear.action' => ({required Object month}) => '${month} op nul zetten',
+			'finances.clear.title' => ({required Object month}) => '${month} op nul zetten?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'De boeking van deze maand wordt verwijderd.', other: 'De ${n} boekingen van deze maand worden verwijderd: inkomsten, giften, uitgaven en spaargeld.', ), 
+			'finances.clear.amounts' => 'De geplande bedragen die je voor deze maand hebt gewijzigd, gaan terug naar hun deel.',
+			'finances.clear.kept' => 'Je enveloppen, je voornemens, je schulden en de boekingen van de andere maanden blijven.',
+			'finances.clear.confirm' => 'Op nul zetten',
+			'finances.clear.done' => 'De maand staat weer op nul',
+			'finances.clear.undo' => 'Ongedaan maken',
 			'fasts.title' => 'Mijn vasten',
 			'fasts.intro' => 'Zonder jezelf af voor God: kies je vasten en waarvoor je vast. Elke dag die je volhoudt, telt mee in je rapport.',
 			'fasts.kind' => 'Jouw vasten',
@@ -9732,6 +9761,8 @@ extension on TranslationsNl {
 			'gamification.tabs.cards' => 'Mijn kaarten',
 			'gamification.next.title' => 'Je volgende mijlpaal',
 			'gamification.next.eyebrow' => 'Volgende mijlpaal',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} van ${total}',
 			'gamification.next.allReached' => 'Je hebt elke mijlpaal bereikt die voor jou openstaat. Het pad gaat door, dag na dag.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} kaart van ${total}', other: '${n} kaarten van ${total}', ), 
@@ -9740,8 +9771,6 @@ extension on TranslationsNl {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} dag', other: 'Nog ${n} dagen', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} volle dag', other: 'Nog ${n} volle dagen', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} retraite', other: 'Nog ${n} retraites', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} hoofdstuk', other: 'Nog ${n} hoofdstukken', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} ziel', other: 'Nog ${n} zielen', ), 
 			'gamification.cap.title' => 'Het doel van deze week',

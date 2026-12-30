@@ -2236,6 +2236,7 @@ class _Translations$finances$vi extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$vi categoryWords = _Translations$finances$categoryWords$vi._(_root);
 	@override late final _Translations$finances$export$vi export = _Translations$finances$export$vi._(_root);
 	@override late final _Translations$finances$offline$vi offline = _Translations$finances$offline$vi._(_root);
+	@override late final _Translations$finances$clear$vi clear = _Translations$finances$clear$vi._(_root);
 }
 
 // Path: fasts
@@ -4981,6 +4982,25 @@ class _Translations$finances$offline$vi extends Translations$finances$offline$fr
 	@override String get refused => 'Một thay đổi thực hiện khi không có mạng đã không được chấp nhận. Thay đổi đó đã được hủy.';
 	@override String get logoutTitle => 'Tài chính của tôi chưa được gửi';
 	@override String get logoutText => 'Các thay đổi thực hiện khi không có mạng trong Tài chính của tôi chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$vi extends Translations$finances$clear$fr {
+	_Translations$finances$clear$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Đặt lại ${month} về 0';
+	@override String title({required Object month}) => 'Đặt lại ${month} về 0?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} khoản ghi của tháng này sẽ bị xóa: thu nhập, dâng hiến, chi tiêu và tiết kiệm.',
+	);
+	@override String get amounts => 'Các số tiền dự kiến bạn đã đổi cho tháng này trở về phần ban đầu.';
+	@override String get kept => 'Các phong bì, cam kết, khoản nợ và khoản ghi của các tháng khác vẫn còn.';
+	@override String get confirm => 'Đặt lại về 0';
+	@override String get done => 'Tháng này đã về 0';
+	@override String get undo => 'Hoàn tác';
 }
 
 // Path: journey.groups
@@ -9435,6 +9455,14 @@ extension on TranslationsVi {
 			'finances.offline.refused' => 'Một thay đổi thực hiện khi không có mạng đã không được chấp nhận. Thay đổi đó đã được hủy.',
 			'finances.offline.logoutTitle' => 'Tài chính của tôi chưa được gửi',
 			'finances.offline.logoutText' => 'Các thay đổi thực hiện khi không có mạng trong Tài chính của tôi chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất.',
+			'finances.clear.action' => ({required Object month}) => 'Đặt lại ${month} về 0',
+			'finances.clear.title' => ({required Object month}) => 'Đặt lại ${month} về 0?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} khoản ghi của tháng này sẽ bị xóa: thu nhập, dâng hiến, chi tiêu và tiết kiệm.', ), 
+			'finances.clear.amounts' => 'Các số tiền dự kiến bạn đã đổi cho tháng này trở về phần ban đầu.',
+			'finances.clear.kept' => 'Các phong bì, cam kết, khoản nợ và khoản ghi của các tháng khác vẫn còn.',
+			'finances.clear.confirm' => 'Đặt lại về 0',
+			'finances.clear.done' => 'Tháng này đã về 0',
+			'finances.clear.undo' => 'Hoàn tác',
 			'fasts.title' => 'Các kỳ kiêng ăn của tôi',
 			'fasts.intro' => 'Hãy biệt riêng mình cho Đức Chúa Trời: chọn cách kiêng ăn và điều bạn kiêng ăn vì. Mỗi ngày giữ được đều được tính vào báo cáo của bạn.',
 			'fasts.kind' => 'Cách kiêng ăn của bạn',
@@ -9561,6 +9589,8 @@ extension on TranslationsVi {
 			'gamification.next.title' => 'Cột mốc kế tiếp của bạn',
 			'gamification.next.eyebrow' => 'Cột mốc kế tiếp',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done}/${total}',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.allReached' => 'Bạn đã đạt mọi cột mốc dành cho bạn. Con đường vẫn tiếp tục, từng ngày một.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n}/${total} thẻ', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} báo cáo nữa', ), 
@@ -9569,8 +9599,6 @@ extension on TranslationsVi {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} ngày trọn vẹn nữa', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} giờ tĩnh nguyện nữa', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} chương nữa', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} linh hồn nữa', ), 
 			'gamification.cap.title' => 'Mục tiêu của tuần này',
 			'gamification.cap.intro' => 'Hãy chọn một mục tiêu cho tuần này. Mục tiêu là của bạn, và kết thúc cùng với tuần, không lấy đi điều gì của bạn.',

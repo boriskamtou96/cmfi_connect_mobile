@@ -2329,6 +2329,7 @@ class _Translations$finances$de extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$de categoryWords = _Translations$finances$categoryWords$de._(_root);
 	@override late final _Translations$finances$export$de export = _Translations$finances$export$de._(_root);
 	@override late final _Translations$finances$offline$de offline = _Translations$finances$offline$de._(_root);
+	@override late final _Translations$finances$clear$de clear = _Translations$finances$clear$de._(_root);
 }
 
 // Path: fasts
@@ -5116,6 +5117,26 @@ class _Translations$finances$offline$de extends Translations$finances$offline$fr
 	@override String get refused => 'Eine ohne Netz gemachte Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.';
 	@override String get logoutTitle => 'Meine Finanzen noch nicht gesendet';
 	@override String get logoutText => 'Ohne Netz gemachte Änderungen in Meine Finanzen wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$de extends Translations$finances$clear$fr {
+	_Translations$finances$clear$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => '${month} zurücksetzen';
+	@override String title({required Object month}) => '${month} zurücksetzen?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: 'Die Buchung dieses Monats wird gelöscht.',
+		other: 'Die ${n} Buchungen dieses Monats werden gelöscht: Einnahmen, Gaben, Ausgaben und Erspartes.',
+	);
+	@override String get amounts => 'Die geplanten Beträge, die du für diesen Monat geändert hast, gehen auf ihren Anteil zurück.';
+	@override String get kept => 'Deine Umschläge, deine Verpflichtungen, deine Schulden und die Buchungen der anderen Monate bleiben.';
+	@override String get confirm => 'Zurücksetzen';
+	@override String get done => 'Der Monat steht wieder auf null';
+	@override String get undo => 'Rückgängig';
 }
 
 // Path: journey.groups
@@ -9586,6 +9607,14 @@ extension on TranslationsDe {
 			'finances.offline.refused' => 'Eine ohne Netz gemachte Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.',
 			'finances.offline.logoutTitle' => 'Meine Finanzen noch nicht gesendet',
 			'finances.offline.logoutText' => 'Ohne Netz gemachte Änderungen in Meine Finanzen wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.',
+			'finances.clear.action' => ({required Object month}) => '${month} zurücksetzen',
+			'finances.clear.title' => ({required Object month}) => '${month} zurücksetzen?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Die Buchung dieses Monats wird gelöscht.', other: 'Die ${n} Buchungen dieses Monats werden gelöscht: Einnahmen, Gaben, Ausgaben und Erspartes.', ), 
+			'finances.clear.amounts' => 'Die geplanten Beträge, die du für diesen Monat geändert hast, gehen auf ihren Anteil zurück.',
+			'finances.clear.kept' => 'Deine Umschläge, deine Verpflichtungen, deine Schulden und die Buchungen der anderen Monate bleiben.',
+			'finances.clear.confirm' => 'Zurücksetzen',
+			'finances.clear.done' => 'Der Monat steht wieder auf null',
+			'finances.clear.undo' => 'Rückgängig',
 			'fasts.title' => 'Mein Fasten',
 			'fasts.intro' => 'Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.',
 			'fasts.kind' => 'Dein Fasten',
@@ -9721,6 +9750,8 @@ extension on TranslationsDe {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Noch ${n} Gebetszeit', other: 'Noch ${n} Gebetszeiten', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Noch ${n} Kapitel', other: 'Noch ${n} Kapitel', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Noch ${n} Seele', other: 'Noch ${n} Seelen', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.title' => 'Das Ziel der Woche',
 			'gamification.cap.intro' => 'Wähle ein Ziel für diese Woche. Es gehört dir und endet mit der Woche, ohne dir etwas zu nehmen.',
 			'gamification.cap.none' => 'Diese Woche kein Ziel.',
@@ -9729,8 +9760,6 @@ extension on TranslationsDe {
 			'gamification.cap.change' => 'Ändern',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} von ${target}',
 			'gamification.cap.kept' => 'Ziel erreicht. Gut gemacht!',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.missed' => ({required Object done, required Object target}) => '${done} von ${target}: Das Ziel endet hier, ohne Strafe.',
 			'gamification.cap.sheetTitle' => 'Dein Ziel für die Woche',
 			'gamification.cap.sheetText' => 'Eine einzige Verpflichtung, von dir gewählt. Du kannst sie ändern oder sein lassen: Niemand macht dir Vorwürfe.',

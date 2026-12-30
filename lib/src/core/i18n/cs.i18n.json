@@ -3867,6 +3867,20 @@
       "refused": "Změna provedená bez sítě nebyla přijata. Byla vrácena.",
       "logoutTitle": "Moje finance ještě nejsou odeslané",
       "logoutText": "Změny provedené bez sítě v Moje finance ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se."
+    },
+    "clear": {
+      "action": "Vynulovat {month}",
+      "title": "Vynulovat {month}?",
+      "entries(plural, param=n)": {
+        "one": "Bude smazán {n} záznam tohoto měsíce.",
+        "few": "Budou smazány {n} záznamy tohoto měsíce: příjmy, dary, výdaje a úspory.",
+        "other": "Bude smazáno {n} záznamů tohoto měsíce: příjmy, dary, výdaje a úspory."
+      },
+      "amounts": "Plánované částky změněné jen pro tento měsíc se vrátí ke svému podílu.",
+      "kept": "Tvé obálky, závazky, dluhy a záznamy ostatních měsíců zůstanou.",
+      "confirm": "Vynulovat",
+      "done": "Měsíc je vynulovaný",
+      "undo": "Vrátit zpět"
     }
   },
   "fasts": {

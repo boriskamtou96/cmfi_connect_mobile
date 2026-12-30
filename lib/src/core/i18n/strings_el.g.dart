@@ -2330,6 +2330,7 @@ class _Translations$finances$el extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$el categoryWords = _Translations$finances$categoryWords$el._(_root);
 	@override late final _Translations$finances$export$el export = _Translations$finances$export$el._(_root);
 	@override late final _Translations$finances$offline$el offline = _Translations$finances$offline$el._(_root);
+	@override late final _Translations$finances$clear$el clear = _Translations$finances$clear$el._(_root);
 }
 
 // Path: fasts
@@ -5125,6 +5126,26 @@ class _Translations$finances$offline$el extends Translations$finances$offline$fr
 	@override String get refused => 'Μια αλλαγή χωρίς δίκτυο δεν έγινε δεκτή. Αναιρέθηκε.';
 	@override String get logoutTitle => 'Τα οικονομικά μου δεν έχουν σταλεί ακόμα';
 	@override String get logoutText => 'Αλλαγές που έγιναν χωρίς δίκτυο στα Οικονομικά μου δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς τώρα, θα χαθούν.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$el extends Translations$finances$clear$fr {
+	_Translations$finances$clear$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Μηδενισμός: ${month}';
+	@override String title({required Object month}) => 'Μηδενισμός: ${month};';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: 'Η ${n} κίνηση αυτού του μήνα θα διαγραφεί.',
+		other: 'Οι ${n} κινήσεις αυτού του μήνα θα διαγραφούν: εισόδημα, προσφορές, έξοδα και αποταμίευση.',
+	);
+	@override String get amounts => 'Τα προβλεπόμενα ποσά που άλλαξες γι\' αυτόν τον μήνα επιστρέφουν στο μερίδιό τους.';
+	@override String get kept => 'Οι φάκελοι, οι δεσμεύσεις, τα χρέη σου και οι κινήσεις των άλλων μηνών μένουν.';
+	@override String get confirm => 'Μηδενισμός';
+	@override String get done => 'Ο μήνας μηδενίστηκε';
+	@override String get undo => 'Αναίρεση';
 }
 
 // Path: journey.groups
@@ -9603,6 +9624,14 @@ extension on TranslationsEl {
 			'finances.offline.refused' => 'Μια αλλαγή χωρίς δίκτυο δεν έγινε δεκτή. Αναιρέθηκε.',
 			'finances.offline.logoutTitle' => 'Τα οικονομικά μου δεν έχουν σταλεί ακόμα',
 			'finances.offline.logoutText' => 'Αλλαγές που έγιναν χωρίς δίκτυο στα Οικονομικά μου δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς τώρα, θα χαθούν.',
+			'finances.clear.action' => ({required Object month}) => 'Μηδενισμός: ${month}',
+			'finances.clear.title' => ({required Object month}) => 'Μηδενισμός: ${month};',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Η ${n} κίνηση αυτού του μήνα θα διαγραφεί.', other: 'Οι ${n} κινήσεις αυτού του μήνα θα διαγραφούν: εισόδημα, προσφορές, έξοδα και αποταμίευση.', ), 
+			'finances.clear.amounts' => 'Τα προβλεπόμενα ποσά που άλλαξες γι\' αυτόν τον μήνα επιστρέφουν στο μερίδιό τους.',
+			'finances.clear.kept' => 'Οι φάκελοι, οι δεσμεύσεις, τα χρέη σου και οι κινήσεις των άλλων μηνών μένουν.',
+			'finances.clear.confirm' => 'Μηδενισμός',
+			'finances.clear.done' => 'Ο μήνας μηδενίστηκε',
+			'finances.clear.undo' => 'Αναίρεση',
 			'fasts.title' => 'Οι νηστείες μου',
 			'fasts.intro' => 'Αφιερώσου στον Θεό: διάλεξε τη νηστεία σου και για ποιον σκοπό νηστεύεις. Κάθε ημέρα που τηρείς μετράει στην αναφορά σου.',
 			'fasts.kind' => 'Η νηστεία σου',
@@ -9730,6 +9759,8 @@ extension on TranslationsEl {
 			'gamification.next.eyebrow' => 'Επόμενος σταθμός',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} από ${total}',
 			'gamification.next.allReached' => 'Έχεις φτάσει σε όλους τους σταθμούς που είναι ανοιχτοί για σένα. Ο δρόμος συνεχίζεται, μέρα με τη μέρα.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} κάρτα από ${total}', other: '${n} κάρτες από ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} αναφορά', other: 'Μένουν ${n} αναφορές', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} βήμα', other: 'Μένουν ${n} βήματα', ), 
@@ -9738,8 +9769,6 @@ extension on TranslationsEl {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} αναχώρηση', other: 'Μένουν ${n} αναχωρήσεις', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} κεφάλαιο', other: 'Μένουν ${n} κεφάλαια', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} ψυχή', other: 'Μένουν ${n} ψυχές', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => 'Ο στόχος της εβδομάδας',
 			'gamification.cap.intro' => 'Διάλεξε έναν στόχο για την εβδομάδα. Είναι δικός σου και τελειώνει με την εβδομάδα, χωρίς να σου αφαιρεί τίποτα.',
 			'gamification.cap.none' => 'Κανένας στόχος αυτή την εβδομάδα.',

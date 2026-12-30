@@ -14,6 +14,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_tones.dart';
 import '../../../core/utils/date_format.dart';
 import '../../../core/utils/money.dart';
+import '../../../core/widgets/adaptive_dialogs.dart';
 import '../../../core/widgets/animated_progress_bar.dart';
 import '../../../core/widgets/app_back_button.dart';
 import '../../../core/widgets/app_toast.dart';
@@ -28,6 +29,7 @@ import '../application/finance_ledger.dart';
 import '../application/finances.dart';
 import '../domain/budget_benchmarks.dart';
 import '../domain/finance.dart';
+import '../domain/finance_book.dart';
 import '../domain/finance_wisdom.dart';
 import '../domain/month_plan.dart';
 import 'commitments_screen.dart';
@@ -48,7 +50,7 @@ import 'widgets/tithe_gauge.dart';
 /// Vous › Mon cheminement › Mes finances: the commitments until the member
 /// made them, then the month.
 @RoutePage()
-class FinancesScreen extends ConsumerWidget {
+class FinancesScreen extends HookConsumerWidget {
   const FinancesScreen({super.key});
 
   @override
@@ -57,6 +59,11 @@ class FinancesScreen extends ConsumerWidget {
     final profile = ref.watch(financeProfileControllerProvider);
     // ready for the percent of the offering (the goal of « OFF »)
     ref.watch(offeringGoalPercentProvider);
+    // a month put back to zero can be brought back until the page closes
+    useEffect(
+      () => ref.read(financeLedgerProvider.notifier).settleCleared,
+      const [],
+    );
 
     return switch (profile) {
       AsyncData(value: null) => const CommitmentsScreen(),
@@ -75,16 +82,23 @@ class FinancesScreen extends ConsumerWidget {
   }
 }
 
-/// The changes made without network, still on the phone.
-class _Waiting extends StatelessWidget {
-  const _Waiting({required this.count, required this.onRetry});
+/// A line under the header with its action: the changes made without
+/// network still on the phone, the month just put back to zero.
+class _Notice extends StatelessWidget {
+  const _Notice({
+    required this.icon,
+    required this.text,
+    required this.action,
+    required this.onAction,
+  });
 
-  final int count;
-  final VoidCallback onRetry;
+  final IconData icon;
+  final String text;
+  final String action;
+  final VoidCallback onAction;
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t;
     final scheme = Theme.of(context).colorScheme;
 
     return Padding(
@@ -104,18 +118,18 @@ class _Waiting extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(AppIcons.offline, size: 18, color: scheme.onSurfaceVariant),
+              Icon(icon, size: 18, color: scheme.onSurfaceVariant),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  t.finances.offline.waiting(n: count),
+                  text,
                   style: TextStyle(
                     fontSize: 13,
                     color: scheme.onSurfaceVariant,
                   ),
                 ),
               ),
-              TextButton(onPressed: onRetry, child: Text(t.common.retry)),
+              TextButton(onPressed: onAction, child: Text(action)),
             ],
           ),
         ),
@@ -250,8 +264,59 @@ class _MonthPage extends HookConsumerWidget {
     Future<void> openAdvised() async =>
         afterEntry(await showAdvisedPlanSheet(context, month: shown.value));
 
+    // « décembre », « décembre 2025 »: a month of another year says which
+    final monthName = context.formatDate(
+      shown.value,
+      shown.value.year == now.year ? 'LLLL' : 'yMMMM',
+    );
+    final clearing = switch (month.value) {
+      final value? => monthClearing(value, now),
+      null => const <FinanceChange>[],
+    };
+
+    /// « Remettre décembre à zéro »: says what goes and what stays, then
+    /// brings the page back up, where « Annuler » is.
+    Future<void> clearMonth() async {
+      final removed = clearing.whereType<RemoveEntry>().length;
+      final sure = await showConfirmDialog(
+        context,
+        title: t.clear.title(month: monthName),
+        text: [
+          if (removed > 0) t.clear.entries(n: removed),
+          if (removed < clearing.length) t.clear.amounts,
+          t.clear.kept,
+        ].join('\n\n'),
+        confirmLabel: t.clear.confirm,
+        destructive: true,
+      );
+      if (!sure || !context.mounted) {
+        return;
+      }
+      await ref
+          .read(financeMonthControllerProvider(shown.value).notifier)
+          .clear();
+      if (!context.mounted) {
+        return;
+      }
+      final scroll = PrimaryScrollController.maybeOf(context);
+      if (scroll == null || !scroll.hasClients) {
+        return;
+      }
+      if (AppMotion.reduced(context)) {
+        scroll.jumpTo(0);
+      } else {
+        await scroll.animateTo(
+          0,
+          duration: AppMotion.slow,
+          curve: AppMotion.standard,
+        );
+      }
+    }
+
     final trend = ref.watch(financeTrendProvider(shown.value)).value;
     final waiting = ref.watch(financeWaitingProvider);
+    final cleared =
+        ref.watch(financeClearedProvider) == financeMonthKey(shown.value);
     // a change made without network that the server refused, undone
     ref.listen(financeRefusalsProvider, (_, _) {
       ref.read(toasterProvider).of(context).error(t.offline.refused);
@@ -302,7 +367,10 @@ class _MonthPage extends HookConsumerWidget {
                         color: Colors.white,
                       ),
                       onPressed: () async {
-                        final choice = await showFinanceMenu(context);
+                        final choice = await showFinanceMenu(
+                          context,
+                          month: clearing.isEmpty ? null : monthName,
+                        );
                         if (!context.mounted) {
                           return;
                         }
@@ -316,6 +384,8 @@ class _MonthPage extends HookConsumerWidget {
                             await context.router.push(
                               const FinanceExportRoute(),
                             );
+                          case FinanceMenuChoice.clear:
+                            await clearMonth();
                           case null:
                             break;
                         }
@@ -324,11 +394,26 @@ class _MonthPage extends HookConsumerWidget {
                   ],
                 ),
               ),
+              if (cleared)
+                SliverToBoxAdapter(
+                  child: _Notice(
+                    icon: AppIcons.financeClearMonth,
+                    text: t.clear.done,
+                    action: t.clear.undo,
+                    onAction: ref
+                        .read(
+                          financeMonthControllerProvider(shown.value).notifier,
+                        )
+                        .bringBack,
+                  ),
+                ),
               if (waiting > 0)
                 SliverToBoxAdapter(
-                  child: _Waiting(
-                    count: waiting,
-                    onRetry: ref.read(financeLedgerProvider.notifier).send,
+                  child: _Notice(
+                    icon: AppIcons.offline,
+                    text: t.offline.waiting(n: waiting),
+                    action: context.t.common.retry,
+                    onAction: ref.read(financeLedgerProvider.notifier).send,
                   ),
                 ),
               switch (month) {
@@ -497,6 +582,13 @@ class _MonthPage extends HookConsumerWidget {
                                     money: money,
                                     onTap: openEntry,
                                   ),
+                                  if (clearing.isNotEmpty) ...[
+                                    const SizedBox(height: AppSpacing.md),
+                                    _ClearMonth(
+                                      month: monthName,
+                                      onPressed: clearMonth,
+                                    ),
+                                  ],
                                 ],
                               ),
                             ].indexed) ...[
@@ -1030,6 +1122,31 @@ class _Entries extends HookWidget {
 
   static bool _incoming(EntryKind kind) =>
       kind == EntryKind.income || kind == EntryKind.withdrawal;
+}
+
+/// « Remettre décembre à zéro », under the entries it takes away.
+class _ClearMonth extends StatelessWidget {
+  const _ClearMonth({required this.month, required this.onPressed});
+
+  final String month;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return OutlinedButton.icon(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: scheme.error,
+        side: BorderSide(color: scheme.error),
+      ),
+      onPressed: onPressed,
+      icon: const Icon(AppIcons.financeClearMonth, size: 20),
+      label: Text(
+        context.t.finances.clear.action(month: month),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
 }
 
 /// « Sagesse financière », with the title of the principle of the day.

@@ -2329,6 +2329,7 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$es categoryWords = _Translations$finances$categoryWords$es._(_root);
 	@override late final _Translations$finances$export$es export = _Translations$finances$export$es._(_root);
 	@override late final _Translations$finances$offline$es offline = _Translations$finances$offline$es._(_root);
+	@override late final _Translations$finances$clear$es clear = _Translations$finances$clear$es._(_root);
 }
 
 // Path: fasts
@@ -5120,6 +5121,26 @@ class _Translations$finances$offline$es extends Translations$finances$offline$fr
 	@override String get refused => 'Un cambio hecho sin red no fue aceptado. Se ha deshecho.';
 	@override String get logoutTitle => 'Mis finanzas aún no enviadas';
 	@override String get logoutText => 'Los cambios hechos sin red en Mis finanzas aún no se han enviado. Si cierras sesión ahora, se perderán.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$es extends Translations$finances$clear$fr {
+	_Translations$finances$clear$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Poner ${month} a cero';
+	@override String title({required Object month}) => '¿Poner ${month} a cero?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
+		one: 'Se borrará el movimiento de este mes.',
+		other: 'Se borrarán los ${n} movimientos de este mes: ingresos, ofrendas, gastos y ahorro.',
+	);
+	@override String get amounts => 'Los importes previstos que cambiaste para este mes vuelven a su parte.';
+	@override String get kept => 'Tus sobres, tus compromisos, tus deudas y los movimientos de los demás meses se quedan.';
+	@override String get confirm => 'Poner a cero';
+	@override String get done => 'El mes está a cero';
+	@override String get undo => 'Deshacer';
 }
 
 // Path: journey.groups
@@ -9594,6 +9615,14 @@ extension on TranslationsEs {
 			'finances.offline.refused' => 'Un cambio hecho sin red no fue aceptado. Se ha deshecho.',
 			'finances.offline.logoutTitle' => 'Mis finanzas aún no enviadas',
 			'finances.offline.logoutText' => 'Los cambios hechos sin red en Mis finanzas aún no se han enviado. Si cierras sesión ahora, se perderán.',
+			'finances.clear.action' => ({required Object month}) => 'Poner ${month} a cero',
+			'finances.clear.title' => ({required Object month}) => '¿Poner ${month} a cero?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Se borrará el movimiento de este mes.', other: 'Se borrarán los ${n} movimientos de este mes: ingresos, ofrendas, gastos y ahorro.', ), 
+			'finances.clear.amounts' => 'Los importes previstos que cambiaste para este mes vuelven a su parte.',
+			'finances.clear.kept' => 'Tus sobres, tus compromisos, tus deudas y los movimientos de los demás meses se quedan.',
+			'finances.clear.confirm' => 'Poner a cero',
+			'finances.clear.done' => 'El mes está a cero',
+			'finances.clear.undo' => 'Deshacer',
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
 			'fasts.kind' => 'Tu ayuno',
@@ -9725,6 +9754,8 @@ extension on TranslationsEs {
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Te falta ${n} informe', other: 'Te faltan ${n} informes', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Te falta ${n} paso', other: 'Te faltan ${n} pasos', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Te falta ${n} día', other: 'Te faltan ${n} días', ), 
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Te falta ${n} día completo', other: 'Te faltan ${n} días completos', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Te falta ${n} retiro', other: 'Te faltan ${n} retiros', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: 'Te falta ${n} capítulo', other: 'Te faltan ${n} capítulos', ), 
@@ -9733,8 +9764,6 @@ extension on TranslationsEs {
 			'gamification.cap.intro' => 'Elige una meta para esta semana. Es tuya, y termina con la semana, sin quitarte nada.',
 			'gamification.cap.none' => 'Sin meta esta semana.',
 			'gamification.cap.noneText' => 'También está bien: puedes elegir una cuando quieras.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.choose' => 'Elegir una meta',
 			'gamification.cap.change' => 'Cambiar',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} de ${target}',

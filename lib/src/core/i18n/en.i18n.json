@@ -3738,6 +3738,19 @@
       "refused": "A change made without network was not accepted. It has been undone.",
       "logoutTitle": "My finances not sent yet",
       "logoutText": "Changes made without network in My finances have not been sent yet. If you sign out now, they will be lost."
+    },
+    "clear": {
+      "action": "Reset {month}",
+      "title": "Reset {month}?",
+      "entries(plural, param=n)": {
+        "one": "The {n} entry of this month will be deleted.",
+        "other": "The {n} entries of this month will be deleted: income, giving, expenses and savings."
+      },
+      "amounts": "The planned amounts you changed for this month go back to their share.",
+      "kept": "Your envelopes, your commitments, your debts and the entries of the other months stay.",
+      "confirm": "Reset",
+      "done": "The month is back to zero",
+      "undo": "Undo"
     }
   },
   "fasts": {

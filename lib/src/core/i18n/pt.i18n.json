@@ -3740,6 +3740,19 @@
       "refused": "Uma alteração feita sem rede não foi aceite. Foi anulada.",
       "logoutTitle": "As minhas finanças ainda não enviadas",
       "logoutText": "As alterações feitas sem rede em As minhas finanças ainda não foram enviadas. Se terminares a sessão agora, serão perdidas."
+    },
+    "clear": {
+      "action": "Pôr {month} a zero",
+      "title": "Pôr {month} a zero?",
+      "entries(plural, param=n)": {
+        "one": "O movimento deste mês será eliminado.",
+        "other": "Os {n} movimentos deste mês serão eliminados: rendimentos, ofertas, despesas e poupança."
+      },
+      "amounts": "Os montantes previstos que mudaste para este mês voltam à sua parte.",
+      "kept": "Os teus envelopes, os teus compromissos, as tuas dívidas e os movimentos dos outros meses ficam.",
+      "confirm": "Pôr a zero",
+      "done": "O mês está a zero",
+      "undo": "Anular"
     }
   },
   "fasts": {

@@ -400,6 +400,9 @@ abstract final class AppIcons {
   static const financeMonthAmount = PhosphorIconsRegular.calendarDot;
   static const financeAutoAmount = PhosphorIconsRegular.arrowCounterClockwise;
 
+  /// A month put back to zero, to start it again.
+  static const financeClearMonth = PhosphorIconsRegular.arrowCounterClockwise;
+
   /// An envelope put away: kept in the months where it has expenses.
 
   // What an envelope pays for

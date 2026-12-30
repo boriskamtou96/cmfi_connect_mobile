@@ -3738,6 +3738,19 @@
       "refused": "'n Verandering wat sonder netwerk gemaak is, is nie aanvaar nie. Dit is ongedaan gemaak.",
       "logoutTitle": "My finansies nog nie gestuur nie",
       "logoutText": "Veranderinge wat sonder netwerk in My finansies gemaak is, is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan."
+    },
+    "clear": {
+      "action": "Stel {month} terug na nul",
+      "title": "Stel {month} terug na nul?",
+      "entries(plural, param=n)": {
+        "one": "Die {n} inskrywing van hierdie maand sal uitgevee word.",
+        "other": "Die {n} inskrywings van hierdie maand sal uitgevee word: inkomste, gawes, uitgawes en spaargeld."
+      },
+      "amounts": "Die beplande bedrae wat jy vir hierdie maand verander het, gaan terug na hul deel.",
+      "kept": "Jou koeverte, jou verbintenisse, jou skuld en die inskrywings van die ander maande bly.",
+      "confirm": "Stel terug",
+      "done": "Die maand is terug na nul",
+      "undo": "Maak ongedaan"
     }
   },
   "fasts": {

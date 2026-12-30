@@ -14,44 +14,52 @@ import '../../../../core/widgets/biometric_method.dart';
 import '../../application/finances.dart';
 
 /// What the menu of Mes finances leads to: a page, opened once the sheet is
-/// closed. The reminder and the lock are switched inside the sheet.
-enum FinanceMenuChoice { commitments, export }
+/// closed, or « Remettre décembre à zéro ». The reminder and the lock are
+/// switched inside the sheet.
+enum FinanceMenuChoice { commitments, export, clear }
 
 /// The menu of Mes finances (the "⋮" of the header), a bottom sheet on
 /// iPhone as on Android (08/12/2026, the user's choice): « Mes
 /// engagements » and « Exporter en PDF » open their page; the reminder of
 /// the balance and the lock (with Face ID or the fingerprint, when the
-/// phone has it) are switches, changed without closing the sheet.
-Future<FinanceMenuChoice?> showFinanceMenu(BuildContext context) =>
-    showModalBottomSheet<FinanceMenuChoice>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      builder: (context) => const _FinanceMenu(),
-    );
+/// phone has it) are switches, changed without closing the sheet. Last and
+/// apart, in red, the month put back to zero: its name in [month], null
+/// when there is nothing in it to take away.
+Future<FinanceMenuChoice?> showFinanceMenu(
+  BuildContext context, {
+  required String? month,
+}) => showModalBottomSheet<FinanceMenuChoice>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  showDragHandle: true,
+  builder: (context) => _FinanceMenu(month: month),
+);
 
 class _FinanceMenu extends ConsumerWidget {
-  const _FinanceMenu();
+  const _FinanceMenu({required this.month});
+
+  final String? month;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t.finances;
     final tone = AppModule.finances.tone(context);
     final text = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
     final reminder = ref.watch(financeReminderProvider);
     final locked = ref.watch(financesLockProvider);
     final kind = ref.watch(biometricKindProvider).value;
     final premium = ref.watch(premiumProvider).value ?? false;
 
-    Widget icon(IconData data) => Container(
+    Widget icon(IconData data, {Color? color, Color? background}) => Container(
       width: 40,
       height: 40,
       decoration: BoxDecoration(
-        color: tone.soft,
+        color: background ?? tone.soft,
         borderRadius: BorderRadius.circular(AppRadius.md),
       ),
-      child: Icon(data, color: tone.onSoft),
+      child: Icon(data, color: color ?? tone.onSoft),
     );
 
     return SingleChildScrollView(
@@ -130,6 +138,21 @@ class _FinanceMenu extends ConsumerWidget {
               onChanged: (on) =>
                   unawaited(ref.read(financesLockProvider.notifier).set(on)),
             ),
+          if (month case final month?) ...[
+            const Divider(height: AppSpacing.lg),
+            ListTile(
+              contentPadding: EdgeInsetsDirectional.zero,
+              minTileHeight: 56,
+              textColor: scheme.error,
+              leading: icon(
+                AppIcons.financeClearMonth,
+                color: scheme.error,
+                background: scheme.errorContainer,
+              ),
+              title: Text(t.clear.action(month: month)),
+              onTap: () => Navigator.of(context).pop(FinanceMenuChoice.clear),
+            ),
+          ],
         ],
       ),
     );

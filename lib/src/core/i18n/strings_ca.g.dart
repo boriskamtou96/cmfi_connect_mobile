@@ -2330,6 +2330,7 @@ class _Translations$finances$ca extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$ca categoryWords = _Translations$finances$categoryWords$ca._(_root);
 	@override late final _Translations$finances$export$ca export = _Translations$finances$export$ca._(_root);
 	@override late final _Translations$finances$offline$ca offline = _Translations$finances$offline$ca._(_root);
+	@override late final _Translations$finances$clear$ca clear = _Translations$finances$clear$ca._(_root);
 }
 
 // Path: fasts
@@ -5125,6 +5126,26 @@ class _Translations$finances$offline$ca extends Translations$finances$offline$fr
 	@override String get refused => 'Un canvi fet sense xarxa no s\'ha acceptat. S\'ha desfet.';
 	@override String get logoutTitle => 'Les meves finances encara no enviades';
 	@override String get logoutText => 'Els canvis fets sense xarxa a Les meves finances encara no s\'han enviat. Si tanques la sessió ara, es perdran.';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$ca extends Translations$finances$clear$fr {
+	_Translations$finances$clear$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => 'Posa ${month} a zero';
+	@override String title({required Object month}) => 'Vols posar ${month} a zero?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: 'S\'eliminarà el moviment d\'aquest mes.',
+		other: 'S\'eliminaran els ${n} moviments d\'aquest mes: ingressos, ofrenes, despeses i estalvi.',
+	);
+	@override String get amounts => 'Els imports previstos que has canviat per a aquest mes tornen a la seva part.';
+	@override String get kept => 'Els teus sobres, els teus compromisos, els teus deutes i els moviments dels altres mesos es queden.';
+	@override String get confirm => 'Posa a zero';
+	@override String get done => 'El mes està a zero';
+	@override String get undo => 'Desfés';
 }
 
 // Path: journey.groups
@@ -9603,6 +9624,14 @@ extension on TranslationsCa {
 			'finances.offline.refused' => 'Un canvi fet sense xarxa no s\'ha acceptat. S\'ha desfet.',
 			'finances.offline.logoutTitle' => 'Les meves finances encara no enviades',
 			'finances.offline.logoutText' => 'Els canvis fets sense xarxa a Les meves finances encara no s\'han enviat. Si tanques la sessió ara, es perdran.',
+			'finances.clear.action' => ({required Object month}) => 'Posa ${month} a zero',
+			'finances.clear.title' => ({required Object month}) => 'Vols posar ${month} a zero?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'S\'eliminarà el moviment d\'aquest mes.', other: 'S\'eliminaran els ${n} moviments d\'aquest mes: ingressos, ofrenes, despeses i estalvi.', ), 
+			'finances.clear.amounts' => 'Els imports previstos que has canviat per a aquest mes tornen a la seva part.',
+			'finances.clear.kept' => 'Els teus sobres, els teus compromisos, els teus deutes i els moviments dels altres mesos es queden.',
+			'finances.clear.confirm' => 'Posa a zero',
+			'finances.clear.done' => 'El mes està a zero',
+			'finances.clear.undo' => 'Desfés',
 			'fasts.title' => 'Els meus dejunis',
 			'fasts.intro' => 'Aparta\'t per a Déu: tria el teu dejuni i per què dejunes. Cada dia complert compta al teu informe.',
 			'fasts.kind' => 'El teu dejuni',
@@ -9730,6 +9759,8 @@ extension on TranslationsCa {
 			'gamification.next.eyebrow' => 'Propera fita',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} de ${total}',
 			'gamification.next.allReached' => 'Has assolit totes les fites que tens obertes. El camí continua, dia rere dia.',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} targeta de ${total}', other: '${n} targetes de ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} informe', other: 'Falten ${n} informes', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} pas', other: 'Falten ${n} passos', ), 
@@ -9738,8 +9769,6 @@ extension on TranslationsCa {
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} retir', other: 'Falten ${n} retirs', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} capítol', other: 'Falten ${n} capítols', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} ànima', other: 'Falten ${n} ànimes', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.title' => 'L\'objectiu d\'aquesta setmana',
 			'gamification.cap.intro' => 'Tria un objectiu per a la setmana. És teu, i s\'acaba amb la setmana, sense treure\'t res.',
 			'gamification.cap.none' => 'Cap objectiu aquesta setmana.',

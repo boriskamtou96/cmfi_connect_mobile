@@ -54,7 +54,7 @@ final class FinanceLedgerProvider
   FinanceLedger create() => FinanceLedger();
 }
 
-String _$financeLedgerHash() => r'd94ec6725398c0a2c7d39344bc1ec30516198273';
+String _$financeLedgerHash() => r'6011e3b01dc7582ac0affab7eaa2258d6a320d2d';
 
 /// Mes finances on the phone, first: the last copies of the server and the
 /// changes that wait for it, in SQLite (OfflineStore, area `finances`, one
@@ -248,4 +248,53 @@ final class FinanceWaitingProvider extends $FunctionalProvider<int, int, int>
   }
 }
 
-String _$financeWaitingHash() => r'abf939b3fa5644d8f39968d1012fc1d8c6095d6d';
+String _$financeWaitingHash() => r'af5ad1e446eb8c141bdb0ff5ffe2f6db4942751a';
+
+/// The month ("2026-12") just put back to zero, while it can be brought
+/// back; null otherwise.
+
+@ProviderFor(financeCleared)
+final financeClearedProvider = FinanceClearedProvider._();
+
+/// The month ("2026-12") just put back to zero, while it can be brought
+/// back; null otherwise.
+
+final class FinanceClearedProvider
+    extends $FunctionalProvider<String?, String?, String?>
+    with $Provider<String?> {
+  /// The month ("2026-12") just put back to zero, while it can be brought
+  /// back; null otherwise.
+  FinanceClearedProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'financeClearedProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$financeClearedHash();
+
+  @$internal
+  @override
+  $ProviderElement<String?> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  String? create(Ref ref) {
+    return financeCleared(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(String? value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<String?>(value),
+    );
+  }
+}
+
+String _$financeClearedHash() => r'ee9cc925f9113914847127130842429d1e668c79';

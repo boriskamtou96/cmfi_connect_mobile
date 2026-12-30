@@ -2326,6 +2326,7 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override late final _Translations$finances$categoryWords$hi categoryWords = _Translations$finances$categoryWords$hi._(_root);
 	@override late final _Translations$finances$export$hi export = _Translations$finances$export$hi._(_root);
 	@override late final _Translations$finances$offline$hi offline = _Translations$finances$offline$hi._(_root);
+	@override late final _Translations$finances$clear$hi clear = _Translations$finances$clear$hi._(_root);
 }
 
 // Path: fasts
@@ -5111,6 +5112,26 @@ class _Translations$finances$offline$hi extends Translations$finances$offline$fr
 	@override String get refused => 'बिना नेटवर्क के किया गया एक बदलाव स्वीकार नहीं हुआ। उसे वापस ले लिया गया है।';
 	@override String get logoutTitle => 'मेरे वित्त अभी भेजे नहीं गए';
 	@override String get logoutText => 'मेरे वित्त में बिना नेटवर्क के किए गए बदलाव अभी भेजे नहीं गए हैं। अगर आप अभी साइन आउट करते हैं, तो वे खो जाएँगे।';
+}
+
+// Path: finances.clear
+class _Translations$finances$clear$hi extends Translations$finances$clear$fr {
+	_Translations$finances$clear$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String action({required Object month}) => '${month} को शून्य करो';
+	@override String title({required Object month}) => '${month} को शून्य करें?';
+	@override String entries({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: 'इस महीने का ${n} लेन-देन हटा दिया जाएगा।',
+		other: 'इस महीने के ${n} लेन-देन हटा दिए जाएँगे: आय, दान, खर्च और बचत।',
+	);
+	@override String get amounts => 'इस महीने के लिए तुमने जो योजना की रकम बदली थी, वह अपने हिस्से पर लौट आएगी।';
+	@override String get kept => 'तुम्हारे लिफ़ाफ़े, प्रतिबद्धताएँ, कर्ज़ और दूसरे महीनों के लेन-देन बने रहेंगे।';
+	@override String get confirm => 'शून्य करो';
+	@override String get done => 'महीना शून्य हो गया';
+	@override String get undo => 'वापस लो';
 }
 
 // Path: journey.groups
@@ -9579,6 +9600,14 @@ extension on TranslationsHi {
 			'finances.offline.refused' => 'बिना नेटवर्क के किया गया एक बदलाव स्वीकार नहीं हुआ। उसे वापस ले लिया गया है।',
 			'finances.offline.logoutTitle' => 'मेरे वित्त अभी भेजे नहीं गए',
 			'finances.offline.logoutText' => 'मेरे वित्त में बिना नेटवर्क के किए गए बदलाव अभी भेजे नहीं गए हैं। अगर आप अभी साइन आउट करते हैं, तो वे खो जाएँगे।',
+			'finances.clear.action' => ({required Object month}) => '${month} को शून्य करो',
+			'finances.clear.title' => ({required Object month}) => '${month} को शून्य करें?',
+			'finances.clear.entries' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'इस महीने का ${n} लेन-देन हटा दिया जाएगा।', other: 'इस महीने के ${n} लेन-देन हटा दिए जाएँगे: आय, दान, खर्च और बचत।', ), 
+			'finances.clear.amounts' => 'इस महीने के लिए तुमने जो योजना की रकम बदली थी, वह अपने हिस्से पर लौट आएगी।',
+			'finances.clear.kept' => 'तुम्हारे लिफ़ाफ़े, प्रतिबद्धताएँ, कर्ज़ और दूसरे महीनों के लेन-देन बने रहेंगे।',
+			'finances.clear.confirm' => 'शून्य करो',
+			'finances.clear.done' => 'महीना शून्य हो गया',
+			'finances.clear.undo' => 'वापस लो',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.kind' => 'तुम्हारा उपवास',
@@ -9716,6 +9745,8 @@ extension on TranslationsHi {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} आत्मा बाकी', other: '${n} आत्माएँ बाकी', ), 
 			'gamification.cap.title' => 'इस सप्ताह का लक्ष्य',
 			'gamification.cap.intro' => 'इस सप्ताह के लिए एक लक्ष्य चुनो। यह तुम्हारा है, और सप्ताह के साथ ख़त्म होता है, बिना कुछ छीने।',
+			_ => null,
+		} ?? switch (path) {
 			'gamification.cap.none' => 'इस सप्ताह कोई लक्ष्य नहीं।',
 			'gamification.cap.noneText' => 'यह भी ठीक है: जब चाहो, लक्ष्य चुन सकते हो।',
 			'gamification.cap.choose' => 'लक्ष्य चुनो',
@@ -9724,8 +9755,6 @@ extension on TranslationsHi {
 			'gamification.cap.kept' => 'लक्ष्य पूरा। शाबाश!',
 			'gamification.cap.missed' => ({required Object target, required Object done}) => '${target} में से ${done}: लक्ष्य यहीं ख़त्म, बिना किसी दंड के।',
 			'gamification.cap.sheetTitle' => 'इस सप्ताह तुम्हारा लक्ष्य',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.sheetText' => 'एक ही वचन, तुम्हारा चुना हुआ। तुम इसे बदल सकते हो या छोड़ सकते हो: कोई उलाहना नहीं।',
 			'gamification.cap.skip' => 'इस सप्ताह नहीं',
 			'gamification.cap.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} रिपोर्ट वाला दिन बाकी', other: '${n} रिपोर्ट वाले दिन बाकी', ), 

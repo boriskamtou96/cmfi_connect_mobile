@@ -3735,6 +3735,19 @@
       "refused": "En endring gjort uten nettverk ble ikke godtatt. Den er angret.",
       "logoutTitle": "Min økonomi er ikke sendt ennå",
       "logoutText": "Endringer gjort uten nettverk i Min økonomi er ikke sendt ennå. Hvis du logger ut nå, går de tapt."
+    },
+    "clear": {
+      "action": "Nullstill {month}",
+      "title": "Nullstille {month}?",
+      "entries(plural, param=n)": {
+        "one": "Månedens {n} føring blir slettet.",
+        "other": "Månedens {n} føringer blir slettet: inntekt, gaver, utgifter og sparing."
+      },
+      "amounts": "De planlagte beløpene du har endret for denne måneden, går tilbake til sin andel.",
+      "kept": "Konvoluttene, forpliktelsene, gjelden din og føringene i de andre månedene blir.",
+      "confirm": "Nullstill",
+      "done": "Måneden er nullstilt",
+      "undo": "Angre"
     }
   },
   "fasts": {

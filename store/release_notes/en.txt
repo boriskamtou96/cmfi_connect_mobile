@@ -1,4 +1,5 @@
 What's new in CMFI Connect
+• New home screen: « My spaces », everything within reach
 • ZTF Books: catalogue, Daily Word, authors, series
 • My notebook, for the messages you listen to
 • My sermons, to prepare your own

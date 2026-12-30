@@ -93,8 +93,9 @@ void main() {
     );
     await openSpace(tester, 'Mes finances');
 
-    await scrollTo(tester, find.text('Voir le bilan du mois'));
-    await tester.tap(find.text('Voir le bilan du mois'));
+    await openTab(tester, 'Bilan');
+    await scrollTo(tester, find.text('Partager mon bilan'));
+    await tester.tap(find.text('Partager mon bilan'));
     await tester.pumpAndSettle();
     expect(find.byType(FinanceReportScreen), findsOneWidget);
     expect(find.text('Fidèle dans la dîme'), findsOneWidget);
@@ -186,8 +187,9 @@ void main() {
     );
     expect(biometrics.prompts, hasLength(1));
 
-    await scrollTo(tester, find.text('Voir le bilan du mois'));
-    await tester.tap(find.text('Voir le bilan du mois'));
+    await openTab(tester, 'Bilan');
+    await scrollTo(tester, find.text('Partager mon bilan'));
+    await tester.tap(find.text('Partager mon bilan'));
     await tester.pumpAndSettle();
 
     expect(find.text('Inclure les montants'), findsOneWidget);

@@ -326,6 +326,8 @@ void main() {
       tester,
     ) async {
       await openFinances(tester, api: committedServer());
+      await openTab(tester, 'Mouvements');
+      expect(find.text('Aucun mouvement ce mois'), findsOneWidget);
       expect(find.text(action), findsNothing);
       await tester.tap(find.byTooltip("Plus d'options").hitTestable());
       await tester.pumpAndSettle();
@@ -338,6 +340,7 @@ void main() {
       final api = noted()..planned[(financeMonthKey(now), 1)] = 90000;
       await openFinances(tester, api: api);
 
+      await openTab(tester, 'Mouvements');
       await scrollTo(tester, find.text(action));
       await tester.tap(find.text(action));
       await tester.pumpAndSettle();
@@ -370,7 +373,7 @@ void main() {
       await tester.tap(find.text('Annuler'));
       await tester.pumpAndSettle();
       expect(find.text('Le mois est remis à zéro'), findsNothing);
-      expect(find.text(fcfa(250000)), findsWidgets);
+      expect(find.text('sur ${fcfa(250000)} reçus'), findsOneWidget);
       expect(api.entries, hasLength(2));
     });
 
@@ -399,6 +402,7 @@ void main() {
     testWidgets('an entry noted after it makes it final', (tester) async {
       final api = noted();
       await openFinances(tester, api: api);
+      await openTab(tester, 'Mouvements');
       await scrollTo(tester, find.text(action));
       await tester.tap(find.text(action));
       await tester.pumpAndSettle();
@@ -413,6 +417,7 @@ void main() {
 
     testWidgets('« Annuler » stays with its month', (tester) async {
       await openFinances(tester, api: noted());
+      await openTab(tester, 'Mouvements');
       await scrollTo(tester, find.text(action));
       await tester.tap(find.text(action));
       await tester.pumpAndSettle();
@@ -431,6 +436,7 @@ void main() {
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await openFinances(tester, api: noted());
+      await openTab(tester, 'Mouvements');
       await scrollTo(tester, find.text(action));
       await tester.ensureVisible(find.text(action));
       await tester.pumpAndSettle();

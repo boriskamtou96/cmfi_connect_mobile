@@ -46,6 +46,7 @@ class AppTones extends ThemeExtension<AppTones> {
     required this.disabled,
     required this.caution,
     required this.cautionSoft,
+    required this.living,
   });
 
   static const light = AppTones(
@@ -89,6 +90,11 @@ class AppTones extends ThemeExtension<AppTones> {
     disabled: Color(0xFFA3AEBB),
     caution: Color(0xFF9A6700),
     cautionSoft: Color(0xFFFFF3D6),
+    living: ModuleTone(
+      color: Color(0xFF5B7290),
+      soft: Color(0xFFE6ECF3),
+      onSoft: Color(0xFF33455C),
+    ),
   );
 
   // Same hues, dimmed backgrounds and lighter inks: nothing glows on a dark screen
@@ -130,6 +136,11 @@ class AppTones extends ThemeExtension<AppTones> {
     disabled: Color(0xFF5E6A78),
     caution: Color(0xFFF2C14E),
     cautionSoft: Color(0xFF3B2F12),
+    living: ModuleTone(
+      color: Color(0xFF8FA6C2),
+      soft: Color(0xFF263343),
+      onSoft: Color(0xFFC6D3E2),
+    ),
   );
 
   final ModuleTone reports;
@@ -154,6 +165,11 @@ class AppTones extends ThemeExtension<AppTones> {
   /// amber for the sign and its text, and their background.
   final Color caution;
   final Color cautionSoft;
+
+  /// Mes finances: what one lives on, a slate next to the green (saved) and
+  /// the gold (given). Its [ModuleTone.color] is for bars, without a text on
+  /// it.
+  final ModuleTone living;
 
   static AppTones of(BuildContext context) =>
       Theme.of(context).extension<AppTones>()!;
@@ -190,6 +206,7 @@ class AppTones extends ThemeExtension<AppTones> {
       disabled: mix(disabled, other.disabled),
       caution: mix(caution, other.caution),
       cautionSoft: mix(cautionSoft, other.cautionSoft),
+      living: ModuleTone.lerp(living, other.living, t),
     );
   }
 }

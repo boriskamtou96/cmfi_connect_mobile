@@ -24,22 +24,24 @@ enum FinanceMenuChoice { commitments, export, clear }
 /// the balance and the lock (with Face ID or the fingerprint, when the
 /// phone has it) are switches, changed without closing the sheet. Last and
 /// apart, in red, the month put back to zero: its name in [month], null
-/// when there is nothing in it to take away.
+/// when there is nothing in it to take away, and its [entries].
 Future<FinanceMenuChoice?> showFinanceMenu(
   BuildContext context, {
   required String? month,
+  required int entries,
 }) => showModalBottomSheet<FinanceMenuChoice>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
   showDragHandle: true,
-  builder: (context) => _FinanceMenu(month: month),
+  builder: (context) => _FinanceMenu(month: month, entries: entries),
 );
 
 class _FinanceMenu extends ConsumerWidget {
-  const _FinanceMenu({required this.month});
+  const _FinanceMenu({required this.month, required this.entries});
 
   final String? month;
+  final int entries;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -150,6 +152,14 @@ class _FinanceMenu extends ConsumerWidget {
                 background: scheme.errorContainer,
               ),
               title: Text(t.clear.action(month: month)),
+              subtitle: entries > 0
+                  ? Text(
+                      t.export.entriesCount(n: entries),
+                      style: text.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    )
+                  : null,
               onTap: () => Navigator.of(context).pop(FinanceMenuChoice.clear),
             ),
           ],

@@ -3,14 +3,12 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../../core/i18n/strings.g.dart';
 import '../../../../core/network/app_exception_message.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_tones.dart';
 import '../../../../core/utils/money.dart';
 import '../../../../core/widgets/adaptive_dialogs.dart';
 import '../../../../core/widgets/animated_progress_bar.dart';
-import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_toast.dart';
 import '../../application/finances.dart';
 import '../../domain/finance.dart';
@@ -19,11 +17,12 @@ import 'benchmark_note.dart';
 import 'count_up.dart';
 import 'entry_sheet.dart';
 import 'finance_card.dart';
+import 'finance_kit.dart';
 import 'percent_sheet.dart';
-import 'plan_card.dart';
+import 'plan_lines.dart';
 import 'plan_overview.dart';
 
-enum _LineAction { note, percent, envelope, monthAmount, auto }
+enum _LineAction { note, percent, envelope, monthAmount, auto, remove }
 
 /// A line of the plan, opened: what is left of it in large, what was
 /// planned and done, then what can be done about it.
@@ -37,8 +36,8 @@ enum _LineAction { note, percent, envelope, monthAmount, auto }
 ///   never saved by itself;
 /// - an envelope: « Changer le montant de ce mois », « Revenir au montant
 ///   automatique » when this month has its own amount (not in a past month,
-///   which keeps what it showed), and « Modifier l'enveloppe »
-///   ([onEditEnvelope]). The benchmark of its category shows with its
+///   which keeps what it showed), « Modifier l'enveloppe »
+///   ([onEditEnvelope]) and « Supprimer l'enveloppe » ([onRemoveEnvelope]). The benchmark of its category shows with its
 ///   source, in amber when the plan passes it ([aboveBenchmark]).
 ///
 /// Every change needs the network: an error shows as a toast and nothing
@@ -51,6 +50,7 @@ Future<EntrySaved?> showPlanLineSheet(
   required bool hidden,
   bool aboveBenchmark = false,
   ValueChanged<EnvelopeMonth>? onEditEnvelope,
+  ValueChanged<EnvelopeMonth>? onRemoveEnvelope,
 }) async {
   final container = ProviderScope.containerOf(context, listen: false);
   final first = DateTime(month.year, month.month);
@@ -89,6 +89,7 @@ Future<EntrySaved?> showPlanLineSheet(
       hasIncome: income > 0,
       canGoBackToAuto: envelope != null && envelope.adjusted && !past,
       canEditEnvelope: onEditEnvelope != null,
+      canRemoveEnvelope: onRemoveEnvelope != null,
       aboveBenchmark: aboveBenchmark,
     ),
   );
@@ -117,6 +118,8 @@ Future<EntrySaved?> showPlanLineSheet(
       await choosePercent();
     case _LineAction.envelope:
       onEditEnvelope?.call(envelope!);
+    case _LineAction.remove:
+      onRemoveEnvelope?.call(envelope!);
     case _LineAction.monthAmount:
       await _changeMonthAmount(
         context,
@@ -247,6 +250,7 @@ class _LineSheet extends StatelessWidget {
     required this.hasIncome,
     required this.canGoBackToAuto,
     required this.canEditEnvelope,
+    required this.canRemoveEnvelope,
     required this.aboveBenchmark,
   });
 
@@ -255,6 +259,7 @@ class _LineSheet extends StatelessWidget {
   final bool hasIncome;
   final bool canGoBackToAuto;
   final bool canEditEnvelope;
+  final bool canRemoveEnvelope;
 
   /// The envelope plans more than the benchmark of its category.
   final bool aboveBenchmark;
@@ -283,7 +288,9 @@ class _LineSheet extends StatelessWidget {
     final all = context.t;
     final t = all.finances;
     final p = t.plan;
-    final tone = AppModule.finances.tone(context);
+    final tone = familyTone(context, familyOfPart(line.part));
+    // spent beyond the plan: a fact, never an alarm
+    final beyond = AppTones.of(context).missing;
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final shown = amountsShown(money);
@@ -326,19 +333,7 @@ class _LineSheet extends StatelessWidget {
           children: [
             Row(
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: tone.soft,
-                    shape: BoxShape.circle,
-                  ),
-                  child: PhosphorIcon(
-                    planLineIcon(line),
-                    size: 24,
-                    color: tone.onSoft,
-                  ),
-                ),
+                FinanceTile(icon: planLineIcon(line), tone: tone),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
@@ -393,7 +388,7 @@ class _LineSheet extends StatelessWidget {
                     ? status
                     : (hasIncome ? p.nothingPlanned : p.noIncome),
                 style: text.titleLarge?.copyWith(
-                  color: line.over ? scheme.error : tone.onSoft,
+                  color: line.over ? beyond : tone.onSoft,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -401,8 +396,8 @@ class _LineSheet extends StatelessWidget {
             AnimatedProgressBar(
               value: progress,
               minHeight: 10,
-              color: line.over ? scheme.error : tone.color,
-              backgroundColor: tone.soft,
+              color: line.over ? beyond : tone.color,
+              backgroundColor: barTrack(context),
             ),
             const SizedBox(height: AppSpacing.md),
             Row(
@@ -437,7 +432,7 @@ class _LineSheet extends StatelessWidget {
               ...benchmark,
             ],
             const SizedBox(height: AppSpacing.xl),
-            AppButton(
+            FinanceButton(
               // with the eye closed, what is left is neither said nor typed
               label: left > 0 && shown
                   ? p.note(amount: money(left))
@@ -468,6 +463,13 @@ class _LineSheet extends StatelessWidget {
                 icon: AppIcons.edit,
                 label: p.editEnvelope,
                 onTap: () => close(_LineAction.envelope),
+              ),
+            if (isEnvelope && canRemoveEnvelope)
+              _ActionTile(
+                icon: AppIcons.delete,
+                label: t.envelopeForm.archive,
+                color: scheme.error,
+                onTap: () => close(_LineAction.remove),
               ),
             if (!aboveBenchmark && benchmark.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.md),
@@ -533,19 +535,25 @@ class _ActionTile extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    this.color,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
 
+  /// Red for what takes something away.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) => ListTile(
     contentPadding: EdgeInsetsDirectional.zero,
     minTileHeight: 48,
+    iconColor: color,
+    textColor: color,
     leading: Icon(icon),
     title: Text(label),
-    trailing: const Icon(AppIcons.chevronRight),
+    trailing: color == null ? const Icon(AppIcons.chevronRight) : null,
     onTap: onTap,
   );
 }

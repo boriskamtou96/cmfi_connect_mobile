@@ -5,6 +5,7 @@ import '../../../../core/i18n/strings.g.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/amount_input.dart';
 import '../../../../core/utils/money.dart';
+import '../../../../core/widgets/soft_card.dart';
 
 /// What an amount looks like with the eye closed.
 const hiddenAmount = '••';
@@ -35,27 +36,45 @@ AmountInputFormatter _amountFormatter(String currency) => AmountInputFormatter(
   locale: LocaleSettings.currentLocale.languageCode,
 );
 
-/// A rounded card of Mes finances, on the surface or on [color]; the whole
-/// card is a target when [onTap] is given.
+/// [shown] without its currency (« 7 500 » for « 7 500 FCFA »): in a line
+/// that already has two amounts, the header gives the currency.
+String bareAmount(String shown) {
+  final cut = shown.lastIndexOf(' ');
+  return cut < 0 ? shown : shown.substring(0, cut);
+}
+
+/// A card of Mes finances that floats on the page, or a flat one on
+/// [color]; the whole card is a target when [onTap] is given.
 class FinanceCard extends StatelessWidget {
-  const FinanceCard({required this.child, this.color, this.onTap, super.key});
+  const FinanceCard({
+    required this.child,
+    this.color,
+    this.onTap,
+    this.padding = const EdgeInsets.all(AppSpacing.lg),
+    super.key,
+  });
 
   final Widget child;
   final Color? color;
   final VoidCallback? onTap;
+  final EdgeInsetsGeometry padding;
+
+  static const _radius = 24.0;
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(AppRadius.xl);
-    return Material(
-      color: color ?? Theme.of(context).colorScheme.surfaceContainerLow,
-      borderRadius: radius,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: child,
+    final radius = BorderRadius.circular(_radius);
+    return DecoratedBox(
+      decoration: color == null
+          ? softCard(context, radius: _radius)
+          : BoxDecoration(color: color, borderRadius: radius),
+      child: Material(
+        type: MaterialType.transparency,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(padding: padding, child: child),
         ),
       ),
     );

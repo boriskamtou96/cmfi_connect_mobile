@@ -2527,24 +2527,16 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$ar envelopes = _Translations$finances$envelopes$ar._(_root);
 	@override String percent({required Object n}) => '${n}٪';
 	@override String get income => 'المداخيل';
-	@override String get titheDue => 'العشور المستحقة هذا الشهر';
 	@override String get titheAhead => 'العشور: مُقدَّمة';
-	@override String get titheGiven => 'العشور المُعطاة';
-	@override String get offeringGiven => 'التقدمة';
-	@override String get faithful => 'أمين في العشور';
 	@override String left({required Object amount}) => 'المتبقي ${amount}';
 	@override String over({required Object amount}) => 'تجاوز بـ ${amount}';
 	@override String plannedTitle({required Object name}) => 'المخطط لـ «${name}»';
 	@override String get plannedLabel => 'المبلغ المخطط هذا الشهر';
 	@override String get addEnvelope => 'إضافة ظرف';
 	@override String get envelopeName => 'اسم الظرف';
-	@override String get savingsTitle => 'الادخار';
 	@override String savedThisMonth({required Object percent}) => '${percent} من مداخيلك هذا الشهر';
-	@override String savingsGoal({required Object percent}) => 'الهدف: ${percent}';
 	@override String get savingsBalance => 'إجمالي المدخرات';
 	@override String get entriesTitle => 'الحركات';
-	@override String get noEntries => 'لا حركات هذا الشهر. المس + لتسجيل دخل أو عشور أو مصروف.';
-	@override String get addEntry => 'تسجيل حركة';
 	@override String get editEntry => 'تعديل الحركة';
 	@override String get amount => 'المبلغ';
 	@override String get day => 'اليوم';
@@ -2600,22 +2592,17 @@ class _Translations$finances$ar extends Translations$finances$fr {
 		other: '${n} خطوة من 6',
 	);
 	@override late final _Translations$finances$debtSteps$ar debtSteps = _Translations$finances$debtSteps$ar._(_root);
-	@override String get flowTitle => 'الداخل والخارج';
 	@override String get flowIn => 'الداخل';
 	@override String get flowOut => 'الخارج';
 	@override String get flowGiven => 'ما قدّمتَه لله';
 	@override String get flowSpent => 'ما أنفقتَه';
 	@override String get flowSaved => 'ما ادّخرتَه';
-	@override String get flowBalance => 'الباقي هذا الشهر';
 	@override String get flowOver => 'خرج هذا الشهر أكثر مما دخل.';
-	@override String flowPlanned({required Object amount}) => 'من ${amount} مخطط لها';
-	@override String get flowPlanHint => 'خطتك تُقدِّر المبالغ لكنها لا تسجّل شيئًا: المس سطرًا من «خطتي لهذا الشهر» لتسجّل ما أعطيت أو أنفقت أو ادّخرت.';
 	@override String get flowTrend => 'الأشهر الأخيرة';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: الداخل ${incoming}، الخارج ${outgoing}';
 	@override String get titheDoneTitle => 'قدّمتَ العُشر كاملًا!';
 	@override String get amen => 'آمين';
 	@override late final _Translations$finances$report$ar report = _Translations$finances$report$ar._(_root);
-	@override String get seeReport => 'عرض حصيلة الشهر';
 	@override late final _Translations$finances$wisdom$ar wisdom = _Translations$finances$wisdom$ar._(_root);
 	@override late final _Translations$finances$categories$ar categories = _Translations$finances$categories$ar._(_root);
 	@override late final _Translations$finances$plan$ar plan = _Translations$finances$plan$ar._(_root);
@@ -2625,6 +2612,7 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override late final _Translations$finances$export$ar export = _Translations$finances$export$ar._(_root);
 	@override late final _Translations$finances$offline$ar offline = _Translations$finances$offline$ar._(_root);
 	@override late final _Translations$finances$clear$ar clear = _Translations$finances$clear$ar._(_root);
+	@override late final _Translations$finances$board$ar board = _Translations$finances$board$ar._(_root);
 }
 
 // Path: fasts
@@ -5262,7 +5250,6 @@ class _Translations$finances$wisdom$ar extends Translations$finances$wisdom$fr {
 	@override String get title => 'حكمة في المال';
 	@override String get intro => 'مبادئ مُجرَّبة من الكتاب المقدس ومن كُتّاب كبار، نقولها بكلماتنا: لتعطي بأمانة، وتدّخر، وتخرج من الديون، وتُحسن التدبير.';
 	@override String get today => 'مبدأ اليوم';
-	@override String todayLine({required Object title}) => 'اليوم: ${title}';
 	@override late final _Translations$finances$wisdom$themes$ar themes = _Translations$finances$wisdom$themes$ar._(_root);
 	@override String inspiredBy({required Object author}) => 'مستوحى من ${author}';
 	@override String get inApp => 'في التطبيق';
@@ -5301,9 +5288,9 @@ class _Translations$finances$wisdom$ar extends Translations$finances$wisdom$fr {
 		'سجّل تقدماتك أيضًا: إنها تُحسب في حصيلة شهرك.',
 		'حدّد هدف ادخارك في «التزاماتي»، وسجّل كل مبلغ تضعه جانبًا على أنه «ادخار».',
 		'اجعل هذه الوسادة أول مدّخراتك، ولا تلمسها إلا لطارئ حقيقي («سحب»).',
-		'انظر إلى «ما أنفقتَه» في «الداخل والخارج»: السطور الصغيرة تصنع المبالغ الكبيرة.',
+		'انظر إلى «المعيشة» في «شهري»: السطور الصغيرة تصنع المبالغ الكبيرة.',
 		'في بداية الشهر، أعطِ كل ظرف مبلغًا؛ والشهر التالي يأخذها من جديد.',
-		'أبقِ «الباقي هذا الشهر» فوق الصفر.',
+		'أبقِ «بقي لك» فوق الصفر.',
 		'في «الديون»، علّم أول الخطوات الست: «أكتب كل ديوني».',
 		'في «الديون»، يأتي الأصغر أولًا: سجّل كل سداد تقوم به.',
 		'قبل شراء ليس في أي ظرف، انتظر يومًا وصلِّ.',
@@ -5380,7 +5367,6 @@ class _Translations$finances$plan$ar extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'تخطط لأكثر من دخلك بمقدار ${amount}.';
 	@override String get advised => 'الخطة المقترحة';
 	@override String get aboveBenchmark => 'فوق المعيار';
-	@override String get titheToGive => 'للعطاء هذا الشهر';
 	@override String get planned => 'المخطط';
 	@override String get spent => 'المصروف';
 	@override String get left => 'الباقي';
@@ -5412,9 +5398,6 @@ class _Translations$finances$envelopeForm$ar extends Translations$finances$envel
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'خيارات «${name}»';
-	@override String get edit => 'تعديل';
-	@override String get remove => 'حذف';
 	@override String get addTitle => 'ظرف جديد';
 	@override String get editTitle => 'تعديل الظرف';
 	@override String get nameRequired => 'أعطِ الظرف اسمًا.';
@@ -5629,6 +5612,62 @@ class _Translations$finances$clear$ar extends Translations$finances$clear$fr {
 	@override String get confirm => 'تصفير';
 	@override String get done => 'عاد الشهر إلى الصفر';
 	@override String get undo => 'تراجع';
+}
+
+// Path: finances.board
+class _Translations$finances$board$ar extends Translations$finances$board$fr {
+	_Translations$finances$board$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'بقي لك';
+	@override String get empty => 'لم يُسجَّل شيء هذا الشهر';
+	@override String out({required Object amount}) => 'خرج ${amount}';
+	@override String ofIncoming({required Object amount}) => 'من أصل ${amount}';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'أُعطي ${given}، وادُّخر ${saved}، وأُنفق ${spent}، من أصل ${incoming}';
+	@override String get tabMonth => 'شهري';
+	@override String get tabBalance => 'الحصيلة';
+	@override String doneOf({required Object done, required Object planned}) => '${done} من ${planned}';
+	@override String get faithful => 'أمين هذا الشهر';
+	@override String unplanned({required Object names}) => '${names}: لا شيء مخطط';
+	@override String get planHint => 'خطتك تُقدِّر المبالغ لكنها لا تسجّل شيئًا: المس سطرًا لتسجّل ما أعطيت أو ادّخرت أو أنفقت.';
+	@override String get wisdom => 'حكمة اليوم';
+	@override String get startTitle => 'ابدأ بدخلك';
+	@override String get startText => 'سجّل ما استلمته: تمتلئ خطتك وحدها، والله أولًا.';
+	@override String get readyTitle => 'خطتك جاهزة';
+	@override String get readySave => 'بعد الله مباشرة';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لا ظروف',
+		one: 'ظرف واحد',
+		two: 'ظرفان',
+		few: '${n} ظروف',
+		many: '${n} ظرفًا',
+		other: '${n} ظرف',
+	);
+	@override String toShare({required Object percent}) => '${percent} للتوزيع';
+	@override String get gifts => 'العطايا';
+	@override String get expenses => 'المصاريف';
+	@override String get clearKept => 'تبقى ظروفك وديونك.';
+	@override String get noEntriesTitle => 'لا حركات هذا الشهر';
+	@override String get noEntriesText => 'ما تسجّله بالأزرار في الأسفل يصل إلى هنا، يومًا بعد يوم.';
+	@override String get noteExpense => 'تسجيل مصروف';
+	@override String get noteIncome => 'تسجيل دخل';
+	@override String get noteGift => 'تسجيل عطاء';
+	@override String get noteSaving => 'تسجيل ادخار';
+	@override String get gift => 'عطاء';
+	@override String beforeGod({required Object month}) => '${month} أمام الله';
+	@override String get share => 'مشاركة حصيلتي';
+	@override String get shareHint => 'من دون أي مبلغ، إلا إذا أضفتها.';
+	@override String get setAside => 'ادّخار';
+	@override String get takeBack => 'سحب';
+	@override String get whichEnvelope => 'أي ظرف؟';
+	@override String get whichDay => 'أي يوم؟';
+	@override String get yesterday => 'أمس';
+	@override String get otherDay => 'يوم آخر';
+	@override String get missingAmount => 'اكتب مبلغًا.';
+	@override String get missingEnvelope => 'اختر ظرفًا.';
+	@override String get given => 'أُعطي';
 }
 
 // Path: journey.groups
@@ -9821,26 +9860,18 @@ extension on TranslationsAr {
 			'finances.envelopes.leisure' => 'النزهات',
 			'finances.percent' => ({required Object n}) => '${n}٪',
 			'finances.income' => 'المداخيل',
-			'finances.titheDue' => 'العشور المستحقة هذا الشهر',
 			'finances.titheAhead' => 'العشور: مُقدَّمة',
+			'finances.left' => ({required Object amount}) => 'المتبقي ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'العشور المُعطاة',
-			'finances.offeringGiven' => 'التقدمة',
-			'finances.faithful' => 'أمين في العشور',
-			'finances.left' => ({required Object amount}) => 'المتبقي ${amount}',
 			'finances.over' => ({required Object amount}) => 'تجاوز بـ ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'المخطط لـ «${name}»',
 			'finances.plannedLabel' => 'المبلغ المخطط هذا الشهر',
 			'finances.addEnvelope' => 'إضافة ظرف',
 			'finances.envelopeName' => 'اسم الظرف',
-			'finances.savingsTitle' => 'الادخار',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} من مداخيلك هذا الشهر',
-			'finances.savingsGoal' => ({required Object percent}) => 'الهدف: ${percent}',
 			'finances.savingsBalance' => 'إجمالي المدخرات',
 			'finances.entriesTitle' => 'الحركات',
-			'finances.noEntries' => 'لا حركات هذا الشهر. المس + لتسجيل دخل أو عشور أو مصروف.',
-			'finances.addEntry' => 'تسجيل حركة',
 			'finances.editEntry' => 'تعديل الحركة',
 			'finances.amount' => 'المبلغ',
 			'finances.day' => 'اليوم',
@@ -9899,16 +9930,12 @@ extension on TranslationsAr {
 			'finances.debtSteps.means' => 'أصلّي لأجل وسائل السداد',
 			'finances.debtSteps.plan' => 'أخطط للتسديدات',
 			'finances.debtSteps.repay' => 'أسدد دينًا تلو الآخر',
-			'finances.flowTitle' => 'الداخل والخارج',
 			'finances.flowIn' => 'الداخل',
 			'finances.flowOut' => 'الخارج',
 			'finances.flowGiven' => 'ما قدّمتَه لله',
 			'finances.flowSpent' => 'ما أنفقتَه',
 			'finances.flowSaved' => 'ما ادّخرتَه',
-			'finances.flowBalance' => 'الباقي هذا الشهر',
 			'finances.flowOver' => 'خرج هذا الشهر أكثر مما دخل.',
-			'finances.flowPlanned' => ({required Object amount}) => 'من ${amount} مخطط لها',
-			'finances.flowPlanHint' => 'خطتك تُقدِّر المبالغ لكنها لا تسجّل شيئًا: المس سطرًا من «خطتي لهذا الشهر» لتسجّل ما أعطيت أو أنفقت أو ادّخرت.',
 			'finances.flowTrend' => 'الأشهر الأخيرة',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: الداخل ${incoming}، الخارج ${outgoing}',
 			'finances.titheDoneTitle' => 'قدّمتَ العُشر كاملًا!',
@@ -9940,11 +9967,9 @@ extension on TranslationsAr {
 			'finances.report.asText' => 'كنص',
 			'finances.report.brand' => 'CMFI Connect · أموالي',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} مسدَّدة', one: 'دَين واحد مسدَّد', two: 'دَينان مسدَّدان', few: '${n} ديون مسدَّدة', many: '${n} دَينًا مسدَّدًا', other: '${n} دَين مسدَّد', ), 
-			'finances.seeReport' => 'عرض حصيلة الشهر',
 			'finances.wisdom.title' => 'حكمة في المال',
 			'finances.wisdom.intro' => 'مبادئ مُجرَّبة من الكتاب المقدس ومن كُتّاب كبار، نقولها بكلماتنا: لتعطي بأمانة، وتدّخر، وتخرج من الديون، وتُحسن التدبير.',
 			'finances.wisdom.today' => 'مبدأ اليوم',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'اليوم: ${title}',
 			'finances.wisdom.themes.all' => 'الكل',
 			'finances.wisdom.themes.heart' => 'القلب',
 			'finances.wisdom.themes.give' => 'العطاء',
@@ -9983,9 +10008,9 @@ extension on TranslationsAr {
 			'finances.wisdom.practices.2' => 'سجّل تقدماتك أيضًا: إنها تُحسب في حصيلة شهرك.',
 			'finances.wisdom.practices.3' => 'حدّد هدف ادخارك في «التزاماتي»، وسجّل كل مبلغ تضعه جانبًا على أنه «ادخار».',
 			'finances.wisdom.practices.4' => 'اجعل هذه الوسادة أول مدّخراتك، ولا تلمسها إلا لطارئ حقيقي («سحب»).',
-			'finances.wisdom.practices.5' => 'انظر إلى «ما أنفقتَه» في «الداخل والخارج»: السطور الصغيرة تصنع المبالغ الكبيرة.',
+			'finances.wisdom.practices.5' => 'انظر إلى «المعيشة» في «شهري»: السطور الصغيرة تصنع المبالغ الكبيرة.',
 			'finances.wisdom.practices.6' => 'في بداية الشهر، أعطِ كل ظرف مبلغًا؛ والشهر التالي يأخذها من جديد.',
-			'finances.wisdom.practices.7' => 'أبقِ «الباقي هذا الشهر» فوق الصفر.',
+			'finances.wisdom.practices.7' => 'أبقِ «بقي لك» فوق الصفر.',
 			'finances.wisdom.practices.8' => 'في «الديون»، علّم أول الخطوات الست: «أكتب كل ديوني».',
 			'finances.wisdom.practices.9' => 'في «الديون»، يأتي الأصغر أولًا: سجّل كل سداد تقوم به.',
 			'finances.wisdom.practices.10' => 'قبل شراء ليس في أي ظرف، انتظر يومًا وصلِّ.',
@@ -10039,7 +10064,6 @@ extension on TranslationsAr {
 			'finances.plan.overIncome' => ({required Object amount}) => 'تخطط لأكثر من دخلك بمقدار ${amount}.',
 			'finances.plan.advised' => 'الخطة المقترحة',
 			'finances.plan.aboveBenchmark' => 'فوق المعيار',
-			'finances.plan.titheToGive' => 'للعطاء هذا الشهر',
 			'finances.plan.planned' => 'المخطط',
 			'finances.plan.spent' => 'المصروف',
 			'finances.plan.left' => 'الباقي',
@@ -10062,9 +10086,6 @@ extension on TranslationsAr {
 			'finances.plan.percentInvalid' => 'بين 0 و100.',
 			'finances.plan.percentSaved' => 'تم حفظ النسبة',
 			'finances.plan.monthSaved' => 'تم حفظ مبلغ الشهر',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'خيارات «${name}»',
-			'finances.envelopeForm.edit' => 'تعديل',
-			'finances.envelopeForm.remove' => 'حذف',
 			'finances.envelopeForm.addTitle' => 'ظرف جديد',
 			'finances.envelopeForm.editTitle' => 'تعديل الظرف',
 			'finances.envelopeForm.nameRequired' => 'أعطِ الظرف اسمًا.',
@@ -10206,6 +10227,46 @@ extension on TranslationsAr {
 			'finances.clear.confirm' => 'تصفير',
 			'finances.clear.done' => 'عاد الشهر إلى الصفر',
 			'finances.clear.undo' => 'تراجع',
+			'finances.board.left' => 'بقي لك',
+			'finances.board.empty' => 'لم يُسجَّل شيء هذا الشهر',
+			'finances.board.out' => ({required Object amount}) => 'خرج ${amount}',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'من أصل ${amount}',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'أُعطي ${given}، وادُّخر ${saved}، وأُنفق ${spent}، من أصل ${incoming}',
+			'finances.board.tabMonth' => 'شهري',
+			'finances.board.tabBalance' => 'الحصيلة',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} من ${planned}',
+			'finances.board.faithful' => 'أمين هذا الشهر',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: لا شيء مخطط',
+			'finances.board.planHint' => 'خطتك تُقدِّر المبالغ لكنها لا تسجّل شيئًا: المس سطرًا لتسجّل ما أعطيت أو ادّخرت أو أنفقت.',
+			'finances.board.wisdom' => 'حكمة اليوم',
+			'finances.board.startTitle' => 'ابدأ بدخلك',
+			'finances.board.startText' => 'سجّل ما استلمته: تمتلئ خطتك وحدها، والله أولًا.',
+			'finances.board.readyTitle' => 'خطتك جاهزة',
+			'finances.board.readySave' => 'بعد الله مباشرة',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا ظروف', one: 'ظرف واحد', two: 'ظرفان', few: '${n} ظروف', many: '${n} ظرفًا', other: '${n} ظرف', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} للتوزيع',
+			'finances.board.gifts' => 'العطايا',
+			'finances.board.expenses' => 'المصاريف',
+			'finances.board.clearKept' => 'تبقى ظروفك وديونك.',
+			'finances.board.noEntriesTitle' => 'لا حركات هذا الشهر',
+			'finances.board.noEntriesText' => 'ما تسجّله بالأزرار في الأسفل يصل إلى هنا، يومًا بعد يوم.',
+			'finances.board.noteExpense' => 'تسجيل مصروف',
+			'finances.board.noteIncome' => 'تسجيل دخل',
+			'finances.board.noteGift' => 'تسجيل عطاء',
+			'finances.board.noteSaving' => 'تسجيل ادخار',
+			'finances.board.gift' => 'عطاء',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} أمام الله',
+			'finances.board.share' => 'مشاركة حصيلتي',
+			'finances.board.shareHint' => 'من دون أي مبلغ، إلا إذا أضفتها.',
+			'finances.board.setAside' => 'ادّخار',
+			'finances.board.takeBack' => 'سحب',
+			'finances.board.whichEnvelope' => 'أي ظرف؟',
+			'finances.board.whichDay' => 'أي يوم؟',
+			'finances.board.yesterday' => 'أمس',
+			'finances.board.otherDay' => 'يوم آخر',
+			'finances.board.missingAmount' => 'اكتب مبلغًا.',
+			'finances.board.missingEnvelope' => 'اختر ظرفًا.',
+			'finances.board.given' => 'أُعطي',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
 			'fasts.kind' => 'صومك',
@@ -10315,6 +10376,8 @@ extension on TranslationsAr {
 			'journey.steps.soulBaptized.text' => 'شخص تتابعه يصل إلى المعمودية.',
 			'journey.steps.firstSending.title' => 'المساءلة',
 			'journey.steps.firstSending.text' => 'أرسل تقريرك إلى مرشد داخل التطبيق.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstEncouragement.title' => 'المشجِّع',
 			'journey.steps.firstEncouragement.text' => 'أرسل كلمة تشجيع إلى تلميذ.',
 			'journey.daily.word' => 'قراءة إصحاح من الكتاب المقدس',
@@ -10337,8 +10400,6 @@ extension on TranslationsAr {
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا تقارير متبقية', one: 'بقي تقرير واحد', two: 'بقي تقريران', few: 'بقيت ${n} تقارير', many: 'بقي ${n} تقريرًا', other: 'بقي ${n} تقرير', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا خطوات متبقية', one: 'بقيت خطوة واحدة', two: 'بقيت خطوتان', few: 'بقيت ${n} خطوات', many: 'بقيت ${n} خطوة', other: 'بقيت ${n} خطوة', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أيام متبقية', one: 'بقي يوم واحد', two: 'بقي يومان', few: 'بقيت ${n} أيام', many: 'بقي ${n} يومًا', other: 'بقي ${n} يوم', ), 
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أيام كاملة متبقية', one: 'بقي يوم كامل واحد', two: 'بقي يومان كاملان', few: 'بقيت ${n} أيام كاملة', many: 'بقي ${n} يومًا كاملًا', other: 'بقي ${n} يوم كامل', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا خلوات متبقية', one: 'بقيت خلوة واحدة', two: 'بقيت خلتان', few: 'بقيت ${n} خلوات', many: 'بقيت ${n} خلوة', other: 'بقيت ${n} خلوة', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا إصحاحات متبقية', one: 'بقي إصحاح واحد', two: 'بقي إصحاحان', few: 'بقيت ${n} إصحاحات', many: 'بقي ${n} إصحاحًا', other: 'بقي ${n} إصحاح', ), 

@@ -42,8 +42,9 @@ void main() {
       api: api,
       premium: FakePremiumStore(active: premium),
     );
-    await scrollTo(tester, find.text('Voir le bilan du mois'));
-    await tester.tap(find.text('Voir le bilan du mois'));
+    await openTab(tester, 'Bilan');
+    await scrollTo(tester, find.text('Partager mon bilan'));
+    await tester.tap(find.text('Partager mon bilan'));
     await tester.pumpAndSettle();
     // under the card of the summary, built once it is scrolled to
     await tester.scrollUntilVisible(

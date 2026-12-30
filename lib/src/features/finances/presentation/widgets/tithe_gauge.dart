@@ -15,6 +15,7 @@ class TitheGauge extends HookWidget {
     required this.done,
     required this.color,
     required this.backgroundColor,
+    this.height = 12,
     super.key,
   });
 
@@ -23,8 +24,7 @@ class TitheGauge extends HookWidget {
   final bool done;
   final Color color;
   final Color backgroundColor;
-
-  static const height = 12.0;
+  final double height;
 
   @override
   Widget build(BuildContext context) {

@@ -2238,24 +2238,16 @@ class _Translations$finances$pt_BR extends Translations$finances$pt {
 	@override late final _Translations$finances$envelopes$pt_BR envelopes = _Translations$finances$envelopes$pt_BR._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => 'Renda';
-	@override String get titheDue => 'Dízimo deste mês';
 	@override String get titheAhead => 'Dízimo: adiantado';
-	@override String get titheGiven => 'Dízimo entregue';
-	@override String get offeringGiven => 'Oferta';
-	@override String get faithful => 'Fiel no dízimo';
 	@override String left({required Object amount}) => 'Restam ${amount}';
 	@override String over({required Object amount}) => 'Passou ${amount}';
 	@override String plannedTitle({required Object name}) => 'Previsto para “${name}”';
 	@override String get plannedLabel => 'Valor previsto este mês';
 	@override String get addEnvelope => 'Adicionar um envelope';
 	@override String get envelopeName => 'Nome do envelope';
-	@override String get savingsTitle => 'Poupança';
 	@override String savedThisMonth({required Object percent}) => '${percent} da sua renda este mês';
-	@override String savingsGoal({required Object percent}) => 'Meta: ${percent}';
 	@override String get savingsBalance => 'Total poupado';
 	@override String get entriesTitle => 'Lançamentos';
-	@override String get noEntries => 'Nenhum lançamento este mês. Toque em + para registrar uma renda, um dízimo ou uma despesa.';
-	@override String get addEntry => 'Registrar um lançamento';
 	@override String get editEntry => 'Editar o lançamento';
 	@override String get amount => 'Valor';
 	@override String get day => 'Dia';
@@ -2307,22 +2299,17 @@ class _Translations$finances$pt_BR extends Translations$finances$pt {
 		other: '${n} de 6 passos',
 	);
 	@override late final _Translations$finances$debtSteps$pt_BR debtSteps = _Translations$finances$debtSteps$pt_BR._(_root);
-	@override String get flowTitle => 'Entradas e saídas';
 	@override String get flowIn => 'Entradas';
 	@override String get flowOut => 'Saídas';
 	@override String get flowGiven => 'Dado a Deus';
 	@override String get flowSpent => 'Gasto';
 	@override String get flowSaved => 'Separado';
-	@override String get flowBalance => 'Sobra do mês';
 	@override String get flowOver => 'Saiu mais do que entrou este mês.';
-	@override String flowPlanned({required Object amount}) => 'de ${amount} previstos';
-	@override String get flowPlanHint => 'Seu plano separa valores, mas não registra nada: toque em uma linha de “Meu plano do mês” para registrar o que você deu, gastou ou poupou.';
 	@override String get flowTrend => 'Últimos meses';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: entradas ${incoming}, saídas ${outgoing}';
 	@override String get titheDoneTitle => 'Dízimo entregue por inteiro!';
 	@override String get amen => 'Amém';
 	@override late final _Translations$finances$report$pt_BR report = _Translations$finances$report$pt_BR._(_root);
-	@override String get seeReport => 'Ver o resumo do mês';
 	@override late final _Translations$finances$wisdom$pt_BR wisdom = _Translations$finances$wisdom$pt_BR._(_root);
 	@override late final _Translations$finances$categories$pt_BR categories = _Translations$finances$categories$pt_BR._(_root);
 	@override late final _Translations$finances$plan$pt_BR plan = _Translations$finances$plan$pt_BR._(_root);
@@ -2332,6 +2319,7 @@ class _Translations$finances$pt_BR extends Translations$finances$pt {
 	@override late final _Translations$finances$export$pt_BR export = _Translations$finances$export$pt_BR._(_root);
 	@override late final _Translations$finances$offline$pt_BR offline = _Translations$finances$offline$pt_BR._(_root);
 	@override late final _Translations$finances$clear$pt_BR clear = _Translations$finances$clear$pt_BR._(_root);
+	@override late final _Translations$finances$board$pt_BR board = _Translations$finances$board$pt_BR._(_root);
 }
 
 // Path: fasts
@@ -4788,7 +4776,6 @@ class _Translations$finances$wisdom$pt_BR extends Translations$finances$wisdom$p
 	@override String get title => 'Sabedoria financeira';
 	@override String get intro => 'Princípios comprovados, tirados da Bíblia e de grandes autores, com as nossas palavras: para dar com fidelidade, poupar, sair das dívidas e administrar bem.';
 	@override String get today => 'Princípio do dia';
-	@override String todayLine({required Object title}) => 'Hoje: ${title}';
 	@override late final _Translations$finances$wisdom$themes$pt_BR themes = _Translations$finances$wisdom$themes$pt_BR._(_root);
 	@override String inspiredBy({required Object author}) => 'Inspirado em ${author}';
 	@override String get inApp => 'No aplicativo';
@@ -4827,9 +4814,9 @@ class _Translations$finances$wisdom$pt_BR extends Translations$finances$wisdom$p
 		'Registre também suas ofertas: elas contam no resumo do mês.',
 		'Defina sua meta de poupança em “Meus compromissos” e registre cada quantia separada como “Poupança”.',
 		'Faça dessa reserva sua primeira poupança e só mexa nela numa emergência de verdade (“Retirada”).',
-		'Olhe o “Gasto” em “Entradas e saídas”: as pequenas linhas fazem as grandes somas.',
+		'Olhe “Viver” em “Meu mês”: as pequenas linhas fazem as grandes somas.',
 		'No começo do mês, dê um valor a cada envelope; o mês seguinte os herda.',
-		'Mantenha a “Sobra do mês” acima de zero.',
+		'Mantenha “Você ainda tem” acima de zero.',
 		'Em “Dívidas”, marque o primeiro dos 6 passos: “Listar todas as minhas dívidas”.',
 		'Em “Dívidas”, a menor vem primeiro: registre cada um dos seus pagamentos.',
 		'Antes de uma compra que não está em nenhum envelope, espere um dia e ore.',
@@ -4906,7 +4893,6 @@ class _Translations$finances$plan$pt_BR extends Translations$finances$plan$pt {
 	@override String overIncome({required Object amount}) => 'Você está prevendo ${amount} a mais que sua renda.';
 	@override String get advised => 'Plano recomendado';
 	@override String get aboveBenchmark => 'Acima da referência';
-	@override String get titheToGive => 'A dar este mês';
 	@override String get planned => 'Previsto';
 	@override String get spent => 'Gasto';
 	@override String get left => 'Resta';
@@ -4938,9 +4924,6 @@ class _Translations$finances$envelopeForm$pt_BR extends Translations$finances$en
 	final TranslationsPtBr _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Opções de “${name}”';
-	@override String get edit => 'Editar';
-	@override String get remove => 'Excluir';
 	@override String get addTitle => 'Novo envelope';
 	@override String get editTitle => 'Editar o envelope';
 	@override String get nameRequired => 'Dê um nome ao envelope.';
@@ -5150,6 +5133,58 @@ class _Translations$finances$clear$pt_BR extends Translations$finances$clear$pt 
 	@override String get confirm => 'Zerar';
 	@override String get done => 'O mês foi zerado';
 	@override String get undo => 'Desfazer';
+}
+
+// Path: finances.board
+class _Translations$finances$board$pt_BR extends Translations$finances$board$pt {
+	_Translations$finances$board$pt_BR._(TranslationsPtBr root) : this._root = root, super.internal(root);
+
+	final TranslationsPtBr _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Você ainda tem';
+	@override String get empty => 'Nada registrado este mês';
+	@override String out({required Object amount}) => '${amount} saíram';
+	@override String ofIncoming({required Object amount}) => 'de ${amount} recebidos';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Dado ${given}, poupado ${saved}, gasto ${spent}, de ${incoming} recebidos';
+	@override String get tabMonth => 'Meu mês';
+	@override String get tabBalance => 'Resumo';
+	@override String doneOf({required Object done, required Object planned}) => '${done} de ${planned}';
+	@override String get faithful => 'Fiel este mês';
+	@override String unplanned({required Object names}) => '${names}: nada previsto';
+	@override String get planHint => 'Seu plano separa valores, mas não registra nada: toque em uma linha para registrar o que você deu, poupou ou gastou.';
+	@override String get wisdom => 'Sabedoria do dia';
+	@override String get startTitle => 'Comece pela sua renda';
+	@override String get startText => 'Registre o que você recebeu: seu plano se preenche sozinho, Deus primeiro.';
+	@override String get readyTitle => 'Seu plano está pronto';
+	@override String get readySave => 'Logo depois de Deus';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
+		one: '${n} envelope',
+		other: '${n} envelopes',
+	);
+	@override String toShare({required Object percent}) => '${percent} a distribuir';
+	@override String get gifts => 'Ofertas';
+	@override String get expenses => 'Despesas';
+	@override String get clearKept => 'Seus envelopes e suas dívidas ficam.';
+	@override String get noEntriesTitle => 'Nenhum lançamento este mês';
+	@override String get noEntriesText => 'O que você registra com os botões abaixo chega aqui, dia após dia.';
+	@override String get noteExpense => 'Registrar uma despesa';
+	@override String get noteIncome => 'Registrar uma renda';
+	@override String get noteGift => 'Registrar uma oferta';
+	@override String get noteSaving => 'Registrar uma poupança';
+	@override String get gift => 'Dar';
+	@override String beforeGod({required Object month}) => '${month} diante de Deus';
+	@override String get share => 'Compartilhar meu resumo';
+	@override String get shareHint => 'Sem nenhum valor, a não ser que você os adicione.';
+	@override String get setAside => 'Guardar';
+	@override String get takeBack => 'Retirar';
+	@override String get whichEnvelope => 'Qual envelope?';
+	@override String get whichDay => 'Qual dia?';
+	@override String get yesterday => 'Ontem';
+	@override String get otherDay => 'Outro dia';
+	@override String get missingAmount => 'Escreva um valor.';
+	@override String get missingEnvelope => 'Escolha um envelope.';
+	@override String get given => 'Dado';
 }
 
 // Path: journey.groups
@@ -9247,26 +9282,18 @@ extension on TranslationsPtBr {
 			'finances.envelopes.leisure' => 'Passeios',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'Renda',
-			'finances.titheDue' => 'Dízimo deste mês',
 			'finances.titheAhead' => 'Dízimo: adiantado',
+			'finances.left' => ({required Object amount}) => 'Restam ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Dízimo entregue',
-			'finances.offeringGiven' => 'Oferta',
-			'finances.faithful' => 'Fiel no dízimo',
-			'finances.left' => ({required Object amount}) => 'Restam ${amount}',
 			'finances.over' => ({required Object amount}) => 'Passou ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Previsto para “${name}”',
 			'finances.plannedLabel' => 'Valor previsto este mês',
 			'finances.addEnvelope' => 'Adicionar um envelope',
 			'finances.envelopeName' => 'Nome do envelope',
-			'finances.savingsTitle' => 'Poupança',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} da sua renda este mês',
-			'finances.savingsGoal' => ({required Object percent}) => 'Meta: ${percent}',
 			'finances.savingsBalance' => 'Total poupado',
 			'finances.entriesTitle' => 'Lançamentos',
-			'finances.noEntries' => 'Nenhum lançamento este mês. Toque em + para registrar uma renda, um dízimo ou uma despesa.',
-			'finances.addEntry' => 'Registrar um lançamento',
 			'finances.editEntry' => 'Editar o lançamento',
 			'finances.amount' => 'Valor',
 			'finances.day' => 'Dia',
@@ -9325,16 +9352,12 @@ extension on TranslationsPtBr {
 			'finances.debtSteps.means' => 'Orar pelos meios de pagar',
 			'finances.debtSteps.plan' => 'Planejar os pagamentos',
 			'finances.debtSteps.repay' => 'Pagar uma dívida depois da outra',
-			'finances.flowTitle' => 'Entradas e saídas',
 			'finances.flowIn' => 'Entradas',
 			'finances.flowOut' => 'Saídas',
 			'finances.flowGiven' => 'Dado a Deus',
 			'finances.flowSpent' => 'Gasto',
 			'finances.flowSaved' => 'Separado',
-			'finances.flowBalance' => 'Sobra do mês',
 			'finances.flowOver' => 'Saiu mais do que entrou este mês.',
-			'finances.flowPlanned' => ({required Object amount}) => 'de ${amount} previstos',
-			'finances.flowPlanHint' => 'Seu plano separa valores, mas não registra nada: toque em uma linha de “Meu plano do mês” para registrar o que você deu, gastou ou poupou.',
 			'finances.flowTrend' => 'Últimos meses',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: entradas ${incoming}, saídas ${outgoing}',
 			'finances.titheDoneTitle' => 'Dízimo entregue por inteiro!',
@@ -9366,11 +9389,9 @@ extension on TranslationsPtBr {
 			'finances.report.asText' => 'Como texto',
 			'finances.report.brand' => 'CMFI Connect · Minhas finanças',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} quitada', other: '${n} quitadas', ), 
-			'finances.seeReport' => 'Ver o resumo do mês',
 			'finances.wisdom.title' => 'Sabedoria financeira',
 			'finances.wisdom.intro' => 'Princípios comprovados, tirados da Bíblia e de grandes autores, com as nossas palavras: para dar com fidelidade, poupar, sair das dívidas e administrar bem.',
 			'finances.wisdom.today' => 'Princípio do dia',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'Hoje: ${title}',
 			'finances.wisdom.themes.all' => 'Todos',
 			'finances.wisdom.themes.heart' => 'O coração',
 			'finances.wisdom.themes.give' => 'Dar',
@@ -9409,9 +9430,9 @@ extension on TranslationsPtBr {
 			'finances.wisdom.practices.2' => 'Registre também suas ofertas: elas contam no resumo do mês.',
 			'finances.wisdom.practices.3' => 'Defina sua meta de poupança em “Meus compromissos” e registre cada quantia separada como “Poupança”.',
 			'finances.wisdom.practices.4' => 'Faça dessa reserva sua primeira poupança e só mexa nela numa emergência de verdade (“Retirada”).',
-			'finances.wisdom.practices.5' => 'Olhe o “Gasto” em “Entradas e saídas”: as pequenas linhas fazem as grandes somas.',
+			'finances.wisdom.practices.5' => 'Olhe “Viver” em “Meu mês”: as pequenas linhas fazem as grandes somas.',
 			'finances.wisdom.practices.6' => 'No começo do mês, dê um valor a cada envelope; o mês seguinte os herda.',
-			'finances.wisdom.practices.7' => 'Mantenha a “Sobra do mês” acima de zero.',
+			'finances.wisdom.practices.7' => 'Mantenha “Você ainda tem” acima de zero.',
 			'finances.wisdom.practices.8' => 'Em “Dívidas”, marque o primeiro dos 6 passos: “Listar todas as minhas dívidas”.',
 			'finances.wisdom.practices.9' => 'Em “Dívidas”, a menor vem primeiro: registre cada um dos seus pagamentos.',
 			'finances.wisdom.practices.10' => 'Antes de uma compra que não está em nenhum envelope, espere um dia e ore.',
@@ -9465,7 +9486,6 @@ extension on TranslationsPtBr {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Você está prevendo ${amount} a mais que sua renda.',
 			'finances.plan.advised' => 'Plano recomendado',
 			'finances.plan.aboveBenchmark' => 'Acima da referência',
-			'finances.plan.titheToGive' => 'A dar este mês',
 			'finances.plan.planned' => 'Previsto',
 			'finances.plan.spent' => 'Gasto',
 			'finances.plan.left' => 'Resta',
@@ -9488,9 +9508,6 @@ extension on TranslationsPtBr {
 			'finances.plan.percentInvalid' => 'Entre 0 e 100.',
 			'finances.plan.percentSaved' => 'Porcentagem salva',
 			'finances.plan.monthSaved' => 'Valor do mês salvo',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Opções de “${name}”',
-			'finances.envelopeForm.edit' => 'Editar',
-			'finances.envelopeForm.remove' => 'Excluir',
 			'finances.envelopeForm.addTitle' => 'Novo envelope',
 			'finances.envelopeForm.editTitle' => 'Editar o envelope',
 			'finances.envelopeForm.nameRequired' => 'Dê um nome ao envelope.',
@@ -9639,6 +9656,46 @@ extension on TranslationsPtBr {
 			'finances.clear.confirm' => 'Zerar',
 			'finances.clear.done' => 'O mês foi zerado',
 			'finances.clear.undo' => 'Desfazer',
+			'finances.board.left' => 'Você ainda tem',
+			'finances.board.empty' => 'Nada registrado este mês',
+			'finances.board.out' => ({required Object amount}) => '${amount} saíram',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'de ${amount} recebidos',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Dado ${given}, poupado ${saved}, gasto ${spent}, de ${incoming} recebidos',
+			'finances.board.tabMonth' => 'Meu mês',
+			'finances.board.tabBalance' => 'Resumo',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} de ${planned}',
+			'finances.board.faithful' => 'Fiel este mês',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: nada previsto',
+			'finances.board.planHint' => 'Seu plano separa valores, mas não registra nada: toque em uma linha para registrar o que você deu, poupou ou gastou.',
+			'finances.board.wisdom' => 'Sabedoria do dia',
+			'finances.board.startTitle' => 'Comece pela sua renda',
+			'finances.board.startText' => 'Registre o que você recebeu: seu plano se preenche sozinho, Deus primeiro.',
+			'finances.board.readyTitle' => 'Seu plano está pronto',
+			'finances.board.readySave' => 'Logo depois de Deus',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} envelope', other: '${n} envelopes', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} a distribuir',
+			'finances.board.gifts' => 'Ofertas',
+			'finances.board.expenses' => 'Despesas',
+			'finances.board.clearKept' => 'Seus envelopes e suas dívidas ficam.',
+			'finances.board.noEntriesTitle' => 'Nenhum lançamento este mês',
+			'finances.board.noEntriesText' => 'O que você registra com os botões abaixo chega aqui, dia após dia.',
+			'finances.board.noteExpense' => 'Registrar uma despesa',
+			'finances.board.noteIncome' => 'Registrar uma renda',
+			'finances.board.noteGift' => 'Registrar uma oferta',
+			'finances.board.noteSaving' => 'Registrar uma poupança',
+			'finances.board.gift' => 'Dar',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} diante de Deus',
+			'finances.board.share' => 'Compartilhar meu resumo',
+			'finances.board.shareHint' => 'Sem nenhum valor, a não ser que você os adicione.',
+			'finances.board.setAside' => 'Guardar',
+			'finances.board.takeBack' => 'Retirar',
+			'finances.board.whichEnvelope' => 'Qual envelope?',
+			'finances.board.whichDay' => 'Qual dia?',
+			'finances.board.yesterday' => 'Ontem',
+			'finances.board.otherDay' => 'Outro dia',
+			'finances.board.missingAmount' => 'Escreva um valor.',
+			'finances.board.missingEnvelope' => 'Escolha um envelope.',
+			'finances.board.given' => 'Dado',
 			'fasts.title' => 'Meus jejuns',
 			'fasts.intro' => 'Separe-se para Deus: escolha seu jejum e por que você jejua. Cada dia cumprido conta no seu relatório.',
 			'fasts.kind' => 'Seu jejum',
@@ -9741,6 +9798,8 @@ extension on TranslationsPtBr {
 			'journey.steps.lyricsShared.title' => 'Um cântico compartilhado',
 			'journey.steps.lyricsShared.text' => 'Compartilhe a letra de um hino.',
 			'journey.steps.firstSoul.title' => 'Semeador',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'Acompanhe sua primeira alma.',
 			'journey.steps.tenSouls.title' => 'Dez almas acompanhadas',
 			'journey.steps.tenSouls.text' => 'Acompanhe 10 pessoas no acompanhamento de almas.',
@@ -9763,8 +9822,6 @@ extension on TranslationsPtBr {
 			'gamification.tabs.path' => 'O caminho',
 			'gamification.tabs.cards' => 'Meus cartões',
 			'gamification.next.title' => 'Seu próximo marco',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.eyebrow' => 'Próximo marco',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} de ${total}',
 			'gamification.next.allReached' => 'Você alcançou todos os marcos abertos para você. O caminho continua, dia após dia.',

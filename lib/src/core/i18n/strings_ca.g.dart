@@ -2237,24 +2237,16 @@ class _Translations$finances$ca extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$ca envelopes = _Translations$finances$envelopes$ca._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => 'Ingressos';
-	@override String get titheDue => 'Delme a donar aquest mes';
 	@override String get titheAhead => 'Delme: avançat';
-	@override String get titheGiven => 'Delme donat';
-	@override String get offeringGiven => 'Ofrena';
-	@override String get faithful => 'Fidel en el delme';
 	@override String left({required Object amount}) => 'Queden ${amount}';
 	@override String over({required Object amount}) => 'Superat en ${amount}';
 	@override String plannedTitle({required Object name}) => 'Previst per a «${name}»';
 	@override String get plannedLabel => 'Import previst aquest mes';
 	@override String get addEnvelope => 'Afegeix un sobre';
 	@override String get envelopeName => 'Nom del sobre';
-	@override String get savingsTitle => 'Estalvi';
 	@override String savedThisMonth({required Object percent}) => '${percent} dels teus ingressos aquest mes';
-	@override String savingsGoal({required Object percent}) => 'Objectiu: ${percent}';
 	@override String get savingsBalance => 'Total estalviat';
 	@override String get entriesTitle => 'Moviments';
-	@override String get noEntries => 'Cap moviment aquest mes. Toca + per anotar un ingrés, un delme o una despesa.';
-	@override String get addEntry => 'Anota un moviment';
 	@override String get editEntry => 'Edita el moviment';
 	@override String get amount => 'Import';
 	@override String get day => 'Dia';
@@ -2306,22 +2298,17 @@ class _Translations$finances$ca extends Translations$finances$fr {
 		other: '${n} de 6 passos',
 	);
 	@override late final _Translations$finances$debtSteps$ca debtSteps = _Translations$finances$debtSteps$ca._(_root);
-	@override String get flowTitle => 'Entrades i sortides';
 	@override String get flowIn => 'Entrades';
 	@override String get flowOut => 'Sortides';
 	@override String get flowGiven => 'Donat a Déu';
 	@override String get flowSpent => 'Gastat';
 	@override String get flowSaved => 'Apartat';
-	@override String get flowBalance => 'Queda aquest mes';
 	@override String get flowOver => 'Aquest mes ha sortit més del que ha entrat.';
-	@override String flowPlanned({required Object amount}) => 'de ${amount} previstos';
-	@override String get flowPlanHint => 'El teu pla preveu, però no registra res: toca una línia de «El meu pla del mes» per anotar el que has donat, gastat o apartat.';
 	@override String get flowTrend => 'Últims mesos';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: entrades ${incoming}, sortides ${outgoing}';
 	@override String get titheDoneTitle => 'Delme donat sencer!';
 	@override String get amen => 'Amén';
 	@override late final _Translations$finances$report$ca report = _Translations$finances$report$ca._(_root);
-	@override String get seeReport => 'Mostra el resum del mes';
 	@override late final _Translations$finances$wisdom$ca wisdom = _Translations$finances$wisdom$ca._(_root);
 	@override late final _Translations$finances$categories$ca categories = _Translations$finances$categories$ca._(_root);
 	@override late final _Translations$finances$plan$ca plan = _Translations$finances$plan$ca._(_root);
@@ -2331,6 +2318,7 @@ class _Translations$finances$ca extends Translations$finances$fr {
 	@override late final _Translations$finances$export$ca export = _Translations$finances$export$ca._(_root);
 	@override late final _Translations$finances$offline$ca offline = _Translations$finances$offline$ca._(_root);
 	@override late final _Translations$finances$clear$ca clear = _Translations$finances$clear$ca._(_root);
+	@override late final _Translations$finances$board$ca board = _Translations$finances$board$ca._(_root);
 }
 
 // Path: fasts
@@ -4787,7 +4775,6 @@ class _Translations$finances$wisdom$ca extends Translations$finances$wisdom$fr {
 	@override String get title => 'Saviesa financera';
 	@override String get intro => 'Principis provats, tret de la Bíblia i de grans autors, amb paraules nostres: per donar amb fidelitat, estalviar, sortir dels deutes i administrar bé.';
 	@override String get today => 'Principi del dia';
-	@override String todayLine({required Object title}) => 'Avui: ${title}';
 	@override late final _Translations$finances$wisdom$themes$ca themes = _Translations$finances$wisdom$themes$ca._(_root);
 	@override String inspiredBy({required Object author}) => 'Inspirat en ${author}';
 	@override String get inApp => 'A l\'app';
@@ -4826,9 +4813,9 @@ class _Translations$finances$wisdom$ca extends Translations$finances$wisdom$fr {
 		'Anota també les teves ofrenes: compten en el resum del mes.',
 		'Fixa el teu objectiu d\'estalvi a «Els meus compromisos» i anota cada suma apartada com a «Estalvi».',
 		'Fes d\'aquest coixí el teu primer estalvi, i no el toquis si no és per a una veritable urgència («Retirada»).',
-		'Mira «Gastat» a «Entrades i sortides»: les línies petites fan les grans sumes.',
+		'Mira «Viure» a «El meu mes»: les línies petites fan les grans sumes.',
 		'A principi de mes, dona un import a cada sobre; el mes següent els reprèn.',
-		'Mantén «Queda aquest mes» per sobre de zero.',
+		'Mantén «Et queda» per sobre de zero.',
 		'A «Deutes», marca el primer dels 6 passos: «Fer la llista de tots els meus deutes».',
 		'A «Deutes», el més petit va primer: anota cadascun dels teus retorns.',
 		'Abans d\'una compra que no és a cap sobre, espera un dia i prega.',
@@ -4905,7 +4892,6 @@ class _Translations$finances$plan$ca extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Preveus ${amount} més que els teus ingressos.';
 	@override String get advised => 'Pla aconsellat';
 	@override String get aboveBenchmark => 'Per sobre de la referència';
-	@override String get titheToGive => 'A donar aquest mes';
 	@override String get planned => 'Previst';
 	@override String get spent => 'Gastat';
 	@override String get left => 'Queda';
@@ -4937,9 +4923,6 @@ class _Translations$finances$envelopeForm$ca extends Translations$finances$envel
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Opcions de «${name}»';
-	@override String get edit => 'Edita';
-	@override String get remove => 'Elimina';
 	@override String get addTitle => 'Sobre nou';
 	@override String get editTitle => 'Edita el sobre';
 	@override String get nameRequired => 'Posa un nom al sobre.';
@@ -5146,6 +5129,58 @@ class _Translations$finances$clear$ca extends Translations$finances$clear$fr {
 	@override String get confirm => 'Posa a zero';
 	@override String get done => 'El mes està a zero';
 	@override String get undo => 'Desfés';
+}
+
+// Path: finances.board
+class _Translations$finances$board$ca extends Translations$finances$board$fr {
+	_Translations$finances$board$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Et queda';
+	@override String get empty => 'Res anotat aquest mes';
+	@override String out({required Object amount}) => '${amount} sortits';
+	@override String ofIncoming({required Object amount}) => 'de ${amount} rebuts';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Donat ${given}, estalviat ${saved}, gastat ${spent}, de ${incoming} rebuts';
+	@override String get tabMonth => 'El meu mes';
+	@override String get tabBalance => 'Resum';
+	@override String doneOf({required Object done, required Object planned}) => '${done} de ${planned}';
+	@override String get faithful => 'Fidel aquest mes';
+	@override String unplanned({required Object names}) => '${names}: res previst';
+	@override String get planHint => 'El teu pla preveu, però no registra res: toca una línia per anotar el que has donat, apartat o gastat.';
+	@override String get wisdom => 'Saviesa del dia';
+	@override String get startTitle => 'Comença pels teus ingressos';
+	@override String get startText => 'Anota el que has rebut: el teu pla s\'omple sol, Déu primer.';
+	@override String get readyTitle => 'El teu pla està a punt';
+	@override String get readySave => 'Just després de Déu';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} sobre',
+		other: '${n} sobres',
+	);
+	@override String toShare({required Object percent}) => '${percent} per repartir';
+	@override String get gifts => 'Ofrenes';
+	@override String get expenses => 'Despeses';
+	@override String get clearKept => 'Els teus sobres i els teus deutes es queden.';
+	@override String get noEntriesTitle => 'Cap moviment aquest mes';
+	@override String get noEntriesText => 'El que anotes amb els botons de sota arriba aquí, dia rere dia.';
+	@override String get noteExpense => 'Anota una despesa';
+	@override String get noteIncome => 'Anota un ingrés';
+	@override String get noteGift => 'Anota una ofrena';
+	@override String get noteSaving => 'Anota un estalvi';
+	@override String get gift => 'Donar';
+	@override String beforeGod({required Object month}) => '${month} davant Déu';
+	@override String get share => 'Comparteix el meu resum';
+	@override String get shareHint => 'Sense cap import, tret que els afegeixis.';
+	@override String get setAside => 'Apartar';
+	@override String get takeBack => 'Retirar';
+	@override String get whichEnvelope => 'Quin sobre?';
+	@override String get whichDay => 'Quin dia?';
+	@override String get yesterday => 'Ahir';
+	@override String get otherDay => 'Un altre dia';
+	@override String get missingAmount => 'Escriu un import.';
+	@override String get missingEnvelope => 'Tria un sobre.';
+	@override String get given => 'Donat';
 }
 
 // Path: journey.groups
@@ -9243,26 +9278,18 @@ extension on TranslationsCa {
 			'finances.envelopes.leisure' => 'Sortides',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'Ingressos',
-			'finances.titheDue' => 'Delme a donar aquest mes',
 			'finances.titheAhead' => 'Delme: avançat',
+			'finances.left' => ({required Object amount}) => 'Queden ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Delme donat',
-			'finances.offeringGiven' => 'Ofrena',
-			'finances.faithful' => 'Fidel en el delme',
-			'finances.left' => ({required Object amount}) => 'Queden ${amount}',
 			'finances.over' => ({required Object amount}) => 'Superat en ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Previst per a «${name}»',
 			'finances.plannedLabel' => 'Import previst aquest mes',
 			'finances.addEnvelope' => 'Afegeix un sobre',
 			'finances.envelopeName' => 'Nom del sobre',
-			'finances.savingsTitle' => 'Estalvi',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} dels teus ingressos aquest mes',
-			'finances.savingsGoal' => ({required Object percent}) => 'Objectiu: ${percent}',
 			'finances.savingsBalance' => 'Total estalviat',
 			'finances.entriesTitle' => 'Moviments',
-			'finances.noEntries' => 'Cap moviment aquest mes. Toca + per anotar un ingrés, un delme o una despesa.',
-			'finances.addEntry' => 'Anota un moviment',
 			'finances.editEntry' => 'Edita el moviment',
 			'finances.amount' => 'Import',
 			'finances.day' => 'Dia',
@@ -9321,16 +9348,12 @@ extension on TranslationsCa {
 			'finances.debtSteps.means' => 'Pregar pels mitjans per retornar',
 			'finances.debtSteps.plan' => 'Planificar els retorns',
 			'finances.debtSteps.repay' => 'Retornar un deute després de l\'altre',
-			'finances.flowTitle' => 'Entrades i sortides',
 			'finances.flowIn' => 'Entrades',
 			'finances.flowOut' => 'Sortides',
 			'finances.flowGiven' => 'Donat a Déu',
 			'finances.flowSpent' => 'Gastat',
 			'finances.flowSaved' => 'Apartat',
-			'finances.flowBalance' => 'Queda aquest mes',
 			'finances.flowOver' => 'Aquest mes ha sortit més del que ha entrat.',
-			'finances.flowPlanned' => ({required Object amount}) => 'de ${amount} previstos',
-			'finances.flowPlanHint' => 'El teu pla preveu, però no registra res: toca una línia de «El meu pla del mes» per anotar el que has donat, gastat o apartat.',
 			'finances.flowTrend' => 'Últims mesos',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: entrades ${incoming}, sortides ${outgoing}',
 			'finances.titheDoneTitle' => 'Delme donat sencer!',
@@ -9362,11 +9385,9 @@ extension on TranslationsCa {
 			'finances.report.asText' => 'Com a text',
 			'finances.report.brand' => 'CMFI Connect · Les meves finances',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} liquidat', other: '${n} liquidats', ), 
-			'finances.seeReport' => 'Mostra el resum del mes',
 			'finances.wisdom.title' => 'Saviesa financera',
 			'finances.wisdom.intro' => 'Principis provats, tret de la Bíblia i de grans autors, amb paraules nostres: per donar amb fidelitat, estalviar, sortir dels deutes i administrar bé.',
 			'finances.wisdom.today' => 'Principi del dia',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'Avui: ${title}',
 			'finances.wisdom.themes.all' => 'Tot',
 			'finances.wisdom.themes.heart' => 'El cor',
 			'finances.wisdom.themes.give' => 'Donar',
@@ -9405,9 +9426,9 @@ extension on TranslationsCa {
 			'finances.wisdom.practices.2' => 'Anota també les teves ofrenes: compten en el resum del mes.',
 			'finances.wisdom.practices.3' => 'Fixa el teu objectiu d\'estalvi a «Els meus compromisos» i anota cada suma apartada com a «Estalvi».',
 			'finances.wisdom.practices.4' => 'Fes d\'aquest coixí el teu primer estalvi, i no el toquis si no és per a una veritable urgència («Retirada»).',
-			'finances.wisdom.practices.5' => 'Mira «Gastat» a «Entrades i sortides»: les línies petites fan les grans sumes.',
+			'finances.wisdom.practices.5' => 'Mira «Viure» a «El meu mes»: les línies petites fan les grans sumes.',
 			'finances.wisdom.practices.6' => 'A principi de mes, dona un import a cada sobre; el mes següent els reprèn.',
-			'finances.wisdom.practices.7' => 'Mantén «Queda aquest mes» per sobre de zero.',
+			'finances.wisdom.practices.7' => 'Mantén «Et queda» per sobre de zero.',
 			'finances.wisdom.practices.8' => 'A «Deutes», marca el primer dels 6 passos: «Fer la llista de tots els meus deutes».',
 			'finances.wisdom.practices.9' => 'A «Deutes», el més petit va primer: anota cadascun dels teus retorns.',
 			'finances.wisdom.practices.10' => 'Abans d\'una compra que no és a cap sobre, espera un dia i prega.',
@@ -9461,7 +9482,6 @@ extension on TranslationsCa {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Preveus ${amount} més que els teus ingressos.',
 			'finances.plan.advised' => 'Pla aconsellat',
 			'finances.plan.aboveBenchmark' => 'Per sobre de la referència',
-			'finances.plan.titheToGive' => 'A donar aquest mes',
 			'finances.plan.planned' => 'Previst',
 			'finances.plan.spent' => 'Gastat',
 			'finances.plan.left' => 'Queda',
@@ -9484,9 +9504,6 @@ extension on TranslationsCa {
 			'finances.plan.percentInvalid' => 'Entre 0 i 100.',
 			'finances.plan.percentSaved' => 'Percentatge desat',
 			'finances.plan.monthSaved' => 'Import del mes desat',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Opcions de «${name}»',
-			'finances.envelopeForm.edit' => 'Edita',
-			'finances.envelopeForm.remove' => 'Elimina',
 			'finances.envelopeForm.addTitle' => 'Sobre nou',
 			'finances.envelopeForm.editTitle' => 'Edita el sobre',
 			'finances.envelopeForm.nameRequired' => 'Posa un nom al sobre.',
@@ -9632,6 +9649,46 @@ extension on TranslationsCa {
 			'finances.clear.confirm' => 'Posa a zero',
 			'finances.clear.done' => 'El mes està a zero',
 			'finances.clear.undo' => 'Desfés',
+			'finances.board.left' => 'Et queda',
+			'finances.board.empty' => 'Res anotat aquest mes',
+			'finances.board.out' => ({required Object amount}) => '${amount} sortits',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'de ${amount} rebuts',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Donat ${given}, estalviat ${saved}, gastat ${spent}, de ${incoming} rebuts',
+			'finances.board.tabMonth' => 'El meu mes',
+			'finances.board.tabBalance' => 'Resum',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} de ${planned}',
+			'finances.board.faithful' => 'Fidel aquest mes',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: res previst',
+			'finances.board.planHint' => 'El teu pla preveu, però no registra res: toca una línia per anotar el que has donat, apartat o gastat.',
+			'finances.board.wisdom' => 'Saviesa del dia',
+			'finances.board.startTitle' => 'Comença pels teus ingressos',
+			'finances.board.startText' => 'Anota el que has rebut: el teu pla s\'omple sol, Déu primer.',
+			'finances.board.readyTitle' => 'El teu pla està a punt',
+			'finances.board.readySave' => 'Just després de Déu',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} sobre', other: '${n} sobres', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} per repartir',
+			'finances.board.gifts' => 'Ofrenes',
+			'finances.board.expenses' => 'Despeses',
+			'finances.board.clearKept' => 'Els teus sobres i els teus deutes es queden.',
+			'finances.board.noEntriesTitle' => 'Cap moviment aquest mes',
+			'finances.board.noEntriesText' => 'El que anotes amb els botons de sota arriba aquí, dia rere dia.',
+			'finances.board.noteExpense' => 'Anota una despesa',
+			'finances.board.noteIncome' => 'Anota un ingrés',
+			'finances.board.noteGift' => 'Anota una ofrena',
+			'finances.board.noteSaving' => 'Anota un estalvi',
+			'finances.board.gift' => 'Donar',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} davant Déu',
+			'finances.board.share' => 'Comparteix el meu resum',
+			'finances.board.shareHint' => 'Sense cap import, tret que els afegeixis.',
+			'finances.board.setAside' => 'Apartar',
+			'finances.board.takeBack' => 'Retirar',
+			'finances.board.whichEnvelope' => 'Quin sobre?',
+			'finances.board.whichDay' => 'Quin dia?',
+			'finances.board.yesterday' => 'Ahir',
+			'finances.board.otherDay' => 'Un altre dia',
+			'finances.board.missingAmount' => 'Escriu un import.',
+			'finances.board.missingEnvelope' => 'Tria un sobre.',
+			'finances.board.given' => 'Donat',
 			'fasts.title' => 'Els meus dejunis',
 			'fasts.intro' => 'Aparta\'t per a Déu: tria el teu dejuni i per què dejunes. Cada dia complert compta al teu informe.',
 			'fasts.kind' => 'El teu dejuni',
@@ -9737,6 +9794,8 @@ extension on TranslationsCa {
 			'journey.steps.firstSoul.text' => 'Segueix la teva primera ànima.',
 			'journey.steps.tenSouls.title' => 'Deu ànimes seguides',
 			'journey.steps.tenSouls.text' => 'Segueix 10 persones al seguiment d\'ànimes.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.soulBaptized.title' => 'Una ànima batejada',
 			'journey.steps.soulBaptized.text' => 'Algú que segueixes arriba al baptisme.',
 			'journey.steps.firstSending.title' => 'Responsable',
@@ -9759,8 +9818,6 @@ extension on TranslationsCa {
 			'gamification.next.eyebrow' => 'Propera fita',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} de ${total}',
 			'gamification.next.allReached' => 'Has assolit totes les fites que tens obertes. El camí continua, dia rere dia.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} targeta de ${total}', other: '${n} targetes de ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} informe', other: 'Falten ${n} informes', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} pas', other: 'Falten ${n} passos', ), 

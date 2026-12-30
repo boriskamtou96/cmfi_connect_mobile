@@ -1,10 +1,10 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/biometrics.dart';
-import 'package:cmfi_connect/src/core/utils/money.dart';
 import 'package:cmfi_connect/src/features/finances/application/finances.dart';
 import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
 import 'package:cmfi_connect/src/features/finances/presentation/commitments_screen.dart';
 import 'package:cmfi_connect/src/features/finances/presentation/finances_screen.dart';
+import 'package:cmfi_connect/src/features/finances/presentation/widgets/month_header.dart';
 import 'package:cmfi_connect/src/features/reports/domain/activity_type.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -14,12 +14,11 @@ import 'package:intl/intl.dart' show DateFormat;
 
 import '../../helpers/fakes.dart';
 import '../../helpers/pump_app.dart';
+import 'finance_helpers.dart';
 
 void main() {
   setUpAll(initializeDateFormatting);
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
-
-  String fcfa(int amount) => formatMinor(amount, 'XAF', 'fr');
 
   /// Committed, with « Nourriture » planned at 25 000 this month.
   FakeFinancesApi server() {
@@ -50,54 +49,34 @@ void main() {
     return app;
   }
 
-  Future<void> note(
-    WidgetTester tester, {
-    required String kind,
-    required String amount,
-  }) async {
-    await tester.tap(find.byTooltip('Noter un mouvement'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(kind).last);
-    await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextField, 'Montant'), amount);
-    await tester.tap(find.text('Enregistrer'));
-    await tester.pumpAndSettle();
-  }
-
   testWidgets('an expense above the envelope shows how far it went over', (
     tester,
   ) async {
     await openMonth(tester);
-    await scrollTo(tester, find.text('Nourriture'));
-    expect(find.text('Nourriture'), findsOneWidget);
 
-    await note(tester, kind: 'Dépense', amount: '30 000');
+    await noteEntry(tester, kind: 'Dépense', amount: '30 000');
 
-    await scrollTo(tester, find.textContaining('Dépassé de'));
-    expect(find.text('Dépassé de ${fcfa(5000)}'), findsOneWidget);
+    await scrollTo(tester, planLine('envelope-1'));
+    expect(inLine('envelope-1', 'Nourriture'), findsOneWidget);
+    expect(inLine('envelope-1', '${bare(5000)} au-delà'), findsOneWidget);
+    expect(inLine('envelope-1', doneOf(30000, 25000)), findsOneWidget);
   });
 
   testWidgets('an income makes its tenth due', (tester) async {
     await openMonth(tester);
 
-    await note(tester, kind: 'Revenu', amount: '100 000');
+    await noteEntry(tester, kind: 'Revenu', amount: '100 000');
 
-    expect(find.text('Dîme due ce mois'), findsOneWidget);
-    expect(find.text(fcfa(10000)), findsWidgets);
-    expect(find.text(fcfa(100000)), findsWidgets);
+    expect(find.text('${bare(10000)} à donner'), findsOneWidget);
+    expect(inLine('tithe', doneOf(0, 10000)), findsOneWidget);
+    expect(find.text('sur ${fcfa(100000)} reçus'), findsOneWidget);
   });
 
   testWidgets('an amount is grouped by thousands while typed', (tester) async {
     await openMonth(tester);
-    await tester.tap(find.byTooltip('Noter un mouvement'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Revenu').last);
-    await tester.pumpAndSettle();
+    await openGesture(tester, 'Revenu');
 
-    await tester.enterText(
-      find.widgetWithText(TextField, 'Montant'),
-      '1250000',
-    );
+    await tester.enterText(amountField, '1250000');
     await tester.pump();
 
     expect(find.text('1\u202f250\u202f000'), findsOneWidget);
@@ -181,14 +160,11 @@ void main() {
     final app = await openMonth(tester, api: api);
     api.offline = true;
 
-    await note(tester, kind: 'Revenu', amount: '100 000');
+    await noteEntry(tester, kind: 'Revenu', amount: '100 000');
 
     expect(app.toasts.errors, isEmpty);
     expect(api.entries, isEmpty);
-    expect(find.text(fcfa(100000)), findsWidgets);
-    // the income brought the plan into view: the banner is at the top
-    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
-    await tester.pumpAndSettle();
+    expect(find.text('sur ${fcfa(100000)} reçus'), findsOneWidget);
     expect(
       find.text('1 changement attend le réseau pour être envoyé'),
       findsOneWidget,
@@ -223,36 +199,57 @@ void main() {
       ]);
     await openMonth(tester, api: api);
 
-    await scrollTo(tester, find.text('Reste ce mois'));
-    expect(find.text('Entrées et sorties'), findsOneWidget);
-    expect(find.text(fcfa(40000)), findsOneWidget, reason: 'out');
+    expect(find.text('Il te reste'), findsOneWidget);
     expect(find.text(fcfa(60000)), findsOneWidget, reason: 'left');
+    expect(find.text('${fcfa(40000)} sortis'), findsOneWidget);
+    expect(find.text('sur ${fcfa(100000)} reçus'), findsOneWidget);
     expect(
       find.text('Tes sorties dépassent tes entrées ce mois.'),
       findsNothing,
     );
   });
 
-  testWidgets('the bar splitting what came in and went out is drawn', (
+  testWidgets('the bar shows what was given, set aside and spent', (
     tester,
   ) async {
     final now = DateTime.now();
     final api = server()
       ..entries.addAll([
-        FinanceEntry(id: 1, kind: EntryKind.income, amount: 75000, day: now),
-        FinanceEntry(id: 2, kind: EntryKind.tithe, amount: 25000, day: now),
+        FinanceEntry(id: 1, kind: EntryKind.income, amount: 100000, day: now),
+        FinanceEntry(id: 2, kind: EntryKind.tithe, amount: 10000, day: now),
+        FinanceEntry(id: 3, kind: EntryKind.saving, amount: 5000, day: now),
+        FinanceEntry(
+          id: 4,
+          kind: EntryKind.expense,
+          amount: 30000,
+          envelopeId: 1,
+          day: now,
+        ),
       ]);
     await openMonth(tester, api: api);
-    await scrollTo(tester, find.text('Reste ce mois'));
 
-    final parts = find.descendant(
-      of: find.byKey(const Key('flow-split')),
-      matching: find.byType(ColoredBox),
+    final bar = tester.getSize(find.byType(FlowBar));
+    final parts = [
+      for (final element
+          in find
+              .descendant(
+                of: find.byType(FlowBar),
+                matching: find.byType(AnimatedContainer),
+              )
+              .evaluate())
+        element.size!,
+    ];
+    expect(parts.map((part) => part.height), everyElement(10));
+    expect(
+      [for (final part in parts) part.width / bar.width],
+      [closeTo(.1, .001), closeTo(.05, .001), closeTo(.3, .001)],
     );
-    final incoming = tester.getSize(parts.first);
-    final outgoing = tester.getSize(parts.last);
-    expect(incoming.height, 10, reason: 'as tall as the bar');
-    expect(incoming.width, greaterThan(outgoing.width * 2.5));
+    // read as a sentence
+    expect(
+      tester.getSemantics(find.byType(FlowBar)).label,
+      'Donné ${fcfa(10000)}, épargné ${fcfa(5000)}, dépensé ${fcfa(30000)}, '
+      'sur ${fcfa(100000)} reçus',
+    );
   });
 
   testWidgets('the flow only counts what was noted, not what is planned', (
@@ -270,32 +267,26 @@ void main() {
       );
     await openMonth(tester, api: api);
 
-    Finder flowLine(String label, String value) => find.descendant(
-      of: find.ancestor(of: find.text(label), matching: find.byType(Row)),
-      matching: find.text(value),
-    );
-    await scrollTo(tester, find.text('Reste ce mois'));
-    expect(flowLine('Donné à Dieu', fcfa(0)), findsOneWidget);
-    // what the plan expects shows under the line, and why it is still 0
-    expect(
-      flowLine('Donné à Dieu', 'sur ${fcfa(15250)} prévus'),
-      findsOneWidget,
-    );
+    double given() => tester
+        .getSize(
+          find
+              .descendant(
+                of: find.byType(FlowBar),
+                matching: find.byType(AnimatedContainer),
+              )
+              .first,
+        )
+        .width;
+    expect(find.text('${fcfa(0)} sortis'), findsOneWidget);
+    expect(given(), 0);
+    // what the plan expects shows on its line, and why nothing went out
+    expect(inLine('tithe', doneOf(0, 15250)), findsOneWidget);
     final hint = find.textContaining("Ton plan prévoit, il n'enregistre rien");
     expect(hint, findsOneWidget);
-    final parts = find.descendant(
-      of: find.byKey(const Key('flow-split')),
-      matching: find.byType(ColoredBox),
-    );
-    final before = tester.getSize(parts.last).width;
 
     // the tithe given, from its line of the plan
-    await scrollTo(tester, find.byKey(const ValueKey('plan-tithe')));
-    await tester.ensureVisible(find.byKey(const ValueKey('plan-tithe')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('plan-tithe')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Noter ${fcfa(15250)}'));
+    await scrollTo(tester, planLine('tithe'));
+    await tester.tap(inLine('tithe', 'Noter ${bare(15250)}'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
@@ -303,11 +294,10 @@ void main() {
     await tester.tapAt(const Offset(10, 10));
     await tester.pumpAndSettle();
 
-    await scrollTo(tester, find.text('Reste ce mois'));
-    expect(flowLine('Donné à Dieu', fcfa(15250)), findsOneWidget);
+    expect(find.text('${fcfa(15250)} sortis'), findsOneWidget);
     expect(find.text(fcfa(137250)), findsOneWidget, reason: 'left');
     expect(hint, findsNothing);
-    expect(tester.getSize(parts.last).width, greaterThan(before));
+    expect(given(), greaterThan(0));
   });
 
   testWidgets('more going out than coming in is said', (tester) async {
@@ -341,8 +331,10 @@ void main() {
         committedAt: DateTime(last.year, last.month, 3),
       );
     await openMonth(tester, api: api);
-    final name = DateFormat('MMMM yyyy', 'fr').format(last);
+    final written = DateFormat('MMMM yyyy', 'fr').format(last);
+    final name = written[0].toUpperCase() + written.substring(1);
     expect(find.text(name), findsNothing);
+    await openTab(tester, 'Bilan');
 
     final column = find.bySemanticsLabel(
       RegExp('^${DateFormat('MMMM', 'fr').format(last)}'),
@@ -368,14 +360,14 @@ void main() {
       );
     await openMonth(tester, api: api);
 
-    await note(tester, kind: 'Dîme', amount: '10 000');
+    await noteEntry(tester, kind: 'Dîme', amount: '10 000');
 
     expect(find.text('Dîme rendue en entier !'), findsOneWidget);
     await tester.tap(find.text('Amen'));
     await tester.pumpAndSettle();
     expect(find.text('Dîme rendue en entier !'), findsNothing);
 
-    await note(tester, kind: 'Offrande', amount: '2 000');
+    await noteEntry(tester, kind: 'Offrande', amount: '2 000');
     expect(find.text('Dîme rendue en entier !'), findsNothing, reason: 'once');
   });
 
@@ -396,6 +388,10 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+    for (final tab in ['Bilan', 'Mouvements']) {
+      await openTab(tester, tab);
+      expect(tester.takeException(), isNull, reason: tab);
+    }
     await scrollTo(tester, find.text('Marché'));
     expect(tester.takeException(), isNull);
 

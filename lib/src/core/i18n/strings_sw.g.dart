@@ -2237,24 +2237,16 @@ class _Translations$finances$sw extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$sw envelopes = _Translations$finances$envelopes$sw._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => 'Mapato';
-	@override String get titheDue => 'Zaka ya kutoa mwezi huu';
 	@override String get titheAhead => 'Zaka: umetangulia';
-	@override String get titheGiven => 'Zaka iliyotolewa';
-	@override String get offeringGiven => 'Sadaka';
-	@override String get faithful => 'Mwaminifu katika zaka';
 	@override String left({required Object amount}) => 'Imebaki ${amount}';
 	@override String over({required Object amount}) => 'Umezidi kwa ${amount}';
 	@override String plannedTitle({required Object name}) => 'Kilichopangwa kwa “${name}”';
 	@override String get plannedLabel => 'Kiasi kilichopangwa mwezi huu';
 	@override String get addEnvelope => 'Ongeza bahasha';
 	@override String get envelopeName => 'Jina la bahasha';
-	@override String get savingsTitle => 'Akiba';
 	@override String savedThisMonth({required Object percent}) => '${percent} ya mapato yako mwezi huu';
-	@override String savingsGoal({required Object percent}) => 'Lengo: ${percent}';
 	@override String get savingsBalance => 'Jumla ya akiba';
 	@override String get entriesTitle => 'Maingizo';
-	@override String get noEntries => 'Hakuna maingizo mwezi huu. Gusa + kuandika pato, zaka au matumizi.';
-	@override String get addEntry => 'Andika ingizo';
 	@override String get editEntry => 'Hariri ingizo';
 	@override String get amount => 'Kiasi';
 	@override String get day => 'Siku';
@@ -2306,22 +2298,17 @@ class _Translations$finances$sw extends Translations$finances$fr {
 		other: 'Hatua ${n} kati ya 6',
 	);
 	@override late final _Translations$finances$debtSteps$sw debtSteps = _Translations$finances$debtSteps$sw._(_root);
-	@override String get flowTitle => 'Pesa zinazoingia na kutoka';
 	@override String get flowIn => 'Zinazoingia';
 	@override String get flowOut => 'Zinazotoka';
 	@override String get flowGiven => 'Zilizotolewa kwa Mungu';
 	@override String get flowSpent => 'Zilizotumika';
 	@override String get flowSaved => 'Zilizowekwa kando';
-	@override String get flowBalance => 'Zilizobaki mwezi huu';
 	@override String get flowOver => 'Zimetoka zaidi ya zilizoingia mwezi huu.';
-	@override String flowPlanned({required Object amount}) => 'kati ya ${amount} zilizopangwa';
-	@override String get flowPlanHint => 'Mpango wako unatenga viasi lakini haurekodi chochote: gusa mstari wa “Mpango wangu wa mwezi” ili kuandika ulichotoa, ulichotumia au ulichoweka akiba.';
 	@override String get flowTrend => 'Miezi ya karibuni';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: zilizoingia ${incoming}, zilizotoka ${outgoing}';
 	@override String get titheDoneTitle => 'Zaka yote imetolewa!';
 	@override String get amen => 'Amina';
 	@override late final _Translations$finances$report$sw report = _Translations$finances$report$sw._(_root);
-	@override String get seeReport => 'Ona muhtasari wa mwezi';
 	@override late final _Translations$finances$wisdom$sw wisdom = _Translations$finances$wisdom$sw._(_root);
 	@override late final _Translations$finances$categories$sw categories = _Translations$finances$categories$sw._(_root);
 	@override late final _Translations$finances$plan$sw plan = _Translations$finances$plan$sw._(_root);
@@ -2331,6 +2318,7 @@ class _Translations$finances$sw extends Translations$finances$fr {
 	@override late final _Translations$finances$export$sw export = _Translations$finances$export$sw._(_root);
 	@override late final _Translations$finances$offline$sw offline = _Translations$finances$offline$sw._(_root);
 	@override late final _Translations$finances$clear$sw clear = _Translations$finances$clear$sw._(_root);
+	@override late final _Translations$finances$board$sw board = _Translations$finances$board$sw._(_root);
 }
 
 // Path: fasts
@@ -4787,7 +4775,6 @@ class _Translations$finances$wisdom$sw extends Translations$finances$wisdom$fr {
 	@override String get title => 'Hekima ya kifedha';
 	@override String get intro => 'Kanuni zilizothibitishwa, kutoka kwenye Biblia na waandishi mashuhuri, kwa maneno yetu wenyewe: kutoa kwa uaminifu, kuweka akiba, kutoka kwenye madeni na kusimamia vizuri.';
 	@override String get today => 'Kanuni ya siku';
-	@override String todayLine({required Object title}) => 'Leo: ${title}';
 	@override late final _Translations$finances$wisdom$themes$sw themes = _Translations$finances$wisdom$themes$sw._(_root);
 	@override String inspiredBy({required Object author}) => 'Imetokana na ${author}';
 	@override String get inApp => 'Kwenye programu';
@@ -4826,9 +4813,9 @@ class _Translations$finances$wisdom$sw extends Translations$finances$wisdom$fr {
 		'Andika pia sadaka zako: zinahesabiwa kwenye muhtasari wa mwezi wako.',
 		'Weka lengo lako la akiba katika “Ahadi zangu”, na andika kila kiasi kilichowekwa kando kama “Akiba”.',
 		'Fanya akiba hii ya dharura kuwa akiba yako ya kwanza, na uiguse tu kwa dharura halisi (“Kutoa akiba”).',
-		'Angalia “Zilizotumika” katika “Pesa zinazoingia na kutoka”: mistari midogo hufanya jumla kubwa.',
+		'Angalia “Kuishi” katika “Mwezi wangu”: mistari midogo hufanya jumla kubwa.',
 		'Mwanzoni mwa mwezi, ipe kila bahasha kiasi; mwezi unaofuata unaviendeleza.',
-		'Hakikisha “Zilizobaki mwezi huu” ziko juu ya sifuri.',
+		'Hakikisha “Umebakiwa na” iko juu ya sifuri.',
 		'Katika “Madeni”, weka alama kwenye hatua ya kwanza kati ya 6: “Orodhesha madeni yangu yote”.',
 		'Katika “Madeni”, dogo zaidi linakuja kwanza: andika kila malipo yako.',
 		'Kabla ya kununua kitu kisicho katika bahasha yoyote, subiri siku moja na uombe.',
@@ -4905,7 +4892,6 @@ class _Translations$finances$plan$sw extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Umepanga ${amount} zaidi ya mapato yako.';
 	@override String get advised => 'Mpango unaoshauriwa';
 	@override String get aboveBenchmark => 'Juu ya kipimo';
-	@override String get titheToGive => 'Ya kutoa mwezi huu';
 	@override String get planned => 'Iliyopangwa';
 	@override String get spent => 'Iliyotumika';
 	@override String get left => 'Iliyobaki';
@@ -4937,9 +4923,6 @@ class _Translations$finances$envelopeForm$sw extends Translations$finances$envel
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Chaguo za “${name}”';
-	@override String get edit => 'Hariri';
-	@override String get remove => 'Futa';
 	@override String get addTitle => 'Bahasha mpya';
 	@override String get editTitle => 'Hariri bahasha';
 	@override String get nameRequired => 'Ipe bahasha jina.';
@@ -5146,6 +5129,58 @@ class _Translations$finances$clear$sw extends Translations$finances$clear$fr {
 	@override String get confirm => 'Rudisha sifuri';
 	@override String get done => 'Mwezi umerudi sifuri';
 	@override String get undo => 'Tendua';
+}
+
+// Path: finances.board
+class _Translations$finances$board$sw extends Translations$finances$board$fr {
+	_Translations$finances$board$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Umebakiwa na';
+	@override String get empty => 'Hakuna kilichoandikwa mwezi huu';
+	@override String out({required Object amount}) => '${amount} zimetoka';
+	@override String ofIncoming({required Object amount}) => 'kati ya ${amount} zilizopokelewa';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Zilizotolewa ${given}, akiba ${saved}, zilizotumika ${spent}, kati ya ${incoming} zilizopokelewa';
+	@override String get tabMonth => 'Mwezi wangu';
+	@override String get tabBalance => 'Muhtasari';
+	@override String doneOf({required Object done, required Object planned}) => '${done} kati ya ${planned}';
+	@override String get faithful => 'Mwaminifu mwezi huu';
+	@override String unplanned({required Object names}) => '${names}: hakuna kilichopangwa';
+	@override String get planHint => 'Mpango wako unatenga viasi lakini haurekodi chochote: gusa mstari ili kuandika ulichotoa, ulichoweka akiba au ulichotumia.';
+	@override String get wisdom => 'Hekima ya leo';
+	@override String get startTitle => 'Anza na mapato yako';
+	@override String get startText => 'Andika ulichopokea: mpango wako unajijaza wenyewe, Mungu kwanza.';
+	@override String get readyTitle => 'Mpango wako uko tayari';
+	@override String get readySave => 'Mara tu baada ya Mungu';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
+		one: 'Bahasha ${n}',
+		other: 'Bahasha ${n}',
+	);
+	@override String toShare({required Object percent}) => '${percent} za kugawa';
+	@override String get gifts => 'Matoleo';
+	@override String get expenses => 'Matumizi';
+	@override String get clearKept => 'Bahasha zako na madeni yako yanabaki.';
+	@override String get noEntriesTitle => 'Hakuna maingizo mwezi huu';
+	@override String get noEntriesText => 'Unachoandika kwa vitufe vya chini kinafika hapa, siku baada ya siku.';
+	@override String get noteExpense => 'Andika matumizi';
+	@override String get noteIncome => 'Andika pato';
+	@override String get noteGift => 'Andika toleo';
+	@override String get noteSaving => 'Andika akiba';
+	@override String get gift => 'Toleo';
+	@override String beforeGod({required Object month}) => '${month} mbele za Mungu';
+	@override String get share => 'Shiriki muhtasari wangu';
+	@override String get shareHint => 'Bila kiasi chochote, isipokuwa ukiviongeza.';
+	@override String get setAside => 'Weka akiba';
+	@override String get takeBack => 'Toa akiba';
+	@override String get whichEnvelope => 'Bahasha gani?';
+	@override String get whichDay => 'Siku gani?';
+	@override String get yesterday => 'Jana';
+	@override String get otherDay => 'Siku nyingine';
+	@override String get missingAmount => 'Andika kiasi.';
+	@override String get missingEnvelope => 'Chagua bahasha.';
+	@override String get given => 'Imetolewa';
 }
 
 // Path: journey.groups
@@ -9243,26 +9278,18 @@ extension on TranslationsSw {
 			'finances.envelopes.leisure' => 'Matembezi',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'Mapato',
-			'finances.titheDue' => 'Zaka ya kutoa mwezi huu',
 			'finances.titheAhead' => 'Zaka: umetangulia',
+			'finances.left' => ({required Object amount}) => 'Imebaki ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Zaka iliyotolewa',
-			'finances.offeringGiven' => 'Sadaka',
-			'finances.faithful' => 'Mwaminifu katika zaka',
-			'finances.left' => ({required Object amount}) => 'Imebaki ${amount}',
 			'finances.over' => ({required Object amount}) => 'Umezidi kwa ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Kilichopangwa kwa “${name}”',
 			'finances.plannedLabel' => 'Kiasi kilichopangwa mwezi huu',
 			'finances.addEnvelope' => 'Ongeza bahasha',
 			'finances.envelopeName' => 'Jina la bahasha',
-			'finances.savingsTitle' => 'Akiba',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} ya mapato yako mwezi huu',
-			'finances.savingsGoal' => ({required Object percent}) => 'Lengo: ${percent}',
 			'finances.savingsBalance' => 'Jumla ya akiba',
 			'finances.entriesTitle' => 'Maingizo',
-			'finances.noEntries' => 'Hakuna maingizo mwezi huu. Gusa + kuandika pato, zaka au matumizi.',
-			'finances.addEntry' => 'Andika ingizo',
 			'finances.editEntry' => 'Hariri ingizo',
 			'finances.amount' => 'Kiasi',
 			'finances.day' => 'Siku',
@@ -9321,16 +9348,12 @@ extension on TranslationsSw {
 			'finances.debtSteps.means' => 'Omba njia za kulipa',
 			'finances.debtSteps.plan' => 'Panga malipo',
 			'finances.debtSteps.repay' => 'Lipa deni moja baada ya jingine',
-			'finances.flowTitle' => 'Pesa zinazoingia na kutoka',
 			'finances.flowIn' => 'Zinazoingia',
 			'finances.flowOut' => 'Zinazotoka',
 			'finances.flowGiven' => 'Zilizotolewa kwa Mungu',
 			'finances.flowSpent' => 'Zilizotumika',
 			'finances.flowSaved' => 'Zilizowekwa kando',
-			'finances.flowBalance' => 'Zilizobaki mwezi huu',
 			'finances.flowOver' => 'Zimetoka zaidi ya zilizoingia mwezi huu.',
-			'finances.flowPlanned' => ({required Object amount}) => 'kati ya ${amount} zilizopangwa',
-			'finances.flowPlanHint' => 'Mpango wako unatenga viasi lakini haurekodi chochote: gusa mstari wa “Mpango wangu wa mwezi” ili kuandika ulichotoa, ulichotumia au ulichoweka akiba.',
 			'finances.flowTrend' => 'Miezi ya karibuni',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: zilizoingia ${incoming}, zilizotoka ${outgoing}',
 			'finances.titheDoneTitle' => 'Zaka yote imetolewa!',
@@ -9362,11 +9385,9 @@ extension on TranslationsSw {
 			'finances.report.asText' => 'Kama maandishi',
 			'finances.report.brand' => 'CMFI Connect · Fedha zangu',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: '${n} limelipwa', other: '${n} yamelipwa', ), 
-			'finances.seeReport' => 'Ona muhtasari wa mwezi',
 			'finances.wisdom.title' => 'Hekima ya kifedha',
 			'finances.wisdom.intro' => 'Kanuni zilizothibitishwa, kutoka kwenye Biblia na waandishi mashuhuri, kwa maneno yetu wenyewe: kutoa kwa uaminifu, kuweka akiba, kutoka kwenye madeni na kusimamia vizuri.',
 			'finances.wisdom.today' => 'Kanuni ya siku',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'Leo: ${title}',
 			'finances.wisdom.themes.all' => 'Zote',
 			'finances.wisdom.themes.heart' => 'Moyo',
 			'finances.wisdom.themes.give' => 'Kutoa',
@@ -9405,9 +9426,9 @@ extension on TranslationsSw {
 			'finances.wisdom.practices.2' => 'Andika pia sadaka zako: zinahesabiwa kwenye muhtasari wa mwezi wako.',
 			'finances.wisdom.practices.3' => 'Weka lengo lako la akiba katika “Ahadi zangu”, na andika kila kiasi kilichowekwa kando kama “Akiba”.',
 			'finances.wisdom.practices.4' => 'Fanya akiba hii ya dharura kuwa akiba yako ya kwanza, na uiguse tu kwa dharura halisi (“Kutoa akiba”).',
-			'finances.wisdom.practices.5' => 'Angalia “Zilizotumika” katika “Pesa zinazoingia na kutoka”: mistari midogo hufanya jumla kubwa.',
+			'finances.wisdom.practices.5' => 'Angalia “Kuishi” katika “Mwezi wangu”: mistari midogo hufanya jumla kubwa.',
 			'finances.wisdom.practices.6' => 'Mwanzoni mwa mwezi, ipe kila bahasha kiasi; mwezi unaofuata unaviendeleza.',
-			'finances.wisdom.practices.7' => 'Hakikisha “Zilizobaki mwezi huu” ziko juu ya sifuri.',
+			'finances.wisdom.practices.7' => 'Hakikisha “Umebakiwa na” iko juu ya sifuri.',
 			'finances.wisdom.practices.8' => 'Katika “Madeni”, weka alama kwenye hatua ya kwanza kati ya 6: “Orodhesha madeni yangu yote”.',
 			'finances.wisdom.practices.9' => 'Katika “Madeni”, dogo zaidi linakuja kwanza: andika kila malipo yako.',
 			'finances.wisdom.practices.10' => 'Kabla ya kununua kitu kisicho katika bahasha yoyote, subiri siku moja na uombe.',
@@ -9461,7 +9482,6 @@ extension on TranslationsSw {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Umepanga ${amount} zaidi ya mapato yako.',
 			'finances.plan.advised' => 'Mpango unaoshauriwa',
 			'finances.plan.aboveBenchmark' => 'Juu ya kipimo',
-			'finances.plan.titheToGive' => 'Ya kutoa mwezi huu',
 			'finances.plan.planned' => 'Iliyopangwa',
 			'finances.plan.spent' => 'Iliyotumika',
 			'finances.plan.left' => 'Iliyobaki',
@@ -9484,9 +9504,6 @@ extension on TranslationsSw {
 			'finances.plan.percentInvalid' => 'Kati ya 0 na 100.',
 			'finances.plan.percentSaved' => 'Asilimia imehifadhiwa',
 			'finances.plan.monthSaved' => 'Kiasi cha mwezi kimehifadhiwa',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Chaguo za “${name}”',
-			'finances.envelopeForm.edit' => 'Hariri',
-			'finances.envelopeForm.remove' => 'Futa',
 			'finances.envelopeForm.addTitle' => 'Bahasha mpya',
 			'finances.envelopeForm.editTitle' => 'Hariri bahasha',
 			'finances.envelopeForm.nameRequired' => 'Ipe bahasha jina.',
@@ -9632,6 +9649,46 @@ extension on TranslationsSw {
 			'finances.clear.confirm' => 'Rudisha sifuri',
 			'finances.clear.done' => 'Mwezi umerudi sifuri',
 			'finances.clear.undo' => 'Tendua',
+			'finances.board.left' => 'Umebakiwa na',
+			'finances.board.empty' => 'Hakuna kilichoandikwa mwezi huu',
+			'finances.board.out' => ({required Object amount}) => '${amount} zimetoka',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'kati ya ${amount} zilizopokelewa',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Zilizotolewa ${given}, akiba ${saved}, zilizotumika ${spent}, kati ya ${incoming} zilizopokelewa',
+			'finances.board.tabMonth' => 'Mwezi wangu',
+			'finances.board.tabBalance' => 'Muhtasari',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} kati ya ${planned}',
+			'finances.board.faithful' => 'Mwaminifu mwezi huu',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: hakuna kilichopangwa',
+			'finances.board.planHint' => 'Mpango wako unatenga viasi lakini haurekodi chochote: gusa mstari ili kuandika ulichotoa, ulichoweka akiba au ulichotumia.',
+			'finances.board.wisdom' => 'Hekima ya leo',
+			'finances.board.startTitle' => 'Anza na mapato yako',
+			'finances.board.startText' => 'Andika ulichopokea: mpango wako unajijaza wenyewe, Mungu kwanza.',
+			'finances.board.readyTitle' => 'Mpango wako uko tayari',
+			'finances.board.readySave' => 'Mara tu baada ya Mungu',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bahasha ${n}', other: 'Bahasha ${n}', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} za kugawa',
+			'finances.board.gifts' => 'Matoleo',
+			'finances.board.expenses' => 'Matumizi',
+			'finances.board.clearKept' => 'Bahasha zako na madeni yako yanabaki.',
+			'finances.board.noEntriesTitle' => 'Hakuna maingizo mwezi huu',
+			'finances.board.noEntriesText' => 'Unachoandika kwa vitufe vya chini kinafika hapa, siku baada ya siku.',
+			'finances.board.noteExpense' => 'Andika matumizi',
+			'finances.board.noteIncome' => 'Andika pato',
+			'finances.board.noteGift' => 'Andika toleo',
+			'finances.board.noteSaving' => 'Andika akiba',
+			'finances.board.gift' => 'Toleo',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} mbele za Mungu',
+			'finances.board.share' => 'Shiriki muhtasari wangu',
+			'finances.board.shareHint' => 'Bila kiasi chochote, isipokuwa ukiviongeza.',
+			'finances.board.setAside' => 'Weka akiba',
+			'finances.board.takeBack' => 'Toa akiba',
+			'finances.board.whichEnvelope' => 'Bahasha gani?',
+			'finances.board.whichDay' => 'Siku gani?',
+			'finances.board.yesterday' => 'Jana',
+			'finances.board.otherDay' => 'Siku nyingine',
+			'finances.board.missingAmount' => 'Andika kiasi.',
+			'finances.board.missingEnvelope' => 'Chagua bahasha.',
+			'finances.board.given' => 'Imetolewa',
 			'fasts.title' => 'Mifungo yangu',
 			'fasts.intro' => 'Jitenge kwa ajili ya Mungu: chagua mfungo wako na sababu ya kufunga. Kila siku unayoikamilisha inahesabiwa kwenye ripoti yako.',
 			'fasts.kind' => 'Mfungo wako',
@@ -9737,6 +9794,8 @@ extension on TranslationsSw {
 			'journey.steps.firstSoul.text' => 'Fuatilia roho yako ya kwanza.',
 			'journey.steps.tenSouls.title' => 'Roho kumi zinazofuatiliwa',
 			'journey.steps.tenSouls.text' => 'Fuatilia watu 10 katika ufuatiliaji wa roho.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.soulBaptized.title' => 'Roho iliyobatizwa',
 			'journey.steps.soulBaptized.text' => 'Mtu unayemfuatilia anafikia ubatizo.',
 			'journey.steps.firstSending.title' => 'Mwajibikaji',
@@ -9759,8 +9818,6 @@ extension on TranslationsSw {
 			'gamification.next.eyebrow' => 'Hatua muhimu inayofuata',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} kati ya ${total}',
 			'gamification.next.allReached' => 'Umefikia hatua zote muhimu zilizo wazi. Njia inaendelea, siku baada ya siku.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Kadi ${n} kati ya ${total}', other: 'Kadi ${n} kati ya ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado ripoti ${n}', other: 'Bado ripoti ${n}', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado hatua ${n}', other: 'Bado hatua ${n}', ), 

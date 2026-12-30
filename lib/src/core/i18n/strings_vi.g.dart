@@ -2144,24 +2144,16 @@ class _Translations$finances$vi extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$vi envelopes = _Translations$finances$envelopes$vi._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => 'Thu nhập';
-	@override String get titheDue => 'Phần mười cần dâng tháng này';
 	@override String get titheAhead => 'Phần mười: đã dâng trước';
-	@override String get titheGiven => 'Phần mười đã dâng';
-	@override String get offeringGiven => 'Của lễ';
-	@override String get faithful => 'Trung tín trong phần mười';
 	@override String left({required Object amount}) => 'Còn ${amount}';
 	@override String over({required Object amount}) => 'Vượt ${amount}';
 	@override String plannedTitle({required Object name}) => 'Dự trù cho “${name}”';
 	@override String get plannedLabel => 'Số tiền dự trù tháng này';
 	@override String get addEnvelope => 'Thêm phong bì';
 	@override String get envelopeName => 'Tên phong bì';
-	@override String get savingsTitle => 'Tiết kiệm';
 	@override String savedThisMonth({required Object percent}) => '${percent} thu nhập của bạn tháng này';
-	@override String savingsGoal({required Object percent}) => 'Mục tiêu: ${percent}';
 	@override String get savingsBalance => 'Tổng tiết kiệm';
 	@override String get entriesTitle => 'Các khoản ghi';
-	@override String get noEntries => 'Tháng này chưa có khoản ghi nào. Chạm + để ghi một khoản thu, phần mười hoặc khoản chi.';
-	@override String get addEntry => 'Ghi một khoản';
 	@override String get editEntry => 'Sửa khoản ghi';
 	@override String get amount => 'Số tiền';
 	@override String get day => 'Ngày';
@@ -2212,22 +2204,17 @@ class _Translations$finances$vi extends Translations$finances$fr {
 		other: '${n} trên 6 bước',
 	);
 	@override late final _Translations$finances$debtSteps$vi debtSteps = _Translations$finances$debtSteps$vi._(_root);
-	@override String get flowTitle => 'Tiền vào và tiền ra';
 	@override String get flowIn => 'Vào';
 	@override String get flowOut => 'Ra';
 	@override String get flowGiven => 'Dâng cho Chúa';
 	@override String get flowSpent => 'Đã chi';
 	@override String get flowSaved => 'Để dành';
-	@override String get flowBalance => 'Còn lại tháng này';
 	@override String get flowOver => 'Tháng này tiền ra nhiều hơn tiền vào.';
-	@override String flowPlanned({required Object amount}) => 'trên ${amount} dự trù';
-	@override String get flowPlanHint => 'Kế hoạch của bạn dành sẵn các số tiền nhưng không ghi lại gì: chạm vào một dòng trong “Kế hoạch tháng của tôi” để ghi điều bạn đã dâng, đã chi hoặc đã để dành.';
 	@override String get flowTrend => 'Các tháng gần đây';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: vào ${incoming}, ra ${outgoing}';
 	@override String get titheDoneTitle => 'Đã dâng trọn phần mười!';
 	@override String get amen => 'A-men';
 	@override late final _Translations$finances$report$vi report = _Translations$finances$report$vi._(_root);
-	@override String get seeReport => 'Xem tổng kết tháng';
 	@override late final _Translations$finances$wisdom$vi wisdom = _Translations$finances$wisdom$vi._(_root);
 	@override late final _Translations$finances$categories$vi categories = _Translations$finances$categories$vi._(_root);
 	@override late final _Translations$finances$plan$vi plan = _Translations$finances$plan$vi._(_root);
@@ -2237,6 +2224,7 @@ class _Translations$finances$vi extends Translations$finances$fr {
 	@override late final _Translations$finances$export$vi export = _Translations$finances$export$vi._(_root);
 	@override late final _Translations$finances$offline$vi offline = _Translations$finances$offline$vi._(_root);
 	@override late final _Translations$finances$clear$vi clear = _Translations$finances$clear$vi._(_root);
+	@override late final _Translations$finances$board$vi board = _Translations$finances$board$vi._(_root);
 }
 
 // Path: fasts
@@ -4644,7 +4632,6 @@ class _Translations$finances$wisdom$vi extends Translations$finances$wisdom$fr {
 	@override String get title => 'Khôn ngoan tài chính';
 	@override String get intro => 'Những nguyên tắc đã được kiểm chứng, rút từ Kinh Thánh và các tác giả lớn, viết lại bằng lời của chúng tôi: để dâng hiến trung tín, tiết kiệm, thoát nợ và quản lý tốt.';
 	@override String get today => 'Nguyên tắc hôm nay';
-	@override String todayLine({required Object title}) => 'Hôm nay: ${title}';
 	@override late final _Translations$finances$wisdom$themes$vi themes = _Translations$finances$wisdom$themes$vi._(_root);
 	@override String inspiredBy({required Object author}) => 'Lấy cảm hứng từ ${author}';
 	@override String get inApp => 'Trong ứng dụng';
@@ -4683,9 +4670,9 @@ class _Translations$finances$wisdom$vi extends Translations$finances$wisdom$fr {
 		'Ghi cả các của lễ: chúng được tính trong tổng kết tháng của bạn.',
 		'Đặt mục tiêu tiết kiệm trong “Cam kết của tôi”, và ghi mỗi khoản để dành là “Tiết kiệm”.',
 		'Hãy biến quỹ dự phòng này thành khoản tiết kiệm đầu tiên, và chỉ dùng đến khi thật sự khẩn cấp (“Rút tiền”).',
-		'Xem “Đã chi” trong “Tiền vào và tiền ra”: những dòng nhỏ làm nên tổng số lớn.',
+		'Xem “Sinh sống” trong “Tháng của tôi”: những dòng nhỏ làm nên tổng số lớn.',
 		'Đầu tháng, hãy định cho mỗi phong bì một số tiền; tháng sau sẽ giữ tiếp.',
-		'Giữ “Còn lại tháng này” luôn trên số không.',
+		'Giữ “Bạn còn” luôn trên số không.',
 		'Trong “Nợ”, đánh dấu bước đầu tiên trong 6 bước: “Liệt kê mọi khoản nợ của tôi”.',
 		'Trong “Nợ”, khoản nhỏ nhất đứng đầu: hãy ghi lại mỗi lần trả.',
 		'Trước khi mua thứ gì không thuộc phong bì nào, hãy đợi một ngày và cầu nguyện.',
@@ -4762,7 +4749,6 @@ class _Translations$finances$plan$vi extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Bạn dự trù nhiều hơn thu nhập ${amount}.';
 	@override String get advised => 'Kế hoạch gợi ý';
 	@override String get aboveBenchmark => 'Cao hơn mức tham khảo';
-	@override String get titheToGive => 'Cần dâng tháng này';
 	@override String get planned => 'Dự trù';
 	@override String get spent => 'Đã chi';
 	@override String get left => 'Còn lại';
@@ -4794,9 +4780,6 @@ class _Translations$finances$envelopeForm$vi extends Translations$finances$envel
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Tùy chọn cho “${name}”';
-	@override String get edit => 'Sửa';
-	@override String get remove => 'Xóa';
 	@override String get addTitle => 'Phong bì mới';
 	@override String get editTitle => 'Sửa phong bì';
 	@override String get nameRequired => 'Hãy đặt tên cho phong bì.';
@@ -5001,6 +4984,57 @@ class _Translations$finances$clear$vi extends Translations$finances$clear$fr {
 	@override String get confirm => 'Đặt lại về 0';
 	@override String get done => 'Tháng này đã về 0';
 	@override String get undo => 'Hoàn tác';
+}
+
+// Path: finances.board
+class _Translations$finances$board$vi extends Translations$finances$board$fr {
+	_Translations$finances$board$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Bạn còn';
+	@override String get empty => 'Tháng này chưa ghi gì';
+	@override String out({required Object amount}) => 'Đã ra ${amount}';
+	@override String ofIncoming({required Object amount}) => 'trong ${amount} đã nhận';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Đã dâng ${given}, để dành ${saved}, đã chi ${spent}, trong ${incoming} đã nhận';
+	@override String get tabMonth => 'Tháng của tôi';
+	@override String get tabBalance => 'Tổng kết';
+	@override String doneOf({required Object done, required Object planned}) => '${done} trên ${planned}';
+	@override String get faithful => 'Trung tín tháng này';
+	@override String unplanned({required Object names}) => '${names}: chưa dự trù gì';
+	@override String get planHint => 'Kế hoạch của bạn dành sẵn các số tiền nhưng không ghi lại gì: chạm vào một dòng để ghi điều bạn đã dâng, đã để dành hoặc đã chi.';
+	@override String get wisdom => 'Sự khôn ngoan hôm nay';
+	@override String get startTitle => 'Bắt đầu từ thu nhập';
+	@override String get startText => 'Ghi lại số tiền bạn đã nhận: kế hoạch tự điền, Chúa trước hết.';
+	@override String get readyTitle => 'Kế hoạch của bạn đã sẵn sàng';
+	@override String get readySave => 'Ngay sau Chúa';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n} phong bì',
+	);
+	@override String toShare({required Object percent}) => '${percent} chưa phân bổ';
+	@override String get gifts => 'Dâng hiến';
+	@override String get expenses => 'Khoản chi';
+	@override String get clearKept => 'Các phong bì và khoản nợ của bạn vẫn còn.';
+	@override String get noEntriesTitle => 'Tháng này chưa có khoản ghi nào';
+	@override String get noEntriesText => 'Những gì bạn ghi bằng các nút bên dưới sẽ đến đây, ngày qua ngày.';
+	@override String get noteExpense => 'Ghi một khoản chi';
+	@override String get noteIncome => 'Ghi một thu nhập';
+	@override String get noteGift => 'Ghi một khoản dâng';
+	@override String get noteSaving => 'Ghi một khoản tiết kiệm';
+	@override String get gift => 'Dâng';
+	@override String beforeGod({required Object month}) => '${month} trước mặt Chúa';
+	@override String get share => 'Chia sẻ tổng kết của tôi';
+	@override String get shareHint => 'Không có số tiền nào, trừ khi bạn thêm vào.';
+	@override String get setAside => 'Để dành';
+	@override String get takeBack => 'Rút ra';
+	@override String get whichEnvelope => 'Phong bì nào?';
+	@override String get whichDay => 'Ngày nào?';
+	@override String get yesterday => 'Hôm qua';
+	@override String get otherDay => 'Ngày khác';
+	@override String get missingAmount => 'Hãy viết số tiền.';
+	@override String get missingEnvelope => 'Hãy chọn một phong bì.';
+	@override String get given => 'Đã dâng';
 }
 
 // Path: journey.groups
@@ -9073,26 +9107,18 @@ extension on TranslationsVi {
 			'finances.envelopes.leisure' => 'Đi chơi',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'Thu nhập',
-			'finances.titheDue' => 'Phần mười cần dâng tháng này',
 			'finances.titheAhead' => 'Phần mười: đã dâng trước',
+			'finances.left' => ({required Object amount}) => 'Còn ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Phần mười đã dâng',
-			'finances.offeringGiven' => 'Của lễ',
-			'finances.faithful' => 'Trung tín trong phần mười',
-			'finances.left' => ({required Object amount}) => 'Còn ${amount}',
 			'finances.over' => ({required Object amount}) => 'Vượt ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Dự trù cho “${name}”',
 			'finances.plannedLabel' => 'Số tiền dự trù tháng này',
 			'finances.addEnvelope' => 'Thêm phong bì',
 			'finances.envelopeName' => 'Tên phong bì',
-			'finances.savingsTitle' => 'Tiết kiệm',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} thu nhập của bạn tháng này',
-			'finances.savingsGoal' => ({required Object percent}) => 'Mục tiêu: ${percent}',
 			'finances.savingsBalance' => 'Tổng tiết kiệm',
 			'finances.entriesTitle' => 'Các khoản ghi',
-			'finances.noEntries' => 'Tháng này chưa có khoản ghi nào. Chạm + để ghi một khoản thu, phần mười hoặc khoản chi.',
-			'finances.addEntry' => 'Ghi một khoản',
 			'finances.editEntry' => 'Sửa khoản ghi',
 			'finances.amount' => 'Số tiền',
 			'finances.day' => 'Ngày',
@@ -9151,16 +9177,12 @@ extension on TranslationsVi {
 			'finances.debtSteps.means' => 'Cầu xin phương tiện để trả nợ',
 			'finances.debtSteps.plan' => 'Lập kế hoạch trả nợ',
 			'finances.debtSteps.repay' => 'Trả từng khoản nợ một',
-			'finances.flowTitle' => 'Tiền vào và tiền ra',
 			'finances.flowIn' => 'Vào',
 			'finances.flowOut' => 'Ra',
 			'finances.flowGiven' => 'Dâng cho Chúa',
 			'finances.flowSpent' => 'Đã chi',
 			'finances.flowSaved' => 'Để dành',
-			'finances.flowBalance' => 'Còn lại tháng này',
 			'finances.flowOver' => 'Tháng này tiền ra nhiều hơn tiền vào.',
-			'finances.flowPlanned' => ({required Object amount}) => 'trên ${amount} dự trù',
-			'finances.flowPlanHint' => 'Kế hoạch của bạn dành sẵn các số tiền nhưng không ghi lại gì: chạm vào một dòng trong “Kế hoạch tháng của tôi” để ghi điều bạn đã dâng, đã chi hoặc đã để dành.',
 			'finances.flowTrend' => 'Các tháng gần đây',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: vào ${incoming}, ra ${outgoing}',
 			'finances.titheDoneTitle' => 'Đã dâng trọn phần mười!',
@@ -9192,11 +9214,9 @@ extension on TranslationsVi {
 			'finances.report.asText' => 'Dạng văn bản',
 			'finances.report.brand' => 'CMFI Connect · Tài chính của tôi',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} đã trả xong', ), 
-			'finances.seeReport' => 'Xem tổng kết tháng',
 			'finances.wisdom.title' => 'Khôn ngoan tài chính',
 			'finances.wisdom.intro' => 'Những nguyên tắc đã được kiểm chứng, rút từ Kinh Thánh và các tác giả lớn, viết lại bằng lời của chúng tôi: để dâng hiến trung tín, tiết kiệm, thoát nợ và quản lý tốt.',
 			'finances.wisdom.today' => 'Nguyên tắc hôm nay',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'Hôm nay: ${title}',
 			'finances.wisdom.themes.all' => 'Tất cả',
 			'finances.wisdom.themes.heart' => 'Tấm lòng',
 			'finances.wisdom.themes.give' => 'Dâng hiến',
@@ -9235,9 +9255,9 @@ extension on TranslationsVi {
 			'finances.wisdom.practices.2' => 'Ghi cả các của lễ: chúng được tính trong tổng kết tháng của bạn.',
 			'finances.wisdom.practices.3' => 'Đặt mục tiêu tiết kiệm trong “Cam kết của tôi”, và ghi mỗi khoản để dành là “Tiết kiệm”.',
 			'finances.wisdom.practices.4' => 'Hãy biến quỹ dự phòng này thành khoản tiết kiệm đầu tiên, và chỉ dùng đến khi thật sự khẩn cấp (“Rút tiền”).',
-			'finances.wisdom.practices.5' => 'Xem “Đã chi” trong “Tiền vào và tiền ra”: những dòng nhỏ làm nên tổng số lớn.',
+			'finances.wisdom.practices.5' => 'Xem “Sinh sống” trong “Tháng của tôi”: những dòng nhỏ làm nên tổng số lớn.',
 			'finances.wisdom.practices.6' => 'Đầu tháng, hãy định cho mỗi phong bì một số tiền; tháng sau sẽ giữ tiếp.',
-			'finances.wisdom.practices.7' => 'Giữ “Còn lại tháng này” luôn trên số không.',
+			'finances.wisdom.practices.7' => 'Giữ “Bạn còn” luôn trên số không.',
 			'finances.wisdom.practices.8' => 'Trong “Nợ”, đánh dấu bước đầu tiên trong 6 bước: “Liệt kê mọi khoản nợ của tôi”.',
 			'finances.wisdom.practices.9' => 'Trong “Nợ”, khoản nhỏ nhất đứng đầu: hãy ghi lại mỗi lần trả.',
 			'finances.wisdom.practices.10' => 'Trước khi mua thứ gì không thuộc phong bì nào, hãy đợi một ngày và cầu nguyện.',
@@ -9291,7 +9311,6 @@ extension on TranslationsVi {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Bạn dự trù nhiều hơn thu nhập ${amount}.',
 			'finances.plan.advised' => 'Kế hoạch gợi ý',
 			'finances.plan.aboveBenchmark' => 'Cao hơn mức tham khảo',
-			'finances.plan.titheToGive' => 'Cần dâng tháng này',
 			'finances.plan.planned' => 'Dự trù',
 			'finances.plan.spent' => 'Đã chi',
 			'finances.plan.left' => 'Còn lại',
@@ -9314,9 +9333,6 @@ extension on TranslationsVi {
 			'finances.plan.percentInvalid' => 'Từ 0 đến 100.',
 			'finances.plan.percentSaved' => 'Đã lưu tỷ lệ phần trăm',
 			'finances.plan.monthSaved' => 'Đã lưu số tiền của tháng',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Tùy chọn cho “${name}”',
-			'finances.envelopeForm.edit' => 'Sửa',
-			'finances.envelopeForm.remove' => 'Xóa',
 			'finances.envelopeForm.addTitle' => 'Phong bì mới',
 			'finances.envelopeForm.editTitle' => 'Sửa phong bì',
 			'finances.envelopeForm.nameRequired' => 'Hãy đặt tên cho phong bì.',
@@ -9463,6 +9479,46 @@ extension on TranslationsVi {
 			'finances.clear.confirm' => 'Đặt lại về 0',
 			'finances.clear.done' => 'Tháng này đã về 0',
 			'finances.clear.undo' => 'Hoàn tác',
+			'finances.board.left' => 'Bạn còn',
+			'finances.board.empty' => 'Tháng này chưa ghi gì',
+			'finances.board.out' => ({required Object amount}) => 'Đã ra ${amount}',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'trong ${amount} đã nhận',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Đã dâng ${given}, để dành ${saved}, đã chi ${spent}, trong ${incoming} đã nhận',
+			'finances.board.tabMonth' => 'Tháng của tôi',
+			'finances.board.tabBalance' => 'Tổng kết',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} trên ${planned}',
+			'finances.board.faithful' => 'Trung tín tháng này',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: chưa dự trù gì',
+			'finances.board.planHint' => 'Kế hoạch của bạn dành sẵn các số tiền nhưng không ghi lại gì: chạm vào một dòng để ghi điều bạn đã dâng, đã để dành hoặc đã chi.',
+			'finances.board.wisdom' => 'Sự khôn ngoan hôm nay',
+			'finances.board.startTitle' => 'Bắt đầu từ thu nhập',
+			'finances.board.startText' => 'Ghi lại số tiền bạn đã nhận: kế hoạch tự điền, Chúa trước hết.',
+			'finances.board.readyTitle' => 'Kế hoạch của bạn đã sẵn sàng',
+			'finances.board.readySave' => 'Ngay sau Chúa',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} phong bì', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} chưa phân bổ',
+			'finances.board.gifts' => 'Dâng hiến',
+			'finances.board.expenses' => 'Khoản chi',
+			'finances.board.clearKept' => 'Các phong bì và khoản nợ của bạn vẫn còn.',
+			'finances.board.noEntriesTitle' => 'Tháng này chưa có khoản ghi nào',
+			'finances.board.noEntriesText' => 'Những gì bạn ghi bằng các nút bên dưới sẽ đến đây, ngày qua ngày.',
+			'finances.board.noteExpense' => 'Ghi một khoản chi',
+			'finances.board.noteIncome' => 'Ghi một thu nhập',
+			'finances.board.noteGift' => 'Ghi một khoản dâng',
+			'finances.board.noteSaving' => 'Ghi một khoản tiết kiệm',
+			'finances.board.gift' => 'Dâng',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} trước mặt Chúa',
+			'finances.board.share' => 'Chia sẻ tổng kết của tôi',
+			'finances.board.shareHint' => 'Không có số tiền nào, trừ khi bạn thêm vào.',
+			'finances.board.setAside' => 'Để dành',
+			'finances.board.takeBack' => 'Rút ra',
+			'finances.board.whichEnvelope' => 'Phong bì nào?',
+			'finances.board.whichDay' => 'Ngày nào?',
+			'finances.board.yesterday' => 'Hôm qua',
+			'finances.board.otherDay' => 'Ngày khác',
+			'finances.board.missingAmount' => 'Hãy viết số tiền.',
+			'finances.board.missingEnvelope' => 'Hãy chọn một phong bì.',
+			'finances.board.given' => 'Đã dâng',
 			'fasts.title' => 'Các kỳ kiêng ăn của tôi',
 			'fasts.intro' => 'Hãy biệt riêng mình cho Đức Chúa Trời: chọn cách kiêng ăn và điều bạn kiêng ăn vì. Mỗi ngày giữ được đều được tính vào báo cáo của bạn.',
 			'fasts.kind' => 'Cách kiêng ăn của bạn',
@@ -9567,6 +9623,8 @@ extension on TranslationsVi {
 			'journey.steps.firstSoul.title' => 'Người gieo giống',
 			'journey.steps.firstSoul.text' => 'Theo dõi linh hồn đầu tiên của bạn.',
 			'journey.steps.tenSouls.title' => 'Mười linh hồn được theo dõi',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.tenSouls.text' => 'Theo dõi 10 người trong mục theo dõi linh hồn.',
 			'journey.steps.soulBaptized.title' => 'Một linh hồn được báp-têm',
 			'journey.steps.soulBaptized.text' => 'Một người bạn theo dõi đã chịu báp-têm.',
@@ -9589,8 +9647,6 @@ extension on TranslationsVi {
 			'gamification.next.title' => 'Cột mốc kế tiếp của bạn',
 			'gamification.next.eyebrow' => 'Cột mốc kế tiếp',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done}/${total}',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.allReached' => 'Bạn đã đạt mọi cột mốc dành cho bạn. Con đường vẫn tiếp tục, từng ngày một.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n}/${total} thẻ', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} báo cáo nữa', ), 

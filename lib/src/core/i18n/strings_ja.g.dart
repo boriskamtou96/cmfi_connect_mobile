@@ -2144,24 +2144,16 @@ class _Translations$finances$ja extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$ja envelopes = _Translations$finances$envelopes$ja._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => '収入';
-	@override String get titheDue => '今月の十分の一献金';
 	@override String get titheAhead => '十分の一献金: 先払い済み';
-	@override String get titheGiven => 'ささげた十分の一献金';
-	@override String get offeringGiven => '献金';
-	@override String get faithful => '十分の一献金に忠実';
 	@override String left({required Object amount}) => '残り ${amount}';
 	@override String over({required Object amount}) => '${amount} 超過';
 	@override String plannedTitle({required Object name}) => '「${name}」の予定';
 	@override String get plannedLabel => '今月の予定額';
 	@override String get addEnvelope => '封筒を追加';
 	@override String get envelopeName => '封筒の名前';
-	@override String get savingsTitle => '貯金';
 	@override String savedThisMonth({required Object percent}) => '今月の収入の${percent}';
-	@override String savingsGoal({required Object percent}) => '目標: ${percent}';
 	@override String get savingsBalance => '貯金の合計';
 	@override String get entriesTitle => '記録';
-	@override String get noEntries => '今月の記録はありません。+ をタップして、収入、十分の一献金、支出を記録しよう。';
-	@override String get addEntry => '記録する';
 	@override String get editEntry => '記録を編集';
 	@override String get amount => '金額';
 	@override String get day => '日';
@@ -2212,22 +2204,17 @@ class _Translations$finances$ja extends Translations$finances$fr {
 		other: '6ステップ中${n}',
 	);
 	@override late final _Translations$finances$debtSteps$ja debtSteps = _Translations$finances$debtSteps$ja._(_root);
-	@override String get flowTitle => 'お金の出入り';
 	@override String get flowIn => '入';
 	@override String get flowOut => '出';
 	@override String get flowGiven => '神にささげた';
 	@override String get flowSpent => '使った';
 	@override String get flowSaved => '取り分けた';
-	@override String get flowBalance => '今月の残り';
 	@override String get flowOver => '今月は入ったより出たほうが多くなりました。';
-	@override String flowPlanned({required Object amount}) => '予定 ${amount} のうち';
-	@override String get flowPlanHint => '計画は金額を取り分けますが、何も記録しません。「今月のわたしの計画」の行をタップして、ささげた、使った、貯めた金額を記録しよう。';
 	@override String get flowTrend => '最近の月';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: 入 ${incoming}、出 ${outgoing}';
 	@override String get titheDoneTitle => '十分の一献金をすべてささげました!';
 	@override String get amen => 'アーメン';
 	@override late final _Translations$finances$report$ja report = _Translations$finances$report$ja._(_root);
-	@override String get seeReport => '今月のまとめを見る';
 	@override late final _Translations$finances$wisdom$ja wisdom = _Translations$finances$wisdom$ja._(_root);
 	@override late final _Translations$finances$categories$ja categories = _Translations$finances$categories$ja._(_root);
 	@override late final _Translations$finances$plan$ja plan = _Translations$finances$plan$ja._(_root);
@@ -2237,6 +2224,7 @@ class _Translations$finances$ja extends Translations$finances$fr {
 	@override late final _Translations$finances$export$ja export = _Translations$finances$export$ja._(_root);
 	@override late final _Translations$finances$offline$ja offline = _Translations$finances$offline$ja._(_root);
 	@override late final _Translations$finances$clear$ja clear = _Translations$finances$clear$ja._(_root);
+	@override late final _Translations$finances$board$ja board = _Translations$finances$board$ja._(_root);
 }
 
 // Path: fasts
@@ -4644,7 +4632,6 @@ class _Translations$finances$wisdom$ja extends Translations$finances$wisdom$fr {
 	@override String get title => 'お金の知恵';
 	@override String get intro => '聖書と偉大な著者たちから学んだ確かな原則を、わたしたちの言葉で。忠実にささげ、貯め、借金から抜け出し、よく管理するために。';
 	@override String get today => '今日の原則';
-	@override String todayLine({required Object title}) => '今日: ${title}';
 	@override late final _Translations$finances$wisdom$themes$ja themes = _Translations$finances$wisdom$themes$ja._(_root);
 	@override String inspiredBy({required Object author}) => '${author}にならって';
 	@override String get inApp => 'アプリでは';
@@ -4683,9 +4670,9 @@ class _Translations$finances$wisdom$ja extends Translations$finances$wisdom$fr {
 		'献金も記録しよう。月のまとめに反映されます。',
 		'「わたしの決心」で貯金の目標を決め、取り分けた額は「貯金」として記録しよう。',
 		'このクッションを最初の貯金にして、本当の緊急時だけ使おう(「引き出し」)。',
-		'「お金の出入り」の「使った」を見てみよう。小さな行が大きな額になります。',
+		'「今月」の「暮らす」を見てみよう。小さな行が大きな額になります。',
 		'月の初めに、各封筒に金額を決めよう。翌月もそれが引き継がれます。',
-		'「今月の残り」をゼロより上に保とう。',
+		'「残りのお金」をゼロより上に保とう。',
 		'「借金」で、6つのステップの最初「すべての借金を書き出す」にチェックを入れよう。',
 		'「借金」ではいちばん小さいものが先。返済のたびに記録しよう。',
 		'どの封筒にも入らない買い物の前は、一日待って祈ろう。',
@@ -4762,7 +4749,6 @@ class _Translations$finances$plan$ja extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => '収入より${amount}多く計画しています。';
 	@override String get advised => 'おすすめの計画';
 	@override String get aboveBenchmark => '目安を超えています';
-	@override String get titheToGive => '今月ささげる額';
 	@override String get planned => '予定';
 	@override String get spent => '使った';
 	@override String get left => '残り';
@@ -4794,9 +4780,6 @@ class _Translations$finances$envelopeForm$ja extends Translations$finances$envel
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => '「${name}」のオプション';
-	@override String get edit => '編集';
-	@override String get remove => '削除';
 	@override String get addTitle => '新しい封筒';
 	@override String get editTitle => '封筒を編集';
 	@override String get nameRequired => '封筒に名前をつけてね。';
@@ -5005,6 +4988,57 @@ class _Translations$finances$clear$ja extends Translations$finances$clear$fr {
 	@override String get confirm => 'ゼロに戻す';
 	@override String get done => 'この月をゼロに戻しました';
 	@override String get undo => '元に戻す';
+}
+
+// Path: finances.board
+class _Translations$finances$board$ja extends Translations$finances$board$fr {
+	_Translations$finances$board$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => '残りのお金';
+	@override String get empty => '今月の記録はまだありません';
+	@override String out({required Object amount}) => '${amount} 出ました';
+	@override String ofIncoming({required Object amount}) => '受け取った ${amount} のうち';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'ささげた ${given}、貯めた ${saved}、使った ${spent}、受け取った ${incoming} のうち';
+	@override String get tabMonth => '今月';
+	@override String get tabBalance => 'まとめ';
+	@override String doneOf({required Object done, required Object planned}) => '${done} / ${planned}';
+	@override String get faithful => '今月も忠実';
+	@override String unplanned({required Object names}) => '${names}:予定なし';
+	@override String get planHint => '計画は金額を取り分けますが、何も記録しません。行をタップして、ささげた、貯めた、使った金額を記録しよう。';
+	@override String get wisdom => '今日の知恵';
+	@override String get startTitle => 'まず収入から';
+	@override String get startText => '受け取った金額を記録すると、計画が自動で埋まります。まず神に。';
+	@override String get readyTitle => '計画の準備ができました';
+	@override String get readySave => '神のすぐ次に';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '封筒 ${n} 件',
+	);
+	@override String toShare({required Object percent}) => '残り ${percent} を配分';
+	@override String get gifts => '献金';
+	@override String get expenses => '支出';
+	@override String get clearKept => '封筒と借金は残ります。';
+	@override String get noEntriesTitle => '今月の記録はありません';
+	@override String get noEntriesText => '下のボタンで記録したものが、日ごとにここに並びます。';
+	@override String get noteExpense => '支出を記録';
+	@override String get noteIncome => '収入を記録';
+	@override String get noteGift => '献金を記録';
+	@override String get noteSaving => '貯金を記録';
+	@override String get gift => '献金';
+	@override String beforeGod({required Object month}) => '神の前の${month}';
+	@override String get share => 'まとめを共有';
+	@override String get shareHint => '自分で加えないかぎり、金額は入りません。';
+	@override String get setAside => '貯める';
+	@override String get takeBack => '引き出す';
+	@override String get whichEnvelope => 'どの封筒?';
+	@override String get whichDay => 'どの日?';
+	@override String get yesterday => '昨日';
+	@override String get otherDay => 'ほかの日';
+	@override String get missingAmount => '金額を書いてください。';
+	@override String get missingEnvelope => '封筒を選んでください。';
+	@override String get given => 'ささげた';
 }
 
 // Path: journey.groups
@@ -9077,26 +9111,18 @@ extension on TranslationsJa {
 			'finances.envelopes.leisure' => 'お出かけ',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => '収入',
-			'finances.titheDue' => '今月の十分の一献金',
 			'finances.titheAhead' => '十分の一献金: 先払い済み',
+			'finances.left' => ({required Object amount}) => '残り ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'ささげた十分の一献金',
-			'finances.offeringGiven' => '献金',
-			'finances.faithful' => '十分の一献金に忠実',
-			'finances.left' => ({required Object amount}) => '残り ${amount}',
 			'finances.over' => ({required Object amount}) => '${amount} 超過',
 			'finances.plannedTitle' => ({required Object name}) => '「${name}」の予定',
 			'finances.plannedLabel' => '今月の予定額',
 			'finances.addEnvelope' => '封筒を追加',
 			'finances.envelopeName' => '封筒の名前',
-			'finances.savingsTitle' => '貯金',
 			'finances.savedThisMonth' => ({required Object percent}) => '今月の収入の${percent}',
-			'finances.savingsGoal' => ({required Object percent}) => '目標: ${percent}',
 			'finances.savingsBalance' => '貯金の合計',
 			'finances.entriesTitle' => '記録',
-			'finances.noEntries' => '今月の記録はありません。+ をタップして、収入、十分の一献金、支出を記録しよう。',
-			'finances.addEntry' => '記録する',
 			'finances.editEntry' => '記録を編集',
 			'finances.amount' => '金額',
 			'finances.day' => '日',
@@ -9155,16 +9181,12 @@ extension on TranslationsJa {
 			'finances.debtSteps.means' => '返済の手段のために祈る',
 			'finances.debtSteps.plan' => '返済の計画を立てる',
 			'finances.debtSteps.repay' => '借金を一つずつ返す',
-			'finances.flowTitle' => 'お金の出入り',
 			'finances.flowIn' => '入',
 			'finances.flowOut' => '出',
 			'finances.flowGiven' => '神にささげた',
 			'finances.flowSpent' => '使った',
 			'finances.flowSaved' => '取り分けた',
-			'finances.flowBalance' => '今月の残り',
 			'finances.flowOver' => '今月は入ったより出たほうが多くなりました。',
-			'finances.flowPlanned' => ({required Object amount}) => '予定 ${amount} のうち',
-			'finances.flowPlanHint' => '計画は金額を取り分けますが、何も記録しません。「今月のわたしの計画」の行をタップして、ささげた、使った、貯めた金額を記録しよう。',
 			'finances.flowTrend' => '最近の月',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: 入 ${incoming}、出 ${outgoing}',
 			'finances.titheDoneTitle' => '十分の一献金をすべてささげました!',
@@ -9196,11 +9218,9 @@ extension on TranslationsJa {
 			'finances.report.asText' => 'テキストで',
 			'finances.report.brand' => 'CMFI Connect · わたしの家計',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}件完済', ), 
-			'finances.seeReport' => '今月のまとめを見る',
 			'finances.wisdom.title' => 'お金の知恵',
 			'finances.wisdom.intro' => '聖書と偉大な著者たちから学んだ確かな原則を、わたしたちの言葉で。忠実にささげ、貯め、借金から抜け出し、よく管理するために。',
 			'finances.wisdom.today' => '今日の原則',
-			'finances.wisdom.todayLine' => ({required Object title}) => '今日: ${title}',
 			'finances.wisdom.themes.all' => 'すべて',
 			'finances.wisdom.themes.heart' => '心',
 			'finances.wisdom.themes.give' => 'ささげる',
@@ -9239,9 +9259,9 @@ extension on TranslationsJa {
 			'finances.wisdom.practices.2' => '献金も記録しよう。月のまとめに反映されます。',
 			'finances.wisdom.practices.3' => '「わたしの決心」で貯金の目標を決め、取り分けた額は「貯金」として記録しよう。',
 			'finances.wisdom.practices.4' => 'このクッションを最初の貯金にして、本当の緊急時だけ使おう(「引き出し」)。',
-			'finances.wisdom.practices.5' => '「お金の出入り」の「使った」を見てみよう。小さな行が大きな額になります。',
+			'finances.wisdom.practices.5' => '「今月」の「暮らす」を見てみよう。小さな行が大きな額になります。',
 			'finances.wisdom.practices.6' => '月の初めに、各封筒に金額を決めよう。翌月もそれが引き継がれます。',
-			'finances.wisdom.practices.7' => '「今月の残り」をゼロより上に保とう。',
+			'finances.wisdom.practices.7' => '「残りのお金」をゼロより上に保とう。',
 			'finances.wisdom.practices.8' => '「借金」で、6つのステップの最初「すべての借金を書き出す」にチェックを入れよう。',
 			'finances.wisdom.practices.9' => '「借金」ではいちばん小さいものが先。返済のたびに記録しよう。',
 			'finances.wisdom.practices.10' => 'どの封筒にも入らない買い物の前は、一日待って祈ろう。',
@@ -9295,7 +9315,6 @@ extension on TranslationsJa {
 			'finances.plan.overIncome' => ({required Object amount}) => '収入より${amount}多く計画しています。',
 			'finances.plan.advised' => 'おすすめの計画',
 			'finances.plan.aboveBenchmark' => '目安を超えています',
-			'finances.plan.titheToGive' => '今月ささげる額',
 			'finances.plan.planned' => '予定',
 			'finances.plan.spent' => '使った',
 			'finances.plan.left' => '残り',
@@ -9318,9 +9337,6 @@ extension on TranslationsJa {
 			'finances.plan.percentInvalid' => '0から100の間。',
 			'finances.plan.percentSaved' => '割合を保存しました',
 			'finances.plan.monthSaved' => '今月の金額を保存しました',
-			'finances.envelopeForm.menu' => ({required Object name}) => '「${name}」のオプション',
-			'finances.envelopeForm.edit' => '編集',
-			'finances.envelopeForm.remove' => '削除',
 			'finances.envelopeForm.addTitle' => '新しい封筒',
 			'finances.envelopeForm.editTitle' => '封筒を編集',
 			'finances.envelopeForm.nameRequired' => '封筒に名前をつけてね。',
@@ -9471,6 +9487,46 @@ extension on TranslationsJa {
 			'finances.clear.confirm' => 'ゼロに戻す',
 			'finances.clear.done' => 'この月をゼロに戻しました',
 			'finances.clear.undo' => '元に戻す',
+			'finances.board.left' => '残りのお金',
+			'finances.board.empty' => '今月の記録はまだありません',
+			'finances.board.out' => ({required Object amount}) => '${amount} 出ました',
+			'finances.board.ofIncoming' => ({required Object amount}) => '受け取った ${amount} のうち',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'ささげた ${given}、貯めた ${saved}、使った ${spent}、受け取った ${incoming} のうち',
+			'finances.board.tabMonth' => '今月',
+			'finances.board.tabBalance' => 'まとめ',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} / ${planned}',
+			'finances.board.faithful' => '今月も忠実',
+			'finances.board.unplanned' => ({required Object names}) => '${names}:予定なし',
+			'finances.board.planHint' => '計画は金額を取り分けますが、何も記録しません。行をタップして、ささげた、貯めた、使った金額を記録しよう。',
+			'finances.board.wisdom' => '今日の知恵',
+			'finances.board.startTitle' => 'まず収入から',
+			'finances.board.startText' => '受け取った金額を記録すると、計画が自動で埋まります。まず神に。',
+			'finances.board.readyTitle' => '計画の準備ができました',
+			'finances.board.readySave' => '神のすぐ次に',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '封筒 ${n} 件', ), 
+			'finances.board.toShare' => ({required Object percent}) => '残り ${percent} を配分',
+			'finances.board.gifts' => '献金',
+			'finances.board.expenses' => '支出',
+			'finances.board.clearKept' => '封筒と借金は残ります。',
+			'finances.board.noEntriesTitle' => '今月の記録はありません',
+			'finances.board.noEntriesText' => '下のボタンで記録したものが、日ごとにここに並びます。',
+			'finances.board.noteExpense' => '支出を記録',
+			'finances.board.noteIncome' => '収入を記録',
+			'finances.board.noteGift' => '献金を記録',
+			'finances.board.noteSaving' => '貯金を記録',
+			'finances.board.gift' => '献金',
+			'finances.board.beforeGod' => ({required Object month}) => '神の前の${month}',
+			'finances.board.share' => 'まとめを共有',
+			'finances.board.shareHint' => '自分で加えないかぎり、金額は入りません。',
+			'finances.board.setAside' => '貯める',
+			'finances.board.takeBack' => '引き出す',
+			'finances.board.whichEnvelope' => 'どの封筒?',
+			'finances.board.whichDay' => 'どの日?',
+			'finances.board.yesterday' => '昨日',
+			'finances.board.otherDay' => 'ほかの日',
+			'finances.board.missingAmount' => '金額を書いてください。',
+			'finances.board.missingEnvelope' => '封筒を選んでください。',
+			'finances.board.given' => 'ささげた',
 			'fasts.title' => '私の断食',
 			'fasts.intro' => '神のために自分を聖別しよう。断食の種類と、何のために断食するかを選んでね。守った日は報告に数えられます。',
 			'fasts.kind' => 'あなたの断食',
@@ -9571,6 +9627,8 @@ extension on TranslationsJa {
 			'journey.steps.planDone.title' => 'プラン完了',
 			'journey.steps.planDone.text' => '聖書通読プランを終える。',
 			'journey.steps.lyricsShared.title' => '分かち合った歌',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.lyricsShared.text' => '賛美歌の歌詞を共有する。',
 			'journey.steps.firstSoul.title' => '種をまく人',
 			'journey.steps.firstSoul.text' => '最初の魂をフォローする。',
@@ -9593,8 +9651,6 @@ extension on TranslationsJa {
 			'journey.grace.text' => ({required Object day}) => '${day}は記入しませんでしたが、連続記録は続きます。毎週1日の恵みの日が、記録を守ってくれます。明日は新しいスタートです。',
 			'journey.grace.ok' => 'ありがとう!',
 			'gamification.tabs.path' => '歩みの道',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.tabs.cards' => 'マイカード',
 			'gamification.next.title' => '次の節目',
 			'gamification.next.eyebrow' => '次の節目',

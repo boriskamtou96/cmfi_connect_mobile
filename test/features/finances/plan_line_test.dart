@@ -38,12 +38,6 @@ void main() {
         ])
         ..entries.add(entryToday(EntryKind.income, 152500).copyWith(id: 90));
 
-  Future<void> openLine(WidgetTester tester, String key) async {
-    await scrollTo(tester, planLine(key));
-    await tester.tap(planLine(key));
-    await tester.pumpAndSettle();
-  }
-
   testWidgets('an envelope offers to note what is left of it', (tester) async {
     final api = server()
       ..entries.add(
@@ -51,12 +45,9 @@ void main() {
       );
     await openFinances(tester, api: api);
 
-    await openLine(tester, 'envelope-1');
+    await openPlanLine(tester, 'envelope-1');
 
     expect(find.text('20 % de ton revenu du mois'), findsOneWidget);
-    final sheet = find.byType(BottomSheet);
-    Finder inSheet(String text) =>
-        find.descendant(of: sheet, matching: find.text(text));
     expect(inSheet('Reste'), findsOneWidget);
     expect(inSheet(fcfa(20500)), findsOneWidget);
     expect(inSheet('Dépensé'), findsOneWidget);
@@ -68,7 +59,7 @@ void main() {
     await tester.tap(find.text('Noter ${fcfa(20500)}'));
     await tester.pumpAndSettle();
     // the entry sheet, filled: only « Enregistrer » is left to touch
-    expect(find.text('Noter un mouvement'), findsOneWidget);
+    expect(find.text('Noter une dépense'), findsOneWidget);
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 
@@ -86,7 +77,7 @@ void main() {
     final api = server();
     await openFinances(tester, api: api);
 
-    await openLine(tester, 'tithe');
+    await openPlanLine(tester, 'tithe');
     expect(find.text('Toujours un dixième de ton revenu'), findsOneWidget);
     await tester.tap(find.text('Noter ${fcfa(15250)}'));
     await tester.pumpAndSettle();
@@ -105,11 +96,11 @@ void main() {
       ..entries.add(entryToday(EntryKind.saving, 15250).copyWith(id: 91));
     await openFinances(tester, api: api);
 
-    await openLine(tester, 'saving');
+    await openPlanLine(tester, 'saving');
     expect(find.text('Noter un montant'), findsOneWidget);
     await tester.tap(find.text('Noter un montant'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextField, 'Montant'), '2 000');
+    await tester.enterText(amountField, '2 000');
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 
@@ -122,7 +113,7 @@ void main() {
     await openFinances(tester, api: api);
     expect(inLine('offering', 'Choisir un pourcentage'), findsOneWidget);
 
-    await openLine(tester, 'offering');
+    await openPlanLine(tester, 'offering');
     expect(find.text('Ton offrande'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '5');
     await tester.pump();
@@ -131,7 +122,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(api.savedProfile!.offeringPercent, 5);
-    expect(inLine('offering', fcfa(7625)), findsOneWidget);
+    expect(inLine('offering', doneOf(0, 7625)), findsOneWidget);
   });
 
   testWidgets('the goal of the report is proposed, never saved by itself', (
@@ -155,7 +146,7 @@ void main() {
       ],
     );
 
-    await openLine(tester, 'offering');
+    await openPlanLine(tester, 'offering');
 
     expect(
       tester.widget<TextField>(find.byType(TextField)).controller!.text,
@@ -176,7 +167,7 @@ void main() {
     final api = server();
     await openFinances(tester, api: api);
 
-    await openLine(tester, 'saving');
+    await openPlanLine(tester, 'saving');
     await tester.tap(find.text('Changer le pourcentage'));
     await tester.pumpAndSettle();
     expect(find.text('Ton épargne'), findsOneWidget);
@@ -186,14 +177,14 @@ void main() {
 
     expect(api.savedProfile!.savingsPercent, 15);
     expect(api.savedProfile!.offeringPercent, 5, reason: 'untouched');
-    expect(inLine('saving', fcfa(22875)), findsOneWidget);
+    expect(inLine('saving', doneOf(0, 22875)), findsOneWidget);
   });
 
   testWidgets('a percent out of 0 to 100 is refused', (tester) async {
     final api = server();
     await openFinances(tester, api: api);
 
-    await openLine(tester, 'saving');
+    await openPlanLine(tester, 'saving');
     await tester.tap(find.text('Changer le pourcentage'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '140');
@@ -210,7 +201,7 @@ void main() {
     final api = server();
     await openFinances(tester, api: api);
 
-    await openLine(tester, 'envelope-1');
+    await openPlanLine(tester, 'envelope-1');
     expect(find.text('Revenir au montant automatique'), findsNothing);
     await tester.tap(find.text('Changer le montant de ce mois'));
     await tester.pumpAndSettle();
@@ -221,15 +212,15 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(api.planned[(thisMonth, 1)], 50000);
-    expect(inLine('envelope-1', fcfa(50000)), findsOneWidget);
+    expect(inLine('envelope-1', doneOf(0, 50000)), findsOneWidget);
 
-    await openLine(tester, 'envelope-1');
+    await openPlanLine(tester, 'envelope-1');
     expect(find.text('Montant changé pour ce mois seulement'), findsOneWidget);
     await tester.tap(find.text('Revenir au montant automatique'));
     await tester.pumpAndSettle();
 
     expect(api.planned.containsKey((thisMonth, 1)), isFalse);
-    expect(inLine('envelope-1', fcfa(30500)), findsOneWidget);
+    expect(inLine('envelope-1', doneOf(0, 30500)), findsOneWidget);
   });
 
   testWidgets('an envelope planned by hand gets its amount of the month', (
@@ -238,7 +229,13 @@ void main() {
     final api = server();
     await openFinances(tester, api: api);
 
-    await openLine(tester, 'envelope-2');
+    // nothing planned in it: folded under the others
+    expect(planLine('envelope-2'), findsNothing);
+    final folded = find.text('Nourriture : rien de prévu');
+    await scrollTo(tester, folded);
+    await tester.tap(folded);
+    await tester.pumpAndSettle();
+    await openPlanLine(tester, 'envelope-2');
     expect(find.text('Prévu à la main, mois par mois'), findsOneWidget);
     expect(find.text('Revenir au montant automatique'), findsNothing);
     await tester.tap(find.text('Changer le montant de ce mois'));
@@ -248,7 +245,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(api.planned[(thisMonth, 2)], 40000);
-    expect(inLine('envelope-2', fcfa(40000)), findsOneWidget);
+    expect(inLine('envelope-2', doneOf(0, 40000)), findsOneWidget);
   });
 
   testWidgets('with the eye closed, the line shows no amount', (tester) async {
@@ -259,13 +256,13 @@ void main() {
       preferences: {FinanceAmountsHidden.key: true},
     );
 
-    await openLine(tester, 'envelope-1');
+    await openPlanLine(tester, 'envelope-1');
 
     expect(find.textContaining('FCFA'), findsNothing);
     // nor does the entry it opens: what is left is not typed for the member
-    await tester.tap(find.text('Noter un montant'));
+    await tester.tap(inSheet('Noter un montant'));
     await tester.pumpAndSettle();
-    expect(find.text('Noter un mouvement'), findsOneWidget);
+    expect(find.text('Noter une dépense'), findsOneWidget);
     for (final field in tester.widgetList<EditableText>(
       find.byType(EditableText),
     )) {
@@ -284,7 +281,7 @@ void main() {
       preferences: {FinanceAmountsHidden.key: true},
     );
 
-    await openLine(tester, 'envelope-1');
+    await openPlanLine(tester, 'envelope-1');
     await tester.tap(find.text('Changer le montant de ce mois'));
     await tester.pumpAndSettle();
 
@@ -301,11 +298,11 @@ void main() {
     final api = server();
     await openFinances(tester, api: api);
     await scrollTo(tester, planLine('envelope-1'));
-    expect(inLine('envelope-1', fcfa(30500)), findsOneWidget);
+    expect(inLine('envelope-1', doneOf(0, 30500)), findsOneWidget);
 
-    // the entries, at the foot of the month (keyed by their nullable id)
+    // the entries have their own part (keyed by their nullable id)
+    await openTab(tester, 'Mouvements');
     final income = find.byKey(const ValueKey<int?>(90));
-    await scrollTo(tester, income);
     await tester.tap(income);
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Supprimer'));
@@ -314,9 +311,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(api.entries.where((e) => e.id == 90), isEmpty);
-    await scrollTo(tester, planLine('envelope-1'));
-    expect(inLine('envelope-1', fcfa(30500)), findsNothing);
-    expect(inLine('saving', fcfa(15250)), findsNothing);
+    await openTab(tester, 'Mon mois');
+    expect(find.text('Commence par ton revenu'), findsOneWidget);
+    expect(find.textContaining(bare(30500)), findsNothing);
+    expect(find.textContaining(bare(15250)), findsNothing);
   });
 
   testWidgets('in a past month, what is noted is dated its last day', (
@@ -342,8 +340,8 @@ void main() {
     await tester.tap(find.byTooltip('Mois précédent'));
     await tester.pumpAndSettle();
 
-    await openLine(tester, 'offering');
-    await tester.tap(find.text('Noter ${fcfa(5000)}'));
+    await openPlanLine(tester, 'offering');
+    await tester.tap(inSheet('Noter ${fcfa(5000)}'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
@@ -359,7 +357,7 @@ void main() {
     final api = server()..planned[(thisMonth, 1)] = 50000;
     final app = await openFinances(tester, api: api);
 
-    await openLine(tester, 'envelope-1');
+    await openPlanLine(tester, 'envelope-1');
     api.offline = true;
     await tester.tap(find.text('Revenir au montant automatique'));
     await tester.pumpAndSettle();
@@ -367,7 +365,7 @@ void main() {
     expect(app.toasts.errors, isEmpty);
     expect(api.planned[(thisMonth, 1)], 50000);
 
-    await openLine(tester, 'saving');
+    await openPlanLine(tester, 'saving');
     await tester.tap(find.text('Changer le pourcentage'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), '15');
@@ -397,7 +395,7 @@ void main() {
     LocaleSettings.setLocale(AppLocale.ar);
     await tester.pumpAndSettle();
 
-    await openLine(tester, 'envelope-1');
+    await openPlanLine(tester, 'envelope-1');
 
     expect(
       find.text(AppLocale.ar.buildSync().finances.plan.backToAuto),

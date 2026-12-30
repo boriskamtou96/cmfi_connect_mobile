@@ -2237,24 +2237,16 @@ class _Translations$finances$da extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$da envelopes = _Translations$finances$envelopes$da._(_root);
 	@override String percent({required Object n}) => '${n} %';
 	@override String get income => 'Indtægter';
-	@override String get titheDue => 'Tiende at give denne måned';
 	@override String get titheAhead => 'Tiende: forud';
-	@override String get titheGiven => 'Tiende givet';
-	@override String get offeringGiven => 'Gave';
-	@override String get faithful => 'Trofast i tienden';
 	@override String left({required Object amount}) => '${amount} tilbage';
 	@override String over({required Object amount}) => 'Overskredet med ${amount}';
 	@override String plannedTitle({required Object name}) => 'Planlagt til »${name}«';
 	@override String get plannedLabel => 'Planlagt beløb denne måned';
 	@override String get addEnvelope => 'Tilføj en kuvert';
 	@override String get envelopeName => 'Kuvertens navn';
-	@override String get savingsTitle => 'Opsparing';
 	@override String savedThisMonth({required Object percent}) => '${percent} af din indkomst denne måned';
-	@override String savingsGoal({required Object percent}) => 'Mål: ${percent}';
 	@override String get savingsBalance => 'Sparet op i alt';
 	@override String get entriesTitle => 'Posteringer';
-	@override String get noEntries => 'Ingen posteringer denne måned. Tryk på + for at notere en indtægt, en tiende eller en udgift.';
-	@override String get addEntry => 'Notér en postering';
 	@override String get editEntry => 'Redigér posteringen';
 	@override String get amount => 'Beløb';
 	@override String get day => 'Dag';
@@ -2306,22 +2298,17 @@ class _Translations$finances$da extends Translations$finances$fr {
 		other: '${n} af 6 trin',
 	);
 	@override late final _Translations$finances$debtSteps$da debtSteps = _Translations$finances$debtSteps$da._(_root);
-	@override String get flowTitle => 'Penge ind og ud';
 	@override String get flowIn => 'Ind';
 	@override String get flowOut => 'Ud';
 	@override String get flowGiven => 'Givet til Gud';
 	@override String get flowSpent => 'Brugt';
 	@override String get flowSaved => 'Lagt til side';
-	@override String get flowBalance => 'Tilbage denne måned';
 	@override String get flowOver => 'Der gik mere ud, end der kom ind denne måned.';
-	@override String flowPlanned({required Object amount}) => 'af ${amount} planlagt';
-	@override String get flowPlanHint => 'Din plan lægger beløb til side, men registrerer intet: tryk på en linje i »Min plan for måneden« for at notere, hvad du har givet, brugt eller lagt til side.';
 	@override String get flowTrend => 'Seneste måneder';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: ind ${incoming}, ud ${outgoing}';
 	@override String get titheDoneTitle => 'Hele tienden givet!';
 	@override String get amen => 'Amen';
 	@override late final _Translations$finances$report$da report = _Translations$finances$report$da._(_root);
-	@override String get seeReport => 'Se månedens overblik';
 	@override late final _Translations$finances$wisdom$da wisdom = _Translations$finances$wisdom$da._(_root);
 	@override late final _Translations$finances$categories$da categories = _Translations$finances$categories$da._(_root);
 	@override late final _Translations$finances$plan$da plan = _Translations$finances$plan$da._(_root);
@@ -2331,6 +2318,7 @@ class _Translations$finances$da extends Translations$finances$fr {
 	@override late final _Translations$finances$export$da export = _Translations$finances$export$da._(_root);
 	@override late final _Translations$finances$offline$da offline = _Translations$finances$offline$da._(_root);
 	@override late final _Translations$finances$clear$da clear = _Translations$finances$clear$da._(_root);
+	@override late final _Translations$finances$board$da board = _Translations$finances$board$da._(_root);
 }
 
 // Path: fasts
@@ -4787,7 +4775,6 @@ class _Translations$finances$wisdom$da extends Translations$finances$wisdom$fr {
 	@override String get title => 'Økonomisk visdom';
 	@override String get intro => 'Afprøvede principper fra Bibelen og store forfattere, med vores egne ord: at give trofast, spare op, komme ud af gæld og forvalte godt.';
 	@override String get today => 'Dagens princip';
-	@override String todayLine({required Object title}) => 'I dag: ${title}';
 	@override late final _Translations$finances$wisdom$themes$da themes = _Translations$finances$wisdom$themes$da._(_root);
 	@override String inspiredBy({required Object author}) => 'Inspireret af ${author}';
 	@override String get inApp => 'I appen';
@@ -4826,9 +4813,9 @@ class _Translations$finances$wisdom$da extends Translations$finances$wisdom$fr {
 		'Notér også dine gaver: de tæller med i månedens overblik.',
 		'Sæt dit opsparingsmål i »Mine forpligtelser«, og notér hvert beløb, du lægger til side, som »Opsparing«.',
 		'Gør denne buffer til din første opsparing, og rør den kun i en virkelig nødsituation (»Hævning«).',
-		'Se på »Brugt« i »Penge ind og ud«: de små linjer giver de store summer.',
+		'Se på »Leve« i »Min måned«: de små linjer giver de store summer.',
 		'I begyndelsen af måneden giver du hver kuvert et beløb; næste måned overtager dem.',
-		'Hold »Tilbage denne måned« over nul.',
+		'Hold »Du har tilbage« over nul.',
 		'Sæt flueben ved det første af de 6 trin under »Gæld«: »Skriv al min gæld op«.',
 		'Under »Gæld« kommer den mindste først: notér hvert af dine afdrag.',
 		'Før et køb, der ikke hører til nogen kuvert, så vent en dag og bed.',
@@ -4905,7 +4892,6 @@ class _Translations$finances$plan$da extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Du planlægger ${amount} mere end din indkomst.';
 	@override String get advised => 'Anbefalet plan';
 	@override String get aboveBenchmark => 'Over pejlemærket';
-	@override String get titheToGive => 'At give denne måned';
 	@override String get planned => 'Planlagt';
 	@override String get spent => 'Brugt';
 	@override String get left => 'Tilbage';
@@ -4937,9 +4923,6 @@ class _Translations$finances$envelopeForm$da extends Translations$finances$envel
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Indstillinger for »${name}«';
-	@override String get edit => 'Redigér';
-	@override String get remove => 'Slet';
 	@override String get addTitle => 'Ny kuvert';
 	@override String get editTitle => 'Redigér kuverten';
 	@override String get nameRequired => 'Giv kuverten et navn.';
@@ -5146,6 +5129,58 @@ class _Translations$finances$clear$da extends Translations$finances$clear$fr {
 	@override String get confirm => 'Nulstil';
 	@override String get done => 'Måneden er nulstillet';
 	@override String get undo => 'Fortryd';
+}
+
+// Path: finances.board
+class _Translations$finances$board$da extends Translations$finances$board$fr {
+	_Translations$finances$board$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Du har tilbage';
+	@override String get empty => 'Intet noteret denne måned';
+	@override String out({required Object amount}) => '${amount} ud';
+	@override String ofIncoming({required Object amount}) => 'af ${amount} modtaget';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Givet ${given}, sparet ${saved}, brugt ${spent}, af ${incoming} modtaget';
+	@override String get tabMonth => 'Min måned';
+	@override String get tabBalance => 'Overblik';
+	@override String doneOf({required Object done, required Object planned}) => '${done} af ${planned}';
+	@override String get faithful => 'Trofast denne måned';
+	@override String unplanned({required Object names}) => '${names}: intet planlagt';
+	@override String get planHint => 'Din plan lægger beløb til side, men registrerer intet: tryk på en linje for at notere, hvad du har givet, lagt til side eller brugt.';
+	@override String get wisdom => 'Dagens visdom';
+	@override String get startTitle => 'Begynd med din indtægt';
+	@override String get startText => 'Notér, hvad du har modtaget: din plan udfylder sig selv, Gud først.';
+	@override String get readyTitle => 'Din plan er klar';
+	@override String get readySave => 'Lige efter Gud';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
+		one: '${n} kuvert',
+		other: '${n} kuverter',
+	);
+	@override String toShare({required Object percent}) => '${percent} at fordele';
+	@override String get gifts => 'Gaver';
+	@override String get expenses => 'Udgifter';
+	@override String get clearKept => 'Dine kuverter og din gæld bliver.';
+	@override String get noEntriesTitle => 'Ingen posteringer denne måned';
+	@override String get noEntriesText => 'Det, du noterer med knapperne nedenfor, kommer her, dag efter dag.';
+	@override String get noteExpense => 'Notér en udgift';
+	@override String get noteIncome => 'Notér en indtægt';
+	@override String get noteGift => 'Notér en gave';
+	@override String get noteSaving => 'Notér en opsparing';
+	@override String get gift => 'Gave';
+	@override String beforeGod({required Object month}) => '${month} for Gud';
+	@override String get share => 'Del mit overblik';
+	@override String get shareHint => 'Uden beløb, medmindre du tilføjer dem.';
+	@override String get setAside => 'Læg til side';
+	@override String get takeBack => 'Hæv';
+	@override String get whichEnvelope => 'Hvilken kuvert?';
+	@override String get whichDay => 'Hvilken dag?';
+	@override String get yesterday => 'I går';
+	@override String get otherDay => 'En anden dag';
+	@override String get missingAmount => 'Skriv et beløb.';
+	@override String get missingEnvelope => 'Vælg en kuvert.';
+	@override String get given => 'Givet';
 }
 
 // Path: journey.groups
@@ -9243,26 +9278,18 @@ extension on TranslationsDa {
 			'finances.envelopes.leisure' => 'Udflugter',
 			'finances.percent' => ({required Object n}) => '${n} %',
 			'finances.income' => 'Indtægter',
-			'finances.titheDue' => 'Tiende at give denne måned',
 			'finances.titheAhead' => 'Tiende: forud',
+			'finances.left' => ({required Object amount}) => '${amount} tilbage',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Tiende givet',
-			'finances.offeringGiven' => 'Gave',
-			'finances.faithful' => 'Trofast i tienden',
-			'finances.left' => ({required Object amount}) => '${amount} tilbage',
 			'finances.over' => ({required Object amount}) => 'Overskredet med ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Planlagt til »${name}«',
 			'finances.plannedLabel' => 'Planlagt beløb denne måned',
 			'finances.addEnvelope' => 'Tilføj en kuvert',
 			'finances.envelopeName' => 'Kuvertens navn',
-			'finances.savingsTitle' => 'Opsparing',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} af din indkomst denne måned',
-			'finances.savingsGoal' => ({required Object percent}) => 'Mål: ${percent}',
 			'finances.savingsBalance' => 'Sparet op i alt',
 			'finances.entriesTitle' => 'Posteringer',
-			'finances.noEntries' => 'Ingen posteringer denne måned. Tryk på + for at notere en indtægt, en tiende eller en udgift.',
-			'finances.addEntry' => 'Notér en postering',
 			'finances.editEntry' => 'Redigér posteringen',
 			'finances.amount' => 'Beløb',
 			'finances.day' => 'Dag',
@@ -9321,16 +9348,12 @@ extension on TranslationsDa {
 			'finances.debtSteps.means' => 'Bed om midlerne til at betale tilbage',
 			'finances.debtSteps.plan' => 'Planlæg afdragene',
 			'finances.debtSteps.repay' => 'Betal den ene gæld efter den anden',
-			'finances.flowTitle' => 'Penge ind og ud',
 			'finances.flowIn' => 'Ind',
 			'finances.flowOut' => 'Ud',
 			'finances.flowGiven' => 'Givet til Gud',
 			'finances.flowSpent' => 'Brugt',
 			'finances.flowSaved' => 'Lagt til side',
-			'finances.flowBalance' => 'Tilbage denne måned',
 			'finances.flowOver' => 'Der gik mere ud, end der kom ind denne måned.',
-			'finances.flowPlanned' => ({required Object amount}) => 'af ${amount} planlagt',
-			'finances.flowPlanHint' => 'Din plan lægger beløb til side, men registrerer intet: tryk på en linje i »Min plan for måneden« for at notere, hvad du har givet, brugt eller lagt til side.',
 			'finances.flowTrend' => 'Seneste måneder',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: ind ${incoming}, ud ${outgoing}',
 			'finances.titheDoneTitle' => 'Hele tienden givet!',
@@ -9362,11 +9385,9 @@ extension on TranslationsDa {
 			'finances.report.asText' => 'Som tekst',
 			'finances.report.brand' => 'CMFI Connect · Min økonomi',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} indfriet', other: '${n} indfriet', ), 
-			'finances.seeReport' => 'Se månedens overblik',
 			'finances.wisdom.title' => 'Økonomisk visdom',
 			'finances.wisdom.intro' => 'Afprøvede principper fra Bibelen og store forfattere, med vores egne ord: at give trofast, spare op, komme ud af gæld og forvalte godt.',
 			'finances.wisdom.today' => 'Dagens princip',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'I dag: ${title}',
 			'finances.wisdom.themes.all' => 'Alle',
 			'finances.wisdom.themes.heart' => 'Hjertet',
 			'finances.wisdom.themes.give' => 'Giv',
@@ -9405,9 +9426,9 @@ extension on TranslationsDa {
 			'finances.wisdom.practices.2' => 'Notér også dine gaver: de tæller med i månedens overblik.',
 			'finances.wisdom.practices.3' => 'Sæt dit opsparingsmål i »Mine forpligtelser«, og notér hvert beløb, du lægger til side, som »Opsparing«.',
 			'finances.wisdom.practices.4' => 'Gør denne buffer til din første opsparing, og rør den kun i en virkelig nødsituation (»Hævning«).',
-			'finances.wisdom.practices.5' => 'Se på »Brugt« i »Penge ind og ud«: de små linjer giver de store summer.',
+			'finances.wisdom.practices.5' => 'Se på »Leve« i »Min måned«: de små linjer giver de store summer.',
 			'finances.wisdom.practices.6' => 'I begyndelsen af måneden giver du hver kuvert et beløb; næste måned overtager dem.',
-			'finances.wisdom.practices.7' => 'Hold »Tilbage denne måned« over nul.',
+			'finances.wisdom.practices.7' => 'Hold »Du har tilbage« over nul.',
 			'finances.wisdom.practices.8' => 'Sæt flueben ved det første af de 6 trin under »Gæld«: »Skriv al min gæld op«.',
 			'finances.wisdom.practices.9' => 'Under »Gæld« kommer den mindste først: notér hvert af dine afdrag.',
 			'finances.wisdom.practices.10' => 'Før et køb, der ikke hører til nogen kuvert, så vent en dag og bed.',
@@ -9461,7 +9482,6 @@ extension on TranslationsDa {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Du planlægger ${amount} mere end din indkomst.',
 			'finances.plan.advised' => 'Anbefalet plan',
 			'finances.plan.aboveBenchmark' => 'Over pejlemærket',
-			'finances.plan.titheToGive' => 'At give denne måned',
 			'finances.plan.planned' => 'Planlagt',
 			'finances.plan.spent' => 'Brugt',
 			'finances.plan.left' => 'Tilbage',
@@ -9484,9 +9504,6 @@ extension on TranslationsDa {
 			'finances.plan.percentInvalid' => 'Mellem 0 og 100.',
 			'finances.plan.percentSaved' => 'Procentsats gemt',
 			'finances.plan.monthSaved' => 'Månedens beløb gemt',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Indstillinger for »${name}«',
-			'finances.envelopeForm.edit' => 'Redigér',
-			'finances.envelopeForm.remove' => 'Slet',
 			'finances.envelopeForm.addTitle' => 'Ny kuvert',
 			'finances.envelopeForm.editTitle' => 'Redigér kuverten',
 			'finances.envelopeForm.nameRequired' => 'Giv kuverten et navn.',
@@ -9632,6 +9649,46 @@ extension on TranslationsDa {
 			'finances.clear.confirm' => 'Nulstil',
 			'finances.clear.done' => 'Måneden er nulstillet',
 			'finances.clear.undo' => 'Fortryd',
+			'finances.board.left' => 'Du har tilbage',
+			'finances.board.empty' => 'Intet noteret denne måned',
+			'finances.board.out' => ({required Object amount}) => '${amount} ud',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'af ${amount} modtaget',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Givet ${given}, sparet ${saved}, brugt ${spent}, af ${incoming} modtaget',
+			'finances.board.tabMonth' => 'Min måned',
+			'finances.board.tabBalance' => 'Overblik',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} af ${planned}',
+			'finances.board.faithful' => 'Trofast denne måned',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: intet planlagt',
+			'finances.board.planHint' => 'Din plan lægger beløb til side, men registrerer intet: tryk på en linje for at notere, hvad du har givet, lagt til side eller brugt.',
+			'finances.board.wisdom' => 'Dagens visdom',
+			'finances.board.startTitle' => 'Begynd med din indtægt',
+			'finances.board.startText' => 'Notér, hvad du har modtaget: din plan udfylder sig selv, Gud først.',
+			'finances.board.readyTitle' => 'Din plan er klar',
+			'finances.board.readySave' => 'Lige efter Gud',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} kuvert', other: '${n} kuverter', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} at fordele',
+			'finances.board.gifts' => 'Gaver',
+			'finances.board.expenses' => 'Udgifter',
+			'finances.board.clearKept' => 'Dine kuverter og din gæld bliver.',
+			'finances.board.noEntriesTitle' => 'Ingen posteringer denne måned',
+			'finances.board.noEntriesText' => 'Det, du noterer med knapperne nedenfor, kommer her, dag efter dag.',
+			'finances.board.noteExpense' => 'Notér en udgift',
+			'finances.board.noteIncome' => 'Notér en indtægt',
+			'finances.board.noteGift' => 'Notér en gave',
+			'finances.board.noteSaving' => 'Notér en opsparing',
+			'finances.board.gift' => 'Gave',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} for Gud',
+			'finances.board.share' => 'Del mit overblik',
+			'finances.board.shareHint' => 'Uden beløb, medmindre du tilføjer dem.',
+			'finances.board.setAside' => 'Læg til side',
+			'finances.board.takeBack' => 'Hæv',
+			'finances.board.whichEnvelope' => 'Hvilken kuvert?',
+			'finances.board.whichDay' => 'Hvilken dag?',
+			'finances.board.yesterday' => 'I går',
+			'finances.board.otherDay' => 'En anden dag',
+			'finances.board.missingAmount' => 'Skriv et beløb.',
+			'finances.board.missingEnvelope' => 'Vælg en kuvert.',
+			'finances.board.given' => 'Givet',
 			'fasts.title' => 'Mine faster',
 			'fasts.intro' => 'Sæt dig selv til side for Gud: vælg din faste, og hvad du faster for. Hver dag, du holder, tæller i din rapport.',
 			'fasts.kind' => 'Din faste',
@@ -9737,6 +9794,8 @@ extension on TranslationsDa {
 			'journey.steps.firstSoul.text' => 'Følg din første sjæl.',
 			'journey.steps.tenSouls.title' => 'Ti sjæle fulgt',
 			'journey.steps.tenSouls.text' => 'Følg 10 personer i opfølgningen af sjæle.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.soulBaptized.title' => 'En sjæl døbt',
 			'journey.steps.soulBaptized.text' => 'En, du følger, bliver døbt.',
 			'journey.steps.firstSending.title' => 'Til regnskab',
@@ -9759,8 +9818,6 @@ extension on TranslationsDa {
 			'gamification.next.eyebrow' => 'Næste mærkepunkt',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} af ${total}',
 			'gamification.next.allReached' => 'Du har nået alle de mærkepunkter, der er åbne for dig. Vejen fortsætter, dag efter dag.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} kort af ${total}', other: '${n} kort af ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} rapport tilbage', other: '${n} rapporter tilbage', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} trin tilbage', other: '${n} trin tilbage', ), 

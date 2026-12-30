@@ -44,8 +44,8 @@ void main() {
       financesApi: FakeFinancesApi()..savedProfile = const FinanceProfile(),
     );
     await openSpace(tester, 'Mes finances');
-    await scrollTo(tester, find.text('Sagesse financière'));
-    await tester.tap(find.text('Sagesse financière'));
+    await scrollTo(tester, find.text('Sagesse du jour'));
+    await tester.tap(find.text('Sagesse du jour'));
     await tester.pumpAndSettle();
   }
 

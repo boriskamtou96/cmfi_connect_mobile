@@ -2145,24 +2145,16 @@ class _Translations$finances$zh_Hant extends Translations$finances$zh {
 	@override late final _Translations$finances$envelopes$zh_Hant envelopes = _Translations$finances$envelopes$zh_Hant._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => '收入';
-	@override String get titheDue => '本月應獻的十分之一';
 	@override String get titheAhead => '十一奉獻：已提前';
-	@override String get titheGiven => '已獻的十分之一';
-	@override String get offeringGiven => '奉獻';
-	@override String get faithful => '在十一奉獻上忠心';
 	@override String left({required Object amount}) => '還剩 ${amount}';
 	@override String over({required Object amount}) => '超出 ${amount}';
 	@override String plannedTitle({required Object name}) => '「${name}」的預算';
 	@override String get plannedLabel => '本月預算金額';
 	@override String get addEnvelope => '新增信封';
 	@override String get envelopeName => '信封名稱';
-	@override String get savingsTitle => '儲蓄';
 	@override String savedThisMonth({required Object percent}) => '本月收入的 ${percent}';
-	@override String savingsGoal({required Object percent}) => '目標：${percent}';
 	@override String get savingsBalance => '總儲蓄';
 	@override String get entriesTitle => '紀錄';
-	@override String get noEntries => '本月沒有紀錄。點 + 記下一筆收入、十一奉獻或支出。';
-	@override String get addEntry => '記一筆';
 	@override String get editEntry => '編輯紀錄';
 	@override String get amount => '金額';
 	@override String get day => '日期';
@@ -2213,22 +2205,17 @@ class _Translations$finances$zh_Hant extends Translations$finances$zh {
 		other: '6 個步驟中已完成 ${n} 個',
 	);
 	@override late final _Translations$finances$debtSteps$zh_Hant debtSteps = _Translations$finances$debtSteps$zh_Hant._(_root);
-	@override String get flowTitle => '收入與支出';
 	@override String get flowIn => '收入';
 	@override String get flowOut => '支出';
 	@override String get flowGiven => '獻給神';
 	@override String get flowSpent => '已花費';
 	@override String get flowSaved => '已存下';
-	@override String get flowBalance => '本月結餘';
 	@override String get flowOver => '本月支出多於收入。';
-	@override String flowPlanned({required Object amount}) => '預算 ${amount}';
-	@override String get flowPlanHint => '你的計畫只是預留金額，並不會記錄任何東西：點「我的本月計畫」中的一行，記下你奉獻、花費或存下的錢。';
 	@override String get flowTrend => '最近幾個月';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}';
 	@override String get titheDoneTitle => '十分之一已全部獻上！';
 	@override String get amen => '阿們';
 	@override late final _Translations$finances$report$zh_Hant report = _Translations$finances$report$zh_Hant._(_root);
-	@override String get seeReport => '查看本月總結';
 	@override late final _Translations$finances$wisdom$zh_Hant wisdom = _Translations$finances$wisdom$zh_Hant._(_root);
 	@override late final _Translations$finances$categories$zh_Hant categories = _Translations$finances$categories$zh_Hant._(_root);
 	@override late final _Translations$finances$plan$zh_Hant plan = _Translations$finances$plan$zh_Hant._(_root);
@@ -2238,6 +2225,7 @@ class _Translations$finances$zh_Hant extends Translations$finances$zh {
 	@override late final _Translations$finances$export$zh_Hant export = _Translations$finances$export$zh_Hant._(_root);
 	@override late final _Translations$finances$offline$zh_Hant offline = _Translations$finances$offline$zh_Hant._(_root);
 	@override late final _Translations$finances$clear$zh_Hant clear = _Translations$finances$clear$zh_Hant._(_root);
+	@override late final _Translations$finances$board$zh_Hant board = _Translations$finances$board$zh_Hant._(_root);
 }
 
 // Path: fasts
@@ -4645,7 +4633,6 @@ class _Translations$finances$wisdom$zh_Hant extends Translations$finances$wisdom
 	@override String get title => '理財智慧';
 	@override String get intro => '取自聖經和偉大作者、經過驗證的原則，以我們自己的話寫成：幫助你忠心奉獻、儲蓄、脫離債務並好好管理。';
 	@override String get today => '今日原則';
-	@override String todayLine({required Object title}) => '今天：${title}';
 	@override late final _Translations$finances$wisdom$themes$zh_Hant themes = _Translations$finances$wisdom$themes$zh_Hant._(_root);
 	@override String inspiredBy({required Object author}) => '靈感來自 ${author}';
 	@override String get inApp => '在應用程式中';
@@ -4684,9 +4671,9 @@ class _Translations$finances$wisdom$zh_Hant extends Translations$finances$wisdom
 		'也記下你的奉獻：它們會計入你的每月總結。',
 		'在「我的承諾」中設定儲蓄目標，並把每筆存下的錢記為「儲蓄」。',
 		'把這個緩衝當作你的第一筆儲蓄，只在真正緊急時才動用（「提領」）。',
-		'看看「收入與支出」中的「已花費」：小筆的金額會累積成大數目。',
+		'看看「我的本月」中的「生活」：小筆的金額會累積成大數目。',
 		'月初時給每個信封一個金額；下個月會沿用。',
-		'讓「本月結餘」保持在零以上。',
+		'讓「你還剩」保持在零以上。',
 		'在「債務」中勾選 6 個步驟的第一步：「列出我所有的債務」。',
 		'在「債務」中最小的排在最前面：記下你的每一筆還款。',
 		'要買不在任何信封裡的東西之前，先等一天並禱告。',
@@ -4763,7 +4750,6 @@ class _Translations$finances$plan$zh_Hant extends Translations$finances$plan$zh 
 	@override String overIncome({required Object amount}) => '你的規劃比收入多出 ${amount}。';
 	@override String get advised => '建議計畫';
 	@override String get aboveBenchmark => '高於參考值';
-	@override String get titheToGive => '本月應獻';
 	@override String get planned => '預算';
 	@override String get spent => '已花費';
 	@override String get left => '剩餘';
@@ -4795,9 +4781,6 @@ class _Translations$finances$envelopeForm$zh_Hant extends Translations$finances$
 	final TranslationsZhHant _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => '「${name}」的選項';
-	@override String get edit => '編輯';
-	@override String get remove => '刪除';
 	@override String get addTitle => '新信封';
 	@override String get editTitle => '編輯信封';
 	@override String get nameRequired => '請為信封命名。';
@@ -5002,6 +4985,57 @@ class _Translations$finances$clear$zh_Hant extends Translations$finances$clear$z
 	@override String get confirm => '歸零';
 	@override String get done => '本月已歸零';
 	@override String get undo => '復原';
+}
+
+// Path: finances.board
+class _Translations$finances$board$zh_Hant extends Translations$finances$board$zh {
+	_Translations$finances$board$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => '你還剩';
+	@override String get empty => '本月尚無紀錄';
+	@override String out({required Object amount}) => '已支出 ${amount}';
+	@override String ofIncoming({required Object amount}) => '共收到 ${amount}';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => '奉獻 ${given}，儲蓄 ${saved}，花費 ${spent}，共收到 ${incoming}';
+	@override String get tabMonth => '我的本月';
+	@override String get tabBalance => '總結';
+	@override String doneOf({required Object done, required Object planned}) => '${done} / ${planned}';
+	@override String get faithful => '本月忠心';
+	@override String unplanned({required Object names}) => '${names}：沒有規劃';
+	@override String get planHint => '你的計畫只是預留金額，並不會記錄任何東西：點一行，記下你奉獻、存下或花費的錢。';
+	@override String get wisdom => '今日智慧';
+	@override String get startTitle => '先記下你的收入';
+	@override String get startText => '記下你收到的錢：計畫會自動填好，神居首位。';
+	@override String get readyTitle => '你的計畫已準備好';
+	@override String get readySave => '緊接在神之後';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} 個信封',
+	);
+	@override String toShare({required Object percent}) => '${percent} 待分配';
+	@override String get gifts => '奉獻';
+	@override String get expenses => '支出';
+	@override String get clearKept => '你的信封和債務都會保留。';
+	@override String get noEntriesTitle => '本月沒有紀錄';
+	@override String get noEntriesText => '你用下方按鈕記下的內容，會一天天出現在這裡。';
+	@override String get noteExpense => '記一筆支出';
+	@override String get noteIncome => '記一筆收入';
+	@override String get noteGift => '記一筆奉獻';
+	@override String get noteSaving => '記一筆儲蓄';
+	@override String get gift => '奉獻';
+	@override String beforeGod({required Object month}) => '${month}在神面前';
+	@override String get share => '分享我的總結';
+	@override String get shareHint => '不含任何金額，除非你自己加上。';
+	@override String get setAside => '存下';
+	@override String get takeBack => '提領';
+	@override String get whichEnvelope => '哪個信封？';
+	@override String get whichDay => '哪一天？';
+	@override String get yesterday => '昨天';
+	@override String get otherDay => '其他日期';
+	@override String get missingAmount => '請寫下金額。';
+	@override String get missingEnvelope => '請選擇一個信封。';
+	@override String get given => '已奉獻';
 }
 
 // Path: journey.groups
@@ -9074,26 +9108,18 @@ extension on TranslationsZhHant {
 			'finances.envelopes.leisure' => '外出',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => '收入',
-			'finances.titheDue' => '本月應獻的十分之一',
 			'finances.titheAhead' => '十一奉獻：已提前',
+			'finances.left' => ({required Object amount}) => '還剩 ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => '已獻的十分之一',
-			'finances.offeringGiven' => '奉獻',
-			'finances.faithful' => '在十一奉獻上忠心',
-			'finances.left' => ({required Object amount}) => '還剩 ${amount}',
 			'finances.over' => ({required Object amount}) => '超出 ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => '「${name}」的預算',
 			'finances.plannedLabel' => '本月預算金額',
 			'finances.addEnvelope' => '新增信封',
 			'finances.envelopeName' => '信封名稱',
-			'finances.savingsTitle' => '儲蓄',
 			'finances.savedThisMonth' => ({required Object percent}) => '本月收入的 ${percent}',
-			'finances.savingsGoal' => ({required Object percent}) => '目標：${percent}',
 			'finances.savingsBalance' => '總儲蓄',
 			'finances.entriesTitle' => '紀錄',
-			'finances.noEntries' => '本月沒有紀錄。點 + 記下一筆收入、十一奉獻或支出。',
-			'finances.addEntry' => '記一筆',
 			'finances.editEntry' => '編輯紀錄',
 			'finances.amount' => '金額',
 			'finances.day' => '日期',
@@ -9152,16 +9178,12 @@ extension on TranslationsZhHant {
 			'finances.debtSteps.means' => '求神賜下還債的途徑',
 			'finances.debtSteps.plan' => '規劃還款',
 			'finances.debtSteps.repay' => '一筆接一筆還清債務',
-			'finances.flowTitle' => '收入與支出',
 			'finances.flowIn' => '收入',
 			'finances.flowOut' => '支出',
 			'finances.flowGiven' => '獻給神',
 			'finances.flowSpent' => '已花費',
 			'finances.flowSaved' => '已存下',
-			'finances.flowBalance' => '本月結餘',
 			'finances.flowOver' => '本月支出多於收入。',
-			'finances.flowPlanned' => ({required Object amount}) => '預算 ${amount}',
-			'finances.flowPlanHint' => '你的計畫只是預留金額，並不會記錄任何東西：點「我的本月計畫」中的一行，記下你奉獻、花費或存下的錢。',
 			'finances.flowTrend' => '最近幾個月',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}：收入 ${incoming}，支出 ${outgoing}',
 			'finances.titheDoneTitle' => '十分之一已全部獻上！',
@@ -9193,11 +9215,9 @@ extension on TranslationsZhHant {
 			'finances.report.asText' => '以文字',
 			'finances.report.brand' => 'CMFI Connect · 我的財務',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '已還清 ${n} 筆', ), 
-			'finances.seeReport' => '查看本月總結',
 			'finances.wisdom.title' => '理財智慧',
 			'finances.wisdom.intro' => '取自聖經和偉大作者、經過驗證的原則，以我們自己的話寫成：幫助你忠心奉獻、儲蓄、脫離債務並好好管理。',
 			'finances.wisdom.today' => '今日原則',
-			'finances.wisdom.todayLine' => ({required Object title}) => '今天：${title}',
 			'finances.wisdom.themes.all' => '全部',
 			'finances.wisdom.themes.heart' => '心態',
 			'finances.wisdom.themes.give' => '奉獻',
@@ -9236,9 +9256,9 @@ extension on TranslationsZhHant {
 			'finances.wisdom.practices.2' => '也記下你的奉獻：它們會計入你的每月總結。',
 			'finances.wisdom.practices.3' => '在「我的承諾」中設定儲蓄目標，並把每筆存下的錢記為「儲蓄」。',
 			'finances.wisdom.practices.4' => '把這個緩衝當作你的第一筆儲蓄，只在真正緊急時才動用（「提領」）。',
-			'finances.wisdom.practices.5' => '看看「收入與支出」中的「已花費」：小筆的金額會累積成大數目。',
+			'finances.wisdom.practices.5' => '看看「我的本月」中的「生活」：小筆的金額會累積成大數目。',
 			'finances.wisdom.practices.6' => '月初時給每個信封一個金額；下個月會沿用。',
-			'finances.wisdom.practices.7' => '讓「本月結餘」保持在零以上。',
+			'finances.wisdom.practices.7' => '讓「你還剩」保持在零以上。',
 			'finances.wisdom.practices.8' => '在「債務」中勾選 6 個步驟的第一步：「列出我所有的債務」。',
 			'finances.wisdom.practices.9' => '在「債務」中最小的排在最前面：記下你的每一筆還款。',
 			'finances.wisdom.practices.10' => '要買不在任何信封裡的東西之前，先等一天並禱告。',
@@ -9292,7 +9312,6 @@ extension on TranslationsZhHant {
 			'finances.plan.overIncome' => ({required Object amount}) => '你的規劃比收入多出 ${amount}。',
 			'finances.plan.advised' => '建議計畫',
 			'finances.plan.aboveBenchmark' => '高於參考值',
-			'finances.plan.titheToGive' => '本月應獻',
 			'finances.plan.planned' => '預算',
 			'finances.plan.spent' => '已花費',
 			'finances.plan.left' => '剩餘',
@@ -9315,9 +9334,6 @@ extension on TranslationsZhHant {
 			'finances.plan.percentInvalid' => '介於 0 到 100 之間。',
 			'finances.plan.percentSaved' => '百分比已儲存',
 			'finances.plan.monthSaved' => '本月金額已儲存',
-			'finances.envelopeForm.menu' => ({required Object name}) => '「${name}」的選項',
-			'finances.envelopeForm.edit' => '編輯',
-			'finances.envelopeForm.remove' => '刪除',
 			'finances.envelopeForm.addTitle' => '新信封',
 			'finances.envelopeForm.editTitle' => '編輯信封',
 			'finances.envelopeForm.nameRequired' => '請為信封命名。',
@@ -9464,6 +9480,46 @@ extension on TranslationsZhHant {
 			'finances.clear.confirm' => '歸零',
 			'finances.clear.done' => '本月已歸零',
 			'finances.clear.undo' => '復原',
+			'finances.board.left' => '你還剩',
+			'finances.board.empty' => '本月尚無紀錄',
+			'finances.board.out' => ({required Object amount}) => '已支出 ${amount}',
+			'finances.board.ofIncoming' => ({required Object amount}) => '共收到 ${amount}',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => '奉獻 ${given}，儲蓄 ${saved}，花費 ${spent}，共收到 ${incoming}',
+			'finances.board.tabMonth' => '我的本月',
+			'finances.board.tabBalance' => '總結',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} / ${planned}',
+			'finances.board.faithful' => '本月忠心',
+			'finances.board.unplanned' => ({required Object names}) => '${names}：沒有規劃',
+			'finances.board.planHint' => '你的計畫只是預留金額，並不會記錄任何東西：點一行，記下你奉獻、存下或花費的錢。',
+			'finances.board.wisdom' => '今日智慧',
+			'finances.board.startTitle' => '先記下你的收入',
+			'finances.board.startText' => '記下你收到的錢：計畫會自動填好，神居首位。',
+			'finances.board.readyTitle' => '你的計畫已準備好',
+			'finances.board.readySave' => '緊接在神之後',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 個信封', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} 待分配',
+			'finances.board.gifts' => '奉獻',
+			'finances.board.expenses' => '支出',
+			'finances.board.clearKept' => '你的信封和債務都會保留。',
+			'finances.board.noEntriesTitle' => '本月沒有紀錄',
+			'finances.board.noEntriesText' => '你用下方按鈕記下的內容，會一天天出現在這裡。',
+			'finances.board.noteExpense' => '記一筆支出',
+			'finances.board.noteIncome' => '記一筆收入',
+			'finances.board.noteGift' => '記一筆奉獻',
+			'finances.board.noteSaving' => '記一筆儲蓄',
+			'finances.board.gift' => '奉獻',
+			'finances.board.beforeGod' => ({required Object month}) => '${month}在神面前',
+			'finances.board.share' => '分享我的總結',
+			'finances.board.shareHint' => '不含任何金額，除非你自己加上。',
+			'finances.board.setAside' => '存下',
+			'finances.board.takeBack' => '提領',
+			'finances.board.whichEnvelope' => '哪個信封？',
+			'finances.board.whichDay' => '哪一天？',
+			'finances.board.yesterday' => '昨天',
+			'finances.board.otherDay' => '其他日期',
+			'finances.board.missingAmount' => '請寫下金額。',
+			'finances.board.missingEnvelope' => '請選擇一個信封。',
+			'finances.board.given' => '已奉獻',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '為神分別出來：選擇你的禁食方式和禁食的目的。每守住一天，都會計入你的報告。',
 			'fasts.kind' => '你的禁食',
@@ -9568,6 +9624,8 @@ extension on TranslationsZhHant {
 			'journey.steps.firstSoul.title' => '撒種的人',
 			'journey.steps.firstSoul.text' => '開始跟進你的第一個靈魂。',
 			'journey.steps.tenSouls.title' => '跟進十個靈魂',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.tenSouls.text' => '在靈魂跟進中跟進 10 個人。',
 			'journey.steps.soulBaptized.title' => '一個靈魂受洗',
 			'journey.steps.soulBaptized.text' => '你跟進的人受洗了。',
@@ -9590,8 +9648,6 @@ extension on TranslationsZhHant {
 			'gamification.next.title' => '你的下一個里程碑',
 			'gamification.next.eyebrow' => '下一個里程碑',
 			'gamification.next.family' => ({required Object total, required Object done}) => '${total} 個中完成 ${done} 個',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.allReached' => '你已經達成所有開放的里程碑。這條路還會繼續，一天接著一天。',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${total} 張中有 ${n} 張卡片', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '還差 ${n} 份報告', ), 

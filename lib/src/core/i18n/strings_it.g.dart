@@ -2237,24 +2237,16 @@ class _Translations$finances$it extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$it envelopes = _Translations$finances$envelopes$it._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => 'Entrate';
-	@override String get titheDue => 'Decima dovuta questo mese';
 	@override String get titheAhead => 'Decima: in anticipo';
-	@override String get titheGiven => 'Decima data';
-	@override String get offeringGiven => 'Offerta';
-	@override String get faithful => 'Fedele nella decima';
 	@override String left({required Object amount}) => '${amount} rimasti';
 	@override String over({required Object amount}) => 'Superato di ${amount}';
 	@override String plannedTitle({required Object name}) => 'Previsto per «${name}»';
 	@override String get plannedLabel => 'Importo previsto questo mese';
 	@override String get addEnvelope => 'Aggiungi una busta';
 	@override String get envelopeName => 'Nome della busta';
-	@override String get savingsTitle => 'Risparmi';
 	@override String savedThisMonth({required Object percent}) => '${percent} delle tue entrate questo mese';
-	@override String savingsGoal({required Object percent}) => 'Obiettivo: ${percent}';
 	@override String get savingsBalance => 'Totale risparmiato';
 	@override String get entriesTitle => 'Movimenti';
-	@override String get noEntries => 'Nessun movimento questo mese. Tocca + per annotare un\'entrata, una decima o una spesa.';
-	@override String get addEntry => 'Annota un movimento';
 	@override String get editEntry => 'Modifica il movimento';
 	@override String get amount => 'Importo';
 	@override String get day => 'Giorno';
@@ -2306,22 +2298,17 @@ class _Translations$finances$it extends Translations$finances$fr {
 		other: '${n} passi su 6',
 	);
 	@override late final _Translations$finances$debtSteps$it debtSteps = _Translations$finances$debtSteps$it._(_root);
-	@override String get flowTitle => 'Entrate e uscite';
 	@override String get flowIn => 'Entrate';
 	@override String get flowOut => 'Uscite';
 	@override String get flowGiven => 'Dato a Dio';
 	@override String get flowSpent => 'Speso';
 	@override String get flowSaved => 'Messo da parte';
-	@override String get flowBalance => 'Rimasto questo mese';
 	@override String get flowOver => 'Questo mese è uscito più di quanto è entrato.';
-	@override String flowPlanned({required Object amount}) => 'su ${amount} previsti';
-	@override String get flowPlanHint => 'Il tuo piano mette da parte degli importi ma non registra nulla: tocca una riga di «Il mio piano del mese» per annotare ciò che hai dato, speso o risparmiato.';
 	@override String get flowTrend => 'Ultimi mesi';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: entrate ${incoming}, uscite ${outgoing}';
 	@override String get titheDoneTitle => 'Decima data per intero!';
 	@override String get amen => 'Amen';
 	@override late final _Translations$finances$report$it report = _Translations$finances$report$it._(_root);
-	@override String get seeReport => 'Vedi il riepilogo del mese';
 	@override late final _Translations$finances$wisdom$it wisdom = _Translations$finances$wisdom$it._(_root);
 	@override late final _Translations$finances$categories$it categories = _Translations$finances$categories$it._(_root);
 	@override late final _Translations$finances$plan$it plan = _Translations$finances$plan$it._(_root);
@@ -2331,6 +2318,7 @@ class _Translations$finances$it extends Translations$finances$fr {
 	@override late final _Translations$finances$export$it export = _Translations$finances$export$it._(_root);
 	@override late final _Translations$finances$offline$it offline = _Translations$finances$offline$it._(_root);
 	@override late final _Translations$finances$clear$it clear = _Translations$finances$clear$it._(_root);
+	@override late final _Translations$finances$board$it board = _Translations$finances$board$it._(_root);
 }
 
 // Path: fasts
@@ -4787,7 +4775,6 @@ class _Translations$finances$wisdom$it extends Translations$finances$wisdom$fr {
 	@override String get title => 'Saggezza finanziaria';
 	@override String get intro => 'Principi collaudati tratti dalla Bibbia e da grandi autori, con parole nostre: dare fedelmente, risparmiare, uscire dai debiti e amministrare bene.';
 	@override String get today => 'Principio del giorno';
-	@override String todayLine({required Object title}) => 'Oggi: ${title}';
 	@override late final _Translations$finances$wisdom$themes$it themes = _Translations$finances$wisdom$themes$it._(_root);
 	@override String inspiredBy({required Object author}) => 'Ispirato a ${author}';
 	@override String get inApp => 'Nell\'app';
@@ -4826,9 +4813,9 @@ class _Translations$finances$wisdom$it extends Translations$finances$wisdom$fr {
 		'Annota anche le tue offerte: contano nel riepilogo del mese.',
 		'Fissa il tuo obiettivo di risparmio in «I miei impegni» e annota ogni somma messa da parte come «Risparmio».',
 		'Fai di questo cuscinetto il tuo primo risparmio e toccalo solo per una vera emergenza («Prelievo»).',
-		'Guarda «Speso» in «Entrate e uscite»: le piccole righe fanno le grandi somme.',
+		'Guarda «Vivere» in «Il mio mese»: le piccole righe fanno le grandi somme.',
 		'All\'inizio del mese, dai un importo a ogni busta; il mese successivo li riprende.',
-		'Mantieni «Rimasto questo mese» sopra lo zero.',
+		'Mantieni «Ti restano» sopra lo zero.',
 		'In «Debiti», spunta il primo dei 6 passi: «Elencare tutti i miei debiti».',
 		'In «Debiti», il più piccolo viene per primo: annota ciascuno dei tuoi rimborsi.',
 		'Prima di un acquisto che non rientra in nessuna busta, aspetta un giorno e prega.',
@@ -4905,7 +4892,6 @@ class _Translations$finances$plan$it extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Prevedi ${amount} in più delle tue entrate.';
 	@override String get advised => 'Piano consigliato';
 	@override String get aboveBenchmark => 'Sopra il riferimento';
-	@override String get titheToGive => 'Da dare questo mese';
 	@override String get planned => 'Previsto';
 	@override String get spent => 'Speso';
 	@override String get left => 'Rimasto';
@@ -4937,9 +4923,6 @@ class _Translations$finances$envelopeForm$it extends Translations$finances$envel
 	final TranslationsIt _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Opzioni per «${name}»';
-	@override String get edit => 'Modifica';
-	@override String get remove => 'Elimina';
 	@override String get addTitle => 'Nuova busta';
 	@override String get editTitle => 'Modifica la busta';
 	@override String get nameRequired => 'Dai un nome alla busta.';
@@ -5146,6 +5129,58 @@ class _Translations$finances$clear$it extends Translations$finances$clear$fr {
 	@override String get confirm => 'Azzera';
 	@override String get done => 'Il mese è azzerato';
 	@override String get undo => 'Annulla';
+}
+
+// Path: finances.board
+class _Translations$finances$board$it extends Translations$finances$board$fr {
+	_Translations$finances$board$it._(TranslationsIt root) : this._root = root, super.internal(root);
+
+	final TranslationsIt _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Ti restano';
+	@override String get empty => 'Niente di annotato questo mese';
+	@override String out({required Object amount}) => '${amount} usciti';
+	@override String ofIncoming({required Object amount}) => 'su ${amount} ricevuti';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Dato ${given}, risparmiato ${saved}, speso ${spent}, su ${incoming} ricevuti';
+	@override String get tabMonth => 'Il mio mese';
+	@override String get tabBalance => 'Riepilogo';
+	@override String doneOf({required Object done, required Object planned}) => '${done} su ${planned}';
+	@override String get faithful => 'Fedele questo mese';
+	@override String unplanned({required Object names}) => '${names}: niente di previsto';
+	@override String get planHint => 'Il tuo piano mette da parte degli importi ma non registra nulla: tocca una riga per annotare ciò che hai dato, risparmiato o speso.';
+	@override String get wisdom => 'Saggezza del giorno';
+	@override String get startTitle => 'Comincia dalle tue entrate';
+	@override String get startText => 'Annota ciò che hai ricevuto: il tuo piano si compila da solo, Dio per primo.';
+	@override String get readyTitle => 'Il tuo piano è pronto';
+	@override String get readySave => 'Subito dopo Dio';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n,
+		one: '${n} busta',
+		other: '${n} buste',
+	);
+	@override String toShare({required Object percent}) => '${percent} da distribuire';
+	@override String get gifts => 'Offerte';
+	@override String get expenses => 'Spese';
+	@override String get clearKept => 'Le tue buste e i tuoi debiti restano.';
+	@override String get noEntriesTitle => 'Nessun movimento questo mese';
+	@override String get noEntriesText => 'Ciò che annoti con i pulsanti in basso arriva qui, giorno dopo giorno.';
+	@override String get noteExpense => 'Annota una spesa';
+	@override String get noteIncome => 'Annota un\'entrata';
+	@override String get noteGift => 'Annota un\'offerta';
+	@override String get noteSaving => 'Annota un risparmio';
+	@override String get gift => 'Dono';
+	@override String beforeGod({required Object month}) => '${month} davanti a Dio';
+	@override String get share => 'Condividi il mio riepilogo';
+	@override String get shareHint => 'Senza alcun importo, a meno che tu non li aggiunga.';
+	@override String get setAside => 'Mettere da parte';
+	@override String get takeBack => 'Prelevare';
+	@override String get whichEnvelope => 'Quale busta?';
+	@override String get whichDay => 'Quale giorno?';
+	@override String get yesterday => 'Ieri';
+	@override String get otherDay => 'Altro giorno';
+	@override String get missingAmount => 'Scrivi un importo.';
+	@override String get missingEnvelope => 'Scegli una busta.';
+	@override String get given => 'Data';
 }
 
 // Path: journey.groups
@@ -9243,26 +9278,18 @@ extension on TranslationsIt {
 			'finances.envelopes.leisure' => 'Uscite',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'Entrate',
-			'finances.titheDue' => 'Decima dovuta questo mese',
 			'finances.titheAhead' => 'Decima: in anticipo',
+			'finances.left' => ({required Object amount}) => '${amount} rimasti',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Decima data',
-			'finances.offeringGiven' => 'Offerta',
-			'finances.faithful' => 'Fedele nella decima',
-			'finances.left' => ({required Object amount}) => '${amount} rimasti',
 			'finances.over' => ({required Object amount}) => 'Superato di ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Previsto per «${name}»',
 			'finances.plannedLabel' => 'Importo previsto questo mese',
 			'finances.addEnvelope' => 'Aggiungi una busta',
 			'finances.envelopeName' => 'Nome della busta',
-			'finances.savingsTitle' => 'Risparmi',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} delle tue entrate questo mese',
-			'finances.savingsGoal' => ({required Object percent}) => 'Obiettivo: ${percent}',
 			'finances.savingsBalance' => 'Totale risparmiato',
 			'finances.entriesTitle' => 'Movimenti',
-			'finances.noEntries' => 'Nessun movimento questo mese. Tocca + per annotare un\'entrata, una decima o una spesa.',
-			'finances.addEntry' => 'Annota un movimento',
 			'finances.editEntry' => 'Modifica il movimento',
 			'finances.amount' => 'Importo',
 			'finances.day' => 'Giorno',
@@ -9321,16 +9348,12 @@ extension on TranslationsIt {
 			'finances.debtSteps.means' => 'Pregare per i mezzi per rimborsare',
 			'finances.debtSteps.plan' => 'Pianificare i rimborsi',
 			'finances.debtSteps.repay' => 'Rimborsare un debito dopo l\'altro',
-			'finances.flowTitle' => 'Entrate e uscite',
 			'finances.flowIn' => 'Entrate',
 			'finances.flowOut' => 'Uscite',
 			'finances.flowGiven' => 'Dato a Dio',
 			'finances.flowSpent' => 'Speso',
 			'finances.flowSaved' => 'Messo da parte',
-			'finances.flowBalance' => 'Rimasto questo mese',
 			'finances.flowOver' => 'Questo mese è uscito più di quanto è entrato.',
-			'finances.flowPlanned' => ({required Object amount}) => 'su ${amount} previsti',
-			'finances.flowPlanHint' => 'Il tuo piano mette da parte degli importi ma non registra nulla: tocca una riga di «Il mio piano del mese» per annotare ciò che hai dato, speso o risparmiato.',
 			'finances.flowTrend' => 'Ultimi mesi',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: entrate ${incoming}, uscite ${outgoing}',
 			'finances.titheDoneTitle' => 'Decima data per intero!',
@@ -9362,11 +9385,9 @@ extension on TranslationsIt {
 			'finances.report.asText' => 'Come testo',
 			'finances.report.brand' => 'CMFI Connect · Le mie finanze',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} saldato', other: '${n} saldati', ), 
-			'finances.seeReport' => 'Vedi il riepilogo del mese',
 			'finances.wisdom.title' => 'Saggezza finanziaria',
 			'finances.wisdom.intro' => 'Principi collaudati tratti dalla Bibbia e da grandi autori, con parole nostre: dare fedelmente, risparmiare, uscire dai debiti e amministrare bene.',
 			'finances.wisdom.today' => 'Principio del giorno',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'Oggi: ${title}',
 			'finances.wisdom.themes.all' => 'Tutto',
 			'finances.wisdom.themes.heart' => 'Il cuore',
 			'finances.wisdom.themes.give' => 'Dare',
@@ -9405,9 +9426,9 @@ extension on TranslationsIt {
 			'finances.wisdom.practices.2' => 'Annota anche le tue offerte: contano nel riepilogo del mese.',
 			'finances.wisdom.practices.3' => 'Fissa il tuo obiettivo di risparmio in «I miei impegni» e annota ogni somma messa da parte come «Risparmio».',
 			'finances.wisdom.practices.4' => 'Fai di questo cuscinetto il tuo primo risparmio e toccalo solo per una vera emergenza («Prelievo»).',
-			'finances.wisdom.practices.5' => 'Guarda «Speso» in «Entrate e uscite»: le piccole righe fanno le grandi somme.',
+			'finances.wisdom.practices.5' => 'Guarda «Vivere» in «Il mio mese»: le piccole righe fanno le grandi somme.',
 			'finances.wisdom.practices.6' => 'All\'inizio del mese, dai un importo a ogni busta; il mese successivo li riprende.',
-			'finances.wisdom.practices.7' => 'Mantieni «Rimasto questo mese» sopra lo zero.',
+			'finances.wisdom.practices.7' => 'Mantieni «Ti restano» sopra lo zero.',
 			'finances.wisdom.practices.8' => 'In «Debiti», spunta il primo dei 6 passi: «Elencare tutti i miei debiti».',
 			'finances.wisdom.practices.9' => 'In «Debiti», il più piccolo viene per primo: annota ciascuno dei tuoi rimborsi.',
 			'finances.wisdom.practices.10' => 'Prima di un acquisto che non rientra in nessuna busta, aspetta un giorno e prega.',
@@ -9461,7 +9482,6 @@ extension on TranslationsIt {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Prevedi ${amount} in più delle tue entrate.',
 			'finances.plan.advised' => 'Piano consigliato',
 			'finances.plan.aboveBenchmark' => 'Sopra il riferimento',
-			'finances.plan.titheToGive' => 'Da dare questo mese',
 			'finances.plan.planned' => 'Previsto',
 			'finances.plan.spent' => 'Speso',
 			'finances.plan.left' => 'Rimasto',
@@ -9484,9 +9504,6 @@ extension on TranslationsIt {
 			'finances.plan.percentInvalid' => 'Tra 0 e 100.',
 			'finances.plan.percentSaved' => 'Percentuale salvata',
 			'finances.plan.monthSaved' => 'Importo del mese salvato',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Opzioni per «${name}»',
-			'finances.envelopeForm.edit' => 'Modifica',
-			'finances.envelopeForm.remove' => 'Elimina',
 			'finances.envelopeForm.addTitle' => 'Nuova busta',
 			'finances.envelopeForm.editTitle' => 'Modifica la busta',
 			'finances.envelopeForm.nameRequired' => 'Dai un nome alla busta.',
@@ -9632,6 +9649,46 @@ extension on TranslationsIt {
 			'finances.clear.confirm' => 'Azzera',
 			'finances.clear.done' => 'Il mese è azzerato',
 			'finances.clear.undo' => 'Annulla',
+			'finances.board.left' => 'Ti restano',
+			'finances.board.empty' => 'Niente di annotato questo mese',
+			'finances.board.out' => ({required Object amount}) => '${amount} usciti',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'su ${amount} ricevuti',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Dato ${given}, risparmiato ${saved}, speso ${spent}, su ${incoming} ricevuti',
+			'finances.board.tabMonth' => 'Il mio mese',
+			'finances.board.tabBalance' => 'Riepilogo',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} su ${planned}',
+			'finances.board.faithful' => 'Fedele questo mese',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: niente di previsto',
+			'finances.board.planHint' => 'Il tuo piano mette da parte degli importi ma non registra nulla: tocca una riga per annotare ciò che hai dato, risparmiato o speso.',
+			'finances.board.wisdom' => 'Saggezza del giorno',
+			'finances.board.startTitle' => 'Comincia dalle tue entrate',
+			'finances.board.startText' => 'Annota ciò che hai ricevuto: il tuo piano si compila da solo, Dio per primo.',
+			'finances.board.readyTitle' => 'Il tuo piano è pronto',
+			'finances.board.readySave' => 'Subito dopo Dio',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} busta', other: '${n} buste', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} da distribuire',
+			'finances.board.gifts' => 'Offerte',
+			'finances.board.expenses' => 'Spese',
+			'finances.board.clearKept' => 'Le tue buste e i tuoi debiti restano.',
+			'finances.board.noEntriesTitle' => 'Nessun movimento questo mese',
+			'finances.board.noEntriesText' => 'Ciò che annoti con i pulsanti in basso arriva qui, giorno dopo giorno.',
+			'finances.board.noteExpense' => 'Annota una spesa',
+			'finances.board.noteIncome' => 'Annota un\'entrata',
+			'finances.board.noteGift' => 'Annota un\'offerta',
+			'finances.board.noteSaving' => 'Annota un risparmio',
+			'finances.board.gift' => 'Dono',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} davanti a Dio',
+			'finances.board.share' => 'Condividi il mio riepilogo',
+			'finances.board.shareHint' => 'Senza alcun importo, a meno che tu non li aggiunga.',
+			'finances.board.setAside' => 'Mettere da parte',
+			'finances.board.takeBack' => 'Prelevare',
+			'finances.board.whichEnvelope' => 'Quale busta?',
+			'finances.board.whichDay' => 'Quale giorno?',
+			'finances.board.yesterday' => 'Ieri',
+			'finances.board.otherDay' => 'Altro giorno',
+			'finances.board.missingAmount' => 'Scrivi un importo.',
+			'finances.board.missingEnvelope' => 'Scegli una busta.',
+			'finances.board.given' => 'Data',
 			'fasts.title' => 'I miei digiuni',
 			'fasts.intro' => 'Mettiti da parte per Dio: scegli il tuo digiuno e per cosa digiuni. Ogni giorno mantenuto conta nel tuo rapporto.',
 			'fasts.kind' => 'Il tuo digiuno',
@@ -9737,6 +9794,8 @@ extension on TranslationsIt {
 			'journey.steps.firstSoul.text' => 'Segui la tua prima anima.',
 			'journey.steps.tenSouls.title' => 'Dieci anime seguite',
 			'journey.steps.tenSouls.text' => 'Segui 10 persone nella cura delle anime.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.soulBaptized.title' => 'Un\'anima battezzata',
 			'journey.steps.soulBaptized.text' => 'Qualcuno che segui arriva al battesimo.',
 			'journey.steps.firstSending.title' => 'Responsabile',
@@ -9759,8 +9818,6 @@ extension on TranslationsIt {
 			'gamification.next.eyebrow' => 'Prossimo traguardo',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} su ${total}',
 			'gamification.next.allReached' => 'Hai raggiunto tutti i traguardi aperti per te. Il cammino continua, giorno dopo giorno.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: '${n} carta su ${total}', other: '${n} carte su ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: 'Manca ${n} rapporto', other: 'Mancano ${n} rapporti', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('it'))(n, one: 'Manca ${n} passo', other: 'Mancano ${n} passi', ), 

@@ -18,7 +18,7 @@ import '../../domain/finance.dart';
 import '../../domain/month_plan.dart';
 import 'entry_sheet.dart';
 import 'finance_card.dart';
-import 'plan_card.dart';
+import 'plan_lines.dart';
 import 'plan_overview.dart';
 
 /// What the member left in the advised plan when touching « Appliquer ».

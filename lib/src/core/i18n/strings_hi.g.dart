@@ -2233,24 +2233,16 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$hi envelopes = _Translations$finances$envelopes$hi._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => 'आय';
-	@override String get titheDue => 'इस महीने बकाया दशमांश';
 	@override String get titheAhead => 'दशमांश: पहले से दिया';
-	@override String get titheGiven => 'दिया गया दशमांश';
-	@override String get offeringGiven => 'भेंट';
-	@override String get faithful => 'दशमांश में विश्वासयोग्य';
 	@override String left({required Object amount}) => '${amount} बाकी';
 	@override String over({required Object amount}) => '${amount} से ज़्यादा';
 	@override String plannedTitle({required Object name}) => '“${name}” के लिए तय';
 	@override String get plannedLabel => 'इस महीने तय राशि';
 	@override String get addEnvelope => 'लिफ़ाफ़ा जोड़ो';
 	@override String get envelopeName => 'लिफ़ाफ़े का नाम';
-	@override String get savingsTitle => 'बचत';
 	@override String savedThisMonth({required Object percent}) => 'इस महीने तुम्हारी आय का ${percent}';
-	@override String savingsGoal({required Object percent}) => 'लक्ष्य: ${percent}';
 	@override String get savingsBalance => 'कुल बचत';
 	@override String get entriesTitle => 'लेन-देन';
-	@override String get noEntries => 'इस महीने कोई लेन-देन नहीं। आय, दशमांश या खर्च दर्ज करने के लिए + छुओ।';
-	@override String get addEntry => 'लेन-देन दर्ज करो';
 	@override String get editEntry => 'लेन-देन बदलो';
 	@override String get amount => 'राशि';
 	@override String get day => 'दिन';
@@ -2302,22 +2294,17 @@ class _Translations$finances$hi extends Translations$finances$fr {
 		other: '6 में से ${n} कदम',
 	);
 	@override late final _Translations$finances$debtSteps$hi debtSteps = _Translations$finances$debtSteps$hi._(_root);
-	@override String get flowTitle => 'आमद और खर्च';
 	@override String get flowIn => 'आमद';
 	@override String get flowOut => 'खर्च';
 	@override String get flowGiven => 'परमेश्वर को दिया';
 	@override String get flowSpent => 'खर्च किया';
 	@override String get flowSaved => 'बचाकर रखा';
-	@override String get flowBalance => 'इस महीने बाकी';
 	@override String get flowOver => 'इस महीने आमद से ज़्यादा खर्च हुआ।';
-	@override String flowPlanned({required Object amount}) => '${amount} में से तय';
-	@override String get flowPlanHint => 'तुम्हारी योजना अनुमान लगाती है, कुछ दर्ज नहीं करती: जो तुमने दिया, खर्च किया या बचाया, उसे दर्ज करने के लिए «इस महीने की मेरी योजना» की कोई पंक्ति छुओ।';
 	@override String get flowTrend => 'पिछले कुछ महीने';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: आमद ${incoming}, खर्च ${outgoing}';
 	@override String get titheDoneTitle => 'पूरा दशमांश दे दिया!';
 	@override String get amen => 'आमीन';
 	@override late final _Translations$finances$report$hi report = _Translations$finances$report$hi._(_root);
-	@override String get seeReport => 'महीने का लेखा देखो';
 	@override late final _Translations$finances$wisdom$hi wisdom = _Translations$finances$wisdom$hi._(_root);
 	@override late final _Translations$finances$categories$hi categories = _Translations$finances$categories$hi._(_root);
 	@override late final _Translations$finances$plan$hi plan = _Translations$finances$plan$hi._(_root);
@@ -2327,6 +2314,7 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override late final _Translations$finances$export$hi export = _Translations$finances$export$hi._(_root);
 	@override late final _Translations$finances$offline$hi offline = _Translations$finances$offline$hi._(_root);
 	@override late final _Translations$finances$clear$hi clear = _Translations$finances$clear$hi._(_root);
+	@override late final _Translations$finances$board$hi board = _Translations$finances$board$hi._(_root);
 }
 
 // Path: fasts
@@ -4783,7 +4771,6 @@ class _Translations$finances$wisdom$hi extends Translations$finances$wisdom$fr {
 	@override String get title => 'धन की बुद्धि';
 	@override String get intro => 'बाइबल और महान लेखकों से लिए गए, परखे हुए सिद्धांत, हमारे अपने शब्दों में: विश्वासयोग्यता से देने, बचत करने, कर्ज़ से निकलने और अच्छा प्रबंध करने के लिए।';
 	@override String get today => 'आज का सिद्धांत';
-	@override String todayLine({required Object title}) => 'आज: ${title}';
 	@override late final _Translations$finances$wisdom$themes$hi themes = _Translations$finances$wisdom$themes$hi._(_root);
 	@override String inspiredBy({required Object author}) => '${author} से प्रेरित';
 	@override String get inApp => 'ऐप में';
@@ -4822,9 +4809,9 @@ class _Translations$finances$wisdom$hi extends Translations$finances$wisdom$fr {
 		'अपनी भेंटें भी लिखो: वे तुम्हारे महीने के लेखे में गिनी जाती हैं।',
 		'“मेरी प्रतिबद्धताएँ” में अपना बचत लक्ष्य तय करो, और हर अलग रखी रकम को “बचत” के रूप में लिखो।',
 		'इस सहारे को अपनी पहली बचत बनाओ, और इसे केवल सच्ची आपात स्थिति में छुओ (“निकासी”)।',
-		'“आमद और खर्च” में “खर्च किया” देखो: छोटी पंक्तियाँ ही बड़ी रकम बनाती हैं।',
+		'“मेरा महीना” में “जीना” देखो: छोटी पंक्तियाँ ही बड़ी रकम बनाती हैं।',
 		'महीने की शुरुआत में हर लिफ़ाफ़े को एक रकम दो; अगला महीना उन्हें फिर से ले लेता है।',
-		'“इस महीने बाकी” को शून्य से ऊपर रखो।',
+		'“तुम्हारे पास बचा है” को शून्य से ऊपर रखो।',
 		'“कर्ज़” में 6 कदमों में से पहला चिह्नित करो: “अपने सारे कर्ज़ों की सूची बनाऊँ”।',
 		'“कर्ज़” में सबसे छोटा पहले आता है: अपनी हर अदायगी लिखो।',
 		'किसी ऐसी ख़रीदारी से पहले जो किसी लिफ़ाफ़े में नहीं है, एक दिन रुको और प्रार्थना करो।',
@@ -4901,7 +4888,6 @@ class _Translations$finances$plan$hi extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'तुम अपनी आय से ${amount} ज़्यादा की योजना बना रहे हो।';
 	@override String get advised => 'सुझाई गई योजना';
 	@override String get aboveBenchmark => 'मानक से ऊपर';
-	@override String get titheToGive => 'इस महीने देना है';
 	@override String get planned => 'तय';
 	@override String get spent => 'ख़र्च';
 	@override String get left => 'बाक़ी';
@@ -4933,9 +4919,6 @@ class _Translations$finances$envelopeForm$hi extends Translations$finances$envel
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => '“${name}” के विकल्प';
-	@override String get edit => 'बदलो';
-	@override String get remove => 'हटाओ';
 	@override String get addTitle => 'नया लिफ़ाफ़ा';
 	@override String get editTitle => 'लिफ़ाफ़ा बदलो';
 	@override String get nameRequired => 'लिफ़ाफ़े को एक नाम दो।';
@@ -5132,6 +5115,58 @@ class _Translations$finances$clear$hi extends Translations$finances$clear$fr {
 	@override String get confirm => 'शून्य करो';
 	@override String get done => 'महीना शून्य हो गया';
 	@override String get undo => 'वापस लो';
+}
+
+// Path: finances.board
+class _Translations$finances$board$hi extends Translations$finances$board$fr {
+	_Translations$finances$board$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'तुम्हारे पास बचा है';
+	@override String get empty => 'इस महीने कुछ दर्ज नहीं';
+	@override String out({required Object amount}) => '${amount} गए';
+	@override String ofIncoming({required Object amount}) => '${amount} मिले में से';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => '${given} दिया, ${saved} बचाया, ${spent} खर्च किया, ${incoming} मिले में से';
+	@override String get tabMonth => 'मेरा महीना';
+	@override String get tabBalance => 'लेखा';
+	@override String doneOf({required Object planned, required Object done}) => '${planned} में से ${done}';
+	@override String get faithful => 'इस महीने विश्वासयोग्य';
+	@override String unplanned({required Object names}) => '${names}: कुछ तय नहीं';
+	@override String get planHint => 'तुम्हारी योजना अनुमान लगाती है, कुछ दर्ज नहीं करती: जो तुमने दिया, बचाया या खर्च किया, उसे दर्ज करने के लिए कोई पंक्ति छुओ।';
+	@override String get wisdom => 'आज की बुद्धि';
+	@override String get startTitle => 'अपनी आय से शुरू करो';
+	@override String get startText => 'जो मिला उसे दर्ज करो: तुम्हारी योजना अपने आप भर जाती है, पहले परमेश्वर।';
+	@override String get readyTitle => 'तुम्हारी योजना तैयार है';
+	@override String get readySave => 'परमेश्वर के ठीक बाद';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} लिफ़ाफ़ा',
+		other: '${n} लिफ़ाफ़े',
+	);
+	@override String toShare({required Object percent}) => '${percent} बाँटना बाकी';
+	@override String get gifts => 'दान';
+	@override String get expenses => 'खर्च';
+	@override String get clearKept => 'तुम्हारे लिफ़ाफ़े और कर्ज़ बने रहेंगे।';
+	@override String get noEntriesTitle => 'इस महीने कोई लेन-देन नहीं';
+	@override String get noEntriesText => 'नीचे के बटनों से जो तुम दर्ज करते हो, वह दिन-ब-दिन यहाँ आता है।';
+	@override String get noteExpense => 'खर्च दर्ज करो';
+	@override String get noteIncome => 'आय दर्ज करो';
+	@override String get noteGift => 'दान दर्ज करो';
+	@override String get noteSaving => 'बचत दर्ज करो';
+	@override String get gift => 'दान';
+	@override String beforeGod({required Object month}) => 'परमेश्वर के सामने ${month}';
+	@override String get share => 'मेरा लेखा साझा करो';
+	@override String get shareHint => 'कोई रकम नहीं, जब तक तुम न जोड़ो।';
+	@override String get setAside => 'अलग रखना';
+	@override String get takeBack => 'निकालना';
+	@override String get whichEnvelope => 'कौन-सा लिफ़ाफ़ा?';
+	@override String get whichDay => 'कौन-सा दिन?';
+	@override String get yesterday => 'कल';
+	@override String get otherDay => 'दूसरा दिन';
+	@override String get missingAmount => 'रकम लिखो।';
+	@override String get missingEnvelope => 'एक लिफ़ाफ़ा चुनो।';
+	@override String get given => 'दे दिया';
 }
 
 // Path: journey.groups
@@ -9229,26 +9264,18 @@ extension on TranslationsHi {
 			'finances.envelopes.leisure' => 'घूमना-फिरना',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'आय',
-			'finances.titheDue' => 'इस महीने बकाया दशमांश',
 			'finances.titheAhead' => 'दशमांश: पहले से दिया',
+			'finances.left' => ({required Object amount}) => '${amount} बाकी',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'दिया गया दशमांश',
-			'finances.offeringGiven' => 'भेंट',
-			'finances.faithful' => 'दशमांश में विश्वासयोग्य',
-			'finances.left' => ({required Object amount}) => '${amount} बाकी',
 			'finances.over' => ({required Object amount}) => '${amount} से ज़्यादा',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” के लिए तय',
 			'finances.plannedLabel' => 'इस महीने तय राशि',
 			'finances.addEnvelope' => 'लिफ़ाफ़ा जोड़ो',
 			'finances.envelopeName' => 'लिफ़ाफ़े का नाम',
-			'finances.savingsTitle' => 'बचत',
 			'finances.savedThisMonth' => ({required Object percent}) => 'इस महीने तुम्हारी आय का ${percent}',
-			'finances.savingsGoal' => ({required Object percent}) => 'लक्ष्य: ${percent}',
 			'finances.savingsBalance' => 'कुल बचत',
 			'finances.entriesTitle' => 'लेन-देन',
-			'finances.noEntries' => 'इस महीने कोई लेन-देन नहीं। आय, दशमांश या खर्च दर्ज करने के लिए + छुओ।',
-			'finances.addEntry' => 'लेन-देन दर्ज करो',
 			'finances.editEntry' => 'लेन-देन बदलो',
 			'finances.amount' => 'राशि',
 			'finances.day' => 'दिन',
@@ -9307,16 +9334,12 @@ extension on TranslationsHi {
 			'finances.debtSteps.means' => 'चुकाने के साधनों के लिए प्रार्थना करूँ',
 			'finances.debtSteps.plan' => 'किश्तों की योजना बनाऊँ',
 			'finances.debtSteps.repay' => 'एक के बाद एक कर्ज़ चुकाऊँ',
-			'finances.flowTitle' => 'आमद और खर्च',
 			'finances.flowIn' => 'आमद',
 			'finances.flowOut' => 'खर्च',
 			'finances.flowGiven' => 'परमेश्वर को दिया',
 			'finances.flowSpent' => 'खर्च किया',
 			'finances.flowSaved' => 'बचाकर रखा',
-			'finances.flowBalance' => 'इस महीने बाकी',
 			'finances.flowOver' => 'इस महीने आमद से ज़्यादा खर्च हुआ।',
-			'finances.flowPlanned' => ({required Object amount}) => '${amount} में से तय',
-			'finances.flowPlanHint' => 'तुम्हारी योजना अनुमान लगाती है, कुछ दर्ज नहीं करती: जो तुमने दिया, खर्च किया या बचाया, उसे दर्ज करने के लिए «इस महीने की मेरी योजना» की कोई पंक्ति छुओ।',
 			'finances.flowTrend' => 'पिछले कुछ महीने',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: आमद ${incoming}, खर्च ${outgoing}',
 			'finances.titheDoneTitle' => 'पूरा दशमांश दे दिया!',
@@ -9348,11 +9371,9 @@ extension on TranslationsHi {
 			'finances.report.asText' => 'पाठ के रूप में',
 			'finances.report.brand' => 'CMFI Connect · मेरा पैसा',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} चुकाया', other: '${n} चुकाए', ), 
-			'finances.seeReport' => 'महीने का लेखा देखो',
 			'finances.wisdom.title' => 'धन की बुद्धि',
 			'finances.wisdom.intro' => 'बाइबल और महान लेखकों से लिए गए, परखे हुए सिद्धांत, हमारे अपने शब्दों में: विश्वासयोग्यता से देने, बचत करने, कर्ज़ से निकलने और अच्छा प्रबंध करने के लिए।',
 			'finances.wisdom.today' => 'आज का सिद्धांत',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'आज: ${title}',
 			'finances.wisdom.themes.all' => 'सब',
 			'finances.wisdom.themes.heart' => 'मन',
 			'finances.wisdom.themes.give' => 'देना',
@@ -9391,9 +9412,9 @@ extension on TranslationsHi {
 			'finances.wisdom.practices.2' => 'अपनी भेंटें भी लिखो: वे तुम्हारे महीने के लेखे में गिनी जाती हैं।',
 			'finances.wisdom.practices.3' => '“मेरी प्रतिबद्धताएँ” में अपना बचत लक्ष्य तय करो, और हर अलग रखी रकम को “बचत” के रूप में लिखो।',
 			'finances.wisdom.practices.4' => 'इस सहारे को अपनी पहली बचत बनाओ, और इसे केवल सच्ची आपात स्थिति में छुओ (“निकासी”)।',
-			'finances.wisdom.practices.5' => '“आमद और खर्च” में “खर्च किया” देखो: छोटी पंक्तियाँ ही बड़ी रकम बनाती हैं।',
+			'finances.wisdom.practices.5' => '“मेरा महीना” में “जीना” देखो: छोटी पंक्तियाँ ही बड़ी रकम बनाती हैं।',
 			'finances.wisdom.practices.6' => 'महीने की शुरुआत में हर लिफ़ाफ़े को एक रकम दो; अगला महीना उन्हें फिर से ले लेता है।',
-			'finances.wisdom.practices.7' => '“इस महीने बाकी” को शून्य से ऊपर रखो।',
+			'finances.wisdom.practices.7' => '“तुम्हारे पास बचा है” को शून्य से ऊपर रखो।',
 			'finances.wisdom.practices.8' => '“कर्ज़” में 6 कदमों में से पहला चिह्नित करो: “अपने सारे कर्ज़ों की सूची बनाऊँ”।',
 			'finances.wisdom.practices.9' => '“कर्ज़” में सबसे छोटा पहले आता है: अपनी हर अदायगी लिखो।',
 			'finances.wisdom.practices.10' => 'किसी ऐसी ख़रीदारी से पहले जो किसी लिफ़ाफ़े में नहीं है, एक दिन रुको और प्रार्थना करो।',
@@ -9447,7 +9468,6 @@ extension on TranslationsHi {
 			'finances.plan.overIncome' => ({required Object amount}) => 'तुम अपनी आय से ${amount} ज़्यादा की योजना बना रहे हो।',
 			'finances.plan.advised' => 'सुझाई गई योजना',
 			'finances.plan.aboveBenchmark' => 'मानक से ऊपर',
-			'finances.plan.titheToGive' => 'इस महीने देना है',
 			'finances.plan.planned' => 'तय',
 			'finances.plan.spent' => 'ख़र्च',
 			'finances.plan.left' => 'बाक़ी',
@@ -9470,9 +9490,6 @@ extension on TranslationsHi {
 			'finances.plan.percentInvalid' => '0 से 100 के बीच।',
 			'finances.plan.percentSaved' => 'प्रतिशत सहेजा गया',
 			'finances.plan.monthSaved' => 'महीने की राशि सहेजी गई',
-			'finances.envelopeForm.menu' => ({required Object name}) => '“${name}” के विकल्प',
-			'finances.envelopeForm.edit' => 'बदलो',
-			'finances.envelopeForm.remove' => 'हटाओ',
 			'finances.envelopeForm.addTitle' => 'नया लिफ़ाफ़ा',
 			'finances.envelopeForm.editTitle' => 'लिफ़ाफ़ा बदलो',
 			'finances.envelopeForm.nameRequired' => 'लिफ़ाफ़े को एक नाम दो।',
@@ -9608,6 +9625,46 @@ extension on TranslationsHi {
 			'finances.clear.confirm' => 'शून्य करो',
 			'finances.clear.done' => 'महीना शून्य हो गया',
 			'finances.clear.undo' => 'वापस लो',
+			'finances.board.left' => 'तुम्हारे पास बचा है',
+			'finances.board.empty' => 'इस महीने कुछ दर्ज नहीं',
+			'finances.board.out' => ({required Object amount}) => '${amount} गए',
+			'finances.board.ofIncoming' => ({required Object amount}) => '${amount} मिले में से',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => '${given} दिया, ${saved} बचाया, ${spent} खर्च किया, ${incoming} मिले में से',
+			'finances.board.tabMonth' => 'मेरा महीना',
+			'finances.board.tabBalance' => 'लेखा',
+			'finances.board.doneOf' => ({required Object planned, required Object done}) => '${planned} में से ${done}',
+			'finances.board.faithful' => 'इस महीने विश्वासयोग्य',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: कुछ तय नहीं',
+			'finances.board.planHint' => 'तुम्हारी योजना अनुमान लगाती है, कुछ दर्ज नहीं करती: जो तुमने दिया, बचाया या खर्च किया, उसे दर्ज करने के लिए कोई पंक्ति छुओ।',
+			'finances.board.wisdom' => 'आज की बुद्धि',
+			'finances.board.startTitle' => 'अपनी आय से शुरू करो',
+			'finances.board.startText' => 'जो मिला उसे दर्ज करो: तुम्हारी योजना अपने आप भर जाती है, पहले परमेश्वर।',
+			'finances.board.readyTitle' => 'तुम्हारी योजना तैयार है',
+			'finances.board.readySave' => 'परमेश्वर के ठीक बाद',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} लिफ़ाफ़ा', other: '${n} लिफ़ाफ़े', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} बाँटना बाकी',
+			'finances.board.gifts' => 'दान',
+			'finances.board.expenses' => 'खर्च',
+			'finances.board.clearKept' => 'तुम्हारे लिफ़ाफ़े और कर्ज़ बने रहेंगे।',
+			'finances.board.noEntriesTitle' => 'इस महीने कोई लेन-देन नहीं',
+			'finances.board.noEntriesText' => 'नीचे के बटनों से जो तुम दर्ज करते हो, वह दिन-ब-दिन यहाँ आता है।',
+			'finances.board.noteExpense' => 'खर्च दर्ज करो',
+			'finances.board.noteIncome' => 'आय दर्ज करो',
+			'finances.board.noteGift' => 'दान दर्ज करो',
+			'finances.board.noteSaving' => 'बचत दर्ज करो',
+			'finances.board.gift' => 'दान',
+			'finances.board.beforeGod' => ({required Object month}) => 'परमेश्वर के सामने ${month}',
+			'finances.board.share' => 'मेरा लेखा साझा करो',
+			'finances.board.shareHint' => 'कोई रकम नहीं, जब तक तुम न जोड़ो।',
+			'finances.board.setAside' => 'अलग रखना',
+			'finances.board.takeBack' => 'निकालना',
+			'finances.board.whichEnvelope' => 'कौन-सा लिफ़ाफ़ा?',
+			'finances.board.whichDay' => 'कौन-सा दिन?',
+			'finances.board.yesterday' => 'कल',
+			'finances.board.otherDay' => 'दूसरा दिन',
+			'finances.board.missingAmount' => 'रकम लिखो।',
+			'finances.board.missingEnvelope' => 'एक लिफ़ाफ़ा चुनो।',
+			'finances.board.given' => 'दे दिया',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
 			'fasts.kind' => 'तुम्हारा उपवास',
@@ -9723,6 +9780,8 @@ extension on TranslationsHi {
 			'journey.daily.meditation' => 'वचन पर मनन करो',
 			'journey.daily.allDone' => 'चारों क़दम पूरे हुए। परमेश्वर के साथ तुम्हारा दिन शुभ हो!',
 			'journey.daily.done' => 'पूरा',
+			_ => null,
+		} ?? switch (path) {
 			'journey.daily.steps' => ({required Object n}) => '4 में से ${n} क़दम',
 			'journey.grace.day' => 'अनुग्रह का दिन',
 			'journey.grace.used' => ({required Object day}) => 'अनुग्रह का दिन ${day}: तुम्हारा सिलसिला जारी है।',
@@ -9745,8 +9804,6 @@ extension on TranslationsHi {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} आत्मा बाकी', other: '${n} आत्माएँ बाकी', ), 
 			'gamification.cap.title' => 'इस सप्ताह का लक्ष्य',
 			'gamification.cap.intro' => 'इस सप्ताह के लिए एक लक्ष्य चुनो। यह तुम्हारा है, और सप्ताह के साथ ख़त्म होता है, बिना कुछ छीने।',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.cap.none' => 'इस सप्ताह कोई लक्ष्य नहीं।',
 			'gamification.cap.noneText' => 'यह भी ठीक है: जब चाहो, लक्ष्य चुन सकते हो।',
 			'gamification.cap.choose' => 'लक्ष्य चुनो',

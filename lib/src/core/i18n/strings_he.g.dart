@@ -2330,24 +2330,16 @@ class _Translations$finances$he extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$he envelopes = _Translations$finances$envelopes$he._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => 'הכנסות';
-	@override String get titheDue => 'המעשר לחודש הזה';
 	@override String get titheAhead => 'מעשר: מראש';
-	@override String get titheGiven => 'מעשר שניתן';
-	@override String get offeringGiven => 'תרומה';
-	@override String get faithful => 'נאמן במעשר';
 	@override String left({required Object amount}) => 'נותרו ${amount}';
 	@override String over({required Object amount}) => 'חריגה של ${amount}';
 	@override String plannedTitle({required Object name}) => 'מתוכנן עבור ״${name}״';
 	@override String get plannedLabel => 'הסכום המתוכנן החודש';
 	@override String get addEnvelope => 'הוסף מעטפה';
 	@override String get envelopeName => 'שם המעטפה';
-	@override String get savingsTitle => 'חיסכון';
 	@override String savedThisMonth({required Object percent}) => '${percent} מההכנסות שלך החודש';
-	@override String savingsGoal({required Object percent}) => 'יעד: ${percent}';
 	@override String get savingsBalance => 'סך הכול חסוך';
 	@override String get entriesTitle => 'תנועות';
-	@override String get noEntries => 'אין תנועות החודש. הקש על + כדי לרשום הכנסה, מעשר או הוצאה.';
-	@override String get addEntry => 'רשום תנועה';
 	@override String get editEntry => 'ערוך את התנועה';
 	@override String get amount => 'סכום';
 	@override String get day => 'יום';
@@ -2400,22 +2392,17 @@ class _Translations$finances$he extends Translations$finances$fr {
 		other: '${n} מתוך 6 שלבים',
 	);
 	@override late final _Translations$finances$debtSteps$he debtSteps = _Translations$finances$debtSteps$he._(_root);
-	@override String get flowTitle => 'כסף נכנס ויוצא';
 	@override String get flowIn => 'נכנס';
 	@override String get flowOut => 'יוצא';
 	@override String get flowGiven => 'ניתן לאלוהים';
 	@override String get flowSpent => 'הוצא';
 	@override String get flowSaved => 'הופרש';
-	@override String get flowBalance => 'נותר החודש';
 	@override String get flowOver => 'החודש יצא יותר ממה שנכנס.';
-	@override String flowPlanned({required Object amount}) => 'מתוך ${amount} מתוכננים';
-	@override String get flowPlanHint => 'התוכנית שלך מפרישה סכומים אבל לא רושמת דבר: הקש על שורה ב״התוכנית שלי לחודש״ כדי לרשום מה נתת, הוצאת או חסכת.';
 	@override String get flowTrend => 'החודשים האחרונים';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: נכנס ${incoming}, יצא ${outgoing}';
 	@override String get titheDoneTitle => 'כל המעשר ניתן!';
 	@override String get amen => 'אמן';
 	@override late final _Translations$finances$report$he report = _Translations$finances$report$he._(_root);
-	@override String get seeReport => 'הצג את סיכום החודש';
 	@override late final _Translations$finances$wisdom$he wisdom = _Translations$finances$wisdom$he._(_root);
 	@override late final _Translations$finances$categories$he categories = _Translations$finances$categories$he._(_root);
 	@override late final _Translations$finances$plan$he plan = _Translations$finances$plan$he._(_root);
@@ -2425,6 +2412,7 @@ class _Translations$finances$he extends Translations$finances$fr {
 	@override late final _Translations$finances$export$he export = _Translations$finances$export$he._(_root);
 	@override late final _Translations$finances$offline$he offline = _Translations$finances$offline$he._(_root);
 	@override late final _Translations$finances$clear$he clear = _Translations$finances$clear$he._(_root);
+	@override late final _Translations$finances$board$he board = _Translations$finances$board$he._(_root);
 }
 
 // Path: fasts
@@ -4930,7 +4918,6 @@ class _Translations$finances$wisdom$he extends Translations$finances$wisdom$fr {
 	@override String get title => 'חוכמה כספית';
 	@override String get intro => 'עקרונות מוכחים מהמקרא ומסופרים גדולים, במילים שלנו: לתת בנאמנות, לחסוך, לצאת מחובות ולנהל היטב.';
 	@override String get today => 'עיקרון היום';
-	@override String todayLine({required Object title}) => 'היום: ${title}';
 	@override late final _Translations$finances$wisdom$themes$he themes = _Translations$finances$wisdom$themes$he._(_root);
 	@override String inspiredBy({required Object author}) => 'בהשראת ${author}';
 	@override String get inApp => 'באפליקציה';
@@ -4969,9 +4956,9 @@ class _Translations$finances$wisdom$he extends Translations$finances$wisdom$fr {
 		'רשום גם את התרומות שלך: הן נספרות בסיכום החודש.',
 		'קבע את יעד החיסכון שלך ב״ההתחייבויות שלי״, ורשום כל סכום שהופרש כ״חיסכון״.',
 		'הפוך את הכרית הזו לחיסכון הראשון שלך, וגע בה רק במקרה חירום אמיתי (״משיכה״).',
-		'הסתכל על ״הוצא״ ב״כסף נכנס ויוצא״: השורות הקטנות יוצרות את הסכומים הגדולים.',
+		'הסתכל על ״לחיות״ ב״החודש שלי״: השורות הקטנות יוצרות את הסכומים הגדולים.',
 		'בתחילת החודש, תן לכל מעטפה סכום; החודש הבא ממשיך איתם.',
-		'שמור על ״נותר החודש״ מעל אפס.',
+		'שמור על ״נשאר לך״ מעל אפס.',
 		'ב״חובות״, סמן את הראשון מבין 6 השלבים: ״לרשום את כל החובות שלי״.',
 		'ב״חובות״, הקטן ביותר בא ראשון: רשום כל אחד מההחזרים שלך.',
 		'לפני קנייה שאינה באף מעטפה, חכה יום והתפלל.',
@@ -5048,7 +5035,6 @@ class _Translations$finances$plan$he extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'אתה מתכנן ${amount} יותר מההכנסות שלך.';
 	@override String get advised => 'תוכנית מומלצת';
 	@override String get aboveBenchmark => 'מעל הערך המנחה';
-	@override String get titheToGive => 'לתת החודש';
 	@override String get planned => 'מתוכנן';
 	@override String get spent => 'הוצא';
 	@override String get left => 'נותר';
@@ -5080,9 +5066,6 @@ class _Translations$finances$envelopeForm$he extends Translations$finances$envel
 	final TranslationsHe _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'אפשרויות עבור ״${name}״';
-	@override String get edit => 'ערוך';
-	@override String get remove => 'מחק';
 	@override String get addTitle => 'מעטפה חדשה';
 	@override String get editTitle => 'ערוך את המעטפה';
 	@override String get nameRequired => 'תן שם למעטפה.';
@@ -5294,6 +5277,59 @@ class _Translations$finances$clear$he extends Translations$finances$clear$fr {
 	@override String get confirm => 'איפוס';
 	@override String get done => 'החודש אופס';
 	@override String get undo => 'בטל';
+}
+
+// Path: finances.board
+class _Translations$finances$board$he extends Translations$finances$board$fr {
+	_Translations$finances$board$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'נשאר לך';
+	@override String get empty => 'לא נרשם דבר החודש';
+	@override String out({required Object amount}) => 'יצאו ${amount}';
+	@override String ofIncoming({required Object amount}) => 'מתוך ${amount} שהתקבלו';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'ניתנו ${given}, נחסכו ${saved}, הוצאו ${spent}, מתוך ${incoming} שהתקבלו';
+	@override String get tabMonth => 'החודש שלי';
+	@override String get tabBalance => 'סיכום';
+	@override String doneOf({required Object done, required Object planned}) => '${done} מתוך ${planned}';
+	@override String get faithful => 'נאמן החודש';
+	@override String unplanned({required Object names}) => '${names}: לא תוכנן דבר';
+	@override String get planHint => 'התוכנית שלך מפרישה סכומים אבל לא רושמת דבר: הקש על שורה כדי לרשום מה נתת, חסכת או הוצאת.';
+	@override String get wisdom => 'חוכמת היום';
+	@override String get startTitle => 'התחל בהכנסה שלך';
+	@override String get startText => 'רשום מה קיבלת: התוכנית שלך מתמלאת מעצמה, אלוהים תחילה.';
+	@override String get readyTitle => 'התוכנית שלך מוכנה';
+	@override String get readySave => 'מיד אחרי אלוהים';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'מעטפה אחת',
+		two: 'שתי מעטפות',
+		other: '${n} מעטפות',
+	);
+	@override String toShare({required Object percent}) => '${percent} לחלוקה';
+	@override String get gifts => 'נתינה';
+	@override String get expenses => 'הוצאות';
+	@override String get clearKept => 'המעטפות והחובות שלך נשארים.';
+	@override String get noEntriesTitle => 'אין תנועות החודש';
+	@override String get noEntriesText => 'מה שתרשום בכפתורים למטה יגיע לכאן, יום אחר יום.';
+	@override String get noteExpense => 'רישום הוצאה';
+	@override String get noteIncome => 'רישום הכנסה';
+	@override String get noteGift => 'רישום נתינה';
+	@override String get noteSaving => 'רישום חיסכון';
+	@override String get gift => 'נתינה';
+	@override String beforeGod({required Object month}) => '${month} לפני אלוהים';
+	@override String get share => 'שיתוף הסיכום שלי';
+	@override String get shareHint => 'בלי סכומים, אלא אם תוסיף אותם.';
+	@override String get setAside => 'לשים בצד';
+	@override String get takeBack => 'משיכה';
+	@override String get whichEnvelope => 'איזו מעטפה?';
+	@override String get whichDay => 'איזה יום?';
+	@override String get yesterday => 'אתמול';
+	@override String get otherDay => 'יום אחר';
+	@override String get missingAmount => 'כתוב סכום.';
+	@override String get missingEnvelope => 'בחר מעטפה.';
+	@override String get given => 'ניתן';
 }
 
 // Path: journey.groups
@@ -9416,26 +9452,18 @@ extension on TranslationsHe {
 			'finances.envelopes.leisure' => 'בילויים',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'הכנסות',
-			'finances.titheDue' => 'המעשר לחודש הזה',
 			'finances.titheAhead' => 'מעשר: מראש',
+			'finances.left' => ({required Object amount}) => 'נותרו ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'מעשר שניתן',
-			'finances.offeringGiven' => 'תרומה',
-			'finances.faithful' => 'נאמן במעשר',
-			'finances.left' => ({required Object amount}) => 'נותרו ${amount}',
 			'finances.over' => ({required Object amount}) => 'חריגה של ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'מתוכנן עבור ״${name}״',
 			'finances.plannedLabel' => 'הסכום המתוכנן החודש',
 			'finances.addEnvelope' => 'הוסף מעטפה',
 			'finances.envelopeName' => 'שם המעטפה',
-			'finances.savingsTitle' => 'חיסכון',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} מההכנסות שלך החודש',
-			'finances.savingsGoal' => ({required Object percent}) => 'יעד: ${percent}',
 			'finances.savingsBalance' => 'סך הכול חסוך',
 			'finances.entriesTitle' => 'תנועות',
-			'finances.noEntries' => 'אין תנועות החודש. הקש על + כדי לרשום הכנסה, מעשר או הוצאה.',
-			'finances.addEntry' => 'רשום תנועה',
 			'finances.editEntry' => 'ערוך את התנועה',
 			'finances.amount' => 'סכום',
 			'finances.day' => 'יום',
@@ -9494,16 +9522,12 @@ extension on TranslationsHe {
 			'finances.debtSteps.means' => 'להתפלל על האמצעים להחזיר',
 			'finances.debtSteps.plan' => 'לתכנן את ההחזרים',
 			'finances.debtSteps.repay' => 'להחזיר חוב אחד אחרי השני',
-			'finances.flowTitle' => 'כסף נכנס ויוצא',
 			'finances.flowIn' => 'נכנס',
 			'finances.flowOut' => 'יוצא',
 			'finances.flowGiven' => 'ניתן לאלוהים',
 			'finances.flowSpent' => 'הוצא',
 			'finances.flowSaved' => 'הופרש',
-			'finances.flowBalance' => 'נותר החודש',
 			'finances.flowOver' => 'החודש יצא יותר ממה שנכנס.',
-			'finances.flowPlanned' => ({required Object amount}) => 'מתוך ${amount} מתוכננים',
-			'finances.flowPlanHint' => 'התוכנית שלך מפרישה סכומים אבל לא רושמת דבר: הקש על שורה ב״התוכנית שלי לחודש״ כדי לרשום מה נתת, הוצאת או חסכת.',
 			'finances.flowTrend' => 'החודשים האחרונים',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: נכנס ${incoming}, יצא ${outgoing}',
 			'finances.titheDoneTitle' => 'כל המעשר ניתן!',
@@ -9535,11 +9559,9 @@ extension on TranslationsHe {
 			'finances.report.asText' => 'כטקסט',
 			'finances.report.brand' => 'CMFI Connect · הכספים שלי',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: '${n} סולק', two: '${n} סולקו', other: '${n} סולקו', ), 
-			'finances.seeReport' => 'הצג את סיכום החודש',
 			'finances.wisdom.title' => 'חוכמה כספית',
 			'finances.wisdom.intro' => 'עקרונות מוכחים מהמקרא ומסופרים גדולים, במילים שלנו: לתת בנאמנות, לחסוך, לצאת מחובות ולנהל היטב.',
 			'finances.wisdom.today' => 'עיקרון היום',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'היום: ${title}',
 			'finances.wisdom.themes.all' => 'הכול',
 			'finances.wisdom.themes.heart' => 'הלב',
 			'finances.wisdom.themes.give' => 'לתת',
@@ -9578,9 +9600,9 @@ extension on TranslationsHe {
 			'finances.wisdom.practices.2' => 'רשום גם את התרומות שלך: הן נספרות בסיכום החודש.',
 			'finances.wisdom.practices.3' => 'קבע את יעד החיסכון שלך ב״ההתחייבויות שלי״, ורשום כל סכום שהופרש כ״חיסכון״.',
 			'finances.wisdom.practices.4' => 'הפוך את הכרית הזו לחיסכון הראשון שלך, וגע בה רק במקרה חירום אמיתי (״משיכה״).',
-			'finances.wisdom.practices.5' => 'הסתכל על ״הוצא״ ב״כסף נכנס ויוצא״: השורות הקטנות יוצרות את הסכומים הגדולים.',
+			'finances.wisdom.practices.5' => 'הסתכל על ״לחיות״ ב״החודש שלי״: השורות הקטנות יוצרות את הסכומים הגדולים.',
 			'finances.wisdom.practices.6' => 'בתחילת החודש, תן לכל מעטפה סכום; החודש הבא ממשיך איתם.',
-			'finances.wisdom.practices.7' => 'שמור על ״נותר החודש״ מעל אפס.',
+			'finances.wisdom.practices.7' => 'שמור על ״נשאר לך״ מעל אפס.',
 			'finances.wisdom.practices.8' => 'ב״חובות״, סמן את הראשון מבין 6 השלבים: ״לרשום את כל החובות שלי״.',
 			'finances.wisdom.practices.9' => 'ב״חובות״, הקטן ביותר בא ראשון: רשום כל אחד מההחזרים שלך.',
 			'finances.wisdom.practices.10' => 'לפני קנייה שאינה באף מעטפה, חכה יום והתפלל.',
@@ -9634,7 +9656,6 @@ extension on TranslationsHe {
 			'finances.plan.overIncome' => ({required Object amount}) => 'אתה מתכנן ${amount} יותר מההכנסות שלך.',
 			'finances.plan.advised' => 'תוכנית מומלצת',
 			'finances.plan.aboveBenchmark' => 'מעל הערך המנחה',
-			'finances.plan.titheToGive' => 'לתת החודש',
 			'finances.plan.planned' => 'מתוכנן',
 			'finances.plan.spent' => 'הוצא',
 			'finances.plan.left' => 'נותר',
@@ -9657,9 +9678,6 @@ extension on TranslationsHe {
 			'finances.plan.percentInvalid' => 'בין 0 ל-100.',
 			'finances.plan.percentSaved' => 'האחוז נשמר',
 			'finances.plan.monthSaved' => 'סכום החודש נשמר',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'אפשרויות עבור ״${name}״',
-			'finances.envelopeForm.edit' => 'ערוך',
-			'finances.envelopeForm.remove' => 'מחק',
 			'finances.envelopeForm.addTitle' => 'מעטפה חדשה',
 			'finances.envelopeForm.editTitle' => 'ערוך את המעטפה',
 			'finances.envelopeForm.nameRequired' => 'תן שם למעטפה.',
@@ -9807,6 +9825,46 @@ extension on TranslationsHe {
 			'finances.clear.confirm' => 'איפוס',
 			'finances.clear.done' => 'החודש אופס',
 			'finances.clear.undo' => 'בטל',
+			'finances.board.left' => 'נשאר לך',
+			'finances.board.empty' => 'לא נרשם דבר החודש',
+			'finances.board.out' => ({required Object amount}) => 'יצאו ${amount}',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'מתוך ${amount} שהתקבלו',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'ניתנו ${given}, נחסכו ${saved}, הוצאו ${spent}, מתוך ${incoming} שהתקבלו',
+			'finances.board.tabMonth' => 'החודש שלי',
+			'finances.board.tabBalance' => 'סיכום',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} מתוך ${planned}',
+			'finances.board.faithful' => 'נאמן החודש',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: לא תוכנן דבר',
+			'finances.board.planHint' => 'התוכנית שלך מפרישה סכומים אבל לא רושמת דבר: הקש על שורה כדי לרשום מה נתת, חסכת או הוצאת.',
+			'finances.board.wisdom' => 'חוכמת היום',
+			'finances.board.startTitle' => 'התחל בהכנסה שלך',
+			'finances.board.startText' => 'רשום מה קיבלת: התוכנית שלך מתמלאת מעצמה, אלוהים תחילה.',
+			'finances.board.readyTitle' => 'התוכנית שלך מוכנה',
+			'finances.board.readySave' => 'מיד אחרי אלוהים',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'מעטפה אחת', two: 'שתי מעטפות', other: '${n} מעטפות', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} לחלוקה',
+			'finances.board.gifts' => 'נתינה',
+			'finances.board.expenses' => 'הוצאות',
+			'finances.board.clearKept' => 'המעטפות והחובות שלך נשארים.',
+			'finances.board.noEntriesTitle' => 'אין תנועות החודש',
+			'finances.board.noEntriesText' => 'מה שתרשום בכפתורים למטה יגיע לכאן, יום אחר יום.',
+			'finances.board.noteExpense' => 'רישום הוצאה',
+			'finances.board.noteIncome' => 'רישום הכנסה',
+			'finances.board.noteGift' => 'רישום נתינה',
+			'finances.board.noteSaving' => 'רישום חיסכון',
+			'finances.board.gift' => 'נתינה',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} לפני אלוהים',
+			'finances.board.share' => 'שיתוף הסיכום שלי',
+			'finances.board.shareHint' => 'בלי סכומים, אלא אם תוסיף אותם.',
+			'finances.board.setAside' => 'לשים בצד',
+			'finances.board.takeBack' => 'משיכה',
+			'finances.board.whichEnvelope' => 'איזו מעטפה?',
+			'finances.board.whichDay' => 'איזה יום?',
+			'finances.board.yesterday' => 'אתמול',
+			'finances.board.otherDay' => 'יום אחר',
+			'finances.board.missingAmount' => 'כתוב סכום.',
+			'finances.board.missingEnvelope' => 'בחר מעטפה.',
+			'finances.board.given' => 'ניתן',
 			'fasts.title' => 'הצומות שלי',
 			'fasts.intro' => 'הבדל את עצמך לאלוהים: בחר את הצום שלך ואת מה שאתה צם עבורו. כל יום שנשמר נספר בדוח שלך.',
 			'fasts.kind' => 'הצום שלך',
@@ -9910,6 +9968,8 @@ extension on TranslationsHe {
 			'journey.steps.lyricsShared.text' => 'שתף את המילים של שיר.',
 			'journey.steps.firstSoul.title' => 'זורע',
 			'journey.steps.firstSoul.text' => 'עקוב אחרי הנפש הראשונה שלך.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.tenSouls.title' => 'עשר נפשות במעקב',
 			'journey.steps.tenSouls.text' => 'עקוב אחרי 10 אנשים במעקב נפשות.',
 			'journey.steps.soulBaptized.title' => 'נפש שהוטבלה',
@@ -9932,8 +9992,6 @@ extension on TranslationsHe {
 			'gamification.tabs.cards' => 'הכרטיסים שלי',
 			'gamification.next.title' => 'אבן הדרך הבאה שלך',
 			'gamification.next.eyebrow' => 'אבן הדרך הבאה',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} מתוך ${total}',
 			'gamification.next.allReached' => 'הגעת לכל אבני הדרך הפתוחות לפניך. הדרך נמשכת, יום אחר יום.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'כרטיס אחד מתוך ${total}', two: 'שני כרטיסים מתוך ${total}', other: '${n} כרטיסים מתוך ${total}', ), 

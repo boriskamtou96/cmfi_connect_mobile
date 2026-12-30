@@ -54,7 +54,7 @@ final class FinanceLedgerProvider
   FinanceLedger create() => FinanceLedger();
 }
 
-String _$financeLedgerHash() => r'6011e3b01dc7582ac0affab7eaa2258d6a320d2d';
+String _$financeLedgerHash() => r'1f89b8c551b9c1efee5b2173dd927320a2fb888e';
 
 /// Mes finances on the phone, first: the last copies of the server and the
 /// changes that wait for it, in SQLite (OfflineStore, area `finances`, one

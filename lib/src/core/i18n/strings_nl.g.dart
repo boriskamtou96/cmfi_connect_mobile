@@ -2237,24 +2237,16 @@ class _Translations$finances$nl extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$nl envelopes = _Translations$finances$envelopes$nl._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => 'Inkomsten';
-	@override String get titheDue => 'Tiende voor deze maand';
 	@override String get titheAhead => 'Tiende: voorgelopen';
-	@override String get titheGiven => 'Gegeven tiende';
-	@override String get offeringGiven => 'Gave';
-	@override String get faithful => 'Trouw in de tiende';
 	@override String left({required Object amount}) => '${amount} over';
 	@override String over({required Object amount}) => '${amount} te veel';
 	@override String plannedTitle({required Object name}) => 'Gepland voor “${name}”';
 	@override String get plannedLabel => 'Gepland bedrag deze maand';
 	@override String get addEnvelope => 'Een envelop toevoegen';
 	@override String get envelopeName => 'Naam van de envelop';
-	@override String get savingsTitle => 'Sparen';
 	@override String savedThisMonth({required Object percent}) => '${percent} van je inkomen deze maand';
-	@override String savingsGoal({required Object percent}) => 'Doel: ${percent}';
 	@override String get savingsBalance => 'Totaal gespaard';
 	@override String get entriesTitle => 'Boekingen';
-	@override String get noEntries => 'Geen boekingen deze maand. Tik op + om een inkomen, een tiende of een uitgave te noteren.';
-	@override String get addEntry => 'Een boeking noteren';
 	@override String get editEntry => 'De boeking bewerken';
 	@override String get amount => 'Bedrag';
 	@override String get day => 'Dag';
@@ -2306,22 +2298,17 @@ class _Translations$finances$nl extends Translations$finances$fr {
 		other: '${n} van de 6 stappen',
 	);
 	@override late final _Translations$finances$debtSteps$nl debtSteps = _Translations$finances$debtSteps$nl._(_root);
-	@override String get flowTitle => 'Geld in en uit';
 	@override String get flowIn => 'In';
 	@override String get flowOut => 'Uit';
 	@override String get flowGiven => 'Aan God gegeven';
 	@override String get flowSpent => 'Uitgegeven';
 	@override String get flowSaved => 'Opzijgezet';
-	@override String get flowBalance => 'Over deze maand';
 	@override String get flowOver => 'Er ging deze maand meer uit dan er binnenkwam.';
-	@override String flowPlanned({required Object amount}) => 'van ${amount} gepland';
-	@override String get flowPlanHint => 'Je plan zet bedragen opzij maar noteert niets: tik op een regel van “Mijn plan voor de maand” om te noteren wat je hebt gegeven, uitgegeven of gespaard.';
 	@override String get flowTrend => 'Afgelopen maanden';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: in ${incoming}, uit ${outgoing}';
 	@override String get titheDoneTitle => 'De hele tiende is gegeven!';
 	@override String get amen => 'Amen';
 	@override late final _Translations$finances$report$nl report = _Translations$finances$report$nl._(_root);
-	@override String get seeReport => 'Het maandoverzicht bekijken';
 	@override late final _Translations$finances$wisdom$nl wisdom = _Translations$finances$wisdom$nl._(_root);
 	@override late final _Translations$finances$categories$nl categories = _Translations$finances$categories$nl._(_root);
 	@override late final _Translations$finances$plan$nl plan = _Translations$finances$plan$nl._(_root);
@@ -2331,6 +2318,7 @@ class _Translations$finances$nl extends Translations$finances$fr {
 	@override late final _Translations$finances$export$nl export = _Translations$finances$export$nl._(_root);
 	@override late final _Translations$finances$offline$nl offline = _Translations$finances$offline$nl._(_root);
 	@override late final _Translations$finances$clear$nl clear = _Translations$finances$clear$nl._(_root);
+	@override late final _Translations$finances$board$nl board = _Translations$finances$board$nl._(_root);
 }
 
 // Path: fasts
@@ -4787,7 +4775,6 @@ class _Translations$finances$wisdom$nl extends Translations$finances$wisdom$fr {
 	@override String get title => 'Financiële wijsheid';
 	@override String get intro => 'Beproefde principes uit de Bijbel en van grote auteurs, in onze eigen woorden: om trouw te geven, te sparen, uit de schulden te komen en goed te beheren.';
 	@override String get today => 'Principe van de dag';
-	@override String todayLine({required Object title}) => 'Vandaag: ${title}';
 	@override late final _Translations$finances$wisdom$themes$nl themes = _Translations$finances$wisdom$themes$nl._(_root);
 	@override String inspiredBy({required Object author}) => 'Geïnspireerd door ${author}';
 	@override String get inApp => 'In de app';
@@ -4826,9 +4813,9 @@ class _Translations$finances$wisdom$nl extends Translations$finances$wisdom$fr {
 		'Noteer ook je gaven: ze tellen mee in je maandoverzicht.',
 		'Stel je spaardoel in bij “Mijn voornemens” en noteer elk opzijgezet bedrag als “Sparen”.',
 		'Maak van deze buffer je eerste spaargeld, en kom er alleen aan bij een echte noodsituatie (“Opname”).',
-		'Kijk naar “Uitgegeven” in “Geld in en uit”: de kleine regels maken de grote bedragen.',
+		'Kijk naar “Leven” in “Mijn maand”: de kleine regels maken de grote bedragen.',
 		'Geef aan het begin van de maand elke envelop een bedrag; de volgende maand neemt ze over.',
-		'Houd “Over deze maand” boven nul.',
+		'Houd “Je hebt over” boven nul.',
 		'Vink bij “Schulden” de eerste van de 6 stappen aan: “Al mijn schulden opschrijven”.',
 		'Bij “Schulden” komt de kleinste eerst: noteer elke aflossing.',
 		'Wacht een dag en bid vóór een aankoop die in geen enkele envelop past.',
@@ -4905,7 +4892,6 @@ class _Translations$finances$plan$nl extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Je plant ${amount} meer dan je inkomen.';
 	@override String get advised => 'Aanbevolen plan';
 	@override String get aboveBenchmark => 'Boven de richtlijn';
-	@override String get titheToGive => 'Te geven deze maand';
 	@override String get planned => 'Gepland';
 	@override String get spent => 'Uitgegeven';
 	@override String get left => 'Over';
@@ -4937,9 +4923,6 @@ class _Translations$finances$envelopeForm$nl extends Translations$finances$envel
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Opties voor “${name}”';
-	@override String get edit => 'Bewerken';
-	@override String get remove => 'Verwijderen';
 	@override String get addTitle => 'Nieuwe envelop';
 	@override String get editTitle => 'De envelop bewerken';
 	@override String get nameRequired => 'Geef de envelop een naam.';
@@ -5148,6 +5131,58 @@ class _Translations$finances$clear$nl extends Translations$finances$clear$fr {
 	@override String get confirm => 'Op nul zetten';
 	@override String get done => 'De maand staat weer op nul';
 	@override String get undo => 'Ongedaan maken';
+}
+
+// Path: finances.board
+class _Translations$finances$board$nl extends Translations$finances$board$fr {
+	_Translations$finances$board$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Je hebt over';
+	@override String get empty => 'Niets genoteerd deze maand';
+	@override String out({required Object amount}) => '${amount} uit';
+	@override String ofIncoming({required Object amount}) => 'van ${amount} ontvangen';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Gegeven ${given}, gespaard ${saved}, uitgegeven ${spent}, van ${incoming} ontvangen';
+	@override String get tabMonth => 'Mijn maand';
+	@override String get tabBalance => 'Overzicht';
+	@override String doneOf({required Object done, required Object planned}) => '${done} van ${planned}';
+	@override String get faithful => 'Trouw deze maand';
+	@override String unplanned({required Object names}) => '${names}: niets gepland';
+	@override String get planHint => 'Je plan zet bedragen opzij maar noteert niets: tik op een regel om te noteren wat je hebt gegeven, gespaard of uitgegeven.';
+	@override String get wisdom => 'Wijsheid van de dag';
+	@override String get startTitle => 'Begin met je inkomen';
+	@override String get startText => 'Noteer wat je hebt ontvangen: je plan vult zichzelf in, God eerst.';
+	@override String get readyTitle => 'Je plan is klaar';
+	@override String get readySave => 'Meteen na God';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
+		one: '${n} envelop',
+		other: '${n} enveloppen',
+	);
+	@override String toShare({required Object percent}) => '${percent} te verdelen';
+	@override String get gifts => 'Giften';
+	@override String get expenses => 'Uitgaven';
+	@override String get clearKept => 'Je enveloppen en je schulden blijven.';
+	@override String get noEntriesTitle => 'Geen boekingen deze maand';
+	@override String get noEntriesText => 'Wat je met de knoppen onderaan noteert, komt hier, dag na dag.';
+	@override String get noteExpense => 'Uitgave noteren';
+	@override String get noteIncome => 'Inkomen noteren';
+	@override String get noteGift => 'Gift noteren';
+	@override String get noteSaving => 'Spaargeld noteren';
+	@override String get gift => 'Gift';
+	@override String beforeGod({required Object month}) => '${month} voor God';
+	@override String get share => 'Mijn overzicht delen';
+	@override String get shareHint => 'Zonder bedragen, tenzij je ze toevoegt.';
+	@override String get setAside => 'Opzijzetten';
+	@override String get takeBack => 'Opnemen';
+	@override String get whichEnvelope => 'Welke envelop?';
+	@override String get whichDay => 'Welke dag?';
+	@override String get yesterday => 'Gisteren';
+	@override String get otherDay => 'Andere dag';
+	@override String get missingAmount => 'Schrijf een bedrag.';
+	@override String get missingEnvelope => 'Kies een envelop.';
+	@override String get given => 'Gegeven';
 }
 
 // Path: journey.groups
@@ -9245,26 +9280,18 @@ extension on TranslationsNl {
 			'finances.envelopes.leisure' => 'Uitjes',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'Inkomsten',
-			'finances.titheDue' => 'Tiende voor deze maand',
 			'finances.titheAhead' => 'Tiende: voorgelopen',
+			'finances.left' => ({required Object amount}) => '${amount} over',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Gegeven tiende',
-			'finances.offeringGiven' => 'Gave',
-			'finances.faithful' => 'Trouw in de tiende',
-			'finances.left' => ({required Object amount}) => '${amount} over',
 			'finances.over' => ({required Object amount}) => '${amount} te veel',
 			'finances.plannedTitle' => ({required Object name}) => 'Gepland voor “${name}”',
 			'finances.plannedLabel' => 'Gepland bedrag deze maand',
 			'finances.addEnvelope' => 'Een envelop toevoegen',
 			'finances.envelopeName' => 'Naam van de envelop',
-			'finances.savingsTitle' => 'Sparen',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} van je inkomen deze maand',
-			'finances.savingsGoal' => ({required Object percent}) => 'Doel: ${percent}',
 			'finances.savingsBalance' => 'Totaal gespaard',
 			'finances.entriesTitle' => 'Boekingen',
-			'finances.noEntries' => 'Geen boekingen deze maand. Tik op + om een inkomen, een tiende of een uitgave te noteren.',
-			'finances.addEntry' => 'Een boeking noteren',
 			'finances.editEntry' => 'De boeking bewerken',
 			'finances.amount' => 'Bedrag',
 			'finances.day' => 'Dag',
@@ -9323,16 +9350,12 @@ extension on TranslationsNl {
 			'finances.debtSteps.means' => 'Bidden om de middelen om terug te betalen',
 			'finances.debtSteps.plan' => 'De aflossingen plannen',
 			'finances.debtSteps.repay' => 'De ene schuld na de andere aflossen',
-			'finances.flowTitle' => 'Geld in en uit',
 			'finances.flowIn' => 'In',
 			'finances.flowOut' => 'Uit',
 			'finances.flowGiven' => 'Aan God gegeven',
 			'finances.flowSpent' => 'Uitgegeven',
 			'finances.flowSaved' => 'Opzijgezet',
-			'finances.flowBalance' => 'Over deze maand',
 			'finances.flowOver' => 'Er ging deze maand meer uit dan er binnenkwam.',
-			'finances.flowPlanned' => ({required Object amount}) => 'van ${amount} gepland',
-			'finances.flowPlanHint' => 'Je plan zet bedragen opzij maar noteert niets: tik op een regel van “Mijn plan voor de maand” om te noteren wat je hebt gegeven, uitgegeven of gespaard.',
 			'finances.flowTrend' => 'Afgelopen maanden',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: in ${incoming}, uit ${outgoing}',
 			'finances.titheDoneTitle' => 'De hele tiende is gegeven!',
@@ -9364,11 +9387,9 @@ extension on TranslationsNl {
 			'finances.report.asText' => 'Als tekst',
 			'finances.report.brand' => 'CMFI Connect · Mijn financiën',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} afgelost', other: '${n} afgelost', ), 
-			'finances.seeReport' => 'Het maandoverzicht bekijken',
 			'finances.wisdom.title' => 'Financiële wijsheid',
 			'finances.wisdom.intro' => 'Beproefde principes uit de Bijbel en van grote auteurs, in onze eigen woorden: om trouw te geven, te sparen, uit de schulden te komen en goed te beheren.',
 			'finances.wisdom.today' => 'Principe van de dag',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'Vandaag: ${title}',
 			'finances.wisdom.themes.all' => 'Alle',
 			'finances.wisdom.themes.heart' => 'Het hart',
 			'finances.wisdom.themes.give' => 'Geven',
@@ -9407,9 +9428,9 @@ extension on TranslationsNl {
 			'finances.wisdom.practices.2' => 'Noteer ook je gaven: ze tellen mee in je maandoverzicht.',
 			'finances.wisdom.practices.3' => 'Stel je spaardoel in bij “Mijn voornemens” en noteer elk opzijgezet bedrag als “Sparen”.',
 			'finances.wisdom.practices.4' => 'Maak van deze buffer je eerste spaargeld, en kom er alleen aan bij een echte noodsituatie (“Opname”).',
-			'finances.wisdom.practices.5' => 'Kijk naar “Uitgegeven” in “Geld in en uit”: de kleine regels maken de grote bedragen.',
+			'finances.wisdom.practices.5' => 'Kijk naar “Leven” in “Mijn maand”: de kleine regels maken de grote bedragen.',
 			'finances.wisdom.practices.6' => 'Geef aan het begin van de maand elke envelop een bedrag; de volgende maand neemt ze over.',
-			'finances.wisdom.practices.7' => 'Houd “Over deze maand” boven nul.',
+			'finances.wisdom.practices.7' => 'Houd “Je hebt over” boven nul.',
 			'finances.wisdom.practices.8' => 'Vink bij “Schulden” de eerste van de 6 stappen aan: “Al mijn schulden opschrijven”.',
 			'finances.wisdom.practices.9' => 'Bij “Schulden” komt de kleinste eerst: noteer elke aflossing.',
 			'finances.wisdom.practices.10' => 'Wacht een dag en bid vóór een aankoop die in geen enkele envelop past.',
@@ -9463,7 +9484,6 @@ extension on TranslationsNl {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Je plant ${amount} meer dan je inkomen.',
 			'finances.plan.advised' => 'Aanbevolen plan',
 			'finances.plan.aboveBenchmark' => 'Boven de richtlijn',
-			'finances.plan.titheToGive' => 'Te geven deze maand',
 			'finances.plan.planned' => 'Gepland',
 			'finances.plan.spent' => 'Uitgegeven',
 			'finances.plan.left' => 'Over',
@@ -9486,9 +9506,6 @@ extension on TranslationsNl {
 			'finances.plan.percentInvalid' => 'Tussen 0 en 100.',
 			'finances.plan.percentSaved' => 'Percentage opgeslagen',
 			'finances.plan.monthSaved' => 'Bedrag van de maand opgeslagen',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Opties voor “${name}”',
-			'finances.envelopeForm.edit' => 'Bewerken',
-			'finances.envelopeForm.remove' => 'Verwijderen',
 			'finances.envelopeForm.addTitle' => 'Nieuwe envelop',
 			'finances.envelopeForm.editTitle' => 'De envelop bewerken',
 			'finances.envelopeForm.nameRequired' => 'Geef de envelop een naam.',
@@ -9636,6 +9653,46 @@ extension on TranslationsNl {
 			'finances.clear.confirm' => 'Op nul zetten',
 			'finances.clear.done' => 'De maand staat weer op nul',
 			'finances.clear.undo' => 'Ongedaan maken',
+			'finances.board.left' => 'Je hebt over',
+			'finances.board.empty' => 'Niets genoteerd deze maand',
+			'finances.board.out' => ({required Object amount}) => '${amount} uit',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'van ${amount} ontvangen',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Gegeven ${given}, gespaard ${saved}, uitgegeven ${spent}, van ${incoming} ontvangen',
+			'finances.board.tabMonth' => 'Mijn maand',
+			'finances.board.tabBalance' => 'Overzicht',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} van ${planned}',
+			'finances.board.faithful' => 'Trouw deze maand',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: niets gepland',
+			'finances.board.planHint' => 'Je plan zet bedragen opzij maar noteert niets: tik op een regel om te noteren wat je hebt gegeven, gespaard of uitgegeven.',
+			'finances.board.wisdom' => 'Wijsheid van de dag',
+			'finances.board.startTitle' => 'Begin met je inkomen',
+			'finances.board.startText' => 'Noteer wat je hebt ontvangen: je plan vult zichzelf in, God eerst.',
+			'finances.board.readyTitle' => 'Je plan is klaar',
+			'finances.board.readySave' => 'Meteen na God',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} envelop', other: '${n} enveloppen', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} te verdelen',
+			'finances.board.gifts' => 'Giften',
+			'finances.board.expenses' => 'Uitgaven',
+			'finances.board.clearKept' => 'Je enveloppen en je schulden blijven.',
+			'finances.board.noEntriesTitle' => 'Geen boekingen deze maand',
+			'finances.board.noEntriesText' => 'Wat je met de knoppen onderaan noteert, komt hier, dag na dag.',
+			'finances.board.noteExpense' => 'Uitgave noteren',
+			'finances.board.noteIncome' => 'Inkomen noteren',
+			'finances.board.noteGift' => 'Gift noteren',
+			'finances.board.noteSaving' => 'Spaargeld noteren',
+			'finances.board.gift' => 'Gift',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} voor God',
+			'finances.board.share' => 'Mijn overzicht delen',
+			'finances.board.shareHint' => 'Zonder bedragen, tenzij je ze toevoegt.',
+			'finances.board.setAside' => 'Opzijzetten',
+			'finances.board.takeBack' => 'Opnemen',
+			'finances.board.whichEnvelope' => 'Welke envelop?',
+			'finances.board.whichDay' => 'Welke dag?',
+			'finances.board.yesterday' => 'Gisteren',
+			'finances.board.otherDay' => 'Andere dag',
+			'finances.board.missingAmount' => 'Schrijf een bedrag.',
+			'finances.board.missingEnvelope' => 'Kies een envelop.',
+			'finances.board.given' => 'Gegeven',
 			'fasts.title' => 'Mijn vasten',
 			'fasts.intro' => 'Zonder jezelf af voor God: kies je vasten en waarvoor je vast. Elke dag die je volhoudt, telt mee in je rapport.',
 			'fasts.kind' => 'Jouw vasten',
@@ -9739,6 +9796,8 @@ extension on TranslationsNl {
 			'journey.steps.lyricsShared.text' => 'Deel de tekst van een lied.',
 			'journey.steps.firstSoul.title' => 'Zaaier',
 			'journey.steps.firstSoul.text' => 'Begeleid je eerste ziel.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.tenSouls.title' => 'Tien zielen begeleid',
 			'journey.steps.tenSouls.text' => 'Begeleid 10 mensen in het zielenwerk.',
 			'journey.steps.soulBaptized.title' => 'Een ziel gedoopt',
@@ -9761,8 +9820,6 @@ extension on TranslationsNl {
 			'gamification.tabs.cards' => 'Mijn kaarten',
 			'gamification.next.title' => 'Je volgende mijlpaal',
 			'gamification.next.eyebrow' => 'Volgende mijlpaal',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} van ${total}',
 			'gamification.next.allReached' => 'Je hebt elke mijlpaal bereikt die voor jou openstaat. Het pad gaat door, dag na dag.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} kaart van ${total}', other: '${n} kaarten van ${total}', ), 

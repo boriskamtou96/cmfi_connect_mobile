@@ -10,6 +10,8 @@ import '../../../../core/theme/app_tones.dart';
 import '../../application/finance_report_text.dart';
 import '../../domain/budget_benchmarks.dart';
 import '../../domain/month_plan.dart';
+import 'finance_card.dart';
+import 'finance_kit.dart';
 
 /// The fixed sentence under every benchmark: marks of authors, not laws.
 class BenchmarkDisclaimer extends StatelessWidget {
@@ -54,14 +56,16 @@ class PlanOverviewView extends HookWidget {
     final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.3;
 
     String percent(num value) => financePercent(all, value, locale);
-    final live = scheme.onSurfaceVariant.withValues(alpha: .45);
+    final giving = familyTone(context, FinanceFamily.give);
+    final saving = familyTone(context, FinanceFamily.save);
+    final living = familyTone(context, FinanceFamily.live);
     final parts = [
       _Part(
         key: const ValueKey('overview-give'),
         label: a.give,
         value: percent(overview.give),
         benchmark: a.benchmark(percent: percent(_giveBenchmark)),
-        color: AppColors.gold,
+        color: giving.color,
         stacked: stacked,
       ),
       _Part(
@@ -69,7 +73,7 @@ class PlanOverviewView extends HookWidget {
         label: a.save,
         value: percent(overview.save),
         benchmark: a.benchmark(percent: percent(savingsFloor)),
-        color: tone.color,
+        color: saving.color,
         stacked: stacked,
       ),
       _Part(
@@ -77,7 +81,7 @@ class PlanOverviewView extends HookWidget {
         label: a.live,
         value: percent(overview.live),
         benchmark: a.benchmark(percent: percent(_liveBenchmark)),
-        color: live,
+        color: living.color,
         stacked: stacked,
       ),
     ];
@@ -88,44 +92,32 @@ class PlanOverviewView extends HookWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            decoration: BoxDecoration(
-              color: scheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(AppRadius.md),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ExcludeSemantics(
-                  child: _Shares(
-                    shares: [
-                      (overview.give, AppColors.gold),
-                      (overview.save, tone.color),
-                      (overview.live, live),
-                    ],
-                    track: scheme.surfaceContainerLowest,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                if (stacked)
-                  for (final (index, part) in parts.indexed) ...[
-                    if (index > 0) const SizedBox(height: AppSpacing.sm),
-                    part,
-                  ]
-                else
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final (index, part) in parts.indexed) ...[
-                        if (index > 0) const SizedBox(width: AppSpacing.sm),
-                        Expanded(child: part),
-                      ],
-                    ],
-                  ),
+          ExcludeSemantics(
+            child: _Shares(
+              shares: [
+                (overview.give, giving.color),
+                (overview.save, saving.color),
+                (overview.live, living.color),
               ],
+              track: barTrack(context),
             ),
           ),
+          const SizedBox(height: AppSpacing.md),
+          if (stacked)
+            for (final (index, part) in parts.indexed) ...[
+              if (index > 0) const SizedBox(height: AppSpacing.sm),
+              part,
+            ]
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final (index, part) in parts.indexed) ...[
+                  if (index > 0) const SizedBox(width: AppSpacing.sm),
+                  Expanded(child: part),
+                ],
+              ],
+            ),
           if (overview.save < savingsFloor) ...[
             const SizedBox(height: AppSpacing.sm),
             Row(
@@ -333,71 +325,65 @@ class AdviceOffer extends StatelessWidget {
     final a = context.t.finances.advice;
     final tone = AppModule.finances.tone(context);
     final text = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.md),
-      child: Container(
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          AppSpacing.md,
-          AppSpacing.md,
-          AppSpacing.md,
-          AppSpacing.xs,
-        ),
-        decoration: BoxDecoration(
-          color: tone.soft,
-          borderRadius: BorderRadius.circular(AppRadius.md),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                PhosphorIcon(AppIcons.financeAdvice, color: tone.onSoft),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          a.offerTitle,
-                          style: text.titleSmall?.copyWith(
-                            color: tone.onSoft,
-                            fontWeight: FontWeight.w800,
-                          ),
+    return FinanceCard(
+      color: tone.soft,
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpacing.lg,
+        AppSpacing.lg,
+        AppSpacing.md,
+        AppSpacing.xs,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              PhosphorIcon(AppIcons.financeAdvice, color: tone.onSoft),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        a.offerTitle,
+                        style: text.titleSmall?.copyWith(
+                          color: tone.onSoft,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
-                      const SizedBox(height: AppSpacing.xs / 2),
-                      Text(
-                        a.offerText,
-                        style: text.bodySmall?.copyWith(color: tone.onSoft),
-                      ),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: AppSpacing.xs / 2),
+                    Text(
+                      a.offerText,
+                      style: text.bodySmall?.copyWith(color: tone.onSoft),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            Wrap(
-              alignment: WrapAlignment.end,
-              spacing: AppSpacing.sm,
-              children: [
-                TextButton(
-                  onPressed: onLater,
-                  style: TextButton.styleFrom(
-                    foregroundColor: tone.onSoft.withValues(alpha: .72),
-                  ),
-                  child: Text(a.offerLater),
+              ),
+            ],
+          ),
+          Wrap(
+            alignment: WrapAlignment.end,
+            spacing: AppSpacing.sm,
+            children: [
+              TextButton(
+                onPressed: onLater,
+                style: TextButton.styleFrom(
+                  foregroundColor: tone.onSoft.withValues(alpha: .72),
                 ),
-                TextButton(
-                  onPressed: onSee,
-                  style: TextButton.styleFrom(foregroundColor: tone.onSoft),
-                  child: Text(a.offerSee),
-                ),
-              ],
-            ),
-          ],
-        ),
+                child: Text(a.offerLater),
+              ),
+              TextButton(
+                onPressed: onSee,
+                style: TextButton.styleFrom(foregroundColor: tone.onSoft),
+                child: Text(a.offerSee),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

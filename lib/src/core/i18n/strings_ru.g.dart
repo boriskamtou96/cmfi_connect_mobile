@@ -2423,24 +2423,16 @@ class _Translations$finances$ru extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$ru envelopes = _Translations$finances$envelopes$ru._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => 'Доходы';
-	@override String get titheDue => 'Десятина к отдаче в этом месяце';
 	@override String get titheAhead => 'Десятина: с опережением';
-	@override String get titheGiven => 'Десятина отдана';
-	@override String get offeringGiven => 'Пожертвование';
-	@override String get faithful => 'Верен в десятине';
 	@override String left({required Object amount}) => 'Осталось ${amount}';
 	@override String over({required Object amount}) => 'Превышено на ${amount}';
 	@override String plannedTitle({required Object name}) => 'Запланировано на «${name}»';
 	@override String get plannedLabel => 'Сумма, запланированная на этот месяц';
 	@override String get addEnvelope => 'Добавить конверт';
 	@override String get envelopeName => 'Название конверта';
-	@override String get savingsTitle => 'Сбережения';
 	@override String savedThisMonth({required Object percent}) => '${percent} твоих доходов в этом месяце';
-	@override String savingsGoal({required Object percent}) => 'Цель: ${percent}';
 	@override String get savingsBalance => 'Всего отложено';
 	@override String get entriesTitle => 'Записи';
-	@override String get noEntries => 'В этом месяце записей нет. Нажми +, чтобы записать доход, десятину или расход.';
-	@override String get addEntry => 'Добавить запись';
 	@override String get editEntry => 'Изменить запись';
 	@override String get amount => 'Сумма';
 	@override String get day => 'День';
@@ -2494,22 +2486,17 @@ class _Translations$finances$ru extends Translations$finances$fr {
 		other: '${n} шага из 6',
 	);
 	@override late final _Translations$finances$debtSteps$ru debtSteps = _Translations$finances$debtSteps$ru._(_root);
-	@override String get flowTitle => 'Приход и расход';
 	@override String get flowIn => 'Приход';
 	@override String get flowOut => 'Расход';
 	@override String get flowGiven => 'Отдано Богу';
 	@override String get flowSpent => 'Потрачено';
 	@override String get flowSaved => 'Отложено';
-	@override String get flowBalance => 'Остаток за месяц';
 	@override String get flowOver => 'В этом месяце ушло больше, чем пришло.';
-	@override String flowPlanned({required Object amount}) => 'из ${amount} по плану';
-	@override String get flowPlanHint => 'Твой план резервирует суммы, но ничего не записывает: нажми на строку в «Мой план на месяц», чтобы записать, что ты отдал, потратил или отложил.';
 	@override String get flowTrend => 'Последние месяцы';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: приход ${incoming}, расход ${outgoing}';
 	@override String get titheDoneTitle => 'Вся десятина отдана!';
 	@override String get amen => 'Аминь';
 	@override late final _Translations$finances$report$ru report = _Translations$finances$report$ru._(_root);
-	@override String get seeReport => 'Посмотреть итоги месяца';
 	@override late final _Translations$finances$wisdom$ru wisdom = _Translations$finances$wisdom$ru._(_root);
 	@override late final _Translations$finances$categories$ru categories = _Translations$finances$categories$ru._(_root);
 	@override late final _Translations$finances$plan$ru plan = _Translations$finances$plan$ru._(_root);
@@ -2519,6 +2506,7 @@ class _Translations$finances$ru extends Translations$finances$fr {
 	@override late final _Translations$finances$export$ru export = _Translations$finances$export$ru._(_root);
 	@override late final _Translations$finances$offline$ru offline = _Translations$finances$offline$ru._(_root);
 	@override late final _Translations$finances$clear$ru clear = _Translations$finances$clear$ru._(_root);
+	@override late final _Translations$finances$board$ru board = _Translations$finances$board$ru._(_root);
 }
 
 // Path: fasts
@@ -5073,7 +5061,6 @@ class _Translations$finances$wisdom$ru extends Translations$finances$wisdom$fr {
 	@override String get title => 'Финансовая мудрость';
 	@override String get intro => 'Проверенные принципы из Библии и от великих авторов, пересказанные своими словами: чтобы верно давать, копить, выходить из долгов и хорошо управлять.';
 	@override String get today => 'Принцип дня';
-	@override String todayLine({required Object title}) => 'Сегодня: ${title}';
 	@override late final _Translations$finances$wisdom$themes$ru themes = _Translations$finances$wisdom$themes$ru._(_root);
 	@override String inspiredBy({required Object author}) => 'По мотивам: ${author}';
 	@override String get inApp => 'В приложении';
@@ -5112,9 +5099,9 @@ class _Translations$finances$wisdom$ru extends Translations$finances$wisdom$fr {
 		'Записывай и пожертвования: они учитываются в итогах месяца.',
 		'Задай цель сбережений в «Мои обязательства» и записывай каждую отложенную сумму как «Сбережения».',
 		'Сделай эту подушку своими первыми сбережениями и трогай её только в настоящей беде («Снятие»).',
-		'Посмотри на «Потрачено» в «Приход и расход»: мелкие строки складываются в крупные суммы.',
+		'Посмотри на «Жить» в «Мой месяц»: мелкие строки складываются в крупные суммы.',
 		'В начале месяца назначь сумму каждому конверту; следующий месяц их перенимает.',
-		'Держи «Остаток за месяц» выше нуля.',
+		'Держи «У тебя осталось» выше нуля.',
 		'В «Долгах» отметь первый из 6 шагов: «Составить список всех моих долгов».',
 		'В «Долгах» самый маленький идёт первым: записывай каждое погашение.',
 		'Перед покупкой, которой нет ни в одном конверте, подожди день и помолись.',
@@ -5191,7 +5178,6 @@ class _Translations$finances$plan$ru extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Ты планируешь на ${amount} больше своих доходов.';
 	@override String get advised => 'Рекомендуемый план';
 	@override String get aboveBenchmark => 'Выше ориентира';
-	@override String get titheToGive => 'Отдать в этом месяце';
 	@override String get planned => 'Запланировано';
 	@override String get spent => 'Потрачено';
 	@override String get left => 'Осталось';
@@ -5223,9 +5209,6 @@ class _Translations$finances$envelopeForm$ru extends Translations$finances$envel
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Параметры «${name}»';
-	@override String get edit => 'Изменить';
-	@override String get remove => 'Удалить';
 	@override String get addTitle => 'Новый конверт';
 	@override String get editTitle => 'Изменить конверт';
 	@override String get nameRequired => 'Дай конверту название.';
@@ -5439,6 +5422,60 @@ class _Translations$finances$clear$ru extends Translations$finances$clear$fr {
 	@override String get confirm => 'Обнулить';
 	@override String get done => 'Месяц обнулён';
 	@override String get undo => 'Отменить';
+}
+
+// Path: finances.board
+class _Translations$finances$board$ru extends Translations$finances$board$fr {
+	_Translations$finances$board$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'У тебя осталось';
+	@override String get empty => 'В этом месяце ничего не записано';
+	@override String out({required Object amount}) => 'Ушло ${amount}';
+	@override String ofIncoming({required Object amount}) => 'из ${amount} полученных';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Отдано ${given}, отложено ${saved}, потрачено ${spent}, из ${incoming} полученных';
+	@override String get tabMonth => 'Мой месяц';
+	@override String get tabBalance => 'Итоги';
+	@override String doneOf({required Object done, required Object planned}) => '${done} из ${planned}';
+	@override String get faithful => 'Верность в этом месяце';
+	@override String unplanned({required Object names}) => '${names}: ничего не запланировано';
+	@override String get planHint => 'Твой план резервирует суммы, но ничего не записывает: нажми на строку, чтобы записать, что ты отдал, отложил или потратил.';
+	@override String get wisdom => 'Мудрость дня';
+	@override String get startTitle => 'Начни с дохода';
+	@override String get startText => 'Запиши, что ты получил: план заполнится сам, Бог прежде всего.';
+	@override String get readyTitle => 'Твой план готов';
+	@override String get readySave => 'Сразу после Бога';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} конверт',
+		few: '${n} конверта',
+		many: '${n} конвертов',
+		other: '${n} конверта',
+	);
+	@override String toShare({required Object percent}) => '${percent} ещё распределить';
+	@override String get gifts => 'Пожертвования';
+	@override String get expenses => 'Расходы';
+	@override String get clearKept => 'Твои конверты и долги останутся.';
+	@override String get noEntriesTitle => 'В этом месяце записей нет';
+	@override String get noEntriesText => 'То, что ты записываешь кнопками внизу, появляется здесь день за днём.';
+	@override String get noteExpense => 'Записать расход';
+	@override String get noteIncome => 'Записать доход';
+	@override String get noteGift => 'Записать пожертвование';
+	@override String get noteSaving => 'Записать сбережения';
+	@override String get gift => 'Дар';
+	@override String beforeGod({required Object month}) => '${month} перед Богом';
+	@override String get share => 'Поделиться итогами';
+	@override String get shareHint => 'Без сумм, если ты сам их не добавишь.';
+	@override String get setAside => 'Отложить';
+	@override String get takeBack => 'Снять';
+	@override String get whichEnvelope => 'Какой конверт?';
+	@override String get whichDay => 'Какой день?';
+	@override String get yesterday => 'Вчера';
+	@override String get otherDay => 'Другой день';
+	@override String get missingAmount => 'Напиши сумму.';
+	@override String get missingEnvelope => 'Выбери конверт.';
+	@override String get given => 'Отдано';
 }
 
 // Path: journey.groups
@@ -9586,26 +9623,18 @@ extension on TranslationsRu {
 			'finances.envelopes.leisure' => 'Досуг',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'Доходы',
-			'finances.titheDue' => 'Десятина к отдаче в этом месяце',
 			'finances.titheAhead' => 'Десятина: с опережением',
+			'finances.left' => ({required Object amount}) => 'Осталось ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Десятина отдана',
-			'finances.offeringGiven' => 'Пожертвование',
-			'finances.faithful' => 'Верен в десятине',
-			'finances.left' => ({required Object amount}) => 'Осталось ${amount}',
 			'finances.over' => ({required Object amount}) => 'Превышено на ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Запланировано на «${name}»',
 			'finances.plannedLabel' => 'Сумма, запланированная на этот месяц',
 			'finances.addEnvelope' => 'Добавить конверт',
 			'finances.envelopeName' => 'Название конверта',
-			'finances.savingsTitle' => 'Сбережения',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} твоих доходов в этом месяце',
-			'finances.savingsGoal' => ({required Object percent}) => 'Цель: ${percent}',
 			'finances.savingsBalance' => 'Всего отложено',
 			'finances.entriesTitle' => 'Записи',
-			'finances.noEntries' => 'В этом месяце записей нет. Нажми +, чтобы записать доход, десятину или расход.',
-			'finances.addEntry' => 'Добавить запись',
 			'finances.editEntry' => 'Изменить запись',
 			'finances.amount' => 'Сумма',
 			'finances.day' => 'День',
@@ -9664,16 +9693,12 @@ extension on TranslationsRu {
 			'finances.debtSteps.means' => 'Молиться о средствах для погашения',
 			'finances.debtSteps.plan' => 'Спланировать погашения',
 			'finances.debtSteps.repay' => 'Возвращать долги один за другим',
-			'finances.flowTitle' => 'Приход и расход',
 			'finances.flowIn' => 'Приход',
 			'finances.flowOut' => 'Расход',
 			'finances.flowGiven' => 'Отдано Богу',
 			'finances.flowSpent' => 'Потрачено',
 			'finances.flowSaved' => 'Отложено',
-			'finances.flowBalance' => 'Остаток за месяц',
 			'finances.flowOver' => 'В этом месяце ушло больше, чем пришло.',
-			'finances.flowPlanned' => ({required Object amount}) => 'из ${amount} по плану',
-			'finances.flowPlanHint' => 'Твой план резервирует суммы, но ничего не записывает: нажми на строку в «Мой план на месяц», чтобы записать, что ты отдал, потратил или отложил.',
 			'finances.flowTrend' => 'Последние месяцы',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: приход ${incoming}, расход ${outgoing}',
 			'finances.titheDoneTitle' => 'Вся десятина отдана!',
@@ -9705,11 +9730,9 @@ extension on TranslationsRu {
 			'finances.report.asText' => 'Текстом',
 			'finances.report.brand' => 'CMFI Connect · Мои финансы',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} погашен', few: '${n} погашено', many: '${n} погашено', other: '${n} погашено', ), 
-			'finances.seeReport' => 'Посмотреть итоги месяца',
 			'finances.wisdom.title' => 'Финансовая мудрость',
 			'finances.wisdom.intro' => 'Проверенные принципы из Библии и от великих авторов, пересказанные своими словами: чтобы верно давать, копить, выходить из долгов и хорошо управлять.',
 			'finances.wisdom.today' => 'Принцип дня',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'Сегодня: ${title}',
 			'finances.wisdom.themes.all' => 'Все',
 			'finances.wisdom.themes.heart' => 'Сердце',
 			'finances.wisdom.themes.give' => 'Давать',
@@ -9748,9 +9771,9 @@ extension on TranslationsRu {
 			'finances.wisdom.practices.2' => 'Записывай и пожертвования: они учитываются в итогах месяца.',
 			'finances.wisdom.practices.3' => 'Задай цель сбережений в «Мои обязательства» и записывай каждую отложенную сумму как «Сбережения».',
 			'finances.wisdom.practices.4' => 'Сделай эту подушку своими первыми сбережениями и трогай её только в настоящей беде («Снятие»).',
-			'finances.wisdom.practices.5' => 'Посмотри на «Потрачено» в «Приход и расход»: мелкие строки складываются в крупные суммы.',
+			'finances.wisdom.practices.5' => 'Посмотри на «Жить» в «Мой месяц»: мелкие строки складываются в крупные суммы.',
 			'finances.wisdom.practices.6' => 'В начале месяца назначь сумму каждому конверту; следующий месяц их перенимает.',
-			'finances.wisdom.practices.7' => 'Держи «Остаток за месяц» выше нуля.',
+			'finances.wisdom.practices.7' => 'Держи «У тебя осталось» выше нуля.',
 			'finances.wisdom.practices.8' => 'В «Долгах» отметь первый из 6 шагов: «Составить список всех моих долгов».',
 			'finances.wisdom.practices.9' => 'В «Долгах» самый маленький идёт первым: записывай каждое погашение.',
 			'finances.wisdom.practices.10' => 'Перед покупкой, которой нет ни в одном конверте, подожди день и помолись.',
@@ -9804,7 +9827,6 @@ extension on TranslationsRu {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Ты планируешь на ${amount} больше своих доходов.',
 			'finances.plan.advised' => 'Рекомендуемый план',
 			'finances.plan.aboveBenchmark' => 'Выше ориентира',
-			'finances.plan.titheToGive' => 'Отдать в этом месяце',
 			'finances.plan.planned' => 'Запланировано',
 			'finances.plan.spent' => 'Потрачено',
 			'finances.plan.left' => 'Осталось',
@@ -9827,9 +9849,6 @@ extension on TranslationsRu {
 			'finances.plan.percentInvalid' => 'От 0 до 100.',
 			'finances.plan.percentSaved' => 'Процент сохранён',
 			'finances.plan.monthSaved' => 'Сумма месяца сохранена',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Параметры «${name}»',
-			'finances.envelopeForm.edit' => 'Изменить',
-			'finances.envelopeForm.remove' => 'Удалить',
 			'finances.envelopeForm.addTitle' => 'Новый конверт',
 			'finances.envelopeForm.editTitle' => 'Изменить конверт',
 			'finances.envelopeForm.nameRequired' => 'Дай конверту название.',
@@ -9976,6 +9995,46 @@ extension on TranslationsRu {
 			'finances.clear.confirm' => 'Обнулить',
 			'finances.clear.done' => 'Месяц обнулён',
 			'finances.clear.undo' => 'Отменить',
+			'finances.board.left' => 'У тебя осталось',
+			'finances.board.empty' => 'В этом месяце ничего не записано',
+			'finances.board.out' => ({required Object amount}) => 'Ушло ${amount}',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'из ${amount} полученных',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Отдано ${given}, отложено ${saved}, потрачено ${spent}, из ${incoming} полученных',
+			'finances.board.tabMonth' => 'Мой месяц',
+			'finances.board.tabBalance' => 'Итоги',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} из ${planned}',
+			'finances.board.faithful' => 'Верность в этом месяце',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: ничего не запланировано',
+			'finances.board.planHint' => 'Твой план резервирует суммы, но ничего не записывает: нажми на строку, чтобы записать, что ты отдал, отложил или потратил.',
+			'finances.board.wisdom' => 'Мудрость дня',
+			'finances.board.startTitle' => 'Начни с дохода',
+			'finances.board.startText' => 'Запиши, что ты получил: план заполнится сам, Бог прежде всего.',
+			'finances.board.readyTitle' => 'Твой план готов',
+			'finances.board.readySave' => 'Сразу после Бога',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} конверт', few: '${n} конверта', many: '${n} конвертов', other: '${n} конверта', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} ещё распределить',
+			'finances.board.gifts' => 'Пожертвования',
+			'finances.board.expenses' => 'Расходы',
+			'finances.board.clearKept' => 'Твои конверты и долги останутся.',
+			'finances.board.noEntriesTitle' => 'В этом месяце записей нет',
+			'finances.board.noEntriesText' => 'То, что ты записываешь кнопками внизу, появляется здесь день за днём.',
+			'finances.board.noteExpense' => 'Записать расход',
+			'finances.board.noteIncome' => 'Записать доход',
+			'finances.board.noteGift' => 'Записать пожертвование',
+			'finances.board.noteSaving' => 'Записать сбережения',
+			'finances.board.gift' => 'Дар',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} перед Богом',
+			'finances.board.share' => 'Поделиться итогами',
+			'finances.board.shareHint' => 'Без сумм, если ты сам их не добавишь.',
+			'finances.board.setAside' => 'Отложить',
+			'finances.board.takeBack' => 'Снять',
+			'finances.board.whichEnvelope' => 'Какой конверт?',
+			'finances.board.whichDay' => 'Какой день?',
+			'finances.board.yesterday' => 'Вчера',
+			'finances.board.otherDay' => 'Другой день',
+			'finances.board.missingAmount' => 'Напиши сумму.',
+			'finances.board.missingEnvelope' => 'Выбери конверт.',
+			'finances.board.given' => 'Отдано',
 			'fasts.title' => 'Мои посты',
 			'fasts.intro' => 'Отделись для Бога: выбери вид поста и то, ради чего постишься. Каждый выдержанный день учитывается в отчёте.',
 			'fasts.kind' => 'Твой пост',
@@ -10080,6 +10139,8 @@ extension on TranslationsRu {
 			'journey.steps.firstSoul.title' => 'Сеятель',
 			'journey.steps.firstSoul.text' => 'Начать заботу о первой душе.',
 			'journey.steps.tenSouls.title' => 'Десять душ',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.tenSouls.text' => 'Сопровождать 10 человек в «Заботе о душах».',
 			'journey.steps.soulBaptized.title' => 'Крещёная душа',
 			'journey.steps.soulBaptized.text' => 'Человек, которого ты сопровождаешь, принял крещение.',
@@ -10102,8 +10163,6 @@ extension on TranslationsRu {
 			'gamification.next.title' => 'Твой следующий рубеж',
 			'gamification.next.eyebrow' => 'Следующий рубеж',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} из ${total}',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.allReached' => 'Ты достиг всех открытых рубежей. Путь продолжается, день за днём.',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} карточка из ${total}', few: '${n} карточки из ${total}', many: '${n} карточек из ${total}', other: '${n} карточки из ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Ещё ${n} отчёт', few: 'Ещё ${n} отчёта', many: 'Ещё ${n} отчётов', other: 'Ещё ${n} отчёта', ), 

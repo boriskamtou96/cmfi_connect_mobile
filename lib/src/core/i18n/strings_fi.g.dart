@@ -2237,24 +2237,16 @@ class _Translations$finances$fi extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$fi envelopes = _Translations$finances$envelopes$fi._(_root);
 	@override String percent({required Object n}) => '${n} %';
 	@override String get income => 'Tulot';
-	@override String get titheDue => 'Tämän kuun kymmenykset';
 	@override String get titheAhead => 'Kymmenykset: etuajassa';
-	@override String get titheGiven => 'Annetut kymmenykset';
-	@override String get offeringGiven => 'Uhrilahja';
-	@override String get faithful => 'Uskollinen kymmenyksissä';
 	@override String left({required Object amount}) => '${amount} jäljellä';
 	@override String over({required Object amount}) => 'Ylitys ${amount}';
 	@override String plannedTitle({required Object name}) => 'Suunniteltu: ”${name}”';
 	@override String get plannedLabel => 'Tälle kuulle suunniteltu summa';
 	@override String get addEnvelope => 'Lisää kirjekuori';
 	@override String get envelopeName => 'Kirjekuoren nimi';
-	@override String get savingsTitle => 'Säästöt';
 	@override String savedThisMonth({required Object percent}) => '${percent} tuloistasi tässä kuussa';
-	@override String savingsGoal({required Object percent}) => 'Tavoite: ${percent}';
 	@override String get savingsBalance => 'Säästetty yhteensä';
 	@override String get entriesTitle => 'Kirjaukset';
-	@override String get noEntries => 'Ei kirjauksia tässä kuussa. Napauta + kirjataksesi tulon, kymmenykset tai menon.';
-	@override String get addEntry => 'Kirjaa';
 	@override String get editEntry => 'Muokkaa kirjausta';
 	@override String get amount => 'Summa';
 	@override String get day => 'Päivä';
@@ -2306,22 +2298,17 @@ class _Translations$finances$fi extends Translations$finances$fr {
 		other: '${n}/6 askelta',
 	);
 	@override late final _Translations$finances$debtSteps$fi debtSteps = _Translations$finances$debtSteps$fi._(_root);
-	@override String get flowTitle => 'Tulot ja menot';
 	@override String get flowIn => 'Sisään';
 	@override String get flowOut => 'Ulos';
 	@override String get flowGiven => 'Annettu Jumalalle';
 	@override String get flowSpent => 'Käytetty';
 	@override String get flowSaved => 'Pantu sivuun';
-	@override String get flowBalance => 'Jäljellä tässä kuussa';
 	@override String get flowOver => 'Tässä kuussa rahaa meni enemmän kuin tuli.';
-	@override String flowPlanned({required Object amount}) => 'suunnitellusta ${amount}';
-	@override String get flowPlanHint => 'Suunnitelmasi varaa summia, mutta ei kirjaa mitään: napauta riviä kohdassa ”Kuukauden suunnitelmani” kirjataksesi, mitä annoit, käytit tai säästit.';
 	@override String get flowTrend => 'Viime kuukaudet';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: sisään ${incoming}, ulos ${outgoing}';
 	@override String get titheDoneTitle => 'Kymmenykset annettu kokonaan!';
 	@override String get amen => 'Aamen';
 	@override late final _Translations$finances$report$fi report = _Translations$finances$report$fi._(_root);
-	@override String get seeReport => 'Näytä kuukauden yhteenveto';
 	@override late final _Translations$finances$wisdom$fi wisdom = _Translations$finances$wisdom$fi._(_root);
 	@override late final _Translations$finances$categories$fi categories = _Translations$finances$categories$fi._(_root);
 	@override late final _Translations$finances$plan$fi plan = _Translations$finances$plan$fi._(_root);
@@ -2331,6 +2318,7 @@ class _Translations$finances$fi extends Translations$finances$fr {
 	@override late final _Translations$finances$export$fi export = _Translations$finances$export$fi._(_root);
 	@override late final _Translations$finances$offline$fi offline = _Translations$finances$offline$fi._(_root);
 	@override late final _Translations$finances$clear$fi clear = _Translations$finances$clear$fi._(_root);
+	@override late final _Translations$finances$board$fi board = _Translations$finances$board$fi._(_root);
 }
 
 // Path: fasts
@@ -4787,7 +4775,6 @@ class _Translations$finances$wisdom$fi extends Translations$finances$wisdom$fr {
 	@override String get title => 'Taloudellista viisautta';
 	@override String get intro => 'Koeteltuja periaatteita Raamatusta ja suurilta kirjoittajilta, omin sanoin: anna uskollisesti, säästä, pääse veloista ja hoida hyvin.';
 	@override String get today => 'Päivän periaate';
-	@override String todayLine({required Object title}) => 'Tänään: ${title}';
 	@override late final _Translations$finances$wisdom$themes$fi themes = _Translations$finances$wisdom$themes$fi._(_root);
 	@override String inspiredBy({required Object author}) => 'Innoittajana ${author}';
 	@override String get inApp => 'Sovelluksessa';
@@ -4826,9 +4813,9 @@ class _Translations$finances$wisdom$fi extends Translations$finances$wisdom$fr {
 		'Kirjaa myös uhrilahjasi: ne näkyvät kuukauden yhteenvedossa.',
 		'Aseta säästötavoitteesi kohdassa ”Sitoumukseni” ja kirjaa jokainen sivuun pantu summa ”Säästönä”.',
 		'Tee tästä puskurista ensimmäinen säästösi ja koske siihen vain todellisessa hätätilanteessa (”Nosto”).',
-		'Katso ”Käytetty” kohdassa ”Tulot ja menot”: pienet rivit tekevät suuret summat.',
+		'Katso ”Elä” kohdassa ”Kuukauteni”: pienet rivit tekevät suuret summat.',
 		'Anna kuun alussa jokaiselle kirjekuorelle summa; seuraava kuukausi ottaa ne käyttöön.',
-		'Pidä ”Jäljellä tässä kuussa” nollan yläpuolella.',
+		'Pidä ”Sinulla on jäljellä” nollan yläpuolella.',
 		'Rastita kohdassa ”Velat” ensimmäinen kuudesta askeleesta: ”Listaa kaikki velkani”.',
 		'Kohdassa ”Velat” pienin tulee ensin: kirjaa jokainen lyhennyksesi.',
 		'Ennen ostosta, joka ei kuulu mihinkään kirjekuoreen, odota päivä ja rukoile.',
@@ -4905,7 +4892,6 @@ class _Translations$finances$plan$fi extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Suunnittelet ${amount} enemmän kuin tulosi.';
 	@override String get advised => 'Suositeltu suunnitelma';
 	@override String get aboveBenchmark => 'Yli viitearvon';
-	@override String get titheToGive => 'Annettavaa tässä kuussa';
 	@override String get planned => 'Suunniteltu';
 	@override String get spent => 'Käytetty';
 	@override String get left => 'Jäljellä';
@@ -4937,9 +4923,6 @@ class _Translations$finances$envelopeForm$fi extends Translations$finances$envel
 	final TranslationsFi _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Valinnat: ”${name}”';
-	@override String get edit => 'Muokkaa';
-	@override String get remove => 'Poista';
 	@override String get addTitle => 'Uusi kirjekuori';
 	@override String get editTitle => 'Muokkaa kirjekuorta';
 	@override String get nameRequired => 'Anna kirjekuorelle nimi.';
@@ -5146,6 +5129,58 @@ class _Translations$finances$clear$fi extends Translations$finances$clear$fr {
 	@override String get confirm => 'Nollaa';
 	@override String get done => 'Kuukausi on nollattu';
 	@override String get undo => 'Kumoa';
+}
+
+// Path: finances.board
+class _Translations$finances$board$fi extends Translations$finances$board$fr {
+	_Translations$finances$board$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Sinulla on jäljellä';
+	@override String get empty => 'Ei kirjauksia tässä kuussa';
+	@override String out({required Object amount}) => '${amount} ulos';
+	@override String ofIncoming({required Object amount}) => 'saaduista ${amount}';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Annettu ${given}, säästetty ${saved}, käytetty ${spent}, saaduista ${incoming}';
+	@override String get tabMonth => 'Kuukauteni';
+	@override String get tabBalance => 'Yhteenveto';
+	@override String doneOf({required Object done, required Object planned}) => '${done} / ${planned}';
+	@override String get faithful => 'Uskollinen tässä kuussa';
+	@override String unplanned({required Object names}) => '${names}: ei suunnitelmaa';
+	@override String get planHint => 'Suunnitelmasi varaa summia, mutta ei kirjaa mitään: napauta riviä kirjataksesi, mitä annoit, säästit tai käytit.';
+	@override String get wisdom => 'Päivän viisaus';
+	@override String get startTitle => 'Aloita tuloistasi';
+	@override String get startText => 'Kirjaa, mitä sait: suunnitelmasi täyttyy itsestään, Jumala ensin.';
+	@override String get readyTitle => 'Suunnitelmasi on valmis';
+	@override String get readySave => 'Heti Jumalan jälkeen';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: '${n} kirjekuori',
+		other: '${n} kirjekuorta',
+	);
+	@override String toShare({required Object percent}) => '${percent} jakamatta';
+	@override String get gifts => 'Lahjat';
+	@override String get expenses => 'Menot';
+	@override String get clearKept => 'Kirjekuoresi ja velkasi säilyvät.';
+	@override String get noEntriesTitle => 'Ei kirjauksia tässä kuussa';
+	@override String get noEntriesText => 'Se, minkä kirjaat alla olevilla painikkeilla, tulee tänne päivä päivältä.';
+	@override String get noteExpense => 'Kirjaa meno';
+	@override String get noteIncome => 'Kirjaa tulo';
+	@override String get noteGift => 'Kirjaa lahja';
+	@override String get noteSaving => 'Kirjaa säästö';
+	@override String get gift => 'Lahja';
+	@override String beforeGod({required Object month}) => '${month} Jumalan edessä';
+	@override String get share => 'Jaa yhteenvetoni';
+	@override String get shareHint => 'Ilman summia, ellet lisää niitä.';
+	@override String get setAside => 'Pane säästöön';
+	@override String get takeBack => 'Nosta';
+	@override String get whichEnvelope => 'Mikä kirjekuori?';
+	@override String get whichDay => 'Mikä päivä?';
+	@override String get yesterday => 'Eilen';
+	@override String get otherDay => 'Muu päivä';
+	@override String get missingAmount => 'Kirjoita summa.';
+	@override String get missingEnvelope => 'Valitse kirjekuori.';
+	@override String get given => 'Annettu';
 }
 
 // Path: journey.groups
@@ -9243,26 +9278,18 @@ extension on TranslationsFi {
 			'finances.envelopes.leisure' => 'Vapaa-aika',
 			'finances.percent' => ({required Object n}) => '${n} %',
 			'finances.income' => 'Tulot',
-			'finances.titheDue' => 'Tämän kuun kymmenykset',
 			'finances.titheAhead' => 'Kymmenykset: etuajassa',
+			'finances.left' => ({required Object amount}) => '${amount} jäljellä',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Annetut kymmenykset',
-			'finances.offeringGiven' => 'Uhrilahja',
-			'finances.faithful' => 'Uskollinen kymmenyksissä',
-			'finances.left' => ({required Object amount}) => '${amount} jäljellä',
 			'finances.over' => ({required Object amount}) => 'Ylitys ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Suunniteltu: ”${name}”',
 			'finances.plannedLabel' => 'Tälle kuulle suunniteltu summa',
 			'finances.addEnvelope' => 'Lisää kirjekuori',
 			'finances.envelopeName' => 'Kirjekuoren nimi',
-			'finances.savingsTitle' => 'Säästöt',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} tuloistasi tässä kuussa',
-			'finances.savingsGoal' => ({required Object percent}) => 'Tavoite: ${percent}',
 			'finances.savingsBalance' => 'Säästetty yhteensä',
 			'finances.entriesTitle' => 'Kirjaukset',
-			'finances.noEntries' => 'Ei kirjauksia tässä kuussa. Napauta + kirjataksesi tulon, kymmenykset tai menon.',
-			'finances.addEntry' => 'Kirjaa',
 			'finances.editEntry' => 'Muokkaa kirjausta',
 			'finances.amount' => 'Summa',
 			'finances.day' => 'Päivä',
@@ -9321,16 +9348,12 @@ extension on TranslationsFi {
 			'finances.debtSteps.means' => 'Rukoile varoja maksamiseen',
 			'finances.debtSteps.plan' => 'Suunnittele lyhennykset',
 			'finances.debtSteps.repay' => 'Maksa velat yksi toisensa jälkeen',
-			'finances.flowTitle' => 'Tulot ja menot',
 			'finances.flowIn' => 'Sisään',
 			'finances.flowOut' => 'Ulos',
 			'finances.flowGiven' => 'Annettu Jumalalle',
 			'finances.flowSpent' => 'Käytetty',
 			'finances.flowSaved' => 'Pantu sivuun',
-			'finances.flowBalance' => 'Jäljellä tässä kuussa',
 			'finances.flowOver' => 'Tässä kuussa rahaa meni enemmän kuin tuli.',
-			'finances.flowPlanned' => ({required Object amount}) => 'suunnitellusta ${amount}',
-			'finances.flowPlanHint' => 'Suunnitelmasi varaa summia, mutta ei kirjaa mitään: napauta riviä kohdassa ”Kuukauden suunnitelmani” kirjataksesi, mitä annoit, käytit tai säästit.',
 			'finances.flowTrend' => 'Viime kuukaudet',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: sisään ${incoming}, ulos ${outgoing}',
 			'finances.titheDoneTitle' => 'Kymmenykset annettu kokonaan!',
@@ -9362,11 +9385,9 @@ extension on TranslationsFi {
 			'finances.report.asText' => 'Tekstinä',
 			'finances.report.brand' => 'CMFI Connect · Talouteni',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} maksettu', other: '${n} maksettu', ), 
-			'finances.seeReport' => 'Näytä kuukauden yhteenveto',
 			'finances.wisdom.title' => 'Taloudellista viisautta',
 			'finances.wisdom.intro' => 'Koeteltuja periaatteita Raamatusta ja suurilta kirjoittajilta, omin sanoin: anna uskollisesti, säästä, pääse veloista ja hoida hyvin.',
 			'finances.wisdom.today' => 'Päivän periaate',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'Tänään: ${title}',
 			'finances.wisdom.themes.all' => 'Kaikki',
 			'finances.wisdom.themes.heart' => 'Sydän',
 			'finances.wisdom.themes.give' => 'Anna',
@@ -9405,9 +9426,9 @@ extension on TranslationsFi {
 			'finances.wisdom.practices.2' => 'Kirjaa myös uhrilahjasi: ne näkyvät kuukauden yhteenvedossa.',
 			'finances.wisdom.practices.3' => 'Aseta säästötavoitteesi kohdassa ”Sitoumukseni” ja kirjaa jokainen sivuun pantu summa ”Säästönä”.',
 			'finances.wisdom.practices.4' => 'Tee tästä puskurista ensimmäinen säästösi ja koske siihen vain todellisessa hätätilanteessa (”Nosto”).',
-			'finances.wisdom.practices.5' => 'Katso ”Käytetty” kohdassa ”Tulot ja menot”: pienet rivit tekevät suuret summat.',
+			'finances.wisdom.practices.5' => 'Katso ”Elä” kohdassa ”Kuukauteni”: pienet rivit tekevät suuret summat.',
 			'finances.wisdom.practices.6' => 'Anna kuun alussa jokaiselle kirjekuorelle summa; seuraava kuukausi ottaa ne käyttöön.',
-			'finances.wisdom.practices.7' => 'Pidä ”Jäljellä tässä kuussa” nollan yläpuolella.',
+			'finances.wisdom.practices.7' => 'Pidä ”Sinulla on jäljellä” nollan yläpuolella.',
 			'finances.wisdom.practices.8' => 'Rastita kohdassa ”Velat” ensimmäinen kuudesta askeleesta: ”Listaa kaikki velkani”.',
 			'finances.wisdom.practices.9' => 'Kohdassa ”Velat” pienin tulee ensin: kirjaa jokainen lyhennyksesi.',
 			'finances.wisdom.practices.10' => 'Ennen ostosta, joka ei kuulu mihinkään kirjekuoreen, odota päivä ja rukoile.',
@@ -9461,7 +9482,6 @@ extension on TranslationsFi {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Suunnittelet ${amount} enemmän kuin tulosi.',
 			'finances.plan.advised' => 'Suositeltu suunnitelma',
 			'finances.plan.aboveBenchmark' => 'Yli viitearvon',
-			'finances.plan.titheToGive' => 'Annettavaa tässä kuussa',
 			'finances.plan.planned' => 'Suunniteltu',
 			'finances.plan.spent' => 'Käytetty',
 			'finances.plan.left' => 'Jäljellä',
@@ -9484,9 +9504,6 @@ extension on TranslationsFi {
 			'finances.plan.percentInvalid' => 'Välillä 0–100.',
 			'finances.plan.percentSaved' => 'Prosentti tallennettu',
 			'finances.plan.monthSaved' => 'Kuukauden summa tallennettu',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Valinnat: ”${name}”',
-			'finances.envelopeForm.edit' => 'Muokkaa',
-			'finances.envelopeForm.remove' => 'Poista',
 			'finances.envelopeForm.addTitle' => 'Uusi kirjekuori',
 			'finances.envelopeForm.editTitle' => 'Muokkaa kirjekuorta',
 			'finances.envelopeForm.nameRequired' => 'Anna kirjekuorelle nimi.',
@@ -9632,6 +9649,46 @@ extension on TranslationsFi {
 			'finances.clear.confirm' => 'Nollaa',
 			'finances.clear.done' => 'Kuukausi on nollattu',
 			'finances.clear.undo' => 'Kumoa',
+			'finances.board.left' => 'Sinulla on jäljellä',
+			'finances.board.empty' => 'Ei kirjauksia tässä kuussa',
+			'finances.board.out' => ({required Object amount}) => '${amount} ulos',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'saaduista ${amount}',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Annettu ${given}, säästetty ${saved}, käytetty ${spent}, saaduista ${incoming}',
+			'finances.board.tabMonth' => 'Kuukauteni',
+			'finances.board.tabBalance' => 'Yhteenveto',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} / ${planned}',
+			'finances.board.faithful' => 'Uskollinen tässä kuussa',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: ei suunnitelmaa',
+			'finances.board.planHint' => 'Suunnitelmasi varaa summia, mutta ei kirjaa mitään: napauta riviä kirjataksesi, mitä annoit, säästit tai käytit.',
+			'finances.board.wisdom' => 'Päivän viisaus',
+			'finances.board.startTitle' => 'Aloita tuloistasi',
+			'finances.board.startText' => 'Kirjaa, mitä sait: suunnitelmasi täyttyy itsestään, Jumala ensin.',
+			'finances.board.readyTitle' => 'Suunnitelmasi on valmis',
+			'finances.board.readySave' => 'Heti Jumalan jälkeen',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} kirjekuori', other: '${n} kirjekuorta', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} jakamatta',
+			'finances.board.gifts' => 'Lahjat',
+			'finances.board.expenses' => 'Menot',
+			'finances.board.clearKept' => 'Kirjekuoresi ja velkasi säilyvät.',
+			'finances.board.noEntriesTitle' => 'Ei kirjauksia tässä kuussa',
+			'finances.board.noEntriesText' => 'Se, minkä kirjaat alla olevilla painikkeilla, tulee tänne päivä päivältä.',
+			'finances.board.noteExpense' => 'Kirjaa meno',
+			'finances.board.noteIncome' => 'Kirjaa tulo',
+			'finances.board.noteGift' => 'Kirjaa lahja',
+			'finances.board.noteSaving' => 'Kirjaa säästö',
+			'finances.board.gift' => 'Lahja',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} Jumalan edessä',
+			'finances.board.share' => 'Jaa yhteenvetoni',
+			'finances.board.shareHint' => 'Ilman summia, ellet lisää niitä.',
+			'finances.board.setAside' => 'Pane säästöön',
+			'finances.board.takeBack' => 'Nosta',
+			'finances.board.whichEnvelope' => 'Mikä kirjekuori?',
+			'finances.board.whichDay' => 'Mikä päivä?',
+			'finances.board.yesterday' => 'Eilen',
+			'finances.board.otherDay' => 'Muu päivä',
+			'finances.board.missingAmount' => 'Kirjoita summa.',
+			'finances.board.missingEnvelope' => 'Valitse kirjekuori.',
+			'finances.board.given' => 'Annettu',
 			'fasts.title' => 'Paastoni',
 			'fasts.intro' => 'Erota itsesi Jumalalle: valitse paastosi ja se, minkä puolesta paastoat. Jokainen pidetty päivä lasketaan raportissasi.',
 			'fasts.kind' => 'Paastosi',
@@ -9737,6 +9794,8 @@ extension on TranslationsFi {
 			'journey.steps.firstSoul.text' => 'Seuraa ensimmäistä sieluasi.',
 			'journey.steps.tenSouls.title' => 'Kymmenen seurattua sielua',
 			'journey.steps.tenSouls.text' => 'Seuraa 10 ihmistä sielujen seurannassa.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.soulBaptized.title' => 'Kastettu sielu',
 			'journey.steps.soulBaptized.text' => 'Joku, jota seuraat, tulee kasteelle.',
 			'journey.steps.firstSending.title' => 'Tilivelvollinen',
@@ -9759,8 +9818,6 @@ extension on TranslationsFi {
 			'gamification.next.eyebrow' => 'Seuraava etappi',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done}/${total}',
 			'gamification.next.allReached' => 'Olet saavuttanut kaikki sinulle avoimet etapit. Polku jatkuu päivä päivältä.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} kortti ${total}:sta', other: '${n} korttia ${total}:sta', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} raportti jäljellä', other: '${n} raporttia jäljellä', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} askel jäljellä', other: '${n} askelta jäljellä', ), 

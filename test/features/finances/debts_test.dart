@@ -8,6 +8,7 @@ import 'package:intl/date_symbol_data_local.dart';
 
 import '../../helpers/fakes.dart';
 import '../../helpers/pump_app.dart';
+import 'finance_helpers.dart';
 
 void main() {
   setUpAll(initializeDateFormatting);
@@ -33,8 +34,10 @@ void main() {
       financesApi: api,
     );
     await openSpace(tester, 'Mes finances');
-    await scrollTo(tester, find.text('Reste à rembourser'));
-    await tester.tap(find.text('Reste à rembourser'));
+    await openTab(tester, 'Bilan');
+    final next = find.text('Prochaine à rembourser : Oncle Paul');
+    await scrollTo(tester, next);
+    await tester.tap(next);
     await tester.pumpAndSettle();
     return app;
   }

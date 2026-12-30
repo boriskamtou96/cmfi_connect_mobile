@@ -2237,24 +2237,16 @@ class _Translations$finances$sv extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$sv envelopes = _Translations$finances$envelopes$sv._(_root);
 	@override String percent({required Object n}) => '${n} %';
 	@override String get income => 'Inkomster';
-	@override String get titheDue => 'Tionde att ge den här månaden';
 	@override String get titheAhead => 'Tionde: i förväg';
-	@override String get titheGiven => 'Givet tionde';
-	@override String get offeringGiven => 'Offergåva';
-	@override String get faithful => 'Trogen i tiondet';
 	@override String left({required Object amount}) => '${amount} kvar';
 	@override String over({required Object amount}) => '${amount} över';
 	@override String plannedTitle({required Object name}) => 'Planerat för ”${name}”';
 	@override String get plannedLabel => 'Planerat belopp den här månaden';
 	@override String get addEnvelope => 'Lägg till ett kuvert';
 	@override String get envelopeName => 'Kuvertets namn';
-	@override String get savingsTitle => 'Sparande';
 	@override String savedThisMonth({required Object percent}) => '${percent} av dina inkomster den här månaden';
-	@override String savingsGoal({required Object percent}) => 'Mål: ${percent}';
 	@override String get savingsBalance => 'Totalt sparat';
 	@override String get entriesTitle => 'Poster';
-	@override String get noEntries => 'Inga poster den här månaden. Tryck på + för att anteckna en inkomst, ett tionde eller en utgift.';
-	@override String get addEntry => 'Anteckna en post';
 	@override String get editEntry => 'Redigera posten';
 	@override String get amount => 'Belopp';
 	@override String get day => 'Dag';
@@ -2306,22 +2298,17 @@ class _Translations$finances$sv extends Translations$finances$fr {
 		other: '${n} av 6 steg',
 	);
 	@override late final _Translations$finances$debtSteps$sv debtSteps = _Translations$finances$debtSteps$sv._(_root);
-	@override String get flowTitle => 'Pengar in och ut';
 	@override String get flowIn => 'In';
 	@override String get flowOut => 'Ut';
 	@override String get flowGiven => 'Givet till Gud';
 	@override String get flowSpent => 'Spenderat';
 	@override String get flowSaved => 'Undanlagt';
-	@override String get flowBalance => 'Kvar den här månaden';
 	@override String get flowOver => 'Mer gick ut än kom in den här månaden.';
-	@override String flowPlanned({required Object amount}) => 'av ${amount} planerat';
-	@override String get flowPlanHint => 'Din plan avsätter belopp men antecknar ingenting: tryck på en rad i ”Min plan för månaden” för att anteckna vad du gav, spenderade eller lade undan.';
 	@override String get flowTrend => 'Senaste månaderna';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: in ${incoming}, ut ${outgoing}';
 	@override String get titheDoneTitle => 'Hela tiondet är givet!';
 	@override String get amen => 'Amen';
 	@override late final _Translations$finances$report$sv report = _Translations$finances$report$sv._(_root);
-	@override String get seeReport => 'Visa månadens sammanfattning';
 	@override late final _Translations$finances$wisdom$sv wisdom = _Translations$finances$wisdom$sv._(_root);
 	@override late final _Translations$finances$categories$sv categories = _Translations$finances$categories$sv._(_root);
 	@override late final _Translations$finances$plan$sv plan = _Translations$finances$plan$sv._(_root);
@@ -2331,6 +2318,7 @@ class _Translations$finances$sv extends Translations$finances$fr {
 	@override late final _Translations$finances$export$sv export = _Translations$finances$export$sv._(_root);
 	@override late final _Translations$finances$offline$sv offline = _Translations$finances$offline$sv._(_root);
 	@override late final _Translations$finances$clear$sv clear = _Translations$finances$clear$sv._(_root);
+	@override late final _Translations$finances$board$sv board = _Translations$finances$board$sv._(_root);
 }
 
 // Path: fasts
@@ -4787,7 +4775,6 @@ class _Translations$finances$wisdom$sv extends Translations$finances$wisdom$fr {
 	@override String get title => 'Ekonomisk vishet';
 	@override String get intro => 'Beprövade principer från Bibeln och stora författare, med våra egna ord: för att ge troget, spara, komma ur skulder och förvalta väl.';
 	@override String get today => 'Dagens princip';
-	@override String todayLine({required Object title}) => 'I dag: ${title}';
 	@override late final _Translations$finances$wisdom$themes$sv themes = _Translations$finances$wisdom$themes$sv._(_root);
 	@override String inspiredBy({required Object author}) => 'Inspirerat av ${author}';
 	@override String get inApp => 'I appen';
@@ -4826,9 +4813,9 @@ class _Translations$finances$wisdom$sv extends Translations$finances$wisdom$fr {
 		'Anteckna även dina offergåvor: de räknas i månadens sammanfattning.',
 		'Sätt ditt sparmål under ”Mina åtaganden” och anteckna varje undanlagd summa som ”Sparande”.',
 		'Gör den här bufferten till ditt första sparande och rör den bara i en verklig nödsituation (”Uttag”).',
-		'Titta på ”Spenderat” under ”Pengar in och ut”: de små raderna blir de stora summorna.',
+		'Titta på ”Leva” under ”Min månad”: de små raderna blir de stora summorna.',
 		'I början av månaden, ge varje kuvert ett belopp; nästa månad tar över dem.',
-		'Håll ”Kvar den här månaden” över noll.',
+		'Håll ”Du har kvar” över noll.',
 		'Under ”Skulder”, bocka för det första av de 6 stegen: ”Lista alla mina skulder”.',
 		'Under ”Skulder” kommer den minsta först: anteckna varje avbetalning.',
 		'Före ett köp som inte finns i något kuvert, vänta en dag och be.',
@@ -4905,7 +4892,6 @@ class _Translations$finances$plan$sv extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Du planerar ${amount} mer än dina inkomster.';
 	@override String get advised => 'Rekommenderad plan';
 	@override String get aboveBenchmark => 'Över riktmärket';
-	@override String get titheToGive => 'Att ge den här månaden';
 	@override String get planned => 'Planerat';
 	@override String get spent => 'Spenderat';
 	@override String get left => 'Kvar';
@@ -4937,9 +4923,6 @@ class _Translations$finances$envelopeForm$sv extends Translations$finances$envel
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Alternativ för ”${name}”';
-	@override String get edit => 'Redigera';
-	@override String get remove => 'Radera';
 	@override String get addTitle => 'Nytt kuvert';
 	@override String get editTitle => 'Redigera kuvertet';
 	@override String get nameRequired => 'Ge kuvertet ett namn.';
@@ -5146,6 +5129,58 @@ class _Translations$finances$clear$sv extends Translations$finances$clear$fr {
 	@override String get confirm => 'Nollställ';
 	@override String get done => 'Månaden är nollställd';
 	@override String get undo => 'Ångra';
+}
+
+// Path: finances.board
+class _Translations$finances$board$sv extends Translations$finances$board$fr {
+	_Translations$finances$board$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Du har kvar';
+	@override String get empty => 'Inget antecknat den här månaden';
+	@override String out({required Object amount}) => '${amount} ut';
+	@override String ofIncoming({required Object amount}) => 'av ${amount} mottaget';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Givet ${given}, sparat ${saved}, spenderat ${spent}, av ${incoming} mottaget';
+	@override String get tabMonth => 'Min månad';
+	@override String get tabBalance => 'Översikt';
+	@override String doneOf({required Object done, required Object planned}) => '${done} av ${planned}';
+	@override String get faithful => 'Trogen den här månaden';
+	@override String unplanned({required Object names}) => '${names}: inget planerat';
+	@override String get planHint => 'Din plan avsätter belopp men antecknar ingenting: tryck på en rad för att anteckna vad du gav, lade undan eller spenderade.';
+	@override String get wisdom => 'Dagens visdom';
+	@override String get startTitle => 'Börja med din inkomst';
+	@override String get startText => 'Anteckna vad du har fått: planen fylls i av sig själv, Gud först.';
+	@override String get readyTitle => 'Din plan är klar';
+	@override String get readySave => 'Direkt efter Gud';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
+		one: '${n} kuvert',
+		other: '${n} kuvert',
+	);
+	@override String toShare({required Object percent}) => '${percent} att fördela';
+	@override String get gifts => 'Gåvor';
+	@override String get expenses => 'Utgifter';
+	@override String get clearKept => 'Dina kuvert och dina skulder finns kvar.';
+	@override String get noEntriesTitle => 'Inga poster den här månaden';
+	@override String get noEntriesText => 'Det du antecknar med knapparna nedan kommer hit, dag efter dag.';
+	@override String get noteExpense => 'Anteckna en utgift';
+	@override String get noteIncome => 'Anteckna en inkomst';
+	@override String get noteGift => 'Anteckna en gåva';
+	@override String get noteSaving => 'Anteckna ett sparande';
+	@override String get gift => 'Gåva';
+	@override String beforeGod({required Object month}) => '${month} inför Gud';
+	@override String get share => 'Dela min översikt';
+	@override String get shareHint => 'Utan belopp, om du inte lägger till dem.';
+	@override String get setAside => 'Lägg undan';
+	@override String get takeBack => 'Ta ut';
+	@override String get whichEnvelope => 'Vilket kuvert?';
+	@override String get whichDay => 'Vilken dag?';
+	@override String get yesterday => 'I går';
+	@override String get otherDay => 'En annan dag';
+	@override String get missingAmount => 'Skriv ett belopp.';
+	@override String get missingEnvelope => 'Välj ett kuvert.';
+	@override String get given => 'Givet';
 }
 
 // Path: journey.groups
@@ -9243,26 +9278,18 @@ extension on TranslationsSv {
 			'finances.envelopes.leisure' => 'Nöjen',
 			'finances.percent' => ({required Object n}) => '${n} %',
 			'finances.income' => 'Inkomster',
-			'finances.titheDue' => 'Tionde att ge den här månaden',
 			'finances.titheAhead' => 'Tionde: i förväg',
+			'finances.left' => ({required Object amount}) => '${amount} kvar',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Givet tionde',
-			'finances.offeringGiven' => 'Offergåva',
-			'finances.faithful' => 'Trogen i tiondet',
-			'finances.left' => ({required Object amount}) => '${amount} kvar',
 			'finances.over' => ({required Object amount}) => '${amount} över',
 			'finances.plannedTitle' => ({required Object name}) => 'Planerat för ”${name}”',
 			'finances.plannedLabel' => 'Planerat belopp den här månaden',
 			'finances.addEnvelope' => 'Lägg till ett kuvert',
 			'finances.envelopeName' => 'Kuvertets namn',
-			'finances.savingsTitle' => 'Sparande',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} av dina inkomster den här månaden',
-			'finances.savingsGoal' => ({required Object percent}) => 'Mål: ${percent}',
 			'finances.savingsBalance' => 'Totalt sparat',
 			'finances.entriesTitle' => 'Poster',
-			'finances.noEntries' => 'Inga poster den här månaden. Tryck på + för att anteckna en inkomst, ett tionde eller en utgift.',
-			'finances.addEntry' => 'Anteckna en post',
 			'finances.editEntry' => 'Redigera posten',
 			'finances.amount' => 'Belopp',
 			'finances.day' => 'Dag',
@@ -9321,16 +9348,12 @@ extension on TranslationsSv {
 			'finances.debtSteps.means' => 'Be om medel att betala',
 			'finances.debtSteps.plan' => 'Planera avbetalningarna',
 			'finances.debtSteps.repay' => 'Betala en skuld i taget',
-			'finances.flowTitle' => 'Pengar in och ut',
 			'finances.flowIn' => 'In',
 			'finances.flowOut' => 'Ut',
 			'finances.flowGiven' => 'Givet till Gud',
 			'finances.flowSpent' => 'Spenderat',
 			'finances.flowSaved' => 'Undanlagt',
-			'finances.flowBalance' => 'Kvar den här månaden',
 			'finances.flowOver' => 'Mer gick ut än kom in den här månaden.',
-			'finances.flowPlanned' => ({required Object amount}) => 'av ${amount} planerat',
-			'finances.flowPlanHint' => 'Din plan avsätter belopp men antecknar ingenting: tryck på en rad i ”Min plan för månaden” för att anteckna vad du gav, spenderade eller lade undan.',
 			'finances.flowTrend' => 'Senaste månaderna',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: in ${incoming}, ut ${outgoing}',
 			'finances.titheDoneTitle' => 'Hela tiondet är givet!',
@@ -9362,11 +9385,9 @@ extension on TranslationsSv {
 			'finances.report.asText' => 'Som text',
 			'finances.report.brand' => 'CMFI Connect · Min ekonomi',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} avbetald', other: '${n} avbetalda', ), 
-			'finances.seeReport' => 'Visa månadens sammanfattning',
 			'finances.wisdom.title' => 'Ekonomisk vishet',
 			'finances.wisdom.intro' => 'Beprövade principer från Bibeln och stora författare, med våra egna ord: för att ge troget, spara, komma ur skulder och förvalta väl.',
 			'finances.wisdom.today' => 'Dagens princip',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'I dag: ${title}',
 			'finances.wisdom.themes.all' => 'Alla',
 			'finances.wisdom.themes.heart' => 'Hjärtat',
 			'finances.wisdom.themes.give' => 'Ge',
@@ -9405,9 +9426,9 @@ extension on TranslationsSv {
 			'finances.wisdom.practices.2' => 'Anteckna även dina offergåvor: de räknas i månadens sammanfattning.',
 			'finances.wisdom.practices.3' => 'Sätt ditt sparmål under ”Mina åtaganden” och anteckna varje undanlagd summa som ”Sparande”.',
 			'finances.wisdom.practices.4' => 'Gör den här bufferten till ditt första sparande och rör den bara i en verklig nödsituation (”Uttag”).',
-			'finances.wisdom.practices.5' => 'Titta på ”Spenderat” under ”Pengar in och ut”: de små raderna blir de stora summorna.',
+			'finances.wisdom.practices.5' => 'Titta på ”Leva” under ”Min månad”: de små raderna blir de stora summorna.',
 			'finances.wisdom.practices.6' => 'I början av månaden, ge varje kuvert ett belopp; nästa månad tar över dem.',
-			'finances.wisdom.practices.7' => 'Håll ”Kvar den här månaden” över noll.',
+			'finances.wisdom.practices.7' => 'Håll ”Du har kvar” över noll.',
 			'finances.wisdom.practices.8' => 'Under ”Skulder”, bocka för det första av de 6 stegen: ”Lista alla mina skulder”.',
 			'finances.wisdom.practices.9' => 'Under ”Skulder” kommer den minsta först: anteckna varje avbetalning.',
 			'finances.wisdom.practices.10' => 'Före ett köp som inte finns i något kuvert, vänta en dag och be.',
@@ -9461,7 +9482,6 @@ extension on TranslationsSv {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Du planerar ${amount} mer än dina inkomster.',
 			'finances.plan.advised' => 'Rekommenderad plan',
 			'finances.plan.aboveBenchmark' => 'Över riktmärket',
-			'finances.plan.titheToGive' => 'Att ge den här månaden',
 			'finances.plan.planned' => 'Planerat',
 			'finances.plan.spent' => 'Spenderat',
 			'finances.plan.left' => 'Kvar',
@@ -9484,9 +9504,6 @@ extension on TranslationsSv {
 			'finances.plan.percentInvalid' => 'Mellan 0 och 100.',
 			'finances.plan.percentSaved' => 'Procentsatsen sparad',
 			'finances.plan.monthSaved' => 'Månadens belopp sparat',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Alternativ för ”${name}”',
-			'finances.envelopeForm.edit' => 'Redigera',
-			'finances.envelopeForm.remove' => 'Radera',
 			'finances.envelopeForm.addTitle' => 'Nytt kuvert',
 			'finances.envelopeForm.editTitle' => 'Redigera kuvertet',
 			'finances.envelopeForm.nameRequired' => 'Ge kuvertet ett namn.',
@@ -9632,6 +9649,46 @@ extension on TranslationsSv {
 			'finances.clear.confirm' => 'Nollställ',
 			'finances.clear.done' => 'Månaden är nollställd',
 			'finances.clear.undo' => 'Ångra',
+			'finances.board.left' => 'Du har kvar',
+			'finances.board.empty' => 'Inget antecknat den här månaden',
+			'finances.board.out' => ({required Object amount}) => '${amount} ut',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'av ${amount} mottaget',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Givet ${given}, sparat ${saved}, spenderat ${spent}, av ${incoming} mottaget',
+			'finances.board.tabMonth' => 'Min månad',
+			'finances.board.tabBalance' => 'Översikt',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} av ${planned}',
+			'finances.board.faithful' => 'Trogen den här månaden',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: inget planerat',
+			'finances.board.planHint' => 'Din plan avsätter belopp men antecknar ingenting: tryck på en rad för att anteckna vad du gav, lade undan eller spenderade.',
+			'finances.board.wisdom' => 'Dagens visdom',
+			'finances.board.startTitle' => 'Börja med din inkomst',
+			'finances.board.startText' => 'Anteckna vad du har fått: planen fylls i av sig själv, Gud först.',
+			'finances.board.readyTitle' => 'Din plan är klar',
+			'finances.board.readySave' => 'Direkt efter Gud',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} kuvert', other: '${n} kuvert', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} att fördela',
+			'finances.board.gifts' => 'Gåvor',
+			'finances.board.expenses' => 'Utgifter',
+			'finances.board.clearKept' => 'Dina kuvert och dina skulder finns kvar.',
+			'finances.board.noEntriesTitle' => 'Inga poster den här månaden',
+			'finances.board.noEntriesText' => 'Det du antecknar med knapparna nedan kommer hit, dag efter dag.',
+			'finances.board.noteExpense' => 'Anteckna en utgift',
+			'finances.board.noteIncome' => 'Anteckna en inkomst',
+			'finances.board.noteGift' => 'Anteckna en gåva',
+			'finances.board.noteSaving' => 'Anteckna ett sparande',
+			'finances.board.gift' => 'Gåva',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} inför Gud',
+			'finances.board.share' => 'Dela min översikt',
+			'finances.board.shareHint' => 'Utan belopp, om du inte lägger till dem.',
+			'finances.board.setAside' => 'Lägg undan',
+			'finances.board.takeBack' => 'Ta ut',
+			'finances.board.whichEnvelope' => 'Vilket kuvert?',
+			'finances.board.whichDay' => 'Vilken dag?',
+			'finances.board.yesterday' => 'I går',
+			'finances.board.otherDay' => 'En annan dag',
+			'finances.board.missingAmount' => 'Skriv ett belopp.',
+			'finances.board.missingEnvelope' => 'Välj ett kuvert.',
+			'finances.board.given' => 'Givet',
 			'fasts.title' => 'Mina fastor',
 			'fasts.intro' => 'Avskilj dig för Gud: välj din fasta och vad du fastar för. Varje dag du håller räknas i din rapport.',
 			'fasts.kind' => 'Din fasta',
@@ -9737,6 +9794,8 @@ extension on TranslationsSv {
 			'journey.steps.firstSoul.text' => 'Följ din första själ.',
 			'journey.steps.tenSouls.title' => 'Tio själar följda',
 			'journey.steps.tenSouls.text' => 'Följ 10 personer i själavården.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.soulBaptized.title' => 'En själ döpt',
 			'journey.steps.soulBaptized.text' => 'Någon du följer blir döpt.',
 			'journey.steps.firstSending.title' => 'Ansvarig',
@@ -9759,8 +9818,6 @@ extension on TranslationsSv {
 			'gamification.next.eyebrow' => 'Nästa milstolpe',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} av ${total}',
 			'gamification.next.allReached' => 'Du har nått alla milstolpar som står öppna för dig. Vägen fortsätter, dag efter dag.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} kort av ${total}', other: '${n} kort av ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} rapport kvar', other: '${n} rapporter kvar', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} steg kvar', other: '${n} steg kvar', ), 

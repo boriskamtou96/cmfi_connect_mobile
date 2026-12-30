@@ -26,7 +26,7 @@ import '../domain/finance.dart';
 import '../domain/month_plan.dart';
 import 'widgets/benchmark_note.dart';
 import 'widgets/finance_card.dart';
-import 'widgets/plan_card.dart';
+import 'widgets/plan_lines.dart';
 
 /// The words that name each category in the app's language, for
 /// [guessCategory].

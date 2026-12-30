@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_tones.dart';
+import '../../../../core/widgets/soft_card.dart';
 
 /// Beyond this size of text, what sits side by side goes one under the other.
 const largeHomeText = 1.2;
@@ -22,30 +23,8 @@ abstract final class HomeNight {
 
 /// The card style of the page: round, a soft shadow (a hairline in the
 /// dark).
-BoxDecoration homeCard(BuildContext context, {double radius = 24}) {
-  final dark = Theme.of(context).brightness == Brightness.dark;
-  return BoxDecoration(
-    color: Theme.of(context).colorScheme.surface,
-    borderRadius: BorderRadius.circular(radius),
-    border: dark
-        ? Border.all(color: Colors.white.withValues(alpha: 0.06))
-        : null,
-    boxShadow: dark
-        ? null
-        : [
-            BoxShadow(
-              color: AppColors.ink.withValues(alpha: 0.04),
-              blurRadius: 2,
-              offset: const Offset(0, 1),
-            ),
-            BoxShadow(
-              color: AppColors.ink.withValues(alpha: 0.05),
-              blurRadius: 18,
-              offset: const Offset(0, 6),
-            ),
-          ],
-  );
-}
+BoxDecoration homeCard(BuildContext context, {double radius = 24}) =>
+    softCard(context, radius: radius);
 
 /// The title of a part of the page, and what it opens at the end of its
 /// line, or under it when a large text leaves no room; as tall with or

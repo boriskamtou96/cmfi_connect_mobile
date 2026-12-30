@@ -99,8 +99,6 @@ void main() {
     await tester.tap(planLine('envelope-1'));
     await tester.pumpAndSettle();
     final sheet = find.byType(BottomSheet);
-    Finder inSheet(String text) =>
-        find.descendant(of: sheet, matching: find.text(text));
     expect(inSheet('Au-dessus du repère'), findsOneWidget);
     expect(inSheet('Repère : 25 % au plus de ton revenu.'), findsOneWidget);
     expect(
@@ -142,6 +140,7 @@ void main() {
       of: find.byKey(ValueKey('overview-$key')),
       matching: find.text(text),
     );
+    await openTab(tester, 'Bilan');
     await scrollTo(tester, find.byKey(const ValueKey('overview-give')));
     expect(part('give', 'Donner'), findsOneWidget);
     expect(part('give', '15 %'), findsOneWidget);
@@ -184,6 +183,7 @@ void main() {
     final api = server(profile: const FinanceProfile(savingsPercent: 5));
     await openFinances(tester, api: api, preferences: offered);
 
+    await openTab(tester, 'Bilan');
     await scrollTo(tester, find.byKey(const ValueKey('overview-save')));
     expect(
       find.text(
@@ -201,6 +201,7 @@ void main() {
       preferences: offered,
     );
 
+    await openTab(tester, 'Bilan');
     expect(find.byKey(const ValueKey('overview-give')), findsNothing);
     expect(find.text('Comprendre ces repères'), findsNothing);
   });
@@ -266,10 +267,10 @@ void main() {
     // the plan changes at once
     expect(find.byType(BottomSheet), findsNothing);
     await scrollTo(tester, planLine('envelope-1'));
-    expect(inLine('envelope-1', fcfa(50000)), findsOneWidget);
-    expect(inLine('envelope-2', fcfa(40000)), findsOneWidget);
-    expect(inLine('offering', fcfa(4000)), findsOneWidget);
-    expect(inLine('saving', fcfa(20000)), findsOneWidget);
+    expect(inLine('envelope-1', doneOf(0, 50000)), findsOneWidget);
+    expect(inLine('envelope-2', doneOf(0, 40000)), findsOneWidget);
+    expect(inLine('offering', doneOf(0, 4000)), findsOneWidget);
+    expect(inLine('saving', doneOf(0, 20000)), findsOneWidget);
   });
 
   testWidgets('« Annuler » changes nothing', (tester) async {
@@ -331,6 +332,10 @@ void main() {
     final api = server(income: false);
     await openFinances(tester, api: api, preferences: offered);
 
+    // under the envelopes, folded until there is an income
+    await scrollTo(tester, find.text('3 enveloppes'));
+    await tester.tap(find.text('3 enveloppes'));
+    await tester.pumpAndSettle();
     await openAdvised(tester);
     expect(
       find.text(
@@ -341,10 +346,10 @@ void main() {
     );
     expect(find.text('Appliquer'), findsNothing);
 
-    await touch(tester, find.widgetWithText(FilledButton, 'Noter mon revenu'));
+    await touch(tester, inSheet('Noter mon revenu'));
     // the entry sheet, on an income
-    expect(find.text('Noter un mouvement'), findsOneWidget);
-    await tester.enterText(find.widgetWithText(TextField, 'Montant'), '100000');
+    expect(find.text('Noter un revenu'), findsOneWidget);
+    await tester.enterText(amountField, '100000');
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
 
@@ -438,10 +443,12 @@ void main() {
     final t = AppLocale.ar.buildSync().finances;
     expect(tester.takeException(), isNull);
 
+    await openTab(tester, t.board.tabBalance);
     await scrollTo(tester, find.text(t.advice.understand));
     await tester.tap(find.text(t.advice.understand));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+    await openTab(tester, t.board.tabMonth);
 
     final button = find.text(t.plan.advised);
     await scrollTo(tester, button);

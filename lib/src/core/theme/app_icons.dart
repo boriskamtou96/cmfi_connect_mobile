@@ -381,6 +381,9 @@ abstract final class AppIcons {
   static const financeExpense = PhosphorIconsDuotone.receipt;
   static const financeWithdrawal = PhosphorIconsDuotone.arrowCircleUp;
 
+  /// « Vivre »: the envelopes together.
+  static const financeLive = PhosphorIconsDuotone.shoppingBag;
+
   /// « Sagesse financière » and its principle of the day.
   static const financeWisdom = PhosphorIconsDuotone.lightbulbFilament;
 
@@ -402,8 +405,6 @@ abstract final class AppIcons {
 
   /// A month put back to zero, to start it again.
   static const financeClearMonth = PhosphorIconsRegular.arrowCounterClockwise;
-
-  /// An envelope put away: kept in the months where it has expenses.
 
   // What an envelope pays for
   static const categoryHousing = PhosphorIconsDuotone.house;

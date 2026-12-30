@@ -2237,24 +2237,16 @@ class _Translations$finances$el extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$el envelopes = _Translations$finances$envelopes$el._(_root);
 	@override String percent({required Object n}) => '${n}%';
 	@override String get income => 'Εισόδημα';
-	@override String get titheDue => 'Δέκατο προς απόδοση αυτόν τον μήνα';
 	@override String get titheAhead => 'Δέκατο: σε προπορεία';
-	@override String get titheGiven => 'Δέκατο που δόθηκε';
-	@override String get offeringGiven => 'Προσφορά';
-	@override String get faithful => 'Πιστός στο δέκατο';
 	@override String left({required Object amount}) => 'Απομένουν ${amount}';
 	@override String over({required Object amount}) => 'Υπέρβαση κατά ${amount}';
 	@override String plannedTitle({required Object name}) => 'Προγραμματισμένο για «${name}»';
 	@override String get plannedLabel => 'Προγραμματισμένο ποσό αυτόν τον μήνα';
 	@override String get addEnvelope => 'Προσθήκη φακέλου';
 	@override String get envelopeName => 'Όνομα φακέλου';
-	@override String get savingsTitle => 'Αποταμίευση';
 	@override String savedThisMonth({required Object percent}) => '${percent} του εισοδήματός σου αυτόν τον μήνα';
-	@override String savingsGoal({required Object percent}) => 'Στόχος: ${percent}';
 	@override String get savingsBalance => 'Σύνολο αποταμίευσης';
 	@override String get entriesTitle => 'Κινήσεις';
-	@override String get noEntries => 'Καμία κίνηση αυτόν τον μήνα. Πάτησε + για να καταγράψεις ένα έσοδο, ένα δέκατο ή ένα έξοδο.';
-	@override String get addEntry => 'Καταγραφή κίνησης';
 	@override String get editEntry => 'Επεξεργασία της κίνησης';
 	@override String get amount => 'Ποσό';
 	@override String get day => 'Ημέρα';
@@ -2306,22 +2298,17 @@ class _Translations$finances$el extends Translations$finances$fr {
 		other: '${n} από 6 βήματα',
 	);
 	@override late final _Translations$finances$debtSteps$el debtSteps = _Translations$finances$debtSteps$el._(_root);
-	@override String get flowTitle => 'Χρήματα που μπαίνουν και βγαίνουν';
 	@override String get flowIn => 'Μπαίνουν';
 	@override String get flowOut => 'Βγαίνουν';
 	@override String get flowGiven => 'Δόθηκαν στον Θεό';
 	@override String get flowSpent => 'Ξοδεύτηκαν';
 	@override String get flowSaved => 'Μπήκαν στην άκρη';
-	@override String get flowBalance => 'Απομένουν αυτόν τον μήνα';
 	@override String get flowOver => 'Αυτόν τον μήνα βγήκαν περισσότερα από όσα μπήκαν.';
-	@override String flowPlanned({required Object amount}) => 'από ${amount} προγραμματισμένα';
-	@override String get flowPlanHint => 'Το πλάνο σου προβλέπει αλλά δεν καταγράφει τίποτα: πάτησε μια γραμμή του «Το πλάνο μου για τον μήνα» για να καταγράψεις τι έδωσες, ξόδεψες ή έβαλες στην άκρη.';
 	@override String get flowTrend => 'Τελευταίοι μήνες';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: μπήκαν ${incoming}, βγήκαν ${outgoing}';
 	@override String get titheDoneTitle => 'Ολόκληρο το δέκατο δόθηκε!';
 	@override String get amen => 'Αμήν';
 	@override late final _Translations$finances$report$el report = _Translations$finances$report$el._(_root);
-	@override String get seeReport => 'Δες τη σύνοψη του μήνα';
 	@override late final _Translations$finances$wisdom$el wisdom = _Translations$finances$wisdom$el._(_root);
 	@override late final _Translations$finances$categories$el categories = _Translations$finances$categories$el._(_root);
 	@override late final _Translations$finances$plan$el plan = _Translations$finances$plan$el._(_root);
@@ -2331,6 +2318,7 @@ class _Translations$finances$el extends Translations$finances$fr {
 	@override late final _Translations$finances$export$el export = _Translations$finances$export$el._(_root);
 	@override late final _Translations$finances$offline$el offline = _Translations$finances$offline$el._(_root);
 	@override late final _Translations$finances$clear$el clear = _Translations$finances$clear$el._(_root);
+	@override late final _Translations$finances$board$el board = _Translations$finances$board$el._(_root);
 }
 
 // Path: fasts
@@ -4787,7 +4775,6 @@ class _Translations$finances$wisdom$el extends Translations$finances$wisdom$fr {
 	@override String get title => 'Οικονομική σοφία';
 	@override String get intro => 'Δοκιμασμένες αρχές από τη Βίβλο και μεγάλους συγγραφείς, με δικά μας λόγια: για να δίνεις με πιστότητα, να αποταμιεύεις, να βγεις από τα χρέη και να διαχειρίζεσαι σωστά.';
 	@override String get today => 'Αρχή της ημέρας';
-	@override String todayLine({required Object title}) => 'Σήμερα: ${title}';
 	@override late final _Translations$finances$wisdom$themes$el themes = _Translations$finances$wisdom$themes$el._(_root);
 	@override String inspiredBy({required Object author}) => 'Εμπνευσμένο από: ${author}';
 	@override String get inApp => 'Στην εφαρμογή';
@@ -4826,9 +4813,9 @@ class _Translations$finances$wisdom$el extends Translations$finances$wisdom$fr {
 		'Κατάγραφε και τις προσφορές σου: μετρούν στη σύνοψη του μήνα σου.',
 		'Όρισε τον στόχο αποταμίευσης στις «Οι δεσμεύσεις μου» και κατάγραψε κάθε ποσό που βάζεις στην άκρη ως «Αποταμίευση».',
 		'Κάνε αυτό το μαξιλάρι την πρώτη σου αποταμίευση και άγγιξέ το μόνο για πραγματική ανάγκη («Ανάληψη»).',
-		'Κοίτα τα «Ξοδεύτηκαν» στο «Χρήματα που μπαίνουν και βγαίνουν»: οι μικρές γραμμές κάνουν τα μεγάλα ποσά.',
+		'Κοίτα το «Ζω» στο «Ο μήνας μου»: οι μικρές γραμμές κάνουν τα μεγάλα ποσά.',
 		'Στην αρχή του μήνα, δώσε σε κάθε φάκελο ένα ποσό· ο επόμενος μήνας τα παίρνει ξανά.',
-		'Κράτα το «Απομένουν αυτόν τον μήνα» πάνω από το μηδέν.',
+		'Κράτα το «Σου απομένουν» πάνω από το μηδέν.',
 		'Στα «Χρέη», τσέκαρε το πρώτο από τα 6 βήματα: «Να καταγράψω όλα τα χρέη μου».',
 		'Στα «Χρέη», το μικρότερο έρχεται πρώτο: κατάγραφε κάθε αποπληρωμή σου.',
 		'Πριν από μια αγορά που δεν ανήκει σε κανέναν φάκελο, περίμενε μια μέρα και προσευχήσου.',
@@ -4905,7 +4892,6 @@ class _Translations$finances$plan$el extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Προγραμματίζεις ${amount} περισσότερα από το εισόδημά σου.';
 	@override String get advised => 'Προτεινόμενο πλάνο';
 	@override String get aboveBenchmark => 'Πάνω από το σημείο αναφοράς';
-	@override String get titheToGive => 'Προς απόδοση αυτόν τον μήνα';
 	@override String get planned => 'Προγραμματισμένο';
 	@override String get spent => 'Ξοδεύτηκε';
 	@override String get left => 'Απομένει';
@@ -4937,9 +4923,6 @@ class _Translations$finances$envelopeForm$el extends Translations$finances$envel
 	final TranslationsEl _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Επιλογές για «${name}»';
-	@override String get edit => 'Επεξεργασία';
-	@override String get remove => 'Διαγραφή';
 	@override String get addTitle => 'Νέος φάκελος';
 	@override String get editTitle => 'Επεξεργασία του φακέλου';
 	@override String get nameRequired => 'Δώσε ένα όνομα στον φάκελο.';
@@ -5146,6 +5129,58 @@ class _Translations$finances$clear$el extends Translations$finances$clear$fr {
 	@override String get confirm => 'Μηδενισμός';
 	@override String get done => 'Ο μήνας μηδενίστηκε';
 	@override String get undo => 'Αναίρεση';
+}
+
+// Path: finances.board
+class _Translations$finances$board$el extends Translations$finances$board$fr {
+	_Translations$finances$board$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Σου απομένουν';
+	@override String get empty => 'Τίποτα καταγεγραμμένο αυτόν τον μήνα';
+	@override String out({required Object amount}) => 'Βγήκαν ${amount}';
+	@override String ofIncoming({required Object amount}) => 'από ${amount} που έλαβες';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Δόθηκαν ${given}, αποταμιεύτηκαν ${saved}, ξοδεύτηκαν ${spent}, από ${incoming} που έλαβες';
+	@override String get tabMonth => 'Ο μήνας μου';
+	@override String get tabBalance => 'Σύνοψη';
+	@override String doneOf({required Object done, required Object planned}) => '${done} από ${planned}';
+	@override String get faithful => 'Πιστότητα αυτόν τον μήνα';
+	@override String unplanned({required Object names}) => '${names}: τίποτα προγραμματισμένο';
+	@override String get planHint => 'Το πλάνο σου προβλέπει αλλά δεν καταγράφει τίποτα: πάτησε μια γραμμή για να καταγράψεις τι έδωσες, έβαλες στην άκρη ή ξόδεψες.';
+	@override String get wisdom => 'Σοφία της ημέρας';
+	@override String get startTitle => 'Ξεκίνα από το εισόδημά σου';
+	@override String get startText => 'Κατέγραψε όσα έλαβες: το πλάνο σου συμπληρώνεται μόνο του, πρώτα ο Θεός.';
+	@override String get readyTitle => 'Το πλάνο σου είναι έτοιμο';
+	@override String get readySave => 'Αμέσως μετά τον Θεό';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} φάκελος',
+		other: '${n} φάκελοι',
+	);
+	@override String toShare({required Object percent}) => '${percent} για κατανομή';
+	@override String get gifts => 'Προσφορές';
+	@override String get expenses => 'Έξοδα';
+	@override String get clearKept => 'Οι φάκελοι και τα χρέη σου μένουν.';
+	@override String get noEntriesTitle => 'Καμία κίνηση αυτόν τον μήνα';
+	@override String get noEntriesText => 'Ό,τι καταγράφεις με τα κουμπιά κάτω έρχεται εδώ, μέρα με τη μέρα.';
+	@override String get noteExpense => 'Καταγραφή εξόδου';
+	@override String get noteIncome => 'Καταγραφή εσόδου';
+	@override String get noteGift => 'Καταγραφή προσφοράς';
+	@override String get noteSaving => 'Καταγραφή αποταμίευσης';
+	@override String get gift => 'Προσφορά';
+	@override String beforeGod({required Object month}) => '${month} ενώπιον του Θεού';
+	@override String get share => 'Κοινοποίηση της σύνοψής μου';
+	@override String get shareHint => 'Χωρίς ποσά, εκτός αν τα προσθέσεις.';
+	@override String get setAside => 'Βάζω στην άκρη';
+	@override String get takeBack => 'Ανάληψη';
+	@override String get whichEnvelope => 'Ποιος φάκελος;';
+	@override String get whichDay => 'Ποια μέρα;';
+	@override String get yesterday => 'Χθες';
+	@override String get otherDay => 'Άλλη μέρα';
+	@override String get missingAmount => 'Γράψε ένα ποσό.';
+	@override String get missingEnvelope => 'Διάλεξε έναν φάκελο.';
+	@override String get given => 'Δόθηκε';
 }
 
 // Path: journey.groups
@@ -9243,26 +9278,18 @@ extension on TranslationsEl {
 			'finances.envelopes.leisure' => 'Έξοδοι',
 			'finances.percent' => ({required Object n}) => '${n}%',
 			'finances.income' => 'Εισόδημα',
-			'finances.titheDue' => 'Δέκατο προς απόδοση αυτόν τον μήνα',
 			'finances.titheAhead' => 'Δέκατο: σε προπορεία',
+			'finances.left' => ({required Object amount}) => 'Απομένουν ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Δέκατο που δόθηκε',
-			'finances.offeringGiven' => 'Προσφορά',
-			'finances.faithful' => 'Πιστός στο δέκατο',
-			'finances.left' => ({required Object amount}) => 'Απομένουν ${amount}',
 			'finances.over' => ({required Object amount}) => 'Υπέρβαση κατά ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Προγραμματισμένο για «${name}»',
 			'finances.plannedLabel' => 'Προγραμματισμένο ποσό αυτόν τον μήνα',
 			'finances.addEnvelope' => 'Προσθήκη φακέλου',
 			'finances.envelopeName' => 'Όνομα φακέλου',
-			'finances.savingsTitle' => 'Αποταμίευση',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} του εισοδήματός σου αυτόν τον μήνα',
-			'finances.savingsGoal' => ({required Object percent}) => 'Στόχος: ${percent}',
 			'finances.savingsBalance' => 'Σύνολο αποταμίευσης',
 			'finances.entriesTitle' => 'Κινήσεις',
-			'finances.noEntries' => 'Καμία κίνηση αυτόν τον μήνα. Πάτησε + για να καταγράψεις ένα έσοδο, ένα δέκατο ή ένα έξοδο.',
-			'finances.addEntry' => 'Καταγραφή κίνησης',
 			'finances.editEntry' => 'Επεξεργασία της κίνησης',
 			'finances.amount' => 'Ποσό',
 			'finances.day' => 'Ημέρα',
@@ -9321,16 +9348,12 @@ extension on TranslationsEl {
 			'finances.debtSteps.means' => 'Να προσευχηθώ για τα μέσα αποπληρωμής',
 			'finances.debtSteps.plan' => 'Να σχεδιάσω τις αποπληρωμές',
 			'finances.debtSteps.repay' => 'Να αποπληρώνω το ένα χρέος μετά το άλλο',
-			'finances.flowTitle' => 'Χρήματα που μπαίνουν και βγαίνουν',
 			'finances.flowIn' => 'Μπαίνουν',
 			'finances.flowOut' => 'Βγαίνουν',
 			'finances.flowGiven' => 'Δόθηκαν στον Θεό',
 			'finances.flowSpent' => 'Ξοδεύτηκαν',
 			'finances.flowSaved' => 'Μπήκαν στην άκρη',
-			'finances.flowBalance' => 'Απομένουν αυτόν τον μήνα',
 			'finances.flowOver' => 'Αυτόν τον μήνα βγήκαν περισσότερα από όσα μπήκαν.',
-			'finances.flowPlanned' => ({required Object amount}) => 'από ${amount} προγραμματισμένα',
-			'finances.flowPlanHint' => 'Το πλάνο σου προβλέπει αλλά δεν καταγράφει τίποτα: πάτησε μια γραμμή του «Το πλάνο μου για τον μήνα» για να καταγράψεις τι έδωσες, ξόδεψες ή έβαλες στην άκρη.',
 			'finances.flowTrend' => 'Τελευταίοι μήνες',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: μπήκαν ${incoming}, βγήκαν ${outgoing}',
 			'finances.titheDoneTitle' => 'Ολόκληρο το δέκατο δόθηκε!',
@@ -9362,11 +9385,9 @@ extension on TranslationsEl {
 			'finances.report.asText' => 'Ως κείμενο',
 			'finances.report.brand' => 'CMFI Connect · Τα οικονομικά μου',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} εξοφλημένο', other: '${n} εξοφλημένα', ), 
-			'finances.seeReport' => 'Δες τη σύνοψη του μήνα',
 			'finances.wisdom.title' => 'Οικονομική σοφία',
 			'finances.wisdom.intro' => 'Δοκιμασμένες αρχές από τη Βίβλο και μεγάλους συγγραφείς, με δικά μας λόγια: για να δίνεις με πιστότητα, να αποταμιεύεις, να βγεις από τα χρέη και να διαχειρίζεσαι σωστά.',
 			'finances.wisdom.today' => 'Αρχή της ημέρας',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'Σήμερα: ${title}',
 			'finances.wisdom.themes.all' => 'Όλες',
 			'finances.wisdom.themes.heart' => 'Η καρδιά',
 			'finances.wisdom.themes.give' => 'Δίνω',
@@ -9405,9 +9426,9 @@ extension on TranslationsEl {
 			'finances.wisdom.practices.2' => 'Κατάγραφε και τις προσφορές σου: μετρούν στη σύνοψη του μήνα σου.',
 			'finances.wisdom.practices.3' => 'Όρισε τον στόχο αποταμίευσης στις «Οι δεσμεύσεις μου» και κατάγραψε κάθε ποσό που βάζεις στην άκρη ως «Αποταμίευση».',
 			'finances.wisdom.practices.4' => 'Κάνε αυτό το μαξιλάρι την πρώτη σου αποταμίευση και άγγιξέ το μόνο για πραγματική ανάγκη («Ανάληψη»).',
-			'finances.wisdom.practices.5' => 'Κοίτα τα «Ξοδεύτηκαν» στο «Χρήματα που μπαίνουν και βγαίνουν»: οι μικρές γραμμές κάνουν τα μεγάλα ποσά.',
+			'finances.wisdom.practices.5' => 'Κοίτα το «Ζω» στο «Ο μήνας μου»: οι μικρές γραμμές κάνουν τα μεγάλα ποσά.',
 			'finances.wisdom.practices.6' => 'Στην αρχή του μήνα, δώσε σε κάθε φάκελο ένα ποσό· ο επόμενος μήνας τα παίρνει ξανά.',
-			'finances.wisdom.practices.7' => 'Κράτα το «Απομένουν αυτόν τον μήνα» πάνω από το μηδέν.',
+			'finances.wisdom.practices.7' => 'Κράτα το «Σου απομένουν» πάνω από το μηδέν.',
 			'finances.wisdom.practices.8' => 'Στα «Χρέη», τσέκαρε το πρώτο από τα 6 βήματα: «Να καταγράψω όλα τα χρέη μου».',
 			'finances.wisdom.practices.9' => 'Στα «Χρέη», το μικρότερο έρχεται πρώτο: κατάγραφε κάθε αποπληρωμή σου.',
 			'finances.wisdom.practices.10' => 'Πριν από μια αγορά που δεν ανήκει σε κανέναν φάκελο, περίμενε μια μέρα και προσευχήσου.',
@@ -9461,7 +9482,6 @@ extension on TranslationsEl {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Προγραμματίζεις ${amount} περισσότερα από το εισόδημά σου.',
 			'finances.plan.advised' => 'Προτεινόμενο πλάνο',
 			'finances.plan.aboveBenchmark' => 'Πάνω από το σημείο αναφοράς',
-			'finances.plan.titheToGive' => 'Προς απόδοση αυτόν τον μήνα',
 			'finances.plan.planned' => 'Προγραμματισμένο',
 			'finances.plan.spent' => 'Ξοδεύτηκε',
 			'finances.plan.left' => 'Απομένει',
@@ -9484,9 +9504,6 @@ extension on TranslationsEl {
 			'finances.plan.percentInvalid' => 'Από 0 έως 100.',
 			'finances.plan.percentSaved' => 'Το ποσοστό αποθηκεύτηκε',
 			'finances.plan.monthSaved' => 'Το ποσό του μήνα αποθηκεύτηκε',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Επιλογές για «${name}»',
-			'finances.envelopeForm.edit' => 'Επεξεργασία',
-			'finances.envelopeForm.remove' => 'Διαγραφή',
 			'finances.envelopeForm.addTitle' => 'Νέος φάκελος',
 			'finances.envelopeForm.editTitle' => 'Επεξεργασία του φακέλου',
 			'finances.envelopeForm.nameRequired' => 'Δώσε ένα όνομα στον φάκελο.',
@@ -9632,6 +9649,46 @@ extension on TranslationsEl {
 			'finances.clear.confirm' => 'Μηδενισμός',
 			'finances.clear.done' => 'Ο μήνας μηδενίστηκε',
 			'finances.clear.undo' => 'Αναίρεση',
+			'finances.board.left' => 'Σου απομένουν',
+			'finances.board.empty' => 'Τίποτα καταγεγραμμένο αυτόν τον μήνα',
+			'finances.board.out' => ({required Object amount}) => 'Βγήκαν ${amount}',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'από ${amount} που έλαβες',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Δόθηκαν ${given}, αποταμιεύτηκαν ${saved}, ξοδεύτηκαν ${spent}, από ${incoming} που έλαβες',
+			'finances.board.tabMonth' => 'Ο μήνας μου',
+			'finances.board.tabBalance' => 'Σύνοψη',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} από ${planned}',
+			'finances.board.faithful' => 'Πιστότητα αυτόν τον μήνα',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: τίποτα προγραμματισμένο',
+			'finances.board.planHint' => 'Το πλάνο σου προβλέπει αλλά δεν καταγράφει τίποτα: πάτησε μια γραμμή για να καταγράψεις τι έδωσες, έβαλες στην άκρη ή ξόδεψες.',
+			'finances.board.wisdom' => 'Σοφία της ημέρας',
+			'finances.board.startTitle' => 'Ξεκίνα από το εισόδημά σου',
+			'finances.board.startText' => 'Κατέγραψε όσα έλαβες: το πλάνο σου συμπληρώνεται μόνο του, πρώτα ο Θεός.',
+			'finances.board.readyTitle' => 'Το πλάνο σου είναι έτοιμο',
+			'finances.board.readySave' => 'Αμέσως μετά τον Θεό',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} φάκελος', other: '${n} φάκελοι', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} για κατανομή',
+			'finances.board.gifts' => 'Προσφορές',
+			'finances.board.expenses' => 'Έξοδα',
+			'finances.board.clearKept' => 'Οι φάκελοι και τα χρέη σου μένουν.',
+			'finances.board.noEntriesTitle' => 'Καμία κίνηση αυτόν τον μήνα',
+			'finances.board.noEntriesText' => 'Ό,τι καταγράφεις με τα κουμπιά κάτω έρχεται εδώ, μέρα με τη μέρα.',
+			'finances.board.noteExpense' => 'Καταγραφή εξόδου',
+			'finances.board.noteIncome' => 'Καταγραφή εσόδου',
+			'finances.board.noteGift' => 'Καταγραφή προσφοράς',
+			'finances.board.noteSaving' => 'Καταγραφή αποταμίευσης',
+			'finances.board.gift' => 'Προσφορά',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} ενώπιον του Θεού',
+			'finances.board.share' => 'Κοινοποίηση της σύνοψής μου',
+			'finances.board.shareHint' => 'Χωρίς ποσά, εκτός αν τα προσθέσεις.',
+			'finances.board.setAside' => 'Βάζω στην άκρη',
+			'finances.board.takeBack' => 'Ανάληψη',
+			'finances.board.whichEnvelope' => 'Ποιος φάκελος;',
+			'finances.board.whichDay' => 'Ποια μέρα;',
+			'finances.board.yesterday' => 'Χθες',
+			'finances.board.otherDay' => 'Άλλη μέρα',
+			'finances.board.missingAmount' => 'Γράψε ένα ποσό.',
+			'finances.board.missingEnvelope' => 'Διάλεξε έναν φάκελο.',
+			'finances.board.given' => 'Δόθηκε',
 			'fasts.title' => 'Οι νηστείες μου',
 			'fasts.intro' => 'Αφιερώσου στον Θεό: διάλεξε τη νηστεία σου και για ποιον σκοπό νηστεύεις. Κάθε ημέρα που τηρείς μετράει στην αναφορά σου.',
 			'fasts.kind' => 'Η νηστεία σου',
@@ -9737,6 +9794,8 @@ extension on TranslationsEl {
 			'journey.steps.firstSoul.text' => 'Παρακολούθησε την πρώτη σου ψυχή.',
 			'journey.steps.tenSouls.title' => 'Δέκα ψυχές υπό παρακολούθηση',
 			'journey.steps.tenSouls.text' => 'Παρακολούθησε 10 άτομα στην παρακολούθηση ψυχών.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.soulBaptized.title' => 'Μια ψυχή βαπτισμένη',
 			'journey.steps.soulBaptized.text' => 'Κάποιος που παρακολουθείς φτάνει στο βάπτισμα.',
 			'journey.steps.firstSending.title' => 'Υπόλογος',
@@ -9759,8 +9818,6 @@ extension on TranslationsEl {
 			'gamification.next.eyebrow' => 'Επόμενος σταθμός',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} από ${total}',
 			'gamification.next.allReached' => 'Έχεις φτάσει σε όλους τους σταθμούς που είναι ανοιχτοί για σένα. Ο δρόμος συνεχίζεται, μέρα με τη μέρα.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} κάρτα από ${total}', other: '${n} κάρτες από ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} αναφορά', other: 'Μένουν ${n} αναφορές', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} βήμα', other: 'Μένουν ${n} βήματα', ), 

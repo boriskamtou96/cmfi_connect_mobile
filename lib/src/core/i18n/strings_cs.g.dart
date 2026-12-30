@@ -2330,24 +2330,16 @@ class _Translations$finances$cs extends Translations$finances$fr {
 	@override late final _Translations$finances$envelopes$cs envelopes = _Translations$finances$envelopes$cs._(_root);
 	@override String percent({required Object n}) => '${n} %';
 	@override String get income => 'Příjmy';
-	@override String get titheDue => 'Desátek k dání tento měsíc';
 	@override String get titheAhead => 'Desátek: v předstihu';
-	@override String get titheGiven => 'Desátek dán';
-	@override String get offeringGiven => 'Dar';
-	@override String get faithful => 'Věrný v desátku';
 	@override String left({required Object amount}) => 'Zbývá ${amount}';
 	@override String over({required Object amount}) => 'Překročeno o ${amount}';
 	@override String plannedTitle({required Object name}) => 'Plánováno pro „${name}“';
 	@override String get plannedLabel => 'Částka plánovaná na tento měsíc';
 	@override String get addEnvelope => 'Přidat obálku';
 	@override String get envelopeName => 'Název obálky';
-	@override String get savingsTitle => 'Úspory';
 	@override String savedThisMonth({required Object percent}) => '${percent} tvých příjmů tento měsíc';
-	@override String savingsGoal({required Object percent}) => 'Cíl: ${percent}';
 	@override String get savingsBalance => 'Celkem ušetřeno';
 	@override String get entriesTitle => 'Záznamy';
-	@override String get noEntries => 'Tento měsíc žádné záznamy. Klepni na + a zapiš příjem, desátek nebo výdaj.';
-	@override String get addEntry => 'Zapsat záznam';
 	@override String get editEntry => 'Upravit záznam';
 	@override String get amount => 'Částka';
 	@override String get day => 'Den';
@@ -2400,22 +2392,17 @@ class _Translations$finances$cs extends Translations$finances$fr {
 		other: '${n} ze 6 kroků',
 	);
 	@override late final _Translations$finances$debtSteps$cs debtSteps = _Translations$finances$debtSteps$cs._(_root);
-	@override String get flowTitle => 'Příjmy a výdaje';
 	@override String get flowIn => 'Příjmy';
 	@override String get flowOut => 'Výdaje';
 	@override String get flowGiven => 'Dáno Bohu';
 	@override String get flowSpent => 'Utraceno';
 	@override String get flowSaved => 'Odloženo';
-	@override String get flowBalance => 'Zbývá tento měsíc';
 	@override String get flowOver => 'Tento měsíc odešlo víc, než přišlo.';
-	@override String flowPlanned({required Object amount}) => 'z plánovaných ${amount}';
-	@override String get flowPlanHint => 'Tvůj plán jen předvídá, nic nezaznamenává: klepni na řádek v „Můj plán na měsíc“ a zapiš, co jsi dal, utratil nebo odložil.';
 	@override String get flowTrend => 'Poslední měsíce';
 	@override String flowColumn({required Object month, required Object incoming, required Object outgoing}) => '${month}: příjmy ${incoming}, výdaje ${outgoing}';
 	@override String get titheDoneTitle => 'Celý desátek dán!';
 	@override String get amen => 'Amen';
 	@override late final _Translations$finances$report$cs report = _Translations$finances$report$cs._(_root);
-	@override String get seeReport => 'Zobrazit přehled měsíce';
 	@override late final _Translations$finances$wisdom$cs wisdom = _Translations$finances$wisdom$cs._(_root);
 	@override late final _Translations$finances$categories$cs categories = _Translations$finances$categories$cs._(_root);
 	@override late final _Translations$finances$plan$cs plan = _Translations$finances$plan$cs._(_root);
@@ -2425,6 +2412,7 @@ class _Translations$finances$cs extends Translations$finances$fr {
 	@override late final _Translations$finances$export$cs export = _Translations$finances$export$cs._(_root);
 	@override late final _Translations$finances$offline$cs offline = _Translations$finances$offline$cs._(_root);
 	@override late final _Translations$finances$clear$cs clear = _Translations$finances$clear$cs._(_root);
+	@override late final _Translations$finances$board$cs board = _Translations$finances$board$cs._(_root);
 }
 
 // Path: fasts
@@ -4930,7 +4918,6 @@ class _Translations$finances$wisdom$cs extends Translations$finances$wisdom$fr {
 	@override String get title => 'Finanční moudrost';
 	@override String get intro => 'Osvědčené zásady z Bible a od velkých autorů, našimi slovy: věrně dávat, spořit, dostat se z dluhů a dobře hospodařit.';
 	@override String get today => 'Zásada dne';
-	@override String todayLine({required Object title}) => 'Dnes: ${title}';
 	@override late final _Translations$finances$wisdom$themes$cs themes = _Translations$finances$wisdom$themes$cs._(_root);
 	@override String inspiredBy({required Object author}) => 'Inspirováno: ${author}';
 	@override String get inApp => 'V aplikaci';
@@ -4969,9 +4956,9 @@ class _Translations$finances$wisdom$cs extends Translations$finances$wisdom$fr {
 		'Zapisuj i své dary: počítají se do přehledu měsíce.',
 		'Nastav si cíl spoření v „Moje závazky“ a každou odloženou částku zapiš jako „Úspory“.',
 		'Udělej z tohoto polštáře své první úspory a sáhni na něj jen ve skutečné nouzi („Výběr“).',
-		'Podívej se na „Utraceno“ v „Příjmy a výdaje“: malé řádky dělají velké částky.',
+		'Podívej se na „Žít“ v „Můj měsíc“: malé řádky dělají velké částky.',
 		'Na začátku měsíce dej každé obálce částku; další měsíc je převezme.',
-		'Udržuj „Zbývá tento měsíc“ nad nulou.',
+		'Udržuj „Zbývá ti“ nad nulou.',
 		'V „Dluhy“ zaškrtni první ze 6 kroků: „Sepsat všechny své dluhy“.',
 		'V „Dluhy“ jde nejmenší první: zapisuj každou svou splátku.',
 		'Před nákupem, který není v žádné obálce, počkej den a modli se.',
@@ -5048,7 +5035,6 @@ class _Translations$finances$plan$cs extends Translations$finances$plan$fr {
 	@override String overIncome({required Object amount}) => 'Plánuješ o ${amount} víc, než jsou tvé příjmy.';
 	@override String get advised => 'Doporučený plán';
 	@override String get aboveBenchmark => 'Nad doporučenou hodnotou';
-	@override String get titheToGive => 'K dání tento měsíc';
 	@override String get planned => 'Plánováno';
 	@override String get spent => 'Utraceno';
 	@override String get left => 'Zbývá';
@@ -5080,9 +5066,6 @@ class _Translations$finances$envelopeForm$cs extends Translations$finances$envel
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override String menu({required Object name}) => 'Možnosti pro „${name}“';
-	@override String get edit => 'Upravit';
-	@override String get remove => 'Smazat';
 	@override String get addTitle => 'Nová obálka';
 	@override String get editTitle => 'Upravit obálku';
 	@override String get nameRequired => 'Pojmenuj obálku.';
@@ -5292,6 +5275,59 @@ class _Translations$finances$clear$cs extends Translations$finances$clear$fr {
 	@override String get confirm => 'Vynulovat';
 	@override String get done => 'Měsíc je vynulovaný';
 	@override String get undo => 'Vrátit zpět';
+}
+
+// Path: finances.board
+class _Translations$finances$board$cs extends Translations$finances$board$fr {
+	_Translations$finances$board$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get left => 'Zbývá ti';
+	@override String get empty => 'Tento měsíc nic nezapsáno';
+	@override String out({required Object amount}) => 'Odešlo ${amount}';
+	@override String ofIncoming({required Object amount}) => 'z ${amount} přijatých';
+	@override String bar({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Dáno ${given}, uspořeno ${saved}, utraceno ${spent}, z ${incoming} přijatých';
+	@override String get tabMonth => 'Můj měsíc';
+	@override String get tabBalance => 'Přehled';
+	@override String doneOf({required Object done, required Object planned}) => '${done} z ${planned}';
+	@override String get faithful => 'Věrnost tento měsíc';
+	@override String unplanned({required Object names}) => '${names}: nic plánováno';
+	@override String get planHint => 'Tvůj plán jen předvídá, nic nezaznamenává: klepni na řádek a zapiš, co jsi dal, odložil nebo utratil.';
+	@override String get wisdom => 'Moudrost dne';
+	@override String get startTitle => 'Začni svým příjmem';
+	@override String get startText => 'Zapiš, co jsi dostal: plán se vyplní sám, Bůh na prvním místě.';
+	@override String get readyTitle => 'Tvůj plán je připraven';
+	@override String get readySave => 'Hned po Bohu';
+	@override String envelopes({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: '${n} obálka',
+		few: '${n} obálky',
+		other: '${n} obálek',
+	);
+	@override String toShare({required Object percent}) => '${percent} k rozdělení';
+	@override String get gifts => 'Dary';
+	@override String get expenses => 'Výdaje';
+	@override String get clearKept => 'Tvé obálky a dluhy zůstanou.';
+	@override String get noEntriesTitle => 'Tento měsíc žádné záznamy';
+	@override String get noEntriesText => 'Co zapíšeš tlačítky dole, se objeví tady, den po dni.';
+	@override String get noteExpense => 'Zapsat výdaj';
+	@override String get noteIncome => 'Zapsat příjem';
+	@override String get noteGift => 'Zapsat dar';
+	@override String get noteSaving => 'Zapsat úsporu';
+	@override String get gift => 'Dar';
+	@override String beforeGod({required Object month}) => '${month} před Bohem';
+	@override String get share => 'Sdílet můj přehled';
+	@override String get shareHint => 'Bez částek, pokud je sám nepřidáš.';
+	@override String get setAside => 'Odložit';
+	@override String get takeBack => 'Vybrat';
+	@override String get whichEnvelope => 'Která obálka?';
+	@override String get whichDay => 'Který den?';
+	@override String get yesterday => 'Včera';
+	@override String get otherDay => 'Jiný den';
+	@override String get missingAmount => 'Napiš částku.';
+	@override String get missingEnvelope => 'Vyber obálku.';
+	@override String get given => 'Dáno';
 }
 
 // Path: journey.groups
@@ -9414,26 +9450,18 @@ extension on TranslationsCs {
 			'finances.envelopes.leisure' => 'Výlety',
 			'finances.percent' => ({required Object n}) => '${n} %',
 			'finances.income' => 'Příjmy',
-			'finances.titheDue' => 'Desátek k dání tento měsíc',
 			'finances.titheAhead' => 'Desátek: v předstihu',
+			'finances.left' => ({required Object amount}) => 'Zbývá ${amount}',
 			_ => null,
 		} ?? switch (path) {
-			'finances.titheGiven' => 'Desátek dán',
-			'finances.offeringGiven' => 'Dar',
-			'finances.faithful' => 'Věrný v desátku',
-			'finances.left' => ({required Object amount}) => 'Zbývá ${amount}',
 			'finances.over' => ({required Object amount}) => 'Překročeno o ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Plánováno pro „${name}“',
 			'finances.plannedLabel' => 'Částka plánovaná na tento měsíc',
 			'finances.addEnvelope' => 'Přidat obálku',
 			'finances.envelopeName' => 'Název obálky',
-			'finances.savingsTitle' => 'Úspory',
 			'finances.savedThisMonth' => ({required Object percent}) => '${percent} tvých příjmů tento měsíc',
-			'finances.savingsGoal' => ({required Object percent}) => 'Cíl: ${percent}',
 			'finances.savingsBalance' => 'Celkem ušetřeno',
 			'finances.entriesTitle' => 'Záznamy',
-			'finances.noEntries' => 'Tento měsíc žádné záznamy. Klepni na + a zapiš příjem, desátek nebo výdaj.',
-			'finances.addEntry' => 'Zapsat záznam',
 			'finances.editEntry' => 'Upravit záznam',
 			'finances.amount' => 'Částka',
 			'finances.day' => 'Den',
@@ -9492,16 +9520,12 @@ extension on TranslationsCs {
 			'finances.debtSteps.means' => 'Modlit se za prostředky ke splacení',
 			'finances.debtSteps.plan' => 'Naplánovat splátky',
 			'finances.debtSteps.repay' => 'Splácet jeden dluh za druhým',
-			'finances.flowTitle' => 'Příjmy a výdaje',
 			'finances.flowIn' => 'Příjmy',
 			'finances.flowOut' => 'Výdaje',
 			'finances.flowGiven' => 'Dáno Bohu',
 			'finances.flowSpent' => 'Utraceno',
 			'finances.flowSaved' => 'Odloženo',
-			'finances.flowBalance' => 'Zbývá tento měsíc',
 			'finances.flowOver' => 'Tento měsíc odešlo víc, než přišlo.',
-			'finances.flowPlanned' => ({required Object amount}) => 'z plánovaných ${amount}',
-			'finances.flowPlanHint' => 'Tvůj plán jen předvídá, nic nezaznamenává: klepni na řádek v „Můj plán na měsíc“ a zapiš, co jsi dal, utratil nebo odložil.',
 			'finances.flowTrend' => 'Poslední měsíce',
 			'finances.flowColumn' => ({required Object month, required Object incoming, required Object outgoing}) => '${month}: příjmy ${incoming}, výdaje ${outgoing}',
 			'finances.titheDoneTitle' => 'Celý desátek dán!',
@@ -9533,11 +9557,9 @@ extension on TranslationsCs {
 			'finances.report.asText' => 'Jako text',
 			'finances.report.brand' => 'CMFI Connect · Moje finance',
 			'finances.report.closed' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} splacen', few: '${n} splaceny', other: '${n} splaceno', ), 
-			'finances.seeReport' => 'Zobrazit přehled měsíce',
 			'finances.wisdom.title' => 'Finanční moudrost',
 			'finances.wisdom.intro' => 'Osvědčené zásady z Bible a od velkých autorů, našimi slovy: věrně dávat, spořit, dostat se z dluhů a dobře hospodařit.',
 			'finances.wisdom.today' => 'Zásada dne',
-			'finances.wisdom.todayLine' => ({required Object title}) => 'Dnes: ${title}',
 			'finances.wisdom.themes.all' => 'Vše',
 			'finances.wisdom.themes.heart' => 'Srdce',
 			'finances.wisdom.themes.give' => 'Dávat',
@@ -9576,9 +9598,9 @@ extension on TranslationsCs {
 			'finances.wisdom.practices.2' => 'Zapisuj i své dary: počítají se do přehledu měsíce.',
 			'finances.wisdom.practices.3' => 'Nastav si cíl spoření v „Moje závazky“ a každou odloženou částku zapiš jako „Úspory“.',
 			'finances.wisdom.practices.4' => 'Udělej z tohoto polštáře své první úspory a sáhni na něj jen ve skutečné nouzi („Výběr“).',
-			'finances.wisdom.practices.5' => 'Podívej se na „Utraceno“ v „Příjmy a výdaje“: malé řádky dělají velké částky.',
+			'finances.wisdom.practices.5' => 'Podívej se na „Žít“ v „Můj měsíc“: malé řádky dělají velké částky.',
 			'finances.wisdom.practices.6' => 'Na začátku měsíce dej každé obálce částku; další měsíc je převezme.',
-			'finances.wisdom.practices.7' => 'Udržuj „Zbývá tento měsíc“ nad nulou.',
+			'finances.wisdom.practices.7' => 'Udržuj „Zbývá ti“ nad nulou.',
 			'finances.wisdom.practices.8' => 'V „Dluhy“ zaškrtni první ze 6 kroků: „Sepsat všechny své dluhy“.',
 			'finances.wisdom.practices.9' => 'V „Dluhy“ jde nejmenší první: zapisuj každou svou splátku.',
 			'finances.wisdom.practices.10' => 'Před nákupem, který není v žádné obálce, počkej den a modli se.',
@@ -9632,7 +9654,6 @@ extension on TranslationsCs {
 			'finances.plan.overIncome' => ({required Object amount}) => 'Plánuješ o ${amount} víc, než jsou tvé příjmy.',
 			'finances.plan.advised' => 'Doporučený plán',
 			'finances.plan.aboveBenchmark' => 'Nad doporučenou hodnotou',
-			'finances.plan.titheToGive' => 'K dání tento měsíc',
 			'finances.plan.planned' => 'Plánováno',
 			'finances.plan.spent' => 'Utraceno',
 			'finances.plan.left' => 'Zbývá',
@@ -9655,9 +9676,6 @@ extension on TranslationsCs {
 			'finances.plan.percentInvalid' => 'Mezi 0 a 100.',
 			'finances.plan.percentSaved' => 'Procento uloženo',
 			'finances.plan.monthSaved' => 'Částka na měsíc uložena',
-			'finances.envelopeForm.menu' => ({required Object name}) => 'Možnosti pro „${name}“',
-			'finances.envelopeForm.edit' => 'Upravit',
-			'finances.envelopeForm.remove' => 'Smazat',
 			'finances.envelopeForm.addTitle' => 'Nová obálka',
 			'finances.envelopeForm.editTitle' => 'Upravit obálku',
 			'finances.envelopeForm.nameRequired' => 'Pojmenuj obálku.',
@@ -9803,6 +9821,46 @@ extension on TranslationsCs {
 			'finances.clear.confirm' => 'Vynulovat',
 			'finances.clear.done' => 'Měsíc je vynulovaný',
 			'finances.clear.undo' => 'Vrátit zpět',
+			'finances.board.left' => 'Zbývá ti',
+			'finances.board.empty' => 'Tento měsíc nic nezapsáno',
+			'finances.board.out' => ({required Object amount}) => 'Odešlo ${amount}',
+			'finances.board.ofIncoming' => ({required Object amount}) => 'z ${amount} přijatých',
+			'finances.board.bar' => ({required Object given, required Object saved, required Object spent, required Object incoming}) => 'Dáno ${given}, uspořeno ${saved}, utraceno ${spent}, z ${incoming} přijatých',
+			'finances.board.tabMonth' => 'Můj měsíc',
+			'finances.board.tabBalance' => 'Přehled',
+			'finances.board.doneOf' => ({required Object done, required Object planned}) => '${done} z ${planned}',
+			'finances.board.faithful' => 'Věrnost tento měsíc',
+			'finances.board.unplanned' => ({required Object names}) => '${names}: nic plánováno',
+			'finances.board.planHint' => 'Tvůj plán jen předvídá, nic nezaznamenává: klepni na řádek a zapiš, co jsi dal, odložil nebo utratil.',
+			'finances.board.wisdom' => 'Moudrost dne',
+			'finances.board.startTitle' => 'Začni svým příjmem',
+			'finances.board.startText' => 'Zapiš, co jsi dostal: plán se vyplní sám, Bůh na prvním místě.',
+			'finances.board.readyTitle' => 'Tvůj plán je připraven',
+			'finances.board.readySave' => 'Hned po Bohu',
+			'finances.board.envelopes' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} obálka', few: '${n} obálky', other: '${n} obálek', ), 
+			'finances.board.toShare' => ({required Object percent}) => '${percent} k rozdělení',
+			'finances.board.gifts' => 'Dary',
+			'finances.board.expenses' => 'Výdaje',
+			'finances.board.clearKept' => 'Tvé obálky a dluhy zůstanou.',
+			'finances.board.noEntriesTitle' => 'Tento měsíc žádné záznamy',
+			'finances.board.noEntriesText' => 'Co zapíšeš tlačítky dole, se objeví tady, den po dni.',
+			'finances.board.noteExpense' => 'Zapsat výdaj',
+			'finances.board.noteIncome' => 'Zapsat příjem',
+			'finances.board.noteGift' => 'Zapsat dar',
+			'finances.board.noteSaving' => 'Zapsat úsporu',
+			'finances.board.gift' => 'Dar',
+			'finances.board.beforeGod' => ({required Object month}) => '${month} před Bohem',
+			'finances.board.share' => 'Sdílet můj přehled',
+			'finances.board.shareHint' => 'Bez částek, pokud je sám nepřidáš.',
+			'finances.board.setAside' => 'Odložit',
+			'finances.board.takeBack' => 'Vybrat',
+			'finances.board.whichEnvelope' => 'Která obálka?',
+			'finances.board.whichDay' => 'Který den?',
+			'finances.board.yesterday' => 'Včera',
+			'finances.board.otherDay' => 'Jiný den',
+			'finances.board.missingAmount' => 'Napiš částku.',
+			'finances.board.missingEnvelope' => 'Vyber obálku.',
+			'finances.board.given' => 'Dáno',
 			'fasts.title' => 'Mé posty',
 			'fasts.intro' => 'Oddělte se pro Boha: vyber si svůj půst a za co se postíš. Každý dodržený den se počítá do tvého hlášení.',
 			'fasts.kind' => 'Tvůj půst',
@@ -9908,6 +9966,8 @@ extension on TranslationsCs {
 			'journey.steps.firstSoul.text' => 'Začni pečovat o svou první duši.',
 			'journey.steps.tenSouls.title' => 'Deset duší v péči',
 			'journey.steps.tenSouls.text' => 'Pečuj o 10 lidí v péči o duše.',
+			_ => null,
+		} ?? switch (path) {
 			'journey.steps.soulBaptized.title' => 'Pokřtěná duše',
 			'journey.steps.soulBaptized.text' => 'Někdo, o koho pečuješ, přijme křest.',
 			'journey.steps.firstSending.title' => 'Zodpovědný',
@@ -9930,8 +9990,6 @@ extension on TranslationsCs {
 			'gamification.next.eyebrow' => 'Další milník',
 			'gamification.next.family' => ({required Object done, required Object total}) => '${done} z ${total}',
 			'gamification.next.allReached' => 'Dosáhl jsi všech milníků, které jsou ti otevřeny. Cesta pokračuje, den za dnem.',
-			_ => null,
-		} ?? switch (path) {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} karta z ${total}', few: '${n} karty z ${total}', other: '${n} karet z ${total}', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} hlášení', few: 'Zbývají ${n} hlášení', other: 'Zbývá ${n} hlášení', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} krok', few: 'Zbývají ${n} kroky', other: 'Zbývá ${n} kroků', ), 

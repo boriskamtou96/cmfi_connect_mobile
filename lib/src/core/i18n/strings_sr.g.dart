@@ -50,6 +50,7 @@ class TranslationsSr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$sr miniPlayer = _Translations$miniPlayer$sr._(_root);
 	@override late final _Translations$globalSearch$sr globalSearch = _Translations$globalSearch$sr._(_root);
 	@override late final _Translations$home$sr home = _Translations$home$sr._(_root);
+	@override late final _Translations$spaces$sr spaces = _Translations$spaces$sr._(_root);
 	@override late final _Translations$reports$sr reports = _Translations$reports$sr._(_root);
 	@override late final _Translations$reminder$sr reminder = _Translations$reminder$sr._(_root);
 	@override late final _Translations$export$sr export = _Translations$export$sr._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$sr extends Translations$home$fr {
 	@override String get weekTitle => 'Твоја недеља';
 	@override String get community => 'Тренутно у CMFI';
 	@override String get eventsTitle => 'Догађаји';
-	@override String get hymnsTitle => 'Песме';
-	@override String get hymnsOpen => 'Отвори песмарицу';
 	@override String get continueMyReport => 'Настави мој извештај';
 	@override String get startMyReport => 'Почни мој извештај';
 	@override String get items => 'ставке';
@@ -326,7 +325,6 @@ class _Translations$home$sr extends Translations$home$fr {
 	@override String get retreatsTitle => 'Ретрити';
 	@override String retreatsValue({required Object n}) => '${n} од 4';
 	@override String get streakTitle => 'Низ';
-	@override String get resume => 'Настави где си стао/ла';
 	@override String hymnNumber({required Object number}) => 'Песма бр. ${number}';
 	@override String get seeAll => 'Види све';
 	@override String get retreatsDone => '4 ретрита за данас су завршена';
@@ -348,9 +346,25 @@ class _Translations$home$sr extends Translations$home$fr {
 		few: '${n} особе данас',
 		other: '${n} особа данас',
 	);
-	@override String timeToday({required Object time}) => '${time} с Богом данас';
-	@override String get timeTodayNone => 'Данас још нема забележеног времена с Богом';
 	@override String timeSpoken({required Object time}) => 'Време с Богом: ${time}';
+	@override String get myReport => 'Мој извештај';
+	@override String timeWithGod({required Object time}) => '${time} с Богом';
+}
+
+// Path: spaces
+class _Translations$spaces$sr extends Translations$spaces$fr {
+	_Translations$spaces$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Моји делови';
+	@override String get moreSubtitle => 'Белешке, финансије, постови, читање…';
+	@override String get pray => 'Молитва';
+	@override String get read => 'Читање и слушање';
+	@override String get write => 'Писање';
+	@override String get serve => 'Служење и управљање';
+	@override late final _Translations$spaces$short$sr short = _Translations$spaces$short$sr._(_root);
 }
 
 // Path: reports
@@ -2172,7 +2186,6 @@ class _Translations$souls$sr extends Translations$souls$fr {
 		other: '${n} особа за контактирање данас.',
 	);
 	@override String get reminderChannel => 'Праћење душа';
-	@override String get moreSubtitle => 'Људи којима сведочиш Јеванђеље';
 	@override String get prayToday => 'Данас се моли за';
 	@override String get prayerReminder => 'Подсети ме свако јутро';
 	@override String get prayerReminderAt => 'Време молитвеног подсетника';
@@ -2189,7 +2202,6 @@ class _Translations$notebook$sr extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Моја свеска';
-	@override String get moreSubtitle => 'Богослужења, поуке, оно што памтиш';
 	@override String get add => 'Нова белешка';
 	@override String get search => 'Тражи у мојим белешкама…';
 	@override String get empty => 'Запиши овде шта памтиш са богослужења или из поуке и шта желиш да примениш.';
@@ -2237,7 +2249,6 @@ class _Translations$sermons$sr extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Моје проповеди';
-	@override String get moreSubtitle => 'Припреми, проповедај и чувај своје поруке';
 	@override String get add => 'Нова проповед';
 	@override String get search => 'Претражи проповеди…';
 	@override String get empty => 'Припреми овде своју следећу поруку: план, стихове, белешке. Затим је проповедај са телефона.';
@@ -2285,7 +2296,6 @@ class _Translations$finances$sr extends Translations$finances$fr {
 	@override String get reminderBody => 'Месец се завршава: одвоји два минута да га прегледаш пред Богом.';
 	@override String get reminderChannel => 'Месечни финансијски преглед';
 	@override String get title => 'Моје финансије';
-	@override String get moreSubtitle => 'Десетак, буџет, уштеђевина и дугови';
 	@override String stepOf({required Object n, required Object total}) => 'Корак ${n} од ${total}';
 	@override String get next => 'Даље';
 	@override String get commit => 'Обавезујем се';
@@ -2425,7 +2435,6 @@ class _Translations$fasts$sr extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Моји постови';
 	@override String get intro => 'Одвој се за Бога: изабери свој пост и за шта постиш. Сваки одржани дан рачуна се у твом извештају.';
-	@override String get moreSubtitle => 'Потпуни или делимични пост, рачуна се сваког дана';
 	@override String get kind => 'Твој пост';
 	@override Map<String, String> get kinds => {
 		'full': 'Потпуни пост',
@@ -2575,7 +2584,6 @@ class _Translations$menu$sr extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Отвори мени';
-	@override String get discover => 'Откриј';
 	@override String get seeProfile => 'Види мој профил';
 }
 
@@ -2595,11 +2603,6 @@ class _Translations$me$sr extends Translations$me$fr {
 	@override String get timeMonth => 'С Богом овог месеца';
 	@override String nextStep({required Object name}) => 'следеће: ${name}';
 	@override String soulsDue({required Object n}) => '${n} за поновни контакт';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
-		one: '${n} особа',
-		few: '${n} особе',
-		other: '${n} особа',
-	);
 }
 
 // Path: invite
@@ -2624,6 +2627,7 @@ class _Translations$settings$sr extends Translations$settings$fr {
 	final TranslationsSr _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Твој извештај и низ остају скривени на почетном екрану';
 	@override String get analytics => 'Помози да се апликација побољша';
 	@override String get analyticsText => 'Статистика коришћења, без твог имена, твог броја или онога што пишеш';
 	@override String get title => 'Подешавања';
@@ -2645,7 +2649,6 @@ class _Translations$reading$sr extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Моје читање';
-	@override String get moreSubtitle => 'Књиге које читаш, страна по страна';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
 		one: '${n} књига у току',
 		few: '${n} књиге у току',
@@ -2949,7 +2952,6 @@ class _Translations$books$sr extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Књиге';
-	@override String get moreSubtitle => 'Каталог ZTF Books';
 	@override String get search => 'Наслов, аутор или тема';
 	@override String get free => 'Бесплатно';
 	@override String get freeRow => 'За бесплатно читање';
@@ -3227,6 +3229,20 @@ class _Translations$globalSearch$kinds$sr extends Translations$globalSearch$kind
 	@override String get documents => 'Документи';
 	@override String get events => 'Догађаји';
 	@override String get prayer => 'Молитвене теме';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$sr extends Translations$spaces$short$fr {
+	_Translations$spaces$short$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Белешке';
+	@override String get sermons => 'Проповеди';
+	@override String get finances => 'Финансије';
+	@override String get fasts => 'Постови';
+	@override String get reading => 'Читање';
 }
 
 // Path: reports.tabs
@@ -5302,15 +5318,11 @@ class _Translations$journey$daily$sr extends Translations$journey$daily$fr {
 	final TranslationsSr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Твоја 4 корака дана';
-	@override String progress({required Object n}) => '${n} од 4';
-	@override String get report => 'Попуни мој извештај';
-	@override String get prayer => 'Уради молитвени ретрит';
 	@override String get word => 'Прочитај једно поглавље Библије';
-	@override String get wordPlan => 'Прочитај поглавља из плана';
 	@override String get meditation => 'Медитирај о Речи';
 	@override String get allDone => 'Сва четири корака су готова. Леп дан с Богом!';
 	@override String get done => 'Готово';
+	@override String steps({required Object n}) => '${n} од 4 корака';
 }
 
 // Path: journey.grace
@@ -6353,7 +6365,7 @@ class _Translations$tour$steps$homeDay$sr extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Твој дан на први поглед';
-	@override String get text => 'Златни прстен се пуни твојим дневним извештајем. Поред њега: твоји циљеви, твоји ретрити, твој низ и дани твоје недеље.';
+	@override String get text => 'Златни прстен се пуни твојим дневним извештајем. Испод њега: дани твоје недеље и твој низ.';
 }
 
 // Path: tour.steps.homeReport
@@ -6374,8 +6386,8 @@ class _Translations$tour$steps$homeShortcuts$sr extends Translations$tour$steps$
 	final TranslationsSr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Песме и молитва';
-	@override String get text => 'Песмарице заједнице и твоји ретрити од 15 минута удаљени су један додир.';
+	@override String get title => 'Моји делови';
+	@override String get text => 'Молитва, песме, поуке, белешке, финансије… до сваког је један додир. „Види све“ их приказује све.';
 }
 
 // Path: tour.steps.homeBell
@@ -6539,8 +6551,8 @@ class _Translations$tour$steps$youDiscover$sr extends Translations$tour$steps$yo
 	final TranslationsSr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Откриј';
-	@override String get text => 'Догађаји, наша служба, аудио поуке и документи заједнице.';
+	@override String get title => 'Твоји алати су на почетном екрану';
+	@override String get text => 'Белешке, финансије, постови, читање…: „Моји делови“ их све окупља.';
 }
 
 // Path: tour.steps.youSettings
@@ -7058,8 +7070,6 @@ extension on TranslationsSr {
 			'home.weekTitle' => 'Твоја недеља',
 			'home.community' => 'Тренутно у CMFI',
 			'home.eventsTitle' => 'Догађаји',
-			'home.hymnsTitle' => 'Песме',
-			'home.hymnsOpen' => 'Отвори песмарицу',
 			'home.continueMyReport' => 'Настави мој извештај',
 			'home.startMyReport' => 'Почни мој извештај',
 			'home.items' => 'ставке',
@@ -7067,7 +7077,6 @@ extension on TranslationsSr {
 			'home.retreatsTitle' => 'Ретрити',
 			'home.retreatsValue' => ({required Object n}) => '${n} од 4',
 			'home.streakTitle' => 'Низ',
-			'home.resume' => 'Настави где си стао/ла',
 			'home.hymnNumber' => ({required Object number}) => 'Песма бр. ${number}',
 			'home.seeAll' => 'Види све',
 			'home.retreatsDone' => '4 ретрита за данас су завршена',
@@ -7081,9 +7090,20 @@ extension on TranslationsSr {
 			'home.soulsTitle' => 'Душе које треба поново контактирати',
 			'home.listenTitle' => 'Поуке',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} особа данас', few: '${n} особе данас', other: '${n} особа данас', ), 
-			'home.timeToday' => ({required Object time}) => '${time} с Богом данас',
-			'home.timeTodayNone' => 'Данас још нема забележеног времена с Богом',
 			'home.timeSpoken' => ({required Object time}) => 'Време с Богом: ${time}',
+			'home.myReport' => 'Мој извештај',
+			'home.timeWithGod' => ({required Object time}) => '${time} с Богом',
+			'spaces.title' => 'Моји делови',
+			'spaces.moreSubtitle' => 'Белешке, финансије, постови, читање…',
+			'spaces.pray' => 'Молитва',
+			'spaces.read' => 'Читање и слушање',
+			'spaces.write' => 'Писање',
+			'spaces.serve' => 'Служење и управљање',
+			'spaces.short.notes' => 'Белешке',
+			'spaces.short.sermons' => 'Проповеди',
+			'spaces.short.finances' => 'Финансије',
+			'spaces.short.fasts' => 'Постови',
+			'spaces.short.reading' => 'Читање',
 			'reports.title' => 'Дневни извештај',
 			'reports.myItems' => 'Моје ставке',
 			'reports.tabs.today' => 'Данас',
@@ -7319,6 +7339,8 @@ extension on TranslationsSr {
 			'newItem.duration' => 'Трајање',
 			'newItem.durationHint' => 'У сатима и минутима',
 			'newItem.noMeasure' => 'Изабери бар једну меру: количину, трајање или обоје.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Преглед у твом извештају',
 			'newItem.previewCode' => 'ШИФРА',
 			'newItem.previewLabel' => 'Назив ставке',
@@ -7327,8 +7349,6 @@ extension on TranslationsSr {
 			'newItem.codeTaken' => 'Ова шифра је већ у употреби, као стандардна ставка или као једна од твојих ставки (чак и архивираних).',
 			'newItem.codeHint' => 'ЈЕВ',
 			'newItem.labelHint' => 'Сведочење',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Измени ставку',
 			'newItem.save' => 'Сачувај',
 			'newItem.saved' => ({required Object code}) => '${code} је ажурирано.',
@@ -7833,6 +7853,8 @@ extension on TranslationsSr {
 			'premium.moreSubtitle' => 'Виџет, твоја година, поуке без интернета, неограничене ставке',
 			'premium.become' => 'Пређи на Premium',
 			'premium.moreActive' => 'Активно',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Откључај уз Premium',
 			'premium.termsShort' => 'Услови',
 			'premium.crown' => 'Premium члан',
@@ -7841,8 +7863,6 @@ extension on TranslationsSr {
 			'premium.yearTitle' => '„Твоја година с Богом“',
 			'premium.yearText' => 'Прича твоје године: твоја верност, твоје време у молитви, твоји најлепши тренуци, да их сачуваш и поделиш.',
 			'premium.freeForAll' => 'Библија, молитва, ретрити, извештај и песме остају бесплатни за све.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Уз Premium',
 			'premium.end.channel' => 'Крај Premium-а',
 			'premium.end.weekTitle' => 'Твој Premium ускоро истиче',
@@ -8347,6 +8367,8 @@ extension on TranslationsSr {
 			'bible.searchHint' => 'Реч или „Јован 3,16“',
 			'bible.searchTip' => 'Потражи реч („љубав“) или иди право на одломак („Псалам 23“, „Јован 3,16“).',
 			'bible.searchNone' => 'Ниједан стих не садржи ове речи.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} стих', few: '${n} стиха', other: '${n} стихова', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Првих ${n} стихова',
 			'bible.searchNeedsDownload' => 'Да претражујеш речи у целој Библији, преузми је. Већ можеш укуцати одломак: „Јован 3,16“.',
@@ -8355,8 +8377,6 @@ extension on TranslationsSr {
 			'bible.searchThemesAll' => 'Прикажи све',
 			'bible.open' => ({required Object reference}) => 'Отвори ${reference}',
 			'bible.previous' => 'Претходно поглавље',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Следеће поглавље',
 			'bible.markRead' => 'Прочитао/ла сам ово поглавље',
 			'bible.markedRead' => 'Прочитано данас',
@@ -8861,6 +8881,8 @@ extension on TranslationsSr {
 			'documents.empty' => 'Још нема докумената. Документи које заједница објави појавиће се овде.',
 			'documents.none' => 'Ниједан документ не одговара твојој претрази.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8869,8 +8891,6 @@ extension on TranslationsSr {
 			'documents.share' => 'Подели',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} документ', few: '${n} документа', other: '${n} докумената', ), 
 			'documents.more' => 'Прикажи још',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Управљај документима',
 			'documents.admin.manage' => 'Управљај документима',
 			'documents.admin.create' => 'Нови документ',
@@ -9242,7 +9262,6 @@ extension on TranslationsSr {
 			'souls.reminderTitle' => 'Праћење душа',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} особа за контактирање данас.', few: '${n} особе за контактирање данас.', other: '${n} особа за контактирање данас.', ), 
 			'souls.reminderChannel' => 'Праћење душа',
-			'souls.moreSubtitle' => 'Људи којима сведочиш Јеванђеље',
 			'souls.prayToday' => 'Данас се моли за',
 			'souls.prayerReminder' => 'Подсети ме свако јутро',
 			'souls.prayerReminderAt' => 'Време молитвеног подсетника',
@@ -9250,7 +9269,6 @@ extension on TranslationsSr {
 			'souls.prayerBody' => 'Одвој тренутак да се помолиш за данашњу особу.',
 			'souls.prayerChannel' => 'Молитва за душе',
 			'notebook.title' => 'Моја свеска',
-			'notebook.moreSubtitle' => 'Богослужења, поуке, оно што памтиш',
 			'notebook.add' => 'Нова белешка',
 			'notebook.search' => 'Тражи у мојим белешкама…',
 			'notebook.empty' => 'Запиши овде шта памтиш са богослужења или из поуке и шта желиш да примениш.',
@@ -9289,7 +9307,6 @@ extension on TranslationsSr {
 			'notebook.saved' => 'Сачувано',
 			'notebook.resume' => 'Настави моју белешку',
 			'sermons.title' => 'Моје проповеди',
-			'sermons.moreSubtitle' => 'Припреми, проповедај и чувај своје поруке',
 			'sermons.add' => 'Нова проповед',
 			'sermons.search' => 'Претражи проповеди…',
 			'sermons.empty' => 'Припреми овде своју следећу поруку: план, стихове, белешке. Затим је проповедај са телефона.',
@@ -9334,7 +9351,6 @@ extension on TranslationsSr {
 			'finances.reminderBody' => 'Месец се завршава: одвоји два минута да га прегледаш пред Богом.',
 			'finances.reminderChannel' => 'Месечни финансијски преглед',
 			'finances.title' => 'Моје финансије',
-			'finances.moreSubtitle' => 'Десетак, буџет, уштеђевина и дугови',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Корак ${n} од ${total}',
 			'finances.next' => 'Даље',
 			'finances.commit' => 'Обавезујем се',
@@ -9379,12 +9395,12 @@ extension on TranslationsSr {
 			'finances.income' => 'Приходи',
 			'finances.titheDue' => 'Десетак за овај месец',
 			'finances.titheAhead' => 'Десетак: унапред',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Десетак дат',
 			'finances.offeringGiven' => 'Прилог',
 			'finances.faithful' => 'Веран у десетку',
 			'finances.left' => ({required Object amount}) => 'Преостало ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Прекорачено за ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Планирано за „${name}“',
 			'finances.plannedLabel' => 'Износ планиран за овај месец',
@@ -9761,7 +9777,6 @@ extension on TranslationsSr {
 			'finances.offline.logoutText' => 'Измене направљене без мреже у Мојим финансијама још нису послате. Ако се сада одјавиш, биће изгубљене.',
 			'fasts.title' => 'Моји постови',
 			'fasts.intro' => 'Одвој се за Бога: изабери свој пост и за шта постиш. Сваки одржани дан рачуна се у твом извештају.',
-			'fasts.moreSubtitle' => 'Потпуни или делимични пост, рачуна се сваког дана',
 			'fasts.kind' => 'Твој пост',
 			'fasts.kinds.full' => 'Потпуни пост',
 			'fasts.kinds.partial' => 'Делимични пост',
@@ -9871,15 +9886,11 @@ extension on TranslationsSr {
 			'journey.steps.firstSending.text' => 'Пошаљи свој извештај једној вођи у апликацији.',
 			'journey.steps.firstEncouragement.title' => 'Охрабритељ',
 			'journey.steps.firstEncouragement.text' => 'Пошаљи реч охрабрења једном ученику.',
-			'journey.daily.title' => 'Твоја 4 корака дана',
-			'journey.daily.progress' => ({required Object n}) => '${n} од 4',
-			'journey.daily.report' => 'Попуни мој извештај',
-			'journey.daily.prayer' => 'Уради молитвени ретрит',
 			'journey.daily.word' => 'Прочитај једно поглавље Библије',
-			'journey.daily.wordPlan' => 'Прочитај поглавља из плана',
 			'journey.daily.meditation' => 'Медитирај о Речи',
 			'journey.daily.allDone' => 'Сва четири корака су готова. Леп дан с Богом!',
 			'journey.daily.done' => 'Готово',
+			'journey.daily.steps' => ({required Object n}) => '${n} од 4 корака',
 			'journey.grace.day' => 'Дан милости',
 			'journey.grace.used' => ({required Object day}) => 'Дан милости ${day}: твој низ се наставља.',
 			'journey.grace.title' => 'Дан милости',
@@ -9897,9 +9908,9 @@ extension on TranslationsSr {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остао је ${n} дан', few: 'Остала су ${n} дана', other: 'Остало је ${n} дана', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остао је ${n} пун дан', few: 'Остала су ${n} пуна дана', other: 'Остало је ${n} пуних дана', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остао је ${n} ретрит', few: 'Остала су ${n} ретрита', other: 'Остало је ${n} ретрита', ), 
+			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остало је ${n} поглавље', few: 'Остала су ${n} поглавља', other: 'Остало је ${n} поглавља', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остало је ${n} поглавље', few: 'Остала су ${n} поглавља', other: 'Остало је ${n} поглавља', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остала је ${n} душа', few: 'Остале су ${n} душе', other: 'Остало је ${n} душа', ), 
 			'gamification.cap.title' => 'Циљ ове недеље',
 			'gamification.cap.intro' => 'Изабери циљ за недељу. Он је твој и завршава се с недељом, не одузимајући ништа.',
@@ -9934,7 +9945,6 @@ extension on TranslationsSr {
 			'gamification.collective.noDisciples' => 'Пут се ходи и заједно: када будеш пратио/ла ученике, њихов ход у недељи појавиће се овде, без имена.',
 			'gamification.collective.anonymous' => 'Збир за групу, без имена и без ранг-листе.',
 			'menu.open' => 'Отвори мени',
-			'menu.discover' => 'Откриј',
 			'menu.seeProfile' => 'Види мој профил',
 			'me.title' => 'Мој профил',
 			'me.firstDay' => 'Попуни свој први извештај: твој низ почиње данас.',
@@ -9945,7 +9955,6 @@ extension on TranslationsSr {
 			'me.timeMonth' => 'С Богом овог месеца',
 			'me.nextStep' => ({required Object name}) => 'следеће: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} за поновни контакт',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} особа', few: '${n} особе', other: '${n} особа', ), 
 			'invite.menuTitle' => 'Позови пријатеље',
 			'invite.menuSubtitle' => 'По 1 месец Premium-а свакоме после њихове прве недеље',
 			'invite.renameWarning' => 'Ако га промениш, линкови за позив које си већ послао престаће да раде.',
@@ -9969,6 +9978,7 @@ extension on TranslationsSr {
 			'invite.field.disciple' => ({required Object name}) => '${name} постаје мој духовни ментор · видеће моје извештаје',
 			'invite.field.request' => ({required Object name}) => '${name} ће примити твој захтев.',
 			'invite.alreadyMember' => 'Већ имаш налог: овај позив је за нове чланове.',
+			'settings.hideNumbersText' => 'Твој извештај и низ остају скривени на почетном екрану',
 			'settings.analytics' => 'Помози да се апликација побољша',
 			'settings.analyticsText' => 'Статистика коришћења, без твог имена, твог броја или онога што пишеш',
 			'settings.title' => 'Подешавања',
@@ -9981,7 +9991,6 @@ extension on TranslationsSr {
 			'settings.storage' => 'Меморија',
 			'settings.bibleAudio' => 'Преузета аудио Библија',
 			'reading.title' => 'Моје читање',
-			'reading.moreSubtitle' => 'Књиге које читаш, страна по страна',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} књига у току', few: '${n} књиге у току', other: '${n} књига у току', ), 
 			'reading.add' => 'Додај књигу',
 			'reading.reading' => 'У току',
@@ -10217,11 +10226,11 @@ extension on TranslationsSr {
 			'tour.spaces.documents' => 'Наши документи',
 			'tour.spaces.notifications' => 'Обавештења',
 			'tour.steps.homeDay.title' => 'Твој дан на први поглед',
-			'tour.steps.homeDay.text' => 'Златни прстен се пуни твојим дневним извештајем. Поред њега: твоји циљеви, твоји ретрити, твој низ и дани твоје недеље.',
+			'tour.steps.homeDay.text' => 'Златни прстен се пуни твојим дневним извештајем. Испод њега: дани твоје недеље и твој низ.',
 			'tour.steps.homeReport.title' => 'Данашњи извештај',
 			'tour.steps.homeReport.text' => 'Почни га овде или настави где си стао/ла. Чува се и без везе.',
-			'tour.steps.homeShortcuts.title' => 'Песме и молитва',
-			'tour.steps.homeShortcuts.text' => 'Песмарице заједнице и твоји ретрити од 15 минута удаљени су један додир.',
+			'tour.steps.homeShortcuts.title' => 'Моји делови',
+			'tour.steps.homeShortcuts.text' => 'Молитва, песме, поуке, белешке, финансије… до сваког је један додир. „Види све“ их приказује све.',
 			'tour.steps.homeBell.title' => 'Обавештења',
 			'tour.steps.homeBell.text' => 'Звонце ти доноси вести од твојих вођа; ознака ти каже када има нечег новог.',
 			'tour.steps.reportsViews.title' => 'Данас, Историја, Сажетак',
@@ -10250,8 +10259,8 @@ extension on TranslationsSr {
 			'tour.steps.youCard.text' => 'Твоја фотографија, твоје име и твоје корисничко име: твоја браћа и сестре те налазе по корисничком имену.',
 			'tour.steps.youNumbers.title' => 'Твој ход',
 			'tour.steps.youNumbers.text' => 'Твој низ, твоји кораци и твоје време с Богом овог месеца. Они су твоји: ти бираш шта делиш.',
-			'tour.steps.youDiscover.title' => 'Откриј',
-			'tour.steps.youDiscover.text' => 'Догађаји, наша служба, аудио поуке и документи заједнице.',
+			'tour.steps.youDiscover.title' => 'Твоји алати су на почетном екрану',
+			'tour.steps.youDiscover.text' => 'Белешке, финансије, постови, читање…: „Моји делови“ их све окупља.',
 			'tour.steps.youSettings.title' => 'Подешавања',
 			'tour.steps.youSettings.text' => 'Подсетници, изглед, језик… и начин да поново видиш ова упутства кад год желиш.',
 			'tour.steps.prayerToday.title' => 'Данашња молитва',
@@ -10301,7 +10310,6 @@ extension on TranslationsSr {
 			'tour.steps.notificationsInbox.title' => 'Обавештења',
 			'tour.steps.notificationsInbox.text' => 'Вести од твојих вођа стижу овде, са њиховим сликама и PDF-овима.',
 			'books.title' => 'Књиге',
-			'books.moreSubtitle' => 'Каталог ZTF Books',
 			'books.search' => 'Наслов, аутор или тема',
 			'books.free' => 'Бесплатно',
 			'books.freeRow' => 'За бесплатно читање',

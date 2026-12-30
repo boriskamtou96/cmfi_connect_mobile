@@ -287,8 +287,6 @@
     "weekTitle": "今週",
     "community": "いまのCMFI",
     "eventsTitle": "イベント",
-    "hymnsTitle": "賛美歌",
-    "hymnsOpen": "賛美歌集を開く",
     "continueMyReport": "報告を続ける",
     "startMyReport": "報告を始める",
     "items": "項目",
@@ -296,7 +294,6 @@
     "retreatsTitle": "リトリート",
     "retreatsValue": "4回中{n}回",
     "streakTitle": "連続記録",
-    "resume": "続きから",
     "hymnNumber": "賛美歌 {number}番",
     "seeAll": "すべて見る",
     "retreatsDone": "今日の4回のリトリートを終えました",
@@ -314,9 +311,24 @@
     "soulsText(plural, param=n)": {
       "other": "今日は{n}人"
     },
-    "timeToday": "今日は神と{time}",
-    "timeTodayNone": "今日はまだ神との時間の記録がありません",
-    "timeSpoken": "神との時間: {time}"
+    "timeSpoken": "神との時間: {time}",
+    "myReport": "私の報告",
+    "timeWithGod": "神と{time}"
+  },
+  "spaces": {
+    "title": "私のスペース",
+    "moreSubtitle": "ノート、家計、断食、読書など",
+    "pray": "祈る",
+    "read": "読む・聴く",
+    "write": "書く",
+    "serve": "仕える・管理する",
+    "short": {
+      "notes": "ノート",
+      "sermons": "説教",
+      "finances": "家計",
+      "fasts": "断食",
+      "reading": "読書"
+    }
   },
   "reports": {
     "title": "日々の報告",
@@ -3012,7 +3024,6 @@
       "other": "今日連絡する人が{n}人います。"
     },
     "reminderChannel": "魂のフォロー",
-    "moreSubtitle": "福音を伝えている人たち",
     "prayToday": "今日祈る人",
     "prayerReminder": "毎朝リマインドする",
     "prayerReminderAt": "祈りのリマインダーの時刻",
@@ -3022,7 +3033,6 @@
   },
   "notebook": {
     "title": "私のノート",
-    "moreSubtitle": "礼拝、教え、心に残ったこと",
     "add": "新しいノート",
     "search": "ノートを検索…",
     "empty": "礼拝や教えで心に残ったこと、実践したいことをここに書きましょう。",
@@ -3063,7 +3073,6 @@
   },
   "sermons": {
     "title": "わたしの説教",
-    "moreSubtitle": "メッセージを準備し、語り、残そう",
     "add": "新しい説教",
     "search": "説教を検索…",
     "empty": "次のメッセージをここで準備しよう。構成、聖句、メモをまとめて、スマホを見ながら語れます。",
@@ -3116,7 +3125,6 @@
     "reminderBody": "月末です。2分だけ取って、神の前で今月をふり返ろう。",
     "reminderChannel": "毎月の家計ふり返り",
     "title": "わたしの家計",
-    "moreSubtitle": "十分の一献金、予算、貯金、借金",
     "stepOf": "ステップ {n} / {total}",
     "next": "次へ",
     "commit": "決心する",
@@ -3611,7 +3619,6 @@
   "fasts": {
     "title": "私の断食",
     "intro": "神のために自分を聖別しよう。断食の種類と、何のために断食するかを選んでね。守った日は報告に数えられます。",
-    "moreSubtitle": "完全断食か部分断食、毎日数えます",
     "kind": "あなたの断食",
     "kinds(map)": {
       "full": "完全断食",
@@ -3776,15 +3783,11 @@
       }
     },
     "daily": {
-      "title": "今日の4つのステップ",
-      "progress": "4つ中{n}つ",
-      "report": "報告を記入する",
-      "prayer": "祈りのリトリートを行う",
       "word": "聖書を1章読む",
-      "wordPlan": "プランの章を読む",
       "meditation": "御言葉を黙想する",
       "allDone": "4つのステップをすべて終えました。神とともに、よい一日を!",
-      "done": "完了"
+      "done": "完了",
+      "steps": "4つ中{n}つ完了"
     },
     "grace": {
       "day": "恵みの日",
@@ -3886,7 +3889,6 @@
   },
   "menu": {
     "open": "メニューを開く",
-    "discover": "発見",
     "seeProfile": "プロフィールを見る"
   },
   "me": {
@@ -3898,10 +3900,7 @@
     "steps": "節目",
     "timeMonth": "今月の神との時間",
     "nextStep": "次: {name}",
-    "soulsDue": "もう一度連絡する人: {n}人",
-    "souls(plural, param=n)": {
-      "other": "{n}人"
-    }
+    "soulsDue": "もう一度連絡する人: {n}人"
   },
   "invite": {
     "menuTitle": "友だちを招待",
@@ -3939,6 +3938,7 @@
     "alreadyMember": "すでにアカウントがあります。この招待は新しいメンバー向けです。"
   },
   "settings": {
+    "hideNumbersText": "ホームでは報告と連続記録が隠れたままになります",
     "analytics": "アプリの改善に協力する",
     "analyticsText": "利用統計のみ。名前、電話番号、書いた内容は含みません",
     "title": "設定",
@@ -3953,7 +3953,6 @@
   },
   "reading": {
     "title": "私の読書",
-    "moreSubtitle": "1ページずつ読み進める本",
     "moreCount(plural, param=n)": {
       "other": "読書中の本{n}冊"
     },
@@ -4244,15 +4243,15 @@
     "steps": {
       "homeDay": {
         "title": "今日をひと目で",
-        "text": "金色のリングが、日々の報告で満ちていきます。そのとなりに、目標、リトリート、連続記録、今週の日々が並びます。"
+        "text": "金色のリングが、日々の報告で満ちていきます。その下に、今週の日々と連続記録が並びます。"
       },
       "homeReport": {
         "title": "今日の報告",
         "text": "ここから始めたり、続きから再開したりできます。接続がなくても保存されます。"
       },
       "homeShortcuts": {
-        "title": "賛美歌と祈り",
-        "text": "共同体の賛美歌集と、15分のリトリートは、ワンタップで開けます。"
+        "title": "私のスペース",
+        "text": "祈り、賛美歌、教え、ノート、家計など、どれもワンタップで開けます。「すべて見る」ですべて表示されます。"
       },
       "homeBell": {
         "title": "お知らせ",
@@ -4311,8 +4310,8 @@
         "text": "連続記録、節目、今月の神との時間。これはあなたのもので、何を共有するかは自分で選べます。"
       },
       "youDiscover": {
-        "title": "発見",
-        "text": "イベント、私たちの働き、音声の教え、共同体の資料。"
+        "title": "ツールはホームにあります",
+        "text": "ノート、家計、断食、読書など、「私のスペース」にすべてまとまっています。"
       },
       "youSettings": {
         "title": "設定",
@@ -4414,7 +4413,6 @@
   },
   "books": {
     "title": "本",
-    "moreSubtitle": "ZTF Books のカタログ",
     "search": "タイトル、著者、テーマ",
     "free": "無料",
     "freeRow": "無料で読める本",

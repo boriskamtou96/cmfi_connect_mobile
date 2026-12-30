@@ -148,10 +148,7 @@ void main() {
 
   Future<TestApp> openTeachings(WidgetTester tester) async {
     final app = await pumpApp(tester, token: 't', teachingsApi: _UmpjApi());
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Enseignements'));
-    await tester.tap(inMenu('Enseignements'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Enseignements');
     return app;
   }
 

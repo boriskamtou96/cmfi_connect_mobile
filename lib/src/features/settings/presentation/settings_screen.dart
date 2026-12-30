@@ -29,6 +29,7 @@ import '../../../core/widgets/tour/seen_tours.dart';
 import '../../../routing/app_router.dart';
 import '../../auth/application/saved_login.dart';
 import '../../auth/infrastructure/auth_api.dart';
+import '../../home/application/home_privacy.dart';
 import '../../members/application/my_account.dart';
 import '../../reports/application/report_reminder.dart';
 import '../../reports/application/report_sending.dart';
@@ -160,6 +161,21 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
               ),
+            // the eye of the home screen (30/12/2026: it was a button on it)
+            SwitchListTile.adaptive(
+              secondary: const MenuIcon(AppIcons.hidden),
+              value: ref.watch(homeNumbersHiddenProvider),
+              onChanged: (_) =>
+                  ref.read(homeNumbersHiddenProvider.notifier).toggle(),
+              title: Text(
+                t.home.hideNumbers,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(
+                s.hideNumbersText,
+                style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+              ),
+            ),
             SwitchListTile.adaptive(
               secondary: const MenuIcon(AppIcons.analytics),
               value: measured,

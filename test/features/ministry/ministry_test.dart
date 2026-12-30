@@ -62,11 +62,7 @@ void main() {
   });
 
   Future<void> openMinistry(WidgetTester tester) async {
-    await openMenu(tester);
-    await tester.pumpAndSettle();
-    await scrollTo(tester, inMenu('Notre ministère'));
-    await tester.tap(inMenu('Notre ministère'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Notre ministère');
   }
 
   Future<void> openNations(WidgetTester tester) async {

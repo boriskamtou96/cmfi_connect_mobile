@@ -52,7 +52,8 @@ void main() {
   ) async {
     final app = await pumpApp(tester, token: 't');
     await scrollTo(tester, find.text('Le message de la\u00a0croix'));
-    expect(find.text('Enseignements'), findsOneWidget);
+    // the space, and the row under its title
+    expect(find.text('Enseignements'), findsNWidgets(2));
 
     await tester.tap(find.text('Le message de la\u00a0croix'));
     await tester.pumpAndSettle();

@@ -172,10 +172,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester, token: 't');
-    // the "Tout voir" of the community
-    await scrollTo(tester, find.text('Tout voir').last);
-    await tester.tap(find.text('Tout voir').last);
-    await tester.pumpAndSettle();
+    await openFromHome(tester, 'Évènements');
 
     expect(find.text('À LA UNE'), findsOneWidget);
     await scrollPage(tester, find.text('Conférence annuelle 2025'));
@@ -201,10 +198,9 @@ void main() {
 
     expect(find.text('Conférence annuelle 2026'), findsOneWidget);
     expect(find.text('Retraite des jeunes'), findsOneWidget);
-    // the third one is in "Tout voir"
+    // the third one is in « Évènements »
     expect(find.text('Campagne d\'évangélisation'), findsNothing);
-    await tester.tap(find.text('Tout voir').last);
-    await tester.pumpAndSettle();
+    await openFromHome(tester, 'Évènements');
     expect(find.text('À LA UNE'), findsOneWidget);
   });
 

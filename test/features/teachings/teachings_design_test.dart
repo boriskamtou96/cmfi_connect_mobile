@@ -163,12 +163,8 @@ void main() {
       token: 't',
       teachingsApi: api ?? _LibraryApi(),
     );
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Enseignements'));
-    await tester.tap(inMenu('Enseignements'));
-    if (settle) {
-      await tester.pumpAndSettle();
-    } else {
+    await openSpace(tester, 'Enseignements', settle: settle);
+    if (!settle) {
       // the page is in, the answers held back are not
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));

@@ -25,7 +25,6 @@ import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/tour/space_tour.dart';
 import '../../../routing/app_router.dart';
 import '../../authorities/application/authorities_controller.dart';
-import '../../books/application/books_in_app.dart';
 import '../../disciples/application/disciples.dart';
 import '../../disciples/application/received_reports.dart';
 import '../../home/domain/year_story.dart';
@@ -36,22 +35,19 @@ import '../../journey/presentation/step_look.dart';
 import '../../members/application/my_account.dart';
 import '../../members/presentation/widgets/member_avatar.dart';
 import '../../profile/application/current_profile.dart';
-import '../../reports/application/reading_books.dart';
 import '../../reports/application/reports_providers.dart';
-import '../../reports/domain/reading_book.dart';
 import '../../reports/domain/time_with_god.dart';
 import '../../settings/presentation/sign_out.dart';
-import '../../souls/application/souls.dart';
-import '../../teachings/application/notebook.dart';
 
 /// « Vous », the last tab (the photo of the member, 12/11/2026; it was a
 /// drawer before), the one place of the member (critique of 19/11/2026): at
 /// the top, the member with their pseudo (it opens « Mon profil », their
 /// card) and their three numbers; then Premium, the people they walk with
 /// (authorities, disciples, with what waits for them), their own way (the
-/// steps, the year, the souls, the fasts, the readings), what the community
-/// offers, the administration for the admins, the gift, the settings,
-/// signing out and the version.
+/// steps, the year, and the way to « Mes espaces »), the administration for
+/// the admins, inviting and giving, the settings, signing out and the
+/// version. The modules (books, notes, finances…) are on the home screen
+/// since 30/12/2026.
 @RoutePage()
 class MenuScreen extends ConsumerWidget {
   const MenuScreen({super.key});
@@ -65,14 +61,6 @@ class MenuScreen extends ConsumerWidget {
     final account = ref.watch(myAccountProvider).value;
     final isAdmin = account?.isAdmin ?? false;
     final username = account?.username ?? '';
-    final souls = ref.watch(soulsProvider).value ?? const [];
-    final due = souls.where((soul) => soul.dueBy(today())).length;
-    final toPractice = ref.watch(notesToPracticeProvider);
-    // the books being read
-    final reading =
-        (ref.watch(readingBooksProvider).value ?? const <ReadingBook>[])
-            .where((book) => book.isReading)
-            .length;
     final version = ref.watch(appVersionProvider).value ?? '';
     final premium = ref.watch(premiumProvider).value ?? false;
     final premiumForEveryone = ref.watch(premiumForEveryoneProvider);
@@ -127,134 +115,149 @@ class MenuScreen extends ConsumerWidget {
                 ),
                 children: [
                   // the member (their card, « Mon profil ») and their numbers
-                  DecoratedBox(
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [_night, AppColors.primaryDeep],
-                      ),
-                    ),
+                  // the gradient starts under the status bar, without a seam
+                  ColoredBox(
+                    color: _night,
                     child: Padding(
-                      padding: EdgeInsets.only(top: top + 8, bottom: 18),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          TourTarget(
-                            step: TourStep.youCard,
-                            radius: AppRadius.xl,
-                            padding: EdgeInsets.zero,
-                            child: Material(
-                              type: MaterialType.transparency,
-                              child: Tooltip(
-                                message: t.menu.seeProfile,
-                                child: InkWell(
-                                  onTap: () => go(const ProfileRoute()),
-                                  child: Padding(
-                                    padding:
-                                        const EdgeInsetsDirectional.fromSTEB(
-                                          20,
-                                          14,
-                                          14,
-                                          14,
-                                        ),
-                                    child: Row(
-                                      children: [
-                                        PremiumMark(
-                                          size: 58,
-                                          child: MemberAvatar(
-                                            initials: profile?.initials ?? '',
-                                            photo: profile?.avatar,
-                                            size: 58,
-                                            background: Colors.white,
-                                            foreground: AppColors.primary,
-                                          ),
-                                        ),
-                                        const SizedBox(width: AppSpacing.md),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Semantics(
-                                                header: true,
-                                                child: Text(
-                                                  profile?.fullName ?? '',
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  style: const TextStyle(
-                                                    color: Colors.white,
-                                                    fontSize: 19,
-                                                    fontWeight: FontWeight.w800,
-                                                    letterSpacing: -0.2,
+                      padding: EdgeInsets.only(top: top),
+                      child: DecoratedBox(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [_night, AppColors.primaryDeep],
+                          ),
+                        ),
+                        child: Padding(
+                          padding: EdgeInsets.only(top: 8, bottom: 18),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              TourTarget(
+                                step: TourStep.youCard,
+                                radius: AppRadius.xl,
+                                padding: EdgeInsets.zero,
+                                child: Material(
+                                  type: MaterialType.transparency,
+                                  child: Tooltip(
+                                    message: t.menu.seeProfile,
+                                    child: InkWell(
+                                      onTap: () => go(const ProfileRoute()),
+                                      child: Padding(
+                                        padding:
+                                            const EdgeInsetsDirectional.fromSTEB(
+                                              20,
+                                              14,
+                                              14,
+                                              14,
+                                            ),
+                                        child: Row(
+                                          children: [
+                                            PremiumMark(
+                                              size: 58,
+                                              child: MemberAvatar(
+                                                initials:
+                                                    profile?.initials ?? '',
+                                                photo: profile?.avatar,
+                                                size: 58,
+                                                background: Colors.white,
+                                                foreground: AppColors.primary,
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              width: AppSpacing.md,
+                                            ),
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Semantics(
+                                                    header: true,
+                                                    child: Text(
+                                                      profile?.fullName ?? '',
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      style: const TextStyle(
+                                                        color: Colors.white,
+                                                        fontSize: 19,
+                                                        fontWeight:
+                                                            FontWeight.w800,
+                                                        letterSpacing: -0.2,
+                                                      ),
+                                                    ),
                                                   ),
-                                                ),
+                                                  const SizedBox(height: 2),
+                                                  Text(
+                                                    // their pseudo, as the others
+                                                    // find them
+                                                    username.isEmpty
+                                                        ? t.menu.seeProfile
+                                                        : '@$username',
+                                                    style: TextStyle(
+                                                      color: Colors.white
+                                                          .withValues(
+                                                            alpha: 0.75,
+                                                          ),
+                                                      fontSize: 13,
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
-                                              const SizedBox(height: 2),
-                                              Text(
-                                                // their pseudo, as the others
-                                                // find them
-                                                username.isEmpty
-                                                    ? t.menu.seeProfile
-                                                    : '@$username',
-                                                style: TextStyle(
-                                                  color: Colors.white
-                                                      .withValues(alpha: 0.75),
-                                                  fontSize: 13,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
+                                            ),
+                                            const Icon(
+                                              AppIcons.chevronRight,
+                                              color: Colors.white70,
+                                            ),
+                                          ],
                                         ),
-                                        const Icon(
-                                          AppIcons.chevronRight,
-                                          color: Colors.white70,
-                                        ),
-                                      ],
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ),
-                          TourTarget(
-                            step: TourStep.youNumbers,
-                            padding: EdgeInsets.zero,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppSpacing.lg,
+                              TourTarget(
+                                step: TourStep.youNumbers,
+                                padding: EdgeInsets.zero,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: AppSpacing.lg,
+                                  ),
+                                  child: firstDay
+                                      ? _FirstDay(
+                                          onTap: () => context.navigateTo(
+                                            const ReportsRoute(),
+                                          ),
+                                        )
+                                      : _Numbers(
+                                          stats: [
+                                            (
+                                              value: t.home.daysShort(
+                                                n: streak,
+                                              ),
+                                              label: t.me.streak,
+                                              // gold rewards: not for a zero
+                                              gold: streak > 0,
+                                            ),
+                                            (
+                                              value:
+                                                  '${reached.length}/${JourneyStep.values.length}',
+                                              label: t.me.steps,
+                                              gold: false,
+                                            ),
+                                            (
+                                              value: minutes.toDurationLabel(),
+                                              label: t.me.timeMonth,
+                                              gold: false,
+                                            ),
+                                          ],
+                                        ),
+                                ),
                               ),
-                              child: firstDay
-                                  ? _FirstDay(
-                                      onTap: () => context.navigateTo(
-                                        const ReportsRoute(),
-                                      ),
-                                    )
-                                  : _Numbers(
-                                      stats: [
-                                        (
-                                          value: t.home.daysShort(n: streak),
-                                          label: t.me.streak,
-                                          // gold rewards: not for a zero
-                                          gold: streak > 0,
-                                        ),
-                                        (
-                                          value:
-                                              '${reached.length}/${JourneyStep.values.length}',
-                                          label: t.me.steps,
-                                          gold: false,
-                                        ),
-                                        (
-                                          value: minutes.toDurationLabel(),
-                                          label: t.me.timeMonth,
-                                          gold: false,
-                                        ),
-                                      ],
-                                    ),
-                            ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
@@ -288,18 +291,6 @@ class MenuScreen extends ConsumerWidget {
                           ),
                           const SizedBox(height: AppSpacing.lg),
                         ],
-                        // « Inviter des amis »: a month of Premium for both
-                        SectionCard(
-                          children: [
-                            MenuTile(
-                              icon: AppIcons.inviteTile,
-                              title: t.invite.menuTitle,
-                              subtitle: t.invite.menuSubtitle,
-                              onTap: () => go(InviteRoute()),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
                         // the people they walk with (moved from « Mon profil »
                         // on 19/11/2026: what waits for them shows here)
                         SectionLabel(t.more.accompaniment),
@@ -342,10 +333,9 @@ class MenuScreen extends ConsumerWidget {
                           ],
                         ),
                         const SizedBox(height: AppSpacing.lg),
-                        // their own way: the steps and the year (from « Mon
-                        // profil »), the souls, the fasts, the readings. The
-                        // tiles keep the neutral tone: a module color is for
-                        // its module only (DESIGN.md)
+                        // their own way: the steps and the year. The tiles
+                        // keep the neutral tone: a module color is for its
+                        // module only (DESIGN.md)
                         SectionLabel(t.me.journey),
                         const SizedBox(height: AppSpacing.xs),
                         SectionCard(
@@ -373,92 +363,20 @@ class MenuScreen extends ConsumerWidget {
                                   : t.yearStory.moreSoFar(year: storyYear),
                               onTap: () => go(YearStoryRoute(year: storyYear)),
                             ),
-                            MenuTile(
-                              icon: AppIcons.soulsTile,
-                              title: t.souls.title,
-                              subtitle: souls.isEmpty
-                                  ? t.souls.moreSubtitle
-                                  : [
-                                      t.me.souls(n: souls.length),
-                                      if (due > 0) t.me.soulsDue(n: due),
-                                    ].join(' · '),
-                              onTap: () => go(const SoulsRoute()),
-                            ),
-                            MenuTile(
-                              icon: AppIcons.notebookTile,
-                              title: t.notebook.title,
-                              subtitle: toPractice > 0
-                                  ? '${t.notebook.practice} · $toPractice'
-                                  : t.notebook.moreSubtitle,
-                              onTap: () => go(const NotebookRoute()),
-                            ),
-                            MenuTile(
-                              icon: AppIcons.sermonsTile,
-                              title: t.sermons.title,
-                              subtitle: t.sermons.moreSubtitle,
-                              onTap: () => go(const SermonsRoute()),
-                            ),
-                            MenuTile(
-                              icon: AppIcons.fastsTile,
-                              title: t.fasts.title,
-                              subtitle: t.fasts.moreSubtitle,
-                              onTap: () => go(const FastsRoute()),
-                            ),
-                            MenuTile(
-                              icon: AppIcons.financesTile,
-                              title: t.finances.title,
-                              subtitle: t.finances.moreSubtitle,
-                              onTap: () => go(const FinancesRoute()),
-                            ),
-                            MenuTile(
-                              icon: AppIcons.readingTile,
-                              title: t.reading.title,
-                              subtitle: reading == 0
-                                  ? t.reading.moreSubtitle
-                                  : t.reading.moreCount(n: reading),
-                              onTap: () => go(const ReadingRoute()),
+                            // the modules moved to the home screen on
+                            // 30/12/2026: who looks for one here finds them
+                            TourTarget(
+                              step: TourStep.youDiscover,
+                              radius: AppRadius.xl,
+                              padding: EdgeInsets.zero,
+                              child: MenuTile(
+                                icon: AppIcons.spacesTile,
+                                title: t.spaces.title,
+                                subtitle: t.spaces.moreSubtitle,
+                                onTap: () => go(const SpacesRoute()),
+                              ),
                             ),
                           ],
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
-                        SectionLabel(t.menu.discover),
-                        const SizedBox(height: AppSpacing.xs),
-                        TourTarget(
-                          step: TourStep.youDiscover,
-                          radius: AppRadius.xl,
-                          padding: EdgeInsets.zero,
-                          child: SectionCard(
-                            children: [
-                              MenuTile(
-                                icon: AppIcons.eventsTile,
-                                module: AppModule.events,
-                                title: t.more.events,
-                                onTap: () => go(const EventsRoute()),
-                              ),
-                              MenuTile(
-                                icon: AppIcons.ministryTile,
-                                title: t.ministry.title,
-                                onTap: () => go(const MinistryRoute()),
-                              ),
-                              MenuTile(
-                                icon: AppIcons.teachingsTile,
-                                title: t.teachings.title,
-                                onTap: () => go(const TeachingsRoute()),
-                              ),
-                              if (ref.watch(booksInAppProvider))
-                                MenuTile(
-                                  icon: AppIcons.booksTile,
-                                  title: t.books.title,
-                                  subtitle: t.books.moreSubtitle,
-                                  onTap: () => go(const BooksRoute()),
-                                ),
-                              MenuTile(
-                                icon: AppIcons.documentsTile,
-                                title: t.documents.title,
-                                onTap: () => go(const DocumentsRoute()),
-                              ),
-                            ],
-                          ),
                         ),
                         if (isAdmin) ...[
                           const SizedBox(height: AppSpacing.lg),
@@ -484,13 +402,22 @@ class MenuScreen extends ConsumerWidget {
                             ],
                           ),
                         ],
-                        // not on iPhone (Apple 3.1.1, 02/12/2026): a gift
-                        // outside the App Store is refused, and the App
-                        // Store sells nothing yet
-                        if (!premiumForEveryone) ...[
-                          const SizedBox(height: AppSpacing.lg),
-                          SectionCard(
-                            children: [
+                        const SizedBox(height: AppSpacing.lg),
+                        SectionLabel(t.app.name),
+                        const SizedBox(height: AppSpacing.xs),
+                        SectionCard(
+                          children: [
+                            // « Inviter des amis »: a month of Premium for both
+                            MenuTile(
+                              icon: AppIcons.inviteTile,
+                              title: t.invite.menuTitle,
+                              subtitle: t.invite.menuSubtitle,
+                              onTap: () => go(InviteRoute()),
+                            ),
+                            // not on iPhone (Apple 3.1.1, 02/12/2026): a gift
+                            // outside the App Store is refused, and the App
+                            // Store sells nothing yet
+                            if (!premiumForEveryone)
                               MenuTile(
                                 icon: AppIcons.donateTile,
                                 title: t.donation.title,
@@ -508,9 +435,8 @@ class MenuScreen extends ConsumerWidget {
                                   );
                                 },
                               ),
-                            ],
-                          ),
-                        ],
+                          ],
+                        ),
                         // the dev app only: Premium bought in the Test Store
                         // forgotten, to buy it again (18/11/2026)
                         if (devSubscription.dev &&

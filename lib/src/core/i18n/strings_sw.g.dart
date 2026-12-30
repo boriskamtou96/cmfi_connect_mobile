@@ -50,6 +50,7 @@ class TranslationsSw extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$sw miniPlayer = _Translations$miniPlayer$sw._(_root);
 	@override late final _Translations$globalSearch$sw globalSearch = _Translations$globalSearch$sw._(_root);
 	@override late final _Translations$home$sw home = _Translations$home$sw._(_root);
+	@override late final _Translations$spaces$sw spaces = _Translations$spaces$sw._(_root);
 	@override late final _Translations$reports$sw reports = _Translations$reports$sw._(_root);
 	@override late final _Translations$reminder$sw reminder = _Translations$reminder$sw._(_root);
 	@override late final _Translations$export$sw export = _Translations$export$sw._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$sw extends Translations$home$fr {
 	@override String get weekTitle => 'Wiki yako';
 	@override String get community => 'Sasa hivi katika CMFI';
 	@override String get eventsTitle => 'Matukio';
-	@override String get hymnsTitle => 'Nyimbo';
-	@override String get hymnsOpen => 'Fungua kitabu cha nyimbo';
 	@override String get continueMyReport => 'Endelea na ripoti yangu';
 	@override String get startMyReport => 'Anza ripoti yangu';
 	@override String get items => 'vipengele';
@@ -326,7 +325,6 @@ class _Translations$home$sw extends Translations$home$fr {
 	@override String get retreatsTitle => 'Mafungo';
 	@override String retreatsValue({required Object n}) => '${n} kati ya 4';
 	@override String get streakTitle => 'Mfululizo';
-	@override String get resume => 'Za kuendelea';
 	@override String hymnNumber({required Object number}) => 'Wimbo Na. ${number}';
 	@override String get seeAll => 'Ona yote';
 	@override String get retreatsDone => 'Mafungo yote 4 ya leo yamefanyika';
@@ -346,9 +344,25 @@ class _Translations$home$sw extends Translations$home$fr {
 		one: 'mtu ${n} leo',
 		other: 'watu ${n} leo',
 	);
-	@override String timeToday({required Object time}) => '${time} na Mungu leo';
-	@override String get timeTodayNone => 'Bado hujaandika muda na Mungu leo';
 	@override String timeSpoken({required Object time}) => 'Muda na Mungu: ${time}';
+	@override String get myReport => 'Ripoti yangu';
+	@override String timeWithGod({required Object time}) => '${time} na Mungu';
+}
+
+// Path: spaces
+class _Translations$spaces$sw extends Translations$spaces$fr {
+	_Translations$spaces$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sehemu zangu';
+	@override String get moreSubtitle => 'Maandishi, fedha, mifungo, usomaji…';
+	@override String get pray => 'Omba';
+	@override String get read => 'Soma na usikilize';
+	@override String get write => 'Andika';
+	@override String get serve => 'Kutumika na kusimamia';
+	@override late final _Translations$spaces$short$sw short = _Translations$spaces$short$sw._(_root);
 }
 
 // Path: reports
@@ -2080,7 +2094,6 @@ class _Translations$souls$sw extends Translations$souls$fr {
 		other: 'Watu ${n} wa kuwasiliana nao tena leo.',
 	);
 	@override String get reminderChannel => 'Ufuatiliaji wa roho';
-	@override String get moreSubtitle => 'Watu unaowahubiria Injili';
 	@override String get prayToday => 'Leo, mwombee';
 	@override String get prayerReminder => 'Nikumbushe kila asubuhi';
 	@override String get prayerReminderAt => 'Saa ya kikumbusho cha maombi';
@@ -2097,7 +2110,6 @@ class _Translations$notebook$sw extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Daftari langu la maandishi';
-	@override String get moreSubtitle => 'Ibada, mafundisho, unachokumbuka';
 	@override String get add => 'Andiko jipya';
 	@override String get search => 'Tafuta katika maandishi yangu…';
 	@override String get empty => 'Andika hapa unachokumbuka kutoka kwenye ibada au fundisho, na unachotaka kukitenda.';
@@ -2145,7 +2157,6 @@ class _Translations$sermons$sw extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Mahubiri yangu';
-	@override String get moreSubtitle => 'Andaa, hubiri na uhifadhi ujumbe wako';
 	@override String get add => 'Hubiri jipya';
 	@override String get search => 'Tafuta hubiri…';
 	@override String get empty => 'Andaa hapa ujumbe wako unaofuata: mpango wako, mistari, maandishi yako. Kisha uhubiri ukitumia simu yako.';
@@ -2192,7 +2203,6 @@ class _Translations$finances$sw extends Translations$finances$fr {
 	@override String get reminderBody => 'Mwezi unaisha: chukua dakika mbili kuutathmini mbele za Mungu.';
 	@override String get reminderChannel => 'Tathmini ya fedha ya kila mwezi';
 	@override String get title => 'Fedha zangu';
-	@override String get moreSubtitle => 'Zaka, bajeti, akiba na madeni';
 	@override String stepOf({required Object n, required Object total}) => 'Hatua ${n} kati ya ${total}';
 	@override String get next => 'Endelea';
 	@override String get commit => 'Najitoa';
@@ -2331,7 +2341,6 @@ class _Translations$fasts$sw extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Mifungo yangu';
 	@override String get intro => 'Jitenge kwa ajili ya Mungu: chagua mfungo wako na sababu ya kufunga. Kila siku unayoikamilisha inahesabiwa kwenye ripoti yako.';
-	@override String get moreSubtitle => 'Mfungo kamili au wa sehemu, unahesabiwa kila siku';
 	@override String get kind => 'Mfungo wako';
 	@override Map<String, String> get kinds => {
 		'full': 'Mfungo kamili',
@@ -2478,7 +2487,6 @@ class _Translations$menu$sw extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Fungua menyu';
-	@override String get discover => 'Gundua';
 	@override String get seeProfile => 'Tazama wasifu wangu';
 }
 
@@ -2498,10 +2506,6 @@ class _Translations$me$sw extends Translations$me$fr {
 	@override String get timeMonth => 'Na Mungu mwezi huu';
 	@override String nextStep({required Object name}) => 'inayofuata: ${name}';
 	@override String soulsDue({required Object n}) => '${n} wa kuwasiliana tena';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
-		one: 'Mtu ${n}',
-		other: 'Watu ${n}',
-	);
 }
 
 // Path: invite
@@ -2526,6 +2530,7 @@ class _Translations$settings$sw extends Translations$settings$fr {
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Ripoti yako na mfululizo wako hubaki vimefichwa kwenye mwanzo';
 	@override String get analytics => 'Saidia kuboresha programu';
 	@override String get analyticsText => 'Takwimu za matumizi, bila jina lako, namba yako wala unachoandika';
 	@override String get title => 'Mipangilio';
@@ -2547,7 +2552,6 @@ class _Translations$reading$sw extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Usomaji wangu';
-	@override String get moreSubtitle => 'Vitabu unavyosoma, ukurasa baada ya ukurasa';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
 		one: 'Kitabu ${n} kinachosomwa',
 		other: 'Vitabu ${n} vinavyosomwa',
@@ -2833,7 +2837,6 @@ class _Translations$books$sw extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Vitabu';
-	@override String get moreSubtitle => 'Orodha ya vitabu vya ZTF Books';
 	@override String get search => 'Kichwa, mwandishi au mada';
 	@override String get free => 'Bure';
 	@override String get freeRow => 'Vya kusoma bure';
@@ -3110,6 +3113,20 @@ class _Translations$globalSearch$kinds$sw extends Translations$globalSearch$kind
 	@override String get documents => 'Nyaraka';
 	@override String get events => 'Matukio';
 	@override String get prayer => 'Hoja za maombi';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$sw extends Translations$spaces$short$fr {
+	_Translations$spaces$short$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Maandishi';
+	@override String get sermons => 'Mahubiri';
+	@override String get finances => 'Fedha';
+	@override String get fasts => 'Mifungo';
+	@override String get reading => 'Usomaji';
 }
 
 // Path: reports.tabs
@@ -5155,15 +5172,11 @@ class _Translations$journey$daily$sw extends Translations$journey$daily$fr {
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Hatua zako 4 za leo';
-	@override String progress({required Object n}) => '${n} kati ya 4';
-	@override String get report => 'Jaza ripoti yangu';
-	@override String get prayer => 'Fanya mafungo ya maombi ya dakika 15';
 	@override String get word => 'Soma sura moja ya Biblia';
-	@override String get wordPlan => 'Soma sura za mpango';
 	@override String get meditation => 'Tafakari Neno';
 	@override String get allDone => 'Hatua zote nne zimekamilika. Siku njema pamoja na Mungu!';
 	@override String get done => 'Imefanyika';
+	@override String steps({required Object n}) => 'Hatua ${n} kati ya 4';
 }
 
 // Path: journey.grace
@@ -6181,7 +6194,7 @@ class _Translations$tour$steps$homeDay$sw extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Siku yako kwa mtazamo mmoja';
-	@override String get text => 'Pete ya dhahabu hujaa kadiri unavyojaza ripoti yako. Kando yake: malengo yako, mafungo yako, mfululizo wako na siku za wiki yako.';
+	@override String get text => 'Pete ya dhahabu hujaa kadiri unavyojaza ripoti yako. Chini yake: siku za wiki yako na mfululizo wako.';
 }
 
 // Path: tour.steps.homeReport
@@ -6202,8 +6215,8 @@ class _Translations$tour$steps$homeShortcuts$sw extends Translations$tour$steps$
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Nyimbo na maombi';
-	@override String get text => 'Vitabu vya nyimbo vya jumuiya na mafungo yako ya dakika 15 yako umbali wa mguso mmoja.';
+	@override String get title => 'Sehemu zangu';
+	@override String get text => 'Maombi, nyimbo, mafundisho, maandishi, fedha… kila moja iko mguso mmoja tu. “Ona yote” huonyesha zote.';
 }
 
 // Path: tour.steps.homeBell
@@ -6367,8 +6380,8 @@ class _Translations$tour$steps$youDiscover$sw extends Translations$tour$steps$yo
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Gundua';
-	@override String get text => 'Matukio, huduma yetu, mafundisho ya sauti na nyaraka za jumuiya.';
+	@override String get title => 'Zana zako ziko kwenye mwanzo';
+	@override String get text => 'Maandishi, fedha, mifungo, usomaji…: “Sehemu zangu” huzikusanya zote.';
 }
 
 // Path: tour.steps.youSettings
@@ -6886,8 +6899,6 @@ extension on TranslationsSw {
 			'home.weekTitle' => 'Wiki yako',
 			'home.community' => 'Sasa hivi katika CMFI',
 			'home.eventsTitle' => 'Matukio',
-			'home.hymnsTitle' => 'Nyimbo',
-			'home.hymnsOpen' => 'Fungua kitabu cha nyimbo',
 			'home.continueMyReport' => 'Endelea na ripoti yangu',
 			'home.startMyReport' => 'Anza ripoti yangu',
 			'home.items' => 'vipengele',
@@ -6895,7 +6906,6 @@ extension on TranslationsSw {
 			'home.retreatsTitle' => 'Mafungo',
 			'home.retreatsValue' => ({required Object n}) => '${n} kati ya 4',
 			'home.streakTitle' => 'Mfululizo',
-			'home.resume' => 'Za kuendelea',
 			'home.hymnNumber' => ({required Object number}) => 'Wimbo Na. ${number}',
 			'home.seeAll' => 'Ona yote',
 			'home.retreatsDone' => 'Mafungo yote 4 ya leo yamefanyika',
@@ -6909,9 +6919,20 @@ extension on TranslationsSw {
 			'home.soulsTitle' => 'Roho za kuwasiliana nazo tena',
 			'home.listenTitle' => 'Mafundisho',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'mtu ${n} leo', other: 'watu ${n} leo', ), 
-			'home.timeToday' => ({required Object time}) => '${time} na Mungu leo',
-			'home.timeTodayNone' => 'Bado hujaandika muda na Mungu leo',
 			'home.timeSpoken' => ({required Object time}) => 'Muda na Mungu: ${time}',
+			'home.myReport' => 'Ripoti yangu',
+			'home.timeWithGod' => ({required Object time}) => '${time} na Mungu',
+			'spaces.title' => 'Sehemu zangu',
+			'spaces.moreSubtitle' => 'Maandishi, fedha, mifungo, usomaji…',
+			'spaces.pray' => 'Omba',
+			'spaces.read' => 'Soma na usikilize',
+			'spaces.write' => 'Andika',
+			'spaces.serve' => 'Kutumika na kusimamia',
+			'spaces.short.notes' => 'Maandishi',
+			'spaces.short.sermons' => 'Mahubiri',
+			'spaces.short.finances' => 'Fedha',
+			'spaces.short.fasts' => 'Mifungo',
+			'spaces.short.reading' => 'Usomaji',
 			'reports.title' => 'Ripoti',
 			'reports.myItems' => 'Vipengele vyangu',
 			'reports.tabs.today' => 'Leo',
@@ -7147,6 +7168,8 @@ extension on TranslationsSw {
 			'newItem.duration' => 'Muda',
 			'newItem.durationHint' => 'Kwa saa na dakika',
 			'newItem.noMeasure' => 'Chagua angalau kipimo kimoja: idadi, muda au vyote viwili.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Muonekano katika ripoti yako',
 			'newItem.previewCode' => 'MSIMBO',
 			'newItem.previewLabel' => 'Jina la kipengele',
@@ -7155,8 +7178,6 @@ extension on TranslationsSw {
 			'newItem.codeTaken' => 'Msimbo huu tayari unatumika, na kipengele cha kawaida au na mojawapo ya vipengele vyako (hata kilichohifadhiwa kwenye kumbukumbu).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Uinjilisti',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Hariri kipengele',
 			'newItem.save' => 'Hifadhi',
 			'newItem.saved' => ({required Object code}) => '${code} kimehaririwa.',
@@ -7661,6 +7682,8 @@ extension on TranslationsSw {
 			'premium.moreSubtitle' => 'Wijeti, mwaka, mafundisho nje ya mtandao, vipengele bila kikomo',
 			'premium.become' => 'Pata Premium',
 			'premium.moreActive' => 'Imewashwa',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Fungua kwa Premium',
 			'premium.termsShort' => 'Masharti',
 			'premium.crown' => 'Mshirika wa Premium',
@@ -7669,8 +7692,6 @@ extension on TranslationsSw {
 			'premium.yearTitle' => '« Mwaka wako na Mungu »',
 			'premium.yearText' => 'Simulizi ya mwaka wako: uaminifu wako, nyakati zako za maombi, matukio yako makuu, ya kuhifadhi na kushiriki.',
 			'premium.freeForAll' => 'Biblia, maombi, mafungo, ripoti na nyimbo zinabaki bure kwa wote.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Ukiwa na Premium',
 			'premium.end.channel' => 'Mwisho wa Premium',
 			'premium.end.weekTitle' => 'Premium yako inaisha hivi karibuni',
@@ -8175,6 +8196,8 @@ extension on TranslationsSw {
 			'bible.searchHint' => 'Neno, au « Yohana 3:16 »',
 			'bible.searchTip' => 'Tafuta neno (« upendo ») au nenda moja kwa moja kwenye kifungu (« Zaburi 23 », « Yohana 3:16 »).',
 			'bible.searchNone' => 'Hakuna mstari wenye maneno haya.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'mstari ${n}', other: 'mistari ${n}', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Mistari ${n} ya kwanza',
 			'bible.searchNeedsDownload' => 'Ili kutafuta maneno katika Biblia nzima, ipakue. Tayari unaweza kuandika kifungu: « Yohana 3:16 ».',
@@ -8183,8 +8206,6 @@ extension on TranslationsSw {
 			'bible.searchThemesAll' => 'Ona yote',
 			'bible.open' => ({required Object reference}) => 'Fungua ${reference}',
 			'bible.previous' => 'Sura iliyotangulia',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Sura inayofuata',
 			'bible.markRead' => 'Nimesoma sura hii',
 			'bible.markedRead' => 'Imesomwa leo',
@@ -8689,6 +8710,8 @@ extension on TranslationsSw {
 			'documents.empty' => 'Bado hakuna hati. Hati zitakazochapishwa na jumuiya zitaonekana hapa.',
 			'documents.none' => 'Hakuna hati inayolingana na utafutaji wako.',
 			'documents.sizeKb' => ({required Object n}) => 'KB ${n}',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => 'MB ${n}',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8697,8 +8720,6 @@ extension on TranslationsSw {
 			'documents.share' => 'Shiriki',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'hati ${n}', other: 'hati ${n}', ), 
 			'documents.more' => 'Ona zaidi',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Simamia hati',
 			'documents.admin.manage' => 'Simamia hati',
 			'documents.admin.create' => 'Hati mpya',
@@ -9070,7 +9091,6 @@ extension on TranslationsSw {
 			'souls.reminderTitle' => 'Ufuatiliaji wa roho',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Mtu ${n} wa kuwasiliana naye tena leo.', other: 'Watu ${n} wa kuwasiliana nao tena leo.', ), 
 			'souls.reminderChannel' => 'Ufuatiliaji wa roho',
-			'souls.moreSubtitle' => 'Watu unaowahubiria Injili',
 			'souls.prayToday' => 'Leo, mwombee',
 			'souls.prayerReminder' => 'Nikumbushe kila asubuhi',
 			'souls.prayerReminderAt' => 'Saa ya kikumbusho cha maombi',
@@ -9078,7 +9098,6 @@ extension on TranslationsSw {
 			'souls.prayerBody' => 'Chukua muda kumwombea mtu wa leo.',
 			'souls.prayerChannel' => 'Maombi kwa ajili ya roho za watu',
 			'notebook.title' => 'Daftari langu la maandishi',
-			'notebook.moreSubtitle' => 'Ibada, mafundisho, unachokumbuka',
 			'notebook.add' => 'Andiko jipya',
 			'notebook.search' => 'Tafuta katika maandishi yangu…',
 			'notebook.empty' => 'Andika hapa unachokumbuka kutoka kwenye ibada au fundisho, na unachotaka kukitenda.',
@@ -9117,7 +9136,6 @@ extension on TranslationsSw {
 			'notebook.saved' => 'Imehifadhiwa',
 			'notebook.resume' => 'Endelea na andiko langu',
 			'sermons.title' => 'Mahubiri yangu',
-			'sermons.moreSubtitle' => 'Andaa, hubiri na uhifadhi ujumbe wako',
 			'sermons.add' => 'Hubiri jipya',
 			'sermons.search' => 'Tafuta hubiri…',
 			'sermons.empty' => 'Andaa hapa ujumbe wako unaofuata: mpango wako, mistari, maandishi yako. Kisha uhubiri ukitumia simu yako.',
@@ -9162,7 +9180,6 @@ extension on TranslationsSw {
 			'finances.reminderBody' => 'Mwezi unaisha: chukua dakika mbili kuutathmini mbele za Mungu.',
 			'finances.reminderChannel' => 'Tathmini ya fedha ya kila mwezi',
 			'finances.title' => 'Fedha zangu',
-			'finances.moreSubtitle' => 'Zaka, bajeti, akiba na madeni',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Hatua ${n} kati ya ${total}',
 			'finances.next' => 'Endelea',
 			'finances.commit' => 'Najitoa',
@@ -9207,12 +9224,12 @@ extension on TranslationsSw {
 			'finances.income' => 'Mapato',
 			'finances.titheDue' => 'Zaka ya kutoa mwezi huu',
 			'finances.titheAhead' => 'Zaka: umetangulia',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Zaka iliyotolewa',
 			'finances.offeringGiven' => 'Sadaka',
 			'finances.faithful' => 'Mwaminifu katika zaka',
 			'finances.left' => ({required Object amount}) => 'Imebaki ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Umezidi kwa ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Kilichopangwa kwa “${name}”',
 			'finances.plannedLabel' => 'Kiasi kilichopangwa mwezi huu',
@@ -9588,7 +9605,6 @@ extension on TranslationsSw {
 			'finances.offline.logoutText' => 'Mabadiliko yaliyofanywa bila mtandao katika Fedha zangu bado hayajatumwa. Ukitoka sasa, yatapotea.',
 			'fasts.title' => 'Mifungo yangu',
 			'fasts.intro' => 'Jitenge kwa ajili ya Mungu: chagua mfungo wako na sababu ya kufunga. Kila siku unayoikamilisha inahesabiwa kwenye ripoti yako.',
-			'fasts.moreSubtitle' => 'Mfungo kamili au wa sehemu, unahesabiwa kila siku',
 			'fasts.kind' => 'Mfungo wako',
 			'fasts.kinds.full' => 'Mfungo kamili',
 			'fasts.kinds.partial' => 'Mfungo wa sehemu',
@@ -9698,15 +9714,11 @@ extension on TranslationsSw {
 			'journey.steps.firstSending.text' => 'Tuma ripoti yako kwa kiongozi kupitia programu.',
 			'journey.steps.firstEncouragement.title' => 'Mtia moyo',
 			'journey.steps.firstEncouragement.text' => 'Tuma neno la kutia moyo kwa mwanafunzi.',
-			'journey.daily.title' => 'Hatua zako 4 za leo',
-			'journey.daily.progress' => ({required Object n}) => '${n} kati ya 4',
-			'journey.daily.report' => 'Jaza ripoti yangu',
-			'journey.daily.prayer' => 'Fanya mafungo ya maombi ya dakika 15',
 			'journey.daily.word' => 'Soma sura moja ya Biblia',
-			'journey.daily.wordPlan' => 'Soma sura za mpango',
 			'journey.daily.meditation' => 'Tafakari Neno',
 			'journey.daily.allDone' => 'Hatua zote nne zimekamilika. Siku njema pamoja na Mungu!',
 			'journey.daily.done' => 'Imefanyika',
+			'journey.daily.steps' => ({required Object n}) => 'Hatua ${n} kati ya 4',
 			'journey.grace.day' => 'Siku ya neema',
 			'journey.grace.used' => ({required Object day}) => 'Siku ya neema ${day}: mfululizo wako unaendelea.',
 			'journey.grace.title' => 'Siku ya neema',
@@ -9725,9 +9737,9 @@ extension on TranslationsSw {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado siku ${n} kamili', other: 'Bado siku ${n} kamili', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado mafungo ${n} ya maombi', other: 'Bado mafungo ${n} ya maombi', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado sura ${n}', other: 'Bado sura ${n}', ), 
+			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado roho ${n}', other: 'Bado roho ${n}', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Bado roho ${n}', other: 'Bado roho ${n}', ), 
 			'gamification.cap.title' => 'Lengo la wiki',
 			'gamification.cap.intro' => 'Chagua lengo la wiki hii. Ni lako, na linaisha pamoja na wiki, bila kukunyang\'anya chochote.',
 			'gamification.cap.none' => 'Hakuna lengo wiki hii.',
@@ -9761,7 +9773,6 @@ extension on TranslationsSw {
 			'gamification.collective.noDisciples' => 'Njia hii pia hutembewa pamoja: unapoongozana na wanafunzi, mwendo wao wa wiki utaonekana hapa, bila majina.',
 			'gamification.collective.anonymous' => 'Jumla ya kikundi, bila majina na bila kupanga nafasi.',
 			'menu.open' => 'Fungua menyu',
-			'menu.discover' => 'Gundua',
 			'menu.seeProfile' => 'Tazama wasifu wangu',
 			'me.title' => 'Wasifu wangu',
 			'me.firstDay' => 'Jaza ripoti yako ya kwanza: mfululizo wako unaanza leo.',
@@ -9772,7 +9783,6 @@ extension on TranslationsSw {
 			'me.timeMonth' => 'Na Mungu mwezi huu',
 			'me.nextStep' => ({required Object name}) => 'inayofuata: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} wa kuwasiliana tena',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Mtu ${n}', other: 'Watu ${n}', ), 
 			'invite.menuTitle' => 'Alika marafiki',
 			'invite.menuSubtitle' => 'Mwezi 1 wa Premium kwa kila mmoja baada ya wiki yao ya kwanza',
 			'invite.renameWarning' => 'Ukilibadilisha, viungo vya mwaliko ulivyokwisha tuma havitafanya kazi tena.',
@@ -9796,6 +9806,7 @@ extension on TranslationsSw {
 			'invite.field.disciple' => ({required Object name}) => '${name} anakuwa mfanya wanafunzi wangu · ataona ripoti zangu',
 			'invite.field.request' => ({required Object name}) => '${name} atapokea ombi lako.',
 			'invite.alreadyMember' => 'Tayari una akaunti: mwaliko huu ni kwa washirika wapya.',
+			'settings.hideNumbersText' => 'Ripoti yako na mfululizo wako hubaki vimefichwa kwenye mwanzo',
 			'settings.analytics' => 'Saidia kuboresha programu',
 			'settings.analyticsText' => 'Takwimu za matumizi, bila jina lako, namba yako wala unachoandika',
 			'settings.title' => 'Mipangilio',
@@ -9808,7 +9819,6 @@ extension on TranslationsSw {
 			'settings.storage' => 'Hifadhi',
 			'settings.bibleAudio' => 'Biblia ya sauti iliyopakuliwa',
 			'reading.title' => 'Usomaji wangu',
-			'reading.moreSubtitle' => 'Vitabu unavyosoma, ukurasa baada ya ukurasa',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Kitabu ${n} kinachosomwa', other: 'Vitabu ${n} vinavyosomwa', ), 
 			'reading.add' => 'Ongeza kitabu',
 			'reading.reading' => 'Vinavyosomwa',
@@ -10044,11 +10054,11 @@ extension on TranslationsSw {
 			'tour.spaces.documents' => 'Nyaraka zetu',
 			'tour.spaces.notifications' => 'Arifa',
 			'tour.steps.homeDay.title' => 'Siku yako kwa mtazamo mmoja',
-			'tour.steps.homeDay.text' => 'Pete ya dhahabu hujaa kadiri unavyojaza ripoti yako. Kando yake: malengo yako, mafungo yako, mfululizo wako na siku za wiki yako.',
+			'tour.steps.homeDay.text' => 'Pete ya dhahabu hujaa kadiri unavyojaza ripoti yako. Chini yake: siku za wiki yako na mfululizo wako.',
 			'tour.steps.homeReport.title' => 'Ripoti yako ya leo',
 			'tour.steps.homeReport.text' => 'Ianze hapa, au iendeleze pale ulipoiachia. Inahifadhiwa hata bila mtandao.',
-			'tour.steps.homeShortcuts.title' => 'Nyimbo na maombi',
-			'tour.steps.homeShortcuts.text' => 'Vitabu vya nyimbo vya jumuiya na mafungo yako ya dakika 15 yako umbali wa mguso mmoja.',
+			'tour.steps.homeShortcuts.title' => 'Sehemu zangu',
+			'tour.steps.homeShortcuts.text' => 'Maombi, nyimbo, mafundisho, maandishi, fedha… kila moja iko mguso mmoja tu. “Ona yote” huonyesha zote.',
 			'tour.steps.homeBell.title' => 'Matangazo',
 			'tour.steps.homeBell.text' => 'Kengele inakuletea habari kutoka kwa viongozi wako; alama ndogo inakuambia kuna mapya.',
 			'tour.steps.reportsViews.title' => 'Leo, Historia, Muhtasari',
@@ -10077,8 +10087,8 @@ extension on TranslationsSw {
 			'tour.steps.youCard.text' => 'Picha yako, jina lako na jina lako la mtumiaji: ndugu zako wanakupata kwa jina lako la mtumiaji.',
 			'tour.steps.youNumbers.title' => 'Safari yako',
 			'tour.steps.youNumbers.text' => 'Mfululizo wako, hatua zako na muda wako na Mungu mwezi huu. Ni vyako: wewe unachagua unachoshiriki.',
-			'tour.steps.youDiscover.title' => 'Gundua',
-			'tour.steps.youDiscover.text' => 'Matukio, huduma yetu, mafundisho ya sauti na nyaraka za jumuiya.',
+			'tour.steps.youDiscover.title' => 'Zana zako ziko kwenye mwanzo',
+			'tour.steps.youDiscover.text' => 'Maandishi, fedha, mifungo, usomaji…: “Sehemu zangu” huzikusanya zote.',
 			'tour.steps.youSettings.title' => 'Mipangilio',
 			'tour.steps.youSettings.text' => 'Vikumbusho, mwonekano, lugha… na njia ya kuona tena utambulisho huu wakati wowote unapotaka.',
 			'tour.steps.prayerToday.title' => 'Maombi yako ya leo',
@@ -10128,7 +10138,6 @@ extension on TranslationsSw {
 			'tour.steps.notificationsInbox.title' => 'Matangazo',
 			'tour.steps.notificationsInbox.text' => 'Habari kutoka kwa viongozi wako zinafika hapa, pamoja na picha zao na PDF zao.',
 			'books.title' => 'Vitabu',
-			'books.moreSubtitle' => 'Orodha ya vitabu vya ZTF Books',
 			'books.search' => 'Kichwa, mwandishi au mada',
 			'books.free' => 'Bure',
 			'books.freeRow' => 'Vya kusoma bure',

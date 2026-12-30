@@ -287,8 +287,6 @@
     "weekTitle": "Twój tydzień",
     "community": "Teraz w CMFI",
     "eventsTitle": "Wydarzenia",
-    "hymnsTitle": "Pieśni",
-    "hymnsOpen": "Otwórz śpiewnik",
     "continueMyReport": "Kontynuuj mój raport",
     "startMyReport": "Zacznij mój raport",
     "items": "pozycje",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Rekolekcje",
     "retreatsValue": "{n} z 4",
     "streakTitle": "Seria",
-    "resume": "Wróć tam, gdzie skończyłeś",
     "hymnNumber": "Pieśń nr {number}",
     "seeAll": "Zobacz wszystko",
     "retreatsDone": "4 rekolekcje dnia są zakończone",
@@ -320,9 +317,24 @@
       "many": "{n} osób dzisiaj",
       "other": "{n} osoby dzisiaj"
     },
-    "timeToday": "{time} z Bogiem dzisiaj",
-    "timeTodayNone": "Dzisiaj nie zapisano jeszcze czasu z Bogiem",
-    "timeSpoken": "Czas z Bogiem: {time}"
+    "timeSpoken": "Czas z Bogiem: {time}",
+    "myReport": "Mój raport",
+    "timeWithGod": "{time} z Bogiem"
+  },
+  "spaces": {
+    "title": "Moje sekcje",
+    "moreSubtitle": "Notatki, finanse, posty, czytanie…",
+    "pray": "Modlić się",
+    "read": "Czytać i słuchać",
+    "write": "Pisać",
+    "serve": "Służyć i zarządzać",
+    "short": {
+      "notes": "Notatki",
+      "sermons": "Kazania",
+      "finances": "Finanse",
+      "fasts": "Posty",
+      "reading": "Czytanie"
+    }
   },
   "reports": {
     "title": "Raport dzienny",
@@ -3384,7 +3396,6 @@
       "other": "Dziś do kontaktu: {n} osoby."
     },
     "reminderChannel": "Opieka nad duszami",
-    "moreSubtitle": "Osoby, którym dzielisz się Ewangelią",
     "prayToday": "Dziś módl się za",
     "prayerReminder": "Przypominaj mi każdego ranka",
     "prayerReminderAt": "Godzina przypomnienia o modlitwie",
@@ -3394,7 +3405,6 @@
   },
   "notebook": {
     "title": "Mój notatnik",
-    "moreSubtitle": "Nabożeństwa, nauczania, to, co zachowujesz",
     "add": "Nowa notatka",
     "search": "Szukaj w moich notatkach…",
     "empty": "Zapisz tu, co zachowujesz z nabożeństwa lub nauczania i co chcesz wprowadzić w życie.",
@@ -3435,7 +3445,6 @@
   },
   "sermons": {
     "title": "Moje kazania",
-    "moreSubtitle": "Przygotowuj, głoś i zachowuj swoje przesłania",
     "add": "Nowe kazanie",
     "search": "Szukaj kazania…",
     "empty": "Przygotuj tu swoje następne przesłanie: plan, wersety, notatki. Potem głoś je prosto z telefonu.",
@@ -3491,7 +3500,6 @@
     "reminderBody": "Miesiąc dobiega końca: poświęć dwie minuty, by przejrzeć go przed Bogiem.",
     "reminderChannel": "Miesięczny przegląd finansów",
     "title": "Moje finanse",
-    "moreSubtitle": "Dziesięcina, budżet, oszczędności i długi",
     "stepOf": "Krok {n} z {total}",
     "next": "Dalej",
     "commit": "Zobowiązuję się",
@@ -3994,7 +4002,6 @@
   "fasts": {
     "title": "Moje posty",
     "intro": "Oddziel się dla Boga: wybierz swój post i intencję postu. Każdy zachowany dzień liczy się w twoim raporcie.",
-    "moreSubtitle": "Post całkowity lub częściowy, liczony każdego dnia",
     "kind": "Twój post",
     "kinds(map)": {
       "full": "Post całkowity",
@@ -4168,15 +4175,11 @@
       }
     },
     "daily": {
-      "title": "Twoje 4 kroki dnia",
-      "progress": "{n} z 4",
-      "report": "Wypełnij mój raport",
-      "prayer": "Odbądź rekolekcje modlitewne",
       "word": "Przeczytaj rozdział Biblii",
-      "wordPlan": "Przeczytaj rozdziały z planu",
       "meditation": "Rozmyślaj nad Słowem",
       "allDone": "Wszystkie cztery kroki zrobione. Dobrego dnia z Bogiem!",
-      "done": "Gotowe"
+      "done": "Gotowe",
+      "steps": "{n} z 4 kroków"
     },
     "grace": {
       "day": "Dzień łaski",
@@ -4326,7 +4329,6 @@
   },
   "menu": {
     "open": "Otwórz menu",
-    "discover": "Odkrywaj",
     "seeProfile": "Zobacz mój profil"
   },
   "me": {
@@ -4338,13 +4340,7 @@
     "steps": "Kroki",
     "timeMonth": "Z Bogiem w tym miesiącu",
     "nextStep": "następny: {name}",
-    "soulsDue": "Do ponownego kontaktu: {n}",
-    "souls(plural, param=n)": {
-      "one": "{n} osoba",
-      "few": "{n} osoby",
-      "many": "{n} osób",
-      "other": "{n} osoby"
-    }
+    "soulsDue": "Do ponownego kontaktu: {n}"
   },
   "invite": {
     "menuTitle": "Zaproś znajomych",
@@ -4391,6 +4387,7 @@
     "alreadyMember": "Masz już konto: to zaproszenie jest dla nowych członków."
   },
   "settings": {
+    "hideNumbersText": "Twój raport i seria pozostają ukryte na ekranie głównym",
     "analytics": "Pomóż ulepszyć aplikację",
     "analyticsText": "Statystyki użytkowania, bez twojego imienia, numeru i tego, co piszesz",
     "title": "Ustawienia",
@@ -4405,7 +4402,6 @@
   },
   "reading": {
     "title": "Moje czytanie",
-    "moreSubtitle": "Książki, które czytasz, strona po stronie",
     "moreCount(plural, param=n)": {
       "one": "{n} książka w trakcie",
       "few": "{n} książki w trakcie",
@@ -4750,15 +4746,15 @@
     "steps": {
       "homeDay": {
         "title": "Twój dzień w skrócie",
-        "text": "Złoty pierścień wypełnia się twoim raportem dziennym. Obok: twoje cele, rekolekcje, seria i dni twojego tygodnia."
+        "text": "Złoty pierścień wypełnia się twoim raportem dziennym. Pod nim: dni twojego tygodnia i twoja seria."
       },
       "homeReport": {
         "title": "Dzisiejszy raport",
         "text": "Zacznij go tutaj lub wróć tam, gdzie skończyłeś. Zapisuje się nawet bez połączenia."
       },
       "homeShortcuts": {
-        "title": "Pieśni i modlitwa",
-        "text": "Śpiewniki wspólnoty i twoje 15-minutowe rekolekcje są o jedno dotknięcie stąd."
+        "title": "Moje sekcje",
+        "text": "Modlitwa, pieśni, nauczania, notatki, finanse… każda o jedno dotknięcie stąd. „Zobacz wszystko” pokazuje wszystkie."
       },
       "homeBell": {
         "title": "Ogłoszenia",
@@ -4817,8 +4813,8 @@
         "text": "Twoja seria, kroki i czas z Bogiem w tym miesiącu. Są twoje: sam wybierasz, czym się dzielisz."
       },
       "youDiscover": {
-        "title": "Odkrywaj",
-        "text": "Wydarzenia, nasza służba, nauczania audio i dokumenty wspólnoty."
+        "title": "Twoje narzędzia są na ekranie głównym",
+        "text": "Notatki, finanse, posty, czytanie…: „Moje sekcje” zbiera je wszystkie."
       },
       "youSettings": {
         "title": "Ustawienia",
@@ -4920,7 +4916,6 @@
   },
   "books": {
     "title": "Książki",
-    "moreSubtitle": "Katalog ZTF Books",
     "search": "Tytuł, autor lub temat",
     "free": "Za darmo",
     "freeRow": "Do czytania za darmo",

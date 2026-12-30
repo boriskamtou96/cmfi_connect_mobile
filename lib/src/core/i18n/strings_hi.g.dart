@@ -50,6 +50,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$hi miniPlayer = _Translations$miniPlayer$hi._(_root);
 	@override late final _Translations$globalSearch$hi globalSearch = _Translations$globalSearch$hi._(_root);
 	@override late final _Translations$home$hi home = _Translations$home$hi._(_root);
+	@override late final _Translations$spaces$hi spaces = _Translations$spaces$hi._(_root);
 	@override late final _Translations$reports$hi reports = _Translations$reports$hi._(_root);
 	@override late final _Translations$reminder$hi reminder = _Translations$reminder$hi._(_root);
 	@override late final _Translations$export$hi export = _Translations$export$hi._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$hi extends Translations$home$fr {
 	@override String get weekTitle => 'तुम्हारा हफ़्ता';
 	@override String get community => 'अभी CMFI में';
 	@override String get eventsTitle => 'कार्यक्रम';
-	@override String get hymnsTitle => 'भजन';
-	@override String get hymnsOpen => 'भजन संग्रह खोलो';
 	@override String get continueMyReport => 'अपनी रिपोर्ट जारी रखो';
 	@override String get startMyReport => 'अपनी रिपोर्ट शुरू करो';
 	@override String get items => 'चीज़ें';
@@ -326,7 +325,6 @@ class _Translations$home$hi extends Translations$home$fr {
 	@override String get retreatsTitle => 'प्रार्थना-समय';
 	@override String retreatsValue({required Object n}) => '4 में से ${n}';
 	@override String get streakTitle => 'लगातार';
-	@override String get resume => 'जहाँ छोड़ा था वहीं से';
 	@override String hymnNumber({required Object number}) => 'भजन संख्या ${number}';
 	@override String get seeAll => 'सब देखो';
 	@override String get retreatsDone => 'आज के चारों प्रार्थना-समय हो गए';
@@ -346,9 +344,25 @@ class _Translations$home$hi extends Translations$home$fr {
 		one: 'आज ${n} व्यक्ति',
 		other: 'आज ${n} लोग',
 	);
-	@override String timeToday({required Object time}) => 'आज परमेश्वर के साथ ${time}';
-	@override String get timeTodayNone => 'आज अभी तक परमेश्वर के साथ का समय दर्ज नहीं हुआ';
 	@override String timeSpoken({required Object time}) => 'परमेश्वर के साथ समय: ${time}';
+	@override String get myReport => 'मेरी रिपोर्ट';
+	@override String timeWithGod({required Object time}) => 'परमेश्वर के साथ ${time}';
+}
+
+// Path: spaces
+class _Translations$spaces$hi extends Translations$spaces$fr {
+	_Translations$spaces$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'मेरे हिस्से';
+	@override String get moreSubtitle => 'नोट्स, वित्त, उपवास, पठन…';
+	@override String get pray => 'प्रार्थना करो';
+	@override String get read => 'पढ़ो और सुनो';
+	@override String get write => 'लिखो';
+	@override String get serve => 'सेवा और प्रबंधन';
+	@override late final _Translations$spaces$short$hi short = _Translations$spaces$short$hi._(_root);
 }
 
 // Path: reports
@@ -2076,7 +2090,6 @@ class _Translations$souls$hi extends Translations$souls$fr {
 		other: 'आज ${n} लोगों से संपर्क करना है।',
 	);
 	@override String get reminderChannel => 'आत्माओं की देखभाल';
-	@override String get moreSubtitle => 'जिन्हें तुम सुसमाचार सुनाते हो';
 	@override String get prayToday => 'आज प्रार्थना करो';
 	@override String get prayerReminder => 'हर सुबह याद दिलाओ';
 	@override String get prayerReminderAt => 'प्रार्थना की याद का समय';
@@ -2093,7 +2106,6 @@ class _Translations$notebook$hi extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'मेरी नोटबुक';
-	@override String get moreSubtitle => 'आराधना, शिक्षाएँ, जो तुम याद रखते हो';
 	@override String get add => 'नया नोट';
 	@override String get search => 'मेरे नोट्स में खोजो…';
 	@override String get empty => 'यहाँ लिखो कि किसी आराधना या शिक्षा से तुमने क्या पाया, और क्या अमल में लाना चाहते हो।';
@@ -2141,7 +2153,6 @@ class _Translations$sermons$hi extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'मेरे उपदेश';
-	@override String get moreSubtitle => 'अपने संदेश तैयार करो, सुनाओ और सँभालकर रखो';
 	@override String get add => 'नया उपदेश';
 	@override String get search => 'उपदेश खोजो…';
 	@override String get empty => 'अपना अगला संदेश यहाँ तैयार करो: रूपरेखा, वचन और नोट्स। फिर इसे अपने फ़ोन से सुनाओ।';
@@ -2188,7 +2199,6 @@ class _Translations$finances$hi extends Translations$finances$fr {
 	@override String get reminderBody => 'महीना ख़त्म हो रहा है: परमेश्वर के सामने अपना हिसाब देखने के लिए दो मिनट निकालो।';
 	@override String get reminderChannel => 'महीने का वित्तीय हिसाब';
 	@override String get title => 'मेरे वित्त';
-	@override String get moreSubtitle => 'दशमांश, बजट, बचत और कर्ज़';
 	@override String stepOf({required Object n, required Object total}) => 'चरण ${n} / ${total}';
 	@override String get next => 'आगे';
 	@override String get commit => 'मैं प्रतिबद्ध हूँ';
@@ -2327,7 +2337,6 @@ class _Translations$fasts$hi extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'मेरे उपवास';
 	@override String get intro => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।';
-	@override String get moreSubtitle => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता';
 	@override String get kind => 'तुम्हारा उपवास';
 	@override Map<String, String> get kinds => {
 		'full': 'पूर्ण उपवास',
@@ -2474,7 +2483,6 @@ class _Translations$menu$hi extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'मेनू खोलो';
-	@override String get discover => 'खोजो';
 	@override String get seeProfile => 'मेरी प्रोफ़ाइल देखो';
 }
 
@@ -2494,10 +2502,6 @@ class _Translations$me$hi extends Translations$me$fr {
 	@override String get timeMonth => 'इस महीने परमेश्वर के साथ';
 	@override String nextStep({required Object name}) => 'अगला: ${name}';
 	@override String soulsDue({required Object n}) => '${n} से फिर संपर्क करना है';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
-		one: '${n} व्यक्ति',
-		other: '${n} व्यक्ति',
-	);
 }
 
 // Path: invite
@@ -2522,6 +2526,7 @@ class _Translations$settings$hi extends Translations$settings$fr {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'तुम्हारी रिपोर्ट और लगातार दिनों की गिनती होम पर छिपी रहती है';
 	@override String get analytics => 'ऐप को बेहतर बनाने में मदद करो';
 	@override String get analyticsText => 'उपयोग के आँकड़े, तुम्हारे नाम, नंबर या तुम्हारे लिखे बिना';
 	@override String get title => 'सेटिंग्स';
@@ -2543,7 +2548,6 @@ class _Translations$reading$hi extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'मेरा पठन';
-	@override String get moreSubtitle => 'जो किताबें तुम पढ़ते हो, पन्ना दर पन्ना';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} किताब पढ़ी जा रही है',
 		other: '${n} किताबें पढ़ी जा रही हैं',
@@ -2829,7 +2833,6 @@ class _Translations$books$hi extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'पुस्तकें';
-	@override String get moreSubtitle => 'ZTF Books की सूची';
 	@override String get search => 'शीर्षक, लेखक या विषय';
 	@override String get free => 'मुफ़्त';
 	@override String get freeRow => 'मुफ़्त पढ़ने के लिए';
@@ -3106,6 +3109,20 @@ class _Translations$globalSearch$kinds$hi extends Translations$globalSearch$kind
 	@override String get documents => 'दस्तावेज़';
 	@override String get events => 'कार्यक्रम';
 	@override String get prayer => 'प्रार्थना विषय';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$hi extends Translations$spaces$short$fr {
+	_Translations$spaces$short$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'नोट्स';
+	@override String get sermons => 'उपदेश';
+	@override String get finances => 'वित्त';
+	@override String get fasts => 'उपवास';
+	@override String get reading => 'पठन';
 }
 
 // Path: reports.tabs
@@ -5141,15 +5158,11 @@ class _Translations$journey$daily$hi extends Translations$journey$daily$fr {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'आज के तुम्हारे 4 क़दम';
-	@override String progress({required Object n}) => '4 में से ${n}';
-	@override String get report => 'अपनी रिपोर्ट भरो';
-	@override String get prayer => 'एक प्रार्थना-समय करो';
 	@override String get word => 'बाइबल का एक अध्याय पढ़ो';
-	@override String get wordPlan => 'योजना के अध्याय पढ़ो';
 	@override String get meditation => 'वचन पर मनन करो';
 	@override String get allDone => 'चारों क़दम पूरे हुए। परमेश्वर के साथ तुम्हारा दिन शुभ हो!';
 	@override String get done => 'पूरा';
+	@override String steps({required Object n}) => '4 में से ${n} क़दम';
 }
 
 // Path: journey.grace
@@ -6167,7 +6180,7 @@ class _Translations$tour$steps$homeDay$hi extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'तुम्हारा दिन एक नज़र में';
-	@override String get text => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।';
+	@override String get text => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। नीचे: तुम्हारे सप्ताह के दिन और तुम्हारी लगातार दिनों की गिनती।';
 }
 
 // Path: tour.steps.homeReport
@@ -6188,8 +6201,8 @@ class _Translations$tour$steps$homeShortcuts$hi extends Translations$tour$steps$
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'भजन और प्रार्थना';
-	@override String get text => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।';
+	@override String get title => 'मेरे हिस्से';
+	@override String get text => 'प्रार्थना, भजन, शिक्षाएँ, नोट्स, वित्त… हर एक बस एक टैप दूर है। “सब देखो” उन सबको दिखाता है।';
 }
 
 // Path: tour.steps.homeBell
@@ -6353,8 +6366,8 @@ class _Translations$tour$steps$youDiscover$hi extends Translations$tour$steps$yo
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'खोजो';
-	@override String get text => 'कार्यक्रम, हमारी सेवकाई, ऑडियो शिक्षाएँ और समुदाय के दस्तावेज़।';
+	@override String get title => 'तुम्हारे साधन होम पर हैं';
+	@override String get text => 'नोट्स, वित्त, उपवास, पठन…: “मेरे हिस्से” में सब एक साथ हैं।';
 }
 
 // Path: tour.steps.youSettings
@@ -6872,8 +6885,6 @@ extension on TranslationsHi {
 			'home.weekTitle' => 'तुम्हारा हफ़्ता',
 			'home.community' => 'अभी CMFI में',
 			'home.eventsTitle' => 'कार्यक्रम',
-			'home.hymnsTitle' => 'भजन',
-			'home.hymnsOpen' => 'भजन संग्रह खोलो',
 			'home.continueMyReport' => 'अपनी रिपोर्ट जारी रखो',
 			'home.startMyReport' => 'अपनी रिपोर्ट शुरू करो',
 			'home.items' => 'चीज़ें',
@@ -6881,7 +6892,6 @@ extension on TranslationsHi {
 			'home.retreatsTitle' => 'प्रार्थना-समय',
 			'home.retreatsValue' => ({required Object n}) => '4 में से ${n}',
 			'home.streakTitle' => 'लगातार',
-			'home.resume' => 'जहाँ छोड़ा था वहीं से',
 			'home.hymnNumber' => ({required Object number}) => 'भजन संख्या ${number}',
 			'home.seeAll' => 'सब देखो',
 			'home.retreatsDone' => 'आज के चारों प्रार्थना-समय हो गए',
@@ -6895,9 +6905,20 @@ extension on TranslationsHi {
 			'home.soulsTitle' => 'फिर से संपर्क करने वाली आत्माएँ',
 			'home.listenTitle' => 'शिक्षाएँ',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'आज ${n} व्यक्ति', other: 'आज ${n} लोग', ), 
-			'home.timeToday' => ({required Object time}) => 'आज परमेश्वर के साथ ${time}',
-			'home.timeTodayNone' => 'आज अभी तक परमेश्वर के साथ का समय दर्ज नहीं हुआ',
 			'home.timeSpoken' => ({required Object time}) => 'परमेश्वर के साथ समय: ${time}',
+			'home.myReport' => 'मेरी रिपोर्ट',
+			'home.timeWithGod' => ({required Object time}) => 'परमेश्वर के साथ ${time}',
+			'spaces.title' => 'मेरे हिस्से',
+			'spaces.moreSubtitle' => 'नोट्स, वित्त, उपवास, पठन…',
+			'spaces.pray' => 'प्रार्थना करो',
+			'spaces.read' => 'पढ़ो और सुनो',
+			'spaces.write' => 'लिखो',
+			'spaces.serve' => 'सेवा और प्रबंधन',
+			'spaces.short.notes' => 'नोट्स',
+			'spaces.short.sermons' => 'उपदेश',
+			'spaces.short.finances' => 'वित्त',
+			'spaces.short.fasts' => 'उपवास',
+			'spaces.short.reading' => 'पठन',
 			'reports.title' => 'दैनिक रिपोर्ट',
 			'reports.myItems' => 'मेरे आइटम',
 			'reports.tabs.today' => 'आज',
@@ -7133,6 +7154,8 @@ extension on TranslationsHi {
 			'newItem.duration' => 'अवधि',
 			'newItem.durationHint' => 'घंटों और मिनटों में',
 			'newItem.noMeasure' => 'कम से कम एक माप चुनो: मात्रा, अवधि या दोनों।',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'तुम्हारी रिपोर्ट में ऐसा दिखेगा',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => 'आइटम का नाम',
@@ -7141,8 +7164,6 @@ extension on TranslationsHi {
 			'newItem.codeTaken' => 'यह कोड पहले से इस्तेमाल हो रहा है, किसी मानक आइटम में या तुम्हारे किसी आइटम में (आर्काइव किए गए आइटम भी)।',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'सुसमाचार प्रचार',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'आइटम बदलें',
 			'newItem.save' => 'सहेजें',
 			'newItem.saved' => ({required Object code}) => '${code} बदला गया',
@@ -7647,6 +7668,8 @@ extension on TranslationsHi {
 			'premium.moreSubtitle' => 'विजेट, आपका साल, शिक्षाएँ ऑफ़लाइन, असीमित आइटम',
 			'premium.become' => 'Premium लें',
 			'premium.moreActive' => 'चालू',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Premium से खोलो',
 			'premium.termsShort' => 'शर्तें',
 			'premium.crown' => 'प्रीमियम सदस्य',
@@ -7655,8 +7678,6 @@ extension on TranslationsHi {
 			'premium.yearTitle' => '“परमेश्वर के साथ आपका साल”',
 			'premium.yearText' => 'आपके साल की कहानी: आपकी विश्वासयोग्यता, प्रार्थना का समय, खास पल — सहेजने और बाँटने के लिए।',
 			'premium.freeForAll' => 'बाइबल, प्रार्थना, रिट्रीट, रिपोर्ट और भजन सभी के लिए हमेशा मुफ़्त हैं।',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Premium के साथ',
 			'premium.end.channel' => 'Premium की समाप्ति',
 			'premium.end.weekTitle' => 'तुम्हारा Premium जल्द ख़त्म होगा',
@@ -8161,6 +8182,8 @@ extension on TranslationsHi {
 			'bible.searchHint' => 'कोई विषय, कोई शब्द, या “यूहन्ना 3:16”',
 			'bible.searchTip' => 'कोई विषय (“डर”), कोई शब्द (“प्रेम”) खोजो या सीधे किसी अंश पर जाओ (“भजन संहिता 23”, “यूहन्ना 3:16”).',
 			'bible.searchNone' => 'किसी भी पद में ये शब्द नहीं हैं।',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद', other: '${n} पद', ), 
 			'bible.searchLimit' => ({required Object n}) => 'पहले ${n} पद',
 			'bible.searchNeedsDownload' => 'पूरी बाइबल में शब्द खोजने के लिए इसे डाउनलोड करें। आप अभी कोई अंश लिख सकते हैं: “यूहन्ना 3:16”।',
@@ -8169,8 +8192,6 @@ extension on TranslationsHi {
 			'bible.searchThemesAll' => 'सभी देखें',
 			'bible.open' => ({required Object reference}) => '${reference} खोलें',
 			'bible.previous' => 'पिछला अध्याय',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'अगला अध्याय',
 			'bible.markRead' => 'मैंने यह अध्याय पढ़ लिया',
 			'bible.markedRead' => 'आज पढ़ा गया',
@@ -8675,6 +8696,8 @@ extension on TranslationsHi {
 			'documents.empty' => 'अभी कोई दस्तावेज़ नहीं। समुदाय द्वारा प्रकाशित दस्तावेज़ यहाँ दिखेंगे।',
 			'documents.none' => 'तुम्हारी खोज से कोई दस्तावेज़ मेल नहीं खाता।',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8683,8 +8706,6 @@ extension on TranslationsHi {
 			'documents.share' => 'साझा करें',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दस्तावेज़', other: '${n} दस्तावेज़', ), 
 			'documents.more' => 'और देखें',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'दस्तावेज़ प्रबंधित करें',
 			'documents.admin.manage' => 'दस्तावेज़ प्रबंधित करें',
 			'documents.admin.create' => 'नया दस्तावेज़',
@@ -9056,7 +9077,6 @@ extension on TranslationsHi {
 			'souls.reminderTitle' => 'आत्माओं की देखभाल',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'आज ${n} व्यक्ति से संपर्क करना है।', other: 'आज ${n} लोगों से संपर्क करना है।', ), 
 			'souls.reminderChannel' => 'आत्माओं की देखभाल',
-			'souls.moreSubtitle' => 'जिन्हें तुम सुसमाचार सुनाते हो',
 			'souls.prayToday' => 'आज प्रार्थना करो',
 			'souls.prayerReminder' => 'हर सुबह याद दिलाओ',
 			'souls.prayerReminderAt' => 'प्रार्थना की याद का समय',
@@ -9064,7 +9084,6 @@ extension on TranslationsHi {
 			'souls.prayerBody' => 'आज के व्यक्ति के लिए प्रार्थना करने को कुछ समय निकालो।',
 			'souls.prayerChannel' => 'आत्माओं के लिए प्रार्थना',
 			'notebook.title' => 'मेरी नोटबुक',
-			'notebook.moreSubtitle' => 'आराधना, शिक्षाएँ, जो तुम याद रखते हो',
 			'notebook.add' => 'नया नोट',
 			'notebook.search' => 'मेरे नोट्स में खोजो…',
 			'notebook.empty' => 'यहाँ लिखो कि किसी आराधना या शिक्षा से तुमने क्या पाया, और क्या अमल में लाना चाहते हो।',
@@ -9103,7 +9122,6 @@ extension on TranslationsHi {
 			'notebook.saved' => 'सहेजा गया',
 			'notebook.resume' => 'मेरा नोट जारी रखो',
 			'sermons.title' => 'मेरे उपदेश',
-			'sermons.moreSubtitle' => 'अपने संदेश तैयार करो, सुनाओ और सँभालकर रखो',
 			'sermons.add' => 'नया उपदेश',
 			'sermons.search' => 'उपदेश खोजो…',
 			'sermons.empty' => 'अपना अगला संदेश यहाँ तैयार करो: रूपरेखा, वचन और नोट्स। फिर इसे अपने फ़ोन से सुनाओ।',
@@ -9148,7 +9166,6 @@ extension on TranslationsHi {
 			'finances.reminderBody' => 'महीना ख़त्म हो रहा है: परमेश्वर के सामने अपना हिसाब देखने के लिए दो मिनट निकालो।',
 			'finances.reminderChannel' => 'महीने का वित्तीय हिसाब',
 			'finances.title' => 'मेरे वित्त',
-			'finances.moreSubtitle' => 'दशमांश, बजट, बचत और कर्ज़',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'चरण ${n} / ${total}',
 			'finances.next' => 'आगे',
 			'finances.commit' => 'मैं प्रतिबद्ध हूँ',
@@ -9193,12 +9210,12 @@ extension on TranslationsHi {
 			'finances.income' => 'आय',
 			'finances.titheDue' => 'इस महीने बकाया दशमांश',
 			'finances.titheAhead' => 'दशमांश: पहले से दिया',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'दिया गया दशमांश',
 			'finances.offeringGiven' => 'भेंट',
 			'finances.faithful' => 'दशमांश में विश्वासयोग्य',
 			'finances.left' => ({required Object amount}) => '${amount} बाकी',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} से ज़्यादा',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” के लिए तय',
 			'finances.plannedLabel' => 'इस महीने तय राशि',
@@ -9564,7 +9581,6 @@ extension on TranslationsHi {
 			'finances.offline.logoutText' => 'मेरे वित्त में बिना नेटवर्क के किए गए बदलाव अभी भेजे नहीं गए हैं। अगर आप अभी साइन आउट करते हैं, तो वे खो जाएँगे।',
 			'fasts.title' => 'मेरे उपवास',
 			'fasts.intro' => 'परमेश्वर के लिए अलग हो जाओ: अपना उपवास और उसका कारण चुनो। हर पूरा दिन तुम्हारी रिपोर्ट में गिना जाता है।',
-			'fasts.moreSubtitle' => 'पूर्ण या आंशिक उपवास, हर दिन गिना जाता',
 			'fasts.kind' => 'तुम्हारा उपवास',
 			'fasts.kinds.full' => 'पूर्ण उपवास',
 			'fasts.kinds.partial' => 'आंशिक उपवास',
@@ -9674,15 +9690,11 @@ extension on TranslationsHi {
 			'journey.steps.firstSending.text' => 'ऐप में अपनी रिपोर्ट किसी अगुवे को भेजो।',
 			'journey.steps.firstEncouragement.title' => 'प्रोत्साहक',
 			'journey.steps.firstEncouragement.text' => 'किसी चेले को प्रोत्साहन का संदेश भेजो।',
-			'journey.daily.title' => 'आज के तुम्हारे 4 क़दम',
-			'journey.daily.progress' => ({required Object n}) => '4 में से ${n}',
-			'journey.daily.report' => 'अपनी रिपोर्ट भरो',
-			'journey.daily.prayer' => 'एक प्रार्थना-समय करो',
 			'journey.daily.word' => 'बाइबल का एक अध्याय पढ़ो',
-			'journey.daily.wordPlan' => 'योजना के अध्याय पढ़ो',
 			'journey.daily.meditation' => 'वचन पर मनन करो',
 			'journey.daily.allDone' => 'चारों क़दम पूरे हुए। परमेश्वर के साथ तुम्हारा दिन शुभ हो!',
 			'journey.daily.done' => 'पूरा',
+			'journey.daily.steps' => ({required Object n}) => '4 में से ${n} क़दम',
 			'journey.grace.day' => 'अनुग्रह का दिन',
 			'journey.grace.used' => ({required Object day}) => 'अनुग्रह का दिन ${day}: तुम्हारा सिलसिला जारी है।',
 			'journey.grace.title' => 'अनुग्रह का दिन',
@@ -9711,9 +9723,9 @@ extension on TranslationsHi {
 			'gamification.cap.progress' => ({required Object target, required Object done}) => '${target} में से ${done}',
 			'gamification.cap.kept' => 'लक्ष्य पूरा। शाबाश!',
 			'gamification.cap.missed' => ({required Object target, required Object done}) => '${target} में से ${done}: लक्ष्य यहीं ख़त्म, बिना किसी दंड के।',
+			'gamification.cap.sheetTitle' => 'इस सप्ताह तुम्हारा लक्ष्य',
 			_ => null,
 		} ?? switch (path) {
-			'gamification.cap.sheetTitle' => 'इस सप्ताह तुम्हारा लक्ष्य',
 			'gamification.cap.sheetText' => 'एक ही वचन, तुम्हारा चुना हुआ। तुम इसे बदल सकते हो या छोड़ सकते हो: कोई उलाहना नहीं।',
 			'gamification.cap.skip' => 'इस सप्ताह नहीं',
 			'gamification.cap.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} रिपोर्ट वाला दिन बाकी', other: '${n} रिपोर्ट वाले दिन बाकी', ), 
@@ -9737,7 +9749,6 @@ extension on TranslationsHi {
 			'gamification.collective.noDisciples' => 'रास्ता साथ मिलकर भी चला जाता है: जब तुम चेलों का साथ देते हो, उनका इस सप्ताह का सफ़र यहाँ दिखेगा, बिना नाम।',
 			'gamification.collective.anonymous' => 'समूह का कुल, बिना नाम और बिना क्रम।',
 			'menu.open' => 'मेनू खोलो',
-			'menu.discover' => 'खोजो',
 			'menu.seeProfile' => 'मेरी प्रोफ़ाइल देखो',
 			'me.title' => 'मेरी प्रोफ़ाइल',
 			'me.firstDay' => 'अपनी पहली रिपोर्ट भरो: तुम्हारा सिलसिला आज से शुरू होता है।',
@@ -9748,7 +9759,6 @@ extension on TranslationsHi {
 			'me.timeMonth' => 'इस महीने परमेश्वर के साथ',
 			'me.nextStep' => ({required Object name}) => 'अगला: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} से फिर संपर्क करना है',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} व्यक्ति', other: '${n} व्यक्ति', ), 
 			'invite.menuTitle' => 'दोस्तों को आमंत्रित करो',
 			'invite.menuSubtitle' => 'पहले हफ़्ते के बाद हर एक को 1 महीने का Premium',
 			'invite.renameWarning' => 'अगर तुम इसे बदलोगे, तो पहले भेजे गए निमंत्रण लिंक काम नहीं करेंगे।',
@@ -9772,6 +9782,7 @@ extension on TranslationsHi {
 			'invite.field.disciple' => ({required Object name}) => '${name} मेरे शिष्य-निर्माता बनेंगे · वे मेरी रिपोर्ट देखेंगे',
 			'invite.field.request' => ({required Object name}) => '${name} को तुम्हारा अनुरोध मिलेगा।',
 			'invite.alreadyMember' => 'तुम्हारा खाता पहले से है: यह निमंत्रण नए सदस्यों के लिए है।',
+			'settings.hideNumbersText' => 'तुम्हारी रिपोर्ट और लगातार दिनों की गिनती होम पर छिपी रहती है',
 			'settings.analytics' => 'ऐप को बेहतर बनाने में मदद करो',
 			'settings.analyticsText' => 'उपयोग के आँकड़े, तुम्हारे नाम, नंबर या तुम्हारे लिखे बिना',
 			'settings.title' => 'सेटिंग्स',
@@ -9784,7 +9795,6 @@ extension on TranslationsHi {
 			'settings.storage' => 'स्टोरेज',
 			'settings.bibleAudio' => 'डाउनलोड की गई ऑडियो बाइबल',
 			'reading.title' => 'मेरा पठन',
-			'reading.moreSubtitle' => 'जो किताबें तुम पढ़ते हो, पन्ना दर पन्ना',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} किताब पढ़ी जा रही है', other: '${n} किताबें पढ़ी जा रही हैं', ), 
 			'reading.add' => 'किताब जोड़ें',
 			'reading.reading' => 'पढ़ी जा रही',
@@ -10020,11 +10030,11 @@ extension on TranslationsHi {
 			'tour.spaces.documents' => 'हमारे दस्तावेज़',
 			'tour.spaces.notifications' => 'सूचनाएँ',
 			'tour.steps.homeDay.title' => 'तुम्हारा दिन एक नज़र में',
-			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। बगल में: तुम्हारे लक्ष्य, तुम्हारे एकांत, तुम्हारी लगातार दिनों की गिनती और तुम्हारे सप्ताह के दिन।',
+			'tour.steps.homeDay.text' => 'सुनहरा छल्ला तुम्हारी दैनिक रिपोर्ट के साथ भरता है। नीचे: तुम्हारे सप्ताह के दिन और तुम्हारी लगातार दिनों की गिनती।',
 			'tour.steps.homeReport.title' => 'आज की रिपोर्ट',
 			'tour.steps.homeReport.text' => 'इसे यहाँ शुरू करो, या जहाँ छोड़ा था वहीं से जारी रखो। यह बिना नेटवर्क के भी सहेजी जाती है।',
-			'tour.steps.homeShortcuts.title' => 'भजन और प्रार्थना',
-			'tour.steps.homeShortcuts.text' => 'समुदाय की भजन-पुस्तकें और तुम्हारे 15 मिनट के एकांत बस एक स्पर्श दूर हैं।',
+			'tour.steps.homeShortcuts.title' => 'मेरे हिस्से',
+			'tour.steps.homeShortcuts.text' => 'प्रार्थना, भजन, शिक्षाएँ, नोट्स, वित्त… हर एक बस एक टैप दूर है। “सब देखो” उन सबको दिखाता है।',
 			'tour.steps.homeBell.title' => 'घोषणाएँ',
 			'tour.steps.homeBell.text' => 'घंटी तुम्हें तुम्हारे अगुवों की खबरें लाती है; कुछ नया होने पर एक छोटा बिंदु दिखता है।',
 			'tour.steps.reportsViews.title' => 'आज, इतिहास, सारांश',
@@ -10053,8 +10063,8 @@ extension on TranslationsHi {
 			'tour.steps.youCard.text' => 'तुम्हारी फ़ोटो, नाम और यूज़रनेम: यूज़रनेम से ही तुम्हारे भाई-बहन तुम्हें ढूँढते हैं।',
 			'tour.steps.youNumbers.title' => 'तुम्हारी आत्मिक यात्रा',
 			'tour.steps.youNumbers.text' => 'इस महीने तुम्हारे लगातार दिन, तुम्हारे पड़ाव और परमेश्वर के साथ तुम्हारा समय। ये तुम्हारे हैं: क्या साझा करना है, तुम चुनते हो।',
-			'tour.steps.youDiscover.title' => 'खोजो',
-			'tour.steps.youDiscover.text' => 'कार्यक्रम, हमारी सेवकाई, ऑडियो शिक्षाएँ और समुदाय के दस्तावेज़।',
+			'tour.steps.youDiscover.title' => 'तुम्हारे साधन होम पर हैं',
+			'tour.steps.youDiscover.text' => 'नोट्स, वित्त, उपवास, पठन…: “मेरे हिस्से” में सब एक साथ हैं।',
 			'tour.steps.youSettings.title' => 'सेटिंग्स',
 			'tour.steps.youSettings.text' => 'रिमाइंडर, रूप, भाषा… और जब चाहो ये परिचय फिर से देखने का तरीका।',
 			'tour.steps.prayerToday.title' => 'आज की प्रार्थना',
@@ -10104,7 +10114,6 @@ extension on TranslationsHi {
 			'tour.steps.notificationsInbox.title' => 'घोषणाएँ',
 			'tour.steps.notificationsInbox.text' => 'तुम्हारे अगुवों की खबरें यहाँ आती हैं, उनकी तस्वीरों और PDF के साथ।',
 			'books.title' => 'पुस्तकें',
-			'books.moreSubtitle' => 'ZTF Books की सूची',
 			'books.search' => 'शीर्षक, लेखक या विषय',
 			'books.free' => 'मुफ़्त',
 			'books.freeRow' => 'मुफ़्त पढ़ने के लिए',

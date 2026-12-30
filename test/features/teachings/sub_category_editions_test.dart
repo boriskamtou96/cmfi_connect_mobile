@@ -93,10 +93,7 @@ void main() {
   testWidgets('a course of the UMPJ held every year shows a card a year, the '
       'latest first, and a year opens like a season', (tester) async {
     await pumpApp(tester, token: 't', teachingsApi: _PraiseApi());
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Enseignements'));
-    await tester.tap(inMenu('Enseignements'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Enseignements');
 
     await tester.tap(find.widgetWithText(ChoiceChip, 'UMPJ'));
     await tester.pumpAndSettle();

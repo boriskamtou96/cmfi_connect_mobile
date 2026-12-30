@@ -287,8 +287,6 @@
     "weekTitle": "A heted",
     "community": "Most a CMFI-ben",
     "eventsTitle": "Események",
-    "hymnsTitle": "Énekek",
-    "hymnsOpen": "Énekeskönyv megnyitása",
     "continueMyReport": "Jelentésem folytatása",
     "startMyReport": "Jelentésem megkezdése",
     "items": "elem",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Lelkigyakorlatok",
     "retreatsValue": "{n} / 4",
     "streakTitle": "Sorozat",
-    "resume": "Folytasd, ahol abbahagytad",
     "hymnNumber": "{number}. ének",
     "seeAll": "Mind",
     "retreatsDone": "A nap 4 lelkigyakorlata elkészült",
@@ -316,9 +313,24 @@
       "one": "{n} személy ma",
       "other": "{n} személy ma"
     },
-    "timeToday": "Ma {time} Istennel",
-    "timeTodayNone": "Ma még nincs feljegyzett idő Istennel",
-    "timeSpoken": "Idő Istennel: {time}"
+    "timeSpoken": "Idő Istennel: {time}",
+    "myReport": "A jelentésem",
+    "timeWithGod": "{time} Istennel"
+  },
+  "spaces": {
+    "title": "Területeim",
+    "moreSubtitle": "Jegyzetek, pénzügyek, böjtök, olvasás…",
+    "pray": "Imádkozás",
+    "read": "Olvasás és hallgatás",
+    "write": "Írás",
+    "serve": "Szolgálat és kezelés",
+    "short": {
+      "notes": "Jegyzetek",
+      "sermons": "Prédikációk",
+      "finances": "Pénzügyek",
+      "fasts": "Böjtök",
+      "reading": "Olvasás"
+    }
   },
   "reports": {
     "title": "Napi jelentés",
@@ -3136,7 +3148,6 @@
       "other": "{n} személyt kell ma felkeresni."
     },
     "reminderChannel": "Lelkek gondozása",
-    "moreSubtitle": "Akikkel megosztod az evangéliumot",
     "prayToday": "Ma imádkozz érte",
     "prayerReminder": "Emlékeztess minden reggel",
     "prayerReminderAt": "Imaemlékeztető ideje",
@@ -3146,7 +3157,6 @@
   },
   "notebook": {
     "title": "A jegyzetfüzetem",
-    "moreSubtitle": "Istentiszteletek, tanítások, amit megőrzöl",
     "add": "Új jegyzet",
     "search": "Keresés a jegyzeteimben…",
     "empty": "Írd le ide, mit viszel magaddal egy istentiszteletből vagy tanításból, és mit szeretnél megvalósítani.",
@@ -3187,7 +3197,6 @@
   },
   "sermons": {
     "title": "Prédikációim",
-    "moreSubtitle": "Készítsd el, hirdesd és őrizd meg üzeneteidet",
     "add": "Új prédikáció",
     "search": "Prédikáció keresése…",
     "empty": "Készítsd el itt a következő üzenetedet: a vázlatot, az igeverseket, a jegyzeteidet. Aztán hirdesd a telefonodról.",
@@ -3241,7 +3250,6 @@
     "reminderBody": "Véget ér a hónap: szánj rá két percet, hogy Isten előtt áttekintsd.",
     "reminderChannel": "Havi pénzügyi áttekintés",
     "title": "Pénzügyeim",
-    "moreSubtitle": "Tized, költségvetés, megtakarítás és adósságok",
     "stepOf": "{n}. lépés / {total}",
     "next": "Tovább",
     "commit": "Vállalom",
@@ -3737,7 +3745,6 @@
   "fasts": {
     "title": "Böjtjeim",
     "intro": "Válaszd el magad Istennek: válaszd ki a böjtöd és azt, hogy miért böjtölsz. Minden megtartott nap beleszámít a jelentésedbe.",
-    "moreSubtitle": "Teljes vagy részleges böjt, naponta számolva",
     "kind": "A böjtöd",
     "kinds(map)": {
       "full": "Teljes böjt",
@@ -3905,15 +3912,11 @@
       }
     },
     "daily": {
-      "title": "A nap 4 lépése",
-      "progress": "{n} / 4",
-      "report": "Jelentésem kitöltése",
-      "prayer": "Imádsági lelkigyakorlat végzése",
       "word": "Egy bibliai fejezet elolvasása",
-      "wordPlan": "A terv fejezeteinek elolvasása",
       "meditation": "Elmélkedés az Igén",
       "allDone": "Mind a négy lépés kész. Áldott napot Istennel!",
-      "done": "Kész"
+      "done": "Kész",
+      "steps": "{n} / 4 lépés"
     },
     "grace": {
       "day": "Kegyelem napja",
@@ -4031,7 +4034,6 @@
   },
   "menu": {
     "open": "Menü megnyitása",
-    "discover": "Felfedezés",
     "seeProfile": "Profilom megtekintése"
   },
   "me": {
@@ -4043,11 +4045,7 @@
     "steps": "Lépések",
     "timeMonth": "Istennel ebben a hónapban",
     "nextStep": "következő: {name}",
-    "soulsDue": "{n} újra felkeresendő",
-    "souls(plural, param=n)": {
-      "one": "{n} személy",
-      "other": "{n} személy"
-    }
+    "soulsDue": "{n} újra felkeresendő"
   },
   "invite": {
     "menuTitle": "Barátok meghívása",
@@ -4088,6 +4086,7 @@
     "alreadyMember": "Már van fiókod: ez a meghívó új tagoknak szól."
   },
   "settings": {
+    "hideNumbersText": "A jelentésed és a sorozatod rejtve marad a kezdőlapon",
     "analytics": "Segíts fejleszteni az alkalmazást",
     "analyticsText": "Használati statisztikák, a neved, a számod és az általad írt tartalom nélkül",
     "title": "Beállítások",
@@ -4102,7 +4101,6 @@
   },
   "reading": {
     "title": "Olvasmányaim",
-    "moreSubtitle": "A könyvek, amelyeket olvasol, oldalról oldalra",
     "moreCount(plural, param=n)": {
       "one": "{n} könyv folyamatban",
       "other": "{n} könyv folyamatban"
@@ -4411,15 +4409,15 @@
     "steps": {
       "homeDay": {
         "title": "A napod egy pillantásra",
-        "text": "Az aranygyűrű a napi jelentéseddel telik meg. Mellette: a céljaid, a lelkigyakorlataid, a sorozatod és a heted napjai."
+        "text": "Az aranygyűrű a napi jelentéseddel telik meg. Alatta: a heted napjai és a sorozatod."
       },
       "homeReport": {
         "title": "A mai jelentés",
         "text": "Itt kezdheted el, vagy folytathatod, ahol abbahagytad. Kapcsolat nélkül is elmentődik."
       },
       "homeShortcuts": {
-        "title": "Énekek és ima",
-        "text": "A közösség énekeskönyvei és a 15 perces lelkigyakorlataid egy koppintásra vannak."
+        "title": "Területeim",
+        "text": "Ima, énekek, tanítások, jegyzetek, pénzügyek… mind egy érintésre van. A „Mind” mindet megmutatja."
       },
       "homeBell": {
         "title": "Hirdetések",
@@ -4478,8 +4476,8 @@
         "text": "A sorozatod, a lépéseid és az ebben a hónapban Istennel töltött idő. A tieid: te döntöd el, mit osztasz meg."
       },
       "youDiscover": {
-        "title": "Felfedezés",
-        "text": "Események, szolgálatunk, hangos tanítások és a közösség dokumentumai."
+        "title": "Az eszközeid a kezdőlapon vannak",
+        "text": "Jegyzetek, pénzügyek, böjtök, olvasás…: a „Területeim” mindet összegyűjti."
       },
       "youSettings": {
         "title": "Beállítások",
@@ -4581,7 +4579,6 @@
   },
   "books": {
     "title": "Könyvek",
-    "moreSubtitle": "A ZTF Books katalógusa",
     "search": "Cím, szerző vagy téma",
     "free": "Ingyenes",
     "freeRow": "Ingyen olvasható",

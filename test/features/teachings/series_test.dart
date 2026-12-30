@@ -133,10 +133,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester, token: 't', teachingsApi: _SeriesApi());
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Enseignements'));
-    await tester.tap(inMenu('Enseignements'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Enseignements');
 
     // the chip, above the messages (which say their category too)
     await tester.tap(find.text('CFDS').first);

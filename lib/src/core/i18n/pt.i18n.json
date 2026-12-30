@@ -287,8 +287,6 @@
     "weekTitle": "A tua semana",
     "community": "Agora na CMFI",
     "eventsTitle": "Eventos",
-    "hymnsTitle": "Cânticos",
-    "hymnsOpen": "Abrir o hinário",
     "continueMyReport": "Continuar o meu relatório",
     "startMyReport": "Começar o meu relatório",
     "items": "elementos",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Retiros",
     "retreatsValue": "{n} de 4",
     "streakTitle": "Série",
-    "resume": "Para retomar",
     "hymnNumber": "Cântico n.º {number}",
     "seeAll": "Ver tudo",
     "retreatsDone": "Os 4 retiros do dia estão feitos",
@@ -316,9 +313,24 @@
       "one": "{n} pessoa hoje",
       "other": "{n} pessoas hoje"
     },
-    "timeToday": "{time} com Deus hoje",
-    "timeTodayNone": "Ainda sem tempo com Deus registado hoje",
-    "timeSpoken": "Tempo com Deus: {time}"
+    "timeSpoken": "Tempo com Deus: {time}",
+    "myReport": "O meu relatório",
+    "timeWithGod": "{time} com Deus"
+  },
+  "spaces": {
+    "title": "Os meus espaços",
+    "moreSubtitle": "Notas, finanças, jejuns, leituras…",
+    "pray": "Orar",
+    "read": "Ler e ouvir",
+    "write": "Escrever",
+    "serve": "Servir e gerir",
+    "short": {
+      "notes": "Notas",
+      "sermons": "Pregações",
+      "finances": "Finanças",
+      "fasts": "Jejuns",
+      "reading": "Leituras"
+    }
   },
   "reports": {
     "title": "Relatório",
@@ -3136,7 +3148,6 @@
       "other": "{n} pessoas a recontactar hoje."
     },
     "reminderChannel": "Acompanhamento das almas",
-    "moreSubtitle": "As pessoas que evangelizas",
     "prayToday": "Hoje, ora por",
     "prayerReminder": "Lembrar-me todas as manhãs",
     "prayerReminderAt": "Hora do lembrete de oração",
@@ -3146,7 +3157,6 @@
   },
   "notebook": {
     "title": "O meu caderno de notas",
-    "moreSubtitle": "Cultos, ensinos, o que guardas",
     "add": "Nova nota",
     "search": "Procurar nas minhas notas…",
     "empty": "Anota aqui o que guardas de um culto ou de um ensino, e o que queres pôr em prática.",
@@ -3187,7 +3197,6 @@
   },
   "sermons": {
     "title": "As minhas pregações",
-    "moreSubtitle": "Prepara, prega e guarda as tuas mensagens",
     "add": "Nova pregação",
     "search": "Procurar uma pregação…",
     "empty": "Prepara aqui a tua próxima mensagem: o teu plano, os versículos, as tuas notas. Depois, prega-a a partir do telemóvel.",
@@ -3241,7 +3250,6 @@
     "reminderBody": "O mês está a acabar: tira dois minutos para fazer o balanço diante de Deus.",
     "reminderChannel": "Balanço financeiro mensal",
     "title": "As minhas finanças",
-    "moreSubtitle": "Dízimo, orçamento, poupança e dívidas",
     "stepOf": "Passo {n} de {total}",
     "next": "Seguinte",
     "commit": "Comprometo-me",
@@ -3737,7 +3745,6 @@
   "fasts": {
     "title": "Os meus jejuns",
     "intro": "Separa-te para Deus: escolhe o teu jejum e aquilo pelo qual jejuas. Cada dia cumprido conta no teu relatório.",
-    "moreSubtitle": "Jejum completo ou parcial, contado cada dia",
     "kind": "O teu jejum",
     "kinds(map)": {
       "full": "Jejum completo",
@@ -3905,15 +3912,11 @@
       }
     },
     "daily": {
-      "title": "Os teus 4 passos do dia",
-      "progress": "{n} de 4",
-      "report": "Preencher o meu relatório",
-      "prayer": "Fazer um retiro de 15 min",
       "word": "Ler um capítulo da Bíblia",
-      "wordPlan": "Ler os capítulos do plano",
       "meditation": "Meditar na Palavra",
       "allDone": "Os quatro passos estão dados. Bom dia com Deus!",
-      "done": "Feito"
+      "done": "Feito",
+      "steps": "{n} de 4 passos"
     },
     "grace": {
       "day": "Dia de graça",
@@ -4031,7 +4034,6 @@
   },
   "menu": {
     "open": "Abrir o menu",
-    "discover": "Descobrir",
     "seeProfile": "Ver o meu perfil"
   },
   "me": {
@@ -4043,11 +4045,7 @@
     "steps": "Etapas",
     "timeMonth": "Com Deus este mês",
     "nextStep": "próxima: {name}",
-    "soulsDue": "{n} a recontactar",
-    "souls(plural, param=n)": {
-      "one": "{n} pessoa",
-      "other": "{n} pessoas"
-    }
+    "soulsDue": "{n} a recontactar"
   },
   "invite": {
     "menuTitle": "Convidar amigos",
@@ -4088,6 +4086,7 @@
     "alreadyMember": "Já tens uma conta: este convite é para novos membros."
   },
   "settings": {
+    "hideNumbersText": "O teu relatório e a tua série ficam ocultos no início",
     "analytics": "Ajudar a melhorar a app",
     "analyticsText": "Estatísticas de utilização, sem o teu nome, o teu número nem o que escreves",
     "title": "Definições",
@@ -4102,7 +4101,6 @@
   },
   "reading": {
     "title": "As minhas leituras",
-    "moreSubtitle": "Os livros que lês, página após página",
     "moreCount(plural, param=n)": {
       "one": "{n} livro em curso",
       "other": "{n} livros em curso"
@@ -4411,15 +4409,15 @@
     "steps": {
       "homeDay": {
         "title": "O teu dia num relance",
-        "text": "O anel dourado enche-se com o teu relatório. Ao lado: os teus objetivos, os teus retiros, a tua série e os dias da tua semana."
+        "text": "O anel dourado enche-se com o teu relatório. Por baixo: os dias da tua semana e a tua série."
       },
       "homeReport": {
         "title": "O teu relatório do dia",
         "text": "Começa-o aqui, ou retoma-o onde o deixaste. Fica guardado mesmo sem rede."
       },
       "homeShortcuts": {
-        "title": "Cânticos e oração",
-        "text": "Os hinários da comunidade e os teus retiros de 15 minutos estão à distância de um toque."
+        "title": "Os meus espaços",
+        "text": "Oração, cânticos, ensinamentos, notas, finanças… cada um está a um toque daqui. «Ver tudo» mostra-os todos."
       },
       "homeBell": {
         "title": "Os anúncios",
@@ -4478,8 +4476,8 @@
         "text": "A tua série, as tuas etapas e o teu tempo com Deus este mês. São teus: escolhes o que partilhas."
       },
       "youDiscover": {
-        "title": "Descobrir",
-        "text": "Os eventos, o nosso ministério, os ensinamentos em áudio e os documentos da comunidade."
+        "title": "As tuas ferramentas estão no início",
+        "text": "Notas, finanças, jejuns, leituras…: «Os meus espaços» reúne-os todos."
       },
       "youSettings": {
         "title": "Definições",
@@ -4581,7 +4579,6 @@
   },
   "books": {
     "title": "Livros",
-    "moreSubtitle": "O catálogo da ZTF Books",
     "search": "Título, autor ou tema",
     "free": "Grátis",
     "freeRow": "Para ler gratuitamente",

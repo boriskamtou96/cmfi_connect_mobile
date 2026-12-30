@@ -63,6 +63,7 @@ import 'package:cmfi_connect/src/features/finances/infrastructure/finances_stora
 import 'package:cmfi_connect/src/features/games/infrastructure/game_storage.dart';
 import 'package:cmfi_connect/src/features/games/infrastructure/games_api.dart';
 import 'package:cmfi_connect/src/features/home/presentation/home_screen.dart';
+import 'package:cmfi_connect/src/features/home/presentation/spaces_screen.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_audio_files.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_book_storage.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymns_api.dart';
@@ -641,6 +642,47 @@ Future<void> openFromHome(WidgetTester tester, String name) async {
   await scrollTo(tester, card);
   await tester.tap(card);
   await tester.pumpAndSettle();
+}
+
+/// « Mes espaces », every module, from « Tout voir » on the home screen.
+Future<void> openSpaces(WidgetTester tester) async {
+  await backToTabs(tester);
+  await tester.tap(
+    find.descendant(of: find.byType(AppTabBar), matching: find.text('Accueil')),
+    warnIfMissed: false,
+  );
+  await tester.pumpAndSettle();
+  final all = find
+      .descendant(
+        of: find.byType(HomeScreen),
+        matching: find.byType(TextButton),
+      )
+      .first;
+  await tester.ensureVisible(all);
+  await tester.pumpAndSettle();
+  await tester.tap(all);
+  await tester.pumpAndSettle();
+}
+
+/// [text] on the page « Mes espaces » only.
+Finder inSpaces(String text) =>
+    find.descendant(of: find.byType(SpacesScreen), matching: find.text(text));
+
+/// The module [name] (« Mes finances »), from « Mes espaces ».
+///
+/// [settle]: false for a page whose answers are held back (its skeleton never
+/// settles).
+Future<void> openSpace(
+  WidgetTester tester,
+  String name, {
+  bool settle = true,
+}) async {
+  await openSpaces(tester);
+  await scrollTo(tester, inSpaces(name));
+  await tester.tap(inSpaces(name));
+  if (settle) {
+    await tester.pumpAndSettle();
+  }
 }
 
 /// Mon profil, from the top of the menu.

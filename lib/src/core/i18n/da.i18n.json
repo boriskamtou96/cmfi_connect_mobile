@@ -287,8 +287,6 @@
     "weekTitle": "Din uge",
     "community": "Lige nu i CMFI",
     "eventsTitle": "Begivenheder",
-    "hymnsTitle": "Salmer",
-    "hymnsOpen": "Åbn salmebogen",
     "continueMyReport": "Fortsæt min rapport",
     "startMyReport": "Start min rapport",
     "items": "punkter",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Retræter",
     "retreatsValue": "{n} af 4",
     "streakTitle": "Stribe",
-    "resume": "Fortsæt, hvor du slap",
     "hymnNumber": "Salme nr. {number}",
     "seeAll": "Se alle",
     "retreatsDone": "Dagens 4 retræter er gennemført",
@@ -316,9 +313,24 @@
       "one": "{n} person i dag",
       "other": "{n} personer i dag"
     },
-    "timeToday": "{time} med Gud i dag",
-    "timeTodayNone": "Ingen tid med Gud noteret i dag endnu",
-    "timeSpoken": "Tid med Gud: {time}"
+    "timeSpoken": "Tid med Gud: {time}",
+    "myReport": "Min rapport",
+    "timeWithGod": "{time} med Gud"
+  },
+  "spaces": {
+    "title": "Mine områder",
+    "moreSubtitle": "Noter, økonomi, faste, læsning…",
+    "pray": "Bed",
+    "read": "Læs og lyt",
+    "write": "Skriv",
+    "serve": "Tjen og administrer",
+    "short": {
+      "notes": "Noter",
+      "sermons": "Prædikener",
+      "finances": "Økonomi",
+      "fasts": "Faste",
+      "reading": "Læsning"
+    }
   },
   "reports": {
     "title": "Daglig rapport",
@@ -3136,7 +3148,6 @@
       "other": "{n} personer at kontakte i dag."
     },
     "reminderChannel": "Opfølgning af sjæle",
-    "moreSubtitle": "De mennesker, du deler evangeliet med",
     "prayToday": "I dag, bed for",
     "prayerReminder": "Mind mig om det hver morgen",
     "prayerReminderAt": "Tidspunkt for bønnepåmindelse",
@@ -3146,7 +3157,6 @@
   },
   "notebook": {
     "title": "Min notesbog",
-    "moreSubtitle": "Gudstjenester, undervisning, det du husker",
     "add": "Ny note",
     "search": "Søg i mine noter…",
     "empty": "Skriv her, hvad du tager med fra en gudstjeneste eller en undervisning, og hvad du vil føre ud i livet.",
@@ -3187,7 +3197,6 @@
   },
   "sermons": {
     "title": "Mine prædikener",
-    "moreSubtitle": "Forbered, prædik og gem dine budskaber",
     "add": "Ny prædiken",
     "search": "Søg efter en prædiken…",
     "empty": "Forbered dit næste budskab her: din disposition, versene, dine noter. Prædik det så fra din telefon.",
@@ -3241,7 +3250,6 @@
     "reminderBody": "Måneden slutter: brug to minutter på at gennemgå den for Guds ansigt.",
     "reminderChannel": "Månedlig økonomisk gennemgang",
     "title": "Min økonomi",
-    "moreSubtitle": "Tiende, budget, opsparing og gæld",
     "stepOf": "Trin {n} af {total}",
     "next": "Næste",
     "commit": "Jeg forpligter mig",
@@ -3735,7 +3743,6 @@
   "fasts": {
     "title": "Mine faster",
     "intro": "Sæt dig selv til side for Gud: vælg din faste, og hvad du faster for. Hver dag, du holder, tæller i din rapport.",
-    "moreSubtitle": "Hel eller delvis faste, talt hver dag",
     "kind": "Din faste",
     "kinds(map)": {
       "full": "Hel faste",
@@ -3903,15 +3910,11 @@
       }
     },
     "daily": {
-      "title": "Dine 4 trin i dag",
-      "progress": "{n} af 4",
-      "report": "Udfyld min rapport",
-      "prayer": "Gennemfør en bønneretræte",
       "word": "Læs et kapitel i Bibelen",
-      "wordPlan": "Læs planens kapitler",
       "meditation": "Mediter over Ordet",
       "allDone": "Alle fire trin er gennemført. God dag med Gud!",
-      "done": "Gennemført"
+      "done": "Gennemført",
+      "steps": "{n} af 4 trin"
     },
     "grace": {
       "day": "Nådedag",
@@ -4029,7 +4032,6 @@
   },
   "menu": {
     "open": "Åbn menuen",
-    "discover": "Opdag",
     "seeProfile": "Se min profil"
   },
   "me": {
@@ -4041,11 +4043,7 @@
     "steps": "Trin",
     "timeMonth": "Med Gud denne måned",
     "nextStep": "næste: {name}",
-    "soulsDue": "{n} at kontakte igen",
-    "souls(plural, param=n)": {
-      "one": "{n} person",
-      "other": "{n} personer"
-    }
+    "soulsDue": "{n} at kontakte igen"
   },
   "invite": {
     "menuTitle": "Invitér venner",
@@ -4086,6 +4084,7 @@
     "alreadyMember": "Du har allerede en konto: denne invitation er til nye medlemmer."
   },
   "settings": {
+    "hideNumbersText": "Din rapport og din stribe forbliver skjult på startskærmen",
     "analytics": "Hjælp med at forbedre appen",
     "analyticsText": "Brugsstatistik, uden dit navn, dit nummer eller det, du skriver",
     "title": "Indstillinger",
@@ -4100,7 +4099,6 @@
   },
   "reading": {
     "title": "Min læsning",
-    "moreSubtitle": "De bøger, du læser, side for side",
     "moreCount(plural, param=n)": {
       "one": "{n} bog i gang",
       "other": "{n} bøger i gang"
@@ -4409,15 +4407,15 @@
     "steps": {
       "homeDay": {
         "title": "Din dag med et blik",
-        "text": "Den gyldne ring fyldes op med din daglige rapport. Ved siden af: dine mål, dine retræter, din stribe og dagene i din uge."
+        "text": "Den gyldne ring fyldes op med din daglige rapport. Nedenunder: dagene i din uge og din stribe."
       },
       "homeReport": {
         "title": "Dagens rapport",
         "text": "Start den her, eller fortsæt, hvor du slap. Den gemmes også uden forbindelse."
       },
       "homeShortcuts": {
-        "title": "Salmer og bøn",
-        "text": "Fællesskabets salmebøger og dine retræter på 15 minutter er kun et tryk væk."
+        "title": "Mine områder",
+        "text": "Bøn, salmer, undervisning, noter, økonomi… hver især kun et tryk væk. “Se alle” viser dem alle."
       },
       "homeBell": {
         "title": "Meddelelser",
@@ -4476,8 +4474,8 @@
         "text": "Din stribe, dine trin og din tid med Gud denne måned. De er dine: du vælger, hvad du deler."
       },
       "youDiscover": {
-        "title": "Opdag",
-        "text": "Begivenheder, vores tjeneste, lydundervisning og fællesskabets dokumenter."
+        "title": "Dine værktøjer er på startskærmen",
+        "text": "Noter, økonomi, faste, læsning…: “Mine områder” samler dem alle."
       },
       "youSettings": {
         "title": "Indstillinger",
@@ -4579,7 +4577,6 @@
   },
   "books": {
     "title": "Bøger",
-    "moreSubtitle": "Kataloget fra ZTF Books",
     "search": "Titel, forfatter eller emne",
     "free": "Gratis",
     "freeRow": "Læs gratis",

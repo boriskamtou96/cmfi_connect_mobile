@@ -50,6 +50,7 @@ class TranslationsUk extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$uk miniPlayer = _Translations$miniPlayer$uk._(_root);
 	@override late final _Translations$globalSearch$uk globalSearch = _Translations$globalSearch$uk._(_root);
 	@override late final _Translations$home$uk home = _Translations$home$uk._(_root);
+	@override late final _Translations$spaces$uk spaces = _Translations$spaces$uk._(_root);
 	@override late final _Translations$reports$uk reports = _Translations$reports$uk._(_root);
 	@override late final _Translations$reminder$uk reminder = _Translations$reminder$uk._(_root);
 	@override late final _Translations$export$uk export = _Translations$export$uk._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$uk extends Translations$home$fr {
 	@override String get weekTitle => 'Твій тиждень';
 	@override String get community => 'Зараз у CMFI';
 	@override String get eventsTitle => 'Події';
-	@override String get hymnsTitle => 'Гімни';
-	@override String get hymnsOpen => 'Відкрити збірник гімнів';
 	@override String get continueMyReport => 'Продовжити мій звіт';
 	@override String get startMyReport => 'Почати мій звіт';
 	@override String get items => 'пункти';
@@ -326,7 +325,6 @@ class _Translations$home$uk extends Translations$home$fr {
 	@override String get retreatsTitle => 'Ретрити';
 	@override String retreatsValue({required Object n}) => '${n} з 4';
 	@override String get streakTitle => 'Серія';
-	@override String get resume => 'Продовж з того місця, де зупинився(лась)';
 	@override String hymnNumber({required Object number}) => 'Гімн № ${number}';
 	@override String get seeAll => 'Показати все';
 	@override String get retreatsDone => '4 ретрити дня завершено';
@@ -350,9 +348,25 @@ class _Translations$home$uk extends Translations$home$fr {
 		many: '${n} людей сьогодні',
 		other: '${n} людини сьогодні',
 	);
-	@override String timeToday({required Object time}) => 'Сьогодні ${time} з Богом';
-	@override String get timeTodayNone => 'Сьогодні ще не відзначено часу з Богом';
 	@override String timeSpoken({required Object time}) => 'Час з Богом: ${time}';
+	@override String get myReport => 'Мій звіт';
+	@override String timeWithGod({required Object time}) => '${time} з Богом';
+}
+
+// Path: spaces
+class _Translations$spaces$uk extends Translations$spaces$fr {
+	_Translations$spaces$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Мої розділи';
+	@override String get moreSubtitle => 'Нотатки, фінанси, пости, читання…';
+	@override String get pray => 'Молитися';
+	@override String get read => 'Читати й слухати';
+	@override String get write => 'Писати';
+	@override String get serve => 'Служити й керувати';
+	@override late final _Translations$spaces$short$uk short = _Translations$spaces$short$uk._(_root);
 }
 
 // Path: reports
@@ -2264,7 +2278,6 @@ class _Translations$souls$uk extends Translations$souls$fr {
 		other: 'Сьогодні треба зв\'язатися з ${n} людини.',
 	);
 	@override String get reminderChannel => 'Опіка над душами';
-	@override String get moreSubtitle => 'Люди, яким ти благовістиш';
 	@override String get prayToday => 'Сьогодні молись за';
 	@override String get prayerReminder => 'Нагадувати щоранку';
 	@override String get prayerReminderAt => 'Час нагадування про молитву';
@@ -2281,7 +2294,6 @@ class _Translations$notebook$uk extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Мій зошит';
-	@override String get moreSubtitle => 'Служіння, навчання, що ти береш із собою';
 	@override String get add => 'Новий запис';
 	@override String get search => 'Шукати в моїх записах…';
 	@override String get empty => 'Записуй тут, що ти береш зі служіння чи навчання і що хочеш застосувати на ділі.';
@@ -2329,7 +2341,6 @@ class _Translations$sermons$uk extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Мої проповіді';
-	@override String get moreSubtitle => 'Готуй, проповідуй і зберігай свої послання';
 	@override String get add => 'Нова проповідь';
 	@override String get search => 'Шукати проповідь…';
 	@override String get empty => 'Підготуй тут своє наступне послання: план, вірші, нотатки. А потім проповідуй просто з телефона.';
@@ -2378,7 +2389,6 @@ class _Translations$finances$uk extends Translations$finances$fr {
 	@override String get reminderBody => 'Місяць добігає кінця: виділи дві хвилини, щоб переглянути його перед Богом.';
 	@override String get reminderChannel => 'Щомісячний фінансовий підсумок';
 	@override String get title => 'Мої фінанси';
-	@override String get moreSubtitle => 'Десятина, бюджет, заощадження та борги';
 	@override String stepOf({required Object n, required Object total}) => 'Крок ${n} з ${total}';
 	@override String get next => 'Далі';
 	@override String get commit => 'Я зобов\'язуюся';
@@ -2519,7 +2529,6 @@ class _Translations$fasts$uk extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Мої пости';
 	@override String get intro => 'Відділи себе для Бога: вибери свій піст і те, за що постиш. Кожен виконаний день зараховується у твоєму звіті.';
-	@override String get moreSubtitle => 'Повний або частковий піст, що рахується щодня';
 	@override String get kind => 'Твій піст';
 	@override Map<String, String> get kinds => {
 		'full': 'Повний піст',
@@ -2672,7 +2681,6 @@ class _Translations$menu$uk extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Відкрити меню';
-	@override String get discover => 'Відкривай';
 	@override String get seeProfile => 'Переглянути мій профіль';
 }
 
@@ -2692,12 +2700,6 @@ class _Translations$me$uk extends Translations$me$fr {
 	@override String get timeMonth => 'З Богом цього місяця';
 	@override String nextStep({required Object name}) => 'далі: ${name}';
 	@override String soulsDue({required Object n}) => '${n}: зв\'язатися знову';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
-		one: '${n} людина',
-		few: '${n} людини',
-		many: '${n} людей',
-		other: '${n} людини',
-	);
 }
 
 // Path: invite
@@ -2722,6 +2724,7 @@ class _Translations$settings$uk extends Translations$settings$fr {
 	final TranslationsUk _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Твій звіт і серія лишаються прихованими на головному екрані';
 	@override String get analytics => 'Допомогти покращити застосунок';
 	@override String get analyticsText => 'Статистика використання, без твого імені, номера й того, що ти пишеш';
 	@override String get title => 'Налаштування';
@@ -2743,7 +2746,6 @@ class _Translations$reading$uk extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Моє читання';
-	@override String get moreSubtitle => 'Книги, які ти читаєш, сторінка за сторінкою';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n,
 		one: '${n} книга в процесі',
 		few: '${n} книги в процесі',
@@ -3065,7 +3067,6 @@ class _Translations$books$uk extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Книги';
-	@override String get moreSubtitle => 'Каталог ZTF Books';
 	@override String get search => 'Назва, автор або тема';
 	@override String get free => 'Безкоштовно';
 	@override String get freeRow => 'Читати безкоштовно';
@@ -3344,6 +3345,20 @@ class _Translations$globalSearch$kinds$uk extends Translations$globalSearch$kind
 	@override String get documents => 'Документи';
 	@override String get events => 'Події';
 	@override String get prayer => 'Теми молитви';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$uk extends Translations$spaces$short$fr {
+	_Translations$spaces$short$uk._(TranslationsUk root) : this._root = root, super.internal(root);
+
+	final TranslationsUk _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Нотатки';
+	@override String get sermons => 'Проповіді';
+	@override String get finances => 'Фінанси';
+	@override String get fasts => 'Пости';
+	@override String get reading => 'Читання';
 }
 
 // Path: reports.tabs
@@ -5448,15 +5463,11 @@ class _Translations$journey$daily$uk extends Translations$journey$daily$fr {
 	final TranslationsUk _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Твої 4 кроки дня';
-	@override String progress({required Object n}) => '${n} з 4';
-	@override String get report => 'Заповнити мій звіт';
-	@override String get prayer => 'Пройти молитовний ретрит';
 	@override String get word => 'Прочитати розділ Біблії';
-	@override String get wordPlan => 'Прочитати розділи з плану';
 	@override String get meditation => 'Поміркувати над Словом';
 	@override String get allDone => 'Усі чотири кроки виконано. Гарного дня з Богом!';
 	@override String get done => 'Готово';
+	@override String steps({required Object n}) => '${n} з 4 кроків';
 }
 
 // Path: journey.grace
@@ -6524,7 +6535,7 @@ class _Translations$tour$steps$homeDay$uk extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Твій день з першого погляду';
-	@override String get text => 'Золоте кільце заповнюється разом із твоїм щоденним звітом. Поруч: твої цілі, ретрити, серія та дні твого тижня.';
+	@override String get text => 'Золоте кільце заповнюється разом із твоїм щоденним звітом. Нижче: дні твого тижня й твоя серія.';
 }
 
 // Path: tour.steps.homeReport
@@ -6545,8 +6556,8 @@ class _Translations$tour$steps$homeShortcuts$uk extends Translations$tour$steps$
 	final TranslationsUk _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Гімни й молитва';
-	@override String get text => 'Збірники гімнів спільноти та твої 15-хвилинні ретрити за один дотик.';
+	@override String get title => 'Мої розділи';
+	@override String get text => 'Молитва, гімни, повчання, нотатки, фінанси… до кожного — один дотик. «Показати все» показує всі.';
 }
 
 // Path: tour.steps.homeBell
@@ -6710,8 +6721,8 @@ class _Translations$tour$steps$youDiscover$uk extends Translations$tour$steps$yo
 	final TranslationsUk _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Відкривай';
-	@override String get text => 'Події, наше служіння, аудіоповчання й документи спільноти.';
+	@override String get title => 'Твої інструменти на головному екрані';
+	@override String get text => 'Нотатки, фінанси, пости, читання…: «Мої розділи» збирає їх разом.';
 }
 
 // Path: tour.steps.youSettings
@@ -7229,8 +7240,6 @@ extension on TranslationsUk {
 			'home.weekTitle' => 'Твій тиждень',
 			'home.community' => 'Зараз у CMFI',
 			'home.eventsTitle' => 'Події',
-			'home.hymnsTitle' => 'Гімни',
-			'home.hymnsOpen' => 'Відкрити збірник гімнів',
 			'home.continueMyReport' => 'Продовжити мій звіт',
 			'home.startMyReport' => 'Почати мій звіт',
 			'home.items' => 'пункти',
@@ -7238,7 +7247,6 @@ extension on TranslationsUk {
 			'home.retreatsTitle' => 'Ретрити',
 			'home.retreatsValue' => ({required Object n}) => '${n} з 4',
 			'home.streakTitle' => 'Серія',
-			'home.resume' => 'Продовж з того місця, де зупинився(лась)',
 			'home.hymnNumber' => ({required Object number}) => 'Гімн № ${number}',
 			'home.seeAll' => 'Показати все',
 			'home.retreatsDone' => '4 ретрити дня завершено',
@@ -7252,9 +7260,20 @@ extension on TranslationsUk {
 			'home.soulsTitle' => 'Душі, з якими варто зв\'язатися знову',
 			'home.listenTitle' => 'Повчання',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} людина сьогодні', few: '${n} людини сьогодні', many: '${n} людей сьогодні', other: '${n} людини сьогодні', ), 
-			'home.timeToday' => ({required Object time}) => 'Сьогодні ${time} з Богом',
-			'home.timeTodayNone' => 'Сьогодні ще не відзначено часу з Богом',
 			'home.timeSpoken' => ({required Object time}) => 'Час з Богом: ${time}',
+			'home.myReport' => 'Мій звіт',
+			'home.timeWithGod' => ({required Object time}) => '${time} з Богом',
+			'spaces.title' => 'Мої розділи',
+			'spaces.moreSubtitle' => 'Нотатки, фінанси, пости, читання…',
+			'spaces.pray' => 'Молитися',
+			'spaces.read' => 'Читати й слухати',
+			'spaces.write' => 'Писати',
+			'spaces.serve' => 'Служити й керувати',
+			'spaces.short.notes' => 'Нотатки',
+			'spaces.short.sermons' => 'Проповіді',
+			'spaces.short.finances' => 'Фінанси',
+			'spaces.short.fasts' => 'Пости',
+			'spaces.short.reading' => 'Читання',
 			'reports.title' => 'Щоденний звіт',
 			'reports.myItems' => 'Мої пункти',
 			'reports.tabs.today' => 'Сьогодні',
@@ -7490,6 +7509,8 @@ extension on TranslationsUk {
 			'newItem.duration' => 'Тривалість',
 			'newItem.durationHint' => 'У годинах і хвилинах',
 			'newItem.noMeasure' => 'Вибери хоча б одну міру: кількість, тривалість або обидві.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Попередній перегляд у твоєму звіті',
 			'newItem.previewCode' => 'КОД',
 			'newItem.previewLabel' => 'Назва пункту',
@@ -7498,8 +7519,6 @@ extension on TranslationsUk {
 			'newItem.codeTaken' => 'Цей код уже використовується стандартним пунктом або одним із твоїх (навіть архівованим).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Євангелізація',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Редагувати пункт',
 			'newItem.save' => 'Зберегти',
 			'newItem.saved' => ({required Object code}) => '${code} оновлено.',
@@ -8004,6 +8023,8 @@ extension on TranslationsUk {
 			'premium.moreSubtitle' => 'Віджет, твій рік, повчання офлайн, необмежені пункти',
 			'premium.become' => 'Отримати Premium',
 			'premium.moreActive' => 'Активно',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Розблокувати з Premium',
 			'premium.termsShort' => 'Умови',
 			'premium.crown' => 'Учасник Premium',
@@ -8012,8 +8033,6 @@ extension on TranslationsUk {
 			'premium.yearTitle' => '«Твій рік з Богом»',
 			'premium.yearText' => 'Історія твого року: твоя вірність, твій час молитви, твої найкращі моменти, щоб зберегти й поділитися.',
 			'premium.freeForAll' => 'Біблія, молитва, ретрити, звіт і гімни залишаються безкоштовними для всіх.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'З Premium',
 			'premium.end.channel' => 'Завершення Premium',
 			'premium.end.weekTitle' => 'Твій Premium скоро завершиться',
@@ -8518,6 +8537,8 @@ extension on TranslationsUk {
 			'bible.searchHint' => 'Слово або «Івана 3:16»',
 			'bible.searchTip' => 'Шукай слово («любов») або переходь одразу до уривка («Псалом 23», «Івана 3:16»).',
 			'bible.searchNone' => 'Жоден вірш не містить цих слів.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} вірш', few: '${n} вірші', many: '${n} віршів', other: '${n} вірша', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Перші ${n} віршів',
 			'bible.searchNeedsDownload' => 'Щоб шукати слова в усій Біблії, завантаж її. Уривок уже можна ввести: «Івана 3:16».',
@@ -8526,8 +8547,6 @@ extension on TranslationsUk {
 			'bible.searchThemesAll' => 'Показати все',
 			'bible.open' => ({required Object reference}) => 'Відкрити ${reference}',
 			'bible.previous' => 'Попередній розділ',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Наступний розділ',
 			'bible.markRead' => 'Я прочитав(ла) цей розділ',
 			'bible.markedRead' => 'Прочитано сьогодні',
@@ -9032,6 +9051,8 @@ extension on TranslationsUk {
 			'documents.empty' => 'Документів ще немає. Тут з\'являтимуться документи, які публікує спільнота.',
 			'documents.none' => 'Жоден документ не відповідає твоєму пошуку.',
 			'documents.sizeKb' => ({required Object n}) => '${n} КБ',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} МБ',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9040,8 +9061,6 @@ extension on TranslationsUk {
 			'documents.share' => 'Поділитися',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} документ', few: '${n} документи', many: '${n} документів', other: '${n} документа', ), 
 			'documents.more' => 'Показати більше',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Керування документами',
 			'documents.admin.manage' => 'Керувати документами',
 			'documents.admin.create' => 'Новий документ',
@@ -9413,7 +9432,6 @@ extension on TranslationsUk {
 			'souls.reminderTitle' => 'Опіка над душами',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Сьогодні треба зв\'язатися з ${n} людиною.', few: 'Сьогодні треба зв\'язатися з ${n} людьми.', many: 'Сьогодні треба зв\'язатися з ${n} людьми.', other: 'Сьогодні треба зв\'язатися з ${n} людини.', ), 
 			'souls.reminderChannel' => 'Опіка над душами',
-			'souls.moreSubtitle' => 'Люди, яким ти благовістиш',
 			'souls.prayToday' => 'Сьогодні молись за',
 			'souls.prayerReminder' => 'Нагадувати щоранку',
 			'souls.prayerReminderAt' => 'Час нагадування про молитву',
@@ -9421,7 +9439,6 @@ extension on TranslationsUk {
 			'souls.prayerBody' => 'Знайди хвилинку, щоб помолитися за сьогоднішню людину.',
 			'souls.prayerChannel' => 'Молитва за душі',
 			'notebook.title' => 'Мій зошит',
-			'notebook.moreSubtitle' => 'Служіння, навчання, що ти береш із собою',
 			'notebook.add' => 'Новий запис',
 			'notebook.search' => 'Шукати в моїх записах…',
 			'notebook.empty' => 'Записуй тут, що ти береш зі служіння чи навчання і що хочеш застосувати на ділі.',
@@ -9460,7 +9477,6 @@ extension on TranslationsUk {
 			'notebook.saved' => 'Збережено',
 			'notebook.resume' => 'Продовжити запис',
 			'sermons.title' => 'Мої проповіді',
-			'sermons.moreSubtitle' => 'Готуй, проповідуй і зберігай свої послання',
 			'sermons.add' => 'Нова проповідь',
 			'sermons.search' => 'Шукати проповідь…',
 			'sermons.empty' => 'Підготуй тут своє наступне послання: план, вірші, нотатки. А потім проповідуй просто з телефона.',
@@ -9505,7 +9521,6 @@ extension on TranslationsUk {
 			'finances.reminderBody' => 'Місяць добігає кінця: виділи дві хвилини, щоб переглянути його перед Богом.',
 			'finances.reminderChannel' => 'Щомісячний фінансовий підсумок',
 			'finances.title' => 'Мої фінанси',
-			'finances.moreSubtitle' => 'Десятина, бюджет, заощадження та борги',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Крок ${n} з ${total}',
 			'finances.next' => 'Далі',
 			'finances.commit' => 'Я зобов\'язуюся',
@@ -9550,12 +9565,12 @@ extension on TranslationsUk {
 			'finances.income' => 'Дохід',
 			'finances.titheDue' => 'Десятина до сплати цього місяця',
 			'finances.titheAhead' => 'Десятина: з випередженням',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Віддана десятина',
 			'finances.offeringGiven' => 'Пожертва',
 			'finances.faithful' => 'Вірний у десятині',
 			'finances.left' => ({required Object amount}) => 'Залишилося ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Перевищено на ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Заплановано на «${name}»',
 			'finances.plannedLabel' => 'Сума, запланована на цей місяць',
@@ -9932,7 +9947,6 @@ extension on TranslationsUk {
 			'finances.offline.logoutText' => 'Зміни, зроблені без мережі в розділі «Мої фінанси», ще не надіслано. Якщо вийти зараз, вони будуть втрачені.',
 			'fasts.title' => 'Мої пости',
 			'fasts.intro' => 'Відділи себе для Бога: вибери свій піст і те, за що постиш. Кожен виконаний день зараховується у твоєму звіті.',
-			'fasts.moreSubtitle' => 'Повний або частковий піст, що рахується щодня',
 			'fasts.kind' => 'Твій піст',
 			'fasts.kinds.full' => 'Повний піст',
 			'fasts.kinds.partial' => 'Частковий піст',
@@ -10042,15 +10056,11 @@ extension on TranslationsUk {
 			'journey.steps.firstSending.text' => 'Надішли свій звіт лідеру в застосунку.',
 			'journey.steps.firstEncouragement.title' => 'Підбадьорювач',
 			'journey.steps.firstEncouragement.text' => 'Надішли слово підбадьорення учневі.',
-			'journey.daily.title' => 'Твої 4 кроки дня',
-			'journey.daily.progress' => ({required Object n}) => '${n} з 4',
-			'journey.daily.report' => 'Заповнити мій звіт',
-			'journey.daily.prayer' => 'Пройти молитовний ретрит',
 			'journey.daily.word' => 'Прочитати розділ Біблії',
-			'journey.daily.wordPlan' => 'Прочитати розділи з плану',
 			'journey.daily.meditation' => 'Поміркувати над Словом',
 			'journey.daily.allDone' => 'Усі чотири кроки виконано. Гарного дня з Богом!',
 			'journey.daily.done' => 'Готово',
+			'journey.daily.steps' => ({required Object n}) => '${n} з 4 кроків',
 			'journey.grace.day' => 'День благодаті',
 			'journey.grace.used' => ({required Object day}) => 'День благодаті ${day}: твоя серія триває.',
 			'journey.grace.title' => 'День благодаті',
@@ -10068,9 +10078,9 @@ extension on TranslationsUk {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} день', few: 'Лишилось ${n} дні', many: 'Лишилось ${n} днів', other: 'Лишилось ${n} дня', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} повний день', few: 'Лишилось ${n} повні дні', many: 'Лишилось ${n} повних днів', other: 'Лишилось ${n} повного дня', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} ретрит', few: 'Лишилось ${n} ретрити', many: 'Лишилось ${n} ретритів', other: 'Лишилось ${n} ретриту', ), 
+			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} розділ', few: 'Лишилось ${n} розділи', many: 'Лишилось ${n} розділів', other: 'Лишилось ${n} розділу', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишився ${n} розділ', few: 'Лишилось ${n} розділи', many: 'Лишилось ${n} розділів', other: 'Лишилось ${n} розділу', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: 'Лишилась ${n} душа', few: 'Лишилось ${n} душі', many: 'Лишилось ${n} душ', other: 'Лишилось ${n} душі', ), 
 			'gamification.cap.title' => 'Мета цього тижня',
 			'gamification.cap.intro' => 'Вибери мету на тиждень. Вона твоя і завершується разом із тижнем, нічого не забираючи.',
@@ -10105,7 +10115,6 @@ extension on TranslationsUk {
 			'gamification.collective.noDisciples' => 'Цей шлях проходять і разом: коли ти супроводжуватимеш учнів, їхня хода цього тижня з\'явиться тут, без імен.',
 			'gamification.collective.anonymous' => 'Загальний підсумок для групи, без імен і без рейтингу.',
 			'menu.open' => 'Відкрити меню',
-			'menu.discover' => 'Відкривай',
 			'menu.seeProfile' => 'Переглянути мій профіль',
 			'me.title' => 'Мій профіль',
 			'me.firstDay' => 'Заповни свій перший звіт: твоя серія починається сьогодні.',
@@ -10116,7 +10125,6 @@ extension on TranslationsUk {
 			'me.timeMonth' => 'З Богом цього місяця',
 			'me.nextStep' => ({required Object name}) => 'далі: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n}: зв\'язатися знову',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} людина', few: '${n} людини', many: '${n} людей', other: '${n} людини', ), 
 			'invite.menuTitle' => 'Запросити друзів',
 			'invite.menuSubtitle' => '1 місяць Premium кожному після їхнього першого тижня',
 			'invite.renameWarning' => 'Якщо ти його зміниш, уже надіслані посилання-запрошення перестануть працювати.',
@@ -10140,6 +10148,7 @@ extension on TranslationsUk {
 			'invite.field.disciple' => ({required Object name}) => '${name} стає моїм наставником · бачитиме мої звіти',
 			'invite.field.request' => ({required Object name}) => '${name} отримає твій запит.',
 			'invite.alreadyMember' => 'У тебе вже є акаунт: це запрошення для нових учасників.',
+			'settings.hideNumbersText' => 'Твій звіт і серія лишаються прихованими на головному екрані',
 			'settings.analytics' => 'Допомогти покращити застосунок',
 			'settings.analyticsText' => 'Статистика використання, без твого імені, номера й того, що ти пишеш',
 			'settings.title' => 'Налаштування',
@@ -10152,7 +10161,6 @@ extension on TranslationsUk {
 			'settings.storage' => 'Сховище',
 			'settings.bibleAudio' => 'Завантажена аудіобіблія',
 			'reading.title' => 'Моє читання',
-			'reading.moreSubtitle' => 'Книги, які ти читаєш, сторінка за сторінкою',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('uk'))(n, one: '${n} книга в процесі', few: '${n} книги в процесі', many: '${n} книг у процесі', other: '${n} книги в процесі', ), 
 			'reading.add' => 'Додати книгу',
 			'reading.reading' => 'Читаю',
@@ -10388,11 +10396,11 @@ extension on TranslationsUk {
 			'tour.spaces.documents' => 'Наші документи',
 			'tour.spaces.notifications' => 'Сповіщення',
 			'tour.steps.homeDay.title' => 'Твій день з першого погляду',
-			'tour.steps.homeDay.text' => 'Золоте кільце заповнюється разом із твоїм щоденним звітом. Поруч: твої цілі, ретрити, серія та дні твого тижня.',
+			'tour.steps.homeDay.text' => 'Золоте кільце заповнюється разом із твоїм щоденним звітом. Нижче: дні твого тижня й твоя серія.',
 			'tour.steps.homeReport.title' => 'Звіт на сьогодні',
 			'tour.steps.homeReport.text' => 'Почни його тут або продовж з того місця, де зупинився(лась). Він зберігається навіть без зв\'язку.',
-			'tour.steps.homeShortcuts.title' => 'Гімни й молитва',
-			'tour.steps.homeShortcuts.text' => 'Збірники гімнів спільноти та твої 15-хвилинні ретрити за один дотик.',
+			'tour.steps.homeShortcuts.title' => 'Мої розділи',
+			'tour.steps.homeShortcuts.text' => 'Молитва, гімни, повчання, нотатки, фінанси… до кожного — один дотик. «Показати все» показує всі.',
 			'tour.steps.homeBell.title' => 'Оголошення',
 			'tour.steps.homeBell.text' => 'Дзвіночок приносить новини від твоїх лідерів; значок підкаже, коли є щось нове.',
 			'tour.steps.reportsViews.title' => 'Сьогодні, Історія, Підсумок',
@@ -10421,8 +10429,8 @@ extension on TranslationsUk {
 			'tour.steps.youCard.text' => 'Твоє фото, ім\'я та ім\'я користувача: брати й сестри знаходять тебе за іменем користувача.',
 			'tour.steps.youNumbers.title' => 'Твоя хода',
 			'tour.steps.youNumbers.text' => 'Твоя серія, твої кроки й час з Богом цього місяця. Вони твої: ти вирішуєш, чим ділитися.',
-			'tour.steps.youDiscover.title' => 'Відкривай',
-			'tour.steps.youDiscover.text' => 'Події, наше служіння, аудіоповчання й документи спільноти.',
+			'tour.steps.youDiscover.title' => 'Твої інструменти на головному екрані',
+			'tour.steps.youDiscover.text' => 'Нотатки, фінанси, пости, читання…: «Мої розділи» збирає їх разом.',
 			'tour.steps.youSettings.title' => 'Налаштування',
 			'tour.steps.youSettings.text' => 'Нагадування, вигляд, мова… і спосіб знову переглянути ці огляди будь-коли.',
 			'tour.steps.prayerToday.title' => 'Молитва на сьогодні',
@@ -10472,7 +10480,6 @@ extension on TranslationsUk {
 			'tour.steps.notificationsInbox.title' => 'Оголошення',
 			'tour.steps.notificationsInbox.text' => 'Новини від твоїх лідерів надходять сюди, з їхніми зображеннями та PDF.',
 			'books.title' => 'Книги',
-			'books.moreSubtitle' => 'Каталог ZTF Books',
 			'books.search' => 'Назва, автор або тема',
 			'books.free' => 'Безкоштовно',
 			'books.freeRow' => 'Читати безкоштовно',

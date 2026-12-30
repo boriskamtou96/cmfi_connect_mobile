@@ -50,6 +50,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$nl miniPlayer = _Translations$miniPlayer$nl._(_root);
 	@override late final _Translations$globalSearch$nl globalSearch = _Translations$globalSearch$nl._(_root);
 	@override late final _Translations$home$nl home = _Translations$home$nl._(_root);
+	@override late final _Translations$spaces$nl spaces = _Translations$spaces$nl._(_root);
 	@override late final _Translations$reports$nl reports = _Translations$reports$nl._(_root);
 	@override late final _Translations$reminder$nl reminder = _Translations$reminder$nl._(_root);
 	@override late final _Translations$export$nl export = _Translations$export$nl._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$nl extends Translations$home$fr {
 	@override String get weekTitle => 'Jouw week';
 	@override String get community => 'Nu bij CMFI';
 	@override String get eventsTitle => 'Evenementen';
-	@override String get hymnsTitle => 'Liederen';
-	@override String get hymnsOpen => 'Open het liedboek';
 	@override String get continueMyReport => 'Mijn rapport voortzetten';
 	@override String get startMyReport => 'Mijn rapport beginnen';
 	@override String get items => 'items';
@@ -326,7 +325,6 @@ class _Translations$home$nl extends Translations$home$fr {
 	@override String get retreatsTitle => 'Retraites';
 	@override String retreatsValue({required Object n}) => '${n} van 4';
 	@override String get streakTitle => 'Reeks';
-	@override String get resume => 'Ga verder waar je gebleven was';
 	@override String hymnNumber({required Object number}) => 'Lied nr. ${number}';
 	@override String get seeAll => 'Alles bekijken';
 	@override String get retreatsDone => 'De 4 retraites van de dag zijn gedaan';
@@ -346,9 +344,25 @@ class _Translations$home$nl extends Translations$home$fr {
 		one: '${n} persoon vandaag',
 		other: '${n} personen vandaag',
 	);
-	@override String timeToday({required Object time}) => 'Vandaag ${time} met God';
-	@override String get timeTodayNone => 'Vandaag nog geen tijd met God genoteerd';
 	@override String timeSpoken({required Object time}) => 'Tijd met God: ${time}';
+	@override String get myReport => 'Mijn rapport';
+	@override String timeWithGod({required Object time}) => '${time} met God';
+}
+
+// Path: spaces
+class _Translations$spaces$nl extends Translations$spaces$fr {
+	_Translations$spaces$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mijn ruimtes';
+	@override String get moreSubtitle => 'Notities, financiën, vasten, lezen…';
+	@override String get pray => 'Bidden';
+	@override String get read => 'Lezen en luisteren';
+	@override String get write => 'Schrijven';
+	@override String get serve => 'Dienen en beheren';
+	@override late final _Translations$spaces$short$nl short = _Translations$spaces$short$nl._(_root);
 }
 
 // Path: reports
@@ -2080,7 +2094,6 @@ class _Translations$souls$nl extends Translations$souls$fr {
 		other: '${n} personen om vandaag te contacteren.',
 	);
 	@override String get reminderChannel => 'Zielenwerk';
-	@override String get moreSubtitle => 'De mensen aan wie je het Evangelie deelt';
 	@override String get prayToday => 'Bid vandaag voor';
 	@override String get prayerReminder => 'Herinner me elke ochtend';
 	@override String get prayerReminderAt => 'Tijd van de gebedsherinnering';
@@ -2097,7 +2110,6 @@ class _Translations$notebook$nl extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Mijn notitieboek';
-	@override String get moreSubtitle => 'Diensten, onderwijs, wat je bijblijft';
 	@override String get add => 'Nieuwe notitie';
 	@override String get search => 'Zoeken in mijn notities…';
 	@override String get empty => 'Schrijf hier op wat je bijblijft van een dienst of een onderwijzing, en wat je in praktijk wilt brengen.';
@@ -2145,7 +2157,6 @@ class _Translations$sermons$nl extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Mijn preken';
-	@override String get moreSubtitle => 'Bereid je boodschappen voor, preek en bewaar ze';
 	@override String get add => 'Nieuwe preek';
 	@override String get search => 'Zoek een preek…';
 	@override String get empty => 'Bereid hier je volgende boodschap voor: je opzet, de verzen, je notities. Preek hem daarna vanaf je telefoon.';
@@ -2192,7 +2203,6 @@ class _Translations$finances$nl extends Translations$finances$fr {
 	@override String get reminderBody => 'De maand loopt ten einde: neem twee minuten om haar voor Gods aangezicht door te nemen.';
 	@override String get reminderChannel => 'Maandelijkse financiële terugblik';
 	@override String get title => 'Mijn financiën';
-	@override String get moreSubtitle => 'Tiende, budget, sparen en schulden';
 	@override String stepOf({required Object n, required Object total}) => 'Stap ${n} van ${total}';
 	@override String get next => 'Volgende';
 	@override String get commit => 'Ik neem het voor';
@@ -2331,7 +2341,6 @@ class _Translations$fasts$nl extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Mijn vasten';
 	@override String get intro => 'Zonder jezelf af voor God: kies je vasten en waarvoor je vast. Elke dag die je volhoudt, telt mee in je rapport.';
-	@override String get moreSubtitle => 'Volledig of gedeeltelijk vasten, per dag geteld';
 	@override String get kind => 'Jouw vasten';
 	@override Map<String, String> get kinds => {
 		'full': 'Volledig vasten',
@@ -2478,7 +2487,6 @@ class _Translations$menu$nl extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Het menu openen';
-	@override String get discover => 'Ontdekken';
 	@override String get seeProfile => 'Mijn profiel bekijken';
 }
 
@@ -2498,10 +2506,6 @@ class _Translations$me$nl extends Translations$me$fr {
 	@override String get timeMonth => 'Met God deze maand';
 	@override String nextStep({required Object name}) => 'volgende: ${name}';
 	@override String soulsDue({required Object n}) => '${n} opnieuw te contacteren';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
-		one: '${n} persoon',
-		other: '${n} personen',
-	);
 }
 
 // Path: invite
@@ -2526,6 +2530,7 @@ class _Translations$settings$nl extends Translations$settings$fr {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Je rapport en je reeks blijven verborgen op het startscherm';
 	@override String get analytics => 'Help de app te verbeteren';
 	@override String get analyticsText => 'Gebruiksstatistieken, zonder je naam, je nummer of wat je schrijft';
 	@override String get title => 'Instellingen';
@@ -2547,7 +2552,6 @@ class _Translations$reading$nl extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Mijn lezen';
-	@override String get moreSubtitle => 'De boeken die je leest, pagina na pagina';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
 		one: '${n} boek bezig',
 		other: '${n} boeken bezig',
@@ -2833,7 +2837,6 @@ class _Translations$books$nl extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Boeken';
-	@override String get moreSubtitle => 'De catalogus van ZTF Books';
 	@override String get search => 'Titel, auteur of thema';
 	@override String get free => 'Gratis';
 	@override String get freeRow => 'Gratis te lezen';
@@ -3110,6 +3113,20 @@ class _Translations$globalSearch$kinds$nl extends Translations$globalSearch$kind
 	@override String get documents => 'Documenten';
 	@override String get events => 'Evenementen';
 	@override String get prayer => 'Gebedspunten';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$nl extends Translations$spaces$short$fr {
+	_Translations$spaces$short$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Notities';
+	@override String get sermons => 'Preken';
+	@override String get finances => 'Financiën';
+	@override String get fasts => 'Vasten';
+	@override String get reading => 'Lezen';
 }
 
 // Path: reports.tabs
@@ -5157,15 +5174,11 @@ class _Translations$journey$daily$nl extends Translations$journey$daily$fr {
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Je 4 stappen van de dag';
-	@override String progress({required Object n}) => '${n} van 4';
-	@override String get report => 'Mijn rapport invullen';
-	@override String get prayer => 'Een gebedsretraite doen';
 	@override String get word => 'Een hoofdstuk van de Bijbel lezen';
-	@override String get wordPlan => 'De hoofdstukken van het plan lezen';
 	@override String get meditation => 'Mediteren over het Woord';
 	@override String get allDone => 'Alle vier de stappen zijn gedaan. Fijne dag met God!';
 	@override String get done => 'Gedaan';
+	@override String steps({required Object n}) => '${n} van 4 stappen';
 }
 
 // Path: journey.grace
@@ -6183,7 +6196,7 @@ class _Translations$tour$steps$homeDay$nl extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Je dag in één oogopslag';
-	@override String get text => 'De gouden ring vult zich met je dagrapport. Ernaast: je doelen, je retraites, je reeks en de dagen van je week.';
+	@override String get text => 'De gouden ring vult zich met je dagrapport. Eronder: de dagen van je week en je reeks.';
 }
 
 // Path: tour.steps.homeReport
@@ -6204,8 +6217,8 @@ class _Translations$tour$steps$homeShortcuts$nl extends Translations$tour$steps$
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Liederen en gebed';
-	@override String get text => 'De liedboeken van de gemeenschap en je retraites van 15 minuten zijn één tik verwijderd.';
+	@override String get title => 'Mijn ruimtes';
+	@override String get text => 'Gebed, liederen, onderwijs, notities, financiën… elk is één tik verwijderd. ‘Alles bekijken’ toont ze allemaal.';
 }
 
 // Path: tour.steps.homeBell
@@ -6369,8 +6382,8 @@ class _Translations$tour$steps$youDiscover$nl extends Translations$tour$steps$yo
 	final TranslationsNl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Ontdekken';
-	@override String get text => 'Evenementen, onze bediening, audio-onderwijs en de documenten van de gemeenschap.';
+	@override String get title => 'Je hulpmiddelen staan op het startscherm';
+	@override String get text => 'Notities, financiën, vasten, lezen…: ‘Mijn ruimtes’ brengt ze allemaal samen.';
 }
 
 // Path: tour.steps.youSettings
@@ -6888,8 +6901,6 @@ extension on TranslationsNl {
 			'home.weekTitle' => 'Jouw week',
 			'home.community' => 'Nu bij CMFI',
 			'home.eventsTitle' => 'Evenementen',
-			'home.hymnsTitle' => 'Liederen',
-			'home.hymnsOpen' => 'Open het liedboek',
 			'home.continueMyReport' => 'Mijn rapport voortzetten',
 			'home.startMyReport' => 'Mijn rapport beginnen',
 			'home.items' => 'items',
@@ -6897,7 +6908,6 @@ extension on TranslationsNl {
 			'home.retreatsTitle' => 'Retraites',
 			'home.retreatsValue' => ({required Object n}) => '${n} van 4',
 			'home.streakTitle' => 'Reeks',
-			'home.resume' => 'Ga verder waar je gebleven was',
 			'home.hymnNumber' => ({required Object number}) => 'Lied nr. ${number}',
 			'home.seeAll' => 'Alles bekijken',
 			'home.retreatsDone' => 'De 4 retraites van de dag zijn gedaan',
@@ -6911,9 +6921,20 @@ extension on TranslationsNl {
 			'home.soulsTitle' => 'Zielen om opnieuw te contacteren',
 			'home.listenTitle' => 'Onderwijs',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} persoon vandaag', other: '${n} personen vandaag', ), 
-			'home.timeToday' => ({required Object time}) => 'Vandaag ${time} met God',
-			'home.timeTodayNone' => 'Vandaag nog geen tijd met God genoteerd',
 			'home.timeSpoken' => ({required Object time}) => 'Tijd met God: ${time}',
+			'home.myReport' => 'Mijn rapport',
+			'home.timeWithGod' => ({required Object time}) => '${time} met God',
+			'spaces.title' => 'Mijn ruimtes',
+			'spaces.moreSubtitle' => 'Notities, financiën, vasten, lezen…',
+			'spaces.pray' => 'Bidden',
+			'spaces.read' => 'Lezen en luisteren',
+			'spaces.write' => 'Schrijven',
+			'spaces.serve' => 'Dienen en beheren',
+			'spaces.short.notes' => 'Notities',
+			'spaces.short.sermons' => 'Preken',
+			'spaces.short.finances' => 'Financiën',
+			'spaces.short.fasts' => 'Vasten',
+			'spaces.short.reading' => 'Lezen',
 			'reports.title' => 'Dagrapport',
 			'reports.myItems' => 'Mijn items',
 			'reports.tabs.today' => 'Vandaag',
@@ -7149,6 +7170,8 @@ extension on TranslationsNl {
 			'newItem.duration' => 'Een duur',
 			'newItem.durationHint' => 'In uren en minuten',
 			'newItem.noMeasure' => 'Kies minstens één meting: een hoeveelheid, een duur of allebei.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Voorbeeld in je rapport',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => 'Naam van het item',
@@ -7157,8 +7180,6 @@ extension on TranslationsNl {
 			'newItem.codeTaken' => 'Deze code is al in gebruik, door een standaarditem of door een van je items (ook gearchiveerd).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelisatie',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Het item bewerken',
 			'newItem.save' => 'Opslaan',
 			'newItem.saved' => ({required Object code}) => '${code} is bijgewerkt.',
@@ -7663,6 +7684,8 @@ extension on TranslationsNl {
 			'premium.moreSubtitle' => 'Widget, je jaar, onderwijs offline, onbeperkte items',
 			'premium.become' => 'Word Premium',
 			'premium.moreActive' => 'Actief',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Ontgrendel met Premium',
 			'premium.termsShort' => 'Voorwaarden',
 			'premium.crown' => 'Premium-lid',
@@ -7671,8 +7694,6 @@ extension on TranslationsNl {
 			'premium.yearTitle' => '“Jouw jaar met God”',
 			'premium.yearText' => 'Het verhaal van je jaar: je trouw, je gebedstijd, je hoogtepunten, om te bewaren en te delen.',
 			'premium.freeForAll' => 'De Bijbel, het gebed, de retraites, het rapport en de liederen blijven gratis voor iedereen.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Met Premium',
 			'premium.end.channel' => 'Einde van Premium',
 			'premium.end.weekTitle' => 'Je Premium eindigt binnenkort',
@@ -8177,6 +8198,8 @@ extension on TranslationsNl {
 			'bible.searchHint' => 'Een woord, of "Johannes 3:16"',
 			'bible.searchTip' => 'Zoek een woord ("liefde") of ga direct naar een passage ("Psalm 23", "Johannes 3:16").',
 			'bible.searchNone' => 'Geen enkel vers bevat deze woorden.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} vers', other: '${n} verzen', ), 
 			'bible.searchLimit' => ({required Object n}) => 'De eerste ${n} verzen',
 			'bible.searchNeedsDownload' => 'Om woorden in de hele Bijbel te zoeken, moet je hem downloaden. Een passage kun je al intypen: "Johannes 3:16".',
@@ -8185,8 +8208,6 @@ extension on TranslationsNl {
 			'bible.searchThemesAll' => 'Alles bekijken',
 			'bible.open' => ({required Object reference}) => '${reference} openen',
 			'bible.previous' => 'Vorig hoofdstuk',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Volgend hoofdstuk',
 			'bible.markRead' => 'Ik heb dit hoofdstuk gelezen',
 			'bible.markedRead' => 'Vandaag gelezen',
@@ -8691,6 +8712,8 @@ extension on TranslationsNl {
 			'documents.empty' => 'Nog geen document. De documenten die de gemeenschap publiceert, verschijnen hier.',
 			'documents.none' => 'Geen document past bij je zoekopdracht.',
 			'documents.sizeKb' => ({required Object n}) => '${n} kB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8699,8 +8722,6 @@ extension on TranslationsNl {
 			'documents.share' => 'Delen',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} document', other: '${n} documenten', ), 
 			'documents.more' => 'Meer tonen',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Documenten beheren',
 			'documents.admin.manage' => 'Documenten beheren',
 			'documents.admin.create' => 'Nieuw document',
@@ -9072,7 +9093,6 @@ extension on TranslationsNl {
 			'souls.reminderTitle' => 'Zielenwerk',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} persoon om vandaag te contacteren.', other: '${n} personen om vandaag te contacteren.', ), 
 			'souls.reminderChannel' => 'Zielenwerk',
-			'souls.moreSubtitle' => 'De mensen aan wie je het Evangelie deelt',
 			'souls.prayToday' => 'Bid vandaag voor',
 			'souls.prayerReminder' => 'Herinner me elke ochtend',
 			'souls.prayerReminderAt' => 'Tijd van de gebedsherinnering',
@@ -9080,7 +9100,6 @@ extension on TranslationsNl {
 			'souls.prayerBody' => 'Neem even de tijd om te bidden voor de persoon van vandaag.',
 			'souls.prayerChannel' => 'Gebed voor zielen',
 			'notebook.title' => 'Mijn notitieboek',
-			'notebook.moreSubtitle' => 'Diensten, onderwijs, wat je bijblijft',
 			'notebook.add' => 'Nieuwe notitie',
 			'notebook.search' => 'Zoeken in mijn notities…',
 			'notebook.empty' => 'Schrijf hier op wat je bijblijft van een dienst of een onderwijzing, en wat je in praktijk wilt brengen.',
@@ -9119,7 +9138,6 @@ extension on TranslationsNl {
 			'notebook.saved' => 'Opgeslagen',
 			'notebook.resume' => 'Verder met mijn notitie',
 			'sermons.title' => 'Mijn preken',
-			'sermons.moreSubtitle' => 'Bereid je boodschappen voor, preek en bewaar ze',
 			'sermons.add' => 'Nieuwe preek',
 			'sermons.search' => 'Zoek een preek…',
 			'sermons.empty' => 'Bereid hier je volgende boodschap voor: je opzet, de verzen, je notities. Preek hem daarna vanaf je telefoon.',
@@ -9164,7 +9182,6 @@ extension on TranslationsNl {
 			'finances.reminderBody' => 'De maand loopt ten einde: neem twee minuten om haar voor Gods aangezicht door te nemen.',
 			'finances.reminderChannel' => 'Maandelijkse financiële terugblik',
 			'finances.title' => 'Mijn financiën',
-			'finances.moreSubtitle' => 'Tiende, budget, sparen en schulden',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Stap ${n} van ${total}',
 			'finances.next' => 'Volgende',
 			'finances.commit' => 'Ik neem het voor',
@@ -9209,12 +9226,12 @@ extension on TranslationsNl {
 			'finances.income' => 'Inkomsten',
 			'finances.titheDue' => 'Tiende voor deze maand',
 			'finances.titheAhead' => 'Tiende: voorgelopen',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Gegeven tiende',
 			'finances.offeringGiven' => 'Gave',
 			'finances.faithful' => 'Trouw in de tiende',
 			'finances.left' => ({required Object amount}) => '${amount} over',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} te veel',
 			'finances.plannedTitle' => ({required Object name}) => 'Gepland voor “${name}”',
 			'finances.plannedLabel' => 'Gepland bedrag deze maand',
@@ -9592,7 +9609,6 @@ extension on TranslationsNl {
 			'finances.offline.logoutText' => 'Wijzigingen die zonder netwerk in Mijn financiën zijn gemaakt, zijn nog niet verzonden. Als je je nu afmeldt, gaan ze verloren.',
 			'fasts.title' => 'Mijn vasten',
 			'fasts.intro' => 'Zonder jezelf af voor God: kies je vasten en waarvoor je vast. Elke dag die je volhoudt, telt mee in je rapport.',
-			'fasts.moreSubtitle' => 'Volledig of gedeeltelijk vasten, per dag geteld',
 			'fasts.kind' => 'Jouw vasten',
 			'fasts.kinds.full' => 'Volledig vasten',
 			'fasts.kinds.partial' => 'Gedeeltelijk vasten',
@@ -9702,15 +9718,11 @@ extension on TranslationsNl {
 			'journey.steps.firstSending.text' => 'Stuur je rapport in de app naar een leider.',
 			'journey.steps.firstEncouragement.title' => 'Bemoediger',
 			'journey.steps.firstEncouragement.text' => 'Stuur een bemoedigend woord naar een discipel.',
-			'journey.daily.title' => 'Je 4 stappen van de dag',
-			'journey.daily.progress' => ({required Object n}) => '${n} van 4',
-			'journey.daily.report' => 'Mijn rapport invullen',
-			'journey.daily.prayer' => 'Een gebedsretraite doen',
 			'journey.daily.word' => 'Een hoofdstuk van de Bijbel lezen',
-			'journey.daily.wordPlan' => 'De hoofdstukken van het plan lezen',
 			'journey.daily.meditation' => 'Mediteren over het Woord',
 			'journey.daily.allDone' => 'Alle vier de stappen zijn gedaan. Fijne dag met God!',
 			'journey.daily.done' => 'Gedaan',
+			'journey.daily.steps' => ({required Object n}) => '${n} van 4 stappen',
 			'journey.grace.day' => 'Genadedag',
 			'journey.grace.used' => ({required Object day}) => 'Genadedag ${day}: je reeks gaat door.',
 			'journey.grace.title' => 'Een genadedag',
@@ -9727,9 +9739,9 @@ extension on TranslationsNl {
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} stap', other: 'Nog ${n} stappen', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} dag', other: 'Nog ${n} dagen', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} volle dag', other: 'Nog ${n} volle dagen', ), 
+			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} retraite', other: 'Nog ${n} retraites', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} retraite', other: 'Nog ${n} retraites', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} hoofdstuk', other: 'Nog ${n} hoofdstukken', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Nog ${n} ziel', other: 'Nog ${n} zielen', ), 
 			'gamification.cap.title' => 'Het doel van deze week',
@@ -9765,7 +9777,6 @@ extension on TranslationsNl {
 			'gamification.collective.noDisciples' => 'Het pad wordt ook samen bewandeld: wanneer je discipelen begeleidt, verschijnt hun wandel van de week hier, zonder namen.',
 			'gamification.collective.anonymous' => 'Een totaal voor de groep, zonder namen en zonder ranglijst.',
 			'menu.open' => 'Het menu openen',
-			'menu.discover' => 'Ontdekken',
 			'menu.seeProfile' => 'Mijn profiel bekijken',
 			'me.title' => 'Mijn profiel',
 			'me.firstDay' => 'Vul je eerste rapport in: je reeks begint vandaag.',
@@ -9776,7 +9787,6 @@ extension on TranslationsNl {
 			'me.timeMonth' => 'Met God deze maand',
 			'me.nextStep' => ({required Object name}) => 'volgende: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} opnieuw te contacteren',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} persoon', other: '${n} personen', ), 
 			'invite.menuTitle' => 'Vrienden uitnodigen',
 			'invite.menuSubtitle' => 'Elk 1 maand Premium na hun eerste week',
 			'invite.renameWarning' => 'Als je dit wijzigt, werken de uitnodigingslinks die je al hebt verstuurd niet meer.',
@@ -9800,6 +9810,7 @@ extension on TranslationsNl {
 			'invite.field.disciple' => ({required Object name}) => '${name} wordt mijn discipelmaker · ziet mijn rapporten',
 			'invite.field.request' => ({required Object name}) => '${name} ontvangt je verzoek.',
 			'invite.alreadyMember' => 'Je hebt al een account: deze uitnodiging is voor nieuwe leden.',
+			'settings.hideNumbersText' => 'Je rapport en je reeks blijven verborgen op het startscherm',
 			'settings.analytics' => 'Help de app te verbeteren',
 			'settings.analyticsText' => 'Gebruiksstatistieken, zonder je naam, je nummer of wat je schrijft',
 			'settings.title' => 'Instellingen',
@@ -9812,7 +9823,6 @@ extension on TranslationsNl {
 			'settings.storage' => 'Opslag',
 			'settings.bibleAudio' => 'Gedownloade audiobijbel',
 			'reading.title' => 'Mijn lezen',
-			'reading.moreSubtitle' => 'De boeken die je leest, pagina na pagina',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} boek bezig', other: '${n} boeken bezig', ), 
 			'reading.add' => 'Een boek toevoegen',
 			'reading.reading' => 'Bezig',
@@ -10048,11 +10058,11 @@ extension on TranslationsNl {
 			'tour.spaces.documents' => 'Onze documenten',
 			'tour.spaces.notifications' => 'Meldingen',
 			'tour.steps.homeDay.title' => 'Je dag in één oogopslag',
-			'tour.steps.homeDay.text' => 'De gouden ring vult zich met je dagrapport. Ernaast: je doelen, je retraites, je reeks en de dagen van je week.',
+			'tour.steps.homeDay.text' => 'De gouden ring vult zich met je dagrapport. Eronder: de dagen van je week en je reeks.',
 			'tour.steps.homeReport.title' => 'Het rapport van vandaag',
 			'tour.steps.homeReport.text' => 'Begin het hier, of ga verder waar je gebleven was. Het wordt ook zonder verbinding opgeslagen.',
-			'tour.steps.homeShortcuts.title' => 'Liederen en gebed',
-			'tour.steps.homeShortcuts.text' => 'De liedboeken van de gemeenschap en je retraites van 15 minuten zijn één tik verwijderd.',
+			'tour.steps.homeShortcuts.title' => 'Mijn ruimtes',
+			'tour.steps.homeShortcuts.text' => 'Gebed, liederen, onderwijs, notities, financiën… elk is één tik verwijderd. ‘Alles bekijken’ toont ze allemaal.',
 			'tour.steps.homeBell.title' => 'Mededelingen',
 			'tour.steps.homeBell.text' => 'De bel brengt je nieuws van je leiders; een badge laat weten wanneer er iets nieuws is.',
 			'tour.steps.reportsViews.title' => 'Vandaag, Geschiedenis, Overzicht',
@@ -10081,8 +10091,8 @@ extension on TranslationsNl {
 			'tour.steps.youCard.text' => 'Je foto, je naam en je gebruikersnaam: je broeders en zusters vinden je via je gebruikersnaam.',
 			'tour.steps.youNumbers.title' => 'Je wandel',
 			'tour.steps.youNumbers.text' => 'Je reeks, je stappen en je tijd met God deze maand. Ze zijn van jou: jij kiest wat je deelt.',
-			'tour.steps.youDiscover.title' => 'Ontdekken',
-			'tour.steps.youDiscover.text' => 'Evenementen, onze bediening, audio-onderwijs en de documenten van de gemeenschap.',
+			'tour.steps.youDiscover.title' => 'Je hulpmiddelen staan op het startscherm',
+			'tour.steps.youDiscover.text' => 'Notities, financiën, vasten, lezen…: ‘Mijn ruimtes’ brengt ze allemaal samen.',
 			'tour.steps.youSettings.title' => 'Instellingen',
 			'tour.steps.youSettings.text' => 'Herinneringen, weergave, taal… en een manier om deze rondleidingen te herzien wanneer je wilt.',
 			'tour.steps.prayerToday.title' => 'Het gebed van vandaag',
@@ -10132,7 +10142,6 @@ extension on TranslationsNl {
 			'tour.steps.notificationsInbox.title' => 'Mededelingen',
 			'tour.steps.notificationsInbox.text' => 'Nieuws van je leiders komt hier binnen, met hun afbeeldingen en pdf\'s.',
 			'books.title' => 'Boeken',
-			'books.moreSubtitle' => 'De catalogus van ZTF Books',
 			'books.search' => 'Titel, auteur of thema',
 			'books.free' => 'Gratis',
 			'books.freeRow' => 'Gratis te lezen',

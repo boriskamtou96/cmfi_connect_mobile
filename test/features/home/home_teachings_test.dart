@@ -1,6 +1,7 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/features/teachings/domain/teaching.dart';
 import 'package:cmfi_connect/src/features/teachings/presentation/teaching_player_screen.dart';
+import 'package:cmfi_connect/src/features/teachings/presentation/widgets/teaching_widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -92,7 +93,14 @@ void main() {
     expect(find.text('Croisade 2026'), findsOneWidget);
     // the cover without a picture: the day and the year
     expect(find.text('Jour 3'), findsOneWidget);
-    expect(find.text('2026'), findsOneWidget);
+    // (the banner of the year, at its end, says « 2026 » too)
+    expect(
+      find.descendant(
+        of: find.byType(TeachingCover),
+        matching: find.text('2026'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('10 min'), findsOneWidget);
   });
 

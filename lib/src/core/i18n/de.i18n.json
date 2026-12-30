@@ -287,8 +287,6 @@
     "weekTitle": "Deine Woche",
     "community": "Aktuell bei der CMFI",
     "eventsTitle": "Veranstaltungen",
-    "hymnsTitle": "Lieder",
-    "hymnsOpen": "Liederbuch öffnen",
     "continueMyReport": "Bericht fortsetzen",
     "startMyReport": "Bericht beginnen",
     "items": "Punkte",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Gebetszeiten",
     "retreatsValue": "{n} von 4",
     "streakTitle": "Serie",
-    "resume": "Weitermachen",
     "hymnNumber": "Lied Nr. {number}",
     "seeAll": "Alle ansehen",
     "retreatsDone": "Die 4 Gebetszeiten des Tages sind gemacht",
@@ -316,9 +313,24 @@
       "one": "{n} Person heute",
       "other": "{n} Personen heute"
     },
-    "timeToday": "{time} mit Gott heute",
-    "timeTodayNone": "Heute noch keine Zeit mit Gott eingetragen",
-    "timeSpoken": "Zeit mit Gott: {time}"
+    "timeSpoken": "Zeit mit Gott: {time}",
+    "myReport": "Mein Bericht",
+    "timeWithGod": "{time} mit Gott"
+  },
+  "spaces": {
+    "title": "Meine Bereiche",
+    "moreSubtitle": "Notizen, Finanzen, Fasten, Lektüre …",
+    "pray": "Beten",
+    "read": "Lesen und hören",
+    "write": "Schreiben",
+    "serve": "Dienen und verwalten",
+    "short": {
+      "notes": "Notizen",
+      "sermons": "Predigten",
+      "finances": "Finanzen",
+      "fasts": "Fasten",
+      "reading": "Lektüre"
+    }
   },
   "reports": {
     "title": "Tagesbericht",
@@ -3135,7 +3147,6 @@
       "other": "Heute {n} Personen kontaktieren."
     },
     "reminderChannel": "Seelenbegleitung",
-    "moreSubtitle": "Die Menschen, denen du das Evangelium bringst",
     "prayToday": "Bete heute für",
     "prayerReminder": "Jeden Morgen erinnern",
     "prayerReminderAt": "Uhrzeit der Gebetserinnerung",
@@ -3145,7 +3156,6 @@
   },
   "notebook": {
     "title": "Mein Notizheft",
-    "moreSubtitle": "Gottesdienste, Lehren, was du mitnimmst",
     "add": "Neue Notiz",
     "search": "In meinen Notizen suchen…",
     "empty": "Schreib hier auf, was du aus einem Gottesdienst oder einer Lehre mitnimmst und was du in die Tat umsetzen willst.",
@@ -3186,7 +3196,6 @@
   },
   "sermons": {
     "title": "Meine Predigten",
-    "moreSubtitle": "Bereite deine Botschaften vor, predige und bewahre sie",
     "add": "Neue Predigt",
     "search": "Predigt suchen…",
     "empty": "Bereite hier deine nächste Botschaft vor: deine Gliederung, die Verse, deine Notizen. Dann predige sie von deinem Handy aus.",
@@ -3240,7 +3249,6 @@
     "reminderBody": "Der Monat geht zu Ende: Nimm dir zwei Minuten für deine Bilanz vor Gott.",
     "reminderChannel": "Monatliche Finanzbilanz",
     "title": "Meine Finanzen",
-    "moreSubtitle": "Zehnter, Budget, Ersparnisse und Schulden",
     "stepOf": "Schritt {n} von {total}",
     "next": "Weiter",
     "commit": "Ich verpflichte mich",
@@ -3726,7 +3734,6 @@
   "fasts": {
     "title": "Mein Fasten",
     "intro": "Sondere dich für Gott ab: Wähle dein Fasten und wofür du fastest. Jeder durchgehaltene Tag zählt in deinem Bericht.",
-    "moreSubtitle": "Volles oder teilweises Fasten, täglich gezählt",
     "kind": "Dein Fasten",
     "kinds(map)": {
       "full": "Volles Fasten",
@@ -3894,15 +3901,11 @@
       }
     },
     "daily": {
-      "title": "Deine 4 Schritte des Tages",
-      "progress": "{n} von 4",
-      "report": "Meinen Bericht ausfüllen",
-      "prayer": "Eine Gebetszeit halten",
       "word": "Ein Kapitel der Bibel lesen",
-      "wordPlan": "Die Kapitel des Plans lesen",
       "meditation": "Über das Wort nachsinnen",
       "allDone": "Die vier Schritte sind gemacht. Einen schönen Tag mit Gott!",
-      "done": "Erledigt"
+      "done": "Erledigt",
+      "steps": "{n} von 4 Schritten"
     },
     "grace": {
       "day": "Tag der Gnade",
@@ -4020,7 +4023,6 @@
   },
   "menu": {
     "open": "Menü öffnen",
-    "discover": "Entdecken",
     "seeProfile": "Mein Profil ansehen"
   },
   "me": {
@@ -4032,11 +4034,7 @@
     "steps": "Etappen",
     "timeMonth": "Mit Gott diesen Monat",
     "nextStep": "nächste: {name}",
-    "soulsDue": "{n} erneut kontaktieren",
-    "souls(plural, param=n)": {
-      "one": "{n} Person",
-      "other": "{n} Personen"
-    }
+    "soulsDue": "{n} erneut kontaktieren"
   },
   "invite": {
     "menuTitle": "Freunde einladen",
@@ -4077,6 +4075,7 @@
     "alreadyMember": "Du hast schon ein Konto: Diese Einladung ist für neue Mitglieder."
   },
   "settings": {
+    "hideNumbersText": "Dein Bericht und deine Serie bleiben auf der Startseite verborgen",
     "analytics": "Hilf, die App zu verbessern",
     "analyticsText": "Nutzungsstatistiken, ohne deinen Namen, deine Nummer oder das, was du schreibst",
     "title": "Einstellungen",
@@ -4091,7 +4090,6 @@
   },
   "reading": {
     "title": "Meine Lektüre",
-    "moreSubtitle": "Die Bücher, die du liest, Seite für Seite",
     "moreCount(plural, param=n)": {
       "one": "{n} Buch in Arbeit",
       "other": "{n} Bücher in Arbeit"
@@ -4400,15 +4398,15 @@
     "steps": {
       "homeDay": {
         "title": "Dein Tag auf einen Blick",
-        "text": "Der goldene Ring füllt sich mit deinem Tagesbericht. Daneben: deine Ziele, deine Gebetszeiten, deine Serie und die Tage deiner Woche."
+        "text": "Der goldene Ring füllt sich mit deinem Tagesbericht. Darunter: die Tage deiner Woche und deine Serie."
       },
       "homeReport": {
         "title": "Dein Bericht für heute",
         "text": "Beginne ihn hier oder mach dort weiter, wo du aufgehört hast. Er wird auch ohne Netz gespeichert."
       },
       "homeShortcuts": {
-        "title": "Lieder und Gebet",
-        "text": "Die Liederbücher der Gemeinschaft und deine 15-Minuten-Gebetszeiten sind nur einen Tipp entfernt."
+        "title": "Meine Bereiche",
+        "text": "Gebet, Lieder, Lehren, Notizen, Finanzen … alles nur einen Fingertipp entfernt. „Alle ansehen“ zeigt sie alle."
       },
       "homeBell": {
         "title": "Die Ankündigungen",
@@ -4467,8 +4465,8 @@
         "text": "Deine Serie, deine Etappen und deine Zeit mit Gott in diesem Monat. Sie gehören dir: Du entscheidest, was du teilst."
       },
       "youDiscover": {
-        "title": "Entdecken",
-        "text": "Veranstaltungen, unser Dienst, Audio-Lehren und die Dokumente der Gemeinschaft."
+        "title": "Deine Werkzeuge sind auf der Startseite",
+        "text": "Notizen, Finanzen, Fasten, Lektüre …: „Meine Bereiche“ vereint sie alle."
       },
       "youSettings": {
         "title": "Einstellungen",
@@ -4570,7 +4568,6 @@
   },
   "books": {
     "title": "Bücher",
-    "moreSubtitle": "Der Katalog von ZTF Books",
     "search": "Titel, Autor oder Thema",
     "free": "Kostenlos",
     "freeRow": "Kostenlos lesen",

@@ -287,8 +287,6 @@
     "weekTitle": "이번 주",
     "community": "지금 CMFI에서",
     "eventsTitle": "행사",
-    "hymnsTitle": "찬송가",
-    "hymnsOpen": "찬송가 열기",
     "continueMyReport": "보고서 이어 쓰기",
     "startMyReport": "보고서 시작하기",
     "items": "항목",
@@ -296,7 +294,6 @@
     "retreatsTitle": "수양회",
     "retreatsValue": "4개 중 {n}개",
     "streakTitle": "연속 기록",
-    "resume": "하던 곳에서 이어서",
     "hymnNumber": "찬송가 {number}장",
     "seeAll": "모두 보기",
     "retreatsDone": "오늘의 수양회 4개를 모두 마쳤어요",
@@ -314,9 +311,24 @@
     "soulsText(plural, param=n)": {
       "other": "오늘 {n}명"
     },
-    "timeToday": "오늘 하나님과 {time}",
-    "timeTodayNone": "오늘은 하나님과 보낸 시간을 아직 기록하지 않았어요",
-    "timeSpoken": "하나님과 보낸 시간: {time}"
+    "timeSpoken": "하나님과 보낸 시간: {time}",
+    "myReport": "내 보고서",
+    "timeWithGod": "하나님과 {time}"
+  },
+  "spaces": {
+    "title": "나의 공간",
+    "moreSubtitle": "노트, 재정, 금식, 독서…",
+    "pray": "기도하기",
+    "read": "읽고 듣기",
+    "write": "쓰기",
+    "serve": "섬김과 관리",
+    "short": {
+      "notes": "노트",
+      "sermons": "설교",
+      "finances": "재정",
+      "fasts": "금식",
+      "reading": "독서"
+    }
   },
   "reports": {
     "title": "일일 보고서",
@@ -3012,7 +3024,6 @@
       "other": "오늘 연락할 사람 {n}명."
     },
     "reminderChannel": "영혼 돌봄",
-    "moreSubtitle": "복음을 전하는 사람들",
     "prayToday": "오늘 기도할 사람",
     "prayerReminder": "매일 아침 알려 주기",
     "prayerReminderAt": "기도 알림 시간",
@@ -3022,7 +3033,6 @@
   },
   "notebook": {
     "title": "나의 노트",
-    "moreSubtitle": "예배, 가르침, 마음에 남은 것",
     "add": "새 노트",
     "search": "내 노트 검색…",
     "empty": "예배나 가르침에서 마음에 남은 것과 실천하고 싶은 것을 여기에 적어 봐.",
@@ -3063,7 +3073,6 @@
   },
   "sermons": {
     "title": "내 설교",
-    "moreSubtitle": "메시지를 준비하고, 전하고, 간직해",
     "add": "새 설교",
     "search": "설교 검색…",
     "empty": "다음 메시지를 여기에서 준비해 봐. 개요, 구절, 메모를 담고 휴대폰을 보며 전하면 돼.",
@@ -3116,7 +3125,6 @@
     "reminderBody": "한 달이 끝나가요. 2분만 내어 하나님 앞에서 이번 달을 돌아보세요.",
     "reminderChannel": "월간 재정 점검",
     "title": "내 재정",
-    "moreSubtitle": "십일조, 예산, 저축, 빚",
     "stepOf": "{total}단계 중 {n}단계",
     "next": "다음",
     "commit": "다짐해요",
@@ -3610,7 +3618,6 @@
   "fasts": {
     "title": "나의 금식",
     "intro": "하나님을 위해 자신을 구별해요. 금식의 종류와 금식하는 이유를 정해 보세요. 지킨 날마다 보고서에 기록돼요.",
-    "moreSubtitle": "완전 금식 또는 부분 금식, 날마다 기록",
     "kind": "나의 금식",
     "kinds(map)": {
       "full": "완전 금식",
@@ -3775,15 +3782,11 @@
       }
     },
     "daily": {
-      "title": "오늘의 4단계",
-      "progress": "4개 중 {n}개",
-      "report": "보고서 작성",
-      "prayer": "기도 수양회 하기",
       "word": "성경 한 장 읽기",
-      "wordPlan": "계획된 장 읽기",
       "meditation": "말씀 묵상하기",
       "allDone": "4단계를 모두 마쳤어요. 하나님과 함께 좋은 하루 보내세요!",
-      "done": "완료"
+      "done": "완료",
+      "steps": "4단계 중 {n}단계"
     },
     "grace": {
       "day": "은혜의 날",
@@ -3885,7 +3888,6 @@
   },
   "menu": {
     "open": "메뉴 열기",
-    "discover": "둘러보기",
     "seeProfile": "내 프로필 보기"
   },
   "me": {
@@ -3897,10 +3899,7 @@
     "steps": "발자취",
     "timeMonth": "이번 달 하나님과 함께",
     "nextStep": "다음: {name}",
-    "soulsDue": "다시 연락할 사람 {n}명",
-    "souls(plural, param=n)": {
-      "other": "{n}명"
-    }
+    "soulsDue": "다시 연락할 사람 {n}명"
   },
   "invite": {
     "menuTitle": "친구 초대",
@@ -3938,6 +3937,7 @@
     "alreadyMember": "이미 계정이 있어요. 이 초대는 새 회원을 위한 거예요."
   },
   "settings": {
+    "hideNumbersText": "홈에서 보고서와 연속 기록이 숨겨져 있어요",
     "analytics": "앱 개선에 도움 주기",
     "analyticsText": "이름, 번호, 작성 내용 없이 이용 통계만 수집해요",
     "title": "설정",
@@ -3952,7 +3952,6 @@
   },
   "reading": {
     "title": "나의 독서",
-    "moreSubtitle": "한 쪽 한 쪽 읽어 가는 책들",
     "moreCount(plural, param=n)": {
       "other": "읽는 중인 책 {n}권"
     },
@@ -4243,15 +4242,15 @@
     "steps": {
       "homeDay": {
         "title": "하루를 한눈에",
-        "text": "금빛 고리가 일일 보고서와 함께 채워져요. 옆에는 목표, 수양회, 연속 기록, 이번 주의 날들이 있어요."
+        "text": "금빛 고리가 일일 보고서와 함께 채워져요. 아래에는 이번 주의 날들과 연속 기록이 있어요."
       },
       "homeReport": {
         "title": "오늘의 보고서",
         "text": "여기서 시작하거나 하던 곳에서 이어서 쓰세요. 연결이 없어도 저장돼요."
       },
       "homeShortcuts": {
-        "title": "찬송가와 기도",
-        "text": "공동체의 찬송가집과 15분 수양회가 한 번의 탭으로 열려요."
+        "title": "나의 공간",
+        "text": "기도, 찬송가, 가르침, 노트, 재정… 모두 한 번만 누르면 열려요. ‘모두 보기’를 누르면 전부 보여요."
       },
       "homeBell": {
         "title": "공지",
@@ -4310,8 +4309,8 @@
         "text": "연속 기록, 발자취, 이번 달 하나님과 함께한 시간이에요. 모두 나의 것이고, 무엇을 나눌지는 내가 정해요."
       },
       "youDiscover": {
-        "title": "둘러보기",
-        "text": "행사, 우리의 사역, 오디오 말씀 가르침, 공동체의 문서가 있어요."
+        "title": "도구는 홈에 있어요",
+        "text": "노트, 재정, 금식, 독서…: ‘나의 공간’에 모두 모여 있어요."
       },
       "youSettings": {
         "title": "설정",
@@ -4413,7 +4412,6 @@
   },
   "books": {
     "title": "책",
-    "moreSubtitle": "ZTF Books 도서 목록",
     "search": "제목, 저자 또는 주제",
     "free": "무료",
     "freeRow": "무료로 읽기 좋은 책",

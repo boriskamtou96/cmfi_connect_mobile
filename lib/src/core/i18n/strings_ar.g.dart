@@ -50,6 +50,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$ar miniPlayer = _Translations$miniPlayer$ar._(_root);
 	@override late final _Translations$globalSearch$ar globalSearch = _Translations$globalSearch$ar._(_root);
 	@override late final _Translations$home$ar home = _Translations$home$ar._(_root);
+	@override late final _Translations$spaces$ar spaces = _Translations$spaces$ar._(_root);
 	@override late final _Translations$reports$ar reports = _Translations$reports$ar._(_root);
 	@override late final _Translations$reminder$ar reminder = _Translations$reminder$ar._(_root);
 	@override late final _Translations$export$ar export = _Translations$export$ar._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$ar extends Translations$home$fr {
 	@override String get weekTitle => 'أسبوعك';
 	@override String get community => 'حاليًا في CMFI';
 	@override String get eventsTitle => 'الفعاليات';
-	@override String get hymnsTitle => 'الترانيم';
-	@override String get hymnsOpen => 'فتح كتاب الترانيم';
 	@override String get continueMyReport => 'متابعة تقريري';
 	@override String get startMyReport => 'بدء تقريري';
 	@override String get items => 'عناصر';
@@ -326,7 +325,6 @@ class _Translations$home$ar extends Translations$home$fr {
 	@override String get retreatsTitle => 'الخلوات';
 	@override String retreatsValue({required Object n}) => '${n} من 4';
 	@override String get streakTitle => 'المواظبة';
-	@override String get resume => 'تابع من حيث توقفت';
 	@override String hymnNumber({required Object number}) => 'الترنيمة رقم ${number}';
 	@override String get seeAll => 'عرض الكل';
 	@override String get retreatsDone => 'تمّت خلوات اليوم الأربع';
@@ -354,9 +352,25 @@ class _Translations$home$ar extends Translations$home$fr {
 		many: '${n} شخصًا اليوم',
 		other: '${n} شخص اليوم',
 	);
-	@override String timeToday({required Object time}) => '${time} مع الله اليوم';
-	@override String get timeTodayNone => 'لم يُسجَّل بعد وقت مع الله اليوم';
 	@override String timeSpoken({required Object time}) => 'الوقت مع الله: ${time}';
+	@override String get myReport => 'تقريري';
+	@override String timeWithGod({required Object time}) => '${time} مع الله';
+}
+
+// Path: spaces
+class _Translations$spaces$ar extends Translations$spaces$fr {
+	_Translations$spaces$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'أقسامي';
+	@override String get moreSubtitle => 'ملاحظات، أموال، أصوام، قراءات…';
+	@override String get pray => 'الصلاة';
+	@override String get read => 'القراءة والاستماع';
+	@override String get write => 'الكتابة';
+	@override String get serve => 'الخدمة والإدارة';
+	@override late final _Translations$spaces$short$ar short = _Translations$spaces$short$ar._(_root);
 }
 
 // Path: reports
@@ -2366,7 +2380,6 @@ class _Translations$souls$ar extends Translations$souls$fr {
 		other: '${n} أشخاص للتواصل معهم اليوم.',
 	);
 	@override String get reminderChannel => 'متابعة النفوس';
-	@override String get moreSubtitle => 'الأشخاص الذين تبشّرهم';
 	@override String get prayToday => 'اليوم، صلِّ لأجل';
 	@override String get prayerReminder => 'ذكّرني كل صباح';
 	@override String get prayerReminderAt => 'وقت تذكير الصلاة';
@@ -2383,7 +2396,6 @@ class _Translations$notebook$ar extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'دفتر ملاحظاتي';
-	@override String get moreSubtitle => 'الاجتماعات والتعاليم وما تحتفظ به';
 	@override String get add => 'ملاحظة جديدة';
 	@override String get search => 'ابحث في ملاحظاتي…';
 	@override String get empty => 'دوّن هنا ما تحتفظ به من اجتماع أو تعليم، وما تريد أن تطبّقه.';
@@ -2431,7 +2443,6 @@ class _Translations$sermons$ar extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'عظاتي';
-	@override String get moreSubtitle => 'حضّر رسائلك وعِظ بها واحتفظ بها';
 	@override String get add => 'عظة جديدة';
 	@override String get search => 'ابحث عن عظة…';
 	@override String get empty => 'حضّر هنا رسالتك القادمة: مخططك والآيات وملاحظاتك، ثم عِظ بها من هاتفك.';
@@ -2482,7 +2493,6 @@ class _Translations$finances$ar extends Translations$finances$fr {
 	@override String get reminderBody => 'الشهر يوشك على الانتهاء: خذ دقيقتين لمراجعة حصيلتك أمام الله.';
 	@override String get reminderChannel => 'الحصيلة المالية الشهرية';
 	@override String get title => 'أموالي';
-	@override String get moreSubtitle => 'العشور والميزانية والادخار والديون';
 	@override String stepOf({required Object n, required Object total}) => 'الخطوة ${n} من ${total}';
 	@override String get next => 'التالي';
 	@override String get commit => 'ألتزم';
@@ -2625,7 +2635,6 @@ class _Translations$fasts$ar extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'أصوامي';
 	@override String get intro => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.';
-	@override String get moreSubtitle => 'صوم كامل أو جزئي، يُحتسب كل يوم';
 	@override String get kind => 'صومك';
 	@override Map<String, String> get kinds => {
 		'full': 'صوم كامل',
@@ -2776,7 +2785,6 @@ class _Translations$menu$ar extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'فتح القائمة';
-	@override String get discover => 'اكتشف';
 	@override String get seeProfile => 'عرض ملفي';
 }
 
@@ -2796,10 +2804,6 @@ class _Translations$me$ar extends Translations$me$fr {
 	@override String get timeMonth => 'مع الله هذا الشهر';
 	@override String nextStep({required Object name}) => 'التالية: ${name}';
 	@override String soulsDue({required Object n}) => '${n} لإعادة التواصل';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
-		one: 'شخص واحد',
-		other: '${n} أشخاص',
-	);
 }
 
 // Path: invite
@@ -2824,6 +2828,7 @@ class _Translations$settings$ar extends Translations$settings$fr {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'يبقى تقريرك وسلسلتك مخفيَّين في الشاشة الرئيسية';
 	@override String get analytics => 'ساعد في تحسين التطبيق';
 	@override String get analyticsText => 'إحصاءات استخدام، بدون اسمك أو رقمك أو ما تكتبه';
 	@override String get title => 'الإعدادات';
@@ -2845,7 +2850,6 @@ class _Translations$reading$ar extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'قراءاتي';
-	@override String get moreSubtitle => 'الكتب التي تقرأها، صفحة بعد صفحة';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: '${n} كتاب قيد القراءة',
 		one: 'كتاب واحد قيد القراءة',
@@ -3202,7 +3206,6 @@ class _Translations$books$ar extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'الكتب';
-	@override String get moreSubtitle => 'فهرس ZTF Books';
 	@override String get search => 'العنوان أو المؤلف أو الموضوع';
 	@override String get free => 'مجاني';
 	@override String get freeRow => 'للقراءة مجانًا';
@@ -3483,6 +3486,20 @@ class _Translations$globalSearch$kinds$ar extends Translations$globalSearch$kind
 	@override String get documents => 'المستندات';
 	@override String get events => 'الفعاليات';
 	@override String get prayer => 'طلبات الصلاة';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$ar extends Translations$spaces$short$fr {
+	_Translations$spaces$short$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'ملاحظات';
+	@override String get sermons => 'عظات';
+	@override String get finances => 'أموالي';
+	@override String get fasts => 'أصوام';
+	@override String get reading => 'قراءات';
 }
 
 // Path: reports.tabs
@@ -5634,15 +5651,11 @@ class _Translations$journey$daily$ar extends Translations$journey$daily$fr {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'خطواتك الأربع اليوم';
-	@override String progress({required Object n}) => '${n} من 4';
-	@override String get report => 'ملء تقريري';
-	@override String get prayer => 'القيام بخلوة صلاة';
 	@override String get word => 'قراءة إصحاح من الكتاب المقدس';
-	@override String get wordPlan => 'قراءة إصحاحات الخطة';
 	@override String get meditation => 'التأمل في الكلمة';
 	@override String get allDone => 'أنجزت الخطوات الأربع. يومًا طيبًا مع الله!';
 	@override String get done => 'تم';
+	@override String steps({required Object n}) => '${n} من 4 خطوات';
 }
 
 // Path: journey.grace
@@ -6755,7 +6768,7 @@ class _Translations$tour$steps$homeDay$ar extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'يومك في لمحة';
-	@override String get text => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.';
+	@override String get text => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وتحتها: أيام أسبوعك وسلسلتك.';
 }
 
 // Path: tour.steps.homeReport
@@ -6776,8 +6789,8 @@ class _Translations$tour$steps$homeShortcuts$ar extends Translations$tour$steps$
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'الترانيم والصلاة';
-	@override String get text => 'كتب ترانيم الجماعة وخلواتك ذات الخمس عشرة دقيقة على بُعد لمسة من هنا.';
+	@override String get title => 'أقسامي';
+	@override String get text => 'الصلاة والترانيم والتعاليم والملاحظات والأموال… كلٌّ منها على بُعد لمسة من هنا. «عرض الكل» يُظهرها كلها.';
 }
 
 // Path: tour.steps.homeBell
@@ -6941,8 +6954,8 @@ class _Translations$tour$steps$youDiscover$ar extends Translations$tour$steps$yo
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'اكتشف';
-	@override String get text => 'الفعاليات وخدمتنا والتعاليم الصوتية ومستندات الجماعة.';
+	@override String get title => 'أدواتك في الشاشة الرئيسية';
+	@override String get text => 'الملاحظات والأموال والأصوام والقراءات…: «أقسامي» يجمعها كلها.';
 }
 
 // Path: tour.steps.youSettings
@@ -7460,8 +7473,6 @@ extension on TranslationsAr {
 			'home.weekTitle' => 'أسبوعك',
 			'home.community' => 'حاليًا في CMFI',
 			'home.eventsTitle' => 'الفعاليات',
-			'home.hymnsTitle' => 'الترانيم',
-			'home.hymnsOpen' => 'فتح كتاب الترانيم',
 			'home.continueMyReport' => 'متابعة تقريري',
 			'home.startMyReport' => 'بدء تقريري',
 			'home.items' => 'عناصر',
@@ -7469,7 +7480,6 @@ extension on TranslationsAr {
 			'home.retreatsTitle' => 'الخلوات',
 			'home.retreatsValue' => ({required Object n}) => '${n} من 4',
 			'home.streakTitle' => 'المواظبة',
-			'home.resume' => 'تابع من حيث توقفت',
 			'home.hymnNumber' => ({required Object number}) => 'الترنيمة رقم ${number}',
 			'home.seeAll' => 'عرض الكل',
 			'home.retreatsDone' => 'تمّت خلوات اليوم الأربع',
@@ -7483,9 +7493,20 @@ extension on TranslationsAr {
 			'home.soulsTitle' => 'نفوس للتواصل معها',
 			'home.listenTitle' => 'التعاليم',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا أحد اليوم', one: 'شخص واحد اليوم', two: 'شخصان اليوم', few: '${n} أشخاص اليوم', many: '${n} شخصًا اليوم', other: '${n} شخص اليوم', ), 
-			'home.timeToday' => ({required Object time}) => '${time} مع الله اليوم',
-			'home.timeTodayNone' => 'لم يُسجَّل بعد وقت مع الله اليوم',
 			'home.timeSpoken' => ({required Object time}) => 'الوقت مع الله: ${time}',
+			'home.myReport' => 'تقريري',
+			'home.timeWithGod' => ({required Object time}) => '${time} مع الله',
+			'spaces.title' => 'أقسامي',
+			'spaces.moreSubtitle' => 'ملاحظات، أموال، أصوام، قراءات…',
+			'spaces.pray' => 'الصلاة',
+			'spaces.read' => 'القراءة والاستماع',
+			'spaces.write' => 'الكتابة',
+			'spaces.serve' => 'الخدمة والإدارة',
+			'spaces.short.notes' => 'ملاحظات',
+			'spaces.short.sermons' => 'عظات',
+			'spaces.short.finances' => 'أموالي',
+			'spaces.short.fasts' => 'أصوام',
+			'spaces.short.reading' => 'قراءات',
 			'reports.title' => 'التقرير',
 			'reports.myItems' => 'عناصري',
 			'reports.tabs.today' => 'اليوم',
@@ -7721,6 +7742,8 @@ extension on TranslationsAr {
 			'newItem.duration' => 'مدة',
 			'newItem.durationHint' => 'بالساعات والدقائق',
 			'newItem.noMeasure' => 'اختر مقياسًا واحدًا على الأقل: كمية، أو مدة، أو كليهما.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'معاينة في تقريرك',
 			'newItem.previewCode' => 'رمز',
 			'newItem.previewLabel' => 'اسم العنصر',
@@ -7729,8 +7752,6 @@ extension on TranslationsAr {
 			'newItem.codeTaken' => 'هذا الرمز مستخدم بالفعل، لعنصر أساسي أو لأحد عناصرك (حتى المؤرشفة).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'التبشير',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'تعديل العنصر',
 			'newItem.save' => 'حفظ',
 			'newItem.saved' => ({required Object code}) => 'تم تعديل ${code}',
@@ -8235,6 +8256,8 @@ extension on TranslationsAr {
 			'premium.moreSubtitle' => 'الأداة، سنتك، التعاليم دون اتصال، عناصر بلا حدود',
 			'premium.become' => 'اشترك في Premium',
 			'premium.moreActive' => 'مفعّل',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'افتح مع Premium',
 			'premium.termsShort' => 'الشروط',
 			'premium.crown' => 'عضو بريميوم',
@@ -8243,8 +8266,6 @@ extension on TranslationsAr {
 			'premium.yearTitle' => '«سنتك مع الله»',
 			'premium.yearText' => 'قصة سنتك: أمانتك، وأوقات صلاتك، ولحظاتك المميزة، لتحتفظ بها وتشاركها.',
 			'premium.freeForAll' => 'الكتاب المقدس والصلاة والخلوات والتقرير والترانيم تبقى مجانية للجميع.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'مع Premium',
 			'premium.end.channel' => 'انتهاء Premium',
 			'premium.end.weekTitle' => 'ينتهي Premium قريبًا',
@@ -8749,6 +8770,8 @@ extension on TranslationsAr {
 			'bible.searchHint' => 'موضوع، أو كلمة، أو «يوحنا 3:16»',
 			'bible.searchTip' => 'ابحث عن موضوع («الخوف») أو كلمة («محبة») أو اذهب مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).',
 			'bible.searchNone' => 'لا توجد آية تحتوي على هذه الكلمات.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} آية', one: 'آية واحدة', two: 'آيتان', few: '${n} آيات', many: '${n} آية', other: '${n} آية', ), 
 			'bible.searchLimit' => ({required Object n}) => 'أول ${n} آية',
 			'bible.searchNeedsDownload' => 'للبحث عن كلمات في الكتاب المقدس كله، قم بتنزيله. يمكنك الآن كتابة مقطع: «يوحنا 3:16».',
@@ -8757,8 +8780,6 @@ extension on TranslationsAr {
 			'bible.searchThemesAll' => 'عرض الكل',
 			'bible.open' => ({required Object reference}) => 'فتح ${reference}',
 			'bible.previous' => 'الأصحاح السابق',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'الأصحاح التالي',
 			'bible.markRead' => 'قرأت هذا الأصحاح',
 			'bible.markedRead' => 'قُرئ اليوم',
@@ -9263,6 +9284,8 @@ extension on TranslationsAr {
 			'documents.empty' => 'لا توجد مستندات بعد. ستظهر هنا المستندات التي ينشرها المجتمع.',
 			'documents.none' => 'لا يوجد مستند يطابق بحثك.',
 			'documents.sizeKb' => ({required Object n}) => '${n} ك.ب',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} م.ب',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9271,8 +9294,6 @@ extension on TranslationsAr {
 			'documents.share' => 'مشاركة',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} مستند', one: 'مستند واحد', two: 'مستندان', few: '${n} مستندات', many: '${n} مستندًا', other: '${n} مستند', ), 
 			'documents.more' => 'عرض المزيد',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'إدارة المستندات',
 			'documents.admin.manage' => 'إدارة المستندات',
 			'documents.admin.create' => 'مستند جديد',
@@ -9644,7 +9665,6 @@ extension on TranslationsAr {
 			'souls.reminderTitle' => 'متابعة النفوس',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'شخص واحد للتواصل معه اليوم.', other: '${n} أشخاص للتواصل معهم اليوم.', ), 
 			'souls.reminderChannel' => 'متابعة النفوس',
-			'souls.moreSubtitle' => 'الأشخاص الذين تبشّرهم',
 			'souls.prayToday' => 'اليوم، صلِّ لأجل',
 			'souls.prayerReminder' => 'ذكّرني كل صباح',
 			'souls.prayerReminderAt' => 'وقت تذكير الصلاة',
@@ -9652,7 +9672,6 @@ extension on TranslationsAr {
 			'souls.prayerBody' => 'خذ لحظة لتصلي لأجل شخص اليوم.',
 			'souls.prayerChannel' => 'الصلاة لأجل النفوس',
 			'notebook.title' => 'دفتر ملاحظاتي',
-			'notebook.moreSubtitle' => 'الاجتماعات والتعاليم وما تحتفظ به',
 			'notebook.add' => 'ملاحظة جديدة',
 			'notebook.search' => 'ابحث في ملاحظاتي…',
 			'notebook.empty' => 'دوّن هنا ما تحتفظ به من اجتماع أو تعليم، وما تريد أن تطبّقه.',
@@ -9691,7 +9710,6 @@ extension on TranslationsAr {
 			'notebook.saved' => 'تم الحفظ',
 			'notebook.resume' => 'متابعة ملاحظتي',
 			'sermons.title' => 'عظاتي',
-			'sermons.moreSubtitle' => 'حضّر رسائلك وعِظ بها واحتفظ بها',
 			'sermons.add' => 'عظة جديدة',
 			'sermons.search' => 'ابحث عن عظة…',
 			'sermons.empty' => 'حضّر هنا رسالتك القادمة: مخططك والآيات وملاحظاتك، ثم عِظ بها من هاتفك.',
@@ -9736,7 +9754,6 @@ extension on TranslationsAr {
 			'finances.reminderBody' => 'الشهر يوشك على الانتهاء: خذ دقيقتين لمراجعة حصيلتك أمام الله.',
 			'finances.reminderChannel' => 'الحصيلة المالية الشهرية',
 			'finances.title' => 'أموالي',
-			'finances.moreSubtitle' => 'العشور والميزانية والادخار والديون',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'الخطوة ${n} من ${total}',
 			'finances.next' => 'التالي',
 			'finances.commit' => 'ألتزم',
@@ -9781,12 +9798,12 @@ extension on TranslationsAr {
 			'finances.income' => 'المداخيل',
 			'finances.titheDue' => 'العشور المستحقة هذا الشهر',
 			'finances.titheAhead' => 'العشور: مُقدَّمة',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'العشور المُعطاة',
 			'finances.offeringGiven' => 'التقدمة',
 			'finances.faithful' => 'أمين في العشور',
 			'finances.left' => ({required Object amount}) => 'المتبقي ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'تجاوز بـ ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'المخطط لـ «${name}»',
 			'finances.plannedLabel' => 'المبلغ المخطط هذا الشهر',
@@ -10158,7 +10175,6 @@ extension on TranslationsAr {
 			'finances.offline.logoutText' => 'لم تُرسل بعد تغييرات أُجريت دون شبكة في أموالي. إذا سجّلت الخروج الآن، فستضيع.',
 			'fasts.title' => 'أصوامي',
 			'fasts.intro' => 'تفرّغ لله: اختر صومك ولأجل ماذا تصوم. كل يوم تتمّه يُحتسب في تقريرك.',
-			'fasts.moreSubtitle' => 'صوم كامل أو جزئي، يُحتسب كل يوم',
 			'fasts.kind' => 'صومك',
 			'fasts.kinds.full' => 'صوم كامل',
 			'fasts.kinds.partial' => 'صوم جزئي',
@@ -10268,15 +10284,11 @@ extension on TranslationsAr {
 			'journey.steps.firstSending.text' => 'أرسل تقريرك إلى مرشد داخل التطبيق.',
 			'journey.steps.firstEncouragement.title' => 'المشجِّع',
 			'journey.steps.firstEncouragement.text' => 'أرسل كلمة تشجيع إلى تلميذ.',
-			'journey.daily.title' => 'خطواتك الأربع اليوم',
-			'journey.daily.progress' => ({required Object n}) => '${n} من 4',
-			'journey.daily.report' => 'ملء تقريري',
-			'journey.daily.prayer' => 'القيام بخلوة صلاة',
 			'journey.daily.word' => 'قراءة إصحاح من الكتاب المقدس',
-			'journey.daily.wordPlan' => 'قراءة إصحاحات الخطة',
 			'journey.daily.meditation' => 'التأمل في الكلمة',
 			'journey.daily.allDone' => 'أنجزت الخطوات الأربع. يومًا طيبًا مع الله!',
 			'journey.daily.done' => 'تم',
+			'journey.daily.steps' => ({required Object n}) => '${n} من 4 خطوات',
 			'journey.grace.day' => 'يوم نعمة',
 			'journey.grace.used' => ({required Object day}) => 'يوم نعمة ${day}: سلسلتك مستمرة.',
 			'journey.grace.title' => 'يوم نعمة',
@@ -10299,9 +10311,9 @@ extension on TranslationsAr {
 			'gamification.cap.title' => 'هدف الأسبوع',
 			'gamification.cap.intro' => 'اختر هدفًا لهذا الأسبوع. هو لك، وينتهي مع الأسبوع، دون أن ينتزع منك شيئًا.',
 			'gamification.cap.none' => 'لا هدف هذا الأسبوع.',
+			'gamification.cap.noneText' => 'هذا حسن أيضًا: يمكنك اختيار هدف متى شئت.',
 			_ => null,
 		} ?? switch (path) {
-			'gamification.cap.noneText' => 'هذا حسن أيضًا: يمكنك اختيار هدف متى شئت.',
 			'gamification.cap.choose' => 'اختر هدفًا',
 			'gamification.cap.change' => 'تغيير',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} من ${target}',
@@ -10331,7 +10343,6 @@ extension on TranslationsAr {
 			'gamification.collective.noDisciples' => 'الطريق يُسار معًا أيضًا: عندما ترافق تلاميذ، ستظهر هنا مسيرتهم في الأسبوع، دون أسماء.',
 			'gamification.collective.anonymous' => 'مجموع المجموعة، دون أسماء ودون ترتيب.',
 			'menu.open' => 'فتح القائمة',
-			'menu.discover' => 'اكتشف',
 			'menu.seeProfile' => 'عرض ملفي',
 			'me.title' => 'ملفي',
 			'me.firstDay' => 'املأ تقريرك الأول: سلسلتك تبدأ اليوم.',
@@ -10342,7 +10353,6 @@ extension on TranslationsAr {
 			'me.timeMonth' => 'مع الله هذا الشهر',
 			'me.nextStep' => ({required Object name}) => 'التالية: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} لإعادة التواصل',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, one: 'شخص واحد', other: '${n} أشخاص', ), 
 			'invite.menuTitle' => 'ادعُ أصدقاءك',
 			'invite.menuSubtitle' => 'شهر من Premium لكلٍّ منكما بعد أسبوعه الأول',
 			'invite.renameWarning' => 'إذا غيّرته، فلن تعمل روابط الدعوة التي أرسلتها من قبل.',
@@ -10366,6 +10376,7 @@ extension on TranslationsAr {
 			'invite.field.disciple' => ({required Object name}) => '${name} يصبح صانع التلاميذ لي · سيرى تقاريري',
 			'invite.field.request' => ({required Object name}) => 'سيستلم ${name} طلبك.',
 			'invite.alreadyMember' => 'لديك حساب بالفعل: هذه الدعوة مخصّصة للأعضاء الجدد.',
+			'settings.hideNumbersText' => 'يبقى تقريرك وسلسلتك مخفيَّين في الشاشة الرئيسية',
 			'settings.analytics' => 'ساعد في تحسين التطبيق',
 			'settings.analyticsText' => 'إحصاءات استخدام، بدون اسمك أو رقمك أو ما تكتبه',
 			'settings.title' => 'الإعدادات',
@@ -10378,7 +10389,6 @@ extension on TranslationsAr {
 			'settings.storage' => 'التخزين',
 			'settings.bibleAudio' => 'الكتاب المقدس الصوتي المنزَّل',
 			'reading.title' => 'قراءاتي',
-			'reading.moreSubtitle' => 'الكتب التي تقرأها، صفحة بعد صفحة',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} كتاب قيد القراءة', one: 'كتاب واحد قيد القراءة', two: 'كتابان قيد القراءة', few: '${n} كتب قيد القراءة', many: '${n} كتابًا قيد القراءة', other: '${n} كتاب قيد القراءة', ), 
 			'reading.add' => 'إضافة كتاب',
 			'reading.reading' => 'قيد القراءة',
@@ -10614,11 +10624,11 @@ extension on TranslationsAr {
 			'tour.spaces.documents' => 'مستنداتنا',
 			'tour.spaces.notifications' => 'الإشعارات',
 			'tour.steps.homeDay.title' => 'يومك في لمحة',
-			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وبجانبها: أهدافك وخلواتك وسلسلتك وأيام أسبوعك.',
+			'tour.steps.homeDay.text' => 'تمتلئ الحلقة الذهبية مع تقريرك اليومي. وتحتها: أيام أسبوعك وسلسلتك.',
 			'tour.steps.homeReport.title' => 'تقريرك اليوم',
 			'tour.steps.homeReport.text' => 'ابدأه من هنا أو أكمله من حيث توقفت. يُحفظ حتى بدون اتصال.',
-			'tour.steps.homeShortcuts.title' => 'الترانيم والصلاة',
-			'tour.steps.homeShortcuts.text' => 'كتب ترانيم الجماعة وخلواتك ذات الخمس عشرة دقيقة على بُعد لمسة من هنا.',
+			'tour.steps.homeShortcuts.title' => 'أقسامي',
+			'tour.steps.homeShortcuts.text' => 'الصلاة والترانيم والتعاليم والملاحظات والأموال… كلٌّ منها على بُعد لمسة من هنا. «عرض الكل» يُظهرها كلها.',
 			'tour.steps.homeBell.title' => 'الإعلانات',
 			'tour.steps.homeBell.text' => 'يحمل إليك الجرس أخبار مسؤوليك، وتخبرك علامة صغيرة بوجود جديد.',
 			'tour.steps.reportsViews.title' => 'اليوم، السجل، الحصيلة',
@@ -10647,8 +10657,8 @@ extension on TranslationsAr {
 			'tour.steps.youCard.text' => 'صورتك واسمك واسم المستخدم: باسم المستخدم يجدك إخوتك وأخواتك.',
 			'tour.steps.youNumbers.title' => 'مسيرتك',
 			'tour.steps.youNumbers.text' => 'سلسلتك ومراحلك ووقتك مع الله هذا الشهر. إنها لك: أنت تختار ما تشاركه.',
-			'tour.steps.youDiscover.title' => 'اكتشف',
-			'tour.steps.youDiscover.text' => 'الفعاليات وخدمتنا والتعاليم الصوتية ومستندات الجماعة.',
+			'tour.steps.youDiscover.title' => 'أدواتك في الشاشة الرئيسية',
+			'tour.steps.youDiscover.text' => 'الملاحظات والأموال والأصوام والقراءات…: «أقسامي» يجمعها كلها.',
 			'tour.steps.youSettings.title' => 'الإعدادات',
 			'tour.steps.youSettings.text' => 'التذكيرات والمظهر واللغة… وطريقة لإعادة عرض هذه التقديمات متى شئت.',
 			'tour.steps.prayerToday.title' => 'صلاتك اليوم',
@@ -10698,7 +10708,6 @@ extension on TranslationsAr {
 			'tour.steps.notificationsInbox.title' => 'الإعلانات',
 			'tour.steps.notificationsInbox.text' => 'تصل إلى هنا أخبار مسؤوليك، مع صورها وملفات PDF.',
 			'books.title' => 'الكتب',
-			'books.moreSubtitle' => 'فهرس ZTF Books',
 			'books.search' => 'العنوان أو المؤلف أو الموضوع',
 			'books.free' => 'مجاني',
 			'books.freeRow' => 'للقراءة مجانًا',

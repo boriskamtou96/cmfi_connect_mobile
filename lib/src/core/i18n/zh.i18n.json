@@ -287,8 +287,6 @@
     "weekTitle": "你的一周",
     "community": "CMFI 近况",
     "eventsTitle": "活动",
-    "hymnsTitle": "诗歌",
-    "hymnsOpen": "打开诗歌本",
     "continueMyReport": "继续填写汇报",
     "startMyReport": "开始填写汇报",
     "items": "项",
@@ -296,7 +294,6 @@
     "retreatsTitle": "灵修",
     "retreatsValue": "4 次中 {n} 次",
     "streakTitle": "连续",
-    "resume": "继续",
     "hymnNumber": "第 {number} 首诗歌",
     "seeAll": "查看全部",
     "retreatsDone": "今天的 4 次灵修都已完成",
@@ -314,9 +311,24 @@
     "soulsText(plural, param=n)": {
       "other": "今天 {n} 人"
     },
-    "timeToday": "今天与神同在 {time}",
-    "timeTodayNone": "今天还没有记录与神同在的时间",
-    "timeSpoken": "与神同在的时间：{time}"
+    "timeSpoken": "与神同在的时间：{time}",
+    "myReport": "我的汇报",
+    "timeWithGod": "与神同在 {time}"
+  },
+  "spaces": {
+    "title": "我的板块",
+    "moreSubtitle": "笔记、财务、禁食、阅读……",
+    "pray": "祷告",
+    "read": "阅读与聆听",
+    "write": "写作",
+    "serve": "服事与管理",
+    "short": {
+      "notes": "笔记",
+      "sermons": "讲道",
+      "finances": "财务",
+      "fasts": "禁食",
+      "reading": "阅读"
+    }
   },
   "reports": {
     "title": "每日汇报",
@@ -3024,7 +3036,6 @@
       "other": "今天要联系 {n} 人。"
     },
     "reminderChannel": "灵魂跟进",
-    "moreSubtitle": "你传福音的对象",
     "prayToday": "今天为他代祷",
     "prayerReminder": "每天早上提醒我",
     "prayerReminderAt": "代祷提醒时间",
@@ -3034,7 +3045,6 @@
   },
   "notebook": {
     "title": "我的笔记本",
-    "moreSubtitle": "聚会、教导、你的领受",
     "add": "新建笔记",
     "search": "搜索我的笔记…",
     "empty": "在这里记下你从聚会或教导中领受的，以及你想要实践的。",
@@ -3075,7 +3085,6 @@
   },
   "sermons": {
     "title": "我的讲道",
-    "moreSubtitle": "预备、宣讲并保存你的信息",
     "add": "新的讲道",
     "search": "搜索讲道…",
     "empty": "在这里预备你的下一篇信息：大纲、经文和笔记，然后用手机宣讲。",
@@ -3128,7 +3137,6 @@
     "reminderBody": "本月即将结束：花两分钟在神面前回顾你的财务。",
     "reminderChannel": "每月财务总结",
     "title": "我的财务",
-    "moreSubtitle": "十一奉献、预算、储蓄和债务",
     "stepOf": "第 {n} 步，共 {total} 步",
     "next": "下一步",
     "commit": "我立志",
@@ -3615,7 +3623,6 @@
   "fasts": {
     "title": "我的禁食",
     "intro": "为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。",
-    "moreSubtitle": "完全或部分禁食，每天计入",
     "kind": "你的禁食",
     "kinds(map)": {
       "full": "完全禁食",
@@ -3782,15 +3789,11 @@
       }
     },
     "daily": {
-      "title": "今日四步",
-      "progress": "{n} / 4",
-      "report": "填写我的报告",
-      "prayer": "做一次退修祷告",
       "word": "读一章圣经",
-      "wordPlan": "读计划中的章节",
       "meditation": "默想神的话语",
       "allDone": "四步都完成了。愿你与神同度美好的一天！",
-      "done": "已完成"
+      "done": "已完成",
+      "steps": "4 步中已完成 {n} 步"
     },
     "grace": {
       "day": "恩典日",
@@ -3892,7 +3895,6 @@
   },
   "menu": {
     "open": "打开菜单",
-    "discover": "探索",
     "seeProfile": "查看我的资料"
   },
   "me": {
@@ -3904,11 +3906,7 @@
     "steps": "里程",
     "timeMonth": "本月与神同在",
     "nextStep": "下一个：{name}",
-    "soulsDue": "{n} 人待再次联系",
-    "souls(plural, param=n)": {
-      "one": "{n} 人",
-      "other": "{n} 人"
-    }
+    "soulsDue": "{n} 人待再次联系"
   },
   "invite": {
     "menuTitle": "邀请朋友",
@@ -3946,6 +3944,7 @@
     "alreadyMember": "你已经有账户了：这个邀请是给新成员的。"
   },
   "settings": {
+    "hideNumbersText": "你的汇报和连续天数会在首页隐藏",
     "analytics": "帮助改进应用",
     "analyticsText": "使用统计，不含你的姓名、号码或你写的内容",
     "title": "设置",
@@ -3960,7 +3959,6 @@
   },
   "reading": {
     "title": "我的阅读",
-    "moreSubtitle": "你在读的书，一页又一页",
     "moreCount(plural, param=n)": {
       "other": "{n} 本书在读"
     },
@@ -4250,15 +4248,15 @@
     "steps": {
       "homeDay": {
         "title": "一眼看清你的一天",
-        "text": "金色圆环随着你的每日汇报逐渐填满。旁边是你的目标、退修祷告、连续天数和本周的每一天。"
+        "text": "金色圆环随着你的每日汇报逐渐填满。下方是本周的每一天和你的连续天数。"
       },
       "homeReport": {
         "title": "今天的汇报",
         "text": "在这里开始，或从上次停下的地方继续。没有网络也能保存。"
       },
       "homeShortcuts": {
-        "title": "诗歌与祷告",
-        "text": "团契的诗歌本和你的 15 分钟退修祷告，轻点一下就到。"
+        "title": "我的板块",
+        "text": "祷告、诗歌、教导、笔记、财务……轻点一下即可打开。“查看全部”会列出全部。"
       },
       "homeBell": {
         "title": "公告",
@@ -4317,8 +4315,8 @@
         "text": "你的连续天数、阶段和本月与神同在的时间。它们属于你：由你决定分享什么。"
       },
       "youDiscover": {
-        "title": "发现",
-        "text": "活动、我们的事工、音频教导和团契的文档。"
+        "title": "你的工具在首页",
+        "text": "笔记、财务、禁食、阅读……“我的板块”汇集了全部。"
       },
       "youSettings": {
         "title": "设置",
@@ -4420,7 +4418,6 @@
   },
   "books": {
     "title": "图书",
-    "moreSubtitle": "ZTF Books 书目",
     "search": "书名、作者或主题",
     "free": "免费",
     "freeRow": "免费阅读",

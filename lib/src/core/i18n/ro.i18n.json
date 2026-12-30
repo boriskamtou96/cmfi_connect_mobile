@@ -287,8 +287,6 @@
     "weekTitle": "Săptămâna ta",
     "community": "Acum la CMFI",
     "eventsTitle": "Evenimente",
-    "hymnsTitle": "Cântări",
-    "hymnsOpen": "Deschide cărticica de cântări",
     "continueMyReport": "Continuă raportul meu",
     "startMyReport": "Începe raportul meu",
     "items": "elemente",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Retrageri",
     "retreatsValue": "{n} din 4",
     "streakTitle": "Serie",
-    "resume": "Continuă de unde ai rămas",
     "hymnNumber": "Cântarea nr. {number}",
     "seeAll": "Vezi tot",
     "retreatsDone": "Cele 4 retrageri ale zilei sunt făcute",
@@ -318,9 +315,24 @@
       "few": "{n} persoane azi",
       "other": "{n} de persoane azi"
     },
-    "timeToday": "{time} cu Dumnezeu azi",
-    "timeTodayNone": "Încă niciun timp cu Dumnezeu notat azi",
-    "timeSpoken": "Timp cu Dumnezeu: {time}"
+    "timeSpoken": "Timp cu Dumnezeu: {time}",
+    "myReport": "Raportul meu",
+    "timeWithGod": "{time} cu Dumnezeu"
+  },
+  "spaces": {
+    "title": "Spațiile mele",
+    "moreSubtitle": "Notițe, finanțe, posturi, lecturi…",
+    "pray": "A te ruga",
+    "read": "A citi și a asculta",
+    "write": "A scrie",
+    "serve": "A sluji și a administra",
+    "short": {
+      "notes": "Notițe",
+      "sermons": "Predici",
+      "finances": "Finanțe",
+      "fasts": "Posturi",
+      "reading": "Lecturi"
+    }
   },
   "reports": {
     "title": "Raport zilnic",
@@ -3260,7 +3272,6 @@
       "other": "{n} de persoane de contactat azi."
     },
     "reminderChannel": "Urmărirea sufletelor",
-    "moreSubtitle": "Persoanele cărora le vorbești despre Evanghelie",
     "prayToday": "Azi, roagă-te pentru",
     "prayerReminder": "Amintește-mi în fiecare dimineață",
     "prayerReminderAt": "Ora mementoului de rugăciune",
@@ -3270,7 +3281,6 @@
   },
   "notebook": {
     "title": "Caietul meu de notițe",
-    "moreSubtitle": "Servicii divine, învățături, ce păstrezi",
     "add": "Notiță nouă",
     "search": "Caută în notițele mele…",
     "empty": "Notează aici ce păstrezi dintr-un serviciu divin sau dintr-o învățătură și ce vrei să pui în practică.",
@@ -3311,7 +3321,6 @@
   },
   "sermons": {
     "title": "Predicile mele",
-    "moreSubtitle": "Pregătește, predică și păstrează mesajele tale",
     "add": "Predică nouă",
     "search": "Caută o predică…",
     "empty": "Pregătește aici următorul tău mesaj: planul, versetele, notițele. Apoi predică-l de pe telefon.",
@@ -3366,7 +3375,6 @@
     "reminderBody": "Luna se încheie: ia două minute ca să faci bilanțul ei înaintea lui Dumnezeu.",
     "reminderChannel": "Bilanț financiar lunar",
     "title": "Finanțele mele",
-    "moreSubtitle": "Zeciuială, buget, economii și datorii",
     "stepOf": "Pasul {n} din {total}",
     "next": "Continuă",
     "commit": "Mă angajez",
@@ -3866,7 +3874,6 @@
   "fasts": {
     "title": "Posturile mele",
     "intro": "Pune-te deoparte pentru Dumnezeu: alege-ți postul și pentru ce postești. Fiecare zi ținută contează în raportul tău.",
-    "moreSubtitle": "Post complet sau parțial, numărat în fiecare zi",
     "kind": "Postul tău",
     "kinds(map)": {
       "full": "Post complet",
@@ -4037,15 +4044,11 @@
       }
     },
     "daily": {
-      "title": "Cei 4 pași ai zilei tale",
-      "progress": "{n} din 4",
-      "report": "Completează raportul meu",
-      "prayer": "Fă o retragere de rugăciune",
       "word": "Citește un capitol din Biblie",
-      "wordPlan": "Citește capitolele din plan",
       "meditation": "Meditează la Cuvânt",
       "allDone": "Toți cei patru pași sunt făcuți. O zi bună cu Dumnezeu!",
-      "done": "Gata"
+      "done": "Gata",
+      "steps": "{n} din 4 pași"
     },
     "grace": {
       "day": "Zi de har",
@@ -4179,7 +4182,6 @@
   },
   "menu": {
     "open": "Deschide meniul",
-    "discover": "Descoperă",
     "seeProfile": "Vezi profilul meu"
   },
   "me": {
@@ -4191,12 +4193,7 @@
     "steps": "Pași",
     "timeMonth": "Cu Dumnezeu luna aceasta",
     "nextStep": "următorul: {name}",
-    "soulsDue": "{n} de contactat din nou",
-    "souls(plural, param=n)": {
-      "one": "{n} persoană",
-      "few": "{n} persoane",
-      "other": "{n} de persoane"
-    }
+    "soulsDue": "{n} de contactat din nou"
   },
   "invite": {
     "menuTitle": "Invită prieteni",
@@ -4240,6 +4237,7 @@
     "alreadyMember": "Ai deja un cont: această invitație este pentru membrii noi."
   },
   "settings": {
+    "hideNumbersText": "Raportul și seria ta rămân ascunse pe ecranul principal",
     "analytics": "Ajută la îmbunătățirea aplicației",
     "analyticsText": "Statistici de utilizare, fără numele tău, numărul tău sau ce scrii",
     "title": "Setări",
@@ -4254,7 +4252,6 @@
   },
   "reading": {
     "title": "Lectura mea",
-    "moreSubtitle": "Cărțile pe care le citești, pagină după pagină",
     "moreCount(plural, param=n)": {
       "one": "{n} carte în curs",
       "few": "{n} cărți în curs",
@@ -4581,15 +4578,15 @@
     "steps": {
       "homeDay": {
         "title": "Ziua ta dintr-o privire",
-        "text": "Inelul auriu se umple odată cu raportul tău zilnic. Lângă el: obiectivele tale, retragerile, seria și zilele săptămânii tale."
+        "text": "Inelul auriu se umple odată cu raportul tău zilnic. Dedesubt: zilele săptămânii tale și seria ta."
       },
       "homeReport": {
         "title": "Raportul de azi",
         "text": "Începe-l de aici sau continuă de unde ai rămas. Se salvează chiar și fără conexiune."
       },
       "homeShortcuts": {
-        "title": "Cântări și rugăciune",
-        "text": "Cărticelele de cântări ale comunității și retragerile tale de 15 minute sunt la o atingere distanță."
+        "title": "Spațiile mele",
+        "text": "Rugăciune, cântări, învățături, notițe, finanțe… fiecare e la o atingere distanță. „Vezi tot” le arată pe toate."
       },
       "homeBell": {
         "title": "Anunțuri",
@@ -4648,8 +4645,8 @@
         "text": "Seria, pașii și timpul tău cu Dumnezeu în luna aceasta. Sunt ale tale: tu alegi ce împărtășești."
       },
       "youDiscover": {
-        "title": "Descoperă",
-        "text": "Evenimente, lucrarea noastră, învățături audio și documentele comunității."
+        "title": "Instrumentele tale sunt pe ecranul principal",
+        "text": "Notițe, finanțe, posturi, lecturi…: „Spațiile mele” le adună pe toate."
       },
       "youSettings": {
         "title": "Setări",
@@ -4751,7 +4748,6 @@
   },
   "books": {
     "title": "Cărți",
-    "moreSubtitle": "Catalogul ZTF Books",
     "search": "Titlu, autor sau temă",
     "free": "Gratuit",
     "freeRow": "De citit gratuit",

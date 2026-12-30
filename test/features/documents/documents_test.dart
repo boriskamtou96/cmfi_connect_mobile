@@ -13,11 +13,7 @@ void main() {
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
 
   Future<void> openDocuments(WidgetTester tester) async {
-    await openMenu(tester);
-    await tester.pumpAndSettle();
-    await scrollTo(tester, inMenu('Nos documents'));
-    await tester.tap(inMenu('Nos documents'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Nos documents');
   }
 
   Future<void> search(WidgetTester tester, String words) async {

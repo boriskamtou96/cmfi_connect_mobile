@@ -50,6 +50,7 @@ class TranslationsHe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$he miniPlayer = _Translations$miniPlayer$he._(_root);
 	@override late final _Translations$globalSearch$he globalSearch = _Translations$globalSearch$he._(_root);
 	@override late final _Translations$home$he home = _Translations$home$he._(_root);
+	@override late final _Translations$spaces$he spaces = _Translations$spaces$he._(_root);
 	@override late final _Translations$reports$he reports = _Translations$reports$he._(_root);
 	@override late final _Translations$reminder$he reminder = _Translations$reminder$he._(_root);
 	@override late final _Translations$export$he export = _Translations$export$he._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$he extends Translations$home$fr {
 	@override String get weekTitle => 'השבוע שלך';
 	@override String get community => 'כרגע ב-CMFI';
 	@override String get eventsTitle => 'אירועים';
-	@override String get hymnsTitle => 'שירים';
-	@override String get hymnsOpen => 'פתח את שירון הקהילה';
 	@override String get continueMyReport => 'המשך את הדוח שלי';
 	@override String get startMyReport => 'התחל את הדוח שלי';
 	@override String get items => 'פריטים';
@@ -326,7 +325,6 @@ class _Translations$home$he extends Translations$home$fr {
 	@override String get retreatsTitle => 'ריטריטים';
 	@override String retreatsValue({required Object n}) => '${n} מתוך 4';
 	@override String get streakTitle => 'רצף';
-	@override String get resume => 'המשך מאיפה שהפסקת';
 	@override String hymnNumber({required Object number}) => 'שיר מס׳ ${number}';
 	@override String get seeAll => 'הצג הכול';
 	@override String get retreatsDone => '4 הריטריטים של היום הושלמו';
@@ -348,9 +346,25 @@ class _Translations$home$he extends Translations$home$fr {
 		two: 'שני אנשים היום',
 		other: '${n} אנשים היום',
 	);
-	@override String timeToday({required Object time}) => '${time} עם אלוהים היום';
-	@override String get timeTodayNone => 'עדיין לא נרשם זמן עם אלוהים היום';
 	@override String timeSpoken({required Object time}) => 'זמן עם אלוהים: ${time}';
+	@override String get myReport => 'הדוח שלי';
+	@override String timeWithGod({required Object time}) => '${time} עם אלוהים';
+}
+
+// Path: spaces
+class _Translations$spaces$he extends Translations$spaces$fr {
+	_Translations$spaces$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'המרחבים שלי';
+	@override String get moreSubtitle => 'רשימות, כספים, צומות, קריאה…';
+	@override String get pray => 'להתפלל';
+	@override String get read => 'לקרוא ולהקשיב';
+	@override String get write => 'לכתוב';
+	@override String get serve => 'לשרת ולנהל';
+	@override late final _Translations$spaces$short$he short = _Translations$spaces$short$he._(_root);
 }
 
 // Path: reports
@@ -2172,7 +2186,6 @@ class _Translations$souls$he extends Translations$souls$fr {
 		other: '${n} אנשים ליצירת קשר היום.',
 	);
 	@override String get reminderChannel => 'מעקב נפשות';
-	@override String get moreSubtitle => 'האנשים שאתה משתף איתם את הבשורה';
 	@override String get prayToday => 'היום, התפלל עבור';
 	@override String get prayerReminder => 'הזכר לי בכל בוקר';
 	@override String get prayerReminderAt => 'שעת תזכורת התפילה';
@@ -2189,7 +2202,6 @@ class _Translations$notebook$he extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'פנקס הרשימות שלי';
-	@override String get moreSubtitle => 'אסיפות, לימודים ומה שנשאר איתך';
 	@override String get add => 'רשימה חדשה';
 	@override String get search => 'חיפוש ברשימות שלי…';
 	@override String get empty => 'כאן רושמים מה נשאר איתך מאסיפה או מלימוד, ומה ברצונך ליישם.';
@@ -2237,7 +2249,6 @@ class _Translations$sermons$he extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'הדרשות שלי';
-	@override String get moreSubtitle => 'הכנה, הטפה ושמירה של המסרים שלך';
 	@override String get add => 'דרשה חדשה';
 	@override String get search => 'חיפוש דרשה…';
 	@override String get empty => 'כאן מכינים את המסר הבא: ראשי פרקים, פסוקים והערות. אחר כך אפשר לשאת אותו ישר מהטלפון.';
@@ -2285,7 +2296,6 @@ class _Translations$finances$he extends Translations$finances$fr {
 	@override String get reminderBody => 'החודש מסתיים: הקדש שתי דקות לסקור אותו לפני אלוהים.';
 	@override String get reminderChannel => 'סקירה כספית חודשית';
 	@override String get title => 'הכספים שלי';
-	@override String get moreSubtitle => 'מעשר, תקציב, חיסכון וחובות';
 	@override String stepOf({required Object n, required Object total}) => 'שלב ${n} מתוך ${total}';
 	@override String get next => 'הבא';
 	@override String get commit => 'אני מתחייב';
@@ -2425,7 +2435,6 @@ class _Translations$fasts$he extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'הצומות שלי';
 	@override String get intro => 'הבדל את עצמך לאלוהים: בחר את הצום שלך ואת מה שאתה צם עבורו. כל יום שנשמר נספר בדוח שלך.';
-	@override String get moreSubtitle => 'צום מלא או חלקי, נספר בכל יום';
 	@override String get kind => 'הצום שלך';
 	@override Map<String, String> get kinds => {
 		'full': 'צום מלא',
@@ -2575,7 +2584,6 @@ class _Translations$menu$he extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'פתח את התפריט';
-	@override String get discover => 'גלה';
 	@override String get seeProfile => 'הצג את הפרופיל שלי';
 }
 
@@ -2595,11 +2603,6 @@ class _Translations$me$he extends Translations$me$fr {
 	@override String get timeMonth => 'עם אלוהים החודש';
 	@override String nextStep({required Object name}) => 'הבא: ${name}';
 	@override String soulsDue({required Object n}) => '${n} ליצירת קשר חוזרת';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
-		one: 'אדם אחד',
-		two: 'שני אנשים',
-		other: '${n} אנשים',
-	);
 }
 
 // Path: invite
@@ -2624,6 +2627,7 @@ class _Translations$settings$he extends Translations$settings$fr {
 	final TranslationsHe _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'הדוח והרצף שלך נשארים מוסתרים במסך הבית';
 	@override String get analytics => 'עזור לשפר את האפליקציה';
 	@override String get analyticsText => 'סטטיסטיקות שימוש, בלי שמך, מספרך או מה שאתה כותב';
 	@override String get title => 'הגדרות';
@@ -2645,7 +2649,6 @@ class _Translations$reading$he extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'הקריאה שלי';
-	@override String get moreSubtitle => 'הספרים שאתה קורא, עמוד אחר עמוד';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
 		one: 'ספר אחד בקריאה',
 		two: 'שני ספרים בקריאה',
@@ -2949,7 +2952,6 @@ class _Translations$books$he extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'ספרים';
-	@override String get moreSubtitle => 'הקטלוג של ZTF Books';
 	@override String get search => 'כותרת, מחבר או נושא';
 	@override String get free => 'חינם';
 	@override String get freeRow => 'לקריאה חינם';
@@ -3227,6 +3229,20 @@ class _Translations$globalSearch$kinds$he extends Translations$globalSearch$kind
 	@override String get documents => 'מסמכים';
 	@override String get events => 'אירועים';
 	@override String get prayer => 'נושאי תפילה';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$he extends Translations$spaces$short$fr {
+	_Translations$spaces$short$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'רשימות';
+	@override String get sermons => 'דרשות';
+	@override String get finances => 'כספים';
+	@override String get fasts => 'צומות';
+	@override String get reading => 'קריאה';
 }
 
 // Path: reports.tabs
@@ -5303,15 +5319,11 @@ class _Translations$journey$daily$he extends Translations$journey$daily$fr {
 	final TranslationsHe _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '4 צעדי היום שלך';
-	@override String progress({required Object n}) => '${n} מתוך 4';
-	@override String get report => 'מלא את הדוח שלי';
-	@override String get prayer => 'בצע ריטריט תפילה';
 	@override String get word => 'קרא פרק מהמקרא';
-	@override String get wordPlan => 'קרא את הפרקים של התוכנית';
 	@override String get meditation => 'הגה בדבר';
 	@override String get allDone => 'כל ארבעת הצעדים הושלמו. שיהיה לך יום טוב עם אלוהים!';
 	@override String get done => 'הושלם';
+	@override String steps({required Object n}) => '${n} מתוך 4 צעדים';
 }
 
 // Path: journey.grace
@@ -6354,7 +6366,7 @@ class _Translations$tour$steps$homeDay$he extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'היום שלך במבט אחד';
-	@override String get text => 'הטבעת הזהובה מתמלאת עם הדוח היומי שלך. לצדה: היעדים שלך, הריטריטים, הרצף וימי השבוע שלך.';
+	@override String get text => 'הטבעת הזהובה מתמלאת עם הדוח היומי שלך. מתחתיה: ימי השבוע שלך והרצף שלך.';
 }
 
 // Path: tour.steps.homeReport
@@ -6375,8 +6387,8 @@ class _Translations$tour$steps$homeShortcuts$he extends Translations$tour$steps$
 	final TranslationsHe _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'שירים ותפילה';
-	@override String get text => 'שירוני הקהילה והריטריטים שלך של 15 דקות במרחק הקשה אחת.';
+	@override String get title => 'המרחבים שלי';
+	@override String get text => 'תפילה, שירים, הוראות, רשימות, כספים… כל אחד במרחק נגיעה. ״הצג הכול״ מציג את כולם.';
 }
 
 // Path: tour.steps.homeBell
@@ -6540,8 +6552,8 @@ class _Translations$tour$steps$youDiscover$he extends Translations$tour$steps$yo
 	final TranslationsHe _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'גלה';
-	@override String get text => 'אירועים, השירות שלנו, הוראות קוליות ומסמכי הקהילה.';
+	@override String get title => 'הכלים שלך במסך הבית';
+	@override String get text => 'רשימות, כספים, צומות, קריאה…: ״המרחבים שלי״ מאגד את כולם.';
 }
 
 // Path: tour.steps.youSettings
@@ -7059,8 +7071,6 @@ extension on TranslationsHe {
 			'home.weekTitle' => 'השבוע שלך',
 			'home.community' => 'כרגע ב-CMFI',
 			'home.eventsTitle' => 'אירועים',
-			'home.hymnsTitle' => 'שירים',
-			'home.hymnsOpen' => 'פתח את שירון הקהילה',
 			'home.continueMyReport' => 'המשך את הדוח שלי',
 			'home.startMyReport' => 'התחל את הדוח שלי',
 			'home.items' => 'פריטים',
@@ -7068,7 +7078,6 @@ extension on TranslationsHe {
 			'home.retreatsTitle' => 'ריטריטים',
 			'home.retreatsValue' => ({required Object n}) => '${n} מתוך 4',
 			'home.streakTitle' => 'רצף',
-			'home.resume' => 'המשך מאיפה שהפסקת',
 			'home.hymnNumber' => ({required Object number}) => 'שיר מס׳ ${number}',
 			'home.seeAll' => 'הצג הכול',
 			'home.retreatsDone' => '4 הריטריטים של היום הושלמו',
@@ -7082,9 +7091,20 @@ extension on TranslationsHe {
 			'home.soulsTitle' => 'נפשות ליצור קשר איתן שוב',
 			'home.listenTitle' => 'הוראות',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'אדם אחד היום', two: 'שני אנשים היום', other: '${n} אנשים היום', ), 
-			'home.timeToday' => ({required Object time}) => '${time} עם אלוהים היום',
-			'home.timeTodayNone' => 'עדיין לא נרשם זמן עם אלוהים היום',
 			'home.timeSpoken' => ({required Object time}) => 'זמן עם אלוהים: ${time}',
+			'home.myReport' => 'הדוח שלי',
+			'home.timeWithGod' => ({required Object time}) => '${time} עם אלוהים',
+			'spaces.title' => 'המרחבים שלי',
+			'spaces.moreSubtitle' => 'רשימות, כספים, צומות, קריאה…',
+			'spaces.pray' => 'להתפלל',
+			'spaces.read' => 'לקרוא ולהקשיב',
+			'spaces.write' => 'לכתוב',
+			'spaces.serve' => 'לשרת ולנהל',
+			'spaces.short.notes' => 'רשימות',
+			'spaces.short.sermons' => 'דרשות',
+			'spaces.short.finances' => 'כספים',
+			'spaces.short.fasts' => 'צומות',
+			'spaces.short.reading' => 'קריאה',
 			'reports.title' => 'דוח יומי',
 			'reports.myItems' => 'הפריטים שלי',
 			'reports.tabs.today' => 'היום',
@@ -7320,6 +7340,8 @@ extension on TranslationsHe {
 			'newItem.duration' => 'משך',
 			'newItem.durationHint' => 'בשעות ובדקות',
 			'newItem.noMeasure' => 'בחר לפחות מדד אחד: כמות, משך או שניהם.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'תצוגה מקדימה בדוח שלך',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => 'שם הפריט',
@@ -7328,8 +7350,6 @@ extension on TranslationsHe {
 			'newItem.codeTaken' => 'הקוד הזה כבר בשימוש, על ידי פריט סטנדרטי או על ידי אחד הפריטים שלך (גם בארכיון).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'בשורה',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'ערוך את הפריט',
 			'newItem.save' => 'שמור',
 			'newItem.saved' => ({required Object code}) => '${code} עודכן.',
@@ -7834,6 +7854,8 @@ extension on TranslationsHe {
 			'premium.moreSubtitle' => 'וידג׳ט, השנה שלך, הוראות במצב לא מקוון, פריטים ללא הגבלה',
 			'premium.become' => 'עבור ל-Premium',
 			'premium.moreActive' => 'פעיל',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'פתח עם Premium',
 			'premium.termsShort' => 'תנאים',
 			'premium.crown' => 'חבר Premium',
@@ -7842,8 +7864,6 @@ extension on TranslationsHe {
 			'premium.yearTitle' => '“השנה שלך עם אלוהים”',
 			'premium.yearText' => 'סיפור השנה שלך: הנאמנות שלך, זמן התפילה שלך, רגעי השיא שלך, לשמירה ולשיתוף.',
 			'premium.freeForAll' => 'המקרא, התפילה, הריטריטים, הדוח והשירים נשארים חינם לכולם.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'עם Premium',
 			'premium.end.channel' => 'סיום Premium',
 			'premium.end.weekTitle' => 'ה-Premium שלך מסתיים בקרוב',
@@ -8348,6 +8368,8 @@ extension on TranslationsHe {
 			'bible.searchHint' => 'מילה, או "יוחנן ג׳ 16"',
 			'bible.searchTip' => 'חפש מילה ("אהבה") או עבור ישר לקטע ("תהלים כ״ג", "יוחנן ג׳ 16").',
 			'bible.searchNone' => 'אין פסוק שמכיל את המילים האלה.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'פסוק אחד', two: 'שני פסוקים', other: '${n} פסוקים', ), 
 			'bible.searchLimit' => ({required Object n}) => '${n} הפסוקים הראשונים',
 			'bible.searchNeedsDownload' => 'כדי לחפש מילים בכל המקרא, הורד אותו. אפשר כבר להקליד קטע: "יוחנן ג׳ 16".',
@@ -8356,8 +8378,6 @@ extension on TranslationsHe {
 			'bible.searchThemesAll' => 'הצג הכול',
 			'bible.open' => ({required Object reference}) => 'פתח את ${reference}',
 			'bible.previous' => 'הפרק הקודם',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'הפרק הבא',
 			'bible.markRead' => 'קראתי את הפרק הזה',
 			'bible.markedRead' => 'נקרא היום',
@@ -8862,6 +8882,8 @@ extension on TranslationsHe {
 			'documents.empty' => 'עדיין אין מסמך. המסמכים שהקהילה מפרסמת יופיעו כאן.',
 			'documents.none' => 'אין מסמך שמתאים לחיפוש שלך.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8870,8 +8892,6 @@ extension on TranslationsHe {
 			'documents.share' => 'שתף',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'מסמך אחד', two: 'שני מסמכים', other: '${n} מסמכים', ), 
 			'documents.more' => 'הצג עוד',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'נהל מסמכים',
 			'documents.admin.manage' => 'נהל מסמכים',
 			'documents.admin.create' => 'מסמך חדש',
@@ -9243,7 +9263,6 @@ extension on TranslationsHe {
 			'souls.reminderTitle' => 'מעקב נפשות',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'אדם אחד ליצירת קשר היום.', two: 'שני אנשים ליצירת קשר היום.', other: '${n} אנשים ליצירת קשר היום.', ), 
 			'souls.reminderChannel' => 'מעקב נפשות',
-			'souls.moreSubtitle' => 'האנשים שאתה משתף איתם את הבשורה',
 			'souls.prayToday' => 'היום, התפלל עבור',
 			'souls.prayerReminder' => 'הזכר לי בכל בוקר',
 			'souls.prayerReminderAt' => 'שעת תזכורת התפילה',
@@ -9251,7 +9270,6 @@ extension on TranslationsHe {
 			'souls.prayerBody' => 'הקדש רגע להתפלל עבור האדם של היום.',
 			'souls.prayerChannel' => 'תפילה עבור נפשות',
 			'notebook.title' => 'פנקס הרשימות שלי',
-			'notebook.moreSubtitle' => 'אסיפות, לימודים ומה שנשאר איתך',
 			'notebook.add' => 'רשימה חדשה',
 			'notebook.search' => 'חיפוש ברשימות שלי…',
 			'notebook.empty' => 'כאן רושמים מה נשאר איתך מאסיפה או מלימוד, ומה ברצונך ליישם.',
@@ -9290,7 +9308,6 @@ extension on TranslationsHe {
 			'notebook.saved' => 'נשמר',
 			'notebook.resume' => 'להמשיך את הרשימה שלי',
 			'sermons.title' => 'הדרשות שלי',
-			'sermons.moreSubtitle' => 'הכנה, הטפה ושמירה של המסרים שלך',
 			'sermons.add' => 'דרשה חדשה',
 			'sermons.search' => 'חיפוש דרשה…',
 			'sermons.empty' => 'כאן מכינים את המסר הבא: ראשי פרקים, פסוקים והערות. אחר כך אפשר לשאת אותו ישר מהטלפון.',
@@ -9335,7 +9352,6 @@ extension on TranslationsHe {
 			'finances.reminderBody' => 'החודש מסתיים: הקדש שתי דקות לסקור אותו לפני אלוהים.',
 			'finances.reminderChannel' => 'סקירה כספית חודשית',
 			'finances.title' => 'הכספים שלי',
-			'finances.moreSubtitle' => 'מעשר, תקציב, חיסכון וחובות',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'שלב ${n} מתוך ${total}',
 			'finances.next' => 'הבא',
 			'finances.commit' => 'אני מתחייב',
@@ -9380,12 +9396,12 @@ extension on TranslationsHe {
 			'finances.income' => 'הכנסות',
 			'finances.titheDue' => 'המעשר לחודש הזה',
 			'finances.titheAhead' => 'מעשר: מראש',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'מעשר שניתן',
 			'finances.offeringGiven' => 'תרומה',
 			'finances.faithful' => 'נאמן במעשר',
 			'finances.left' => ({required Object amount}) => 'נותרו ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'חריגה של ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'מתוכנן עבור ״${name}״',
 			'finances.plannedLabel' => 'הסכום המתוכנן החודש',
@@ -9763,7 +9779,6 @@ extension on TranslationsHe {
 			'finances.offline.logoutText' => 'שינויים שנעשו בלי רשת בכספים שלי עדיין לא נשלחו. אם תתנתק עכשיו, הם יאבדו.',
 			'fasts.title' => 'הצומות שלי',
 			'fasts.intro' => 'הבדל את עצמך לאלוהים: בחר את הצום שלך ואת מה שאתה צם עבורו. כל יום שנשמר נספר בדוח שלך.',
-			'fasts.moreSubtitle' => 'צום מלא או חלקי, נספר בכל יום',
 			'fasts.kind' => 'הצום שלך',
 			'fasts.kinds.full' => 'צום מלא',
 			'fasts.kinds.partial' => 'צום חלקי',
@@ -9873,15 +9888,11 @@ extension on TranslationsHe {
 			'journey.steps.firstSending.text' => 'שלח את הדוח שלך למנהיג באפליקציה.',
 			'journey.steps.firstEncouragement.title' => 'מעודד',
 			'journey.steps.firstEncouragement.text' => 'שלח דברי עידוד לתלמיד.',
-			'journey.daily.title' => '4 צעדי היום שלך',
-			'journey.daily.progress' => ({required Object n}) => '${n} מתוך 4',
-			'journey.daily.report' => 'מלא את הדוח שלי',
-			'journey.daily.prayer' => 'בצע ריטריט תפילה',
 			'journey.daily.word' => 'קרא פרק מהמקרא',
-			'journey.daily.wordPlan' => 'קרא את הפרקים של התוכנית',
 			'journey.daily.meditation' => 'הגה בדבר',
 			'journey.daily.allDone' => 'כל ארבעת הצעדים הושלמו. שיהיה לך יום טוב עם אלוהים!',
 			'journey.daily.done' => 'הושלם',
+			'journey.daily.steps' => ({required Object n}) => '${n} מתוך 4 צעדים',
 			'journey.grace.day' => 'יום חסד',
 			'journey.grace.used' => ({required Object day}) => 'יום חסד ${day}: הרצף שלך נמשך.',
 			'journey.grace.title' => 'יום של חסד',
@@ -9898,9 +9909,9 @@ extension on TranslationsHe {
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר צעד אחד', two: 'נותרו שני צעדים', other: 'נותרו ${n} צעדים', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר יום אחד', two: 'נותרו יומיים', other: 'נותרו ${n} ימים', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר יום מלא אחד', two: 'נותרו שני ימים מלאים', other: 'נותרו ${n} ימים מלאים', ), 
+			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר ריטריט אחד', two: 'נותרו שני ריטריטים', other: 'נותרו ${n} ריטריטים', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר ריטריט אחד', two: 'נותרו שני ריטריטים', other: 'נותרו ${n} ריטריטים', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותר פרק אחד', two: 'נותרו שני פרקים', other: 'נותרו ${n} פרקים', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נותרה נפש אחת', two: 'נותרו שתי נפשות', other: 'נותרו ${n} נפשות', ), 
 			'gamification.cap.title' => 'היעד של השבוע',
@@ -9936,7 +9947,6 @@ extension on TranslationsHe {
 			'gamification.collective.noDisciples' => 'הדרך נעשית גם יחד: כשאתה מלווה תלמידים, ההליכה שלהם בשבוע תופיע כאן, בלי שמות.',
 			'gamification.collective.anonymous' => 'סיכום של הקבוצה, בלי שמות ובלי דירוג.',
 			'menu.open' => 'פתח את התפריט',
-			'menu.discover' => 'גלה',
 			'menu.seeProfile' => 'הצג את הפרופיל שלי',
 			'me.title' => 'הפרופיל שלי',
 			'me.firstDay' => 'מלא את הדוח הראשון שלך: הרצף שלך מתחיל היום.',
@@ -9947,7 +9957,6 @@ extension on TranslationsHe {
 			'me.timeMonth' => 'עם אלוהים החודש',
 			'me.nextStep' => ({required Object name}) => 'הבא: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} ליצירת קשר חוזרת',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'אדם אחד', two: 'שני אנשים', other: '${n} אנשים', ), 
 			'invite.menuTitle' => 'הזמן חברים',
 			'invite.menuSubtitle' => 'חודש Premium לכל אחד אחרי השבוע הראשון שלהם',
 			'invite.renameWarning' => 'אם תשנה אותו, קישורי ההזמנה שכבר שלחת יפסיקו לעבוד.',
@@ -9971,6 +9980,7 @@ extension on TranslationsHe {
 			'invite.field.disciple' => ({required Object name}) => '${name} הופך לעושה התלמידים שלי · הוא יראה את הדוחות שלי',
 			'invite.field.request' => ({required Object name}) => '${name} יקבל את הבקשה שלך.',
 			'invite.alreadyMember' => 'כבר יש לך חשבון: ההזמנה הזו מיועדת לחברים חדשים.',
+			'settings.hideNumbersText' => 'הדוח והרצף שלך נשארים מוסתרים במסך הבית',
 			'settings.analytics' => 'עזור לשפר את האפליקציה',
 			'settings.analyticsText' => 'סטטיסטיקות שימוש, בלי שמך, מספרך או מה שאתה כותב',
 			'settings.title' => 'הגדרות',
@@ -9983,7 +9993,6 @@ extension on TranslationsHe {
 			'settings.storage' => 'אחסון',
 			'settings.bibleAudio' => 'מקרא קולי שהורד',
 			'reading.title' => 'הקריאה שלי',
-			'reading.moreSubtitle' => 'הספרים שאתה קורא, עמוד אחר עמוד',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'ספר אחד בקריאה', two: 'שני ספרים בקריאה', other: '${n} ספרים בקריאה', ), 
 			'reading.add' => 'הוסף ספר',
 			'reading.reading' => 'בקריאה',
@@ -10219,11 +10228,11 @@ extension on TranslationsHe {
 			'tour.spaces.documents' => 'המסמכים שלנו',
 			'tour.spaces.notifications' => 'התראות',
 			'tour.steps.homeDay.title' => 'היום שלך במבט אחד',
-			'tour.steps.homeDay.text' => 'הטבעת הזהובה מתמלאת עם הדוח היומי שלך. לצדה: היעדים שלך, הריטריטים, הרצף וימי השבוע שלך.',
+			'tour.steps.homeDay.text' => 'הטבעת הזהובה מתמלאת עם הדוח היומי שלך. מתחתיה: ימי השבוע שלך והרצף שלך.',
 			'tour.steps.homeReport.title' => 'הדוח של היום',
 			'tour.steps.homeReport.text' => 'התחל אותו כאן, או המשך מאיפה שהפסקת. הוא נשמר גם בלי חיבור.',
-			'tour.steps.homeShortcuts.title' => 'שירים ותפילה',
-			'tour.steps.homeShortcuts.text' => 'שירוני הקהילה והריטריטים שלך של 15 דקות במרחק הקשה אחת.',
+			'tour.steps.homeShortcuts.title' => 'המרחבים שלי',
+			'tour.steps.homeShortcuts.text' => 'תפילה, שירים, הוראות, רשימות, כספים… כל אחד במרחק נגיעה. ״הצג הכול״ מציג את כולם.',
 			'tour.steps.homeBell.title' => 'הודעות',
 			'tour.steps.homeBell.text' => 'הפעמון מביא לך חדשות מהמנהיגים שלך; תג מודיע לך כשיש משהו חדש.',
 			'tour.steps.reportsViews.title' => 'היום, היסטוריה, סיכום',
@@ -10252,8 +10261,8 @@ extension on TranslationsHe {
 			'tour.steps.youCard.text' => 'התמונה שלך, שמך ושם המשתמש שלך: אחיך ואחיותיך מוצאים אותך לפי שם המשתמש.',
 			'tour.steps.youNumbers.title' => 'ההליכה שלך',
 			'tour.steps.youNumbers.text' => 'הרצף שלך, הצעדים שלך והזמן שלך עם אלוהים החודש. הם שלך: אתה בוחר מה לשתף.',
-			'tour.steps.youDiscover.title' => 'גלה',
-			'tour.steps.youDiscover.text' => 'אירועים, השירות שלנו, הוראות קוליות ומסמכי הקהילה.',
+			'tour.steps.youDiscover.title' => 'הכלים שלך במסך הבית',
+			'tour.steps.youDiscover.text' => 'רשימות, כספים, צומות, קריאה…: ״המרחבים שלי״ מאגד את כולם.',
 			'tour.steps.youSettings.title' => 'הגדרות',
 			'tour.steps.youSettings.text' => 'תזכורות, מראה, שפה… ודרך לראות את הסיורים האלה שוב מתי שתרצה.',
 			'tour.steps.prayerToday.title' => 'התפילה של היום',
@@ -10303,7 +10312,6 @@ extension on TranslationsHe {
 			'tour.steps.notificationsInbox.title' => 'הודעות',
 			'tour.steps.notificationsInbox.text' => 'חדשות מהמנהיגים שלך מגיעות לכאן, עם התמונות וקובצי ה-PDF שלהם.',
 			'books.title' => 'ספרים',
-			'books.moreSubtitle' => 'הקטלוג של ZTF Books',
 			'books.search' => 'כותרת, מחבר או נושא',
 			'books.free' => 'חינם',
 			'books.freeRow' => 'לקריאה חינם',

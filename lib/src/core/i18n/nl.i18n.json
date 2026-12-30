@@ -287,8 +287,6 @@
     "weekTitle": "Jouw week",
     "community": "Nu bij CMFI",
     "eventsTitle": "Evenementen",
-    "hymnsTitle": "Liederen",
-    "hymnsOpen": "Open het liedboek",
     "continueMyReport": "Mijn rapport voortzetten",
     "startMyReport": "Mijn rapport beginnen",
     "items": "items",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Retraites",
     "retreatsValue": "{n} van 4",
     "streakTitle": "Reeks",
-    "resume": "Ga verder waar je gebleven was",
     "hymnNumber": "Lied nr. {number}",
     "seeAll": "Alles bekijken",
     "retreatsDone": "De 4 retraites van de dag zijn gedaan",
@@ -316,9 +313,24 @@
       "one": "{n} persoon vandaag",
       "other": "{n} personen vandaag"
     },
-    "timeToday": "Vandaag {time} met God",
-    "timeTodayNone": "Vandaag nog geen tijd met God genoteerd",
-    "timeSpoken": "Tijd met God: {time}"
+    "timeSpoken": "Tijd met God: {time}",
+    "myReport": "Mijn rapport",
+    "timeWithGod": "{time} met God"
+  },
+  "spaces": {
+    "title": "Mijn ruimtes",
+    "moreSubtitle": "Notities, financiën, vasten, lezen…",
+    "pray": "Bidden",
+    "read": "Lezen en luisteren",
+    "write": "Schrijven",
+    "serve": "Dienen en beheren",
+    "short": {
+      "notes": "Notities",
+      "sermons": "Preken",
+      "finances": "Financiën",
+      "fasts": "Vasten",
+      "reading": "Lezen"
+    }
   },
   "reports": {
     "title": "Dagrapport",
@@ -3136,7 +3148,6 @@
       "other": "{n} personen om vandaag te contacteren."
     },
     "reminderChannel": "Zielenwerk",
-    "moreSubtitle": "De mensen aan wie je het Evangelie deelt",
     "prayToday": "Bid vandaag voor",
     "prayerReminder": "Herinner me elke ochtend",
     "prayerReminderAt": "Tijd van de gebedsherinnering",
@@ -3146,7 +3157,6 @@
   },
   "notebook": {
     "title": "Mijn notitieboek",
-    "moreSubtitle": "Diensten, onderwijs, wat je bijblijft",
     "add": "Nieuwe notitie",
     "search": "Zoeken in mijn notities…",
     "empty": "Schrijf hier op wat je bijblijft van een dienst of een onderwijzing, en wat je in praktijk wilt brengen.",
@@ -3187,7 +3197,6 @@
   },
   "sermons": {
     "title": "Mijn preken",
-    "moreSubtitle": "Bereid je boodschappen voor, preek en bewaar ze",
     "add": "Nieuwe preek",
     "search": "Zoek een preek…",
     "empty": "Bereid hier je volgende boodschap voor: je opzet, de verzen, je notities. Preek hem daarna vanaf je telefoon.",
@@ -3241,7 +3250,6 @@
     "reminderBody": "De maand loopt ten einde: neem twee minuten om haar voor Gods aangezicht door te nemen.",
     "reminderChannel": "Maandelijkse financiële terugblik",
     "title": "Mijn financiën",
-    "moreSubtitle": "Tiende, budget, sparen en schulden",
     "stepOf": "Stap {n} van {total}",
     "next": "Volgende",
     "commit": "Ik neem het voor",
@@ -3737,7 +3745,6 @@
   "fasts": {
     "title": "Mijn vasten",
     "intro": "Zonder jezelf af voor God: kies je vasten en waarvoor je vast. Elke dag die je volhoudt, telt mee in je rapport.",
-    "moreSubtitle": "Volledig of gedeeltelijk vasten, per dag geteld",
     "kind": "Jouw vasten",
     "kinds(map)": {
       "full": "Volledig vasten",
@@ -3905,15 +3912,11 @@
       }
     },
     "daily": {
-      "title": "Je 4 stappen van de dag",
-      "progress": "{n} van 4",
-      "report": "Mijn rapport invullen",
-      "prayer": "Een gebedsretraite doen",
       "word": "Een hoofdstuk van de Bijbel lezen",
-      "wordPlan": "De hoofdstukken van het plan lezen",
       "meditation": "Mediteren over het Woord",
       "allDone": "Alle vier de stappen zijn gedaan. Fijne dag met God!",
-      "done": "Gedaan"
+      "done": "Gedaan",
+      "steps": "{n} van 4 stappen"
     },
     "grace": {
       "day": "Genadedag",
@@ -4031,7 +4034,6 @@
   },
   "menu": {
     "open": "Het menu openen",
-    "discover": "Ontdekken",
     "seeProfile": "Mijn profiel bekijken"
   },
   "me": {
@@ -4043,11 +4045,7 @@
     "steps": "Stappen",
     "timeMonth": "Met God deze maand",
     "nextStep": "volgende: {name}",
-    "soulsDue": "{n} opnieuw te contacteren",
-    "souls(plural, param=n)": {
-      "one": "{n} persoon",
-      "other": "{n} personen"
-    }
+    "soulsDue": "{n} opnieuw te contacteren"
   },
   "invite": {
     "menuTitle": "Vrienden uitnodigen",
@@ -4088,6 +4086,7 @@
     "alreadyMember": "Je hebt al een account: deze uitnodiging is voor nieuwe leden."
   },
   "settings": {
+    "hideNumbersText": "Je rapport en je reeks blijven verborgen op het startscherm",
     "analytics": "Help de app te verbeteren",
     "analyticsText": "Gebruiksstatistieken, zonder je naam, je nummer of wat je schrijft",
     "title": "Instellingen",
@@ -4102,7 +4101,6 @@
   },
   "reading": {
     "title": "Mijn lezen",
-    "moreSubtitle": "De boeken die je leest, pagina na pagina",
     "moreCount(plural, param=n)": {
       "one": "{n} boek bezig",
       "other": "{n} boeken bezig"
@@ -4411,15 +4409,15 @@
     "steps": {
       "homeDay": {
         "title": "Je dag in één oogopslag",
-        "text": "De gouden ring vult zich met je dagrapport. Ernaast: je doelen, je retraites, je reeks en de dagen van je week."
+        "text": "De gouden ring vult zich met je dagrapport. Eronder: de dagen van je week en je reeks."
       },
       "homeReport": {
         "title": "Het rapport van vandaag",
         "text": "Begin het hier, of ga verder waar je gebleven was. Het wordt ook zonder verbinding opgeslagen."
       },
       "homeShortcuts": {
-        "title": "Liederen en gebed",
-        "text": "De liedboeken van de gemeenschap en je retraites van 15 minuten zijn één tik verwijderd."
+        "title": "Mijn ruimtes",
+        "text": "Gebed, liederen, onderwijs, notities, financiën… elk is één tik verwijderd. ‘Alles bekijken’ toont ze allemaal."
       },
       "homeBell": {
         "title": "Mededelingen",
@@ -4478,8 +4476,8 @@
         "text": "Je reeks, je stappen en je tijd met God deze maand. Ze zijn van jou: jij kiest wat je deelt."
       },
       "youDiscover": {
-        "title": "Ontdekken",
-        "text": "Evenementen, onze bediening, audio-onderwijs en de documenten van de gemeenschap."
+        "title": "Je hulpmiddelen staan op het startscherm",
+        "text": "Notities, financiën, vasten, lezen…: ‘Mijn ruimtes’ brengt ze allemaal samen."
       },
       "youSettings": {
         "title": "Instellingen",
@@ -4581,7 +4579,6 @@
   },
   "books": {
     "title": "Boeken",
-    "moreSubtitle": "De catalogus van ZTF Books",
     "search": "Titel, auteur of thema",
     "free": "Gratis",
     "freeRow": "Gratis te lezen",

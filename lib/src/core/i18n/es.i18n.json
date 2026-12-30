@@ -287,8 +287,6 @@
     "weekTitle": "Tu semana",
     "community": "Actualmente en la CMCI",
     "eventsTitle": "Eventos",
-    "hymnsTitle": "Himnos",
-    "hymnsOpen": "Abrir el himnario",
     "continueMyReport": "Continuar mi informe",
     "startMyReport": "Empezar mi informe",
     "items": "elementos",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Retiros",
     "retreatsValue": "{n} de 4",
     "streakTitle": "Racha",
-    "resume": "Retomar",
     "hymnNumber": "Himno n.º {number}",
     "seeAll": "Ver todo",
     "retreatsDone": "Los 4 retiros del día están hechos",
@@ -316,9 +313,24 @@
       "one": "{n} persona hoy",
       "other": "{n} personas hoy"
     },
-    "timeToday": "{time} con Dios hoy",
-    "timeTodayNone": "Aún no hay tiempo con Dios anotado hoy",
-    "timeSpoken": "Tiempo con Dios: {time}"
+    "timeSpoken": "Tiempo con Dios: {time}",
+    "myReport": "Mi informe",
+    "timeWithGod": "{time} con Dios"
+  },
+  "spaces": {
+    "title": "Mis espacios",
+    "moreSubtitle": "Notas, finanzas, ayunos, lecturas…",
+    "pray": "Orar",
+    "read": "Leer y escuchar",
+    "write": "Escribir",
+    "serve": "Servir y administrar",
+    "short": {
+      "notes": "Notas",
+      "sermons": "Prédicas",
+      "finances": "Finanzas",
+      "fasts": "Ayunos",
+      "reading": "Lecturas"
+    }
   },
   "reports": {
     "title": "Informe diario",
@@ -3135,7 +3147,6 @@
       "other": "{n} personas por contactar hoy."
     },
     "reminderChannel": "Seguimiento de almas",
-    "moreSubtitle": "Las personas que evangelizas",
     "prayToday": "Hoy, ora por",
     "prayerReminder": "Recordármelo cada mañana",
     "prayerReminderAt": "Hora del recordatorio de oración",
@@ -3145,7 +3156,6 @@
   },
   "notebook": {
     "title": "Mi cuaderno de notas",
-    "moreSubtitle": "Cultos, enseñanzas, lo que guardas",
     "add": "Nueva nota",
     "search": "Buscar en mis notas…",
     "empty": "Anota aquí lo que guardas de un culto o de una enseñanza, y lo que quieres poner en práctica.",
@@ -3186,7 +3196,6 @@
   },
   "sermons": {
     "title": "Mis predicaciones",
-    "moreSubtitle": "Prepara, predica y guarda tus mensajes",
     "add": "Nueva predicación",
     "search": "Buscar una predicación…",
     "empty": "Prepara aquí tu próximo mensaje: tu esquema, los versículos, tus notas. Luego predícalo desde tu teléfono.",
@@ -3240,7 +3249,6 @@
     "reminderBody": "El mes termina: tómate dos minutos para hacer tu balance delante de Dios.",
     "reminderChannel": "Balance financiero del mes",
     "title": "Mis finanzas",
-    "moreSubtitle": "Diezmo, presupuesto, ahorro y deudas",
     "stepOf": "Paso {n} de {total}",
     "next": "Siguiente",
     "commit": "Me comprometo",
@@ -3730,7 +3738,6 @@
   "fasts": {
     "title": "Mis ayunos",
     "intro": "Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.",
-    "moreSubtitle": "Ayuno completo o parcial, contado cada día",
     "kind": "Tu ayuno",
     "kinds(map)": {
       "full": "Ayuno completo",
@@ -3898,15 +3905,11 @@
       }
     },
     "daily": {
-      "title": "Tus 4 pasos del día",
-      "progress": "{n} de 4",
-      "report": "Llenar mi informe",
-      "prayer": "Hacer un retiro de oración",
       "word": "Leer un capítulo de la Biblia",
-      "wordPlan": "Leer los capítulos del plan",
       "meditation": "Meditar la Palabra",
       "allDone": "Los cuatro pasos están hechos. ¡Buen día con Dios!",
-      "done": "Hecho"
+      "done": "Hecho",
+      "steps": "{n} de 4 pasos"
     },
     "grace": {
       "day": "Día de gracia",
@@ -4024,7 +4027,6 @@
   },
   "menu": {
     "open": "Abrir el menú",
-    "discover": "Descubrir",
     "seeProfile": "Ver mi perfil"
   },
   "me": {
@@ -4036,11 +4038,7 @@
     "steps": "Etapas",
     "timeMonth": "Con Dios este mes",
     "nextStep": "siguiente: {name}",
-    "soulsDue": "{n} por volver a contactar",
-    "souls(plural, param=n)": {
-      "one": "{n} persona",
-      "other": "{n} personas"
-    }
+    "soulsDue": "{n} por volver a contactar"
   },
   "invite": {
     "menuTitle": "Invitar a amigos",
@@ -4081,6 +4079,7 @@
     "alreadyMember": "Ya tienes una cuenta: esta invitación es para los nuevos miembros."
   },
   "settings": {
+    "hideNumbersText": "Tu informe y tu racha quedan ocultos en el inicio",
     "analytics": "Ayudar a mejorar la app",
     "analyticsText": "Estadísticas de uso, sin tu nombre, tu número ni lo que escribes",
     "title": "Ajustes",
@@ -4095,7 +4094,6 @@
   },
   "reading": {
     "title": "Mis lecturas",
-    "moreSubtitle": "Los libros que lees, página tras página",
     "moreCount(plural, param=n)": {
       "one": "{n} libro en curso",
       "other": "{n} libros en curso"
@@ -4404,15 +4402,15 @@
     "steps": {
       "homeDay": {
         "title": "Tu día de un vistazo",
-        "text": "El anillo dorado se llena con tu informe diario. Al lado: tus metas, tus retiros, tu racha y los días de tu semana."
+        "text": "El anillo dorado se llena con tu informe diario. Debajo: los días de tu semana y tu racha."
       },
       "homeReport": {
         "title": "Tu informe de hoy",
         "text": "Empiézalo aquí o retómalo donde lo dejaste. Se guarda incluso sin conexión."
       },
       "homeShortcuts": {
-        "title": "Himnos y oración",
-        "text": "Los himnarios de la comunidad y tus retiros de 15 minutos están a un toque de aquí."
+        "title": "Mis espacios",
+        "text": "Oración, himnos, enseñanzas, notas, finanzas… cada uno está a un toque de aquí. «Ver todo» los muestra todos."
       },
       "homeBell": {
         "title": "Los anuncios",
@@ -4471,8 +4469,8 @@
         "text": "Tu racha, tus etapas y tu tiempo con Dios este mes. Son tuyos: tú eliges qué compartes."
       },
       "youDiscover": {
-        "title": "Descubrir",
-        "text": "Los eventos, nuestro ministerio, las enseñanzas en audio y los documentos de la comunidad."
+        "title": "Tus herramientas están en el inicio",
+        "text": "Notas, finanzas, ayunos, lecturas…: «Mis espacios» los reúne todos."
       },
       "youSettings": {
         "title": "Ajustes",
@@ -4574,7 +4572,6 @@
   },
   "books": {
     "title": "Libros",
-    "moreSubtitle": "El catálogo de ZTF Books",
     "search": "Título, autor o tema",
     "free": "Gratis",
     "freeRow": "Para leer gratis",

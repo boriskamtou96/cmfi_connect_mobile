@@ -91,10 +91,7 @@ void main() {
       account: sampleAccount,
       financesApi: api,
     );
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Mes finances'));
-    await tester.tap(inMenu('Mes finances'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Mes finances');
 
     await scrollTo(tester, find.text('Voir le bilan du mois'));
     await tester.tap(find.text('Voir le bilan du mois'));

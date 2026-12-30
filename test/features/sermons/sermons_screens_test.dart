@@ -105,10 +105,7 @@ void main() {
       premium: FakePremiumStore(active: premium),
       biblePassages: realBible ? null : _FakePassages(unavailable: unavailable),
     );
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Mes prédications'));
-    await tester.tap(inMenu('Mes prédications'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Mes prédications');
     expect(find.byType(SermonsScreen), findsOneWidget);
     return app;
   }

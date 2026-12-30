@@ -50,6 +50,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$tr miniPlayer = _Translations$miniPlayer$tr._(_root);
 	@override late final _Translations$globalSearch$tr globalSearch = _Translations$globalSearch$tr._(_root);
 	@override late final _Translations$home$tr home = _Translations$home$tr._(_root);
+	@override late final _Translations$spaces$tr spaces = _Translations$spaces$tr._(_root);
 	@override late final _Translations$reports$tr reports = _Translations$reports$tr._(_root);
 	@override late final _Translations$reminder$tr reminder = _Translations$reminder$tr._(_root);
 	@override late final _Translations$export$tr export = _Translations$export$tr._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$tr extends Translations$home$fr {
 	@override String get weekTitle => 'Haftan';
 	@override String get community => 'Şu anda CMFI\'de';
 	@override String get eventsTitle => 'Etkinlikler';
-	@override String get hymnsTitle => 'İlahiler';
-	@override String get hymnsOpen => 'İlahi kitabını aç';
 	@override String get continueMyReport => 'Raporuma devam et';
 	@override String get startMyReport => 'Raporuma başla';
 	@override String get items => 'öğe';
@@ -326,7 +325,6 @@ class _Translations$home$tr extends Translations$home$fr {
 	@override String get retreatsTitle => 'İnziva zamanları';
 	@override String retreatsValue({required Object n}) => '${n} / 4';
 	@override String get streakTitle => 'Seri';
-	@override String get resume => 'Kaldığın yerden devam et';
 	@override String hymnNumber({required Object number}) => 'İlahi no. ${number}';
 	@override String get seeAll => 'Tümünü gör';
 	@override String get retreatsDone => 'Günün 4 inziva zamanı tamamlandı';
@@ -346,9 +344,25 @@ class _Translations$home$tr extends Translations$home$fr {
 		one: 'Bugün ${n} kişi',
 		other: 'Bugün ${n} kişi',
 	);
-	@override String timeToday({required Object time}) => 'Bugün Tanrı ile ${time}';
-	@override String get timeTodayNone => 'Bugün Tanrı ile geçirilen süre henüz kaydedilmedi';
 	@override String timeSpoken({required Object time}) => 'Tanrı ile geçirilen süre: ${time}';
+	@override String get myReport => 'Raporum';
+	@override String timeWithGod({required Object time}) => 'Tanrı ile ${time}';
+}
+
+// Path: spaces
+class _Translations$spaces$tr extends Translations$spaces$fr {
+	_Translations$spaces$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Alanlarım';
+	@override String get moreSubtitle => 'Notlar, finans, oruçlar, okuma…';
+	@override String get pray => 'Dua et';
+	@override String get read => 'Oku ve dinle';
+	@override String get write => 'Yaz';
+	@override String get serve => 'Hizmet et ve yönet';
+	@override late final _Translations$spaces$short$tr short = _Translations$spaces$short$tr._(_root);
 }
 
 // Path: reports
@@ -2080,7 +2094,6 @@ class _Translations$souls$tr extends Translations$souls$fr {
 		other: 'Bugün görüşülecek ${n} kişi var.',
 	);
 	@override String get reminderChannel => 'Can takibi';
-	@override String get moreSubtitle => 'Müjdeyi paylaştığın kişiler';
 	@override String get prayToday => 'Bugün şu kişi için dua et';
 	@override String get prayerReminder => 'Her sabah hatırlat';
 	@override String get prayerReminderAt => 'Dua hatırlatma saati';
@@ -2097,7 +2110,6 @@ class _Translations$notebook$tr extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Not defterim';
-	@override String get moreSubtitle => 'İbadetler, öğretiler, aklında kalanlar';
 	@override String get add => 'Yeni not';
 	@override String get search => 'Notlarımda ara…';
 	@override String get empty => 'Bir ibadetten veya öğretiden aklında kalanları ve uygulamak istediklerini buraya yaz.';
@@ -2145,7 +2157,6 @@ class _Translations$sermons$tr extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Vaazlarım';
-	@override String get moreSubtitle => 'Mesajlarını hazırla, vaaz et ve sakla';
 	@override String get add => 'Yeni vaaz';
 	@override String get search => 'Vaaz ara…';
 	@override String get empty => 'Bir sonraki mesajını burada hazırla: planın, ayetler, notların. Sonra telefonundan vaaz et.';
@@ -2192,7 +2203,6 @@ class _Translations$finances$tr extends Translations$finances$fr {
 	@override String get reminderBody => 'Ay bitiyor: Tanrı\'nın önünde onu gözden geçirmek için iki dakika ayır.';
 	@override String get reminderChannel => 'Aylık finansal değerlendirme';
 	@override String get title => 'Finanslarım';
-	@override String get moreSubtitle => 'Ondalık, bütçe, birikim ve borçlar';
 	@override String stepOf({required Object n, required Object total}) => 'Adım ${n} / ${total}';
 	@override String get next => 'İleri';
 	@override String get commit => 'Söz veriyorum';
@@ -2331,7 +2341,6 @@ class _Translations$fasts$tr extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Oruçlarım';
 	@override String get intro => 'Kendini Tanrı için ayır: orucunu ve ne için oruç tuttuğunu seç. Tutulan her gün raporunda sayılır.';
-	@override String get moreSubtitle => 'Tam ya da kısmi oruç, her gün sayılır';
 	@override String get kind => 'Orucun';
 	@override Map<String, String> get kinds => {
 		'full': 'Tam oruç',
@@ -2478,7 +2487,6 @@ class _Translations$menu$tr extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Menüyü aç';
-	@override String get discover => 'Keşfet';
 	@override String get seeProfile => 'Profilimi gör';
 }
 
@@ -2498,10 +2506,6 @@ class _Translations$me$tr extends Translations$me$fr {
 	@override String get timeMonth => 'Bu ay Tanrı ile';
 	@override String nextStep({required Object name}) => 'sıradaki: ${name}';
 	@override String soulsDue({required Object n}) => '${n} kişi tekrar görüşülecek';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
-		one: '${n} kişi',
-		other: '${n} kişi',
-	);
 }
 
 // Path: invite
@@ -2526,6 +2530,7 @@ class _Translations$settings$tr extends Translations$settings$fr {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Raporun ve serin ana ekranda gizli kalır';
 	@override String get analytics => 'Uygulamayı geliştirmeye yardım et';
 	@override String get analyticsText => 'Adın, numaran ya da yazdıkların olmadan kullanım istatistikleri';
 	@override String get title => 'Ayarlar';
@@ -2547,7 +2552,6 @@ class _Translations$reading$tr extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Okumam';
-	@override String get moreSubtitle => 'Okuduğun kitaplar, sayfa sayfa';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
 		one: '${n} kitap sürüyor',
 		other: '${n} kitap sürüyor',
@@ -2833,7 +2837,6 @@ class _Translations$books$tr extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Kitaplar';
-	@override String get moreSubtitle => 'ZTF Books kataloğu';
 	@override String get search => 'Başlık, yazar veya konu';
 	@override String get free => 'Ücretsiz';
 	@override String get freeRow => 'Ücretsiz okunacaklar';
@@ -3110,6 +3113,20 @@ class _Translations$globalSearch$kinds$tr extends Translations$globalSearch$kind
 	@override String get documents => 'Belgeler';
 	@override String get events => 'Etkinlikler';
 	@override String get prayer => 'Dua konuları';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$tr extends Translations$spaces$short$fr {
+	_Translations$spaces$short$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Notlar';
+	@override String get sermons => 'Vaazlar';
+	@override String get finances => 'Finans';
+	@override String get fasts => 'Oruçlar';
+	@override String get reading => 'Okuma';
 }
 
 // Path: reports.tabs
@@ -5156,15 +5173,11 @@ class _Translations$journey$daily$tr extends Translations$journey$daily$fr {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Günün 4 adımı';
-	@override String progress({required Object n}) => '4 adımın ${n} tanesi';
-	@override String get report => 'Raporumu doldur';
-	@override String get prayer => 'Bir dua inzivası yap';
 	@override String get word => 'Kutsal Kitap\'tan bir bölüm oku';
-	@override String get wordPlan => 'Planın bölümlerini oku';
 	@override String get meditation => 'Söz üzerinde tefekkür et';
 	@override String get allDone => 'Dört adım da tamam. Tanrı ile güzel bir gün geçir!';
 	@override String get done => 'Tamam';
+	@override String steps({required Object n}) => '4 adımdan ${n}';
 }
 
 // Path: journey.grace
@@ -6182,7 +6195,7 @@ class _Translations$tour$steps$homeDay$tr extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Bir bakışta günün';
-	@override String get text => 'Altın halka günlük raporunla dolar. Yanında: hedeflerin, inziva zamanların, serin ve haftanın günleri.';
+	@override String get text => 'Altın halka günlük raporunla dolar. Altında: haftanın günleri ve serin.';
 }
 
 // Path: tour.steps.homeReport
@@ -6203,8 +6216,8 @@ class _Translations$tour$steps$homeShortcuts$tr extends Translations$tour$steps$
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'İlahiler ve dua';
-	@override String get text => 'Cemaatin ilahi kitapları ve 15 dakikalık inziva zamanların bir dokunuş uzakta.';
+	@override String get title => 'Alanlarım';
+	@override String get text => 'Dua, ilahiler, öğretiler, notlar, finans… her biri bir dokunuş uzağında. “Tümünü gör” hepsini gösterir.';
 }
 
 // Path: tour.steps.homeBell
@@ -6368,8 +6381,8 @@ class _Translations$tour$steps$youDiscover$tr extends Translations$tour$steps$yo
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Keşfet';
-	@override String get text => 'Etkinlikler, hizmetimiz, sesli öğretiler ve cemaatin belgeleri.';
+	@override String get title => 'Araçların ana ekranda';
+	@override String get text => 'Notlar, finans, oruçlar, okuma…: “Alanlarım” hepsini bir araya getirir.';
 }
 
 // Path: tour.steps.youSettings
@@ -6887,8 +6900,6 @@ extension on TranslationsTr {
 			'home.weekTitle' => 'Haftan',
 			'home.community' => 'Şu anda CMFI\'de',
 			'home.eventsTitle' => 'Etkinlikler',
-			'home.hymnsTitle' => 'İlahiler',
-			'home.hymnsOpen' => 'İlahi kitabını aç',
 			'home.continueMyReport' => 'Raporuma devam et',
 			'home.startMyReport' => 'Raporuma başla',
 			'home.items' => 'öğe',
@@ -6896,7 +6907,6 @@ extension on TranslationsTr {
 			'home.retreatsTitle' => 'İnziva zamanları',
 			'home.retreatsValue' => ({required Object n}) => '${n} / 4',
 			'home.streakTitle' => 'Seri',
-			'home.resume' => 'Kaldığın yerden devam et',
 			'home.hymnNumber' => ({required Object number}) => 'İlahi no. ${number}',
 			'home.seeAll' => 'Tümünü gör',
 			'home.retreatsDone' => 'Günün 4 inziva zamanı tamamlandı',
@@ -6910,9 +6920,20 @@ extension on TranslationsTr {
 			'home.soulsTitle' => 'Tekrar görüşülecek canlar',
 			'home.listenTitle' => 'Öğretiler',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bugün ${n} kişi', other: 'Bugün ${n} kişi', ), 
-			'home.timeToday' => ({required Object time}) => 'Bugün Tanrı ile ${time}',
-			'home.timeTodayNone' => 'Bugün Tanrı ile geçirilen süre henüz kaydedilmedi',
 			'home.timeSpoken' => ({required Object time}) => 'Tanrı ile geçirilen süre: ${time}',
+			'home.myReport' => 'Raporum',
+			'home.timeWithGod' => ({required Object time}) => 'Tanrı ile ${time}',
+			'spaces.title' => 'Alanlarım',
+			'spaces.moreSubtitle' => 'Notlar, finans, oruçlar, okuma…',
+			'spaces.pray' => 'Dua et',
+			'spaces.read' => 'Oku ve dinle',
+			'spaces.write' => 'Yaz',
+			'spaces.serve' => 'Hizmet et ve yönet',
+			'spaces.short.notes' => 'Notlar',
+			'spaces.short.sermons' => 'Vaazlar',
+			'spaces.short.finances' => 'Finans',
+			'spaces.short.fasts' => 'Oruçlar',
+			'spaces.short.reading' => 'Okuma',
 			'reports.title' => 'Günlük rapor',
 			'reports.myItems' => 'Öğelerim',
 			'reports.tabs.today' => 'Bugün',
@@ -7148,6 +7169,8 @@ extension on TranslationsTr {
 			'newItem.duration' => 'Bir süre',
 			'newItem.durationHint' => 'Saat ve dakika olarak',
 			'newItem.noMeasure' => 'En az bir ölçü seç: miktar, süre ya da ikisi.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Raporunda önizleme',
 			'newItem.previewCode' => 'KOD',
 			'newItem.previewLabel' => 'Öğe adı',
@@ -7156,8 +7179,6 @@ extension on TranslationsTr {
 			'newItem.codeTaken' => 'Bu kodu bir standart öğe ya da öğelerinden biri (arşivlenmiş olsa bile) zaten kullanıyor.',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Müjdecilik',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Öğeyi düzenle',
 			'newItem.save' => 'Kaydet',
 			'newItem.saved' => ({required Object code}) => '${code} güncellendi.',
@@ -7662,6 +7683,8 @@ extension on TranslationsTr {
 			'premium.moreSubtitle' => 'Widget, yılın, çevrimdışı öğretiler, sınırsız öğe',
 			'premium.become' => 'Premium ol',
 			'premium.moreActive' => 'Etkin',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Premium ile aç',
 			'premium.termsShort' => 'Koşullar',
 			'premium.crown' => 'Premium üye',
@@ -7670,8 +7693,6 @@ extension on TranslationsTr {
 			'premium.yearTitle' => '“Tanrı ile bir yılın”',
 			'premium.yearText' => 'Yılının hikâyesi: bağlılığın, dua sürelerin, öne çıkan anların; saklaman ve paylaşman için.',
 			'premium.freeForAll' => 'Kutsal Kitap, dua, inziva zamanları, rapor ve ilahiler herkes için ücretsiz kalır.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Premium ile',
 			'premium.end.channel' => 'Premium\'un sonu',
 			'premium.end.weekTitle' => 'Premium\'un yakında bitiyor',
@@ -8176,6 +8197,8 @@ extension on TranslationsTr {
 			'bible.searchHint' => 'Bir sözcük ya da "Yuhanna 3:16"',
 			'bible.searchTip' => 'Bir sözcük ara ("sevgi") ya da doğrudan bir bölüme git ("Mezmur 23", "Yuhanna 3:16").',
 			'bible.searchNone' => 'Bu sözcükleri içeren ayet yok.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} ayet', other: '${n} ayet', ), 
 			'bible.searchLimit' => ({required Object n}) => 'İlk ${n} ayet',
 			'bible.searchNeedsDownload' => 'Tüm Kutsal Kitap\'ta sözcük aramak için indir. Bir bölüm yazmak şimdiden mümkün: "Yuhanna 3:16".',
@@ -8184,8 +8207,6 @@ extension on TranslationsTr {
 			'bible.searchThemesAll' => 'Tümünü gör',
 			'bible.open' => ({required Object reference}) => '${reference} bölümünü aç',
 			'bible.previous' => 'Önceki bölüm',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Sonraki bölüm',
 			'bible.markRead' => 'Bu bölümü okudum',
 			'bible.markedRead' => 'Bugün okundu',
@@ -8690,6 +8711,8 @@ extension on TranslationsTr {
 			'documents.empty' => 'Henüz belge yok. Cemaatin yayımladığı belgeler burada görünecek.',
 			'documents.none' => 'Aramanla eşleşen belge yok.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8698,8 +8721,6 @@ extension on TranslationsTr {
 			'documents.share' => 'Paylaş',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} belge', other: '${n} belge', ), 
 			'documents.more' => 'Daha fazla göster',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Belgeleri yönet',
 			'documents.admin.manage' => 'Belgeleri yönet',
 			'documents.admin.create' => 'Yeni belge',
@@ -9071,7 +9092,6 @@ extension on TranslationsTr {
 			'souls.reminderTitle' => 'Can takibi',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bugün görüşülecek ${n} kişi var.', other: 'Bugün görüşülecek ${n} kişi var.', ), 
 			'souls.reminderChannel' => 'Can takibi',
-			'souls.moreSubtitle' => 'Müjdeyi paylaştığın kişiler',
 			'souls.prayToday' => 'Bugün şu kişi için dua et',
 			'souls.prayerReminder' => 'Her sabah hatırlat',
 			'souls.prayerReminderAt' => 'Dua hatırlatma saati',
@@ -9079,7 +9099,6 @@ extension on TranslationsTr {
 			'souls.prayerBody' => 'Bugünün kişisi için dua etmek üzere bir an ayır.',
 			'souls.prayerChannel' => 'Canlar için dua',
 			'notebook.title' => 'Not defterim',
-			'notebook.moreSubtitle' => 'İbadetler, öğretiler, aklında kalanlar',
 			'notebook.add' => 'Yeni not',
 			'notebook.search' => 'Notlarımda ara…',
 			'notebook.empty' => 'Bir ibadetten veya öğretiden aklında kalanları ve uygulamak istediklerini buraya yaz.',
@@ -9118,7 +9137,6 @@ extension on TranslationsTr {
 			'notebook.saved' => 'Kaydedildi',
 			'notebook.resume' => 'Notuma devam et',
 			'sermons.title' => 'Vaazlarım',
-			'sermons.moreSubtitle' => 'Mesajlarını hazırla, vaaz et ve sakla',
 			'sermons.add' => 'Yeni vaaz',
 			'sermons.search' => 'Vaaz ara…',
 			'sermons.empty' => 'Bir sonraki mesajını burada hazırla: planın, ayetler, notların. Sonra telefonundan vaaz et.',
@@ -9163,7 +9181,6 @@ extension on TranslationsTr {
 			'finances.reminderBody' => 'Ay bitiyor: Tanrı\'nın önünde onu gözden geçirmek için iki dakika ayır.',
 			'finances.reminderChannel' => 'Aylık finansal değerlendirme',
 			'finances.title' => 'Finanslarım',
-			'finances.moreSubtitle' => 'Ondalık, bütçe, birikim ve borçlar',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Adım ${n} / ${total}',
 			'finances.next' => 'İleri',
 			'finances.commit' => 'Söz veriyorum',
@@ -9208,12 +9225,12 @@ extension on TranslationsTr {
 			'finances.income' => 'Gelir',
 			'finances.titheDue' => 'Bu ay verilecek ondalık',
 			'finances.titheAhead' => 'Ondalık: öndesin',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Verilen ondalık',
 			'finances.offeringGiven' => 'Bağış',
 			'finances.faithful' => 'Ondalıkta sadık',
 			'finances.left' => ({required Object amount}) => '${amount} kaldı',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} aşıldı',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” için planlanan',
 			'finances.plannedLabel' => 'Bu ay planlanan tutar',
@@ -9590,7 +9607,6 @@ extension on TranslationsTr {
 			'finances.offline.logoutText' => 'Finanslarım\'da ağ olmadan yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.',
 			'fasts.title' => 'Oruçlarım',
 			'fasts.intro' => 'Kendini Tanrı için ayır: orucunu ve ne için oruç tuttuğunu seç. Tutulan her gün raporunda sayılır.',
-			'fasts.moreSubtitle' => 'Tam ya da kısmi oruç, her gün sayılır',
 			'fasts.kind' => 'Orucun',
 			'fasts.kinds.full' => 'Tam oruç',
 			'fasts.kinds.partial' => 'Kısmi oruç',
@@ -9700,15 +9716,11 @@ extension on TranslationsTr {
 			'journey.steps.firstSending.text' => 'Raporunu uygulamada bir önderine gönder.',
 			'journey.steps.firstEncouragement.title' => 'Cesaretlendiren',
 			'journey.steps.firstEncouragement.text' => 'Bir müride cesaretlendirme sözü gönder.',
-			'journey.daily.title' => 'Günün 4 adımı',
-			'journey.daily.progress' => ({required Object n}) => '4 adımın ${n} tanesi',
-			'journey.daily.report' => 'Raporumu doldur',
-			'journey.daily.prayer' => 'Bir dua inzivası yap',
 			'journey.daily.word' => 'Kutsal Kitap\'tan bir bölüm oku',
-			'journey.daily.wordPlan' => 'Planın bölümlerini oku',
 			'journey.daily.meditation' => 'Söz üzerinde tefekkür et',
 			'journey.daily.allDone' => 'Dört adım da tamam. Tanrı ile güzel bir gün geçir!',
 			'journey.daily.done' => 'Tamam',
+			'journey.daily.steps' => ({required Object n}) => '4 adımdan ${n}',
 			'journey.grace.day' => 'Lütuf günü',
 			'journey.grace.used' => ({required Object day}) => 'Lütuf günü ${day}: serin devam ediyor.',
 			'journey.grace.title' => 'Bir lütuf günü',
@@ -9726,9 +9738,9 @@ extension on TranslationsTr {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} gün kaldı', other: '${n} gün kaldı', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} tam gün kaldı', other: '${n} tam gün kaldı', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} inziva kaldı', other: '${n} inziva kaldı', ), 
+			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm kaldı', other: '${n} bölüm kaldı', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} bölüm kaldı', other: '${n} bölüm kaldı', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} can kaldı', other: '${n} can kaldı', ), 
 			'gamification.cap.title' => 'Bu haftanın hedefi',
 			'gamification.cap.intro' => 'Hafta için bir hedef seç. Hedef senin; hafta bitince biter, hiçbir şey elinden alınmaz.',
@@ -9763,7 +9775,6 @@ extension on TranslationsTr {
 			'gamification.collective.noDisciples' => 'Yol birlikte de yürünür: müritlere eşlik ettiğinde haftalık yürüyüşleri burada, isimsiz olarak görünür.',
 			'gamification.collective.anonymous' => 'Grup için bir toplam; isimsiz ve sıralamasız.',
 			'menu.open' => 'Menüyü aç',
-			'menu.discover' => 'Keşfet',
 			'menu.seeProfile' => 'Profilimi gör',
 			'me.title' => 'Profilim',
 			'me.firstDay' => 'İlk raporunu doldur: serin bugün başlıyor.',
@@ -9774,7 +9785,6 @@ extension on TranslationsTr {
 			'me.timeMonth' => 'Bu ay Tanrı ile',
 			'me.nextStep' => ({required Object name}) => 'sıradaki: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} kişi tekrar görüşülecek',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kişi', other: '${n} kişi', ), 
 			'invite.menuTitle' => 'Arkadaşlarını davet et',
 			'invite.menuSubtitle' => 'İlk haftalarından sonra her birinize 1 ay Premium',
 			'invite.renameWarning' => 'Bunu değiştirirsen, daha önce gönderdiğin davet bağlantıları artık çalışmaz.',
@@ -9798,6 +9808,7 @@ extension on TranslationsTr {
 			'invite.field.disciple' => ({required Object name}) => '${name} mürit yetiştirenim olur · raporlarımı görecek',
 			'invite.field.request' => ({required Object name}) => '${name} isteğini alacak.',
 			'invite.alreadyMember' => 'Zaten bir hesabın var: bu davet yeni üyeler içindir.',
+			'settings.hideNumbersText' => 'Raporun ve serin ana ekranda gizli kalır',
 			'settings.analytics' => 'Uygulamayı geliştirmeye yardım et',
 			'settings.analyticsText' => 'Adın, numaran ya da yazdıkların olmadan kullanım istatistikleri',
 			'settings.title' => 'Ayarlar',
@@ -9810,7 +9821,6 @@ extension on TranslationsTr {
 			'settings.storage' => 'Depolama',
 			'settings.bibleAudio' => 'İndirilen sesli Kutsal Kitap',
 			'reading.title' => 'Okumam',
-			'reading.moreSubtitle' => 'Okuduğun kitaplar, sayfa sayfa',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kitap sürüyor', other: '${n} kitap sürüyor', ), 
 			'reading.add' => 'Kitap ekle',
 			'reading.reading' => 'Devam eden',
@@ -10046,11 +10056,11 @@ extension on TranslationsTr {
 			'tour.spaces.documents' => 'Belgelerimiz',
 			'tour.spaces.notifications' => 'Bildirimler',
 			'tour.steps.homeDay.title' => 'Bir bakışta günün',
-			'tour.steps.homeDay.text' => 'Altın halka günlük raporunla dolar. Yanında: hedeflerin, inziva zamanların, serin ve haftanın günleri.',
+			'tour.steps.homeDay.text' => 'Altın halka günlük raporunla dolar. Altında: haftanın günleri ve serin.',
 			'tour.steps.homeReport.title' => 'Bugünün raporu',
 			'tour.steps.homeReport.text' => 'Buradan başla ya da kaldığın yerden devam et. Bağlantı olmasa bile kaydedilir.',
-			'tour.steps.homeShortcuts.title' => 'İlahiler ve dua',
-			'tour.steps.homeShortcuts.text' => 'Cemaatin ilahi kitapları ve 15 dakikalık inziva zamanların bir dokunuş uzakta.',
+			'tour.steps.homeShortcuts.title' => 'Alanlarım',
+			'tour.steps.homeShortcuts.text' => 'Dua, ilahiler, öğretiler, notlar, finans… her biri bir dokunuş uzağında. “Tümünü gör” hepsini gösterir.',
 			'tour.steps.homeBell.title' => 'Duyurular',
 			'tour.steps.homeBell.text' => 'Zil sana önderlerinden haberler getirir; yeni bir şey olduğunda bir rozet seni haberdar eder.',
 			'tour.steps.reportsViews.title' => 'Bugün, Geçmiş, Özet',
@@ -10079,8 +10089,8 @@ extension on TranslationsTr {
 			'tour.steps.youCard.text' => 'Fotoğrafın, adın ve kullanıcı adın: kardeşlerin seni kullanıcı adınla bulur.',
 			'tour.steps.youNumbers.title' => 'Yürüyüşün',
 			'tour.steps.youNumbers.text' => 'Serin, adımların ve bu ay Tanrı ile geçirdiğin süre. Bunlar senin: neyi paylaşacağını sen seçersin.',
-			'tour.steps.youDiscover.title' => 'Keşfet',
-			'tour.steps.youDiscover.text' => 'Etkinlikler, hizmetimiz, sesli öğretiler ve cemaatin belgeleri.',
+			'tour.steps.youDiscover.title' => 'Araçların ana ekranda',
+			'tour.steps.youDiscover.text' => 'Notlar, finans, oruçlar, okuma…: “Alanlarım” hepsini bir araya getirir.',
 			'tour.steps.youSettings.title' => 'Ayarlar',
 			'tour.steps.youSettings.text' => 'Hatırlatmalar, görünüm, dil… ve bu turları istediğin zaman yeniden görmenin bir yolu.',
 			'tour.steps.prayerToday.title' => 'Bugünün duası',
@@ -10130,7 +10140,6 @@ extension on TranslationsTr {
 			'tour.steps.notificationsInbox.title' => 'Duyurular',
 			'tour.steps.notificationsInbox.text' => 'Önderlerinden haberler resimleri ve PDF\'leriyle buraya gelir.',
 			'books.title' => 'Kitaplar',
-			'books.moreSubtitle' => 'ZTF Books kataloğu',
 			'books.search' => 'Başlık, yazar veya konu',
 			'books.free' => 'Ücretsiz',
 			'books.freeRow' => 'Ücretsiz okunacaklar',

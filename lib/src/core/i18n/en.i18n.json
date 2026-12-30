@@ -287,8 +287,6 @@
     "weekTitle": "Your week",
     "community": "Currently at CMFI",
     "eventsTitle": "Events",
-    "hymnsTitle": "Hymns",
-    "hymnsOpen": "Open the hymn book",
     "continueMyReport": "Continue my report",
     "startMyReport": "Start my report",
     "items": "items",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Retreats",
     "retreatsValue": "{n} of 4",
     "streakTitle": "Streak",
-    "resume": "Pick up where you left off",
     "hymnNumber": "Hymn no. {number}",
     "seeAll": "See all",
     "retreatsDone": "The 4 retreats of the day are done",
@@ -316,9 +313,24 @@
       "one": "{n} person today",
       "other": "{n} people today"
     },
-    "timeToday": "{time} with God today",
-    "timeTodayNone": "No time with God noted today yet",
-    "timeSpoken": "Time with God: {time}"
+    "timeSpoken": "Time with God: {time}",
+    "myReport": "My report",
+    "timeWithGod": "{time} with God"
+  },
+  "spaces": {
+    "title": "My spaces",
+    "moreSubtitle": "Notes, finances, fasts, reading…",
+    "pray": "Pray",
+    "read": "Read and listen",
+    "write": "Write",
+    "serve": "Serve and manage",
+    "short": {
+      "notes": "Notes",
+      "sermons": "Sermons",
+      "finances": "Finances",
+      "fasts": "Fasts",
+      "reading": "Reading"
+    }
   },
   "reports": {
     "title": "Daily report",
@@ -3136,7 +3148,6 @@
       "other": "{n} people to contact today."
     },
     "reminderChannel": "Soul follow-up",
-    "moreSubtitle": "The people you share the Gospel with",
     "prayToday": "Today, pray for",
     "prayerReminder": "Remind me each morning",
     "prayerReminderAt": "Prayer reminder time",
@@ -3146,7 +3157,6 @@
   },
   "notebook": {
     "title": "My notebook",
-    "moreSubtitle": "Services, teachings, what you keep",
     "add": "New note",
     "search": "Search my notes…",
     "empty": "Write down here what you keep from a service or a teaching, and what you want to put into practice.",
@@ -3187,7 +3197,6 @@
   },
   "sermons": {
     "title": "My sermons",
-    "moreSubtitle": "Prepare, preach and keep your messages",
     "add": "New sermon",
     "search": "Search for a sermon…",
     "empty": "Prepare your next message here: your outline, the verses, your notes. Then preach it from your phone.",
@@ -3241,7 +3250,6 @@
     "reminderBody": "The month is ending: take two minutes to review it before God.",
     "reminderChannel": "Monthly financial review",
     "title": "My finances",
-    "moreSubtitle": "Tithe, budget, savings and debts",
     "stepOf": "Step {n} of {total}",
     "next": "Next",
     "commit": "I commit",
@@ -3735,7 +3743,6 @@
   "fasts": {
     "title": "My fasts",
     "intro": "Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.",
-    "moreSubtitle": "Full or partial fast, counted each day",
     "kind": "Your fast",
     "kinds(map)": {
       "full": "Full fast",
@@ -3903,15 +3910,11 @@
       }
     },
     "daily": {
-      "title": "Your 4 steps of the day",
-      "progress": "{n} of 4",
-      "report": "Fill in my report",
-      "prayer": "Do a prayer retreat",
       "word": "Read a chapter of the Bible",
-      "wordPlan": "Read the chapters of the plan",
       "meditation": "Meditate on the Word",
       "allDone": "All four steps are done. Have a good day with God!",
-      "done": "Done"
+      "done": "Done",
+      "steps": "{n} of 4 steps"
     },
     "grace": {
       "day": "Day of grace",
@@ -4029,7 +4032,6 @@
   },
   "menu": {
     "open": "Open the menu",
-    "discover": "Discover",
     "seeProfile": "See my profile"
   },
   "me": {
@@ -4041,11 +4043,7 @@
     "steps": "Steps",
     "timeMonth": "With God this month",
     "nextStep": "next: {name}",
-    "soulsDue": "{n} to contact again",
-    "souls(plural, param=n)": {
-      "one": "{n} person",
-      "other": "{n} people"
-    }
+    "soulsDue": "{n} to contact again"
   },
   "invite": {
     "menuTitle": "Invite friends",
@@ -4086,6 +4084,7 @@
     "alreadyMember": "You already have an account: this invitation is for new members."
   },
   "settings": {
+    "hideNumbersText": "Your report and your streak stay hidden on the home screen",
     "analytics": "Help improve the app",
     "analyticsText": "Usage statistics, without your name, your number or what you write",
     "title": "Settings",
@@ -4100,7 +4099,6 @@
   },
   "reading": {
     "title": "My reading",
-    "moreSubtitle": "The books you read, page after page",
     "moreCount(plural, param=n)": {
       "one": "{n} book in progress",
       "other": "{n} books in progress"
@@ -4409,15 +4407,15 @@
     "steps": {
       "homeDay": {
         "title": "Your day at a glance",
-        "text": "The golden ring fills up with your daily report. Beside it: your goals, your retreats, your streak and the days of your week."
+        "text": "The golden ring fills up with your daily report. Below it: the days of your week and your streak."
       },
       "homeReport": {
         "title": "Today's report",
         "text": "Start it here, or pick it up where you left off. It saves even without a connection."
       },
       "homeShortcuts": {
-        "title": "Hymns and prayer",
-        "text": "The community's hymnbooks and your 15-minute retreats are one tap away."
+        "title": "My spaces",
+        "text": "Prayer, hymns, teachings, notes, finances… each one is a tap away. “See all” shows them all."
       },
       "homeBell": {
         "title": "Announcements",
@@ -4476,8 +4474,8 @@
         "text": "Your streak, your steps and your time with God this month. They're yours: you choose what you share."
       },
       "youDiscover": {
-        "title": "Discover",
-        "text": "Events, our ministry, audio teachings and the community's documents."
+        "title": "Your tools are on the home screen",
+        "text": "Notes, finances, fasts, reading…: “My spaces” brings them all together."
       },
       "youSettings": {
         "title": "Settings",
@@ -4579,7 +4577,6 @@
   },
   "books": {
     "title": "Books",
-    "moreSubtitle": "The ZTF Books catalogue",
     "search": "Title, author or topic",
     "free": "Free",
     "freeRow": "Free to read",

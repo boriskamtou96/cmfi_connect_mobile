@@ -50,6 +50,7 @@ class TranslationsEn extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$en miniPlayer = _Translations$miniPlayer$en._(_root);
 	@override late final _Translations$globalSearch$en globalSearch = _Translations$globalSearch$en._(_root);
 	@override late final _Translations$home$en home = _Translations$home$en._(_root);
+	@override late final _Translations$spaces$en spaces = _Translations$spaces$en._(_root);
 	@override late final _Translations$reports$en reports = _Translations$reports$en._(_root);
 	@override late final _Translations$reminder$en reminder = _Translations$reminder$en._(_root);
 	@override late final _Translations$export$en export = _Translations$export$en._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$en extends Translations$home$fr {
 	@override String get weekTitle => 'Your week';
 	@override String get community => 'Currently at CMFI';
 	@override String get eventsTitle => 'Events';
-	@override String get hymnsTitle => 'Hymns';
-	@override String get hymnsOpen => 'Open the hymn book';
 	@override String get continueMyReport => 'Continue my report';
 	@override String get startMyReport => 'Start my report';
 	@override String get items => 'items';
@@ -326,7 +325,6 @@ class _Translations$home$en extends Translations$home$fr {
 	@override String get retreatsTitle => 'Retreats';
 	@override String retreatsValue({required Object n}) => '${n} of 4';
 	@override String get streakTitle => 'Streak';
-	@override String get resume => 'Pick up where you left off';
 	@override String hymnNumber({required Object number}) => 'Hymn no. ${number}';
 	@override String get seeAll => 'See all';
 	@override String get retreatsDone => 'The 4 retreats of the day are done';
@@ -346,9 +344,25 @@ class _Translations$home$en extends Translations$home$fr {
 		one: '${n} person today',
 		other: '${n} people today',
 	);
-	@override String timeToday({required Object time}) => '${time} with God today';
-	@override String get timeTodayNone => 'No time with God noted today yet';
 	@override String timeSpoken({required Object time}) => 'Time with God: ${time}';
+	@override String get myReport => 'My report';
+	@override String timeWithGod({required Object time}) => '${time} with God';
+}
+
+// Path: spaces
+class _Translations$spaces$en extends Translations$spaces$fr {
+	_Translations$spaces$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'My spaces';
+	@override String get moreSubtitle => 'Notes, finances, fasts, reading…';
+	@override String get pray => 'Pray';
+	@override String get read => 'Read and listen';
+	@override String get write => 'Write';
+	@override String get serve => 'Serve and manage';
+	@override late final _Translations$spaces$short$en short = _Translations$spaces$short$en._(_root);
 }
 
 // Path: reports
@@ -2080,7 +2094,6 @@ class _Translations$souls$en extends Translations$souls$fr {
 		other: '${n} people to contact today.',
 	);
 	@override String get reminderChannel => 'Soul follow-up';
-	@override String get moreSubtitle => 'The people you share the Gospel with';
 	@override String get prayToday => 'Today, pray for';
 	@override String get prayerReminder => 'Remind me each morning';
 	@override String get prayerReminderAt => 'Prayer reminder time';
@@ -2097,7 +2110,6 @@ class _Translations$notebook$en extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'My notebook';
-	@override String get moreSubtitle => 'Services, teachings, what you keep';
 	@override String get add => 'New note';
 	@override String get search => 'Search my notes…';
 	@override String get empty => 'Write down here what you keep from a service or a teaching, and what you want to put into practice.';
@@ -2145,7 +2157,6 @@ class _Translations$sermons$en extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'My sermons';
-	@override String get moreSubtitle => 'Prepare, preach and keep your messages';
 	@override String get add => 'New sermon';
 	@override String get search => 'Search for a sermon…';
 	@override String get empty => 'Prepare your next message here: your outline, the verses, your notes. Then preach it from your phone.';
@@ -2192,7 +2203,6 @@ class _Translations$finances$en extends Translations$finances$fr {
 	@override String get reminderBody => 'The month is ending: take two minutes to review it before God.';
 	@override String get reminderChannel => 'Monthly financial review';
 	@override String get title => 'My finances';
-	@override String get moreSubtitle => 'Tithe, budget, savings and debts';
 	@override String stepOf({required Object n, required Object total}) => 'Step ${n} of ${total}';
 	@override String get next => 'Next';
 	@override String get commit => 'I commit';
@@ -2331,7 +2341,6 @@ class _Translations$fasts$en extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'My fasts';
 	@override String get intro => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.';
-	@override String get moreSubtitle => 'Full or partial fast, counted each day';
 	@override String get kind => 'Your fast';
 	@override Map<String, String> get kinds => {
 		'full': 'Full fast',
@@ -2478,7 +2487,6 @@ class _Translations$menu$en extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Open the menu';
-	@override String get discover => 'Discover';
 	@override String get seeProfile => 'See my profile';
 }
 
@@ -2498,10 +2506,6 @@ class _Translations$me$en extends Translations$me$fr {
 	@override String get timeMonth => 'With God this month';
 	@override String nextStep({required Object name}) => 'next: ${name}';
 	@override String soulsDue({required Object n}) => '${n} to contact again';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-		one: '${n} person',
-		other: '${n} people',
-	);
 }
 
 // Path: invite
@@ -2526,6 +2530,7 @@ class _Translations$settings$en extends Translations$settings$fr {
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Your report and your streak stay hidden on the home screen';
 	@override String get analytics => 'Help improve the app';
 	@override String get analyticsText => 'Usage statistics, without your name, your number or what you write';
 	@override String get title => 'Settings';
@@ -2547,7 +2552,6 @@ class _Translations$reading$en extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'My reading';
-	@override String get moreSubtitle => 'The books you read, page after page';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '${n} book in progress',
 		other: '${n} books in progress',
@@ -2833,7 +2837,6 @@ class _Translations$books$en extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Books';
-	@override String get moreSubtitle => 'The ZTF Books catalogue';
 	@override String get search => 'Title, author or topic';
 	@override String get free => 'Free';
 	@override String get freeRow => 'Free to read';
@@ -3110,6 +3113,20 @@ class _Translations$globalSearch$kinds$en extends Translations$globalSearch$kind
 	@override String get documents => 'Documents';
 	@override String get events => 'Events';
 	@override String get prayer => 'Prayer topics';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$en extends Translations$spaces$short$fr {
+	_Translations$spaces$short$en._(TranslationsEn root) : this._root = root, super.internal(root);
+
+	final TranslationsEn _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Notes';
+	@override String get sermons => 'Sermons';
+	@override String get finances => 'Finances';
+	@override String get fasts => 'Fasts';
+	@override String get reading => 'Reading';
 }
 
 // Path: reports.tabs
@@ -5155,15 +5172,11 @@ class _Translations$journey$daily$en extends Translations$journey$daily$fr {
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Your 4 steps of the day';
-	@override String progress({required Object n}) => '${n} of 4';
-	@override String get report => 'Fill in my report';
-	@override String get prayer => 'Do a prayer retreat';
 	@override String get word => 'Read a chapter of the Bible';
-	@override String get wordPlan => 'Read the chapters of the plan';
 	@override String get meditation => 'Meditate on the Word';
 	@override String get allDone => 'All four steps are done. Have a good day with God!';
 	@override String get done => 'Done';
+	@override String steps({required Object n}) => '${n} of 4 steps';
 }
 
 // Path: journey.grace
@@ -6181,7 +6194,7 @@ class _Translations$tour$steps$homeDay$en extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Your day at a glance';
-	@override String get text => 'The golden ring fills up with your daily report. Beside it: your goals, your retreats, your streak and the days of your week.';
+	@override String get text => 'The golden ring fills up with your daily report. Below it: the days of your week and your streak.';
 }
 
 // Path: tour.steps.homeReport
@@ -6202,8 +6215,8 @@ class _Translations$tour$steps$homeShortcuts$en extends Translations$tour$steps$
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Hymns and prayer';
-	@override String get text => 'The community\'s hymnbooks and your 15-minute retreats are one tap away.';
+	@override String get title => 'My spaces';
+	@override String get text => 'Prayer, hymns, teachings, notes, finances… each one is a tap away. “See all” shows them all.';
 }
 
 // Path: tour.steps.homeBell
@@ -6367,8 +6380,8 @@ class _Translations$tour$steps$youDiscover$en extends Translations$tour$steps$yo
 	final TranslationsEn _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Discover';
-	@override String get text => 'Events, our ministry, audio teachings and the community\'s documents.';
+	@override String get title => 'Your tools are on the home screen';
+	@override String get text => 'Notes, finances, fasts, reading…: “My spaces” brings them all together.';
 }
 
 // Path: tour.steps.youSettings
@@ -6886,8 +6899,6 @@ extension on TranslationsEn {
 			'home.weekTitle' => 'Your week',
 			'home.community' => 'Currently at CMFI',
 			'home.eventsTitle' => 'Events',
-			'home.hymnsTitle' => 'Hymns',
-			'home.hymnsOpen' => 'Open the hymn book',
 			'home.continueMyReport' => 'Continue my report',
 			'home.startMyReport' => 'Start my report',
 			'home.items' => 'items',
@@ -6895,7 +6906,6 @@ extension on TranslationsEn {
 			'home.retreatsTitle' => 'Retreats',
 			'home.retreatsValue' => ({required Object n}) => '${n} of 4',
 			'home.streakTitle' => 'Streak',
-			'home.resume' => 'Pick up where you left off',
 			'home.hymnNumber' => ({required Object number}) => 'Hymn no. ${number}',
 			'home.seeAll' => 'See all',
 			'home.retreatsDone' => 'The 4 retreats of the day are done',
@@ -6909,9 +6919,20 @@ extension on TranslationsEn {
 			'home.soulsTitle' => 'Souls to contact again',
 			'home.listenTitle' => 'Teachings',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} person today', other: '${n} people today', ), 
-			'home.timeToday' => ({required Object time}) => '${time} with God today',
-			'home.timeTodayNone' => 'No time with God noted today yet',
 			'home.timeSpoken' => ({required Object time}) => 'Time with God: ${time}',
+			'home.myReport' => 'My report',
+			'home.timeWithGod' => ({required Object time}) => '${time} with God',
+			'spaces.title' => 'My spaces',
+			'spaces.moreSubtitle' => 'Notes, finances, fasts, reading…',
+			'spaces.pray' => 'Pray',
+			'spaces.read' => 'Read and listen',
+			'spaces.write' => 'Write',
+			'spaces.serve' => 'Serve and manage',
+			'spaces.short.notes' => 'Notes',
+			'spaces.short.sermons' => 'Sermons',
+			'spaces.short.finances' => 'Finances',
+			'spaces.short.fasts' => 'Fasts',
+			'spaces.short.reading' => 'Reading',
 			'reports.title' => 'Daily report',
 			'reports.myItems' => 'My items',
 			'reports.tabs.today' => 'Today',
@@ -7147,6 +7168,8 @@ extension on TranslationsEn {
 			'newItem.duration' => 'A duration',
 			'newItem.durationHint' => 'In hours and minutes',
 			'newItem.noMeasure' => 'Pick at least one measure: a quantity, a duration or both.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Preview in your report',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => 'Item name',
@@ -7155,8 +7178,6 @@ extension on TranslationsEn {
 			'newItem.codeTaken' => 'This code is already used, by a standard item or by one of your items (even archived).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelism',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Edit the item',
 			'newItem.save' => 'Save',
 			'newItem.saved' => ({required Object code}) => '${code} is updated.',
@@ -7661,6 +7682,8 @@ extension on TranslationsEn {
 			'premium.moreSubtitle' => 'Widget, your year, teachings offline, unlimited items',
 			'premium.become' => 'Go Premium',
 			'premium.moreActive' => 'Active',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Unlock with Premium',
 			'premium.termsShort' => 'Terms',
 			'premium.crown' => 'Premium member',
@@ -7669,8 +7692,6 @@ extension on TranslationsEn {
 			'premium.yearTitle' => '“Your year with God”',
 			'premium.yearText' => 'The story of your year: your faithfulness, your prayer time, your highlights, to keep and share.',
 			'premium.freeForAll' => 'The Bible, prayer, retreats, the report and the hymns stay free for everyone.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'With Premium',
 			'premium.end.channel' => 'End of Premium',
 			'premium.end.weekTitle' => 'Your Premium ends soon',
@@ -8175,6 +8196,8 @@ extension on TranslationsEn {
 			'bible.searchHint' => 'A theme, a word, or "John 3:16"',
 			'bible.searchTip' => 'Search a theme ("fear"), a word ("love") or go straight to a passage ("Psalm 23", "John 3:16").',
 			'bible.searchNone' => 'No verse contains these words.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} verse', other: '${n} verses', ), 
 			'bible.searchLimit' => ({required Object n}) => 'The first ${n} verses',
 			'bible.searchNeedsDownload' => 'To search for words in the whole Bible, download it. You can already type a passage: "John 3:16".',
@@ -8183,8 +8206,6 @@ extension on TranslationsEn {
 			'bible.searchThemesAll' => 'See all',
 			'bible.open' => ({required Object reference}) => 'Open ${reference}',
 			'bible.previous' => 'Previous chapter',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Next chapter',
 			'bible.markRead' => 'I read this chapter',
 			'bible.markedRead' => 'Read today',
@@ -8689,6 +8710,8 @@ extension on TranslationsEn {
 			'documents.empty' => 'No document yet. The documents the community publishes will show here.',
 			'documents.none' => 'No document matches your search.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8697,8 +8720,6 @@ extension on TranslationsEn {
 			'documents.share' => 'Share',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} document', other: '${n} documents', ), 
 			'documents.more' => 'Show more',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Manage documents',
 			'documents.admin.manage' => 'Manage documents',
 			'documents.admin.create' => 'New document',
@@ -9070,7 +9091,6 @@ extension on TranslationsEn {
 			'souls.reminderTitle' => 'Soul follow-up',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} person to contact today.', other: '${n} people to contact today.', ), 
 			'souls.reminderChannel' => 'Soul follow-up',
-			'souls.moreSubtitle' => 'The people you share the Gospel with',
 			'souls.prayToday' => 'Today, pray for',
 			'souls.prayerReminder' => 'Remind me each morning',
 			'souls.prayerReminderAt' => 'Prayer reminder time',
@@ -9078,7 +9098,6 @@ extension on TranslationsEn {
 			'souls.prayerBody' => 'Take a moment to pray for today\'s person.',
 			'souls.prayerChannel' => 'Prayer for souls',
 			'notebook.title' => 'My notebook',
-			'notebook.moreSubtitle' => 'Services, teachings, what you keep',
 			'notebook.add' => 'New note',
 			'notebook.search' => 'Search my notes…',
 			'notebook.empty' => 'Write down here what you keep from a service or a teaching, and what you want to put into practice.',
@@ -9117,7 +9136,6 @@ extension on TranslationsEn {
 			'notebook.saved' => 'Saved',
 			'notebook.resume' => 'Continue my note',
 			'sermons.title' => 'My sermons',
-			'sermons.moreSubtitle' => 'Prepare, preach and keep your messages',
 			'sermons.add' => 'New sermon',
 			'sermons.search' => 'Search for a sermon…',
 			'sermons.empty' => 'Prepare your next message here: your outline, the verses, your notes. Then preach it from your phone.',
@@ -9162,7 +9180,6 @@ extension on TranslationsEn {
 			'finances.reminderBody' => 'The month is ending: take two minutes to review it before God.',
 			'finances.reminderChannel' => 'Monthly financial review',
 			'finances.title' => 'My finances',
-			'finances.moreSubtitle' => 'Tithe, budget, savings and debts',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Step ${n} of ${total}',
 			'finances.next' => 'Next',
 			'finances.commit' => 'I commit',
@@ -9207,12 +9224,12 @@ extension on TranslationsEn {
 			'finances.income' => 'Income',
 			'finances.titheDue' => 'Tithe due this month',
 			'finances.titheAhead' => 'Tithe: ahead',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Tithe given',
 			'finances.offeringGiven' => 'Offering',
 			'finances.faithful' => 'Faithful in the tithe',
 			'finances.left' => ({required Object amount}) => '${amount} left',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Over by ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Planned for “${name}”',
 			'finances.plannedLabel' => 'Amount planned this month',
@@ -9588,7 +9605,6 @@ extension on TranslationsEn {
 			'finances.offline.logoutText' => 'Changes made without network in My finances have not been sent yet. If you sign out now, they will be lost.',
 			'fasts.title' => 'My fasts',
 			'fasts.intro' => 'Set yourself apart for God: choose your fast and what you fast for. Each day kept counts in your report.',
-			'fasts.moreSubtitle' => 'Full or partial fast, counted each day',
 			'fasts.kind' => 'Your fast',
 			'fasts.kinds.full' => 'Full fast',
 			'fasts.kinds.partial' => 'Partial fast',
@@ -9698,15 +9714,11 @@ extension on TranslationsEn {
 			'journey.steps.firstSending.text' => 'Send your report to an authority in the app.',
 			'journey.steps.firstEncouragement.title' => 'Encourager',
 			'journey.steps.firstEncouragement.text' => 'Send a word of encouragement to a disciple.',
-			'journey.daily.title' => 'Your 4 steps of the day',
-			'journey.daily.progress' => ({required Object n}) => '${n} of 4',
-			'journey.daily.report' => 'Fill in my report',
-			'journey.daily.prayer' => 'Do a prayer retreat',
 			'journey.daily.word' => 'Read a chapter of the Bible',
-			'journey.daily.wordPlan' => 'Read the chapters of the plan',
 			'journey.daily.meditation' => 'Meditate on the Word',
 			'journey.daily.allDone' => 'All four steps are done. Have a good day with God!',
 			'journey.daily.done' => 'Done',
+			'journey.daily.steps' => ({required Object n}) => '${n} of 4 steps',
 			'journey.grace.day' => 'Day of grace',
 			'journey.grace.used' => ({required Object day}) => 'Day of grace ${day}: your streak goes on.',
 			'journey.grace.title' => 'A day of grace',
@@ -9725,9 +9737,9 @@ extension on TranslationsEn {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} full day to go', other: '${n} full days to go', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} retreat to go', other: '${n} retreats to go', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} chapter to go', other: '${n} chapters to go', ), 
+			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} soul to go', other: '${n} souls to go', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} soul to go', other: '${n} souls to go', ), 
 			'gamification.cap.title' => 'This week\'s goal',
 			'gamification.cap.intro' => 'Pick a goal for the week. It is yours, and it ends with the week, without taking anything away.',
 			'gamification.cap.none' => 'No goal this week.',
@@ -9761,7 +9773,6 @@ extension on TranslationsEn {
 			'gamification.collective.noDisciples' => 'The path is also walked together: when you accompany disciples, their walk of the week will appear here, without names.',
 			'gamification.collective.anonymous' => 'A total for the group, without names and without a ranking.',
 			'menu.open' => 'Open the menu',
-			'menu.discover' => 'Discover',
 			'menu.seeProfile' => 'See my profile',
 			'me.title' => 'My profile',
 			'me.firstDay' => 'Fill in your first report: your streak starts today.',
@@ -9772,7 +9783,6 @@ extension on TranslationsEn {
 			'me.timeMonth' => 'With God this month',
 			'me.nextStep' => ({required Object name}) => 'next: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} to contact again',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} person', other: '${n} people', ), 
 			'invite.menuTitle' => 'Invite friends',
 			'invite.menuSubtitle' => '1 month of Premium each after their first week',
 			'invite.renameWarning' => 'If you change it, the invitation links you already sent will stop working.',
@@ -9796,6 +9806,7 @@ extension on TranslationsEn {
 			'invite.field.disciple' => ({required Object name}) => '${name} becomes my disciple maker · they will see my reports',
 			'invite.field.request' => ({required Object name}) => '${name} will receive your request.',
 			'invite.alreadyMember' => 'You already have an account: this invitation is for new members.',
+			'settings.hideNumbersText' => 'Your report and your streak stay hidden on the home screen',
 			'settings.analytics' => 'Help improve the app',
 			'settings.analyticsText' => 'Usage statistics, without your name, your number or what you write',
 			'settings.title' => 'Settings',
@@ -9808,7 +9819,6 @@ extension on TranslationsEn {
 			'settings.storage' => 'Storage',
 			'settings.bibleAudio' => 'Downloaded audio Bible',
 			'reading.title' => 'My reading',
-			'reading.moreSubtitle' => 'The books you read, page after page',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} book in progress', other: '${n} books in progress', ), 
 			'reading.add' => 'Add a book',
 			'reading.reading' => 'In progress',
@@ -10044,11 +10054,11 @@ extension on TranslationsEn {
 			'tour.spaces.documents' => 'Our documents',
 			'tour.spaces.notifications' => 'Notifications',
 			'tour.steps.homeDay.title' => 'Your day at a glance',
-			'tour.steps.homeDay.text' => 'The golden ring fills up with your daily report. Beside it: your goals, your retreats, your streak and the days of your week.',
+			'tour.steps.homeDay.text' => 'The golden ring fills up with your daily report. Below it: the days of your week and your streak.',
 			'tour.steps.homeReport.title' => 'Today\'s report',
 			'tour.steps.homeReport.text' => 'Start it here, or pick it up where you left off. It saves even without a connection.',
-			'tour.steps.homeShortcuts.title' => 'Hymns and prayer',
-			'tour.steps.homeShortcuts.text' => 'The community\'s hymnbooks and your 15-minute retreats are one tap away.',
+			'tour.steps.homeShortcuts.title' => 'My spaces',
+			'tour.steps.homeShortcuts.text' => 'Prayer, hymns, teachings, notes, finances… each one is a tap away. “See all” shows them all.',
 			'tour.steps.homeBell.title' => 'Announcements',
 			'tour.steps.homeBell.text' => 'The bell brings you news from your leaders; a badge tells you when there\'s something new.',
 			'tour.steps.reportsViews.title' => 'Today, History, Summary',
@@ -10077,8 +10087,8 @@ extension on TranslationsEn {
 			'tour.steps.youCard.text' => 'Your photo, your name and your username: your brothers and sisters find you by your username.',
 			'tour.steps.youNumbers.title' => 'Your walk',
 			'tour.steps.youNumbers.text' => 'Your streak, your steps and your time with God this month. They\'re yours: you choose what you share.',
-			'tour.steps.youDiscover.title' => 'Discover',
-			'tour.steps.youDiscover.text' => 'Events, our ministry, audio teachings and the community\'s documents.',
+			'tour.steps.youDiscover.title' => 'Your tools are on the home screen',
+			'tour.steps.youDiscover.text' => 'Notes, finances, fasts, reading…: “My spaces” brings them all together.',
 			'tour.steps.youSettings.title' => 'Settings',
 			'tour.steps.youSettings.text' => 'Reminders, appearance, language… and a way to see these tours again whenever you like.',
 			'tour.steps.prayerToday.title' => 'Today\'s prayer',
@@ -10128,7 +10138,6 @@ extension on TranslationsEn {
 			'tour.steps.notificationsInbox.title' => 'Announcements',
 			'tour.steps.notificationsInbox.text' => 'News from your leaders arrives here, with their pictures and PDFs.',
 			'books.title' => 'Books',
-			'books.moreSubtitle' => 'The ZTF Books catalogue',
 			'books.search' => 'Title, author or topic',
 			'books.free' => 'Free',
 			'books.freeRow' => 'Free to read',

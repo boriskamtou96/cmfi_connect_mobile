@@ -287,8 +287,6 @@
     "weekTitle": "Jou week",
     "community": "Tans by CMFI",
     "eventsTitle": "Geleenthede",
-    "hymnsTitle": "Liedere",
-    "hymnsOpen": "Maak die liedereboek oop",
     "continueMyReport": "Gaan voort met my verslag",
     "startMyReport": "Begin my verslag",
     "items": "items",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Retraites",
     "retreatsValue": "{n} van 4",
     "streakTitle": "Reeks",
-    "resume": "Gaan voort waar jy gestop het",
     "hymnNumber": "Lied nr. {number}",
     "seeAll": "Sien alles",
     "retreatsDone": "Die 4 retraites van die dag is klaar",
@@ -316,9 +313,24 @@
       "one": "{n} persoon vandag",
       "other": "{n} mense vandag"
     },
-    "timeToday": "{time} met God vandag",
-    "timeTodayNone": "Nog geen tyd met God vandag aangeteken nie",
-    "timeSpoken": "Tyd met God: {time}"
+    "timeSpoken": "Tyd met God: {time}",
+    "myReport": "My verslag",
+    "timeWithGod": "{time} met God"
+  },
+  "spaces": {
+    "title": "My afdelings",
+    "moreSubtitle": "Notas, finansies, vasdae, lees…",
+    "pray": "Bid",
+    "read": "Lees en luister",
+    "write": "Skryf",
+    "serve": "Dien en bestuur",
+    "short": {
+      "notes": "Notas",
+      "sermons": "Preke",
+      "finances": "Finansies",
+      "fasts": "Vasdae",
+      "reading": "Lees"
+    }
   },
   "reports": {
     "title": "Daaglikse verslag",
@@ -3136,7 +3148,6 @@
       "other": "{n} mense om vandag te kontak."
     },
     "reminderChannel": "Siele-opvolg",
-    "moreSubtitle": "Die mense met wie jy die Evangelie deel",
     "prayToday": "Bid vandag vir",
     "prayerReminder": "Herinner my elke oggend",
     "prayerReminderAt": "Gebedsherinneringstyd",
@@ -3146,7 +3157,6 @@
   },
   "notebook": {
     "title": "My notaboek",
-    "moreSubtitle": "Dienste, leringe, wat jy onthou",
     "add": "Nuwe nota",
     "search": "Soek in my notas…",
     "empty": "Skryf hier neer wat jy uit 'n diens of 'n lering onthou, en wat jy in die praktyk wil bring.",
@@ -3187,7 +3197,6 @@
   },
   "sermons": {
     "title": "My preke",
-    "moreSubtitle": "Berei jou boodskappe voor, preek en bewaar hulle",
     "add": "Nuwe preek",
     "search": "Soek 'n preek…",
     "empty": "Berei hier jou volgende boodskap voor: jou raamwerk, die verse, jou notas. Preek dit dan vanaf jou foon.",
@@ -3241,7 +3250,6 @@
     "reminderBody": "Die maand loop ten einde: neem twee minute om dit voor God te hersien.",
     "reminderChannel": "Maandelikse finansiële oorsig",
     "title": "My finansies",
-    "moreSubtitle": "Tiende, begroting, spaargeld en skuld",
     "stepOf": "Stap {n} van {total}",
     "next": "Volgende",
     "commit": "Ek verbind my",
@@ -3735,7 +3743,6 @@
   "fasts": {
     "title": "My vasdae",
     "intro": "Sonder jou af vir God: kies jou vas en waarvoor jy vas. Elke dag wat jy hou, tel in jou verslag.",
-    "moreSubtitle": "Volle of gedeeltelike vas, elke dag getel",
     "kind": "Jou vas",
     "kinds(map)": {
       "full": "Volle vas",
@@ -3903,15 +3910,11 @@
       }
     },
     "daily": {
-      "title": "Jou 4 stappe van die dag",
-      "progress": "{n} van 4",
-      "report": "Vul my verslag in",
-      "prayer": "Doen 'n gebedsretraite",
       "word": "Lees 'n hoofstuk van die Bybel",
-      "wordPlan": "Lees die hoofstukke van die plan",
       "meditation": "Mediteer oor die Woord",
       "allDone": "Al vier stappe is gedoen. Geniet jou dag met God!",
-      "done": "Klaar"
+      "done": "Klaar",
+      "steps": "{n} van 4 stappe"
     },
     "grace": {
       "day": "Dag van genade",
@@ -4029,7 +4032,6 @@
   },
   "menu": {
     "open": "Maak die kieslys oop",
-    "discover": "Ontdek",
     "seeProfile": "Sien my profiel"
   },
   "me": {
@@ -4041,11 +4043,7 @@
     "steps": "Stappe",
     "timeMonth": "Met God hierdie maand",
     "nextStep": "volgende: {name}",
-    "soulsDue": "{n} om weer te kontak",
-    "souls(plural, param=n)": {
-      "one": "{n} persoon",
-      "other": "{n} mense"
-    }
+    "soulsDue": "{n} om weer te kontak"
   },
   "invite": {
     "menuTitle": "Nooi vriende",
@@ -4086,6 +4084,7 @@
     "alreadyMember": "Jy het reeds 'n rekening: hierdie uitnodiging is vir nuwe lede."
   },
   "settings": {
+    "hideNumbersText": "Jou verslag en jou reeks bly op die tuisskerm versteek",
     "analytics": "Help om die toep te verbeter",
     "analyticsText": "Gebruiksstatistiek, sonder jou naam, jou nommer of wat jy skryf",
     "title": "Instellings",
@@ -4100,7 +4099,6 @@
   },
   "reading": {
     "title": "My lees",
-    "moreSubtitle": "Die boeke wat jy lees, bladsy na bladsy",
     "moreCount(plural, param=n)": {
       "one": "{n} boek aan die gang",
       "other": "{n} boeke aan die gang"
@@ -4409,15 +4407,15 @@
     "steps": {
       "homeDay": {
         "title": "Jou dag in 'n oogopslag",
-        "text": "Die goue ring vul op met jou daaglikse verslag. Langsaan: jou doelwitte, jou retraites, jou reeks en die dae van jou week."
+        "text": "Die goue ring vul op met jou daaglikse verslag. Daaronder: die dae van jou week en jou reeks."
       },
       "homeReport": {
         "title": "Vandag se verslag",
         "text": "Begin dit hier, of gaan voort waar jy gestop het. Dit stoor selfs sonder verbinding."
       },
       "homeShortcuts": {
-        "title": "Liedere en gebed",
-        "text": "Die gemeenskap se liedereboeke en jou 15-minuut-retraites is een tik weg."
+        "title": "My afdelings",
+        "text": "Gebed, liedere, leringe, notas, finansies… elkeen is een tik ver. “Sien alles” wys hulle almal."
       },
       "homeBell": {
         "title": "Aankondigings",
@@ -4476,8 +4474,8 @@
         "text": "Jou reeks, jou stappe en jou tyd met God hierdie maand. Hulle is joune: jy kies wat jy deel."
       },
       "youDiscover": {
-        "title": "Ontdek",
-        "text": "Geleenthede, ons bediening, oudioleringe en die gemeenskap se dokumente."
+        "title": "Jou gereedskap is op die tuisskerm",
+        "text": "Notas, finansies, vasdae, lees…: “My afdelings” bring hulle almal bymekaar."
       },
       "youSettings": {
         "title": "Instellings",
@@ -4579,7 +4577,6 @@
   },
   "books": {
     "title": "Boeke",
-    "moreSubtitle": "Die katalogus van ZTF Books",
     "search": "Titel, skrywer of tema",
     "free": "Gratis",
     "freeRow": "Gratis om te lees",

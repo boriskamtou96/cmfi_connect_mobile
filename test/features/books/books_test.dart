@@ -1,4 +1,5 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/storage/preferences.dart';
 import 'package:cmfi_connect/src/core/widgets/book_cover.dart';
 import 'package:cmfi_connect/src/features/books/domain/catalog_book.dart';
 import 'package:cmfi_connect/src/features/books/presentation/book_author_screen.dart';
@@ -18,10 +19,7 @@ void main() {
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
 
   Future<void> openBooks(WidgetTester tester) async {
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Livres'));
-    await tester.tap(inMenu('Livres'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Livres');
   }
 
   Finder tile(String title) =>
@@ -39,9 +37,12 @@ void main() {
 
   testWidgets('switched off, the bookshop is nowhere', (tester) async {
     await pumpApp(tester, token: 't');
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Nos documents'));
-    expect(inMenu('Livres'), findsNothing);
+    expect(find.text('Livres'), findsNothing);
+    // the readings take its place on the home screen
+    expect(find.text('Lectures'), findsOneWidget);
+    await openSpaces(tester);
+    await scrollTo(tester, inSpaces('Nos documents'));
+    expect(inSpaces('Livres'), findsNothing);
   });
 
   testWidgets('the shelves: one book forward, the free ones, the series', (
@@ -173,12 +174,14 @@ void main() {
     tester,
   ) async {
     final api = FakeBooksApi();
-    await pumpApp(tester, token: 't', booksApi: api);
-    await openMenu(tester);
+    final app = await pumpApp(tester, token: 't', booksApi: api);
+    await openSpaces(tester);
+    // as in the settings
     LocaleSettings.setLocaleSync(AppLocale.ar);
+    await app.container.read(savedLanguageProvider.notifier).save('ar');
     await tester.pumpAndSettle();
-    await scrollTo(tester, inMenu('الكتب'));
-    await tester.tap(inMenu('الكتب'));
+    await scrollTo(tester, inSpaces('الكتب'));
+    await tester.tap(inSpaces('الكتب'));
     await tester.pumpAndSettle();
     expect(find.text('English'), findsOneWidget);
     expect(find.text('The way of life'), findsWidgets);

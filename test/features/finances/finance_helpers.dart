@@ -41,10 +41,7 @@ Future<TestApp> openFinances(
     activities: activities,
     premium: premium,
   );
-  await openMenu(tester);
-  await scrollTo(tester, inMenu('Mes finances'));
-  await tester.tap(inMenu('Mes finances'));
-  await tester.pumpAndSettle();
+  await openSpace(tester, 'Mes finances');
   return app;
 }
 

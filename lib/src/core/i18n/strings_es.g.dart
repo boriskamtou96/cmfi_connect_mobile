@@ -50,6 +50,7 @@ class TranslationsEs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$es miniPlayer = _Translations$miniPlayer$es._(_root);
 	@override late final _Translations$globalSearch$es globalSearch = _Translations$globalSearch$es._(_root);
 	@override late final _Translations$home$es home = _Translations$home$es._(_root);
+	@override late final _Translations$spaces$es spaces = _Translations$spaces$es._(_root);
 	@override late final _Translations$reports$es reports = _Translations$reports$es._(_root);
 	@override late final _Translations$reminder$es reminder = _Translations$reminder$es._(_root);
 	@override late final _Translations$export$es export = _Translations$export$es._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$es extends Translations$home$fr {
 	@override String get weekTitle => 'Tu semana';
 	@override String get community => 'Actualmente en la CMCI';
 	@override String get eventsTitle => 'Eventos';
-	@override String get hymnsTitle => 'Himnos';
-	@override String get hymnsOpen => 'Abrir el himnario';
 	@override String get continueMyReport => 'Continuar mi informe';
 	@override String get startMyReport => 'Empezar mi informe';
 	@override String get items => 'elementos';
@@ -326,7 +325,6 @@ class _Translations$home$es extends Translations$home$fr {
 	@override String get retreatsTitle => 'Retiros';
 	@override String retreatsValue({required Object n}) => '${n} de 4';
 	@override String get streakTitle => 'Racha';
-	@override String get resume => 'Retomar';
 	@override String hymnNumber({required Object number}) => 'Himno n.º ${number}';
 	@override String get seeAll => 'Ver todo';
 	@override String get retreatsDone => 'Los 4 retiros del día están hechos';
@@ -346,9 +344,25 @@ class _Translations$home$es extends Translations$home$fr {
 		one: '${n} persona hoy',
 		other: '${n} personas hoy',
 	);
-	@override String timeToday({required Object time}) => '${time} con Dios hoy';
-	@override String get timeTodayNone => 'Aún no hay tiempo con Dios anotado hoy';
 	@override String timeSpoken({required Object time}) => 'Tiempo con Dios: ${time}';
+	@override String get myReport => 'Mi informe';
+	@override String timeWithGod({required Object time}) => '${time} con Dios';
+}
+
+// Path: spaces
+class _Translations$spaces$es extends Translations$spaces$fr {
+	_Translations$spaces$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mis espacios';
+	@override String get moreSubtitle => 'Notas, finanzas, ayunos, lecturas…';
+	@override String get pray => 'Orar';
+	@override String get read => 'Leer y escuchar';
+	@override String get write => 'Escribir';
+	@override String get serve => 'Servir y administrar';
+	@override late final _Translations$spaces$short$es short = _Translations$spaces$short$es._(_root);
 }
 
 // Path: reports
@@ -2079,7 +2093,6 @@ class _Translations$souls$es extends Translations$souls$fr {
 		other: '${n} personas por contactar hoy.',
 	);
 	@override String get reminderChannel => 'Seguimiento de almas';
-	@override String get moreSubtitle => 'Las personas que evangelizas';
 	@override String get prayToday => 'Hoy, ora por';
 	@override String get prayerReminder => 'Recordármelo cada mañana';
 	@override String get prayerReminderAt => 'Hora del recordatorio de oración';
@@ -2096,7 +2109,6 @@ class _Translations$notebook$es extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Mi cuaderno de notas';
-	@override String get moreSubtitle => 'Cultos, enseñanzas, lo que guardas';
 	@override String get add => 'Nueva nota';
 	@override String get search => 'Buscar en mis notas…';
 	@override String get empty => 'Anota aquí lo que guardas de un culto o de una enseñanza, y lo que quieres poner en práctica.';
@@ -2144,7 +2156,6 @@ class _Translations$sermons$es extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Mis predicaciones';
-	@override String get moreSubtitle => 'Prepara, predica y guarda tus mensajes';
 	@override String get add => 'Nueva predicación';
 	@override String get search => 'Buscar una predicación…';
 	@override String get empty => 'Prepara aquí tu próximo mensaje: tu esquema, los versículos, tus notas. Luego predícalo desde tu teléfono.';
@@ -2191,7 +2202,6 @@ class _Translations$finances$es extends Translations$finances$fr {
 	@override String get reminderBody => 'El mes termina: tómate dos minutos para hacer tu balance delante de Dios.';
 	@override String get reminderChannel => 'Balance financiero del mes';
 	@override String get title => 'Mis finanzas';
-	@override String get moreSubtitle => 'Diezmo, presupuesto, ahorro y deudas';
 	@override String stepOf({required Object n, required Object total}) => 'Paso ${n} de ${total}';
 	@override String get next => 'Siguiente';
 	@override String get commit => 'Me comprometo';
@@ -2330,7 +2340,6 @@ class _Translations$fasts$es extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Mis ayunos';
 	@override String get intro => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.';
-	@override String get moreSubtitle => 'Ayuno completo o parcial, contado cada día';
 	@override String get kind => 'Tu ayuno';
 	@override Map<String, String> get kinds => {
 		'full': 'Ayuno completo',
@@ -2477,7 +2486,6 @@ class _Translations$menu$es extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Abrir el menú';
-	@override String get discover => 'Descubrir';
 	@override String get seeProfile => 'Ver mi perfil';
 }
 
@@ -2497,10 +2505,6 @@ class _Translations$me$es extends Translations$me$fr {
 	@override String get timeMonth => 'Con Dios este mes';
 	@override String nextStep({required Object name}) => 'siguiente: ${name}';
 	@override String soulsDue({required Object n}) => '${n} por volver a contactar';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
-		one: '${n} persona',
-		other: '${n} personas',
-	);
 }
 
 // Path: invite
@@ -2525,6 +2529,7 @@ class _Translations$settings$es extends Translations$settings$fr {
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Tu informe y tu racha quedan ocultos en el inicio';
 	@override String get analytics => 'Ayudar a mejorar la app';
 	@override String get analyticsText => 'Estadísticas de uso, sin tu nombre, tu número ni lo que escribes';
 	@override String get title => 'Ajustes';
@@ -2546,7 +2551,6 @@ class _Translations$reading$es extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Mis lecturas';
-	@override String get moreSubtitle => 'Los libros que lees, página tras página';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
 		one: '${n} libro en curso',
 		other: '${n} libros en curso',
@@ -2832,7 +2836,6 @@ class _Translations$books$es extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Libros';
-	@override String get moreSubtitle => 'El catálogo de ZTF Books';
 	@override String get search => 'Título, autor o tema';
 	@override String get free => 'Gratis';
 	@override String get freeRow => 'Para leer gratis';
@@ -3109,6 +3112,20 @@ class _Translations$globalSearch$kinds$es extends Translations$globalSearch$kind
 	@override String get documents => 'Documentos';
 	@override String get events => 'Eventos';
 	@override String get prayer => 'Motivos de oración';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$es extends Translations$spaces$short$fr {
+	_Translations$spaces$short$es._(TranslationsEs root) : this._root = root, super.internal(root);
+
+	final TranslationsEs _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Notas';
+	@override String get sermons => 'Prédicas';
+	@override String get finances => 'Finanzas';
+	@override String get fasts => 'Ayunos';
+	@override String get reading => 'Lecturas';
 }
 
 // Path: reports.tabs
@@ -5150,15 +5167,11 @@ class _Translations$journey$daily$es extends Translations$journey$daily$fr {
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Tus 4 pasos del día';
-	@override String progress({required Object n}) => '${n} de 4';
-	@override String get report => 'Llenar mi informe';
-	@override String get prayer => 'Hacer un retiro de oración';
 	@override String get word => 'Leer un capítulo de la Biblia';
-	@override String get wordPlan => 'Leer los capítulos del plan';
 	@override String get meditation => 'Meditar la Palabra';
 	@override String get allDone => 'Los cuatro pasos están hechos. ¡Buen día con Dios!';
 	@override String get done => 'Hecho';
+	@override String steps({required Object n}) => '${n} de 4 pasos';
 }
 
 // Path: journey.grace
@@ -6176,7 +6189,7 @@ class _Translations$tour$steps$homeDay$es extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Tu día de un vistazo';
-	@override String get text => 'El anillo dorado se llena con tu informe diario. Al lado: tus metas, tus retiros, tu racha y los días de tu semana.';
+	@override String get text => 'El anillo dorado se llena con tu informe diario. Debajo: los días de tu semana y tu racha.';
 }
 
 // Path: tour.steps.homeReport
@@ -6197,8 +6210,8 @@ class _Translations$tour$steps$homeShortcuts$es extends Translations$tour$steps$
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Himnos y oración';
-	@override String get text => 'Los himnarios de la comunidad y tus retiros de 15 minutos están a un toque de aquí.';
+	@override String get title => 'Mis espacios';
+	@override String get text => 'Oración, himnos, enseñanzas, notas, finanzas… cada uno está a un toque de aquí. «Ver todo» los muestra todos.';
 }
 
 // Path: tour.steps.homeBell
@@ -6362,8 +6375,8 @@ class _Translations$tour$steps$youDiscover$es extends Translations$tour$steps$yo
 	final TranslationsEs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Descubrir';
-	@override String get text => 'Los eventos, nuestro ministerio, las enseñanzas en audio y los documentos de la comunidad.';
+	@override String get title => 'Tus herramientas están en el inicio';
+	@override String get text => 'Notas, finanzas, ayunos, lecturas…: «Mis espacios» los reúne todos.';
 }
 
 // Path: tour.steps.youSettings
@@ -6881,8 +6894,6 @@ extension on TranslationsEs {
 			'home.weekTitle' => 'Tu semana',
 			'home.community' => 'Actualmente en la CMCI',
 			'home.eventsTitle' => 'Eventos',
-			'home.hymnsTitle' => 'Himnos',
-			'home.hymnsOpen' => 'Abrir el himnario',
 			'home.continueMyReport' => 'Continuar mi informe',
 			'home.startMyReport' => 'Empezar mi informe',
 			'home.items' => 'elementos',
@@ -6890,7 +6901,6 @@ extension on TranslationsEs {
 			'home.retreatsTitle' => 'Retiros',
 			'home.retreatsValue' => ({required Object n}) => '${n} de 4',
 			'home.streakTitle' => 'Racha',
-			'home.resume' => 'Retomar',
 			'home.hymnNumber' => ({required Object number}) => 'Himno n.º ${number}',
 			'home.seeAll' => 'Ver todo',
 			'home.retreatsDone' => 'Los 4 retiros del día están hechos',
@@ -6904,9 +6914,20 @@ extension on TranslationsEs {
 			'home.soulsTitle' => 'Almas que volver a contactar',
 			'home.listenTitle' => 'Enseñanzas',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} persona hoy', other: '${n} personas hoy', ), 
-			'home.timeToday' => ({required Object time}) => '${time} con Dios hoy',
-			'home.timeTodayNone' => 'Aún no hay tiempo con Dios anotado hoy',
 			'home.timeSpoken' => ({required Object time}) => 'Tiempo con Dios: ${time}',
+			'home.myReport' => 'Mi informe',
+			'home.timeWithGod' => ({required Object time}) => '${time} con Dios',
+			'spaces.title' => 'Mis espacios',
+			'spaces.moreSubtitle' => 'Notas, finanzas, ayunos, lecturas…',
+			'spaces.pray' => 'Orar',
+			'spaces.read' => 'Leer y escuchar',
+			'spaces.write' => 'Escribir',
+			'spaces.serve' => 'Servir y administrar',
+			'spaces.short.notes' => 'Notas',
+			'spaces.short.sermons' => 'Prédicas',
+			'spaces.short.finances' => 'Finanzas',
+			'spaces.short.fasts' => 'Ayunos',
+			'spaces.short.reading' => 'Lecturas',
 			'reports.title' => 'Informe diario',
 			'reports.myItems' => 'Mis elementos',
 			'reports.tabs.today' => 'Hoy',
@@ -7142,6 +7163,8 @@ extension on TranslationsEs {
 			'newItem.duration' => 'Una duración',
 			'newItem.durationHint' => 'En horas y minutos',
 			'newItem.noMeasure' => 'Elige al menos una medida: una cantidad, una duración o ambas.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Vista previa en tu informe',
 			'newItem.previewCode' => 'CÓDIGO',
 			'newItem.previewLabel' => 'Nombre del elemento',
@@ -7150,8 +7173,6 @@ extension on TranslationsEs {
 			'newItem.codeTaken' => 'Este código ya está en uso, por un elemento estándar o por uno de tus elementos (aunque esté archivado).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelización',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Modificar el elemento',
 			'newItem.save' => 'Guardar',
 			'newItem.saved' => ({required Object code}) => '${code} modificado',
@@ -7656,6 +7677,8 @@ extension on TranslationsEs {
 			'premium.moreSubtitle' => 'Widget, tu año, enseñanzas sin conexión, elementos ilimitados',
 			'premium.become' => 'Hazte Premium',
 			'premium.moreActive' => 'Activo',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Desbloquear con Premium',
 			'premium.termsShort' => 'Condiciones',
 			'premium.crown' => 'Miembro Premium',
@@ -7664,8 +7687,6 @@ extension on TranslationsEs {
 			'premium.yearTitle' => '«Tu año con Dios»',
 			'premium.yearText' => 'El relato de tu año: tu fidelidad, tu tiempo de oración, tus momentos fuertes, para guardar y compartir.',
 			'premium.freeForAll' => 'La Biblia, la oración, los retiros, el informe y los cantos siguen siendo gratis para todos.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Con Premium',
 			'premium.end.channel' => 'Fin de Premium',
 			'premium.end.weekTitle' => 'Tu Premium termina pronto',
@@ -8170,6 +8191,8 @@ extension on TranslationsEs {
 			'bible.searchHint' => 'Una palabra, o «Juan 3:16»',
 			'bible.searchTip' => 'Busca una palabra («amor») o ve directamente a un pasaje («Salmos 23», «Juan 3:16»).',
 			'bible.searchNone' => 'Ningún versículo contiene estas palabras.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} versículo', other: '${n} versículos', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Los primeros ${n} versículos',
 			'bible.searchNeedsDownload' => 'Para buscar palabras en toda la Biblia, descárgala. Ya puedes escribir un pasaje: «Juan 3:16».',
@@ -8178,8 +8201,6 @@ extension on TranslationsEs {
 			'bible.searchThemesAll' => 'Ver todo',
 			'bible.open' => ({required Object reference}) => 'Abrir ${reference}',
 			'bible.previous' => 'Capítulo anterior',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Capítulo siguiente',
 			'bible.markRead' => 'He leído este capítulo',
 			'bible.markedRead' => 'Leído hoy',
@@ -8684,6 +8705,8 @@ extension on TranslationsEs {
 			'documents.empty' => 'Aún no hay documentos. Los documentos que publique la comunidad aparecerán aquí.',
 			'documents.none' => 'Ningún documento coincide con tu búsqueda.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8692,8 +8715,6 @@ extension on TranslationsEs {
 			'documents.share' => 'Compartir',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} documento', other: '${n} documentos', ), 
 			'documents.more' => 'Ver más',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Gestionar documentos',
 			'documents.admin.manage' => 'Gestionar documentos',
 			'documents.admin.create' => 'Nuevo documento',
@@ -9065,7 +9086,6 @@ extension on TranslationsEs {
 			'souls.reminderTitle' => 'Seguimiento de almas',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} persona por contactar hoy.', other: '${n} personas por contactar hoy.', ), 
 			'souls.reminderChannel' => 'Seguimiento de almas',
-			'souls.moreSubtitle' => 'Las personas que evangelizas',
 			'souls.prayToday' => 'Hoy, ora por',
 			'souls.prayerReminder' => 'Recordármelo cada mañana',
 			'souls.prayerReminderAt' => 'Hora del recordatorio de oración',
@@ -9073,7 +9093,6 @@ extension on TranslationsEs {
 			'souls.prayerBody' => 'Tómate un momento para orar por la persona del día.',
 			'souls.prayerChannel' => 'Oración por las almas',
 			'notebook.title' => 'Mi cuaderno de notas',
-			'notebook.moreSubtitle' => 'Cultos, enseñanzas, lo que guardas',
 			'notebook.add' => 'Nueva nota',
 			'notebook.search' => 'Buscar en mis notas…',
 			'notebook.empty' => 'Anota aquí lo que guardas de un culto o de una enseñanza, y lo que quieres poner en práctica.',
@@ -9112,7 +9131,6 @@ extension on TranslationsEs {
 			'notebook.saved' => 'Guardado',
 			'notebook.resume' => 'Seguir con mi nota',
 			'sermons.title' => 'Mis predicaciones',
-			'sermons.moreSubtitle' => 'Prepara, predica y guarda tus mensajes',
 			'sermons.add' => 'Nueva predicación',
 			'sermons.search' => 'Buscar una predicación…',
 			'sermons.empty' => 'Prepara aquí tu próximo mensaje: tu esquema, los versículos, tus notas. Luego predícalo desde tu teléfono.',
@@ -9157,7 +9175,6 @@ extension on TranslationsEs {
 			'finances.reminderBody' => 'El mes termina: tómate dos minutos para hacer tu balance delante de Dios.',
 			'finances.reminderChannel' => 'Balance financiero del mes',
 			'finances.title' => 'Mis finanzas',
-			'finances.moreSubtitle' => 'Diezmo, presupuesto, ahorro y deudas',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Paso ${n} de ${total}',
 			'finances.next' => 'Siguiente',
 			'finances.commit' => 'Me comprometo',
@@ -9202,12 +9219,12 @@ extension on TranslationsEs {
 			'finances.income' => 'Ingresos',
 			'finances.titheDue' => 'Diezmo pendiente este mes',
 			'finances.titheAhead' => 'Diezmo: adelantado',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Diezmo dado',
 			'finances.offeringGiven' => 'Ofrenda',
 			'finances.faithful' => 'Fiel en el diezmo',
 			'finances.left' => ({required Object amount}) => 'Quedan ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Excedido en ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Previsto para «${name}»',
 			'finances.plannedLabel' => 'Monto previsto este mes',
@@ -9579,7 +9596,6 @@ extension on TranslationsEs {
 			'finances.offline.logoutText' => 'Los cambios hechos sin red en Mis finanzas aún no se han enviado. Si cierras sesión ahora, se perderán.',
 			'fasts.title' => 'Mis ayunos',
 			'fasts.intro' => 'Apártate para Dios: elige tu ayuno y por qué ayunas. Cada día cumplido cuenta en tu informe.',
-			'fasts.moreSubtitle' => 'Ayuno completo o parcial, contado cada día',
 			'fasts.kind' => 'Tu ayuno',
 			'fasts.kinds.full' => 'Ayuno completo',
 			'fasts.kinds.partial' => 'Ayuno parcial',
@@ -9689,15 +9705,11 @@ extension on TranslationsEs {
 			'journey.steps.firstSending.text' => 'Enviar tu informe a una autoridad en la app.',
 			'journey.steps.firstEncouragement.title' => 'Alentador',
 			'journey.steps.firstEncouragement.text' => 'Enviar una palabra de aliento a un discípulo.',
-			'journey.daily.title' => 'Tus 4 pasos del día',
-			'journey.daily.progress' => ({required Object n}) => '${n} de 4',
-			'journey.daily.report' => 'Llenar mi informe',
-			'journey.daily.prayer' => 'Hacer un retiro de oración',
 			'journey.daily.word' => 'Leer un capítulo de la Biblia',
-			'journey.daily.wordPlan' => 'Leer los capítulos del plan',
 			'journey.daily.meditation' => 'Meditar la Palabra',
 			'journey.daily.allDone' => 'Los cuatro pasos están hechos. ¡Buen día con Dios!',
 			'journey.daily.done' => 'Hecho',
+			'journey.daily.steps' => ({required Object n}) => '${n} de 4 pasos',
 			'journey.grace.day' => 'Día de gracia',
 			'journey.grace.used' => ({required Object day}) => 'Día de gracia ${day}: tu racha continúa.',
 			'journey.grace.title' => 'Un día de gracia',
@@ -9720,9 +9732,9 @@ extension on TranslationsEs {
 			'gamification.cap.title' => 'La meta de la semana',
 			'gamification.cap.intro' => 'Elige una meta para esta semana. Es tuya, y termina con la semana, sin quitarte nada.',
 			'gamification.cap.none' => 'Sin meta esta semana.',
+			'gamification.cap.noneText' => 'También está bien: puedes elegir una cuando quieras.',
 			_ => null,
 		} ?? switch (path) {
-			'gamification.cap.noneText' => 'También está bien: puedes elegir una cuando quieras.',
 			'gamification.cap.choose' => 'Elegir una meta',
 			'gamification.cap.change' => 'Cambiar',
 			'gamification.cap.progress' => ({required Object done, required Object target}) => '${done} de ${target}',
@@ -9752,7 +9764,6 @@ extension on TranslationsEs {
 			'gamification.collective.noDisciples' => 'El camino también se anda juntos: cuando acompañas a discípulos, su caminar de la semana aparecerá aquí, sin nombres.',
 			'gamification.collective.anonymous' => 'Un total del grupo, sin nombres ni clasificación.',
 			'menu.open' => 'Abrir el menú',
-			'menu.discover' => 'Descubrir',
 			'menu.seeProfile' => 'Ver mi perfil',
 			'me.title' => 'Mi perfil',
 			'me.firstDay' => 'Llena tu primer informe: tu racha empieza hoy.',
@@ -9763,7 +9774,6 @@ extension on TranslationsEs {
 			'me.timeMonth' => 'Con Dios este mes',
 			'me.nextStep' => ({required Object name}) => 'siguiente: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} por volver a contactar',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} persona', other: '${n} personas', ), 
 			'invite.menuTitle' => 'Invitar a amigos',
 			'invite.menuSubtitle' => '1 mes de Premium para cada uno tras su primera semana',
 			'invite.renameWarning' => 'Si lo cambias, los enlaces de invitación que ya enviaste dejarán de funcionar.',
@@ -9787,6 +9797,7 @@ extension on TranslationsEs {
 			'invite.field.disciple' => ({required Object name}) => '${name} será mi hacedor de discípulos · verá mis informes',
 			'invite.field.request' => ({required Object name}) => '${name} recibirá tu solicitud.',
 			'invite.alreadyMember' => 'Ya tienes una cuenta: esta invitación es para los nuevos miembros.',
+			'settings.hideNumbersText' => 'Tu informe y tu racha quedan ocultos en el inicio',
 			'settings.analytics' => 'Ayudar a mejorar la app',
 			'settings.analyticsText' => 'Estadísticas de uso, sin tu nombre, tu número ni lo que escribes',
 			'settings.title' => 'Ajustes',
@@ -9799,7 +9810,6 @@ extension on TranslationsEs {
 			'settings.storage' => 'Almacenamiento',
 			'settings.bibleAudio' => 'Biblia en audio descargada',
 			'reading.title' => 'Mis lecturas',
-			'reading.moreSubtitle' => 'Los libros que lees, página tras página',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, one: '${n} libro en curso', other: '${n} libros en curso', ), 
 			'reading.add' => 'Añadir un libro',
 			'reading.reading' => 'En curso',
@@ -10035,11 +10045,11 @@ extension on TranslationsEs {
 			'tour.spaces.documents' => 'Nuestros documentos',
 			'tour.spaces.notifications' => 'Notificaciones',
 			'tour.steps.homeDay.title' => 'Tu día de un vistazo',
-			'tour.steps.homeDay.text' => 'El anillo dorado se llena con tu informe diario. Al lado: tus metas, tus retiros, tu racha y los días de tu semana.',
+			'tour.steps.homeDay.text' => 'El anillo dorado se llena con tu informe diario. Debajo: los días de tu semana y tu racha.',
 			'tour.steps.homeReport.title' => 'Tu informe de hoy',
 			'tour.steps.homeReport.text' => 'Empiézalo aquí o retómalo donde lo dejaste. Se guarda incluso sin conexión.',
-			'tour.steps.homeShortcuts.title' => 'Himnos y oración',
-			'tour.steps.homeShortcuts.text' => 'Los himnarios de la comunidad y tus retiros de 15 minutos están a un toque de aquí.',
+			'tour.steps.homeShortcuts.title' => 'Mis espacios',
+			'tour.steps.homeShortcuts.text' => 'Oración, himnos, enseñanzas, notas, finanzas… cada uno está a un toque de aquí. «Ver todo» los muestra todos.',
 			'tour.steps.homeBell.title' => 'Los anuncios',
 			'tour.steps.homeBell.text' => 'La campana te trae las noticias de tus responsables; una marca te avisa cuando hay algo nuevo.',
 			'tour.steps.reportsViews.title' => 'Hoy, Historial, Balance',
@@ -10068,8 +10078,8 @@ extension on TranslationsEs {
 			'tour.steps.youCard.text' => 'Tu foto, tu nombre y tu usuario: por tu usuario te encuentran tus hermanos y hermanas.',
 			'tour.steps.youNumbers.title' => 'Tu camino',
 			'tour.steps.youNumbers.text' => 'Tu racha, tus etapas y tu tiempo con Dios este mes. Son tuyos: tú eliges qué compartes.',
-			'tour.steps.youDiscover.title' => 'Descubrir',
-			'tour.steps.youDiscover.text' => 'Los eventos, nuestro ministerio, las enseñanzas en audio y los documentos de la comunidad.',
+			'tour.steps.youDiscover.title' => 'Tus herramientas están en el inicio',
+			'tour.steps.youDiscover.text' => 'Notas, finanzas, ayunos, lecturas…: «Mis espacios» los reúne todos.',
 			'tour.steps.youSettings.title' => 'Ajustes',
 			'tour.steps.youSettings.text' => 'Recordatorios, apariencia, idioma… y una forma de volver a ver estas presentaciones cuando quieras.',
 			'tour.steps.prayerToday.title' => 'Tu oración de hoy',
@@ -10119,7 +10129,6 @@ extension on TranslationsEs {
 			'tour.steps.notificationsInbox.title' => 'Los anuncios',
 			'tour.steps.notificationsInbox.text' => 'Las noticias de tus responsables llegan aquí, con sus imágenes y sus PDF.',
 			'books.title' => 'Libros',
-			'books.moreSubtitle' => 'El catálogo de ZTF Books',
 			'books.search' => 'Título, autor o tema',
 			'books.free' => 'Gratis',
 			'books.freeRow' => 'Para leer gratis',

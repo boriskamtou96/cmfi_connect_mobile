@@ -105,10 +105,7 @@ void main() {
       premium: FakePremiumStore(active: premium),
       biblePassages: _FakePassages(),
     );
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Mon cahier de notes'));
-    await tester.tap(inMenu('Mon cahier de notes'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Mon cahier de notes');
     expect(find.byType(NotebookScreen), findsOneWidget);
     return app;
   }
@@ -208,8 +205,9 @@ void main() {
     // still in its place to be unticked, among those done the next time
     expect(find.text('Faites · 1'), findsNothing);
     await back(tester);
-    expect(inMenu('Cultes, enseignements, ce que tu retiens'), findsOneWidget);
-    await tap(tester, inMenu('Mon cahier de notes'));
+    // nothing left to practise: the space says nothing more
+    expect(inSpaces('À pratiquer · 1'), findsNothing);
+    await tap(tester, inSpaces('Mon cahier de notes'));
     await tap(tester, find.text('À pratiquer'));
     expect(find.text('Faites · 1'), findsOneWidget);
   });

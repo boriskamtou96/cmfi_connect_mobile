@@ -50,6 +50,7 @@ class TranslationsCs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$cs miniPlayer = _Translations$miniPlayer$cs._(_root);
 	@override late final _Translations$globalSearch$cs globalSearch = _Translations$globalSearch$cs._(_root);
 	@override late final _Translations$home$cs home = _Translations$home$cs._(_root);
+	@override late final _Translations$spaces$cs spaces = _Translations$spaces$cs._(_root);
 	@override late final _Translations$reports$cs reports = _Translations$reports$cs._(_root);
 	@override late final _Translations$reminder$cs reminder = _Translations$reminder$cs._(_root);
 	@override late final _Translations$export$cs export = _Translations$export$cs._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$cs extends Translations$home$fr {
 	@override String get weekTitle => 'Tvůj týden';
 	@override String get community => 'Právě v CMFI';
 	@override String get eventsTitle => 'Události';
-	@override String get hymnsTitle => 'Písně';
-	@override String get hymnsOpen => 'Otevřít zpěvník';
 	@override String get continueMyReport => 'Pokračovat v hlášení';
 	@override String get startMyReport => 'Začít hlášení';
 	@override String get items => 'položky';
@@ -326,7 +325,6 @@ class _Translations$home$cs extends Translations$home$fr {
 	@override String get retreatsTitle => 'Chvíle modlitby';
 	@override String retreatsValue({required Object n}) => '${n} ze 4';
 	@override String get streakTitle => 'Série';
-	@override String get resume => 'Pokračuj tam, kde jsi skončil';
 	@override String hymnNumber({required Object number}) => 'Píseň č. ${number}';
 	@override String get seeAll => 'Zobrazit vše';
 	@override String get retreatsDone => 'Všechny 4 chvíle modlitby dne jsou hotové';
@@ -348,9 +346,25 @@ class _Translations$home$cs extends Translations$home$fr {
 		few: '${n} osoby dnes',
 		other: '${n} osob dnes',
 	);
-	@override String timeToday({required Object time}) => 'Dnes ${time} s Bohem';
-	@override String get timeTodayNone => 'Dnes zatím není zapsán žádný čas s Bohem';
 	@override String timeSpoken({required Object time}) => 'Čas s Bohem: ${time}';
+	@override String get myReport => 'Moje hlášení';
+	@override String timeWithGod({required Object time}) => '${time} s Bohem';
+}
+
+// Path: spaces
+class _Translations$spaces$cs extends Translations$spaces$fr {
+	_Translations$spaces$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Moje sekce';
+	@override String get moreSubtitle => 'Poznámky, finance, posty, čtení…';
+	@override String get pray => 'Modlit se';
+	@override String get read => 'Číst a poslouchat';
+	@override String get write => 'Psát';
+	@override String get serve => 'Sloužit a spravovat';
+	@override late final _Translations$spaces$short$cs short = _Translations$spaces$short$cs._(_root);
 }
 
 // Path: reports
@@ -2172,7 +2186,6 @@ class _Translations$souls$cs extends Translations$souls$fr {
 		other: 'Dnes kontaktuj ${n} osob.',
 	);
 	@override String get reminderChannel => 'Péče o duše';
-	@override String get moreSubtitle => 'Lidé, kterým sdílíš evangelium';
 	@override String get prayToday => 'Dnes se modli za';
 	@override String get prayerReminder => 'Připomínat mi každé ráno';
 	@override String get prayerReminderAt => 'Čas připomínky modlitby';
@@ -2189,7 +2202,6 @@ class _Translations$notebook$cs extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Můj zápisník';
-	@override String get moreSubtitle => 'Bohoslužby, vyučování, co si odnášíš';
 	@override String get add => 'Nová poznámka';
 	@override String get search => 'Hledat v poznámkách…';
 	@override String get empty => 'Zapiš si, co si odnášíš z bohoslužby nebo vyučování a co chceš uvést do praxe.';
@@ -2237,7 +2249,6 @@ class _Translations$sermons$cs extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Moje kázání';
-	@override String get moreSubtitle => 'Připravuj, kaž a uchovávej svá poselství';
 	@override String get add => 'Nové kázání';
 	@override String get search => 'Hledat kázání…';
 	@override String get empty => 'Připrav si tu své další poselství: osnovu, verše, poznámky. Pak je kaž přímo z telefonu.';
@@ -2285,7 +2296,6 @@ class _Translations$finances$cs extends Translations$finances$fr {
 	@override String get reminderBody => 'Měsíc končí: věnuj dvě minuty tomu, abys ho prošel před Bohem.';
 	@override String get reminderChannel => 'Měsíční finanční bilance';
 	@override String get title => 'Moje finance';
-	@override String get moreSubtitle => 'Desátek, rozpočet, úspory a dluhy';
 	@override String stepOf({required Object n, required Object total}) => 'Krok ${n} z ${total}';
 	@override String get next => 'Další';
 	@override String get commit => 'Zavazuji se';
@@ -2425,7 +2435,6 @@ class _Translations$fasts$cs extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Mé posty';
 	@override String get intro => 'Oddělte se pro Boha: vyber si svůj půst a za co se postíš. Každý dodržený den se počítá do tvého hlášení.';
-	@override String get moreSubtitle => 'Úplný nebo částečný půst, počítaný po dnech';
 	@override String get kind => 'Tvůj půst';
 	@override Map<String, String> get kinds => {
 		'full': 'Úplný půst',
@@ -2575,7 +2584,6 @@ class _Translations$menu$cs extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Otevřít nabídku';
-	@override String get discover => 'Objevovat';
 	@override String get seeProfile => 'Zobrazit můj profil';
 }
 
@@ -2595,11 +2603,6 @@ class _Translations$me$cs extends Translations$me$fr {
 	@override String get timeMonth => 'S Bohem tento měsíc';
 	@override String nextStep({required Object name}) => 'další: ${name}';
 	@override String soulsDue({required Object n}) => '${n} k opětovnému kontaktu';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
-		one: '${n} osoba',
-		few: '${n} osoby',
-		other: '${n} osob',
-	);
 }
 
 // Path: invite
@@ -2624,6 +2627,7 @@ class _Translations$settings$cs extends Translations$settings$fr {
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Tvé hlášení a série zůstanou na úvodní obrazovce skryté';
 	@override String get analytics => 'Pomoci vylepšit aplikaci';
 	@override String get analyticsText => 'Statistiky používání, bez tvého jména, čísla nebo toho, co píšeš';
 	@override String get title => 'Nastavení';
@@ -2645,7 +2649,6 @@ class _Translations$reading$cs extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Mé čtení';
-	@override String get moreSubtitle => 'Knihy, které čteš, stránku po stránce';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
 		one: '${n} rozečtená kniha',
 		few: '${n} rozečtené knihy',
@@ -2949,7 +2952,6 @@ class _Translations$books$cs extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Knihy';
-	@override String get moreSubtitle => 'Katalog ZTF Books';
 	@override String get search => 'Název, autor nebo téma';
 	@override String get free => 'Zdarma';
 	@override String get freeRow => 'Ke čtení zdarma';
@@ -3227,6 +3229,20 @@ class _Translations$globalSearch$kinds$cs extends Translations$globalSearch$kind
 	@override String get documents => 'Dokumenty';
 	@override String get events => 'Události';
 	@override String get prayer => 'Modlitební předměty';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$cs extends Translations$spaces$short$fr {
+	_Translations$spaces$short$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Poznámky';
+	@override String get sermons => 'Kázání';
+	@override String get finances => 'Finance';
+	@override String get fasts => 'Posty';
+	@override String get reading => 'Čtení';
 }
 
 // Path: reports.tabs
@@ -5301,15 +5317,11 @@ class _Translations$journey$daily$cs extends Translations$journey$daily$fr {
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Tvé 4 kroky dne';
-	@override String progress({required Object n}) => '${n} ze 4';
-	@override String get report => 'Vyplnit hlášení';
-	@override String get prayer => 'Projít chvíli modlitby';
 	@override String get word => 'Přečíst kapitolu z Bible';
-	@override String get wordPlan => 'Přečíst kapitoly z plánu';
 	@override String get meditation => 'Rozjímat nad Slovem';
 	@override String get allDone => 'Všechny čtyři kroky jsou hotové. Měj dobrý den s Bohem!';
 	@override String get done => 'Hotovo';
+	@override String steps({required Object n}) => '${n} ze 4 kroků';
 }
 
 // Path: journey.grace
@@ -6352,7 +6364,7 @@ class _Translations$tour$steps$homeDay$cs extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Tvůj den na první pohled';
-	@override String get text => 'Zlatý kruh se plní podle tvého denního hlášení. Vedle něj: tvé cíle, chvíle modlitby, série a dny tvého týdne.';
+	@override String get text => 'Zlatý kruh se plní podle tvého denního hlášení. Pod ním: dny tvého týdne a tvá série.';
 }
 
 // Path: tour.steps.homeReport
@@ -6373,8 +6385,8 @@ class _Translations$tour$steps$homeShortcuts$cs extends Translations$tour$steps$
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Písně a modlitba';
-	@override String get text => 'Zpěvníky společenství a tvé 15minutové chvíle modlitby jsou na jedno klepnutí.';
+	@override String get title => 'Moje sekce';
+	@override String get text => 'Modlitba, písně, vyučování, poznámky, finance… vše na jedno klepnutí. „Zobrazit vše“ je ukáže všechny.';
 }
 
 // Path: tour.steps.homeBell
@@ -6538,8 +6550,8 @@ class _Translations$tour$steps$youDiscover$cs extends Translations$tour$steps$yo
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Objevovat';
-	@override String get text => 'Události, naše služba, zvuková vyučování a dokumenty společenství.';
+	@override String get title => 'Tvé nástroje jsou na úvodní obrazovce';
+	@override String get text => 'Poznámky, finance, posty, čtení…: „Moje sekce“ je spojuje na jednom místě.';
 }
 
 // Path: tour.steps.youSettings
@@ -7057,8 +7069,6 @@ extension on TranslationsCs {
 			'home.weekTitle' => 'Tvůj týden',
 			'home.community' => 'Právě v CMFI',
 			'home.eventsTitle' => 'Události',
-			'home.hymnsTitle' => 'Písně',
-			'home.hymnsOpen' => 'Otevřít zpěvník',
 			'home.continueMyReport' => 'Pokračovat v hlášení',
 			'home.startMyReport' => 'Začít hlášení',
 			'home.items' => 'položky',
@@ -7066,7 +7076,6 @@ extension on TranslationsCs {
 			'home.retreatsTitle' => 'Chvíle modlitby',
 			'home.retreatsValue' => ({required Object n}) => '${n} ze 4',
 			'home.streakTitle' => 'Série',
-			'home.resume' => 'Pokračuj tam, kde jsi skončil',
 			'home.hymnNumber' => ({required Object number}) => 'Píseň č. ${number}',
 			'home.seeAll' => 'Zobrazit vše',
 			'home.retreatsDone' => 'Všechny 4 chvíle modlitby dne jsou hotové',
@@ -7080,9 +7089,20 @@ extension on TranslationsCs {
 			'home.soulsTitle' => 'Duše, které znovu kontaktovat',
 			'home.listenTitle' => 'Vyučování',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} osoba dnes', few: '${n} osoby dnes', other: '${n} osob dnes', ), 
-			'home.timeToday' => ({required Object time}) => 'Dnes ${time} s Bohem',
-			'home.timeTodayNone' => 'Dnes zatím není zapsán žádný čas s Bohem',
 			'home.timeSpoken' => ({required Object time}) => 'Čas s Bohem: ${time}',
+			'home.myReport' => 'Moje hlášení',
+			'home.timeWithGod' => ({required Object time}) => '${time} s Bohem',
+			'spaces.title' => 'Moje sekce',
+			'spaces.moreSubtitle' => 'Poznámky, finance, posty, čtení…',
+			'spaces.pray' => 'Modlit se',
+			'spaces.read' => 'Číst a poslouchat',
+			'spaces.write' => 'Psát',
+			'spaces.serve' => 'Sloužit a spravovat',
+			'spaces.short.notes' => 'Poznámky',
+			'spaces.short.sermons' => 'Kázání',
+			'spaces.short.finances' => 'Finance',
+			'spaces.short.fasts' => 'Posty',
+			'spaces.short.reading' => 'Čtení',
 			'reports.title' => 'Denní hlášení',
 			'reports.myItems' => 'Moje položky',
 			'reports.tabs.today' => 'Dnes',
@@ -7318,6 +7338,8 @@ extension on TranslationsCs {
 			'newItem.duration' => 'Dobu',
 			'newItem.durationHint' => 'V hodinách a minutách',
 			'newItem.noMeasure' => 'Vyber alespoň jednu míru: množství, dobu, nebo obojí.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Náhled ve tvém hlášení',
 			'newItem.previewCode' => 'KÓD',
 			'newItem.previewLabel' => 'Název položky',
@@ -7326,8 +7348,6 @@ extension on TranslationsCs {
 			'newItem.codeTaken' => 'Tento kód už používá standardní položka nebo jedna z tvých položek (i archivovaná).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelizace',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Upravit položku',
 			'newItem.save' => 'Uložit',
 			'newItem.saved' => ({required Object code}) => '${code} je upraveno.',
@@ -7832,6 +7852,8 @@ extension on TranslationsCs {
 			'premium.moreSubtitle' => 'Widget, tvůj rok, vyučování offline, neomezené položky',
 			'premium.become' => 'Přejít na Premium',
 			'premium.moreActive' => 'Aktivní',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Odemknout s Premium',
 			'premium.termsShort' => 'Podmínky',
 			'premium.crown' => 'Člen Premium',
@@ -7840,8 +7862,6 @@ extension on TranslationsCs {
 			'premium.yearTitle' => '„Tvůj rok s Bohem“',
 			'premium.yearText' => 'Příběh tvého roku: tvá věrnost, tvůj čas modlitby, tvé nejlepší okamžiky, které si uchováš a podělíš se o ně.',
 			'premium.freeForAll' => 'Bible, modlitba, chvíle modlitby, hlášení a písně zůstávají zdarma pro všechny.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'S Premium',
 			'premium.end.channel' => 'Konec Premium',
 			'premium.end.weekTitle' => 'Tvé Premium brzy skončí',
@@ -8346,6 +8366,8 @@ extension on TranslationsCs {
 			'bible.searchHint' => 'Slovo nebo „Jan 3,16“',
 			'bible.searchTip' => 'Hledej slovo („láska“) nebo přejdi rovnou na místo („Žalm 23“, „Jan 3,16“).',
 			'bible.searchNone' => 'Žádný verš tato slova neobsahuje.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} verš', few: '${n} verše', other: '${n} veršů', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Prvních ${n} veršů',
 			'bible.searchNeedsDownload' => 'Chceš-li hledat slova v celé Bibli, stáhni si ji. Místo už zadat můžeš: „Jan 3,16“.',
@@ -8354,8 +8376,6 @@ extension on TranslationsCs {
 			'bible.searchThemesAll' => 'Zobrazit vše',
 			'bible.open' => ({required Object reference}) => 'Otevřít ${reference}',
 			'bible.previous' => 'Předchozí kapitola',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Další kapitola',
 			'bible.markRead' => 'Tuto kapitolu jsem přečetl',
 			'bible.markedRead' => 'Dnes přečteno',
@@ -8860,6 +8880,8 @@ extension on TranslationsCs {
 			'documents.empty' => 'Zatím žádný dokument. Dokumenty, které společenství zveřejní, se zobrazí tady.',
 			'documents.none' => 'Žádný dokument neodpovídá hledání.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8868,8 +8890,6 @@ extension on TranslationsCs {
 			'documents.share' => 'Sdílet',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} dokument', few: '${n} dokumenty', other: '${n} dokumentů', ), 
 			'documents.more' => 'Zobrazit více',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Spravovat dokumenty',
 			'documents.admin.manage' => 'Spravovat dokumenty',
 			'documents.admin.create' => 'Nový dokument',
@@ -9241,7 +9261,6 @@ extension on TranslationsCs {
 			'souls.reminderTitle' => 'Péče o duše',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Dnes kontaktuj ${n} osobu.', few: 'Dnes kontaktuj ${n} osoby.', other: 'Dnes kontaktuj ${n} osob.', ), 
 			'souls.reminderChannel' => 'Péče o duše',
-			'souls.moreSubtitle' => 'Lidé, kterým sdílíš evangelium',
 			'souls.prayToday' => 'Dnes se modli za',
 			'souls.prayerReminder' => 'Připomínat mi každé ráno',
 			'souls.prayerReminderAt' => 'Čas připomínky modlitby',
@@ -9249,7 +9268,6 @@ extension on TranslationsCs {
 			'souls.prayerBody' => 'Udělej si chvíli a pomodli se za dnešní osobu.',
 			'souls.prayerChannel' => 'Modlitba za duše',
 			'notebook.title' => 'Můj zápisník',
-			'notebook.moreSubtitle' => 'Bohoslužby, vyučování, co si odnášíš',
 			'notebook.add' => 'Nová poznámka',
 			'notebook.search' => 'Hledat v poznámkách…',
 			'notebook.empty' => 'Zapiš si, co si odnášíš z bohoslužby nebo vyučování a co chceš uvést do praxe.',
@@ -9288,7 +9306,6 @@ extension on TranslationsCs {
 			'notebook.saved' => 'Uloženo',
 			'notebook.resume' => 'Pokračovat v poznámce',
 			'sermons.title' => 'Moje kázání',
-			'sermons.moreSubtitle' => 'Připravuj, kaž a uchovávej svá poselství',
 			'sermons.add' => 'Nové kázání',
 			'sermons.search' => 'Hledat kázání…',
 			'sermons.empty' => 'Připrav si tu své další poselství: osnovu, verše, poznámky. Pak je kaž přímo z telefonu.',
@@ -9333,7 +9350,6 @@ extension on TranslationsCs {
 			'finances.reminderBody' => 'Měsíc končí: věnuj dvě minuty tomu, abys ho prošel před Bohem.',
 			'finances.reminderChannel' => 'Měsíční finanční bilance',
 			'finances.title' => 'Moje finance',
-			'finances.moreSubtitle' => 'Desátek, rozpočet, úspory a dluhy',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Krok ${n} z ${total}',
 			'finances.next' => 'Další',
 			'finances.commit' => 'Zavazuji se',
@@ -9378,12 +9394,12 @@ extension on TranslationsCs {
 			'finances.income' => 'Příjmy',
 			'finances.titheDue' => 'Desátek k dání tento měsíc',
 			'finances.titheAhead' => 'Desátek: v předstihu',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Desátek dán',
 			'finances.offeringGiven' => 'Dar',
 			'finances.faithful' => 'Věrný v desátku',
 			'finances.left' => ({required Object amount}) => 'Zbývá ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Překročeno o ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Plánováno pro „${name}“',
 			'finances.plannedLabel' => 'Částka plánovaná na tento měsíc',
@@ -9759,7 +9775,6 @@ extension on TranslationsCs {
 			'finances.offline.logoutText' => 'Změny provedené bez sítě v Moje finance ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.',
 			'fasts.title' => 'Mé posty',
 			'fasts.intro' => 'Oddělte se pro Boha: vyber si svůj půst a za co se postíš. Každý dodržený den se počítá do tvého hlášení.',
-			'fasts.moreSubtitle' => 'Úplný nebo částečný půst, počítaný po dnech',
 			'fasts.kind' => 'Tvůj půst',
 			'fasts.kinds.full' => 'Úplný půst',
 			'fasts.kinds.partial' => 'Částečný půst',
@@ -9869,15 +9884,11 @@ extension on TranslationsCs {
 			'journey.steps.firstSending.text' => 'Pošli své hlášení vedoucímu v aplikaci.',
 			'journey.steps.firstEncouragement.title' => 'Povzbuzovatel',
 			'journey.steps.firstEncouragement.text' => 'Pošli povzbuzující slovo učedníkovi.',
-			'journey.daily.title' => 'Tvé 4 kroky dne',
-			'journey.daily.progress' => ({required Object n}) => '${n} ze 4',
-			'journey.daily.report' => 'Vyplnit hlášení',
-			'journey.daily.prayer' => 'Projít chvíli modlitby',
 			'journey.daily.word' => 'Přečíst kapitolu z Bible',
-			'journey.daily.wordPlan' => 'Přečíst kapitoly z plánu',
 			'journey.daily.meditation' => 'Rozjímat nad Slovem',
 			'journey.daily.allDone' => 'Všechny čtyři kroky jsou hotové. Měj dobrý den s Bohem!',
 			'journey.daily.done' => 'Hotovo',
+			'journey.daily.steps' => ({required Object n}) => '${n} ze 4 kroků',
 			'journey.grace.day' => 'Den milosti',
 			'journey.grace.used' => ({required Object day}) => 'Den milosti ${day}: tvá série pokračuje.',
 			'journey.grace.title' => 'Den milosti',
@@ -9896,9 +9907,9 @@ extension on TranslationsCs {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} celý den', few: 'Zbývají ${n} celé dny', other: 'Zbývá ${n} celých dnů', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} chvíle modlitby', few: 'Zbývají ${n} chvíle modlitby', other: 'Zbývá ${n} chvílí modlitby', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} kapitola', few: 'Zbývají ${n} kapitoly', other: 'Zbývá ${n} kapitol', ), 
+			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} duše', few: 'Zbývají ${n} duše', other: 'Zbývá ${n} duší', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ${n} duše', few: 'Zbývají ${n} duše', other: 'Zbývá ${n} duší', ), 
 			'gamification.cap.title' => 'Cíl tohoto týdne',
 			'gamification.cap.intro' => 'Vyber si cíl na týden. Je tvůj a s týdnem končí, aniž by ti cokoli ubral.',
 			'gamification.cap.none' => 'Tento týden žádný cíl.',
@@ -9932,7 +9943,6 @@ extension on TranslationsCs {
 			'gamification.collective.noDisciples' => 'Cestou se jde i společně: když doprovázíš učedníky, jejich týdenní cesta se zobrazí tady, bez jmen.',
 			'gamification.collective.anonymous' => 'Součet za skupinu, bez jmen a bez pořadí.',
 			'menu.open' => 'Otevřít nabídku',
-			'menu.discover' => 'Objevovat',
 			'menu.seeProfile' => 'Zobrazit můj profil',
 			'me.title' => 'Můj profil',
 			'me.firstDay' => 'Vyplň své první hlášení: tvá série začíná dnes.',
@@ -9943,7 +9953,6 @@ extension on TranslationsCs {
 			'me.timeMonth' => 'S Bohem tento měsíc',
 			'me.nextStep' => ({required Object name}) => 'další: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} k opětovnému kontaktu',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} osoba', few: '${n} osoby', other: '${n} osob', ), 
 			'invite.menuTitle' => 'Pozvat přátele',
 			'invite.menuSubtitle' => '1 měsíc Premium pro každého po jeho prvním týdnu',
 			'invite.renameWarning' => 'Pokud ho změníš, už odeslané odkazy s pozvánkou přestanou fungovat.',
@@ -9967,6 +9976,7 @@ extension on TranslationsCs {
 			'invite.field.disciple' => ({required Object name}) => '${name} se stane mým mentorem · uvidí moje hlášení',
 			'invite.field.request' => ({required Object name}) => '${name} dostane tvou žádost.',
 			'invite.alreadyMember' => 'Účet už máš: tato pozvánka je pro nové členy.',
+			'settings.hideNumbersText' => 'Tvé hlášení a série zůstanou na úvodní obrazovce skryté',
 			'settings.analytics' => 'Pomoci vylepšit aplikaci',
 			'settings.analyticsText' => 'Statistiky používání, bez tvého jména, čísla nebo toho, co píšeš',
 			'settings.title' => 'Nastavení',
@@ -9979,7 +9989,6 @@ extension on TranslationsCs {
 			'settings.storage' => 'Úložiště',
 			'settings.bibleAudio' => 'Stažená audio Bible',
 			'reading.title' => 'Mé čtení',
-			'reading.moreSubtitle' => 'Knihy, které čteš, stránku po stránce',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} rozečtená kniha', few: '${n} rozečtené knihy', other: '${n} rozečtených knih', ), 
 			'reading.add' => 'Přidat knihu',
 			'reading.reading' => 'Rozečtené',
@@ -10215,11 +10224,11 @@ extension on TranslationsCs {
 			'tour.spaces.documents' => 'Naše dokumenty',
 			'tour.spaces.notifications' => 'Oznámení',
 			'tour.steps.homeDay.title' => 'Tvůj den na první pohled',
-			'tour.steps.homeDay.text' => 'Zlatý kruh se plní podle tvého denního hlášení. Vedle něj: tvé cíle, chvíle modlitby, série a dny tvého týdne.',
+			'tour.steps.homeDay.text' => 'Zlatý kruh se plní podle tvého denního hlášení. Pod ním: dny tvého týdne a tvá série.',
 			'tour.steps.homeReport.title' => 'Dnešní hlášení',
 			'tour.steps.homeReport.text' => 'Začni ho tady, nebo pokračuj tam, kde jsi skončil. Ukládá se i bez připojení.',
-			'tour.steps.homeShortcuts.title' => 'Písně a modlitba',
-			'tour.steps.homeShortcuts.text' => 'Zpěvníky společenství a tvé 15minutové chvíle modlitby jsou na jedno klepnutí.',
+			'tour.steps.homeShortcuts.title' => 'Moje sekce',
+			'tour.steps.homeShortcuts.text' => 'Modlitba, písně, vyučování, poznámky, finance… vše na jedno klepnutí. „Zobrazit vše“ je ukáže všechny.',
 			'tour.steps.homeBell.title' => 'Oznámení',
 			'tour.steps.homeBell.text' => 'Zvoneček ti přináší novinky od tvých vedoucích; odznak ti ukáže, když je něco nového.',
 			'tour.steps.reportsViews.title' => 'Dnes, Historie, Přehled',
@@ -10248,8 +10257,8 @@ extension on TranslationsCs {
 			'tour.steps.youCard.text' => 'Tvá fotka, jméno a uživatelské jméno: tví bratři a sestry tě najdou podle uživatelského jména.',
 			'tour.steps.youNumbers.title' => 'Tvá cesta',
 			'tour.steps.youNumbers.text' => 'Tvá série, kroky a čas s Bohem tento měsíc. Jsou tvé: sám si vybíráš, co sdílíš.',
-			'tour.steps.youDiscover.title' => 'Objevovat',
-			'tour.steps.youDiscover.text' => 'Události, naše služba, zvuková vyučování a dokumenty společenství.',
+			'tour.steps.youDiscover.title' => 'Tvé nástroje jsou na úvodní obrazovce',
+			'tour.steps.youDiscover.text' => 'Poznámky, finance, posty, čtení…: „Moje sekce“ je spojuje na jednom místě.',
 			'tour.steps.youSettings.title' => 'Nastavení',
 			'tour.steps.youSettings.text' => 'Připomínky, vzhled, jazyk… a možnost kdykoli znovu zobrazit tyto prohlídky.',
 			'tour.steps.prayerToday.title' => 'Dnešní modlitba',
@@ -10299,7 +10308,6 @@ extension on TranslationsCs {
 			'tour.steps.notificationsInbox.title' => 'Oznámení',
 			'tour.steps.notificationsInbox.text' => 'Novinky od tvých vedoucích přicházejí sem, s jejich obrázky a soubory PDF.',
 			'books.title' => 'Knihy',
-			'books.moreSubtitle' => 'Katalog ZTF Books',
 			'books.search' => 'Název, autor nebo téma',
 			'books.free' => 'Zdarma',
 			'books.freeRow' => 'Ke čtení zdarma',

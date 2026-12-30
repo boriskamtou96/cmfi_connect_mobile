@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -68,20 +69,55 @@ class AppTabBar extends StatelessWidget {
             accent: accent,
             tabs: tabs,
           )
-        : _material(context, [
-            for (final tab in tabs)
-              NavigationDestination(
-                icon: tab.icon,
-                selectedIcon: tab.active,
-                label: tab.label,
-              ),
-          ]);
+        : _material(
+            context,
+            [
+              for (final tab in tabs)
+                NavigationDestination(
+                  icon: tab.icon,
+                  selectedIcon: tab.active,
+                  label: tab.label,
+                ),
+            ],
+            labelSize: _labelSize(context, [for (final tab in tabs) tab.label]),
+          );
     return MediaQuery.withClampedTextScaling(maxScaleFactor: 1, child: bar);
+  }
+
+  /// The size of the labels on Android: 11, all of them a little smaller on
+  /// a narrow phone, where « Compte rendu » went on two lines (360 dp).
+  static double _labelSize(BuildContext context, List<String> labels) {
+    final room = MediaQuery.sizeOf(context).width / labels.length - 2;
+    final painter = TextPainter(
+      textDirection: Directionality.of(context),
+      maxLines: 1,
+    );
+    var widest = 1.0;
+    for (final label in labels) {
+      painter
+        ..text = TextSpan(
+          text: label,
+          style: const TextStyle(
+            fontFamily: AppTheme.fontFamily,
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            letterSpacing: -0.1,
+          ),
+        )
+        ..layout();
+      widest = math.max(widest, painter.width);
+    }
+    painter.dispose();
+    return 11 * (room / widest).clamp(0.88, 1);
   }
 
   /// Android: the Material 3 navigation bar, a pill of the module's color
   /// behind the icon of the tab shown.
-  Widget _material(BuildContext context, List<Widget> destinations) {
+  Widget _material(
+    BuildContext context,
+    List<Widget> destinations, {
+    required double labelSize,
+  }) {
     final scheme = Theme.of(context).colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -101,7 +137,7 @@ class AppTabBar extends StatelessWidget {
           labelTextStyle: WidgetStateProperty.resolveWith(
             (states) => TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 11,
+              fontSize: labelSize,
               fontWeight: states.contains(WidgetState.selected)
                   ? FontWeight.w600
                   : FontWeight.w500,

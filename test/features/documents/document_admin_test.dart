@@ -42,9 +42,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(inMenu('Gérer les documents'), findsNothing);
 
-    await scrollTo(tester, inMenu('Nos documents'));
-    await tester.tap(inMenu('Nos documents'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Nos documents');
     expect(find.byTooltip('Gérer les documents'), findsNothing);
   });
 
@@ -181,11 +179,7 @@ void main() {
       account: admin,
       membersApi: FakeMembersApi(account: admin),
     );
-    await openMenu(tester);
-    await tester.pumpAndSettle();
-    await scrollTo(tester, inMenu('Nos documents'));
-    await tester.tap(inMenu('Nos documents'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Nos documents');
 
     await tester.tap(find.byTooltip('Gérer les documents'));
     await tester.pumpAndSettle();

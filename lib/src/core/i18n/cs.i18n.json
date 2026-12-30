@@ -287,8 +287,6 @@
     "weekTitle": "Tvůj týden",
     "community": "Právě v CMFI",
     "eventsTitle": "Události",
-    "hymnsTitle": "Písně",
-    "hymnsOpen": "Otevřít zpěvník",
     "continueMyReport": "Pokračovat v hlášení",
     "startMyReport": "Začít hlášení",
     "items": "položky",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Chvíle modlitby",
     "retreatsValue": "{n} ze 4",
     "streakTitle": "Série",
-    "resume": "Pokračuj tam, kde jsi skončil",
     "hymnNumber": "Píseň č. {number}",
     "seeAll": "Zobrazit vše",
     "retreatsDone": "Všechny 4 chvíle modlitby dne jsou hotové",
@@ -318,9 +315,24 @@
       "few": "{n} osoby dnes",
       "other": "{n} osob dnes"
     },
-    "timeToday": "Dnes {time} s Bohem",
-    "timeTodayNone": "Dnes zatím není zapsán žádný čas s Bohem",
-    "timeSpoken": "Čas s Bohem: {time}"
+    "timeSpoken": "Čas s Bohem: {time}",
+    "myReport": "Moje hlášení",
+    "timeWithGod": "{time} s Bohem"
+  },
+  "spaces": {
+    "title": "Moje sekce",
+    "moreSubtitle": "Poznámky, finance, posty, čtení…",
+    "pray": "Modlit se",
+    "read": "Číst a poslouchat",
+    "write": "Psát",
+    "serve": "Sloužit a spravovat",
+    "short": {
+      "notes": "Poznámky",
+      "sermons": "Kázání",
+      "finances": "Finance",
+      "fasts": "Posty",
+      "reading": "Čtení"
+    }
   },
   "reports": {
     "title": "Denní hlášení",
@@ -3260,7 +3272,6 @@
       "other": "Dnes kontaktuj {n} osob."
     },
     "reminderChannel": "Péče o duše",
-    "moreSubtitle": "Lidé, kterým sdílíš evangelium",
     "prayToday": "Dnes se modli za",
     "prayerReminder": "Připomínat mi každé ráno",
     "prayerReminderAt": "Čas připomínky modlitby",
@@ -3270,7 +3281,6 @@
   },
   "notebook": {
     "title": "Můj zápisník",
-    "moreSubtitle": "Bohoslužby, vyučování, co si odnášíš",
     "add": "Nová poznámka",
     "search": "Hledat v poznámkách…",
     "empty": "Zapiš si, co si odnášíš z bohoslužby nebo vyučování a co chceš uvést do praxe.",
@@ -3311,7 +3321,6 @@
   },
   "sermons": {
     "title": "Moje kázání",
-    "moreSubtitle": "Připravuj, kaž a uchovávej svá poselství",
     "add": "Nové kázání",
     "search": "Hledat kázání…",
     "empty": "Připrav si tu své další poselství: osnovu, verše, poznámky. Pak je kaž přímo z telefonu.",
@@ -3366,7 +3375,6 @@
     "reminderBody": "Měsíc končí: věnuj dvě minuty tomu, abys ho prošel před Bohem.",
     "reminderChannel": "Měsíční finanční bilance",
     "title": "Moje finance",
-    "moreSubtitle": "Desátek, rozpočet, úspory a dluhy",
     "stepOf": "Krok {n} z {total}",
     "next": "Další",
     "commit": "Zavazuji se",
@@ -3864,7 +3872,6 @@
   "fasts": {
     "title": "Mé posty",
     "intro": "Oddělte se pro Boha: vyber si svůj půst a za co se postíš. Každý dodržený den se počítá do tvého hlášení.",
-    "moreSubtitle": "Úplný nebo částečný půst, počítaný po dnech",
     "kind": "Tvůj půst",
     "kinds(map)": {
       "full": "Úplný půst",
@@ -4035,15 +4042,11 @@
       }
     },
     "daily": {
-      "title": "Tvé 4 kroky dne",
-      "progress": "{n} ze 4",
-      "report": "Vyplnit hlášení",
-      "prayer": "Projít chvíli modlitby",
       "word": "Přečíst kapitolu z Bible",
-      "wordPlan": "Přečíst kapitoly z plánu",
       "meditation": "Rozjímat nad Slovem",
       "allDone": "Všechny čtyři kroky jsou hotové. Měj dobrý den s Bohem!",
-      "done": "Hotovo"
+      "done": "Hotovo",
+      "steps": "{n} ze 4 kroků"
     },
     "grace": {
       "day": "Den milosti",
@@ -4177,7 +4180,6 @@
   },
   "menu": {
     "open": "Otevřít nabídku",
-    "discover": "Objevovat",
     "seeProfile": "Zobrazit můj profil"
   },
   "me": {
@@ -4189,12 +4191,7 @@
     "steps": "Kroky",
     "timeMonth": "S Bohem tento měsíc",
     "nextStep": "další: {name}",
-    "soulsDue": "{n} k opětovnému kontaktu",
-    "souls(plural, param=n)": {
-      "one": "{n} osoba",
-      "few": "{n} osoby",
-      "other": "{n} osob"
-    }
+    "soulsDue": "{n} k opětovnému kontaktu"
   },
   "invite": {
     "menuTitle": "Pozvat přátele",
@@ -4238,6 +4235,7 @@
     "alreadyMember": "Účet už máš: tato pozvánka je pro nové členy."
   },
   "settings": {
+    "hideNumbersText": "Tvé hlášení a série zůstanou na úvodní obrazovce skryté",
     "analytics": "Pomoci vylepšit aplikaci",
     "analyticsText": "Statistiky používání, bez tvého jména, čísla nebo toho, co píšeš",
     "title": "Nastavení",
@@ -4252,7 +4250,6 @@
   },
   "reading": {
     "title": "Mé čtení",
-    "moreSubtitle": "Knihy, které čteš, stránku po stránce",
     "moreCount(plural, param=n)": {
       "one": "{n} rozečtená kniha",
       "few": "{n} rozečtené knihy",
@@ -4579,15 +4576,15 @@
     "steps": {
       "homeDay": {
         "title": "Tvůj den na první pohled",
-        "text": "Zlatý kruh se plní podle tvého denního hlášení. Vedle něj: tvé cíle, chvíle modlitby, série a dny tvého týdne."
+        "text": "Zlatý kruh se plní podle tvého denního hlášení. Pod ním: dny tvého týdne a tvá série."
       },
       "homeReport": {
         "title": "Dnešní hlášení",
         "text": "Začni ho tady, nebo pokračuj tam, kde jsi skončil. Ukládá se i bez připojení."
       },
       "homeShortcuts": {
-        "title": "Písně a modlitba",
-        "text": "Zpěvníky společenství a tvé 15minutové chvíle modlitby jsou na jedno klepnutí."
+        "title": "Moje sekce",
+        "text": "Modlitba, písně, vyučování, poznámky, finance… vše na jedno klepnutí. „Zobrazit vše“ je ukáže všechny."
       },
       "homeBell": {
         "title": "Oznámení",
@@ -4646,8 +4643,8 @@
         "text": "Tvá série, kroky a čas s Bohem tento měsíc. Jsou tvé: sám si vybíráš, co sdílíš."
       },
       "youDiscover": {
-        "title": "Objevovat",
-        "text": "Události, naše služba, zvuková vyučování a dokumenty společenství."
+        "title": "Tvé nástroje jsou na úvodní obrazovce",
+        "text": "Poznámky, finance, posty, čtení…: „Moje sekce“ je spojuje na jednom místě."
       },
       "youSettings": {
         "title": "Nastavení",
@@ -4749,7 +4746,6 @@
   },
   "books": {
     "title": "Knihy",
-    "moreSubtitle": "Katalog ZTF Books",
     "search": "Název, autor nebo téma",
     "free": "Zdarma",
     "freeRow": "Ke čtení zdarma",

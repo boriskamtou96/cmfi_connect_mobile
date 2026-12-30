@@ -32,10 +32,7 @@ void main() {
       account: sampleAccount,
       financesApi: api,
     );
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Mes finances'));
-    await tester.tap(inMenu('Mes finances'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Mes finances');
     await scrollTo(tester, find.text('Reste à rembourser'));
     await tester.tap(find.text('Reste à rembourser'));
     await tester.pumpAndSettle();

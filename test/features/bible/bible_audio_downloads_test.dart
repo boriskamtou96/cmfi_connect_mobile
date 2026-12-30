@@ -534,8 +534,7 @@ void main() {
       await pumpWith(tester, FakeBibleAudioFiles());
       await openSettings(tester);
       final row = find.text('Bible audio téléchargée');
-      await tester.ensureVisible(row);
-      await tester.pumpAndSettle();
+      await scrollTo(tester, row);
       await tester.tap(row);
       await tester.pumpAndSettle();
       expect(find.byType(BibleAudioStorageScreen), findsOneWidget);

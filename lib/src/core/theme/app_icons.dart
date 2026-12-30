@@ -13,10 +13,12 @@ abstract final class AppIcons {
   static const homeActive = PhosphorIconsFill.house;
   static const reports = PhosphorIconsRegular.clipboardText;
   static const reportsActive = PhosphorIconsFill.clipboardText;
+  static const reportsTile = PhosphorIconsDuotone.clipboardText;
   static const hymns = PhosphorIconsRegular.musicNotes;
   static const hymnsActive = PhosphorIconsFill.musicNotes;
   static const prayer = PhosphorIconsRegular.handsPraying;
   static const meditation = PhosphorIconsRegular.lightbulbFilament;
+  static const meditationTile = PhosphorIconsDuotone.lightbulbFilament;
 
   /// « Mes obéissances » and the six doors of « Le feu ».
   static const obedience = PhosphorIconsRegular.listChecks;
@@ -66,6 +68,7 @@ abstract final class AppIcons {
   static const inviteTile = PhosphorIconsDuotone.usersThree;
   static const inviteDisciple = PhosphorIconsRegular.userPlus;
   static const streak = PhosphorIconsFill.flame;
+  static const spacesTile = PhosphorIconsDuotone.squaresFour;
   static const offline = PhosphorIconsRegular.cloudSlash;
 
   // Module icons on a tinted tile (home cards, Plus, empty states)
@@ -359,7 +362,8 @@ abstract final class AppIcons {
   static const chevronUp = PhosphorIconsRegular.caretUp;
 
   // Suivi des âmes
-  static const soulsTile = PhosphorIconsDuotone.footprints;
+  // not the steps of « Mes étapes »: a person kept in view
+  static const soulsTile = PhosphorIconsDuotone.userFocus;
   static const addNote = PhosphorIconsRegular.notePencil;
   static const sms = PhosphorIconsRegular.chatText;
 

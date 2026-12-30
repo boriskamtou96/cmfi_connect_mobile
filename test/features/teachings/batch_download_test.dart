@@ -52,10 +52,7 @@ void main() {
       ),
       teachingFiles: files,
     );
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Enseignements'));
-    await tester.tap(inMenu('Enseignements'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Enseignements');
     // the category opens its edition
     await tester.tap(
       find.widgetWithText(ChoiceChip, 'Croisades de prière et de jeûne'),

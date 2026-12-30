@@ -63,6 +63,7 @@ import '../features/games/presentation/leaderboard_screen.dart';
 import '../features/games/presentation/lesson_screen.dart';
 import '../features/games/presentation/verse_flight_screen.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/home/presentation/spaces_screen.dart';
 import '../features/home/presentation/week_story_screen.dart';
 import '../features/home/presentation/year_story_screen.dart';
 import '../features/hymns/presentation/hymn_projection_screen.dart';
@@ -366,6 +367,7 @@ class AppRouter extends RootStackRouter {
       page: TeachingPlayerRoute.page,
       guards: [authGuard],
     ),
+    AutoRoute(path: '/spaces', page: SpacesRoute.page, guards: [authGuard]),
     AutoRoute(path: '/souls', page: SoulsRoute.page, guards: [authGuard]),
     AutoRoute(path: '/notebook', page: NotebookRoute.page, guards: [authGuard]),
     AutoRoute(

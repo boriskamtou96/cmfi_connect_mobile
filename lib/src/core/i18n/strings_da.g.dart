@@ -50,6 +50,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$da miniPlayer = _Translations$miniPlayer$da._(_root);
 	@override late final _Translations$globalSearch$da globalSearch = _Translations$globalSearch$da._(_root);
 	@override late final _Translations$home$da home = _Translations$home$da._(_root);
+	@override late final _Translations$spaces$da spaces = _Translations$spaces$da._(_root);
 	@override late final _Translations$reports$da reports = _Translations$reports$da._(_root);
 	@override late final _Translations$reminder$da reminder = _Translations$reminder$da._(_root);
 	@override late final _Translations$export$da export = _Translations$export$da._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$da extends Translations$home$fr {
 	@override String get weekTitle => 'Din uge';
 	@override String get community => 'Lige nu i CMFI';
 	@override String get eventsTitle => 'Begivenheder';
-	@override String get hymnsTitle => 'Salmer';
-	@override String get hymnsOpen => 'Åbn salmebogen';
 	@override String get continueMyReport => 'Fortsæt min rapport';
 	@override String get startMyReport => 'Start min rapport';
 	@override String get items => 'punkter';
@@ -326,7 +325,6 @@ class _Translations$home$da extends Translations$home$fr {
 	@override String get retreatsTitle => 'Retræter';
 	@override String retreatsValue({required Object n}) => '${n} af 4';
 	@override String get streakTitle => 'Stribe';
-	@override String get resume => 'Fortsæt, hvor du slap';
 	@override String hymnNumber({required Object number}) => 'Salme nr. ${number}';
 	@override String get seeAll => 'Se alle';
 	@override String get retreatsDone => 'Dagens 4 retræter er gennemført';
@@ -346,9 +344,25 @@ class _Translations$home$da extends Translations$home$fr {
 		one: '${n} person i dag',
 		other: '${n} personer i dag',
 	);
-	@override String timeToday({required Object time}) => '${time} med Gud i dag';
-	@override String get timeTodayNone => 'Ingen tid med Gud noteret i dag endnu';
 	@override String timeSpoken({required Object time}) => 'Tid med Gud: ${time}';
+	@override String get myReport => 'Min rapport';
+	@override String timeWithGod({required Object time}) => '${time} med Gud';
+}
+
+// Path: spaces
+class _Translations$spaces$da extends Translations$spaces$fr {
+	_Translations$spaces$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Mine områder';
+	@override String get moreSubtitle => 'Noter, økonomi, faste, læsning…';
+	@override String get pray => 'Bed';
+	@override String get read => 'Læs og lyt';
+	@override String get write => 'Skriv';
+	@override String get serve => 'Tjen og administrer';
+	@override late final _Translations$spaces$short$da short = _Translations$spaces$short$da._(_root);
 }
 
 // Path: reports
@@ -2080,7 +2094,6 @@ class _Translations$souls$da extends Translations$souls$fr {
 		other: '${n} personer at kontakte i dag.',
 	);
 	@override String get reminderChannel => 'Opfølgning af sjæle';
-	@override String get moreSubtitle => 'De mennesker, du deler evangeliet med';
 	@override String get prayToday => 'I dag, bed for';
 	@override String get prayerReminder => 'Mind mig om det hver morgen';
 	@override String get prayerReminderAt => 'Tidspunkt for bønnepåmindelse';
@@ -2097,7 +2110,6 @@ class _Translations$notebook$da extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Min notesbog';
-	@override String get moreSubtitle => 'Gudstjenester, undervisning, det du husker';
 	@override String get add => 'Ny note';
 	@override String get search => 'Søg i mine noter…';
 	@override String get empty => 'Skriv her, hvad du tager med fra en gudstjeneste eller en undervisning, og hvad du vil føre ud i livet.';
@@ -2145,7 +2157,6 @@ class _Translations$sermons$da extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Mine prædikener';
-	@override String get moreSubtitle => 'Forbered, prædik og gem dine budskaber';
 	@override String get add => 'Ny prædiken';
 	@override String get search => 'Søg efter en prædiken…';
 	@override String get empty => 'Forbered dit næste budskab her: din disposition, versene, dine noter. Prædik det så fra din telefon.';
@@ -2192,7 +2203,6 @@ class _Translations$finances$da extends Translations$finances$fr {
 	@override String get reminderBody => 'Måneden slutter: brug to minutter på at gennemgå den for Guds ansigt.';
 	@override String get reminderChannel => 'Månedlig økonomisk gennemgang';
 	@override String get title => 'Min økonomi';
-	@override String get moreSubtitle => 'Tiende, budget, opsparing og gæld';
 	@override String stepOf({required Object n, required Object total}) => 'Trin ${n} af ${total}';
 	@override String get next => 'Næste';
 	@override String get commit => 'Jeg forpligter mig';
@@ -2331,7 +2341,6 @@ class _Translations$fasts$da extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Mine faster';
 	@override String get intro => 'Sæt dig selv til side for Gud: vælg din faste, og hvad du faster for. Hver dag, du holder, tæller i din rapport.';
-	@override String get moreSubtitle => 'Hel eller delvis faste, talt hver dag';
 	@override String get kind => 'Din faste';
 	@override Map<String, String> get kinds => {
 		'full': 'Hel faste',
@@ -2478,7 +2487,6 @@ class _Translations$menu$da extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Åbn menuen';
-	@override String get discover => 'Opdag';
 	@override String get seeProfile => 'Se min profil';
 }
 
@@ -2498,10 +2506,6 @@ class _Translations$me$da extends Translations$me$fr {
 	@override String get timeMonth => 'Med Gud denne måned';
 	@override String nextStep({required Object name}) => 'næste: ${name}';
 	@override String soulsDue({required Object n}) => '${n} at kontakte igen';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
-		one: '${n} person',
-		other: '${n} personer',
-	);
 }
 
 // Path: invite
@@ -2526,6 +2530,7 @@ class _Translations$settings$da extends Translations$settings$fr {
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Din rapport og din stribe forbliver skjult på startskærmen';
 	@override String get analytics => 'Hjælp med at forbedre appen';
 	@override String get analyticsText => 'Brugsstatistik, uden dit navn, dit nummer eller det, du skriver';
 	@override String get title => 'Indstillinger';
@@ -2547,7 +2552,6 @@ class _Translations$reading$da extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Min læsning';
-	@override String get moreSubtitle => 'De bøger, du læser, side for side';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
 		one: '${n} bog i gang',
 		other: '${n} bøger i gang',
@@ -2833,7 +2837,6 @@ class _Translations$books$da extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Bøger';
-	@override String get moreSubtitle => 'Kataloget fra ZTF Books';
 	@override String get search => 'Titel, forfatter eller emne';
 	@override String get free => 'Gratis';
 	@override String get freeRow => 'Læs gratis';
@@ -3110,6 +3113,20 @@ class _Translations$globalSearch$kinds$da extends Translations$globalSearch$kind
 	@override String get documents => 'Dokumenter';
 	@override String get events => 'Begivenheder';
 	@override String get prayer => 'Bedeemner';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$da extends Translations$spaces$short$fr {
+	_Translations$spaces$short$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Noter';
+	@override String get sermons => 'Prædikener';
+	@override String get finances => 'Økonomi';
+	@override String get fasts => 'Faste';
+	@override String get reading => 'Læsning';
 }
 
 // Path: reports.tabs
@@ -5155,15 +5172,11 @@ class _Translations$journey$daily$da extends Translations$journey$daily$fr {
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Dine 4 trin i dag';
-	@override String progress({required Object n}) => '${n} af 4';
-	@override String get report => 'Udfyld min rapport';
-	@override String get prayer => 'Gennemfør en bønneretræte';
 	@override String get word => 'Læs et kapitel i Bibelen';
-	@override String get wordPlan => 'Læs planens kapitler';
 	@override String get meditation => 'Mediter over Ordet';
 	@override String get allDone => 'Alle fire trin er gennemført. God dag med Gud!';
 	@override String get done => 'Gennemført';
+	@override String steps({required Object n}) => '${n} af 4 trin';
 }
 
 // Path: journey.grace
@@ -6181,7 +6194,7 @@ class _Translations$tour$steps$homeDay$da extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Din dag med et blik';
-	@override String get text => 'Den gyldne ring fyldes op med din daglige rapport. Ved siden af: dine mål, dine retræter, din stribe og dagene i din uge.';
+	@override String get text => 'Den gyldne ring fyldes op med din daglige rapport. Nedenunder: dagene i din uge og din stribe.';
 }
 
 // Path: tour.steps.homeReport
@@ -6202,8 +6215,8 @@ class _Translations$tour$steps$homeShortcuts$da extends Translations$tour$steps$
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Salmer og bøn';
-	@override String get text => 'Fællesskabets salmebøger og dine retræter på 15 minutter er kun et tryk væk.';
+	@override String get title => 'Mine områder';
+	@override String get text => 'Bøn, salmer, undervisning, noter, økonomi… hver især kun et tryk væk. “Se alle” viser dem alle.';
 }
 
 // Path: tour.steps.homeBell
@@ -6367,8 +6380,8 @@ class _Translations$tour$steps$youDiscover$da extends Translations$tour$steps$yo
 	final TranslationsDa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Opdag';
-	@override String get text => 'Begivenheder, vores tjeneste, lydundervisning og fællesskabets dokumenter.';
+	@override String get title => 'Dine værktøjer er på startskærmen';
+	@override String get text => 'Noter, økonomi, faste, læsning…: “Mine områder” samler dem alle.';
 }
 
 // Path: tour.steps.youSettings
@@ -6886,8 +6899,6 @@ extension on TranslationsDa {
 			'home.weekTitle' => 'Din uge',
 			'home.community' => 'Lige nu i CMFI',
 			'home.eventsTitle' => 'Begivenheder',
-			'home.hymnsTitle' => 'Salmer',
-			'home.hymnsOpen' => 'Åbn salmebogen',
 			'home.continueMyReport' => 'Fortsæt min rapport',
 			'home.startMyReport' => 'Start min rapport',
 			'home.items' => 'punkter',
@@ -6895,7 +6906,6 @@ extension on TranslationsDa {
 			'home.retreatsTitle' => 'Retræter',
 			'home.retreatsValue' => ({required Object n}) => '${n} af 4',
 			'home.streakTitle' => 'Stribe',
-			'home.resume' => 'Fortsæt, hvor du slap',
 			'home.hymnNumber' => ({required Object number}) => 'Salme nr. ${number}',
 			'home.seeAll' => 'Se alle',
 			'home.retreatsDone' => 'Dagens 4 retræter er gennemført',
@@ -6909,9 +6919,20 @@ extension on TranslationsDa {
 			'home.soulsTitle' => 'Sjæle at kontakte igen',
 			'home.listenTitle' => 'Undervisning',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} person i dag', other: '${n} personer i dag', ), 
-			'home.timeToday' => ({required Object time}) => '${time} med Gud i dag',
-			'home.timeTodayNone' => 'Ingen tid med Gud noteret i dag endnu',
 			'home.timeSpoken' => ({required Object time}) => 'Tid med Gud: ${time}',
+			'home.myReport' => 'Min rapport',
+			'home.timeWithGod' => ({required Object time}) => '${time} med Gud',
+			'spaces.title' => 'Mine områder',
+			'spaces.moreSubtitle' => 'Noter, økonomi, faste, læsning…',
+			'spaces.pray' => 'Bed',
+			'spaces.read' => 'Læs og lyt',
+			'spaces.write' => 'Skriv',
+			'spaces.serve' => 'Tjen og administrer',
+			'spaces.short.notes' => 'Noter',
+			'spaces.short.sermons' => 'Prædikener',
+			'spaces.short.finances' => 'Økonomi',
+			'spaces.short.fasts' => 'Faste',
+			'spaces.short.reading' => 'Læsning',
 			'reports.title' => 'Daglig rapport',
 			'reports.myItems' => 'Mine punkter',
 			'reports.tabs.today' => 'I dag',
@@ -7147,6 +7168,8 @@ extension on TranslationsDa {
 			'newItem.duration' => 'En varighed',
 			'newItem.durationHint' => 'I timer og minutter',
 			'newItem.noMeasure' => 'Vælg mindst ét mål: et antal, en varighed eller begge dele.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Forhåndsvisning i din rapport',
 			'newItem.previewCode' => 'KODE',
 			'newItem.previewLabel' => 'Punktets navn',
@@ -7155,8 +7178,6 @@ extension on TranslationsDa {
 			'newItem.codeTaken' => 'Denne kode er allerede i brug, af et standardpunkt eller af et af dine punkter (også arkiverede).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelisering',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Redigér punktet',
 			'newItem.save' => 'Gem',
 			'newItem.saved' => ({required Object code}) => '${code} er opdateret.',
@@ -7661,6 +7682,8 @@ extension on TranslationsDa {
 			'premium.moreSubtitle' => 'Widget, dit år, undervisning offline, ubegrænsede punkter',
 			'premium.become' => 'Bliv Premium',
 			'premium.moreActive' => 'Aktiv',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Lås op med Premium',
 			'premium.termsShort' => 'Vilkår',
 			'premium.crown' => 'Premium-medlem',
@@ -7669,8 +7692,6 @@ extension on TranslationsDa {
 			'premium.yearTitle' => '“Dit år med Gud”',
 			'premium.yearText' => 'Historien om dit år: din trofasthed, din bønnetid, dine højdepunkter, til at gemme og dele.',
 			'premium.freeForAll' => 'Bibelen, bønnen, retræterne, rapporten og salmerne forbliver gratis for alle.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Med Premium',
 			'premium.end.channel' => 'Premium slutter',
 			'premium.end.weekTitle' => 'Dit Premium slutter snart',
@@ -8175,6 +8196,8 @@ extension on TranslationsDa {
 			'bible.searchHint' => 'Et ord eller "Johannes 3,16"',
 			'bible.searchTip' => 'Søg efter et ord ("kærlighed") eller gå direkte til en tekst ("Salme 23", "Johannes 3,16").',
 			'bible.searchNone' => 'Intet vers indeholder disse ord.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} vers', other: '${n} vers', ), 
 			'bible.searchLimit' => ({required Object n}) => 'De første ${n} vers',
 			'bible.searchNeedsDownload' => 'For at søge efter ord i hele Bibelen skal du downloade den. Du kan allerede skrive en tekst: "Johannes 3,16".',
@@ -8183,8 +8206,6 @@ extension on TranslationsDa {
 			'bible.searchThemesAll' => 'Se alle',
 			'bible.open' => ({required Object reference}) => 'Åbn ${reference}',
 			'bible.previous' => 'Forrige kapitel',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Næste kapitel',
 			'bible.markRead' => 'Jeg har læst dette kapitel',
 			'bible.markedRead' => 'Læst i dag',
@@ -8689,6 +8710,8 @@ extension on TranslationsDa {
 			'documents.empty' => 'Intet dokument endnu. De dokumenter, fællesskabet udgiver, vises her.',
 			'documents.none' => 'Intet dokument passer til din søgning.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8697,8 +8720,6 @@ extension on TranslationsDa {
 			'documents.share' => 'Del',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} dokument', other: '${n} dokumenter', ), 
 			'documents.more' => 'Vis mere',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Administrér dokumenter',
 			'documents.admin.manage' => 'Administrér dokumenter',
 			'documents.admin.create' => 'Nyt dokument',
@@ -9070,7 +9091,6 @@ extension on TranslationsDa {
 			'souls.reminderTitle' => 'Opfølgning af sjæle',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} person at kontakte i dag.', other: '${n} personer at kontakte i dag.', ), 
 			'souls.reminderChannel' => 'Opfølgning af sjæle',
-			'souls.moreSubtitle' => 'De mennesker, du deler evangeliet med',
 			'souls.prayToday' => 'I dag, bed for',
 			'souls.prayerReminder' => 'Mind mig om det hver morgen',
 			'souls.prayerReminderAt' => 'Tidspunkt for bønnepåmindelse',
@@ -9078,7 +9098,6 @@ extension on TranslationsDa {
 			'souls.prayerBody' => 'Tag et øjeblik til at bede for dagens person.',
 			'souls.prayerChannel' => 'Bøn for sjæle',
 			'notebook.title' => 'Min notesbog',
-			'notebook.moreSubtitle' => 'Gudstjenester, undervisning, det du husker',
 			'notebook.add' => 'Ny note',
 			'notebook.search' => 'Søg i mine noter…',
 			'notebook.empty' => 'Skriv her, hvad du tager med fra en gudstjeneste eller en undervisning, og hvad du vil føre ud i livet.',
@@ -9117,7 +9136,6 @@ extension on TranslationsDa {
 			'notebook.saved' => 'Gemt',
 			'notebook.resume' => 'Fortsæt min note',
 			'sermons.title' => 'Mine prædikener',
-			'sermons.moreSubtitle' => 'Forbered, prædik og gem dine budskaber',
 			'sermons.add' => 'Ny prædiken',
 			'sermons.search' => 'Søg efter en prædiken…',
 			'sermons.empty' => 'Forbered dit næste budskab her: din disposition, versene, dine noter. Prædik det så fra din telefon.',
@@ -9162,7 +9180,6 @@ extension on TranslationsDa {
 			'finances.reminderBody' => 'Måneden slutter: brug to minutter på at gennemgå den for Guds ansigt.',
 			'finances.reminderChannel' => 'Månedlig økonomisk gennemgang',
 			'finances.title' => 'Min økonomi',
-			'finances.moreSubtitle' => 'Tiende, budget, opsparing og gæld',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Trin ${n} af ${total}',
 			'finances.next' => 'Næste',
 			'finances.commit' => 'Jeg forpligter mig',
@@ -9207,12 +9224,12 @@ extension on TranslationsDa {
 			'finances.income' => 'Indtægter',
 			'finances.titheDue' => 'Tiende at give denne måned',
 			'finances.titheAhead' => 'Tiende: forud',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Tiende givet',
 			'finances.offeringGiven' => 'Gave',
 			'finances.faithful' => 'Trofast i tienden',
 			'finances.left' => ({required Object amount}) => '${amount} tilbage',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Overskredet med ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Planlagt til »${name}«',
 			'finances.plannedLabel' => 'Planlagt beløb denne måned',
@@ -9588,7 +9605,6 @@ extension on TranslationsDa {
 			'finances.offline.logoutText' => 'Ændringer lavet uden netværk i Min økonomi er ikke sendt endnu. Hvis du logger ud nu, går de tabt.',
 			'fasts.title' => 'Mine faster',
 			'fasts.intro' => 'Sæt dig selv til side for Gud: vælg din faste, og hvad du faster for. Hver dag, du holder, tæller i din rapport.',
-			'fasts.moreSubtitle' => 'Hel eller delvis faste, talt hver dag',
 			'fasts.kind' => 'Din faste',
 			'fasts.kinds.full' => 'Hel faste',
 			'fasts.kinds.partial' => 'Delvis faste',
@@ -9698,15 +9714,11 @@ extension on TranslationsDa {
 			'journey.steps.firstSending.text' => 'Send din rapport til en leder i appen.',
 			'journey.steps.firstEncouragement.title' => 'Opmuntrer',
 			'journey.steps.firstEncouragement.text' => 'Send et opmuntrende ord til en discipel.',
-			'journey.daily.title' => 'Dine 4 trin i dag',
-			'journey.daily.progress' => ({required Object n}) => '${n} af 4',
-			'journey.daily.report' => 'Udfyld min rapport',
-			'journey.daily.prayer' => 'Gennemfør en bønneretræte',
 			'journey.daily.word' => 'Læs et kapitel i Bibelen',
-			'journey.daily.wordPlan' => 'Læs planens kapitler',
 			'journey.daily.meditation' => 'Mediter over Ordet',
 			'journey.daily.allDone' => 'Alle fire trin er gennemført. God dag med Gud!',
 			'journey.daily.done' => 'Gennemført',
+			'journey.daily.steps' => ({required Object n}) => '${n} af 4 trin',
 			'journey.grace.day' => 'Nådedag',
 			'journey.grace.used' => ({required Object day}) => 'Nådedag ${day}: din stribe fortsætter.',
 			'journey.grace.title' => 'En nådedag',
@@ -9725,9 +9737,9 @@ extension on TranslationsDa {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} hel dag tilbage', other: '${n} hele dage tilbage', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} retræte tilbage', other: '${n} retræter tilbage', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} kapitel tilbage', other: '${n} kapitler tilbage', ), 
+			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} sjæl tilbage', other: '${n} sjæle tilbage', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} sjæl tilbage', other: '${n} sjæle tilbage', ), 
 			'gamification.cap.title' => 'Ugens mål',
 			'gamification.cap.intro' => 'Vælg et mål for ugen. Det er dit, og det slutter med ugen, uden at tage noget fra dig.',
 			'gamification.cap.none' => 'Intet mål denne uge.',
@@ -9761,7 +9773,6 @@ extension on TranslationsDa {
 			'gamification.collective.noDisciples' => 'Vejen går man også sammen: når du følger disciple, vises deres ugentlige vandring her, uden navne.',
 			'gamification.collective.anonymous' => 'En samlet sum for gruppen, uden navne og uden rangliste.',
 			'menu.open' => 'Åbn menuen',
-			'menu.discover' => 'Opdag',
 			'menu.seeProfile' => 'Se min profil',
 			'me.title' => 'Min profil',
 			'me.firstDay' => 'Udfyld din første rapport: din stribe starter i dag.',
@@ -9772,7 +9783,6 @@ extension on TranslationsDa {
 			'me.timeMonth' => 'Med Gud denne måned',
 			'me.nextStep' => ({required Object name}) => 'næste: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} at kontakte igen',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} person', other: '${n} personer', ), 
 			'invite.menuTitle' => 'Invitér venner',
 			'invite.menuSubtitle' => '1 måned Premium til hver efter deres første uge',
 			'invite.renameWarning' => 'Hvis du ændrer det, holder de invitationslinks, du allerede har sendt, op med at virke.',
@@ -9796,6 +9806,7 @@ extension on TranslationsDa {
 			'invite.field.disciple' => ({required Object name}) => '${name} bliver min discipelgører · vedkommende vil se mine rapporter',
 			'invite.field.request' => ({required Object name}) => '${name} modtager din anmodning.',
 			'invite.alreadyMember' => 'Du har allerede en konto: denne invitation er til nye medlemmer.',
+			'settings.hideNumbersText' => 'Din rapport og din stribe forbliver skjult på startskærmen',
 			'settings.analytics' => 'Hjælp med at forbedre appen',
 			'settings.analyticsText' => 'Brugsstatistik, uden dit navn, dit nummer eller det, du skriver',
 			'settings.title' => 'Indstillinger',
@@ -9808,7 +9819,6 @@ extension on TranslationsDa {
 			'settings.storage' => 'Lager',
 			'settings.bibleAudio' => 'Downloadet lydbibel',
 			'reading.title' => 'Min læsning',
-			'reading.moreSubtitle' => 'De bøger, du læser, side for side',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} bog i gang', other: '${n} bøger i gang', ), 
 			'reading.add' => 'Tilføj en bog',
 			'reading.reading' => 'I gang',
@@ -10044,11 +10054,11 @@ extension on TranslationsDa {
 			'tour.spaces.documents' => 'Vores dokumenter',
 			'tour.spaces.notifications' => 'Notifikationer',
 			'tour.steps.homeDay.title' => 'Din dag med et blik',
-			'tour.steps.homeDay.text' => 'Den gyldne ring fyldes op med din daglige rapport. Ved siden af: dine mål, dine retræter, din stribe og dagene i din uge.',
+			'tour.steps.homeDay.text' => 'Den gyldne ring fyldes op med din daglige rapport. Nedenunder: dagene i din uge og din stribe.',
 			'tour.steps.homeReport.title' => 'Dagens rapport',
 			'tour.steps.homeReport.text' => 'Start den her, eller fortsæt, hvor du slap. Den gemmes også uden forbindelse.',
-			'tour.steps.homeShortcuts.title' => 'Salmer og bøn',
-			'tour.steps.homeShortcuts.text' => 'Fællesskabets salmebøger og dine retræter på 15 minutter er kun et tryk væk.',
+			'tour.steps.homeShortcuts.title' => 'Mine områder',
+			'tour.steps.homeShortcuts.text' => 'Bøn, salmer, undervisning, noter, økonomi… hver især kun et tryk væk. “Se alle” viser dem alle.',
 			'tour.steps.homeBell.title' => 'Meddelelser',
 			'tour.steps.homeBell.text' => 'Klokken bringer dig nyheder fra dine ledere; et mærke fortæller dig, når der er noget nyt.',
 			'tour.steps.reportsViews.title' => 'I dag, Historik, Oversigt',
@@ -10077,8 +10087,8 @@ extension on TranslationsDa {
 			'tour.steps.youCard.text' => 'Dit foto, dit navn og dit brugernavn: dine brødre og søstre finder dig via dit brugernavn.',
 			'tour.steps.youNumbers.title' => 'Din vandring',
 			'tour.steps.youNumbers.text' => 'Din stribe, dine trin og din tid med Gud denne måned. De er dine: du vælger, hvad du deler.',
-			'tour.steps.youDiscover.title' => 'Opdag',
-			'tour.steps.youDiscover.text' => 'Begivenheder, vores tjeneste, lydundervisning og fællesskabets dokumenter.',
+			'tour.steps.youDiscover.title' => 'Dine værktøjer er på startskærmen',
+			'tour.steps.youDiscover.text' => 'Noter, økonomi, faste, læsning…: “Mine områder” samler dem alle.',
 			'tour.steps.youSettings.title' => 'Indstillinger',
 			'tour.steps.youSettings.text' => 'Påmindelser, udseende, sprog… og en måde at se disse rundvisninger igen, når du vil.',
 			'tour.steps.prayerToday.title' => 'Dagens bøn',
@@ -10128,7 +10138,6 @@ extension on TranslationsDa {
 			'tour.steps.notificationsInbox.title' => 'Meddelelser',
 			'tour.steps.notificationsInbox.text' => 'Nyheder fra dine ledere kommer her, med deres billeder og PDF\'er.',
 			'books.title' => 'Bøger',
-			'books.moreSubtitle' => 'Kataloget fra ZTF Books',
 			'books.search' => 'Titel, forfatter eller emne',
 			'books.free' => 'Gratis',
 			'books.freeRow' => 'Læs gratis',

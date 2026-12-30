@@ -287,8 +287,6 @@
     "weekTitle": "Ta semaine",
     "community": "Actuellement à la CMCI",
     "eventsTitle": "Évènements",
-    "hymnsTitle": "Cantiques",
-    "hymnsOpen": "Ouvrir le recueil",
     "continueMyReport": "Continuer mon compte rendu",
     "startMyReport": "Commencer mon compte rendu",
     "items": "éléments",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Retraites",
     "retreatsValue": "{n} sur 4",
     "streakTitle": "Série",
-    "resume": "À reprendre",
     "hymnNumber": "Cantique n° {number}",
     "seeAll": "Tout voir",
     "retreatsDone": "Les 4 retraites du jour sont faites",
@@ -316,9 +313,24 @@
       "one": "{n} personne aujourd'hui",
       "other": "{n} personnes aujourd'hui"
     },
-    "timeToday": "{time} avec Dieu aujourd'hui",
-    "timeTodayNone": "Pas encore de temps avec Dieu noté aujourd'hui",
-    "timeSpoken": "Temps avec Dieu : {time}"
+    "timeSpoken": "Temps avec Dieu : {time}",
+    "myReport": "Mon compte rendu",
+    "timeWithGod": "{time} avec Dieu"
+  },
+  "spaces": {
+    "title": "Mes espaces",
+    "moreSubtitle": "Notes, finances, jeûnes, lectures…",
+    "pray": "Prier",
+    "read": "Lire et écouter",
+    "write": "Écrire",
+    "serve": "Servir et gérer",
+    "short": {
+      "notes": "Notes",
+      "sermons": "Prédications",
+      "finances": "Finances",
+      "fasts": "Jeûnes",
+      "reading": "Lectures"
+    }
   },
   "reports": {
     "title": "Compte rendu",
@@ -3135,7 +3147,6 @@
       "other": "{n} personnes à recontacter aujourd'hui."
     },
     "reminderChannel": "Suivi des âmes",
-    "moreSubtitle": "Les personnes que tu évangélises",
     "prayToday": "Aujourd'hui, prie pour",
     "prayerReminder": "Me le rappeler chaque matin",
     "prayerReminderAt": "Heure du rappel de prière",
@@ -3145,7 +3156,6 @@
   },
   "notebook": {
     "title": "Mon cahier de notes",
-    "moreSubtitle": "Cultes, enseignements, ce que tu retiens",
     "add": "Nouvelle note",
     "search": "Chercher dans mes notes…",
     "empty": "Note ici ce que tu retiens d'un culte ou d'un enseignement, et ce que tu veux mettre en pratique.",
@@ -3186,7 +3196,6 @@
   },
   "sermons": {
     "title": "Mes prédications",
-    "moreSubtitle": "Prépare, prêche et garde tes messages",
     "add": "Nouvelle prédication",
     "search": "Chercher une prédication…",
     "empty": "Prépare ici ton prochain message : ton plan, les versets, tes notes. Puis prêche-le depuis ton téléphone.",
@@ -3240,7 +3249,6 @@
     "reminderBody": "Le mois s'achève : prends deux minutes pour faire ton bilan devant Dieu.",
     "reminderChannel": "Bilan financier du mois",
     "title": "Mes finances",
-    "moreSubtitle": "Dîme, budget, épargne et dettes",
     "stepOf": "Étape {n} sur {total}",
     "next": "Suivant",
     "commit": "Je m'engage",
@@ -3734,7 +3742,6 @@
   "fasts": {
     "title": "Mes jeûnes",
     "intro": "Mets-toi à part pour Dieu : choisis ton jeûne et ce pour quoi tu jeûnes. Chaque jour tenu compte dans ton compte rendu.",
-    "moreSubtitle": "Jeûne complet ou partiel, compté chaque jour",
     "kind": "Ton jeûne",
     "kinds(map)": {
       "full": "Jeûne complet",
@@ -3902,15 +3909,11 @@
       }
     },
     "daily": {
-      "title": "Tes 4 pas du jour",
-      "progress": "{n} sur 4",
-      "report": "Remplir mon compte rendu",
-      "prayer": "Faire une retraite de 15m",
       "word": "Lire un chapitre de la Bible",
-      "wordPlan": "Lire les chapitres du plan",
       "meditation": "Méditer la Parole",
       "allDone": "Les quatre pas sont faits. Belle journée avec Dieu !",
-      "done": "Fait"
+      "done": "Fait",
+      "steps": "{n} pas sur 4"
     },
     "grace": {
       "day": "Jour de grâce",
@@ -4028,7 +4031,6 @@
   },
   "menu": {
     "open": "Ouvrir le menu",
-    "discover": "Découvrir",
     "seeProfile": "Voir mon profil"
   },
   "me": {
@@ -4040,11 +4042,7 @@
     "steps": "Étapes",
     "timeMonth": "Avec Dieu ce mois",
     "nextStep": "prochaine : {name}",
-    "soulsDue": "{n} à recontacter",
-    "souls(plural, param=n)": {
-      "one": "{n} personne",
-      "other": "{n} personnes"
-    }
+    "soulsDue": "{n} à recontacter"
   },
   "invite": {
     "menuTitle": "Inviter des amis",
@@ -4085,6 +4083,7 @@
     "alreadyMember": "Tu as déjà un compte : cette invitation sert aux nouveaux membres."
   },
   "settings": {
+    "hideNumbersText": "Ton compte rendu et ta série restent cachés sur l'accueil",
     "analytics": "Aider à améliorer l'app",
     "analyticsText": "Des statistiques d'usage, sans ton nom, ton numéro ni ce que tu écris",
     "title": "Réglages",
@@ -4099,7 +4098,6 @@
   },
   "reading": {
     "title": "Mes lectures",
-    "moreSubtitle": "Les livres que tu lis, page après page",
     "moreCount(plural, param=n)": {
       "one": "{n} livre en cours",
       "other": "{n} livres en cours"
@@ -4408,15 +4406,15 @@
     "steps": {
       "homeDay": {
         "title": "Ta journée d'un coup d'œil",
-        "text": "L'anneau doré se remplit avec ton compte rendu. À côté : tes objectifs, tes retraites, ta série et les jours de ta semaine."
+        "text": "L'anneau doré se remplit avec ton compte rendu. Dessous : les jours de ta semaine et ta série."
       },
       "homeReport": {
         "title": "Ton compte rendu du jour",
         "text": "Commence-le ici, ou reprends-le où tu l'as laissé. Il s'enregistre même sans réseau."
       },
       "homeShortcuts": {
-        "title": "Cantiques et prière",
-        "text": "Les recueils de la communauté et tes retraites de 15 minutes sont à un toucher d'ici."
+        "title": "Mes espaces",
+        "text": "Prière, cantiques, enseignements, notes, finances… chacun est à un toucher d'ici. « Tout voir » les montre tous."
       },
       "homeBell": {
         "title": "Les annonces",
@@ -4475,8 +4473,8 @@
         "text": "Ta série, tes étapes et ton temps avec Dieu ce mois-ci. Ils sont à toi : tu choisis ce que tu partages."
       },
       "youDiscover": {
-        "title": "Découvrir",
-        "text": "Les évènements, notre ministère, les enseignements audio et les documents de la communauté."
+        "title": "Tes outils sont sur l'accueil",
+        "text": "Notes, finances, jeûnes, lectures… : « Mes espaces » les réunit tous."
       },
       "youSettings": {
         "title": "Réglages",
@@ -4578,7 +4576,6 @@
   },
   "books": {
     "title": "Livres",
-    "moreSubtitle": "Le catalogue de ZTF Books",
     "search": "Titre, auteur ou thème",
     "free": "Gratuit",
     "freeRow": "À lire gratuitement",

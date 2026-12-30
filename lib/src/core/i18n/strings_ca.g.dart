@@ -50,6 +50,7 @@ class TranslationsCa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$ca miniPlayer = _Translations$miniPlayer$ca._(_root);
 	@override late final _Translations$globalSearch$ca globalSearch = _Translations$globalSearch$ca._(_root);
 	@override late final _Translations$home$ca home = _Translations$home$ca._(_root);
+	@override late final _Translations$spaces$ca spaces = _Translations$spaces$ca._(_root);
 	@override late final _Translations$reports$ca reports = _Translations$reports$ca._(_root);
 	@override late final _Translations$reminder$ca reminder = _Translations$reminder$ca._(_root);
 	@override late final _Translations$export$ca export = _Translations$export$ca._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$ca extends Translations$home$fr {
 	@override String get weekTitle => 'La teva setmana';
 	@override String get community => 'Ara mateix a CMFI';
 	@override String get eventsTitle => 'Esdeveniments';
-	@override String get hymnsTitle => 'Cants';
-	@override String get hymnsOpen => 'Obre el cançoner';
 	@override String get continueMyReport => 'Continua el meu informe';
 	@override String get startMyReport => 'Comença el meu informe';
 	@override String get items => 'elements';
@@ -326,7 +325,6 @@ class _Translations$home$ca extends Translations$home$fr {
 	@override String get retreatsTitle => 'Retirs';
 	@override String retreatsValue({required Object n}) => '${n} de 4';
 	@override String get streakTitle => 'Ratxa';
-	@override String get resume => 'Continua on ho havies deixat';
 	@override String hymnNumber({required Object number}) => 'Cant núm. ${number}';
 	@override String get seeAll => 'Mostra-ho tot';
 	@override String get retreatsDone => 'Els 4 retirs del dia estan fets';
@@ -346,9 +344,25 @@ class _Translations$home$ca extends Translations$home$fr {
 		one: '${n} persona avui',
 		other: '${n} persones avui',
 	);
-	@override String timeToday({required Object time}) => '${time} amb Déu avui';
-	@override String get timeTodayNone => 'Encara no has anotat temps amb Déu avui';
 	@override String timeSpoken({required Object time}) => 'Temps amb Déu: ${time}';
+	@override String get myReport => 'El meu informe';
+	@override String timeWithGod({required Object time}) => '${time} amb Déu';
+}
+
+// Path: spaces
+class _Translations$spaces$ca extends Translations$spaces$fr {
+	_Translations$spaces$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Els meus espais';
+	@override String get moreSubtitle => 'Notes, finances, dejunis, lectures…';
+	@override String get pray => 'Pregar';
+	@override String get read => 'Llegir i escoltar';
+	@override String get write => 'Escriure';
+	@override String get serve => 'Servir i gestionar';
+	@override late final _Translations$spaces$short$ca short = _Translations$spaces$short$ca._(_root);
 }
 
 // Path: reports
@@ -2080,7 +2094,6 @@ class _Translations$souls$ca extends Translations$souls$fr {
 		other: '${n} persones per contactar avui.',
 	);
 	@override String get reminderChannel => 'Seguiment d\'ànimes';
-	@override String get moreSubtitle => 'Les persones a qui anuncies l\'Evangeli';
 	@override String get prayToday => 'Avui, prega per';
 	@override String get prayerReminder => 'Recorda-m\'ho cada matí';
 	@override String get prayerReminderAt => 'Hora del recordatori d\'oració';
@@ -2097,7 +2110,6 @@ class _Translations$notebook$ca extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'El meu quadern de notes';
-	@override String get moreSubtitle => 'Cultes, ensenyaments, el que en guardes';
 	@override String get add => 'Nota nova';
 	@override String get search => 'Cerca a les meves notes…';
 	@override String get empty => 'Anota aquí el que guardes d\'un culte o d\'un ensenyament, i el que vols posar en pràctica.';
@@ -2145,7 +2157,6 @@ class _Translations$sermons$ca extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Les meves prèdiques';
-	@override String get moreSubtitle => 'Prepara, predica i guarda els teus missatges';
 	@override String get add => 'Nova prèdica';
 	@override String get search => 'Cerca una prèdica…';
 	@override String get empty => 'Prepara aquí el teu proper missatge: l\'esquema, els versets, les notes. Després, predica\'l des del telèfon.';
@@ -2192,7 +2203,6 @@ class _Translations$finances$ca extends Translations$finances$fr {
 	@override String get reminderBody => 'El mes s\'acaba: pren-te dos minuts per revisar-lo davant de Déu.';
 	@override String get reminderChannel => 'Balanç financer mensual';
 	@override String get title => 'Les meves finances';
-	@override String get moreSubtitle => 'Delme, pressupost, estalvi i deutes';
 	@override String stepOf({required Object n, required Object total}) => 'Pas ${n} de ${total}';
 	@override String get next => 'Següent';
 	@override String get commit => 'Em comprometo';
@@ -2331,7 +2341,6 @@ class _Translations$fasts$ca extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Els meus dejunis';
 	@override String get intro => 'Aparta\'t per a Déu: tria el teu dejuni i per què dejunes. Cada dia complert compta al teu informe.';
-	@override String get moreSubtitle => 'Dejuni complet o parcial, comptat cada dia';
 	@override String get kind => 'El teu dejuni';
 	@override Map<String, String> get kinds => {
 		'full': 'Dejuni complet',
@@ -2478,7 +2487,6 @@ class _Translations$menu$ca extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Obre el menú';
-	@override String get discover => 'Descobreix';
 	@override String get seeProfile => 'Mostra el meu perfil';
 }
 
@@ -2498,10 +2506,6 @@ class _Translations$me$ca extends Translations$me$fr {
 	@override String get timeMonth => 'Amb Déu aquest mes';
 	@override String nextStep({required Object name}) => 'següent: ${name}';
 	@override String soulsDue({required Object n}) => '${n} per tornar a contactar';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
-		one: '${n} persona',
-		other: '${n} persones',
-	);
 }
 
 // Path: invite
@@ -2526,6 +2530,7 @@ class _Translations$settings$ca extends Translations$settings$fr {
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'El teu informe i la teva ratxa queden amagats a l\'inici';
 	@override String get analytics => 'Ajuda a millorar l\'app';
 	@override String get analyticsText => 'Estadístiques d\'ús, sense el teu nom, el teu número ni el que escrius';
 	@override String get title => 'Configuració';
@@ -2547,7 +2552,6 @@ class _Translations$reading$ca extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'La meva lectura';
-	@override String get moreSubtitle => 'Els llibres que llegeixes, pàgina a pàgina';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
 		one: '${n} llibre en curs',
 		other: '${n} llibres en curs',
@@ -2833,7 +2837,6 @@ class _Translations$books$ca extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Llibres';
-	@override String get moreSubtitle => 'El catàleg de ZTF Books';
 	@override String get search => 'Títol, autor o tema';
 	@override String get free => 'Gratuït';
 	@override String get freeRow => 'Per llegir gratis';
@@ -3110,6 +3113,20 @@ class _Translations$globalSearch$kinds$ca extends Translations$globalSearch$kind
 	@override String get documents => 'Documents';
 	@override String get events => 'Esdeveniments';
 	@override String get prayer => 'Motius de pregària';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$ca extends Translations$spaces$short$fr {
+	_Translations$spaces$short$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Notes';
+	@override String get sermons => 'Prèdiques';
+	@override String get finances => 'Finances';
+	@override String get fasts => 'Dejunis';
+	@override String get reading => 'Lectures';
 }
 
 // Path: reports.tabs
@@ -5155,15 +5172,11 @@ class _Translations$journey$daily$ca extends Translations$journey$daily$fr {
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Els teus 4 passos del dia';
-	@override String progress({required Object n}) => '${n} de 4';
-	@override String get report => 'Omple el meu informe';
-	@override String get prayer => 'Fes un retir d\'oració';
 	@override String get word => 'Llegeix un capítol de la Bíblia';
-	@override String get wordPlan => 'Llegeix els capítols del pla';
 	@override String get meditation => 'Medita la Paraula';
 	@override String get allDone => 'Els quatre passos estan fets. Bon dia amb Déu!';
 	@override String get done => 'Fet';
+	@override String steps({required Object n}) => '${n} de 4 passos';
 }
 
 // Path: journey.grace
@@ -6181,7 +6194,7 @@ class _Translations$tour$steps$homeDay$ca extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'El teu dia d\'un cop d\'ull';
-	@override String get text => 'L\'anell daurat s\'omple amb el teu informe diari. Al costat: els teus objectius, els teus retirs, la teva ratxa i els dies de la teva setmana.';
+	@override String get text => 'L\'anell daurat s\'omple amb el teu informe diari. A sota: els dies de la teva setmana i la teva ratxa.';
 }
 
 // Path: tour.steps.homeReport
@@ -6202,8 +6215,8 @@ class _Translations$tour$steps$homeShortcuts$ca extends Translations$tour$steps$
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Cants i oració';
-	@override String get text => 'Els cançoners de la comunitat i els teus retirs de 15 minuts són a un toc.';
+	@override String get title => 'Els meus espais';
+	@override String get text => 'Oració, cants, ensenyaments, notes, finances… cadascun és a un toc d\'aquí. «Mostra-ho tot» els mostra tots.';
 }
 
 // Path: tour.steps.homeBell
@@ -6367,8 +6380,8 @@ class _Translations$tour$steps$youDiscover$ca extends Translations$tour$steps$yo
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Descobreix';
-	@override String get text => 'Esdeveniments, el nostre ministeri, ensenyaments en àudio i els documents de la comunitat.';
+	@override String get title => 'Les teves eines són a l\'inici';
+	@override String get text => 'Notes, finances, dejunis, lectures…: «Els meus espais» els reuneix tots.';
 }
 
 // Path: tour.steps.youSettings
@@ -6886,8 +6899,6 @@ extension on TranslationsCa {
 			'home.weekTitle' => 'La teva setmana',
 			'home.community' => 'Ara mateix a CMFI',
 			'home.eventsTitle' => 'Esdeveniments',
-			'home.hymnsTitle' => 'Cants',
-			'home.hymnsOpen' => 'Obre el cançoner',
 			'home.continueMyReport' => 'Continua el meu informe',
 			'home.startMyReport' => 'Comença el meu informe',
 			'home.items' => 'elements',
@@ -6895,7 +6906,6 @@ extension on TranslationsCa {
 			'home.retreatsTitle' => 'Retirs',
 			'home.retreatsValue' => ({required Object n}) => '${n} de 4',
 			'home.streakTitle' => 'Ratxa',
-			'home.resume' => 'Continua on ho havies deixat',
 			'home.hymnNumber' => ({required Object number}) => 'Cant núm. ${number}',
 			'home.seeAll' => 'Mostra-ho tot',
 			'home.retreatsDone' => 'Els 4 retirs del dia estan fets',
@@ -6909,9 +6919,20 @@ extension on TranslationsCa {
 			'home.soulsTitle' => 'Ànimes a tornar a contactar',
 			'home.listenTitle' => 'Ensenyaments',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} persona avui', other: '${n} persones avui', ), 
-			'home.timeToday' => ({required Object time}) => '${time} amb Déu avui',
-			'home.timeTodayNone' => 'Encara no has anotat temps amb Déu avui',
 			'home.timeSpoken' => ({required Object time}) => 'Temps amb Déu: ${time}',
+			'home.myReport' => 'El meu informe',
+			'home.timeWithGod' => ({required Object time}) => '${time} amb Déu',
+			'spaces.title' => 'Els meus espais',
+			'spaces.moreSubtitle' => 'Notes, finances, dejunis, lectures…',
+			'spaces.pray' => 'Pregar',
+			'spaces.read' => 'Llegir i escoltar',
+			'spaces.write' => 'Escriure',
+			'spaces.serve' => 'Servir i gestionar',
+			'spaces.short.notes' => 'Notes',
+			'spaces.short.sermons' => 'Prèdiques',
+			'spaces.short.finances' => 'Finances',
+			'spaces.short.fasts' => 'Dejunis',
+			'spaces.short.reading' => 'Lectures',
 			'reports.title' => 'Informe diari',
 			'reports.myItems' => 'Els meus elements',
 			'reports.tabs.today' => 'Avui',
@@ -7147,6 +7168,8 @@ extension on TranslationsCa {
 			'newItem.duration' => 'Una durada',
 			'newItem.durationHint' => 'En hores i minuts',
 			'newItem.noMeasure' => 'Tria almenys una mesura: una quantitat, una durada o totes dues.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Previsualització al teu informe',
 			'newItem.previewCode' => 'CODI',
 			'newItem.previewLabel' => 'Nom de l\'element',
@@ -7155,8 +7178,6 @@ extension on TranslationsCa {
 			'newItem.codeTaken' => 'Aquest codi ja s\'utilitza, en un element estàndard o en un dels teus elements (fins i tot arxivat).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelització',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Edita l\'element',
 			'newItem.save' => 'Desa',
 			'newItem.saved' => ({required Object code}) => '${code} actualitzat.',
@@ -7661,6 +7682,8 @@ extension on TranslationsCa {
 			'premium.moreSubtitle' => 'Widget, el teu any, ensenyaments sense connexió, elements il·limitats',
 			'premium.become' => 'Passa a Premium',
 			'premium.moreActive' => 'Actiu',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Desbloqueja amb Premium',
 			'premium.termsShort' => 'Condicions',
 			'premium.crown' => 'Membre Premium',
@@ -7669,8 +7692,6 @@ extension on TranslationsCa {
 			'premium.yearTitle' => '«El teu any amb Déu»',
 			'premium.yearText' => 'La història del teu any: la teva fidelitat, el teu temps d\'oració, els teus moments destacats, per guardar i compartir.',
 			'premium.freeForAll' => 'La Bíblia, l\'oració, els retirs, l\'informe i els cants continuen sent gratuïts per a tothom.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Amb Premium',
 			'premium.end.channel' => 'Final de Premium',
 			'premium.end.weekTitle' => 'El teu Premium s\'acaba aviat',
@@ -8175,6 +8196,8 @@ extension on TranslationsCa {
 			'bible.searchHint' => 'Una paraula, o «Joan 3:16»',
 			'bible.searchTip' => 'Cerca una paraula («amor») o ves directament a un passatge («Salm 23», «Joan 3:16»).',
 			'bible.searchNone' => 'Cap vers conté aquestes paraules.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} vers', other: '${n} versos', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Els primers ${n} versos',
 			'bible.searchNeedsDownload' => 'Per cercar paraules a tota la Bíblia, descarrega-la. Ja pots escriure un passatge: «Joan 3:16».',
@@ -8183,8 +8206,6 @@ extension on TranslationsCa {
 			'bible.searchThemesAll' => 'Mostra-ho tot',
 			'bible.open' => ({required Object reference}) => 'Obre ${reference}',
 			'bible.previous' => 'Capítol anterior',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Capítol següent',
 			'bible.markRead' => 'He llegit aquest capítol',
 			'bible.markedRead' => 'Llegit avui',
@@ -8689,6 +8710,8 @@ extension on TranslationsCa {
 			'documents.empty' => 'Encara no hi ha cap document. Els documents que publiqui la comunitat apareixeran aquí.',
 			'documents.none' => 'Cap document coincideix amb la teva cerca.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8697,8 +8720,6 @@ extension on TranslationsCa {
 			'documents.share' => 'Comparteix',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} document', other: '${n} documents', ), 
 			'documents.more' => 'Mostra\'n més',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Gestiona els documents',
 			'documents.admin.manage' => 'Gestiona els documents',
 			'documents.admin.create' => 'Document nou',
@@ -9070,7 +9091,6 @@ extension on TranslationsCa {
 			'souls.reminderTitle' => 'Seguiment d\'ànimes',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} persona per contactar avui.', other: '${n} persones per contactar avui.', ), 
 			'souls.reminderChannel' => 'Seguiment d\'ànimes',
-			'souls.moreSubtitle' => 'Les persones a qui anuncies l\'Evangeli',
 			'souls.prayToday' => 'Avui, prega per',
 			'souls.prayerReminder' => 'Recorda-m\'ho cada matí',
 			'souls.prayerReminderAt' => 'Hora del recordatori d\'oració',
@@ -9078,7 +9098,6 @@ extension on TranslationsCa {
 			'souls.prayerBody' => 'Pren-te un moment per pregar per la persona d\'avui.',
 			'souls.prayerChannel' => 'Oració per les ànimes',
 			'notebook.title' => 'El meu quadern de notes',
-			'notebook.moreSubtitle' => 'Cultes, ensenyaments, el que en guardes',
 			'notebook.add' => 'Nota nova',
 			'notebook.search' => 'Cerca a les meves notes…',
 			'notebook.empty' => 'Anota aquí el que guardes d\'un culte o d\'un ensenyament, i el que vols posar en pràctica.',
@@ -9117,7 +9136,6 @@ extension on TranslationsCa {
 			'notebook.saved' => 'Desat',
 			'notebook.resume' => 'Continua la meva nota',
 			'sermons.title' => 'Les meves prèdiques',
-			'sermons.moreSubtitle' => 'Prepara, predica i guarda els teus missatges',
 			'sermons.add' => 'Nova prèdica',
 			'sermons.search' => 'Cerca una prèdica…',
 			'sermons.empty' => 'Prepara aquí el teu proper missatge: l\'esquema, els versets, les notes. Després, predica\'l des del telèfon.',
@@ -9162,7 +9180,6 @@ extension on TranslationsCa {
 			'finances.reminderBody' => 'El mes s\'acaba: pren-te dos minuts per revisar-lo davant de Déu.',
 			'finances.reminderChannel' => 'Balanç financer mensual',
 			'finances.title' => 'Les meves finances',
-			'finances.moreSubtitle' => 'Delme, pressupost, estalvi i deutes',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Pas ${n} de ${total}',
 			'finances.next' => 'Següent',
 			'finances.commit' => 'Em comprometo',
@@ -9207,12 +9224,12 @@ extension on TranslationsCa {
 			'finances.income' => 'Ingressos',
 			'finances.titheDue' => 'Delme a donar aquest mes',
 			'finances.titheAhead' => 'Delme: avançat',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Delme donat',
 			'finances.offeringGiven' => 'Ofrena',
 			'finances.faithful' => 'Fidel en el delme',
 			'finances.left' => ({required Object amount}) => 'Queden ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Superat en ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Previst per a «${name}»',
 			'finances.plannedLabel' => 'Import previst aquest mes',
@@ -9588,7 +9605,6 @@ extension on TranslationsCa {
 			'finances.offline.logoutText' => 'Els canvis fets sense xarxa a Les meves finances encara no s\'han enviat. Si tanques la sessió ara, es perdran.',
 			'fasts.title' => 'Els meus dejunis',
 			'fasts.intro' => 'Aparta\'t per a Déu: tria el teu dejuni i per què dejunes. Cada dia complert compta al teu informe.',
-			'fasts.moreSubtitle' => 'Dejuni complet o parcial, comptat cada dia',
 			'fasts.kind' => 'El teu dejuni',
 			'fasts.kinds.full' => 'Dejuni complet',
 			'fasts.kinds.partial' => 'Dejuni parcial',
@@ -9698,15 +9714,11 @@ extension on TranslationsCa {
 			'journey.steps.firstSending.text' => 'Envia el teu informe a un guia a l\'app.',
 			'journey.steps.firstEncouragement.title' => 'Animador',
 			'journey.steps.firstEncouragement.text' => 'Envia unes paraules d\'ànim a un deixeble.',
-			'journey.daily.title' => 'Els teus 4 passos del dia',
-			'journey.daily.progress' => ({required Object n}) => '${n} de 4',
-			'journey.daily.report' => 'Omple el meu informe',
-			'journey.daily.prayer' => 'Fes un retir d\'oració',
 			'journey.daily.word' => 'Llegeix un capítol de la Bíblia',
-			'journey.daily.wordPlan' => 'Llegeix els capítols del pla',
 			'journey.daily.meditation' => 'Medita la Paraula',
 			'journey.daily.allDone' => 'Els quatre passos estan fets. Bon dia amb Déu!',
 			'journey.daily.done' => 'Fet',
+			'journey.daily.steps' => ({required Object n}) => '${n} de 4 passos',
 			'journey.grace.day' => 'Dia de gràcia',
 			'journey.grace.used' => ({required Object day}) => 'Dia de gràcia ${day}: la teva ratxa continua.',
 			'journey.grace.title' => 'Un dia de gràcia',
@@ -9725,9 +9737,9 @@ extension on TranslationsCa {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} dia complet', other: 'Falten ${n} dies complets', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} retir', other: 'Falten ${n} retirs', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} capítol', other: 'Falten ${n} capítols', ), 
+			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} ànima', other: 'Falten ${n} ànimes', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Falta ${n} ànima', other: 'Falten ${n} ànimes', ), 
 			'gamification.cap.title' => 'L\'objectiu d\'aquesta setmana',
 			'gamification.cap.intro' => 'Tria un objectiu per a la setmana. És teu, i s\'acaba amb la setmana, sense treure\'t res.',
 			'gamification.cap.none' => 'Cap objectiu aquesta setmana.',
@@ -9761,7 +9773,6 @@ extension on TranslationsCa {
 			'gamification.collective.noDisciples' => 'El camí també es fa junts: quan acompanyis deixebles, el seu camí de la setmana apareixerà aquí, sense noms.',
 			'gamification.collective.anonymous' => 'Un total per al grup, sense noms i sense classificació.',
 			'menu.open' => 'Obre el menú',
-			'menu.discover' => 'Descobreix',
 			'menu.seeProfile' => 'Mostra el meu perfil',
 			'me.title' => 'El meu perfil',
 			'me.firstDay' => 'Omple el teu primer informe: la teva ratxa comença avui.',
@@ -9772,7 +9783,6 @@ extension on TranslationsCa {
 			'me.timeMonth' => 'Amb Déu aquest mes',
 			'me.nextStep' => ({required Object name}) => 'següent: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} per tornar a contactar',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} persona', other: '${n} persones', ), 
 			'invite.menuTitle' => 'Convida amics',
 			'invite.menuSubtitle' => '1 mes de Premium per a cadascú després de la seva primera setmana',
 			'invite.renameWarning' => 'Si el canvies, els enllaços d\'invitació que ja has enviat deixaran de funcionar.',
@@ -9796,6 +9806,7 @@ extension on TranslationsCa {
 			'invite.field.disciple' => ({required Object name}) => '${name} es converteix en el meu mentor de discipulat · veurà els meus informes',
 			'invite.field.request' => ({required Object name}) => '${name} rebrà la teva sol·licitud.',
 			'invite.alreadyMember' => 'Ja tens un compte: aquesta invitació és per als membres nous.',
+			'settings.hideNumbersText' => 'El teu informe i la teva ratxa queden amagats a l\'inici',
 			'settings.analytics' => 'Ajuda a millorar l\'app',
 			'settings.analyticsText' => 'Estadístiques d\'ús, sense el teu nom, el teu número ni el que escrius',
 			'settings.title' => 'Configuració',
@@ -9808,7 +9819,6 @@ extension on TranslationsCa {
 			'settings.storage' => 'Emmagatzematge',
 			'settings.bibleAudio' => 'Bíblia en àudio descarregada',
 			'reading.title' => 'La meva lectura',
-			'reading.moreSubtitle' => 'Els llibres que llegeixes, pàgina a pàgina',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} llibre en curs', other: '${n} llibres en curs', ), 
 			'reading.add' => 'Afegeix un llibre',
 			'reading.reading' => 'En curs',
@@ -10044,11 +10054,11 @@ extension on TranslationsCa {
 			'tour.spaces.documents' => 'Els nostres documents',
 			'tour.spaces.notifications' => 'Notificacions',
 			'tour.steps.homeDay.title' => 'El teu dia d\'un cop d\'ull',
-			'tour.steps.homeDay.text' => 'L\'anell daurat s\'omple amb el teu informe diari. Al costat: els teus objectius, els teus retirs, la teva ratxa i els dies de la teva setmana.',
+			'tour.steps.homeDay.text' => 'L\'anell daurat s\'omple amb el teu informe diari. A sota: els dies de la teva setmana i la teva ratxa.',
 			'tour.steps.homeReport.title' => 'L\'informe d\'avui',
 			'tour.steps.homeReport.text' => 'Comença\'l aquí, o continua on ho havies deixat. Es desa fins i tot sense connexió.',
-			'tour.steps.homeShortcuts.title' => 'Cants i oració',
-			'tour.steps.homeShortcuts.text' => 'Els cançoners de la comunitat i els teus retirs de 15 minuts són a un toc.',
+			'tour.steps.homeShortcuts.title' => 'Els meus espais',
+			'tour.steps.homeShortcuts.text' => 'Oració, cants, ensenyaments, notes, finances… cadascun és a un toc d\'aquí. «Mostra-ho tot» els mostra tots.',
 			'tour.steps.homeBell.title' => 'Anuncis',
 			'tour.steps.homeBell.text' => 'La campana et porta les notícies dels teus responsables; una insígnia t\'avisa quan hi ha alguna cosa nova.',
 			'tour.steps.reportsViews.title' => 'Avui, Historial, Resum',
@@ -10077,8 +10087,8 @@ extension on TranslationsCa {
 			'tour.steps.youCard.text' => 'La teva foto, el teu nom i el teu nom d\'usuari: els teus germans i germanes et troben pel nom d\'usuari.',
 			'tour.steps.youNumbers.title' => 'El teu camí',
 			'tour.steps.youNumbers.text' => 'La teva ratxa, els teus passos i el teu temps amb Déu aquest mes. Són teus: tu tries què comparteixes.',
-			'tour.steps.youDiscover.title' => 'Descobreix',
-			'tour.steps.youDiscover.text' => 'Esdeveniments, el nostre ministeri, ensenyaments en àudio i els documents de la comunitat.',
+			'tour.steps.youDiscover.title' => 'Les teves eines són a l\'inici',
+			'tour.steps.youDiscover.text' => 'Notes, finances, dejunis, lectures…: «Els meus espais» els reuneix tots.',
 			'tour.steps.youSettings.title' => 'Configuració',
 			'tour.steps.youSettings.text' => 'Recordatoris, aparença, idioma… i una manera de tornar a veure aquestes visites quan vulguis.',
 			'tour.steps.prayerToday.title' => 'L\'oració d\'avui',
@@ -10128,7 +10138,6 @@ extension on TranslationsCa {
 			'tour.steps.notificationsInbox.title' => 'Anuncis',
 			'tour.steps.notificationsInbox.text' => 'Les notícies dels teus responsables arriben aquí, amb les seves imatges i PDF.',
 			'books.title' => 'Llibres',
-			'books.moreSubtitle' => 'El catàleg de ZTF Books',
 			'books.search' => 'Títol, autor o tema',
 			'books.free' => 'Gratuït',
 			'books.freeRow' => 'Per llegir gratis',

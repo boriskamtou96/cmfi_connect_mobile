@@ -50,6 +50,7 @@ class TranslationsAf extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$af miniPlayer = _Translations$miniPlayer$af._(_root);
 	@override late final _Translations$globalSearch$af globalSearch = _Translations$globalSearch$af._(_root);
 	@override late final _Translations$home$af home = _Translations$home$af._(_root);
+	@override late final _Translations$spaces$af spaces = _Translations$spaces$af._(_root);
 	@override late final _Translations$reports$af reports = _Translations$reports$af._(_root);
 	@override late final _Translations$reminder$af reminder = _Translations$reminder$af._(_root);
 	@override late final _Translations$export$af export = _Translations$export$af._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$af extends Translations$home$fr {
 	@override String get weekTitle => 'Jou week';
 	@override String get community => 'Tans by CMFI';
 	@override String get eventsTitle => 'Geleenthede';
-	@override String get hymnsTitle => 'Liedere';
-	@override String get hymnsOpen => 'Maak die liedereboek oop';
 	@override String get continueMyReport => 'Gaan voort met my verslag';
 	@override String get startMyReport => 'Begin my verslag';
 	@override String get items => 'items';
@@ -326,7 +325,6 @@ class _Translations$home$af extends Translations$home$fr {
 	@override String get retreatsTitle => 'Retraites';
 	@override String retreatsValue({required Object n}) => '${n} van 4';
 	@override String get streakTitle => 'Reeks';
-	@override String get resume => 'Gaan voort waar jy gestop het';
 	@override String hymnNumber({required Object number}) => 'Lied nr. ${number}';
 	@override String get seeAll => 'Sien alles';
 	@override String get retreatsDone => 'Die 4 retraites van die dag is klaar';
@@ -346,9 +344,25 @@ class _Translations$home$af extends Translations$home$fr {
 		one: '${n} persoon vandag',
 		other: '${n} mense vandag',
 	);
-	@override String timeToday({required Object time}) => '${time} met God vandag';
-	@override String get timeTodayNone => 'Nog geen tyd met God vandag aangeteken nie';
 	@override String timeSpoken({required Object time}) => 'Tyd met God: ${time}';
+	@override String get myReport => 'My verslag';
+	@override String timeWithGod({required Object time}) => '${time} met God';
+}
+
+// Path: spaces
+class _Translations$spaces$af extends Translations$spaces$fr {
+	_Translations$spaces$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'My afdelings';
+	@override String get moreSubtitle => 'Notas, finansies, vasdae, lees…';
+	@override String get pray => 'Bid';
+	@override String get read => 'Lees en luister';
+	@override String get write => 'Skryf';
+	@override String get serve => 'Dien en bestuur';
+	@override late final _Translations$spaces$short$af short = _Translations$spaces$short$af._(_root);
 }
 
 // Path: reports
@@ -2080,7 +2094,6 @@ class _Translations$souls$af extends Translations$souls$fr {
 		other: '${n} mense om vandag te kontak.',
 	);
 	@override String get reminderChannel => 'Siele-opvolg';
-	@override String get moreSubtitle => 'Die mense met wie jy die Evangelie deel';
 	@override String get prayToday => 'Bid vandag vir';
 	@override String get prayerReminder => 'Herinner my elke oggend';
 	@override String get prayerReminderAt => 'Gebedsherinneringstyd';
@@ -2097,7 +2110,6 @@ class _Translations$notebook$af extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'My notaboek';
-	@override String get moreSubtitle => 'Dienste, leringe, wat jy onthou';
 	@override String get add => 'Nuwe nota';
 	@override String get search => 'Soek in my notas…';
 	@override String get empty => 'Skryf hier neer wat jy uit \'n diens of \'n lering onthou, en wat jy in die praktyk wil bring.';
@@ -2145,7 +2157,6 @@ class _Translations$sermons$af extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'My preke';
-	@override String get moreSubtitle => 'Berei jou boodskappe voor, preek en bewaar hulle';
 	@override String get add => 'Nuwe preek';
 	@override String get search => 'Soek \'n preek…';
 	@override String get empty => 'Berei hier jou volgende boodskap voor: jou raamwerk, die verse, jou notas. Preek dit dan vanaf jou foon.';
@@ -2192,7 +2203,6 @@ class _Translations$finances$af extends Translations$finances$fr {
 	@override String get reminderBody => 'Die maand loop ten einde: neem twee minute om dit voor God te hersien.';
 	@override String get reminderChannel => 'Maandelikse finansiële oorsig';
 	@override String get title => 'My finansies';
-	@override String get moreSubtitle => 'Tiende, begroting, spaargeld en skuld';
 	@override String stepOf({required Object n, required Object total}) => 'Stap ${n} van ${total}';
 	@override String get next => 'Volgende';
 	@override String get commit => 'Ek verbind my';
@@ -2331,7 +2341,6 @@ class _Translations$fasts$af extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'My vasdae';
 	@override String get intro => 'Sonder jou af vir God: kies jou vas en waarvoor jy vas. Elke dag wat jy hou, tel in jou verslag.';
-	@override String get moreSubtitle => 'Volle of gedeeltelike vas, elke dag getel';
 	@override String get kind => 'Jou vas';
 	@override Map<String, String> get kinds => {
 		'full': 'Volle vas',
@@ -2478,7 +2487,6 @@ class _Translations$menu$af extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Maak die kieslys oop';
-	@override String get discover => 'Ontdek';
 	@override String get seeProfile => 'Sien my profiel';
 }
 
@@ -2498,10 +2506,6 @@ class _Translations$me$af extends Translations$me$fr {
 	@override String get timeMonth => 'Met God hierdie maand';
 	@override String nextStep({required Object name}) => 'volgende: ${name}';
 	@override String soulsDue({required Object n}) => '${n} om weer te kontak';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
-		one: '${n} persoon',
-		other: '${n} mense',
-	);
 }
 
 // Path: invite
@@ -2526,6 +2530,7 @@ class _Translations$settings$af extends Translations$settings$fr {
 	final TranslationsAf _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Jou verslag en jou reeks bly op die tuisskerm versteek';
 	@override String get analytics => 'Help om die toep te verbeter';
 	@override String get analyticsText => 'Gebruiksstatistiek, sonder jou naam, jou nommer of wat jy skryf';
 	@override String get title => 'Instellings';
@@ -2547,7 +2552,6 @@ class _Translations$reading$af extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'My lees';
-	@override String get moreSubtitle => 'Die boeke wat jy lees, bladsy na bladsy';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
 		one: '${n} boek aan die gang',
 		other: '${n} boeke aan die gang',
@@ -2833,7 +2837,6 @@ class _Translations$books$af extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Boeke';
-	@override String get moreSubtitle => 'Die katalogus van ZTF Books';
 	@override String get search => 'Titel, skrywer of tema';
 	@override String get free => 'Gratis';
 	@override String get freeRow => 'Gratis om te lees';
@@ -3110,6 +3113,20 @@ class _Translations$globalSearch$kinds$af extends Translations$globalSearch$kind
 	@override String get documents => 'Dokumente';
 	@override String get events => 'Geleenthede';
 	@override String get prayer => 'Gebedsonderwerpe';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$af extends Translations$spaces$short$fr {
+	_Translations$spaces$short$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Notas';
+	@override String get sermons => 'Preke';
+	@override String get finances => 'Finansies';
+	@override String get fasts => 'Vasdae';
+	@override String get reading => 'Lees';
 }
 
 // Path: reports.tabs
@@ -5155,15 +5172,11 @@ class _Translations$journey$daily$af extends Translations$journey$daily$fr {
 	final TranslationsAf _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Jou 4 stappe van die dag';
-	@override String progress({required Object n}) => '${n} van 4';
-	@override String get report => 'Vul my verslag in';
-	@override String get prayer => 'Doen \'n gebedsretraite';
 	@override String get word => 'Lees \'n hoofstuk van die Bybel';
-	@override String get wordPlan => 'Lees die hoofstukke van die plan';
 	@override String get meditation => 'Mediteer oor die Woord';
 	@override String get allDone => 'Al vier stappe is gedoen. Geniet jou dag met God!';
 	@override String get done => 'Klaar';
+	@override String steps({required Object n}) => '${n} van 4 stappe';
 }
 
 // Path: journey.grace
@@ -6181,7 +6194,7 @@ class _Translations$tour$steps$homeDay$af extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Jou dag in \'n oogopslag';
-	@override String get text => 'Die goue ring vul op met jou daaglikse verslag. Langsaan: jou doelwitte, jou retraites, jou reeks en die dae van jou week.';
+	@override String get text => 'Die goue ring vul op met jou daaglikse verslag. Daaronder: die dae van jou week en jou reeks.';
 }
 
 // Path: tour.steps.homeReport
@@ -6202,8 +6215,8 @@ class _Translations$tour$steps$homeShortcuts$af extends Translations$tour$steps$
 	final TranslationsAf _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Liedere en gebed';
-	@override String get text => 'Die gemeenskap se liedereboeke en jou 15-minuut-retraites is een tik weg.';
+	@override String get title => 'My afdelings';
+	@override String get text => 'Gebed, liedere, leringe, notas, finansies… elkeen is een tik ver. “Sien alles” wys hulle almal.';
 }
 
 // Path: tour.steps.homeBell
@@ -6367,8 +6380,8 @@ class _Translations$tour$steps$youDiscover$af extends Translations$tour$steps$yo
 	final TranslationsAf _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Ontdek';
-	@override String get text => 'Geleenthede, ons bediening, oudioleringe en die gemeenskap se dokumente.';
+	@override String get title => 'Jou gereedskap is op die tuisskerm';
+	@override String get text => 'Notas, finansies, vasdae, lees…: “My afdelings” bring hulle almal bymekaar.';
 }
 
 // Path: tour.steps.youSettings
@@ -6886,8 +6899,6 @@ extension on TranslationsAf {
 			'home.weekTitle' => 'Jou week',
 			'home.community' => 'Tans by CMFI',
 			'home.eventsTitle' => 'Geleenthede',
-			'home.hymnsTitle' => 'Liedere',
-			'home.hymnsOpen' => 'Maak die liedereboek oop',
 			'home.continueMyReport' => 'Gaan voort met my verslag',
 			'home.startMyReport' => 'Begin my verslag',
 			'home.items' => 'items',
@@ -6895,7 +6906,6 @@ extension on TranslationsAf {
 			'home.retreatsTitle' => 'Retraites',
 			'home.retreatsValue' => ({required Object n}) => '${n} van 4',
 			'home.streakTitle' => 'Reeks',
-			'home.resume' => 'Gaan voort waar jy gestop het',
 			'home.hymnNumber' => ({required Object number}) => 'Lied nr. ${number}',
 			'home.seeAll' => 'Sien alles',
 			'home.retreatsDone' => 'Die 4 retraites van die dag is klaar',
@@ -6909,9 +6919,20 @@ extension on TranslationsAf {
 			'home.soulsTitle' => 'Siele om weer te kontak',
 			'home.listenTitle' => 'Lering',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} persoon vandag', other: '${n} mense vandag', ), 
-			'home.timeToday' => ({required Object time}) => '${time} met God vandag',
-			'home.timeTodayNone' => 'Nog geen tyd met God vandag aangeteken nie',
 			'home.timeSpoken' => ({required Object time}) => 'Tyd met God: ${time}',
+			'home.myReport' => 'My verslag',
+			'home.timeWithGod' => ({required Object time}) => '${time} met God',
+			'spaces.title' => 'My afdelings',
+			'spaces.moreSubtitle' => 'Notas, finansies, vasdae, lees…',
+			'spaces.pray' => 'Bid',
+			'spaces.read' => 'Lees en luister',
+			'spaces.write' => 'Skryf',
+			'spaces.serve' => 'Dien en bestuur',
+			'spaces.short.notes' => 'Notas',
+			'spaces.short.sermons' => 'Preke',
+			'spaces.short.finances' => 'Finansies',
+			'spaces.short.fasts' => 'Vasdae',
+			'spaces.short.reading' => 'Lees',
 			'reports.title' => 'Daaglikse verslag',
 			'reports.myItems' => 'My items',
 			'reports.tabs.today' => 'Vandag',
@@ -7147,6 +7168,8 @@ extension on TranslationsAf {
 			'newItem.duration' => '\'n Duur',
 			'newItem.durationHint' => 'In ure en minute',
 			'newItem.noMeasure' => 'Kies minstens een maatstaf: \'n hoeveelheid, \'n duur of albei.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Voorskou in jou verslag',
 			'newItem.previewCode' => 'KODE',
 			'newItem.previewLabel' => 'Itemnaam',
@@ -7155,8 +7178,6 @@ extension on TranslationsAf {
 			'newItem.codeTaken' => 'Hierdie kode word reeds gebruik, deur \'n standaarditem of een van jou items (selfs geargiveer).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelisasie',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Wysig die item',
 			'newItem.save' => 'Stoor',
 			'newItem.saved' => ({required Object code}) => '${code} is bygewerk.',
@@ -7661,6 +7682,8 @@ extension on TranslationsAf {
 			'premium.moreSubtitle' => 'Legstuk, jou jaar, leringe sonder internet, onbeperkte items',
 			'premium.become' => 'Kry Premium',
 			'premium.moreActive' => 'Aktief',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Ontsluit met Premium',
 			'premium.termsShort' => 'Voorwaardes',
 			'premium.crown' => 'Premium-lid',
@@ -7669,8 +7692,6 @@ extension on TranslationsAf {
 			'premium.yearTitle' => '“Jou jaar met God”',
 			'premium.yearText' => 'Die storie van jou jaar: jou getrouheid, jou gebedstyd, jou hoogtepunte, om te bewaar en te deel.',
 			'premium.freeForAll' => 'Die Bybel, gebed, retraites, die verslag en die liedere bly gratis vir almal.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Met Premium',
 			'premium.end.channel' => 'Einde van Premium',
 			'premium.end.weekTitle' => 'Jou Premium eindig binnekort',
@@ -8175,6 +8196,8 @@ extension on TranslationsAf {
 			'bible.searchHint' => '\'n Woord, of "Johannes 3:16"',
 			'bible.searchTip' => 'Soek \'n woord ("liefde") of gaan reguit na \'n gedeelte ("Psalm 23", "Johannes 3:16").',
 			'bible.searchNone' => 'Geen vers bevat hierdie woorde nie.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} vers', other: '${n} verse', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Die eerste ${n} verse',
 			'bible.searchNeedsDownload' => 'Om na woorde in die hele Bybel te soek, laai dit af. Jy kan reeds \'n gedeelte tik: "Johannes 3:16".',
@@ -8183,8 +8206,6 @@ extension on TranslationsAf {
 			'bible.searchThemesAll' => 'Sien alles',
 			'bible.open' => ({required Object reference}) => 'Maak ${reference} oop',
 			'bible.previous' => 'Vorige hoofstuk',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Volgende hoofstuk',
 			'bible.markRead' => 'Ek het hierdie hoofstuk gelees',
 			'bible.markedRead' => 'Vandag gelees',
@@ -8689,6 +8710,8 @@ extension on TranslationsAf {
 			'documents.empty' => 'Nog geen dokument nie. Die dokumente wat die gemeenskap publiseer, sal hier wys.',
 			'documents.none' => 'Geen dokument stem met jou soektog ooreen nie.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8697,8 +8720,6 @@ extension on TranslationsAf {
 			'documents.share' => 'Deel',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} dokument', other: '${n} dokumente', ), 
 			'documents.more' => 'Wys meer',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Bestuur dokumente',
 			'documents.admin.manage' => 'Bestuur dokumente',
 			'documents.admin.create' => 'Nuwe dokument',
@@ -9070,7 +9091,6 @@ extension on TranslationsAf {
 			'souls.reminderTitle' => 'Siele-opvolg',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} persoon om vandag te kontak.', other: '${n} mense om vandag te kontak.', ), 
 			'souls.reminderChannel' => 'Siele-opvolg',
-			'souls.moreSubtitle' => 'Die mense met wie jy die Evangelie deel',
 			'souls.prayToday' => 'Bid vandag vir',
 			'souls.prayerReminder' => 'Herinner my elke oggend',
 			'souls.prayerReminderAt' => 'Gebedsherinneringstyd',
@@ -9078,7 +9098,6 @@ extension on TranslationsAf {
 			'souls.prayerBody' => 'Neem \'n oomblik om vir vandag se persoon te bid.',
 			'souls.prayerChannel' => 'Gebed vir siele',
 			'notebook.title' => 'My notaboek',
-			'notebook.moreSubtitle' => 'Dienste, leringe, wat jy onthou',
 			'notebook.add' => 'Nuwe nota',
 			'notebook.search' => 'Soek in my notas…',
 			'notebook.empty' => 'Skryf hier neer wat jy uit \'n diens of \'n lering onthou, en wat jy in die praktyk wil bring.',
@@ -9117,7 +9136,6 @@ extension on TranslationsAf {
 			'notebook.saved' => 'Gestoor',
 			'notebook.resume' => 'Gaan voort met my nota',
 			'sermons.title' => 'My preke',
-			'sermons.moreSubtitle' => 'Berei jou boodskappe voor, preek en bewaar hulle',
 			'sermons.add' => 'Nuwe preek',
 			'sermons.search' => 'Soek \'n preek…',
 			'sermons.empty' => 'Berei hier jou volgende boodskap voor: jou raamwerk, die verse, jou notas. Preek dit dan vanaf jou foon.',
@@ -9162,7 +9180,6 @@ extension on TranslationsAf {
 			'finances.reminderBody' => 'Die maand loop ten einde: neem twee minute om dit voor God te hersien.',
 			'finances.reminderChannel' => 'Maandelikse finansiële oorsig',
 			'finances.title' => 'My finansies',
-			'finances.moreSubtitle' => 'Tiende, begroting, spaargeld en skuld',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Stap ${n} van ${total}',
 			'finances.next' => 'Volgende',
 			'finances.commit' => 'Ek verbind my',
@@ -9207,12 +9224,12 @@ extension on TranslationsAf {
 			'finances.income' => 'Inkomste',
 			'finances.titheDue' => 'Tiende verskuldig hierdie maand',
 			'finances.titheAhead' => 'Tiende: vooruit',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Tiende gegee',
 			'finances.offeringGiven' => 'Offergawe',
 			'finances.faithful' => 'Getrou in die tiende',
 			'finances.left' => ({required Object amount}) => '${amount} oor',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} oor die perk',
 			'finances.plannedTitle' => ({required Object name}) => 'Beplan vir “${name}”',
 			'finances.plannedLabel' => 'Bedrag beplan hierdie maand',
@@ -9588,7 +9605,6 @@ extension on TranslationsAf {
 			'finances.offline.logoutText' => 'Veranderinge wat sonder netwerk in My finansies gemaak is, is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan.',
 			'fasts.title' => 'My vasdae',
 			'fasts.intro' => 'Sonder jou af vir God: kies jou vas en waarvoor jy vas. Elke dag wat jy hou, tel in jou verslag.',
-			'fasts.moreSubtitle' => 'Volle of gedeeltelike vas, elke dag getel',
 			'fasts.kind' => 'Jou vas',
 			'fasts.kinds.full' => 'Volle vas',
 			'fasts.kinds.partial' => 'Gedeeltelike vas',
@@ -9698,15 +9714,11 @@ extension on TranslationsAf {
 			'journey.steps.firstSending.text' => 'Stuur jou verslag aan \'n owerheid in die toep.',
 			'journey.steps.firstEncouragement.title' => 'Aanmoediger',
 			'journey.steps.firstEncouragement.text' => 'Stuur \'n woord van aanmoediging aan \'n dissipel.',
-			'journey.daily.title' => 'Jou 4 stappe van die dag',
-			'journey.daily.progress' => ({required Object n}) => '${n} van 4',
-			'journey.daily.report' => 'Vul my verslag in',
-			'journey.daily.prayer' => 'Doen \'n gebedsretraite',
 			'journey.daily.word' => 'Lees \'n hoofstuk van die Bybel',
-			'journey.daily.wordPlan' => 'Lees die hoofstukke van die plan',
 			'journey.daily.meditation' => 'Mediteer oor die Woord',
 			'journey.daily.allDone' => 'Al vier stappe is gedoen. Geniet jou dag met God!',
 			'journey.daily.done' => 'Klaar',
+			'journey.daily.steps' => ({required Object n}) => '${n} van 4 stappe',
 			'journey.grace.day' => 'Dag van genade',
 			'journey.grace.used' => ({required Object day}) => 'Genadedag ${day}: jou reeks gaan voort.',
 			'journey.grace.title' => '\'n Genadedag',
@@ -9725,9 +9737,9 @@ extension on TranslationsAf {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} volle dag', other: 'nog ${n} volle dae', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} retraite', other: 'nog ${n} retraites', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} hoofstuk', other: 'nog ${n} hoofstukke', ), 
+			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} siel', other: 'nog ${n} siele', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: 'nog ${n} siel', other: 'nog ${n} siele', ), 
 			'gamification.cap.title' => 'Hierdie week se doelwit',
 			'gamification.cap.intro' => 'Kies \'n doelwit vir die week. Dit is joune, en dit eindig met die week, sonder om iets weg te neem.',
 			'gamification.cap.none' => 'Geen doelwit hierdie week nie.',
@@ -9761,7 +9773,6 @@ extension on TranslationsAf {
 			'gamification.collective.noDisciples' => 'Die pad word ook saam geloop: wanneer jy dissipels vergesel, sal hul wandel van die week hier verskyn, sonder name.',
 			'gamification.collective.anonymous' => '\'n Totaal vir die groep, sonder name en sonder \'n rangorde.',
 			'menu.open' => 'Maak die kieslys oop',
-			'menu.discover' => 'Ontdek',
 			'menu.seeProfile' => 'Sien my profiel',
 			'me.title' => 'My profiel',
 			'me.firstDay' => 'Vul jou eerste verslag in: jou reeks begin vandag.',
@@ -9772,7 +9783,6 @@ extension on TranslationsAf {
 			'me.timeMonth' => 'Met God hierdie maand',
 			'me.nextStep' => ({required Object name}) => 'volgende: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} om weer te kontak',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} persoon', other: '${n} mense', ), 
 			'invite.menuTitle' => 'Nooi vriende',
 			'invite.menuSubtitle' => '1 maand Premium elk ná hul eerste week',
 			'invite.renameWarning' => 'As jy dit verander, sal die uitnodigingskakels wat jy reeds gestuur het, ophou werk.',
@@ -9796,6 +9806,7 @@ extension on TranslationsAf {
 			'invite.field.disciple' => ({required Object name}) => '${name} word my dissipelmaker · hulle sal my verslae sien',
 			'invite.field.request' => ({required Object name}) => '${name} sal jou versoek ontvang.',
 			'invite.alreadyMember' => 'Jy het reeds \'n rekening: hierdie uitnodiging is vir nuwe lede.',
+			'settings.hideNumbersText' => 'Jou verslag en jou reeks bly op die tuisskerm versteek',
 			'settings.analytics' => 'Help om die toep te verbeter',
 			'settings.analyticsText' => 'Gebruiksstatistiek, sonder jou naam, jou nommer of wat jy skryf',
 			'settings.title' => 'Instellings',
@@ -9808,7 +9819,6 @@ extension on TranslationsAf {
 			'settings.storage' => 'Berging',
 			'settings.bibleAudio' => 'Afgelaaide oudio-Bybel',
 			'reading.title' => 'My lees',
-			'reading.moreSubtitle' => 'Die boeke wat jy lees, bladsy na bladsy',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} boek aan die gang', other: '${n} boeke aan die gang', ), 
 			'reading.add' => 'Voeg \'n boek by',
 			'reading.reading' => 'Aan die gang',
@@ -10044,11 +10054,11 @@ extension on TranslationsAf {
 			'tour.spaces.documents' => 'Ons dokumente',
 			'tour.spaces.notifications' => 'Kennisgewings',
 			'tour.steps.homeDay.title' => 'Jou dag in \'n oogopslag',
-			'tour.steps.homeDay.text' => 'Die goue ring vul op met jou daaglikse verslag. Langsaan: jou doelwitte, jou retraites, jou reeks en die dae van jou week.',
+			'tour.steps.homeDay.text' => 'Die goue ring vul op met jou daaglikse verslag. Daaronder: die dae van jou week en jou reeks.',
 			'tour.steps.homeReport.title' => 'Vandag se verslag',
 			'tour.steps.homeReport.text' => 'Begin dit hier, of gaan voort waar jy gestop het. Dit stoor selfs sonder verbinding.',
-			'tour.steps.homeShortcuts.title' => 'Liedere en gebed',
-			'tour.steps.homeShortcuts.text' => 'Die gemeenskap se liedereboeke en jou 15-minuut-retraites is een tik weg.',
+			'tour.steps.homeShortcuts.title' => 'My afdelings',
+			'tour.steps.homeShortcuts.text' => 'Gebed, liedere, leringe, notas, finansies… elkeen is een tik ver. “Sien alles” wys hulle almal.',
 			'tour.steps.homeBell.title' => 'Aankondigings',
 			'tour.steps.homeBell.text' => 'Die klokkie bring jou nuus van jou leiers; \'n kentekentjie sê vir jou wanneer daar iets nuuts is.',
 			'tour.steps.reportsViews.title' => 'Vandag, Geskiedenis, Opsomming',
@@ -10077,8 +10087,8 @@ extension on TranslationsAf {
 			'tour.steps.youCard.text' => 'Jou foto, jou naam en jou gebruikersnaam: jou broers en susters vind jou met jou gebruikersnaam.',
 			'tour.steps.youNumbers.title' => 'Jou wandel',
 			'tour.steps.youNumbers.text' => 'Jou reeks, jou stappe en jou tyd met God hierdie maand. Hulle is joune: jy kies wat jy deel.',
-			'tour.steps.youDiscover.title' => 'Ontdek',
-			'tour.steps.youDiscover.text' => 'Geleenthede, ons bediening, oudioleringe en die gemeenskap se dokumente.',
+			'tour.steps.youDiscover.title' => 'Jou gereedskap is op die tuisskerm',
+			'tour.steps.youDiscover.text' => 'Notas, finansies, vasdae, lees…: “My afdelings” bring hulle almal bymekaar.',
 			'tour.steps.youSettings.title' => 'Instellings',
 			'tour.steps.youSettings.text' => 'Herinnerings, voorkoms, taal… en \'n manier om hierdie toere weer te sien wanneer jy wil.',
 			'tour.steps.prayerToday.title' => 'Vandag se gebed',
@@ -10128,7 +10138,6 @@ extension on TranslationsAf {
 			'tour.steps.notificationsInbox.title' => 'Aankondigings',
 			'tour.steps.notificationsInbox.text' => 'Nuus van jou leiers kom hier aan, met hul prente en PDF\'e.',
 			'books.title' => 'Boeke',
-			'books.moreSubtitle' => 'Die katalogus van ZTF Books',
 			'books.search' => 'Titel, skrywer of tema',
 			'books.free' => 'Gratis',
 			'books.freeRow' => 'Gratis om te lees',

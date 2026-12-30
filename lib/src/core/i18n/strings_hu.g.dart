@@ -50,6 +50,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$hu miniPlayer = _Translations$miniPlayer$hu._(_root);
 	@override late final _Translations$globalSearch$hu globalSearch = _Translations$globalSearch$hu._(_root);
 	@override late final _Translations$home$hu home = _Translations$home$hu._(_root);
+	@override late final _Translations$spaces$hu spaces = _Translations$spaces$hu._(_root);
 	@override late final _Translations$reports$hu reports = _Translations$reports$hu._(_root);
 	@override late final _Translations$reminder$hu reminder = _Translations$reminder$hu._(_root);
 	@override late final _Translations$export$hu export = _Translations$export$hu._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$hu extends Translations$home$fr {
 	@override String get weekTitle => 'A heted';
 	@override String get community => 'Most a CMFI-ben';
 	@override String get eventsTitle => 'Események';
-	@override String get hymnsTitle => 'Énekek';
-	@override String get hymnsOpen => 'Énekeskönyv megnyitása';
 	@override String get continueMyReport => 'Jelentésem folytatása';
 	@override String get startMyReport => 'Jelentésem megkezdése';
 	@override String get items => 'elem';
@@ -326,7 +325,6 @@ class _Translations$home$hu extends Translations$home$fr {
 	@override String get retreatsTitle => 'Lelkigyakorlatok';
 	@override String retreatsValue({required Object n}) => '${n} / 4';
 	@override String get streakTitle => 'Sorozat';
-	@override String get resume => 'Folytasd, ahol abbahagytad';
 	@override String hymnNumber({required Object number}) => '${number}. ének';
 	@override String get seeAll => 'Mind';
 	@override String get retreatsDone => 'A nap 4 lelkigyakorlata elkészült';
@@ -346,9 +344,25 @@ class _Translations$home$hu extends Translations$home$fr {
 		one: '${n} személy ma',
 		other: '${n} személy ma',
 	);
-	@override String timeToday({required Object time}) => 'Ma ${time} Istennel';
-	@override String get timeTodayNone => 'Ma még nincs feljegyzett idő Istennel';
 	@override String timeSpoken({required Object time}) => 'Idő Istennel: ${time}';
+	@override String get myReport => 'A jelentésem';
+	@override String timeWithGod({required Object time}) => '${time} Istennel';
+}
+
+// Path: spaces
+class _Translations$spaces$hu extends Translations$spaces$fr {
+	_Translations$spaces$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Területeim';
+	@override String get moreSubtitle => 'Jegyzetek, pénzügyek, böjtök, olvasás…';
+	@override String get pray => 'Imádkozás';
+	@override String get read => 'Olvasás és hallgatás';
+	@override String get write => 'Írás';
+	@override String get serve => 'Szolgálat és kezelés';
+	@override late final _Translations$spaces$short$hu short = _Translations$spaces$short$hu._(_root);
 }
 
 // Path: reports
@@ -2080,7 +2094,6 @@ class _Translations$souls$hu extends Translations$souls$fr {
 		other: '${n} személyt kell ma felkeresni.',
 	);
 	@override String get reminderChannel => 'Lelkek gondozása';
-	@override String get moreSubtitle => 'Akikkel megosztod az evangéliumot';
 	@override String get prayToday => 'Ma imádkozz érte';
 	@override String get prayerReminder => 'Emlékeztess minden reggel';
 	@override String get prayerReminderAt => 'Imaemlékeztető ideje';
@@ -2097,7 +2110,6 @@ class _Translations$notebook$hu extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'A jegyzetfüzetem';
-	@override String get moreSubtitle => 'Istentiszteletek, tanítások, amit megőrzöl';
 	@override String get add => 'Új jegyzet';
 	@override String get search => 'Keresés a jegyzeteimben…';
 	@override String get empty => 'Írd le ide, mit viszel magaddal egy istentiszteletből vagy tanításból, és mit szeretnél megvalósítani.';
@@ -2145,7 +2157,6 @@ class _Translations$sermons$hu extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Prédikációim';
-	@override String get moreSubtitle => 'Készítsd el, hirdesd és őrizd meg üzeneteidet';
 	@override String get add => 'Új prédikáció';
 	@override String get search => 'Prédikáció keresése…';
 	@override String get empty => 'Készítsd el itt a következő üzenetedet: a vázlatot, az igeverseket, a jegyzeteidet. Aztán hirdesd a telefonodról.';
@@ -2192,7 +2203,6 @@ class _Translations$finances$hu extends Translations$finances$fr {
 	@override String get reminderBody => 'Véget ér a hónap: szánj rá két percet, hogy Isten előtt áttekintsd.';
 	@override String get reminderChannel => 'Havi pénzügyi áttekintés';
 	@override String get title => 'Pénzügyeim';
-	@override String get moreSubtitle => 'Tized, költségvetés, megtakarítás és adósságok';
 	@override String stepOf({required Object n, required Object total}) => '${n}. lépés / ${total}';
 	@override String get next => 'Tovább';
 	@override String get commit => 'Vállalom';
@@ -2331,7 +2341,6 @@ class _Translations$fasts$hu extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Böjtjeim';
 	@override String get intro => 'Válaszd el magad Istennek: válaszd ki a böjtöd és azt, hogy miért böjtölsz. Minden megtartott nap beleszámít a jelentésedbe.';
-	@override String get moreSubtitle => 'Teljes vagy részleges böjt, naponta számolva';
 	@override String get kind => 'A böjtöd';
 	@override Map<String, String> get kinds => {
 		'full': 'Teljes böjt',
@@ -2478,7 +2487,6 @@ class _Translations$menu$hu extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Menü megnyitása';
-	@override String get discover => 'Felfedezés';
 	@override String get seeProfile => 'Profilom megtekintése';
 }
 
@@ -2498,10 +2506,6 @@ class _Translations$me$hu extends Translations$me$fr {
 	@override String get timeMonth => 'Istennel ebben a hónapban';
 	@override String nextStep({required Object name}) => 'következő: ${name}';
 	@override String soulsDue({required Object n}) => '${n} újra felkeresendő';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
-		one: '${n} személy',
-		other: '${n} személy',
-	);
 }
 
 // Path: invite
@@ -2526,6 +2530,7 @@ class _Translations$settings$hu extends Translations$settings$fr {
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'A jelentésed és a sorozatod rejtve marad a kezdőlapon';
 	@override String get analytics => 'Segíts fejleszteni az alkalmazást';
 	@override String get analyticsText => 'Használati statisztikák, a neved, a számod és az általad írt tartalom nélkül';
 	@override String get title => 'Beállítások';
@@ -2547,7 +2552,6 @@ class _Translations$reading$hu extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Olvasmányaim';
-	@override String get moreSubtitle => 'A könyvek, amelyeket olvasol, oldalról oldalra';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: '${n} könyv folyamatban',
 		other: '${n} könyv folyamatban',
@@ -2833,7 +2837,6 @@ class _Translations$books$hu extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Könyvek';
-	@override String get moreSubtitle => 'A ZTF Books katalógusa';
 	@override String get search => 'Cím, szerző vagy téma';
 	@override String get free => 'Ingyenes';
 	@override String get freeRow => 'Ingyen olvasható';
@@ -3110,6 +3113,20 @@ class _Translations$globalSearch$kinds$hu extends Translations$globalSearch$kind
 	@override String get documents => 'Dokumentumok';
 	@override String get events => 'Események';
 	@override String get prayer => 'Imatémák';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$hu extends Translations$spaces$short$fr {
+	_Translations$spaces$short$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Jegyzetek';
+	@override String get sermons => 'Prédikációk';
+	@override String get finances => 'Pénzügyek';
+	@override String get fasts => 'Böjtök';
+	@override String get reading => 'Olvasás';
 }
 
 // Path: reports.tabs
@@ -5157,15 +5174,11 @@ class _Translations$journey$daily$hu extends Translations$journey$daily$fr {
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'A nap 4 lépése';
-	@override String progress({required Object n}) => '${n} / 4';
-	@override String get report => 'Jelentésem kitöltése';
-	@override String get prayer => 'Imádsági lelkigyakorlat végzése';
 	@override String get word => 'Egy bibliai fejezet elolvasása';
-	@override String get wordPlan => 'A terv fejezeteinek elolvasása';
 	@override String get meditation => 'Elmélkedés az Igén';
 	@override String get allDone => 'Mind a négy lépés kész. Áldott napot Istennel!';
 	@override String get done => 'Kész';
+	@override String steps({required Object n}) => '${n} / 4 lépés';
 }
 
 // Path: journey.grace
@@ -6183,7 +6196,7 @@ class _Translations$tour$steps$homeDay$hu extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'A napod egy pillantásra';
-	@override String get text => 'Az aranygyűrű a napi jelentéseddel telik meg. Mellette: a céljaid, a lelkigyakorlataid, a sorozatod és a heted napjai.';
+	@override String get text => 'Az aranygyűrű a napi jelentéseddel telik meg. Alatta: a heted napjai és a sorozatod.';
 }
 
 // Path: tour.steps.homeReport
@@ -6204,8 +6217,8 @@ class _Translations$tour$steps$homeShortcuts$hu extends Translations$tour$steps$
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Énekek és ima';
-	@override String get text => 'A közösség énekeskönyvei és a 15 perces lelkigyakorlataid egy koppintásra vannak.';
+	@override String get title => 'Területeim';
+	@override String get text => 'Ima, énekek, tanítások, jegyzetek, pénzügyek… mind egy érintésre van. A „Mind” mindet megmutatja.';
 }
 
 // Path: tour.steps.homeBell
@@ -6369,8 +6382,8 @@ class _Translations$tour$steps$youDiscover$hu extends Translations$tour$steps$yo
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Felfedezés';
-	@override String get text => 'Események, szolgálatunk, hangos tanítások és a közösség dokumentumai.';
+	@override String get title => 'Az eszközeid a kezdőlapon vannak';
+	@override String get text => 'Jegyzetek, pénzügyek, böjtök, olvasás…: a „Területeim” mindet összegyűjti.';
 }
 
 // Path: tour.steps.youSettings
@@ -6888,8 +6901,6 @@ extension on TranslationsHu {
 			'home.weekTitle' => 'A heted',
 			'home.community' => 'Most a CMFI-ben',
 			'home.eventsTitle' => 'Események',
-			'home.hymnsTitle' => 'Énekek',
-			'home.hymnsOpen' => 'Énekeskönyv megnyitása',
 			'home.continueMyReport' => 'Jelentésem folytatása',
 			'home.startMyReport' => 'Jelentésem megkezdése',
 			'home.items' => 'elem',
@@ -6897,7 +6908,6 @@ extension on TranslationsHu {
 			'home.retreatsTitle' => 'Lelkigyakorlatok',
 			'home.retreatsValue' => ({required Object n}) => '${n} / 4',
 			'home.streakTitle' => 'Sorozat',
-			'home.resume' => 'Folytasd, ahol abbahagytad',
 			'home.hymnNumber' => ({required Object number}) => '${number}. ének',
 			'home.seeAll' => 'Mind',
 			'home.retreatsDone' => 'A nap 4 lelkigyakorlata elkészült',
@@ -6911,9 +6921,20 @@ extension on TranslationsHu {
 			'home.soulsTitle' => 'Lelkek, akiket újra fel kell keresni',
 			'home.listenTitle' => 'Tanítások',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} személy ma', other: '${n} személy ma', ), 
-			'home.timeToday' => ({required Object time}) => 'Ma ${time} Istennel',
-			'home.timeTodayNone' => 'Ma még nincs feljegyzett idő Istennel',
 			'home.timeSpoken' => ({required Object time}) => 'Idő Istennel: ${time}',
+			'home.myReport' => 'A jelentésem',
+			'home.timeWithGod' => ({required Object time}) => '${time} Istennel',
+			'spaces.title' => 'Területeim',
+			'spaces.moreSubtitle' => 'Jegyzetek, pénzügyek, böjtök, olvasás…',
+			'spaces.pray' => 'Imádkozás',
+			'spaces.read' => 'Olvasás és hallgatás',
+			'spaces.write' => 'Írás',
+			'spaces.serve' => 'Szolgálat és kezelés',
+			'spaces.short.notes' => 'Jegyzetek',
+			'spaces.short.sermons' => 'Prédikációk',
+			'spaces.short.finances' => 'Pénzügyek',
+			'spaces.short.fasts' => 'Böjtök',
+			'spaces.short.reading' => 'Olvasás',
 			'reports.title' => 'Napi jelentés',
 			'reports.myItems' => 'Elemeim',
 			'reports.tabs.today' => 'Ma',
@@ -7149,6 +7170,8 @@ extension on TranslationsHu {
 			'newItem.duration' => 'Időtartamot',
 			'newItem.durationHint' => 'Órában és percben',
 			'newItem.noMeasure' => 'Válassz legalább egy mérést: mennyiséget, időtartamot vagy mindkettőt.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Előnézet a jelentésedben',
 			'newItem.previewCode' => 'KÓD',
 			'newItem.previewLabel' => 'Az elem neve',
@@ -7157,8 +7180,6 @@ extension on TranslationsHu {
 			'newItem.codeTaken' => 'Ezt a kódot már használja egy alap elem vagy valamelyik elemed (akár archivált is).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evangelizáció',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Elem szerkesztése',
 			'newItem.save' => 'Mentés',
 			'newItem.saved' => ({required Object code}) => '${code} frissítve.',
@@ -7663,6 +7684,8 @@ extension on TranslationsHu {
 			'premium.moreSubtitle' => 'Widget, az éved, offline tanítások, korlátlan elemek',
 			'premium.become' => 'Premiumra váltok',
 			'premium.moreActive' => 'Aktív',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Feloldás a Premiummal',
 			'premium.termsShort' => 'Feltételek',
 			'premium.crown' => 'Premium tag',
@@ -7671,8 +7694,6 @@ extension on TranslationsHu {
 			'premium.yearTitle' => '„Az évem Istennel”',
 			'premium.yearText' => 'Az éved története: a hűséged, az imaidőd, a kiemelkedő pillanataid, megtartásra és megosztásra.',
 			'premium.freeForAll' => 'A Biblia, az ima, a lelkigyakorlatok, a jelentés és az énekek mindenki számára ingyenesek maradnak.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'A Premiummal',
 			'premium.end.channel' => 'A Premium vége',
 			'premium.end.weekTitle' => 'A Premiumod hamarosan lejár',
@@ -8177,6 +8198,8 @@ extension on TranslationsHu {
 			'bible.searchHint' => 'Egy szó vagy „János 3,16”',
 			'bible.searchTip' => 'Keress egy szót („szeretet”), vagy ugorj közvetlenül egy igeszakaszra („Zsoltárok 23”, „János 3,16”).',
 			'bible.searchNone' => 'Egy vers sem tartalmazza ezeket a szavakat.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} vers', other: '${n} vers', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Az első ${n} vers',
 			'bible.searchNeedsDownload' => 'Ha az egész Bibliában szavakra szeretnél keresni, töltsd le. Igehelyet már most beírhatsz: „János 3,16”.',
@@ -8185,8 +8208,6 @@ extension on TranslationsHu {
 			'bible.searchThemesAll' => 'Összes megtekintése',
 			'bible.open' => ({required Object reference}) => '${reference} megnyitása',
 			'bible.previous' => 'Előző fejezet',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Következő fejezet',
 			'bible.markRead' => 'Elolvastam ezt a fejezetet',
 			'bible.markedRead' => 'Ma elolvasva',
@@ -8691,6 +8712,8 @@ extension on TranslationsHu {
 			'documents.empty' => 'Még nincs dokumentum. A közösség által közzétett dokumentumok itt jelennek meg.',
 			'documents.none' => 'A keresésnek egy dokumentum sem felel meg.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8699,8 +8722,6 @@ extension on TranslationsHu {
 			'documents.share' => 'Megosztás',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} dokumentum', other: '${n} dokumentum', ), 
 			'documents.more' => 'Több megjelenítése',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Dokumentumok kezelése',
 			'documents.admin.manage' => 'Dokumentumok kezelése',
 			'documents.admin.create' => 'Új dokumentum',
@@ -9072,7 +9093,6 @@ extension on TranslationsHu {
 			'souls.reminderTitle' => 'Lelkek gondozása',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} személyt kell ma felkeresni.', other: '${n} személyt kell ma felkeresni.', ), 
 			'souls.reminderChannel' => 'Lelkek gondozása',
-			'souls.moreSubtitle' => 'Akikkel megosztod az evangéliumot',
 			'souls.prayToday' => 'Ma imádkozz érte',
 			'souls.prayerReminder' => 'Emlékeztess minden reggel',
 			'souls.prayerReminderAt' => 'Imaemlékeztető ideje',
@@ -9080,7 +9100,6 @@ extension on TranslationsHu {
 			'souls.prayerBody' => 'Szánj egy pillanatot a mai személyért való imára.',
 			'souls.prayerChannel' => 'Ima a lelkekért',
 			'notebook.title' => 'A jegyzetfüzetem',
-			'notebook.moreSubtitle' => 'Istentiszteletek, tanítások, amit megőrzöl',
 			'notebook.add' => 'Új jegyzet',
 			'notebook.search' => 'Keresés a jegyzeteimben…',
 			'notebook.empty' => 'Írd le ide, mit viszel magaddal egy istentiszteletből vagy tanításból, és mit szeretnél megvalósítani.',
@@ -9119,7 +9138,6 @@ extension on TranslationsHu {
 			'notebook.saved' => 'Mentve',
 			'notebook.resume' => 'Jegyzetem folytatása',
 			'sermons.title' => 'Prédikációim',
-			'sermons.moreSubtitle' => 'Készítsd el, hirdesd és őrizd meg üzeneteidet',
 			'sermons.add' => 'Új prédikáció',
 			'sermons.search' => 'Prédikáció keresése…',
 			'sermons.empty' => 'Készítsd el itt a következő üzenetedet: a vázlatot, az igeverseket, a jegyzeteidet. Aztán hirdesd a telefonodról.',
@@ -9164,7 +9182,6 @@ extension on TranslationsHu {
 			'finances.reminderBody' => 'Véget ér a hónap: szánj rá két percet, hogy Isten előtt áttekintsd.',
 			'finances.reminderChannel' => 'Havi pénzügyi áttekintés',
 			'finances.title' => 'Pénzügyeim',
-			'finances.moreSubtitle' => 'Tized, költségvetés, megtakarítás és adósságok',
 			'finances.stepOf' => ({required Object n, required Object total}) => '${n}. lépés / ${total}',
 			'finances.next' => 'Tovább',
 			'finances.commit' => 'Vállalom',
@@ -9209,12 +9226,12 @@ extension on TranslationsHu {
 			'finances.income' => 'Jövedelem',
 			'finances.titheDue' => 'E havi esedékes tized',
 			'finances.titheAhead' => 'Tized: előre megadva',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Megadott tized',
 			'finances.offeringGiven' => 'Adomány',
 			'finances.faithful' => 'Hűséges a tizedben',
 			'finances.left' => ({required Object amount}) => '${amount} maradt',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Túllépés: ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Tervezett: „${name}”',
 			'finances.plannedLabel' => 'E hónapra tervezett összeg',
@@ -9592,7 +9609,6 @@ extension on TranslationsHu {
 			'finances.offline.logoutText' => 'A Pénzügyeimben hálózat nélkül végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek.',
 			'fasts.title' => 'Böjtjeim',
 			'fasts.intro' => 'Válaszd el magad Istennek: válaszd ki a böjtöd és azt, hogy miért böjtölsz. Minden megtartott nap beleszámít a jelentésedbe.',
-			'fasts.moreSubtitle' => 'Teljes vagy részleges böjt, naponta számolva',
 			'fasts.kind' => 'A böjtöd',
 			'fasts.kinds.full' => 'Teljes böjt',
 			'fasts.kinds.partial' => 'Részleges böjt',
@@ -9702,15 +9718,11 @@ extension on TranslationsHu {
 			'journey.steps.firstSending.text' => 'Küldd el a jelentésedet egy vezetődnek az alkalmazásban.',
 			'journey.steps.firstEncouragement.title' => 'Buzdító',
 			'journey.steps.firstEncouragement.text' => 'Küldj egy buzdító szót egy tanítványnak.',
-			'journey.daily.title' => 'A nap 4 lépése',
-			'journey.daily.progress' => ({required Object n}) => '${n} / 4',
-			'journey.daily.report' => 'Jelentésem kitöltése',
-			'journey.daily.prayer' => 'Imádsági lelkigyakorlat végzése',
 			'journey.daily.word' => 'Egy bibliai fejezet elolvasása',
-			'journey.daily.wordPlan' => 'A terv fejezeteinek elolvasása',
 			'journey.daily.meditation' => 'Elmélkedés az Igén',
 			'journey.daily.allDone' => 'Mind a négy lépés kész. Áldott napot Istennel!',
 			'journey.daily.done' => 'Kész',
+			'journey.daily.steps' => ({required Object n}) => '${n} / 4 lépés',
 			'journey.grace.day' => 'Kegyelem napja',
 			'journey.grace.used' => ({required Object day}) => 'Kegyelem napja (${day}): a sorozatod folytatódik.',
 			'journey.grace.title' => 'Kegyelem napja',
@@ -9727,9 +9739,9 @@ extension on TranslationsHu {
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} lépés', other: 'még ${n} lépés', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} nap', other: 'még ${n} nap', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} teljes nap', other: 'még ${n} teljes nap', ), 
+			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} lelkigyakorlat', other: 'még ${n} lelkigyakorlat', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} lelkigyakorlat', other: 'még ${n} lelkigyakorlat', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} fejezet', other: 'még ${n} fejezet', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'még ${n} lélek', other: 'még ${n} lélek', ), 
 			'gamification.cap.title' => 'A heti célod',
@@ -9765,7 +9777,6 @@ extension on TranslationsHu {
 			'gamification.collective.noDisciples' => 'Az utat együtt is járjuk: amikor tanítványokat kísérsz, a heti útjuk itt jelenik meg, nevek nélkül.',
 			'gamification.collective.anonymous' => 'A csoport összesítése, nevek és rangsor nélkül.',
 			'menu.open' => 'Menü megnyitása',
-			'menu.discover' => 'Felfedezés',
 			'menu.seeProfile' => 'Profilom megtekintése',
 			'me.title' => 'Profilom',
 			'me.firstDay' => 'Töltsd ki az első jelentésedet: a sorozatod ma kezdődik.',
@@ -9776,7 +9787,6 @@ extension on TranslationsHu {
 			'me.timeMonth' => 'Istennel ebben a hónapban',
 			'me.nextStep' => ({required Object name}) => 'következő: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} újra felkeresendő',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} személy', other: '${n} személy', ), 
 			'invite.menuTitle' => 'Barátok meghívása',
 			'invite.menuSubtitle' => '1 hónap Premium mindkettőtöknek az első hetük után',
 			'invite.renameWarning' => 'Ha módosítod, a már elküldött meghívólinkjeid nem fognak működni.',
@@ -9800,6 +9810,7 @@ extension on TranslationsHu {
 			'invite.field.disciple' => ({required Object name}) => '${name} lesz a tanítványozóm · látni fogja a jelentéseimet',
 			'invite.field.request' => ({required Object name}) => '${name} megkapja a kérésedet.',
 			'invite.alreadyMember' => 'Már van fiókod: ez a meghívó új tagoknak szól.',
+			'settings.hideNumbersText' => 'A jelentésed és a sorozatod rejtve marad a kezdőlapon',
 			'settings.analytics' => 'Segíts fejleszteni az alkalmazást',
 			'settings.analyticsText' => 'Használati statisztikák, a neved, a számod és az általad írt tartalom nélkül',
 			'settings.title' => 'Beállítások',
@@ -9812,7 +9823,6 @@ extension on TranslationsHu {
 			'settings.storage' => 'Tárhely',
 			'settings.bibleAudio' => 'Letöltött hangoskönyv-Biblia',
 			'reading.title' => 'Olvasmányaim',
-			'reading.moreSubtitle' => 'A könyvek, amelyeket olvasol, oldalról oldalra',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} könyv folyamatban', other: '${n} könyv folyamatban', ), 
 			'reading.add' => 'Könyv hozzáadása',
 			'reading.reading' => 'Folyamatban',
@@ -10048,11 +10058,11 @@ extension on TranslationsHu {
 			'tour.spaces.documents' => 'Dokumentumaink',
 			'tour.spaces.notifications' => 'Értesítések',
 			'tour.steps.homeDay.title' => 'A napod egy pillantásra',
-			'tour.steps.homeDay.text' => 'Az aranygyűrű a napi jelentéseddel telik meg. Mellette: a céljaid, a lelkigyakorlataid, a sorozatod és a heted napjai.',
+			'tour.steps.homeDay.text' => 'Az aranygyűrű a napi jelentéseddel telik meg. Alatta: a heted napjai és a sorozatod.',
 			'tour.steps.homeReport.title' => 'A mai jelentés',
 			'tour.steps.homeReport.text' => 'Itt kezdheted el, vagy folytathatod, ahol abbahagytad. Kapcsolat nélkül is elmentődik.',
-			'tour.steps.homeShortcuts.title' => 'Énekek és ima',
-			'tour.steps.homeShortcuts.text' => 'A közösség énekeskönyvei és a 15 perces lelkigyakorlataid egy koppintásra vannak.',
+			'tour.steps.homeShortcuts.title' => 'Területeim',
+			'tour.steps.homeShortcuts.text' => 'Ima, énekek, tanítások, jegyzetek, pénzügyek… mind egy érintésre van. A „Mind” mindet megmutatja.',
 			'tour.steps.homeBell.title' => 'Hirdetések',
 			'tour.steps.homeBell.text' => 'A csengő a vezetőid híreit hozza; egy jelvény jelzi, ha van valami új.',
 			'tour.steps.reportsViews.title' => 'Ma, Előzmények, Összegzés',
@@ -10081,8 +10091,8 @@ extension on TranslationsHu {
 			'tour.steps.youCard.text' => 'A fotód, a neved és a felhasználóneved: a testvéreid a felhasználóneveddel találnak meg.',
 			'tour.steps.youNumbers.title' => 'Az utad',
 			'tour.steps.youNumbers.text' => 'A sorozatod, a lépéseid és az ebben a hónapban Istennel töltött idő. A tieid: te döntöd el, mit osztasz meg.',
-			'tour.steps.youDiscover.title' => 'Felfedezés',
-			'tour.steps.youDiscover.text' => 'Események, szolgálatunk, hangos tanítások és a közösség dokumentumai.',
+			'tour.steps.youDiscover.title' => 'Az eszközeid a kezdőlapon vannak',
+			'tour.steps.youDiscover.text' => 'Jegyzetek, pénzügyek, böjtök, olvasás…: a „Területeim” mindet összegyűjti.',
 			'tour.steps.youSettings.title' => 'Beállítások',
 			'tour.steps.youSettings.text' => 'Emlékeztetők, megjelenés, nyelv… és egy mód, hogy bármikor újra megnézd ezeket a bemutatókat.',
 			'tour.steps.prayerToday.title' => 'A mai ima',
@@ -10132,7 +10142,6 @@ extension on TranslationsHu {
 			'tour.steps.notificationsInbox.title' => 'Hirdetések',
 			'tour.steps.notificationsInbox.text' => 'A vezetőid hírei itt érkeznek meg, képeikkel és PDF-jeikkel.',
 			'books.title' => 'Könyvek',
-			'books.moreSubtitle' => 'A ZTF Books katalógusa',
 			'books.search' => 'Cím, szerző vagy téma',
 			'books.free' => 'Ingyenes',
 			'books.freeRow' => 'Ingyen olvasható',

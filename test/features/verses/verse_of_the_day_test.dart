@@ -7,7 +7,7 @@ import 'package:cmfi_connect/src/core/services/verse_images.dart';
 import 'package:cmfi_connect/src/core/theme/app_icons.dart';
 import 'package:cmfi_connect/src/core/widgets/verse_share/verse_share_background.dart';
 import 'package:cmfi_connect/src/core/widgets/verse_share/verse_share_style.dart';
-import 'package:cmfi_connect/src/features/home/presentation/home_screen.dart';
+import 'package:cmfi_connect/src/features/home/presentation/widgets/home_summary.dart';
 import 'package:cmfi_connect/src/features/verses/application/verse_of_the_day.dart';
 import 'package:cmfi_connect/src/features/verses/domain/verse.dart';
 import 'package:flutter/material.dart';
@@ -81,7 +81,8 @@ void main() {
 
     await scrollTo(tester, find.byTooltip('Partager le verset'));
     expect(find.text(today['text'] as String), findsOneWidget);
-    expect(find.text(today['ref'] as String), findsOneWidget);
+    // on the card, and in « Méditer la Parole »
+    expect(find.text(today['ref'] as String), findsNWidgets(2));
 
     await tester.tap(find.byTooltip('Partager le verset'));
     await tester.pumpAndSettle();
@@ -93,7 +94,8 @@ void main() {
       VerseShareStyle.quote,
     );
     expect(find.text(quote), findsOneWidget);
-    expect(find.text(today['ref'] as String), findsNWidgets(2));
+    // and on the image
+    expect(find.text(today['ref'] as String), findsNWidgets(3));
     expect(find.text('VERSET DU JOUR'), findsNothing);
     expect(find.text('CMFI Connect'), findsOneWidget);
     // the Bible stays on the card of the home, not on the image
@@ -110,7 +112,7 @@ void main() {
     expect(find.text(quote), findsNothing);
     expect(find.text('VERSET DU JOUR'), findsOneWidget);
     expect(find.text(today['text'] as String), findsNWidgets(2));
-    expect(find.text(today['ref'] as String), findsNWidgets(2));
+    expect(find.text(today['ref'] as String), findsNWidgets(3));
     expect(find.text('CMFI Connect'), findsOneWidget);
     // the link goes with the image, never on it
     expect(find.text('cmfi-connect.com'), findsNothing);

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import '../../helpers/app_fonts.dart';
 import '../../helpers/pump_app.dart';
 
 void main() {
@@ -175,5 +176,25 @@ void main() {
     // above the home indicator
     expect(tester.getBottomLeft(banner).dy, screenHeight - 34);
     expect(find.text('Terminer'), findsOneWidget);
+  });
+
+  testWidgets('Android, 360 dp wide: every label on one line', (tester) async {
+    await tester.runAsync(loadAppFonts);
+    await pumpApp(tester, token: 't');
+    tester.view.physicalSize =
+        const Size(360, 780) * tester.view.devicePixelRatio;
+    await tester.pumpAndSettle();
+    final heights = {
+      for (final label in ['Accueil', 'Compte rendu', 'Jeux', 'Bible', 'Vous'])
+        tester
+            .getSize(
+              find.descendant(
+                of: find.byType(AppTabBar),
+                matching: find.text(label),
+              ),
+            )
+            .height,
+    };
+    expect(heights, hasLength(1));
   });
 }

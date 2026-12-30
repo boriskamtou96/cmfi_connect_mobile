@@ -33,10 +33,7 @@ void main() {
       teachingFiles: files,
       initialPreferences: preferences,
     );
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Enseignements'));
-    await tester.tap(inMenu('Enseignements'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Enseignements');
     return app;
   }
 
@@ -231,12 +228,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Retour'));
     await tester.pumpAndSettle();
-    await openMenu(tester);
-    // the mini player above the tabs takes some of the screen
-    await tester.ensureVisible(inMenu('Enseignements'));
-    await tester.pumpAndSettle();
-    await tester.tap(inMenu('Enseignements'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Enseignements');
     expect(
       find.text('Sans réseau : voici les messages gardés sur ton téléphone.'),
       findsOneWidget,

@@ -50,6 +50,7 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$el miniPlayer = _Translations$miniPlayer$el._(_root);
 	@override late final _Translations$globalSearch$el globalSearch = _Translations$globalSearch$el._(_root);
 	@override late final _Translations$home$el home = _Translations$home$el._(_root);
+	@override late final _Translations$spaces$el spaces = _Translations$spaces$el._(_root);
 	@override late final _Translations$reports$el reports = _Translations$reports$el._(_root);
 	@override late final _Translations$reminder$el reminder = _Translations$reminder$el._(_root);
 	@override late final _Translations$export$el export = _Translations$export$el._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$el extends Translations$home$fr {
 	@override String get weekTitle => 'Η εβδομάδα σου';
 	@override String get community => 'Αυτή τη στιγμή στο CMFI';
 	@override String get eventsTitle => 'Εκδηλώσεις';
-	@override String get hymnsTitle => 'Ύμνοι';
-	@override String get hymnsOpen => 'Άνοιξε το βιβλίο ύμνων';
 	@override String get continueMyReport => 'Συνέχεια της αναφοράς μου';
 	@override String get startMyReport => 'Ξεκίνα την αναφορά μου';
 	@override String get items => 'στοιχεία';
@@ -326,7 +325,6 @@ class _Translations$home$el extends Translations$home$fr {
 	@override String get retreatsTitle => 'Αναχωρήσεις';
 	@override String retreatsValue({required Object n}) => '${n} από 4';
 	@override String get streakTitle => 'Σερί';
-	@override String get resume => 'Συνέχισε από εκεί που σταμάτησες';
 	@override String hymnNumber({required Object number}) => 'Ύμνος αρ. ${number}';
 	@override String get seeAll => 'Δες όλα';
 	@override String get retreatsDone => 'Οι 4 αναχωρήσεις της ημέρας ολοκληρώθηκαν';
@@ -346,9 +344,25 @@ class _Translations$home$el extends Translations$home$fr {
 		one: '${n} άτομο σήμερα',
 		other: '${n} άτομα σήμερα',
 	);
-	@override String timeToday({required Object time}) => '${time} με τον Θεό σήμερα';
-	@override String get timeTodayNone => 'Δεν έχει καταγραφεί ακόμη χρόνος με τον Θεό σήμερα';
 	@override String timeSpoken({required Object time}) => 'Χρόνος με τον Θεό: ${time}';
+	@override String get myReport => 'Η αναφορά μου';
+	@override String timeWithGod({required Object time}) => '${time} με τον Θεό';
+}
+
+// Path: spaces
+class _Translations$spaces$el extends Translations$spaces$fr {
+	_Translations$spaces$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Οι χώροι μου';
+	@override String get moreSubtitle => 'Σημειώσεις, οικονομικά, νηστείες, ανάγνωση…';
+	@override String get pray => 'Προσευχή';
+	@override String get read => 'Διάβασε και άκουσε';
+	@override String get write => 'Γράψε';
+	@override String get serve => 'Διακονία και διαχείριση';
+	@override late final _Translations$spaces$short$el short = _Translations$spaces$short$el._(_root);
 }
 
 // Path: reports
@@ -2080,7 +2094,6 @@ class _Translations$souls$el extends Translations$souls$fr {
 		other: '${n} άτομα για επικοινωνία σήμερα.',
 	);
 	@override String get reminderChannel => 'Παρακολούθηση ψυχών';
-	@override String get moreSubtitle => 'Οι άνθρωποι με τους οποίους μοιράζεσαι το Ευαγγέλιο';
 	@override String get prayToday => 'Σήμερα, προσευχήσου για';
 	@override String get prayerReminder => 'Υπενθύμιση κάθε πρωί';
 	@override String get prayerReminderAt => 'Ώρα υπενθύμισης προσευχής';
@@ -2097,7 +2110,6 @@ class _Translations$notebook$el extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Το σημειωματάριό μου';
-	@override String get moreSubtitle => 'Συναθροίσεις, διδασκαλίες, ό,τι κρατάς';
 	@override String get add => 'Νέα σημείωση';
 	@override String get search => 'Αναζήτηση στις σημειώσεις μου…';
 	@override String get empty => 'Γράψε εδώ ό,τι κρατάς από μια συνάθροιση ή μια διδασκαλία και ό,τι θέλεις να κάνεις πράξη.';
@@ -2145,7 +2157,6 @@ class _Translations$sermons$el extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Τα κηρύγματά μου';
-	@override String get moreSubtitle => 'Ετοίμασε, κήρυξε και κράτησε τα μηνύματά σου';
 	@override String get add => 'Νέο κήρυγμα';
 	@override String get search => 'Αναζήτησε κήρυγμα…';
 	@override String get empty => 'Ετοίμασε εδώ το επόμενο μήνυμά σου: το σχέδιο, τα εδάφια, τις σημειώσεις σου. Μετά κήρυξέ το από το κινητό σου.';
@@ -2192,7 +2203,6 @@ class _Translations$finances$el extends Translations$finances$fr {
 	@override String get reminderBody => 'Ο μήνας τελειώνει: αφιέρωσε δύο λεπτά για να τον εξετάσεις ενώπιον του Θεού.';
 	@override String get reminderChannel => 'Μηνιαίος οικονομικός απολογισμός';
 	@override String get title => 'Τα οικονομικά μου';
-	@override String get moreSubtitle => 'Δέκατο, προϋπολογισμός, αποταμίευση και χρέη';
 	@override String stepOf({required Object n, required Object total}) => 'Βήμα ${n} από ${total}';
 	@override String get next => 'Επόμενο';
 	@override String get commit => 'Δεσμεύομαι';
@@ -2331,7 +2341,6 @@ class _Translations$fasts$el extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Οι νηστείες μου';
 	@override String get intro => 'Αφιερώσου στον Θεό: διάλεξε τη νηστεία σου και για ποιον σκοπό νηστεύεις. Κάθε ημέρα που τηρείς μετράει στην αναφορά σου.';
-	@override String get moreSubtitle => 'Πλήρης ή μερική νηστεία, μετρημένη κάθε ημέρα';
 	@override String get kind => 'Η νηστεία σου';
 	@override Map<String, String> get kinds => {
 		'full': 'Πλήρης νηστεία',
@@ -2478,7 +2487,6 @@ class _Translations$menu$el extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Άνοιγμα του μενού';
-	@override String get discover => 'Ανακάλυψε';
 	@override String get seeProfile => 'Δες το προφίλ μου';
 }
 
@@ -2498,10 +2506,6 @@ class _Translations$me$el extends Translations$me$fr {
 	@override String get timeMonth => 'Με τον Θεό αυτόν τον μήνα';
 	@override String nextStep({required Object name}) => 'επόμενο: ${name}';
 	@override String soulsDue({required Object n}) => '${n} για νέα επικοινωνία';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
-		one: '${n} άτομο',
-		other: '${n} άτομα',
-	);
 }
 
 // Path: invite
@@ -2526,6 +2530,7 @@ class _Translations$settings$el extends Translations$settings$fr {
 	final TranslationsEl _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Η αναφορά και το σερί σου μένουν κρυφά στην αρχική';
 	@override String get analytics => 'Βοήθησε να βελτιωθεί η εφαρμογή';
 	@override String get analyticsText => 'Στατιστικά χρήσης, χωρίς το όνομά σου, τον αριθμό σου ή όσα γράφεις';
 	@override String get title => 'Ρυθμίσεις';
@@ -2547,7 +2552,6 @@ class _Translations$reading$el extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Η ανάγνωσή μου';
-	@override String get moreSubtitle => 'Τα βιβλία που διαβάζεις, σελίδα με τη σελίδα';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
 		one: '${n} βιβλίο σε εξέλιξη',
 		other: '${n} βιβλία σε εξέλιξη',
@@ -2833,7 +2837,6 @@ class _Translations$books$el extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Βιβλία';
-	@override String get moreSubtitle => 'Ο κατάλογος του ZTF Books';
 	@override String get search => 'Τίτλος, συγγραφέας ή θέμα';
 	@override String get free => 'Δωρεάν';
 	@override String get freeRow => 'Για δωρεάν ανάγνωση';
@@ -3110,6 +3113,20 @@ class _Translations$globalSearch$kinds$el extends Translations$globalSearch$kind
 	@override String get documents => 'Έγγραφα';
 	@override String get events => 'Εκδηλώσεις';
 	@override String get prayer => 'Θέματα προσευχής';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$el extends Translations$spaces$short$fr {
+	_Translations$spaces$short$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Σημειώσεις';
+	@override String get sermons => 'Κηρύγματα';
+	@override String get finances => 'Οικονομικά';
+	@override String get fasts => 'Νηστείες';
+	@override String get reading => 'Ανάγνωση';
 }
 
 // Path: reports.tabs
@@ -5155,15 +5172,11 @@ class _Translations$journey$daily$el extends Translations$journey$daily$fr {
 	final TranslationsEl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Τα 4 βήματά σου της ημέρας';
-	@override String progress({required Object n}) => '${n} από 4';
-	@override String get report => 'Συμπλήρωσε την αναφορά μου';
-	@override String get prayer => 'Κάνε μια αναχώρηση προσευχής';
 	@override String get word => 'Διάβασε ένα κεφάλαιο της Βίβλου';
-	@override String get wordPlan => 'Διάβασε τα κεφάλαια του προγράμματος';
 	@override String get meditation => 'Περισυλλέξου πάνω στον Λόγο';
 	@override String get allDone => 'Και τα τέσσερα βήματα ολοκληρώθηκαν. Καλή ημέρα με τον Θεό!';
 	@override String get done => 'Έτοιμο';
+	@override String steps({required Object n}) => '${n} από 4 βήματα';
 }
 
 // Path: journey.grace
@@ -6181,7 +6194,7 @@ class _Translations$tour$steps$homeDay$el extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Η ημέρα σου με μια ματιά';
-	@override String get text => 'Ο χρυσός δακτύλιος γεμίζει με την ημερήσια αναφορά σου. Δίπλα του: οι στόχοι σου, οι αναχωρήσεις σου, το σερί σου και οι ημέρες της εβδομάδας σου.';
+	@override String get text => 'Ο χρυσός δακτύλιος γεμίζει με την ημερήσια αναφορά σου. Από κάτω: οι ημέρες της εβδομάδας σου και το σερί σου.';
 }
 
 // Path: tour.steps.homeReport
@@ -6202,8 +6215,8 @@ class _Translations$tour$steps$homeShortcuts$el extends Translations$tour$steps$
 	final TranslationsEl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Ύμνοι και προσευχή';
-	@override String get text => 'Τα βιβλία ύμνων της κοινότητας και οι αναχωρήσεις σου των 15 λεπτών είναι μόνο ένα πάτημα μακριά.';
+	@override String get title => 'Οι χώροι μου';
+	@override String get text => 'Προσευχή, ύμνοι, διδασκαλίες, σημειώσεις, οικονομικά… όλα με ένα άγγιγμα. «Δες όλα» τα δείχνει όλα.';
 }
 
 // Path: tour.steps.homeBell
@@ -6367,8 +6380,8 @@ class _Translations$tour$steps$youDiscover$el extends Translations$tour$steps$yo
 	final TranslationsEl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Ανακάλυψε';
-	@override String get text => 'Εκδηλώσεις, η διακονία μας, ηχητικές διδασκαλίες και τα έγγραφα της κοινότητας.';
+	@override String get title => 'Τα εργαλεία σου είναι στην αρχική';
+	@override String get text => 'Σημειώσεις, οικονομικά, νηστείες, ανάγνωση…: «Οι χώροι μου» τα συγκεντρώνει όλα.';
 }
 
 // Path: tour.steps.youSettings
@@ -6886,8 +6899,6 @@ extension on TranslationsEl {
 			'home.weekTitle' => 'Η εβδομάδα σου',
 			'home.community' => 'Αυτή τη στιγμή στο CMFI',
 			'home.eventsTitle' => 'Εκδηλώσεις',
-			'home.hymnsTitle' => 'Ύμνοι',
-			'home.hymnsOpen' => 'Άνοιξε το βιβλίο ύμνων',
 			'home.continueMyReport' => 'Συνέχεια της αναφοράς μου',
 			'home.startMyReport' => 'Ξεκίνα την αναφορά μου',
 			'home.items' => 'στοιχεία',
@@ -6895,7 +6906,6 @@ extension on TranslationsEl {
 			'home.retreatsTitle' => 'Αναχωρήσεις',
 			'home.retreatsValue' => ({required Object n}) => '${n} από 4',
 			'home.streakTitle' => 'Σερί',
-			'home.resume' => 'Συνέχισε από εκεί που σταμάτησες',
 			'home.hymnNumber' => ({required Object number}) => 'Ύμνος αρ. ${number}',
 			'home.seeAll' => 'Δες όλα',
 			'home.retreatsDone' => 'Οι 4 αναχωρήσεις της ημέρας ολοκληρώθηκαν',
@@ -6909,9 +6919,20 @@ extension on TranslationsEl {
 			'home.soulsTitle' => 'Ψυχές για νέα επαφή',
 			'home.listenTitle' => 'Διδασκαλίες',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} άτομο σήμερα', other: '${n} άτομα σήμερα', ), 
-			'home.timeToday' => ({required Object time}) => '${time} με τον Θεό σήμερα',
-			'home.timeTodayNone' => 'Δεν έχει καταγραφεί ακόμη χρόνος με τον Θεό σήμερα',
 			'home.timeSpoken' => ({required Object time}) => 'Χρόνος με τον Θεό: ${time}',
+			'home.myReport' => 'Η αναφορά μου',
+			'home.timeWithGod' => ({required Object time}) => '${time} με τον Θεό',
+			'spaces.title' => 'Οι χώροι μου',
+			'spaces.moreSubtitle' => 'Σημειώσεις, οικονομικά, νηστείες, ανάγνωση…',
+			'spaces.pray' => 'Προσευχή',
+			'spaces.read' => 'Διάβασε και άκουσε',
+			'spaces.write' => 'Γράψε',
+			'spaces.serve' => 'Διακονία και διαχείριση',
+			'spaces.short.notes' => 'Σημειώσεις',
+			'spaces.short.sermons' => 'Κηρύγματα',
+			'spaces.short.finances' => 'Οικονομικά',
+			'spaces.short.fasts' => 'Νηστείες',
+			'spaces.short.reading' => 'Ανάγνωση',
 			'reports.title' => 'Ημερήσια αναφορά',
 			'reports.myItems' => 'Τα στοιχεία μου',
 			'reports.tabs.today' => 'Σήμερα',
@@ -7147,6 +7168,8 @@ extension on TranslationsEl {
 			'newItem.duration' => 'Μια διάρκεια',
 			'newItem.durationHint' => 'Σε ώρες και λεπτά',
 			'newItem.noMeasure' => 'Διάλεξε τουλάχιστον ένα μέτρο: μια ποσότητα, μια διάρκεια ή και τα δύο.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Προεπισκόπηση στην αναφορά σου',
 			'newItem.previewCode' => 'ΚΩΔΙΚΟΣ',
 			'newItem.previewLabel' => 'Όνομα στοιχείου',
@@ -7155,8 +7178,6 @@ extension on TranslationsEl {
 			'newItem.codeTaken' => 'Αυτός ο κωδικός χρησιμοποιείται ήδη, από ένα βασικό στοιχείο ή από ένα δικό σου (ακόμη και αρχειοθετημένο).',
 			'newItem.codeHint' => 'ΕΥΑΓ',
 			'newItem.labelHint' => 'Ευαγγελισμός',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Επεξεργασία στοιχείου',
 			'newItem.save' => 'Αποθήκευση',
 			'newItem.saved' => ({required Object code}) => 'Το ${code} ενημερώθηκε.',
@@ -7661,6 +7682,8 @@ extension on TranslationsEl {
 			'premium.moreSubtitle' => 'Widget, η χρονιά σου, διδασκαλίες εκτός σύνδεσης, απεριόριστα στοιχεία',
 			'premium.become' => 'Γίνε Premium',
 			'premium.moreActive' => 'Ενεργό',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Ξεκλείδωσε με το Premium',
 			'premium.termsShort' => 'Όροι',
 			'premium.crown' => 'Μέλος Premium',
@@ -7669,8 +7692,6 @@ extension on TranslationsEl {
 			'premium.yearTitle' => '«Η χρονιά σου με τον Θεό»',
 			'premium.yearText' => 'Η ιστορία της χρονιάς σου: η πιστότητά σου, ο χρόνος προσευχής σου, οι κορυφαίες στιγμές σου, για να τα κρατήσεις και να τα μοιραστείς.',
 			'premium.freeForAll' => 'Η Βίβλος, η προσευχή, οι αναχωρήσεις, η αναφορά και οι ύμνοι μένουν δωρεάν για όλους.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Με το Premium',
 			'premium.end.channel' => 'Λήξη του Premium',
 			'premium.end.weekTitle' => 'Το Premium σου λήγει σύντομα',
@@ -8175,6 +8196,8 @@ extension on TranslationsEl {
 			'bible.searchHint' => 'Μια λέξη ή «Ιωάννης 3:16»',
 			'bible.searchTip' => 'Ψάξε μια λέξη («αγάπη») ή πήγαινε κατευθείαν σε ένα χωρίο («Ψαλμός 23», «Ιωάννης 3:16»).',
 			'bible.searchNone' => 'Κανένας στίχος δεν περιέχει αυτές τις λέξεις.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} στίχος', other: '${n} στίχοι', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Οι πρώτοι ${n} στίχοι',
 			'bible.searchNeedsDownload' => 'Για να αναζητήσεις λέξεις σε ολόκληρη τη Βίβλο, κατέβασέ την. Μπορείς ήδη να γράψεις ένα χωρίο: «Ιωάννης 3:16».',
@@ -8183,8 +8206,6 @@ extension on TranslationsEl {
 			'bible.searchThemesAll' => 'Δες όλα',
 			'bible.open' => ({required Object reference}) => 'Άνοιγμα: ${reference}',
 			'bible.previous' => 'Προηγούμενο κεφάλαιο',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Επόμενο κεφάλαιο',
 			'bible.markRead' => 'Διάβασα αυτό το κεφάλαιο',
 			'bible.markedRead' => 'Διαβάστηκε σήμερα',
@@ -8689,6 +8710,8 @@ extension on TranslationsEl {
 			'documents.empty' => 'Δεν υπάρχει ακόμη έγγραφο. Τα έγγραφα που δημοσιεύει η κοινότητα θα εμφανίζονται εδώ.',
 			'documents.none' => 'Κανένα έγγραφο δεν ταιριάζει με την αναζήτησή σου.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8697,8 +8720,6 @@ extension on TranslationsEl {
 			'documents.share' => 'Κοινοποίηση',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} έγγραφο', other: '${n} έγγραφα', ), 
 			'documents.more' => 'Δες περισσότερα',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Διαχείριση εγγράφων',
 			'documents.admin.manage' => 'Διαχείριση εγγράφων',
 			'documents.admin.create' => 'Νέο έγγραφο',
@@ -9070,7 +9091,6 @@ extension on TranslationsEl {
 			'souls.reminderTitle' => 'Παρακολούθηση ψυχών',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} άτομο για επικοινωνία σήμερα.', other: '${n} άτομα για επικοινωνία σήμερα.', ), 
 			'souls.reminderChannel' => 'Παρακολούθηση ψυχών',
-			'souls.moreSubtitle' => 'Οι άνθρωποι με τους οποίους μοιράζεσαι το Ευαγγέλιο',
 			'souls.prayToday' => 'Σήμερα, προσευχήσου για',
 			'souls.prayerReminder' => 'Υπενθύμιση κάθε πρωί',
 			'souls.prayerReminderAt' => 'Ώρα υπενθύμισης προσευχής',
@@ -9078,7 +9098,6 @@ extension on TranslationsEl {
 			'souls.prayerBody' => 'Αφιέρωσε μια στιγμή να προσευχηθείς για το άτομο της ημέρας.',
 			'souls.prayerChannel' => 'Προσευχή για ψυχές',
 			'notebook.title' => 'Το σημειωματάριό μου',
-			'notebook.moreSubtitle' => 'Συναθροίσεις, διδασκαλίες, ό,τι κρατάς',
 			'notebook.add' => 'Νέα σημείωση',
 			'notebook.search' => 'Αναζήτηση στις σημειώσεις μου…',
 			'notebook.empty' => 'Γράψε εδώ ό,τι κρατάς από μια συνάθροιση ή μια διδασκαλία και ό,τι θέλεις να κάνεις πράξη.',
@@ -9117,7 +9136,6 @@ extension on TranslationsEl {
 			'notebook.saved' => 'Αποθηκεύτηκε',
 			'notebook.resume' => 'Συνέχισε τη σημείωσή μου',
 			'sermons.title' => 'Τα κηρύγματά μου',
-			'sermons.moreSubtitle' => 'Ετοίμασε, κήρυξε και κράτησε τα μηνύματά σου',
 			'sermons.add' => 'Νέο κήρυγμα',
 			'sermons.search' => 'Αναζήτησε κήρυγμα…',
 			'sermons.empty' => 'Ετοίμασε εδώ το επόμενο μήνυμά σου: το σχέδιο, τα εδάφια, τις σημειώσεις σου. Μετά κήρυξέ το από το κινητό σου.',
@@ -9162,7 +9180,6 @@ extension on TranslationsEl {
 			'finances.reminderBody' => 'Ο μήνας τελειώνει: αφιέρωσε δύο λεπτά για να τον εξετάσεις ενώπιον του Θεού.',
 			'finances.reminderChannel' => 'Μηνιαίος οικονομικός απολογισμός',
 			'finances.title' => 'Τα οικονομικά μου',
-			'finances.moreSubtitle' => 'Δέκατο, προϋπολογισμός, αποταμίευση και χρέη',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Βήμα ${n} από ${total}',
 			'finances.next' => 'Επόμενο',
 			'finances.commit' => 'Δεσμεύομαι',
@@ -9207,12 +9224,12 @@ extension on TranslationsEl {
 			'finances.income' => 'Εισόδημα',
 			'finances.titheDue' => 'Δέκατο προς απόδοση αυτόν τον μήνα',
 			'finances.titheAhead' => 'Δέκατο: σε προπορεία',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Δέκατο που δόθηκε',
 			'finances.offeringGiven' => 'Προσφορά',
 			'finances.faithful' => 'Πιστός στο δέκατο',
 			'finances.left' => ({required Object amount}) => 'Απομένουν ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Υπέρβαση κατά ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Προγραμματισμένο για «${name}»',
 			'finances.plannedLabel' => 'Προγραμματισμένο ποσό αυτόν τον μήνα',
@@ -9588,7 +9605,6 @@ extension on TranslationsEl {
 			'finances.offline.logoutText' => 'Αλλαγές που έγιναν χωρίς δίκτυο στα Οικονομικά μου δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς τώρα, θα χαθούν.',
 			'fasts.title' => 'Οι νηστείες μου',
 			'fasts.intro' => 'Αφιερώσου στον Θεό: διάλεξε τη νηστεία σου και για ποιον σκοπό νηστεύεις. Κάθε ημέρα που τηρείς μετράει στην αναφορά σου.',
-			'fasts.moreSubtitle' => 'Πλήρης ή μερική νηστεία, μετρημένη κάθε ημέρα',
 			'fasts.kind' => 'Η νηστεία σου',
 			'fasts.kinds.full' => 'Πλήρης νηστεία',
 			'fasts.kinds.partial' => 'Μερική νηστεία',
@@ -9698,15 +9714,11 @@ extension on TranslationsEl {
 			'journey.steps.firstSending.text' => 'Στείλε την αναφορά σου σε έναν ηγέτη στην εφαρμογή.',
 			'journey.steps.firstEncouragement.title' => 'Ενθαρρυντής',
 			'journey.steps.firstEncouragement.text' => 'Στείλε έναν λόγο ενθάρρυνσης σε έναν μαθητή.',
-			'journey.daily.title' => 'Τα 4 βήματά σου της ημέρας',
-			'journey.daily.progress' => ({required Object n}) => '${n} από 4',
-			'journey.daily.report' => 'Συμπλήρωσε την αναφορά μου',
-			'journey.daily.prayer' => 'Κάνε μια αναχώρηση προσευχής',
 			'journey.daily.word' => 'Διάβασε ένα κεφάλαιο της Βίβλου',
-			'journey.daily.wordPlan' => 'Διάβασε τα κεφάλαια του προγράμματος',
 			'journey.daily.meditation' => 'Περισυλλέξου πάνω στον Λόγο',
 			'journey.daily.allDone' => 'Και τα τέσσερα βήματα ολοκληρώθηκαν. Καλή ημέρα με τον Θεό!',
 			'journey.daily.done' => 'Έτοιμο',
+			'journey.daily.steps' => ({required Object n}) => '${n} από 4 βήματα',
 			'journey.grace.day' => 'Ημέρα χάριτος',
 			'journey.grace.used' => ({required Object day}) => 'Ημέρα χάριτος ${day}: το σερί σου συνεχίζεται.',
 			'journey.grace.title' => 'Μια ημέρα χάριτος',
@@ -9725,9 +9737,9 @@ extension on TranslationsEl {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} πλήρης ημέρα', other: 'Μένουν ${n} πλήρεις ημέρες', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} αναχώρηση', other: 'Μένουν ${n} αναχωρήσεις', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} κεφάλαιο', other: 'Μένουν ${n} κεφάλαια', ), 
+			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} ψυχή', other: 'Μένουν ${n} ψυχές', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Μένει ${n} ψυχή', other: 'Μένουν ${n} ψυχές', ), 
 			'gamification.cap.title' => 'Ο στόχος της εβδομάδας',
 			'gamification.cap.intro' => 'Διάλεξε έναν στόχο για την εβδομάδα. Είναι δικός σου και τελειώνει με την εβδομάδα, χωρίς να σου αφαιρεί τίποτα.',
 			'gamification.cap.none' => 'Κανένας στόχος αυτή την εβδομάδα.',
@@ -9761,7 +9773,6 @@ extension on TranslationsEl {
 			'gamification.collective.noDisciples' => 'Τον δρόμο τον περπατάμε και μαζί: όταν συνοδεύεις μαθητές, η πορεία τους μέσα στην εβδομάδα θα εμφανίζεται εδώ, χωρίς ονόματα.',
 			'gamification.collective.anonymous' => 'Ένα σύνολο για την ομάδα, χωρίς ονόματα και χωρίς κατάταξη.',
 			'menu.open' => 'Άνοιγμα του μενού',
-			'menu.discover' => 'Ανακάλυψε',
 			'menu.seeProfile' => 'Δες το προφίλ μου',
 			'me.title' => 'Το προφίλ μου',
 			'me.firstDay' => 'Συμπλήρωσε την πρώτη σου αναφορά: το σερί σου ξεκινά σήμερα.',
@@ -9772,7 +9783,6 @@ extension on TranslationsEl {
 			'me.timeMonth' => 'Με τον Θεό αυτόν τον μήνα',
 			'me.nextStep' => ({required Object name}) => 'επόμενο: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} για νέα επικοινωνία',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} άτομο', other: '${n} άτομα', ), 
 			'invite.menuTitle' => 'Προσκάλεσε φίλους',
 			'invite.menuSubtitle' => '1 μήνας Premium στον καθένα μετά την πρώτη του εβδομάδα',
 			'invite.renameWarning' => 'Αν το αλλάξεις, οι σύνδεσμοι πρόσκλησης που έχεις ήδη στείλει θα σταματήσουν να λειτουργούν.',
@@ -9796,6 +9806,7 @@ extension on TranslationsEl {
 			'invite.field.disciple' => ({required Object name}) => 'Ο/Η ${name} γίνεται ο μαθητοποιός μου · θα βλέπει τις αναφορές μου',
 			'invite.field.request' => ({required Object name}) => 'Ο/Η ${name} θα λάβει το αίτημά σου.',
 			'invite.alreadyMember' => 'Έχεις ήδη λογαριασμό: αυτή η πρόσκληση είναι για νέα μέλη.',
+			'settings.hideNumbersText' => 'Η αναφορά και το σερί σου μένουν κρυφά στην αρχική',
 			'settings.analytics' => 'Βοήθησε να βελτιωθεί η εφαρμογή',
 			'settings.analyticsText' => 'Στατιστικά χρήσης, χωρίς το όνομά σου, τον αριθμό σου ή όσα γράφεις',
 			'settings.title' => 'Ρυθμίσεις',
@@ -9808,7 +9819,6 @@ extension on TranslationsEl {
 			'settings.storage' => 'Αποθηκευτικός χώρος',
 			'settings.bibleAudio' => 'Βίβλος σε ήχο που έχει κατέβει',
 			'reading.title' => 'Η ανάγνωσή μου',
-			'reading.moreSubtitle' => 'Τα βιβλία που διαβάζεις, σελίδα με τη σελίδα',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} βιβλίο σε εξέλιξη', other: '${n} βιβλία σε εξέλιξη', ), 
 			'reading.add' => 'Πρόσθεσε ένα βιβλίο',
 			'reading.reading' => 'Σε εξέλιξη',
@@ -10044,11 +10054,11 @@ extension on TranslationsEl {
 			'tour.spaces.documents' => 'Τα έγγραφά μας',
 			'tour.spaces.notifications' => 'Ειδοποιήσεις',
 			'tour.steps.homeDay.title' => 'Η ημέρα σου με μια ματιά',
-			'tour.steps.homeDay.text' => 'Ο χρυσός δακτύλιος γεμίζει με την ημερήσια αναφορά σου. Δίπλα του: οι στόχοι σου, οι αναχωρήσεις σου, το σερί σου και οι ημέρες της εβδομάδας σου.',
+			'tour.steps.homeDay.text' => 'Ο χρυσός δακτύλιος γεμίζει με την ημερήσια αναφορά σου. Από κάτω: οι ημέρες της εβδομάδας σου και το σερί σου.',
 			'tour.steps.homeReport.title' => 'Η αναφορά της ημέρας',
 			'tour.steps.homeReport.text' => 'Ξεκίνα την από εδώ ή συνέχισέ την από εκεί που σταμάτησες. Αποθηκεύεται ακόμη και χωρίς σύνδεση.',
-			'tour.steps.homeShortcuts.title' => 'Ύμνοι και προσευχή',
-			'tour.steps.homeShortcuts.text' => 'Τα βιβλία ύμνων της κοινότητας και οι αναχωρήσεις σου των 15 λεπτών είναι μόνο ένα πάτημα μακριά.',
+			'tour.steps.homeShortcuts.title' => 'Οι χώροι μου',
+			'tour.steps.homeShortcuts.text' => 'Προσευχή, ύμνοι, διδασκαλίες, σημειώσεις, οικονομικά… όλα με ένα άγγιγμα. «Δες όλα» τα δείχνει όλα.',
 			'tour.steps.homeBell.title' => 'Ανακοινώσεις',
 			'tour.steps.homeBell.text' => 'Το καμπανάκι σου φέρνει νέα από τους ηγέτες σου· ένα σήμα σε ειδοποιεί όταν υπάρχει κάτι καινούργιο.',
 			'tour.steps.reportsViews.title' => 'Σήμερα, Ιστορικό, Σύνοψη',
@@ -10077,8 +10087,8 @@ extension on TranslationsEl {
 			'tour.steps.youCard.text' => 'Η φωτογραφία σου, το όνομά σου και το όνομα χρήστη σου: οι αδελφοί και οι αδελφές σου σε βρίσκουν με το όνομα χρήστη σου.',
 			'tour.steps.youNumbers.title' => 'Η πορεία σου',
 			'tour.steps.youNumbers.text' => 'Το σερί σου, τα βήματά σου και ο χρόνος σου με τον Θεό αυτόν τον μήνα. Είναι δικά σου: διαλέγεις εσύ τι μοιράζεσαι.',
-			'tour.steps.youDiscover.title' => 'Ανακάλυψε',
-			'tour.steps.youDiscover.text' => 'Εκδηλώσεις, η διακονία μας, ηχητικές διδασκαλίες και τα έγγραφα της κοινότητας.',
+			'tour.steps.youDiscover.title' => 'Τα εργαλεία σου είναι στην αρχική',
+			'tour.steps.youDiscover.text' => 'Σημειώσεις, οικονομικά, νηστείες, ανάγνωση…: «Οι χώροι μου» τα συγκεντρώνει όλα.',
 			'tour.steps.youSettings.title' => 'Ρυθμίσεις',
 			'tour.steps.youSettings.text' => 'Υπενθυμίσεις, εμφάνιση, γλώσσα… και ένας τρόπος να ξαναδείς αυτές τις ξεναγήσεις όποτε θέλεις.',
 			'tour.steps.prayerToday.title' => 'Η προσευχή της ημέρας',
@@ -10128,7 +10138,6 @@ extension on TranslationsEl {
 			'tour.steps.notificationsInbox.title' => 'Ανακοινώσεις',
 			'tour.steps.notificationsInbox.text' => 'Τα νέα από τους ηγέτες σου φτάνουν εδώ, με τις εικόνες και τα PDF τους.',
 			'books.title' => 'Βιβλία',
-			'books.moreSubtitle' => 'Ο κατάλογος του ZTF Books',
 			'books.search' => 'Τίτλος, συγγραφέας ή θέμα',
 			'books.free' => 'Δωρεάν',
 			'books.freeRow' => 'Για δωρεάν ανάγνωση',

@@ -54,6 +54,11 @@ List<AppPage> appPages(Translations t, DateTime now, {bool books = false}) => [
     tab: true,
   ),
   AppPage(
+    title: t.spaces.title,
+    icon: AppIcons.spacesTile,
+    route: const SpacesRoute(),
+  ),
+  AppPage(
     title: t.nav.hymns,
     icon: AppIcons.hymnsTile,
     route: const HymnsRoute(),

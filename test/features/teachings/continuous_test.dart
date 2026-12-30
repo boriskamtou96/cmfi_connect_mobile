@@ -42,10 +42,7 @@ void main() {
       teachingFiles: files,
       initialPreferences: preferences,
     );
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Enseignements'));
-    await tester.tap(inMenu('Enseignements'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Enseignements');
     return app;
   }
 

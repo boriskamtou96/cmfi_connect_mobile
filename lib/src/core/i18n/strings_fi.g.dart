@@ -50,6 +50,7 @@ class TranslationsFi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$fi miniPlayer = _Translations$miniPlayer$fi._(_root);
 	@override late final _Translations$globalSearch$fi globalSearch = _Translations$globalSearch$fi._(_root);
 	@override late final _Translations$home$fi home = _Translations$home$fi._(_root);
+	@override late final _Translations$spaces$fi spaces = _Translations$spaces$fi._(_root);
 	@override late final _Translations$reports$fi reports = _Translations$reports$fi._(_root);
 	@override late final _Translations$reminder$fi reminder = _Translations$reminder$fi._(_root);
 	@override late final _Translations$export$fi export = _Translations$export$fi._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$fi extends Translations$home$fr {
 	@override String get weekTitle => 'Viikkosi';
 	@override String get community => 'Tällä hetkellä CMFI:ssä';
 	@override String get eventsTitle => 'Tapahtumat';
-	@override String get hymnsTitle => 'Virret';
-	@override String get hymnsOpen => 'Avaa virsikirja';
 	@override String get continueMyReport => 'Jatka raporttiani';
 	@override String get startMyReport => 'Aloita raporttini';
 	@override String get items => 'kohtaa';
@@ -326,7 +325,6 @@ class _Translations$home$fi extends Translations$home$fr {
 	@override String get retreatsTitle => 'Retriitit';
 	@override String retreatsValue({required Object n}) => '${n}/4';
 	@override String get streakTitle => 'Putki';
-	@override String get resume => 'Jatka siitä, mihin jäit';
 	@override String hymnNumber({required Object number}) => 'Virsi ${number}';
 	@override String get seeAll => 'Näytä kaikki';
 	@override String get retreatsDone => 'Päivän 4 retriittiä on tehty';
@@ -346,9 +344,25 @@ class _Translations$home$fi extends Translations$home$fr {
 		one: '${n} henkilö tänään',
 		other: '${n} henkilöä tänään',
 	);
-	@override String timeToday({required Object time}) => '${time} Jumalan kanssa tänään';
-	@override String get timeTodayNone => 'Tänään ei ole vielä kirjattu aikaa Jumalan kanssa';
 	@override String timeSpoken({required Object time}) => 'Aika Jumalan kanssa: ${time}';
+	@override String get myReport => 'Raporttini';
+	@override String timeWithGod({required Object time}) => '${time} Jumalan kanssa';
+}
+
+// Path: spaces
+class _Translations$spaces$fi extends Translations$spaces$fr {
+	_Translations$spaces$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Osioni';
+	@override String get moreSubtitle => 'Muistiinpanot, talous, paastot, lukeminen…';
+	@override String get pray => 'Rukoile';
+	@override String get read => 'Lue ja kuuntele';
+	@override String get write => 'Kirjoita';
+	@override String get serve => 'Palvele ja hoida';
+	@override late final _Translations$spaces$short$fi short = _Translations$spaces$short$fi._(_root);
 }
 
 // Path: reports
@@ -2080,7 +2094,6 @@ class _Translations$souls$fi extends Translations$souls$fr {
 		other: '${n} henkilöä, joihin ottaa yhteyttä tänään.',
 	);
 	@override String get reminderChannel => 'Sielujen seuranta';
-	@override String get moreSubtitle => 'Ihmiset, joille jaat evankeliumia';
 	@override String get prayToday => 'Rukoile tänään';
 	@override String get prayerReminder => 'Muistuta minua joka aamu';
 	@override String get prayerReminderAt => 'Rukousmuistutuksen aika';
@@ -2097,7 +2110,6 @@ class _Translations$notebook$fi extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Muistikirjani';
-	@override String get moreSubtitle => 'Jumalanpalvelukset, opetukset, mitä jäi mieleen';
 	@override String get add => 'Uusi muistiinpano';
 	@override String get search => 'Hae muistiinpanoistani…';
 	@override String get empty => 'Kirjoita tähän, mitä jumalanpalveluksesta tai opetuksesta jäi mieleen ja mitä haluat toteuttaa käytännössä.';
@@ -2145,7 +2157,6 @@ class _Translations$sermons$fi extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Saarnani';
-	@override String get moreSubtitle => 'Valmistele, saarnaa ja säilytä sanomasi';
 	@override String get add => 'Uusi saarna';
 	@override String get search => 'Etsi saarnaa…';
 	@override String get empty => 'Valmistele seuraava sanomasi täällä: jäsentely, jakeet ja muistiinpanot. Saarnaa se sitten puhelimestasi.';
@@ -2192,7 +2203,6 @@ class _Translations$finances$fi extends Translations$finances$fr {
 	@override String get reminderBody => 'Kuukausi päättyy: käytä kaksi minuuttia käydäksesi sen läpi Jumalan edessä.';
 	@override String get reminderChannel => 'Kuukauden talouskatsaus';
 	@override String get title => 'Talouteni';
-	@override String get moreSubtitle => 'Kymmenykset, budjetti, säästöt ja velat';
 	@override String stepOf({required Object n, required Object total}) => 'Vaihe ${n}/${total}';
 	@override String get next => 'Seuraava';
 	@override String get commit => 'Sitoudun';
@@ -2331,7 +2341,6 @@ class _Translations$fasts$fi extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Paastoni';
 	@override String get intro => 'Erota itsesi Jumalalle: valitse paastosi ja se, minkä puolesta paastoat. Jokainen pidetty päivä lasketaan raportissasi.';
-	@override String get moreSubtitle => 'Täydellinen tai osittainen paasto, lasketaan päivittäin';
 	@override String get kind => 'Paastosi';
 	@override Map<String, String> get kinds => {
 		'full': 'Täydellinen paasto',
@@ -2478,7 +2487,6 @@ class _Translations$menu$fi extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Avaa valikko';
-	@override String get discover => 'Tutustu';
 	@override String get seeProfile => 'Katso profiilini';
 }
 
@@ -2498,10 +2506,6 @@ class _Translations$me$fi extends Translations$me$fr {
 	@override String get timeMonth => 'Jumalan kanssa tässä kuussa';
 	@override String nextStep({required Object name}) => 'seuraava: ${name}';
 	@override String soulsDue({required Object n}) => '${n} otettava uudelleen yhteyttä';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
-		one: '${n} henkilö',
-		other: '${n} henkilöä',
-	);
 }
 
 // Path: invite
@@ -2526,6 +2530,7 @@ class _Translations$settings$fi extends Translations$settings$fr {
 	final TranslationsFi _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Raporttisi ja putkesi pysyvät piilossa aloitusnäytöllä';
 	@override String get analytics => 'Auta parantamaan sovellusta';
 	@override String get analyticsText => 'Käyttötilastoja ilman nimeäsi, numeroasi tai kirjoittamaasi';
 	@override String get title => 'Asetukset';
@@ -2547,7 +2552,6 @@ class _Translations$reading$fi extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Lukemiseni';
-	@override String get moreSubtitle => 'Lukemasi kirjat, sivu sivulta';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
 		one: '${n} kirja kesken',
 		other: '${n} kirjaa kesken',
@@ -2833,7 +2837,6 @@ class _Translations$books$fi extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Kirjat';
-	@override String get moreSubtitle => 'ZTF Booksin luettelo';
 	@override String get search => 'Nimi, kirjoittaja tai aihe';
 	@override String get free => 'Ilmainen';
 	@override String get freeRow => 'Ilmaiseksi luettavissa';
@@ -3110,6 +3113,20 @@ class _Translations$globalSearch$kinds$fi extends Translations$globalSearch$kind
 	@override String get documents => 'Asiakirjat';
 	@override String get events => 'Tapahtumat';
 	@override String get prayer => 'Rukousaiheet';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$fi extends Translations$spaces$short$fr {
+	_Translations$spaces$short$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Muistiot';
+	@override String get sermons => 'Saarnat';
+	@override String get finances => 'Talous';
+	@override String get fasts => 'Paastot';
+	@override String get reading => 'Luettavat';
 }
 
 // Path: reports.tabs
@@ -5155,15 +5172,11 @@ class _Translations$journey$daily$fi extends Translations$journey$daily$fr {
 	final TranslationsFi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Päivän 4 askeltasi';
-	@override String progress({required Object n}) => '${n}/4';
-	@override String get report => 'Täytä raporttini';
-	@override String get prayer => 'Tee rukousretriitti';
 	@override String get word => 'Lue Raamatun luku';
-	@override String get wordPlan => 'Lue suunnitelman luvut';
 	@override String get meditation => 'Mietiskele Sanaa';
 	@override String get allDone => 'Kaikki neljä askelta on tehty. Hyvää päivää Jumalan kanssa!';
 	@override String get done => 'Tehty';
+	@override String steps({required Object n}) => '${n}/4 askelta';
 }
 
 // Path: journey.grace
@@ -6181,7 +6194,7 @@ class _Translations$tour$steps$homeDay$fi extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Päiväsi yhdellä silmäyksellä';
-	@override String get text => 'Kultainen rengas täyttyy päiväraportistasi. Sen vieressä: tavoitteesi, retriittisi, putkesi ja viikkosi päivät.';
+	@override String get text => 'Kultainen rengas täyttyy päiväraportistasi. Sen alla: viikkosi päivät ja putkesi.';
 }
 
 // Path: tour.steps.homeReport
@@ -6202,8 +6215,8 @@ class _Translations$tour$steps$homeShortcuts$fi extends Translations$tour$steps$
 	final TranslationsFi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Virret ja rukous';
-	@override String get text => 'Yhteisön virsikirjat ja 15 minuutin retriittisi ovat yhden napautuksen päässä.';
+	@override String get title => 'Osioni';
+	@override String get text => 'Rukous, virret, opetukset, muistiinpanot, talous… jokainen on yhden napautuksen päässä. ”Näytä kaikki” näyttää ne kaikki.';
 }
 
 // Path: tour.steps.homeBell
@@ -6367,8 +6380,8 @@ class _Translations$tour$steps$youDiscover$fi extends Translations$tour$steps$yo
 	final TranslationsFi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Tutustu';
-	@override String get text => 'Tapahtumat, palvelutyömme, äänitetyt opetukset ja yhteisön asiakirjat.';
+	@override String get title => 'Työkalusi ovat aloitusnäytöllä';
+	@override String get text => 'Muistiinpanot, talous, paastot, lukeminen…: ”Osioni” kokoaa ne kaikki.';
 }
 
 // Path: tour.steps.youSettings
@@ -6886,8 +6899,6 @@ extension on TranslationsFi {
 			'home.weekTitle' => 'Viikkosi',
 			'home.community' => 'Tällä hetkellä CMFI:ssä',
 			'home.eventsTitle' => 'Tapahtumat',
-			'home.hymnsTitle' => 'Virret',
-			'home.hymnsOpen' => 'Avaa virsikirja',
 			'home.continueMyReport' => 'Jatka raporttiani',
 			'home.startMyReport' => 'Aloita raporttini',
 			'home.items' => 'kohtaa',
@@ -6895,7 +6906,6 @@ extension on TranslationsFi {
 			'home.retreatsTitle' => 'Retriitit',
 			'home.retreatsValue' => ({required Object n}) => '${n}/4',
 			'home.streakTitle' => 'Putki',
-			'home.resume' => 'Jatka siitä, mihin jäit',
 			'home.hymnNumber' => ({required Object number}) => 'Virsi ${number}',
 			'home.seeAll' => 'Näytä kaikki',
 			'home.retreatsDone' => 'Päivän 4 retriittiä on tehty',
@@ -6909,9 +6919,20 @@ extension on TranslationsFi {
 			'home.soulsTitle' => 'Sielut, joihin otetaan uudelleen yhteyttä',
 			'home.listenTitle' => 'Opetukset',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} henkilö tänään', other: '${n} henkilöä tänään', ), 
-			'home.timeToday' => ({required Object time}) => '${time} Jumalan kanssa tänään',
-			'home.timeTodayNone' => 'Tänään ei ole vielä kirjattu aikaa Jumalan kanssa',
 			'home.timeSpoken' => ({required Object time}) => 'Aika Jumalan kanssa: ${time}',
+			'home.myReport' => 'Raporttini',
+			'home.timeWithGod' => ({required Object time}) => '${time} Jumalan kanssa',
+			'spaces.title' => 'Osioni',
+			'spaces.moreSubtitle' => 'Muistiinpanot, talous, paastot, lukeminen…',
+			'spaces.pray' => 'Rukoile',
+			'spaces.read' => 'Lue ja kuuntele',
+			'spaces.write' => 'Kirjoita',
+			'spaces.serve' => 'Palvele ja hoida',
+			'spaces.short.notes' => 'Muistiot',
+			'spaces.short.sermons' => 'Saarnat',
+			'spaces.short.finances' => 'Talous',
+			'spaces.short.fasts' => 'Paastot',
+			'spaces.short.reading' => 'Luettavat',
 			'reports.title' => 'Päiväraportti',
 			'reports.myItems' => 'Omat kohdat',
 			'reports.tabs.today' => 'Tänään',
@@ -7147,6 +7168,8 @@ extension on TranslationsFi {
 			'newItem.duration' => 'Kesto',
 			'newItem.durationHint' => 'Tunteina ja minuutteina',
 			'newItem.noMeasure' => 'Valitse vähintään yksi mittari: määrä, kesto tai molemmat.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Esikatselu raportissasi',
 			'newItem.previewCode' => 'KOODI',
 			'newItem.previewLabel' => 'Kohdan nimi',
@@ -7155,8 +7178,6 @@ extension on TranslationsFi {
 			'newItem.codeTaken' => 'Tämä koodi on jo käytössä vakiokohdalla tai jollakin omista kohdistasi (myös arkistoidulla).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evankeliointi',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Muokkaa kohtaa',
 			'newItem.save' => 'Tallenna',
 			'newItem.saved' => ({required Object code}) => '${code} päivitetty.',
@@ -7661,6 +7682,8 @@ extension on TranslationsFi {
 			'premium.moreSubtitle' => 'Widget, vuotesi, offline-opetukset, rajattomat kohdat',
 			'premium.become' => 'Hanki Premium',
 			'premium.moreActive' => 'Aktiivinen',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Avaa Premiumilla',
 			'premium.termsShort' => 'Ehdot',
 			'premium.crown' => 'Premium-jäsen',
@@ -7669,8 +7692,6 @@ extension on TranslationsFi {
 			'premium.yearTitle' => '“Vuotesi Jumalan kanssa”',
 			'premium.yearText' => 'Vuotesi tarina: uskollisuutesi, rukousaikasi ja kohokohtasi, talteen ja jaettavaksi.',
 			'premium.freeForAll' => 'Raamattu, rukous, retriitit, raportti ja virret pysyvät ilmaisina kaikille.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Premiumin mukana',
 			'premium.end.channel' => 'Premiumin päättyminen',
 			'premium.end.weekTitle' => 'Premiumisi päättyy pian',
@@ -8175,6 +8196,8 @@ extension on TranslationsFi {
 			'bible.searchHint' => 'Sana tai "Johannes 3:16"',
 			'bible.searchTip' => 'Hae sanaa ("rakkaus") tai siirry suoraan kohtaan ("Psalmi 23", "Johannes 3:16").',
 			'bible.searchNone' => 'Yksikään jae ei sisällä näitä sanoja.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} jae', other: '${n} jaetta', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Ensimmäiset ${n} jaetta',
 			'bible.searchNeedsDownload' => 'Hakeaksesi sanoja koko Raamatusta lataa se. Voit jo kirjoittaa kohdan: "Johannes 3:16".',
@@ -8183,8 +8206,6 @@ extension on TranslationsFi {
 			'bible.searchThemesAll' => 'Näytä kaikki',
 			'bible.open' => ({required Object reference}) => 'Avaa ${reference}',
 			'bible.previous' => 'Edellinen luku',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Seuraava luku',
 			'bible.markRead' => 'Luin tämän luvun',
 			'bible.markedRead' => 'Luettu tänään',
@@ -8689,6 +8710,8 @@ extension on TranslationsFi {
 			'documents.empty' => 'Ei vielä asiakirjoja. Yhteisön julkaisemat asiakirjat näkyvät täällä.',
 			'documents.none' => 'Hakuasi vastaavaa asiakirjaa ei löydy.',
 			'documents.sizeKb' => ({required Object n}) => '${n} kt',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} Mt',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8697,8 +8720,6 @@ extension on TranslationsFi {
 			'documents.share' => 'Jaa',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} asiakirja', other: '${n} asiakirjaa', ), 
 			'documents.more' => 'Näytä lisää',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Hallitse asiakirjoja',
 			'documents.admin.manage' => 'Hallitse asiakirjoja',
 			'documents.admin.create' => 'Uusi asiakirja',
@@ -9070,7 +9091,6 @@ extension on TranslationsFi {
 			'souls.reminderTitle' => 'Sielujen seuranta',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} henkilö, johon ottaa yhteyttä tänään.', other: '${n} henkilöä, joihin ottaa yhteyttä tänään.', ), 
 			'souls.reminderChannel' => 'Sielujen seuranta',
-			'souls.moreSubtitle' => 'Ihmiset, joille jaat evankeliumia',
 			'souls.prayToday' => 'Rukoile tänään',
 			'souls.prayerReminder' => 'Muistuta minua joka aamu',
 			'souls.prayerReminderAt' => 'Rukousmuistutuksen aika',
@@ -9078,7 +9098,6 @@ extension on TranslationsFi {
 			'souls.prayerBody' => 'Käytä hetki rukoillaksesi tämän päivän henkilön puolesta.',
 			'souls.prayerChannel' => 'Rukous sielujen puolesta',
 			'notebook.title' => 'Muistikirjani',
-			'notebook.moreSubtitle' => 'Jumalanpalvelukset, opetukset, mitä jäi mieleen',
 			'notebook.add' => 'Uusi muistiinpano',
 			'notebook.search' => 'Hae muistiinpanoistani…',
 			'notebook.empty' => 'Kirjoita tähän, mitä jumalanpalveluksesta tai opetuksesta jäi mieleen ja mitä haluat toteuttaa käytännössä.',
@@ -9117,7 +9136,6 @@ extension on TranslationsFi {
 			'notebook.saved' => 'Tallennettu',
 			'notebook.resume' => 'Jatka muistiinpanoani',
 			'sermons.title' => 'Saarnani',
-			'sermons.moreSubtitle' => 'Valmistele, saarnaa ja säilytä sanomasi',
 			'sermons.add' => 'Uusi saarna',
 			'sermons.search' => 'Etsi saarnaa…',
 			'sermons.empty' => 'Valmistele seuraava sanomasi täällä: jäsentely, jakeet ja muistiinpanot. Saarnaa se sitten puhelimestasi.',
@@ -9162,7 +9180,6 @@ extension on TranslationsFi {
 			'finances.reminderBody' => 'Kuukausi päättyy: käytä kaksi minuuttia käydäksesi sen läpi Jumalan edessä.',
 			'finances.reminderChannel' => 'Kuukauden talouskatsaus',
 			'finances.title' => 'Talouteni',
-			'finances.moreSubtitle' => 'Kymmenykset, budjetti, säästöt ja velat',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Vaihe ${n}/${total}',
 			'finances.next' => 'Seuraava',
 			'finances.commit' => 'Sitoudun',
@@ -9207,12 +9224,12 @@ extension on TranslationsFi {
 			'finances.income' => 'Tulot',
 			'finances.titheDue' => 'Tämän kuun kymmenykset',
 			'finances.titheAhead' => 'Kymmenykset: etuajassa',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Annetut kymmenykset',
 			'finances.offeringGiven' => 'Uhrilahja',
 			'finances.faithful' => 'Uskollinen kymmenyksissä',
 			'finances.left' => ({required Object amount}) => '${amount} jäljellä',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Ylitys ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Suunniteltu: ”${name}”',
 			'finances.plannedLabel' => 'Tälle kuulle suunniteltu summa',
@@ -9588,7 +9605,6 @@ extension on TranslationsFi {
 			'finances.offline.logoutText' => 'Ilman verkkoa Talouteni-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään.',
 			'fasts.title' => 'Paastoni',
 			'fasts.intro' => 'Erota itsesi Jumalalle: valitse paastosi ja se, minkä puolesta paastoat. Jokainen pidetty päivä lasketaan raportissasi.',
-			'fasts.moreSubtitle' => 'Täydellinen tai osittainen paasto, lasketaan päivittäin',
 			'fasts.kind' => 'Paastosi',
 			'fasts.kinds.full' => 'Täydellinen paasto',
 			'fasts.kinds.partial' => 'Osittainen paasto',
@@ -9698,15 +9714,11 @@ extension on TranslationsFi {
 			'journey.steps.firstSending.text' => 'Lähetä raporttisi hengelliselle johtajalle sovelluksessa.',
 			'journey.steps.firstEncouragement.title' => 'Rohkaisija',
 			'journey.steps.firstEncouragement.text' => 'Lähetä rohkaiseva sana opetuslapselle.',
-			'journey.daily.title' => 'Päivän 4 askeltasi',
-			'journey.daily.progress' => ({required Object n}) => '${n}/4',
-			'journey.daily.report' => 'Täytä raporttini',
-			'journey.daily.prayer' => 'Tee rukousretriitti',
 			'journey.daily.word' => 'Lue Raamatun luku',
-			'journey.daily.wordPlan' => 'Lue suunnitelman luvut',
 			'journey.daily.meditation' => 'Mietiskele Sanaa',
 			'journey.daily.allDone' => 'Kaikki neljä askelta on tehty. Hyvää päivää Jumalan kanssa!',
 			'journey.daily.done' => 'Tehty',
+			'journey.daily.steps' => ({required Object n}) => '${n}/4 askelta',
 			'journey.grace.day' => 'Armon päivä',
 			'journey.grace.used' => ({required Object day}) => 'Armon päivä ${day}: putkesi jatkuu.',
 			'journey.grace.title' => 'Armon päivä',
@@ -9725,9 +9737,9 @@ extension on TranslationsFi {
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} täysi päivä jäljellä', other: '${n} täyttä päivää jäljellä', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} retriitti jäljellä', other: '${n} retriittiä jäljellä', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} luku jäljellä', other: '${n} lukua jäljellä', ), 
+			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} sielu jäljellä', other: '${n} sielua jäljellä', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} sielu jäljellä', other: '${n} sielua jäljellä', ), 
 			'gamification.cap.title' => 'Tämän viikon tavoite',
 			'gamification.cap.intro' => 'Valitse viikon tavoite. Se on sinun, ja se päättyy viikon mukana viemättä sinulta mitään.',
 			'gamification.cap.none' => 'Ei tavoitetta tällä viikolla.',
@@ -9761,7 +9773,6 @@ extension on TranslationsFi {
 			'gamification.collective.noDisciples' => 'Polkua kuljetaan myös yhdessä: kun kuljet opetuslasten rinnalla, heidän viikon vaelluksensa näkyy täällä ilman nimiä.',
 			'gamification.collective.anonymous' => 'Ryhmän yhteissumma, ilman nimiä ja ilman sijoituksia.',
 			'menu.open' => 'Avaa valikko',
-			'menu.discover' => 'Tutustu',
 			'menu.seeProfile' => 'Katso profiilini',
 			'me.title' => 'Profiilini',
 			'me.firstDay' => 'Täytä ensimmäinen raporttisi: putkesi alkaa tänään.',
@@ -9772,7 +9783,6 @@ extension on TranslationsFi {
 			'me.timeMonth' => 'Jumalan kanssa tässä kuussa',
 			'me.nextStep' => ({required Object name}) => 'seuraava: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} otettava uudelleen yhteyttä',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} henkilö', other: '${n} henkilöä', ), 
 			'invite.menuTitle' => 'Kutsu ystäviä',
 			'invite.menuSubtitle' => '1 kuukausi Premiumia kummallekin heidän ensimmäisen viikkonsa jälkeen',
 			'invite.renameWarning' => 'Jos muutat sen, jo lähettämäsi kutsulinkit lakkaavat toimimasta.',
@@ -9796,6 +9806,7 @@ extension on TranslationsFi {
 			'invite.field.disciple' => ({required Object name}) => '${name} tulee opetuslapseuttajakseni · hän näkee raporttini',
 			'invite.field.request' => ({required Object name}) => '${name} saa pyyntösi.',
 			'invite.alreadyMember' => 'Sinulla on jo tili: tämä kutsu on uusille jäsenille.',
+			'settings.hideNumbersText' => 'Raporttisi ja putkesi pysyvät piilossa aloitusnäytöllä',
 			'settings.analytics' => 'Auta parantamaan sovellusta',
 			'settings.analyticsText' => 'Käyttötilastoja ilman nimeäsi, numeroasi tai kirjoittamaasi',
 			'settings.title' => 'Asetukset',
@@ -9808,7 +9819,6 @@ extension on TranslationsFi {
 			'settings.storage' => 'Tallennustila',
 			'settings.bibleAudio' => 'Ladattu äänite-Raamattu',
 			'reading.title' => 'Lukemiseni',
-			'reading.moreSubtitle' => 'Lukemasi kirjat, sivu sivulta',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} kirja kesken', other: '${n} kirjaa kesken', ), 
 			'reading.add' => 'Lisää kirja',
 			'reading.reading' => 'Kesken',
@@ -10044,11 +10054,11 @@ extension on TranslationsFi {
 			'tour.spaces.documents' => 'Asiakirjamme',
 			'tour.spaces.notifications' => 'Ilmoitukset',
 			'tour.steps.homeDay.title' => 'Päiväsi yhdellä silmäyksellä',
-			'tour.steps.homeDay.text' => 'Kultainen rengas täyttyy päiväraportistasi. Sen vieressä: tavoitteesi, retriittisi, putkesi ja viikkosi päivät.',
+			'tour.steps.homeDay.text' => 'Kultainen rengas täyttyy päiväraportistasi. Sen alla: viikkosi päivät ja putkesi.',
 			'tour.steps.homeReport.title' => 'Päivän raportti',
 			'tour.steps.homeReport.text' => 'Aloita se tästä tai jatka siitä, mihin jäit. Se tallentuu ilman verkkoyhteyttäkin.',
-			'tour.steps.homeShortcuts.title' => 'Virret ja rukous',
-			'tour.steps.homeShortcuts.text' => 'Yhteisön virsikirjat ja 15 minuutin retriittisi ovat yhden napautuksen päässä.',
+			'tour.steps.homeShortcuts.title' => 'Osioni',
+			'tour.steps.homeShortcuts.text' => 'Rukous, virret, opetukset, muistiinpanot, talous… jokainen on yhden napautuksen päässä. ”Näytä kaikki” näyttää ne kaikki.',
 			'tour.steps.homeBell.title' => 'Tiedotteet',
 			'tour.steps.homeBell.text' => 'Kello tuo sinulle johtajiesi uutiset; merkki kertoo, kun jotain uutta on tullut.',
 			'tour.steps.reportsViews.title' => 'Tänään, Historia, Yhteenveto',
@@ -10077,8 +10087,8 @@ extension on TranslationsFi {
 			'tour.steps.youCard.text' => 'Kuvasi, nimesi ja käyttäjänimesi: veljesi ja sisaresi löytävät sinut käyttäjänimelläsi.',
 			'tour.steps.youNumbers.title' => 'Vaelluksesi',
 			'tour.steps.youNumbers.text' => 'Putkesi, askeleesi ja aikasi Jumalan kanssa tässä kuussa. Ne ovat sinun: sinä valitset, mitä jaat.',
-			'tour.steps.youDiscover.title' => 'Tutustu',
-			'tour.steps.youDiscover.text' => 'Tapahtumat, palvelutyömme, äänitetyt opetukset ja yhteisön asiakirjat.',
+			'tour.steps.youDiscover.title' => 'Työkalusi ovat aloitusnäytöllä',
+			'tour.steps.youDiscover.text' => 'Muistiinpanot, talous, paastot, lukeminen…: ”Osioni” kokoaa ne kaikki.',
 			'tour.steps.youSettings.title' => 'Asetukset',
 			'tour.steps.youSettings.text' => 'Muistutukset, ulkoasu, kieli… ja tapa nähdä nämä esittelyt uudelleen milloin tahansa.',
 			'tour.steps.prayerToday.title' => 'Päivän rukous',
@@ -10128,7 +10138,6 @@ extension on TranslationsFi {
 			'tour.steps.notificationsInbox.title' => 'Tiedotteet',
 			'tour.steps.notificationsInbox.text' => 'Johtajiesi uutiset saapuvat tänne kuvineen ja PDF-tiedostoineen.',
 			'books.title' => 'Kirjat',
-			'books.moreSubtitle' => 'ZTF Booksin luettelo',
 			'books.search' => 'Nimi, kirjoittaja tai aihe',
 			'books.free' => 'Ilmainen',
 			'books.freeRow' => 'Ilmaiseksi luettavissa',

@@ -287,8 +287,6 @@
     "weekTitle": "Tuần của bạn",
     "community": "Đang diễn ra tại CMFI",
     "eventsTitle": "Sự kiện",
-    "hymnsTitle": "Thánh ca",
-    "hymnsOpen": "Mở sách thánh ca",
     "continueMyReport": "Tiếp tục báo cáo của tôi",
     "startMyReport": "Bắt đầu báo cáo của tôi",
     "items": "mục",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Giờ tĩnh nguyện",
     "retreatsValue": "{n}/4",
     "streakTitle": "Chuỗi ngày",
-    "resume": "Tiếp tục từ chỗ bạn đã dừng",
     "hymnNumber": "Thánh ca số {number}",
     "seeAll": "Xem tất cả",
     "retreatsDone": "Đã xong 4 giờ tĩnh nguyện trong ngày",
@@ -314,9 +311,24 @@
     "soulsText(plural, param=n)": {
       "other": "{n} người hôm nay"
     },
-    "timeToday": "{time} với Đức Chúa Trời hôm nay",
-    "timeTodayNone": "Hôm nay chưa ghi thời gian với Đức Chúa Trời",
-    "timeSpoken": "Thời gian với Đức Chúa Trời: {time}"
+    "timeSpoken": "Thời gian với Đức Chúa Trời: {time}",
+    "myReport": "Báo cáo của tôi",
+    "timeWithGod": "{time} với Chúa"
+  },
+  "spaces": {
+    "title": "Các mục của tôi",
+    "moreSubtitle": "Ghi chú, tài chính, kiêng ăn, đọc sách…",
+    "pray": "Cầu nguyện",
+    "read": "Đọc và nghe",
+    "write": "Viết",
+    "serve": "Phục vụ và quản lý",
+    "short": {
+      "notes": "Ghi chú",
+      "sermons": "Giảng luận",
+      "finances": "Tài chính",
+      "fasts": "Kiêng ăn",
+      "reading": "Đọc sách"
+    }
   },
   "reports": {
     "title": "Báo cáo hằng ngày",
@@ -3012,7 +3024,6 @@
       "other": "Hôm nay có {n} người cần liên lạc."
     },
     "reminderChannel": "Theo dõi linh hồn",
-    "moreSubtitle": "Những người bạn chia sẻ Tin Lành",
     "prayToday": "Hôm nay, hãy cầu nguyện cho",
     "prayerReminder": "Nhắc tôi mỗi sáng",
     "prayerReminderAt": "Giờ nhắc cầu nguyện",
@@ -3022,7 +3033,6 @@
   },
   "notebook": {
     "title": "Sổ ghi chép của tôi",
-    "moreSubtitle": "Buổi nhóm, bài giảng, điều bạn ghi nhớ",
     "add": "Ghi chép mới",
     "search": "Tìm trong ghi chép của tôi…",
     "empty": "Hãy ghi lại đây điều bạn nhận được từ một buổi nhóm hay một bài giảng, và điều bạn muốn thực hành.",
@@ -3063,7 +3073,6 @@
   },
   "sermons": {
     "title": "Bài giảng của tôi",
-    "moreSubtitle": "Chuẩn bị, giảng và lưu giữ các sứ điệp của bạn",
     "add": "Bài giảng mới",
     "search": "Tìm bài giảng…",
     "empty": "Chuẩn bị sứ điệp tiếp theo tại đây: dàn ý, câu Kinh Thánh, ghi chú. Rồi giảng ngay từ điện thoại.",
@@ -3116,7 +3125,6 @@
     "reminderBody": "Tháng sắp kết thúc: hãy dành hai phút để xem lại trước mặt Đức Chúa Trời.",
     "reminderChannel": "Tổng kết tài chính hằng tháng",
     "title": "Tài chính của tôi",
-    "moreSubtitle": "Phần mười, ngân sách, tiết kiệm và nợ",
     "stepOf": "Bước {n} / {total}",
     "next": "Tiếp",
     "commit": "Tôi cam kết",
@@ -3607,7 +3615,6 @@
   "fasts": {
     "title": "Các kỳ kiêng ăn của tôi",
     "intro": "Hãy biệt riêng mình cho Đức Chúa Trời: chọn cách kiêng ăn và điều bạn kiêng ăn vì. Mỗi ngày giữ được đều được tính vào báo cáo của bạn.",
-    "moreSubtitle": "Kiêng ăn hoàn toàn hoặc một phần, tính theo từng ngày",
     "kind": "Cách kiêng ăn của bạn",
     "kinds(map)": {
       "full": "Kiêng ăn hoàn toàn",
@@ -3772,15 +3779,11 @@
       }
     },
     "daily": {
-      "title": "4 bước trong ngày của bạn",
-      "progress": "{n}/4",
-      "report": "Điền báo cáo của tôi",
-      "prayer": "Thực hiện một giờ tĩnh nguyện",
       "word": "Đọc một chương Kinh Thánh",
-      "wordPlan": "Đọc các chương trong kế hoạch",
       "meditation": "Suy ngẫm Lời Chúa",
       "allDone": "Cả bốn bước đã xong. Chúc bạn một ngày tốt lành với Đức Chúa Trời!",
-      "done": "Xong"
+      "done": "Xong",
+      "steps": "{n}/4 bước"
     },
     "grace": {
       "day": "Ngày ân điển",
@@ -3882,7 +3885,6 @@
   },
   "menu": {
     "open": "Mở menu",
-    "discover": "Khám phá",
     "seeProfile": "Xem hồ sơ của tôi"
   },
   "me": {
@@ -3894,10 +3896,7 @@
     "steps": "Các chặng",
     "timeMonth": "Với Đức Chúa Trời trong tháng này",
     "nextStep": "kế tiếp: {name}",
-    "soulsDue": "{n} người cần liên lạc lại",
-    "souls(plural, param=n)": {
-      "other": "{n} người"
-    }
+    "soulsDue": "{n} người cần liên lạc lại"
   },
   "invite": {
     "menuTitle": "Mời bạn bè",
@@ -3935,6 +3934,7 @@
     "alreadyMember": "Bạn đã có tài khoản: lời mời này dành cho thành viên mới."
   },
   "settings": {
+    "hideNumbersText": "Báo cáo và chuỗi ngày của bạn được ẩn trên trang chủ",
     "analytics": "Giúp cải thiện ứng dụng",
     "analyticsText": "Thống kê sử dụng, không kèm tên, số điện thoại hay nội dung bạn viết",
     "title": "Cài đặt",
@@ -3949,7 +3949,6 @@
   },
   "reading": {
     "title": "Việc đọc sách của tôi",
-    "moreSubtitle": "Những cuốn sách bạn đọc, từng trang một",
     "moreCount(plural, param=n)": {
       "other": "{n} cuốn sách đang đọc"
     },
@@ -4240,15 +4239,15 @@
     "steps": {
       "homeDay": {
         "title": "Ngày của bạn trong nháy mắt",
-        "text": "Vòng tròn vàng đầy dần theo báo cáo hằng ngày của bạn. Bên cạnh là các mục tiêu, giờ tĩnh nguyện, chuỗi ngày và các ngày trong tuần của bạn."
+        "text": "Vòng tròn vàng đầy dần theo báo cáo hằng ngày của bạn. Bên dưới là các ngày trong tuần và chuỗi ngày của bạn."
       },
       "homeReport": {
         "title": "Báo cáo hôm nay",
         "text": "Hãy bắt đầu từ đây, hoặc tiếp tục từ chỗ bạn đã dừng. Báo cáo vẫn được lưu kể cả khi không có mạng."
       },
       "homeShortcuts": {
-        "title": "Thánh ca và cầu nguyện",
-        "text": "Các sách thánh ca của cộng đồng và giờ tĩnh nguyện 15 phút của bạn chỉ cách một lần chạm."
+        "title": "Các mục của tôi",
+        "text": "Cầu nguyện, thánh ca, bài giảng, ghi chú, tài chính… chỉ cần một chạm. “Xem tất cả” hiện tất cả."
       },
       "homeBell": {
         "title": "Thông báo",
@@ -4307,8 +4306,8 @@
         "text": "Chuỗi ngày, các chặng và thời gian với Đức Chúa Trời trong tháng này. Chúng là của bạn: bạn chọn điều mình chia sẻ."
       },
       "youDiscover": {
-        "title": "Khám phá",
-        "text": "Sự kiện, chức vụ của chúng tôi, bài giảng âm thanh và tài liệu của cộng đồng."
+        "title": "Công cụ của bạn ở trang chủ",
+        "text": "Ghi chú, tài chính, kiêng ăn, đọc sách…: “Các mục của tôi” gom tất cả lại."
       },
       "youSettings": {
         "title": "Cài đặt",
@@ -4410,7 +4409,6 @@
   },
   "books": {
     "title": "Sách",
-    "moreSubtitle": "Danh mục của ZTF Books",
     "search": "Tên sách, tác giả hoặc chủ đề",
     "free": "Miễn phí",
     "freeRow": "Đọc miễn phí",

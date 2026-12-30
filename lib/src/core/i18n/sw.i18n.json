@@ -287,8 +287,6 @@
     "weekTitle": "Wiki yako",
     "community": "Sasa hivi katika CMFI",
     "eventsTitle": "Matukio",
-    "hymnsTitle": "Nyimbo",
-    "hymnsOpen": "Fungua kitabu cha nyimbo",
     "continueMyReport": "Endelea na ripoti yangu",
     "startMyReport": "Anza ripoti yangu",
     "items": "vipengele",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Mafungo",
     "retreatsValue": "{n} kati ya 4",
     "streakTitle": "Mfululizo",
-    "resume": "Za kuendelea",
     "hymnNumber": "Wimbo Na. {number}",
     "seeAll": "Ona yote",
     "retreatsDone": "Mafungo yote 4 ya leo yamefanyika",
@@ -316,9 +313,24 @@
       "one": "mtu {n} leo",
       "other": "watu {n} leo"
     },
-    "timeToday": "{time} na Mungu leo",
-    "timeTodayNone": "Bado hujaandika muda na Mungu leo",
-    "timeSpoken": "Muda na Mungu: {time}"
+    "timeSpoken": "Muda na Mungu: {time}",
+    "myReport": "Ripoti yangu",
+    "timeWithGod": "{time} na Mungu"
+  },
+  "spaces": {
+    "title": "Sehemu zangu",
+    "moreSubtitle": "Maandishi, fedha, mifungo, usomaji…",
+    "pray": "Omba",
+    "read": "Soma na usikilize",
+    "write": "Andika",
+    "serve": "Kutumika na kusimamia",
+    "short": {
+      "notes": "Maandishi",
+      "sermons": "Mahubiri",
+      "finances": "Fedha",
+      "fasts": "Mifungo",
+      "reading": "Usomaji"
+    }
   },
   "reports": {
     "title": "Ripoti",
@@ -3136,7 +3148,6 @@
       "other": "Watu {n} wa kuwasiliana nao tena leo."
     },
     "reminderChannel": "Ufuatiliaji wa roho",
-    "moreSubtitle": "Watu unaowahubiria Injili",
     "prayToday": "Leo, mwombee",
     "prayerReminder": "Nikumbushe kila asubuhi",
     "prayerReminderAt": "Saa ya kikumbusho cha maombi",
@@ -3146,7 +3157,6 @@
   },
   "notebook": {
     "title": "Daftari langu la maandishi",
-    "moreSubtitle": "Ibada, mafundisho, unachokumbuka",
     "add": "Andiko jipya",
     "search": "Tafuta katika maandishi yangu…",
     "empty": "Andika hapa unachokumbuka kutoka kwenye ibada au fundisho, na unachotaka kukitenda.",
@@ -3187,7 +3197,6 @@
   },
   "sermons": {
     "title": "Mahubiri yangu",
-    "moreSubtitle": "Andaa, hubiri na uhifadhi ujumbe wako",
     "add": "Hubiri jipya",
     "search": "Tafuta hubiri…",
     "empty": "Andaa hapa ujumbe wako unaofuata: mpango wako, mistari, maandishi yako. Kisha uhubiri ukitumia simu yako.",
@@ -3241,7 +3250,6 @@
     "reminderBody": "Mwezi unaisha: chukua dakika mbili kuutathmini mbele za Mungu.",
     "reminderChannel": "Tathmini ya fedha ya kila mwezi",
     "title": "Fedha zangu",
-    "moreSubtitle": "Zaka, bajeti, akiba na madeni",
     "stepOf": "Hatua {n} kati ya {total}",
     "next": "Endelea",
     "commit": "Najitoa",
@@ -3735,7 +3743,6 @@
   "fasts": {
     "title": "Mifungo yangu",
     "intro": "Jitenge kwa ajili ya Mungu: chagua mfungo wako na sababu ya kufunga. Kila siku unayoikamilisha inahesabiwa kwenye ripoti yako.",
-    "moreSubtitle": "Mfungo kamili au wa sehemu, unahesabiwa kila siku",
     "kind": "Mfungo wako",
     "kinds(map)": {
       "full": "Mfungo kamili",
@@ -3903,15 +3910,11 @@
       }
     },
     "daily": {
-      "title": "Hatua zako 4 za leo",
-      "progress": "{n} kati ya 4",
-      "report": "Jaza ripoti yangu",
-      "prayer": "Fanya mafungo ya maombi ya dakika 15",
       "word": "Soma sura moja ya Biblia",
-      "wordPlan": "Soma sura za mpango",
       "meditation": "Tafakari Neno",
       "allDone": "Hatua zote nne zimekamilika. Siku njema pamoja na Mungu!",
-      "done": "Imefanyika"
+      "done": "Imefanyika",
+      "steps": "Hatua {n} kati ya 4"
     },
     "grace": {
       "day": "Siku ya neema",
@@ -4029,7 +4032,6 @@
   },
   "menu": {
     "open": "Fungua menyu",
-    "discover": "Gundua",
     "seeProfile": "Tazama wasifu wangu"
   },
   "me": {
@@ -4041,11 +4043,7 @@
     "steps": "Hatua",
     "timeMonth": "Na Mungu mwezi huu",
     "nextStep": "inayofuata: {name}",
-    "soulsDue": "{n} wa kuwasiliana tena",
-    "souls(plural, param=n)": {
-      "one": "Mtu {n}",
-      "other": "Watu {n}"
-    }
+    "soulsDue": "{n} wa kuwasiliana tena"
   },
   "invite": {
     "menuTitle": "Alika marafiki",
@@ -4086,6 +4084,7 @@
     "alreadyMember": "Tayari una akaunti: mwaliko huu ni kwa washirika wapya."
   },
   "settings": {
+    "hideNumbersText": "Ripoti yako na mfululizo wako hubaki vimefichwa kwenye mwanzo",
     "analytics": "Saidia kuboresha programu",
     "analyticsText": "Takwimu za matumizi, bila jina lako, namba yako wala unachoandika",
     "title": "Mipangilio",
@@ -4100,7 +4099,6 @@
   },
   "reading": {
     "title": "Usomaji wangu",
-    "moreSubtitle": "Vitabu unavyosoma, ukurasa baada ya ukurasa",
     "moreCount(plural, param=n)": {
       "one": "Kitabu {n} kinachosomwa",
       "other": "Vitabu {n} vinavyosomwa"
@@ -4409,15 +4407,15 @@
     "steps": {
       "homeDay": {
         "title": "Siku yako kwa mtazamo mmoja",
-        "text": "Pete ya dhahabu hujaa kadiri unavyojaza ripoti yako. Kando yake: malengo yako, mafungo yako, mfululizo wako na siku za wiki yako."
+        "text": "Pete ya dhahabu hujaa kadiri unavyojaza ripoti yako. Chini yake: siku za wiki yako na mfululizo wako."
       },
       "homeReport": {
         "title": "Ripoti yako ya leo",
         "text": "Ianze hapa, au iendeleze pale ulipoiachia. Inahifadhiwa hata bila mtandao."
       },
       "homeShortcuts": {
-        "title": "Nyimbo na maombi",
-        "text": "Vitabu vya nyimbo vya jumuiya na mafungo yako ya dakika 15 yako umbali wa mguso mmoja."
+        "title": "Sehemu zangu",
+        "text": "Maombi, nyimbo, mafundisho, maandishi, fedha… kila moja iko mguso mmoja tu. “Ona yote” huonyesha zote."
       },
       "homeBell": {
         "title": "Matangazo",
@@ -4476,8 +4474,8 @@
         "text": "Mfululizo wako, hatua zako na muda wako na Mungu mwezi huu. Ni vyako: wewe unachagua unachoshiriki."
       },
       "youDiscover": {
-        "title": "Gundua",
-        "text": "Matukio, huduma yetu, mafundisho ya sauti na nyaraka za jumuiya."
+        "title": "Zana zako ziko kwenye mwanzo",
+        "text": "Maandishi, fedha, mifungo, usomaji…: “Sehemu zangu” huzikusanya zote."
       },
       "youSettings": {
         "title": "Mipangilio",
@@ -4579,7 +4577,6 @@
   },
   "books": {
     "title": "Vitabu",
-    "moreSubtitle": "Orodha ya vitabu vya ZTF Books",
     "search": "Kichwa, mwandishi au mada",
     "free": "Bure",
     "freeRow": "Vya kusoma bure",

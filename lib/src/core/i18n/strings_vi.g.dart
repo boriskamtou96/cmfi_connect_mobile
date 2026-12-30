@@ -50,6 +50,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$vi miniPlayer = _Translations$miniPlayer$vi._(_root);
 	@override late final _Translations$globalSearch$vi globalSearch = _Translations$globalSearch$vi._(_root);
 	@override late final _Translations$home$vi home = _Translations$home$vi._(_root);
+	@override late final _Translations$spaces$vi spaces = _Translations$spaces$vi._(_root);
 	@override late final _Translations$reports$vi reports = _Translations$reports$vi._(_root);
 	@override late final _Translations$reminder$vi reminder = _Translations$reminder$vi._(_root);
 	@override late final _Translations$export$vi export = _Translations$export$vi._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$vi extends Translations$home$fr {
 	@override String get weekTitle => 'Tuần của bạn';
 	@override String get community => 'Đang diễn ra tại CMFI';
 	@override String get eventsTitle => 'Sự kiện';
-	@override String get hymnsTitle => 'Thánh ca';
-	@override String get hymnsOpen => 'Mở sách thánh ca';
 	@override String get continueMyReport => 'Tiếp tục báo cáo của tôi';
 	@override String get startMyReport => 'Bắt đầu báo cáo của tôi';
 	@override String get items => 'mục';
@@ -326,7 +325,6 @@ class _Translations$home$vi extends Translations$home$fr {
 	@override String get retreatsTitle => 'Giờ tĩnh nguyện';
 	@override String retreatsValue({required Object n}) => '${n}/4';
 	@override String get streakTitle => 'Chuỗi ngày';
-	@override String get resume => 'Tiếp tục từ chỗ bạn đã dừng';
 	@override String hymnNumber({required Object number}) => 'Thánh ca số ${number}';
 	@override String get seeAll => 'Xem tất cả';
 	@override String get retreatsDone => 'Đã xong 4 giờ tĩnh nguyện trong ngày';
@@ -344,9 +342,25 @@ class _Translations$home$vi extends Translations$home$fr {
 	@override String soulsText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} người hôm nay',
 	);
-	@override String timeToday({required Object time}) => '${time} với Đức Chúa Trời hôm nay';
-	@override String get timeTodayNone => 'Hôm nay chưa ghi thời gian với Đức Chúa Trời';
 	@override String timeSpoken({required Object time}) => 'Thời gian với Đức Chúa Trời: ${time}';
+	@override String get myReport => 'Báo cáo của tôi';
+	@override String timeWithGod({required Object time}) => '${time} với Chúa';
+}
+
+// Path: spaces
+class _Translations$spaces$vi extends Translations$spaces$fr {
+	_Translations$spaces$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Các mục của tôi';
+	@override String get moreSubtitle => 'Ghi chú, tài chính, kiêng ăn, đọc sách…';
+	@override String get pray => 'Cầu nguyện';
+	@override String get read => 'Đọc và nghe';
+	@override String get write => 'Viết';
+	@override String get serve => 'Phục vụ và quản lý';
+	@override late final _Translations$spaces$short$vi short = _Translations$spaces$short$vi._(_root);
 }
 
 // Path: reports
@@ -1988,7 +2002,6 @@ class _Translations$souls$vi extends Translations$souls$fr {
 		other: 'Hôm nay có ${n} người cần liên lạc.',
 	);
 	@override String get reminderChannel => 'Theo dõi linh hồn';
-	@override String get moreSubtitle => 'Những người bạn chia sẻ Tin Lành';
 	@override String get prayToday => 'Hôm nay, hãy cầu nguyện cho';
 	@override String get prayerReminder => 'Nhắc tôi mỗi sáng';
 	@override String get prayerReminderAt => 'Giờ nhắc cầu nguyện';
@@ -2005,7 +2018,6 @@ class _Translations$notebook$vi extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Sổ ghi chép của tôi';
-	@override String get moreSubtitle => 'Buổi nhóm, bài giảng, điều bạn ghi nhớ';
 	@override String get add => 'Ghi chép mới';
 	@override String get search => 'Tìm trong ghi chép của tôi…';
 	@override String get empty => 'Hãy ghi lại đây điều bạn nhận được từ một buổi nhóm hay một bài giảng, và điều bạn muốn thực hành.';
@@ -2053,7 +2065,6 @@ class _Translations$sermons$vi extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Bài giảng của tôi';
-	@override String get moreSubtitle => 'Chuẩn bị, giảng và lưu giữ các sứ điệp của bạn';
 	@override String get add => 'Bài giảng mới';
 	@override String get search => 'Tìm bài giảng…';
 	@override String get empty => 'Chuẩn bị sứ điệp tiếp theo tại đây: dàn ý, câu Kinh Thánh, ghi chú. Rồi giảng ngay từ điện thoại.';
@@ -2099,7 +2110,6 @@ class _Translations$finances$vi extends Translations$finances$fr {
 	@override String get reminderBody => 'Tháng sắp kết thúc: hãy dành hai phút để xem lại trước mặt Đức Chúa Trời.';
 	@override String get reminderChannel => 'Tổng kết tài chính hằng tháng';
 	@override String get title => 'Tài chính của tôi';
-	@override String get moreSubtitle => 'Phần mười, ngân sách, tiết kiệm và nợ';
 	@override String stepOf({required Object n, required Object total}) => 'Bước ${n} / ${total}';
 	@override String get next => 'Tiếp';
 	@override String get commit => 'Tôi cam kết';
@@ -2237,7 +2247,6 @@ class _Translations$fasts$vi extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Các kỳ kiêng ăn của tôi';
 	@override String get intro => 'Hãy biệt riêng mình cho Đức Chúa Trời: chọn cách kiêng ăn và điều bạn kiêng ăn vì. Mỗi ngày giữ được đều được tính vào báo cáo của bạn.';
-	@override String get moreSubtitle => 'Kiêng ăn hoàn toàn hoặc một phần, tính theo từng ngày';
 	@override String get kind => 'Cách kiêng ăn của bạn';
 	@override Map<String, String> get kinds => {
 		'full': 'Kiêng ăn hoàn toàn',
@@ -2381,7 +2390,6 @@ class _Translations$menu$vi extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Mở menu';
-	@override String get discover => 'Khám phá';
 	@override String get seeProfile => 'Xem hồ sơ của tôi';
 }
 
@@ -2401,9 +2409,6 @@ class _Translations$me$vi extends Translations$me$fr {
 	@override String get timeMonth => 'Với Đức Chúa Trời trong tháng này';
 	@override String nextStep({required Object name}) => 'kế tiếp: ${name}';
 	@override String soulsDue({required Object n}) => '${n} người cần liên lạc lại';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
-		other: '${n} người',
-	);
 }
 
 // Path: invite
@@ -2428,6 +2433,7 @@ class _Translations$settings$vi extends Translations$settings$fr {
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Báo cáo và chuỗi ngày của bạn được ẩn trên trang chủ';
 	@override String get analytics => 'Giúp cải thiện ứng dụng';
 	@override String get analyticsText => 'Thống kê sử dụng, không kèm tên, số điện thoại hay nội dung bạn viết';
 	@override String get title => 'Cài đặt';
@@ -2449,7 +2455,6 @@ class _Translations$reading$vi extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Việc đọc sách của tôi';
-	@override String get moreSubtitle => 'Những cuốn sách bạn đọc, từng trang một';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} cuốn sách đang đọc',
 	);
@@ -2717,7 +2722,6 @@ class _Translations$books$vi extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Sách';
-	@override String get moreSubtitle => 'Danh mục của ZTF Books';
 	@override String get search => 'Tên sách, tác giả hoặc chủ đề';
 	@override String get free => 'Miễn phí';
 	@override String get freeRow => 'Đọc miễn phí';
@@ -2993,6 +2997,20 @@ class _Translations$globalSearch$kinds$vi extends Translations$globalSearch$kind
 	@override String get documents => 'Tài liệu';
 	@override String get events => 'Sự kiện';
 	@override String get prayer => 'Đề tài cầu nguyện';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$vi extends Translations$spaces$short$fr {
+	_Translations$spaces$short$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Ghi chú';
+	@override String get sermons => 'Giảng luận';
+	@override String get finances => 'Tài chính';
+	@override String get fasts => 'Kiêng ăn';
+	@override String get reading => 'Đọc sách';
 }
 
 // Path: reports.tabs
@@ -5010,15 +5028,11 @@ class _Translations$journey$daily$vi extends Translations$journey$daily$fr {
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '4 bước trong ngày của bạn';
-	@override String progress({required Object n}) => '${n}/4';
-	@override String get report => 'Điền báo cáo của tôi';
-	@override String get prayer => 'Thực hiện một giờ tĩnh nguyện';
 	@override String get word => 'Đọc một chương Kinh Thánh';
-	@override String get wordPlan => 'Đọc các chương trong kế hoạch';
 	@override String get meditation => 'Suy ngẫm Lời Chúa';
 	@override String get allDone => 'Cả bốn bước đã xong. Chúc bạn một ngày tốt lành với Đức Chúa Trời!';
 	@override String get done => 'Xong';
+	@override String steps({required Object n}) => '${n}/4 bước';
 }
 
 // Path: journey.grace
@@ -6011,7 +6025,7 @@ class _Translations$tour$steps$homeDay$vi extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Ngày của bạn trong nháy mắt';
-	@override String get text => 'Vòng tròn vàng đầy dần theo báo cáo hằng ngày của bạn. Bên cạnh là các mục tiêu, giờ tĩnh nguyện, chuỗi ngày và các ngày trong tuần của bạn.';
+	@override String get text => 'Vòng tròn vàng đầy dần theo báo cáo hằng ngày của bạn. Bên dưới là các ngày trong tuần và chuỗi ngày của bạn.';
 }
 
 // Path: tour.steps.homeReport
@@ -6032,8 +6046,8 @@ class _Translations$tour$steps$homeShortcuts$vi extends Translations$tour$steps$
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Thánh ca và cầu nguyện';
-	@override String get text => 'Các sách thánh ca của cộng đồng và giờ tĩnh nguyện 15 phút của bạn chỉ cách một lần chạm.';
+	@override String get title => 'Các mục của tôi';
+	@override String get text => 'Cầu nguyện, thánh ca, bài giảng, ghi chú, tài chính… chỉ cần một chạm. “Xem tất cả” hiện tất cả.';
 }
 
 // Path: tour.steps.homeBell
@@ -6197,8 +6211,8 @@ class _Translations$tour$steps$youDiscover$vi extends Translations$tour$steps$yo
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Khám phá';
-	@override String get text => 'Sự kiện, chức vụ của chúng tôi, bài giảng âm thanh và tài liệu của cộng đồng.';
+	@override String get title => 'Công cụ của bạn ở trang chủ';
+	@override String get text => 'Ghi chú, tài chính, kiêng ăn, đọc sách…: “Các mục của tôi” gom tất cả lại.';
 }
 
 // Path: tour.steps.youSettings
@@ -6716,8 +6730,6 @@ extension on TranslationsVi {
 			'home.weekTitle' => 'Tuần của bạn',
 			'home.community' => 'Đang diễn ra tại CMFI',
 			'home.eventsTitle' => 'Sự kiện',
-			'home.hymnsTitle' => 'Thánh ca',
-			'home.hymnsOpen' => 'Mở sách thánh ca',
 			'home.continueMyReport' => 'Tiếp tục báo cáo của tôi',
 			'home.startMyReport' => 'Bắt đầu báo cáo của tôi',
 			'home.items' => 'mục',
@@ -6725,7 +6737,6 @@ extension on TranslationsVi {
 			'home.retreatsTitle' => 'Giờ tĩnh nguyện',
 			'home.retreatsValue' => ({required Object n}) => '${n}/4',
 			'home.streakTitle' => 'Chuỗi ngày',
-			'home.resume' => 'Tiếp tục từ chỗ bạn đã dừng',
 			'home.hymnNumber' => ({required Object number}) => 'Thánh ca số ${number}',
 			'home.seeAll' => 'Xem tất cả',
 			'home.retreatsDone' => 'Đã xong 4 giờ tĩnh nguyện trong ngày',
@@ -6739,9 +6750,20 @@ extension on TranslationsVi {
 			'home.soulsTitle' => 'Linh hồn cần liên lạc lại',
 			'home.listenTitle' => 'Bài giảng',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} người hôm nay', ), 
-			'home.timeToday' => ({required Object time}) => '${time} với Đức Chúa Trời hôm nay',
-			'home.timeTodayNone' => 'Hôm nay chưa ghi thời gian với Đức Chúa Trời',
 			'home.timeSpoken' => ({required Object time}) => 'Thời gian với Đức Chúa Trời: ${time}',
+			'home.myReport' => 'Báo cáo của tôi',
+			'home.timeWithGod' => ({required Object time}) => '${time} với Chúa',
+			'spaces.title' => 'Các mục của tôi',
+			'spaces.moreSubtitle' => 'Ghi chú, tài chính, kiêng ăn, đọc sách…',
+			'spaces.pray' => 'Cầu nguyện',
+			'spaces.read' => 'Đọc và nghe',
+			'spaces.write' => 'Viết',
+			'spaces.serve' => 'Phục vụ và quản lý',
+			'spaces.short.notes' => 'Ghi chú',
+			'spaces.short.sermons' => 'Giảng luận',
+			'spaces.short.finances' => 'Tài chính',
+			'spaces.short.fasts' => 'Kiêng ăn',
+			'spaces.short.reading' => 'Đọc sách',
 			'reports.title' => 'Báo cáo hằng ngày',
 			'reports.myItems' => 'Các mục của tôi',
 			'reports.tabs.today' => 'Hôm nay',
@@ -6977,6 +6999,8 @@ extension on TranslationsVi {
 			'newItem.duration' => 'Một thời lượng',
 			'newItem.durationHint' => 'Tính bằng giờ và phút',
 			'newItem.noMeasure' => 'Hãy chọn ít nhất một cách đo: số lượng, thời lượng hoặc cả hai.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Xem trước trong báo cáo của bạn',
 			'newItem.previewCode' => 'MÃ',
 			'newItem.previewLabel' => 'Tên mục',
@@ -6985,8 +7009,6 @@ extension on TranslationsVi {
 			'newItem.codeTaken' => 'Mã này đã được dùng, bởi một mục mặc định hoặc một mục của bạn (kể cả mục đã lưu trữ).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Truyền giảng',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Sửa mục',
 			'newItem.save' => 'Lưu',
 			'newItem.saved' => ({required Object code}) => 'Đã cập nhật ${code}.',
@@ -7491,6 +7513,8 @@ extension on TranslationsVi {
 			'premium.moreSubtitle' => 'Tiện ích, năm của bạn, bài giảng ngoại tuyến, không giới hạn số mục',
 			'premium.become' => 'Nâng cấp Premium',
 			'premium.moreActive' => 'Đang bật',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Mở khóa với Premium',
 			'premium.termsShort' => 'Điều khoản',
 			'premium.crown' => 'Thành viên Premium',
@@ -7499,8 +7523,6 @@ extension on TranslationsVi {
 			'premium.yearTitle' => '“Năm của bạn với Đức Chúa Trời”',
 			'premium.yearText' => 'Câu chuyện về năm của bạn: sự thành tín, thời gian cầu nguyện, những điểm nổi bật, để lưu giữ và chia sẻ.',
 			'premium.freeForAll' => 'Kinh Thánh, cầu nguyện, giờ tĩnh nguyện, báo cáo và thánh ca vẫn miễn phí cho mọi người.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Với Premium',
 			'premium.end.channel' => 'Premium sắp hết hạn',
 			'premium.end.weekTitle' => 'Premium của bạn sắp hết hạn',
@@ -8005,6 +8027,8 @@ extension on TranslationsVi {
 			'bible.searchHint' => 'Một từ, hoặc “Giăng 3:16”',
 			'bible.searchTip' => 'Tìm một từ (“yêu thương”) hoặc đến thẳng một đoạn (“Thi Thiên 23”, “Giăng 3:16”).',
 			'bible.searchNone' => 'Không có câu nào chứa những từ này.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} câu', ), 
 			'bible.searchLimit' => ({required Object n}) => '${n} câu đầu tiên',
 			'bible.searchNeedsDownload' => 'Để tìm từ trong cả Kinh Thánh, hãy tải về. Bạn vẫn có thể gõ một đoạn: “Giăng 3:16”.',
@@ -8013,8 +8037,6 @@ extension on TranslationsVi {
 			'bible.searchThemesAll' => 'Xem tất cả',
 			'bible.open' => ({required Object reference}) => 'Mở ${reference}',
 			'bible.previous' => 'Chương trước',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Chương sau',
 			'bible.markRead' => 'Tôi đã đọc chương này',
 			'bible.markedRead' => 'Đã đọc hôm nay',
@@ -8519,6 +8541,8 @@ extension on TranslationsVi {
 			'documents.empty' => 'Chưa có tài liệu nào. Các tài liệu cộng đồng đăng sẽ hiện ở đây.',
 			'documents.none' => 'Không có tài liệu nào khớp với tìm kiếm của bạn.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8527,8 +8551,6 @@ extension on TranslationsVi {
 			'documents.share' => 'Chia sẻ',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} tài liệu', ), 
 			'documents.more' => 'Xem thêm',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Quản lý tài liệu',
 			'documents.admin.manage' => 'Quản lý tài liệu',
 			'documents.admin.create' => 'Tài liệu mới',
@@ -8900,7 +8922,6 @@ extension on TranslationsVi {
 			'souls.reminderTitle' => 'Theo dõi linh hồn',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Hôm nay có ${n} người cần liên lạc.', ), 
 			'souls.reminderChannel' => 'Theo dõi linh hồn',
-			'souls.moreSubtitle' => 'Những người bạn chia sẻ Tin Lành',
 			'souls.prayToday' => 'Hôm nay, hãy cầu nguyện cho',
 			'souls.prayerReminder' => 'Nhắc tôi mỗi sáng',
 			'souls.prayerReminderAt' => 'Giờ nhắc cầu nguyện',
@@ -8908,7 +8929,6 @@ extension on TranslationsVi {
 			'souls.prayerBody' => 'Hãy dành một chút thời gian cầu nguyện cho người của ngày hôm nay.',
 			'souls.prayerChannel' => 'Cầu nguyện cho các linh hồn',
 			'notebook.title' => 'Sổ ghi chép của tôi',
-			'notebook.moreSubtitle' => 'Buổi nhóm, bài giảng, điều bạn ghi nhớ',
 			'notebook.add' => 'Ghi chép mới',
 			'notebook.search' => 'Tìm trong ghi chép của tôi…',
 			'notebook.empty' => 'Hãy ghi lại đây điều bạn nhận được từ một buổi nhóm hay một bài giảng, và điều bạn muốn thực hành.',
@@ -8947,7 +8967,6 @@ extension on TranslationsVi {
 			'notebook.saved' => 'Đã lưu',
 			'notebook.resume' => 'Viết tiếp ghi chép của tôi',
 			'sermons.title' => 'Bài giảng của tôi',
-			'sermons.moreSubtitle' => 'Chuẩn bị, giảng và lưu giữ các sứ điệp của bạn',
 			'sermons.add' => 'Bài giảng mới',
 			'sermons.search' => 'Tìm bài giảng…',
 			'sermons.empty' => 'Chuẩn bị sứ điệp tiếp theo tại đây: dàn ý, câu Kinh Thánh, ghi chú. Rồi giảng ngay từ điện thoại.',
@@ -8992,7 +9011,6 @@ extension on TranslationsVi {
 			'finances.reminderBody' => 'Tháng sắp kết thúc: hãy dành hai phút để xem lại trước mặt Đức Chúa Trời.',
 			'finances.reminderChannel' => 'Tổng kết tài chính hằng tháng',
 			'finances.title' => 'Tài chính của tôi',
-			'finances.moreSubtitle' => 'Phần mười, ngân sách, tiết kiệm và nợ',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Bước ${n} / ${total}',
 			'finances.next' => 'Tiếp',
 			'finances.commit' => 'Tôi cam kết',
@@ -9037,12 +9055,12 @@ extension on TranslationsVi {
 			'finances.income' => 'Thu nhập',
 			'finances.titheDue' => 'Phần mười cần dâng tháng này',
 			'finances.titheAhead' => 'Phần mười: đã dâng trước',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Phần mười đã dâng',
 			'finances.offeringGiven' => 'Của lễ',
 			'finances.faithful' => 'Trung tín trong phần mười',
 			'finances.left' => ({required Object amount}) => 'Còn ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Vượt ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Dự trù cho “${name}”',
 			'finances.plannedLabel' => 'Số tiền dự trù tháng này',
@@ -9419,7 +9437,6 @@ extension on TranslationsVi {
 			'finances.offline.logoutText' => 'Các thay đổi thực hiện khi không có mạng trong Tài chính của tôi chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất.',
 			'fasts.title' => 'Các kỳ kiêng ăn của tôi',
 			'fasts.intro' => 'Hãy biệt riêng mình cho Đức Chúa Trời: chọn cách kiêng ăn và điều bạn kiêng ăn vì. Mỗi ngày giữ được đều được tính vào báo cáo của bạn.',
-			'fasts.moreSubtitle' => 'Kiêng ăn hoàn toàn hoặc một phần, tính theo từng ngày',
 			'fasts.kind' => 'Cách kiêng ăn của bạn',
 			'fasts.kinds.full' => 'Kiêng ăn hoàn toàn',
 			'fasts.kinds.partial' => 'Kiêng ăn một phần',
@@ -9529,15 +9546,11 @@ extension on TranslationsVi {
 			'journey.steps.firstSending.text' => 'Gửi báo cáo của bạn cho một người dẫn dắt trong ứng dụng.',
 			'journey.steps.firstEncouragement.title' => 'Người khích lệ',
 			'journey.steps.firstEncouragement.text' => 'Gửi một lời khích lệ cho một môn đồ.',
-			'journey.daily.title' => '4 bước trong ngày của bạn',
-			'journey.daily.progress' => ({required Object n}) => '${n}/4',
-			'journey.daily.report' => 'Điền báo cáo của tôi',
-			'journey.daily.prayer' => 'Thực hiện một giờ tĩnh nguyện',
 			'journey.daily.word' => 'Đọc một chương Kinh Thánh',
-			'journey.daily.wordPlan' => 'Đọc các chương trong kế hoạch',
 			'journey.daily.meditation' => 'Suy ngẫm Lời Chúa',
 			'journey.daily.allDone' => 'Cả bốn bước đã xong. Chúc bạn một ngày tốt lành với Đức Chúa Trời!',
 			'journey.daily.done' => 'Xong',
+			'journey.daily.steps' => ({required Object n}) => '${n}/4 bước',
 			'journey.grace.day' => 'Ngày ân điển',
 			'journey.grace.used' => ({required Object day}) => 'Ngày ân điển ${day}: chuỗi ngày của bạn vẫn tiếp tục.',
 			'journey.grace.title' => 'Một ngày ân điển',
@@ -9555,9 +9568,9 @@ extension on TranslationsVi {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} ngày nữa', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} ngày trọn vẹn nữa', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} giờ tĩnh nguyện nữa', ), 
+			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} chương nữa', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} chương nữa', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Còn ${n} linh hồn nữa', ), 
 			'gamification.cap.title' => 'Mục tiêu của tuần này',
 			'gamification.cap.intro' => 'Hãy chọn một mục tiêu cho tuần này. Mục tiêu là của bạn, và kết thúc cùng với tuần, không lấy đi điều gì của bạn.',
@@ -9592,7 +9605,6 @@ extension on TranslationsVi {
 			'gamification.collective.noDisciples' => 'Con đường cũng được đi cùng nhau: khi bạn đồng hành với các môn đồ, hành trình trong tuần của họ sẽ hiện ở đây, không kèm tên.',
 			'gamification.collective.anonymous' => 'Một con số tổng cho cả nhóm, không có tên và không xếp hạng.',
 			'menu.open' => 'Mở menu',
-			'menu.discover' => 'Khám phá',
 			'menu.seeProfile' => 'Xem hồ sơ của tôi',
 			'me.title' => 'Hồ sơ của tôi',
 			'me.firstDay' => 'Hãy điền báo cáo đầu tiên: chuỗi ngày của bạn bắt đầu từ hôm nay.',
@@ -9603,7 +9615,6 @@ extension on TranslationsVi {
 			'me.timeMonth' => 'Với Đức Chúa Trời trong tháng này',
 			'me.nextStep' => ({required Object name}) => 'kế tiếp: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} người cần liên lạc lại',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} người', ), 
 			'invite.menuTitle' => 'Mời bạn bè',
 			'invite.menuSubtitle' => 'Mỗi người 1 tháng Premium sau tuần đầu tiên của họ',
 			'invite.renameWarning' => 'Nếu bạn đổi tên này, các liên kết mời bạn đã gửi sẽ không còn hoạt động.',
@@ -9627,6 +9638,7 @@ extension on TranslationsVi {
 			'invite.field.disciple' => ({required Object name}) => '${name} trở thành người đào tạo môn đồ của tôi · sẽ thấy các báo cáo của tôi',
 			'invite.field.request' => ({required Object name}) => '${name} sẽ nhận được yêu cầu của bạn.',
 			'invite.alreadyMember' => 'Bạn đã có tài khoản: lời mời này dành cho thành viên mới.',
+			'settings.hideNumbersText' => 'Báo cáo và chuỗi ngày của bạn được ẩn trên trang chủ',
 			'settings.analytics' => 'Giúp cải thiện ứng dụng',
 			'settings.analyticsText' => 'Thống kê sử dụng, không kèm tên, số điện thoại hay nội dung bạn viết',
 			'settings.title' => 'Cài đặt',
@@ -9639,7 +9651,6 @@ extension on TranslationsVi {
 			'settings.storage' => 'Bộ nhớ',
 			'settings.bibleAudio' => 'Kinh Thánh nói đã tải',
 			'reading.title' => 'Việc đọc sách của tôi',
-			'reading.moreSubtitle' => 'Những cuốn sách bạn đọc, từng trang một',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} cuốn sách đang đọc', ), 
 			'reading.add' => 'Thêm một cuốn sách',
 			'reading.reading' => 'Đang đọc',
@@ -9875,11 +9886,11 @@ extension on TranslationsVi {
 			'tour.spaces.documents' => 'Tài liệu của chúng tôi',
 			'tour.spaces.notifications' => 'Thông báo',
 			'tour.steps.homeDay.title' => 'Ngày của bạn trong nháy mắt',
-			'tour.steps.homeDay.text' => 'Vòng tròn vàng đầy dần theo báo cáo hằng ngày của bạn. Bên cạnh là các mục tiêu, giờ tĩnh nguyện, chuỗi ngày và các ngày trong tuần của bạn.',
+			'tour.steps.homeDay.text' => 'Vòng tròn vàng đầy dần theo báo cáo hằng ngày của bạn. Bên dưới là các ngày trong tuần và chuỗi ngày của bạn.',
 			'tour.steps.homeReport.title' => 'Báo cáo hôm nay',
 			'tour.steps.homeReport.text' => 'Hãy bắt đầu từ đây, hoặc tiếp tục từ chỗ bạn đã dừng. Báo cáo vẫn được lưu kể cả khi không có mạng.',
-			'tour.steps.homeShortcuts.title' => 'Thánh ca và cầu nguyện',
-			'tour.steps.homeShortcuts.text' => 'Các sách thánh ca của cộng đồng và giờ tĩnh nguyện 15 phút của bạn chỉ cách một lần chạm.',
+			'tour.steps.homeShortcuts.title' => 'Các mục của tôi',
+			'tour.steps.homeShortcuts.text' => 'Cầu nguyện, thánh ca, bài giảng, ghi chú, tài chính… chỉ cần một chạm. “Xem tất cả” hiện tất cả.',
 			'tour.steps.homeBell.title' => 'Thông báo',
 			'tour.steps.homeBell.text' => 'Chiếc chuông mang đến tin tức từ các lãnh đạo của bạn; một huy hiệu cho bạn biết khi có điều mới.',
 			'tour.steps.reportsViews.title' => 'Hôm nay, Lịch sử, Tổng kết',
@@ -9908,8 +9919,8 @@ extension on TranslationsVi {
 			'tour.steps.youCard.text' => 'Ảnh, tên và tên người dùng của bạn: anh chị em tìm thấy bạn bằng tên người dùng.',
 			'tour.steps.youNumbers.title' => 'Hành trình của bạn',
 			'tour.steps.youNumbers.text' => 'Chuỗi ngày, các chặng và thời gian với Đức Chúa Trời trong tháng này. Chúng là của bạn: bạn chọn điều mình chia sẻ.',
-			'tour.steps.youDiscover.title' => 'Khám phá',
-			'tour.steps.youDiscover.text' => 'Sự kiện, chức vụ của chúng tôi, bài giảng âm thanh và tài liệu của cộng đồng.',
+			'tour.steps.youDiscover.title' => 'Công cụ của bạn ở trang chủ',
+			'tour.steps.youDiscover.text' => 'Ghi chú, tài chính, kiêng ăn, đọc sách…: “Các mục của tôi” gom tất cả lại.',
 			'tour.steps.youSettings.title' => 'Cài đặt',
 			'tour.steps.youSettings.text' => 'Nhắc nhở, giao diện, ngôn ngữ… và cách xem lại các phần hướng dẫn này bất cứ lúc nào.',
 			'tour.steps.prayerToday.title' => 'Cầu nguyện hôm nay',
@@ -9959,7 +9970,6 @@ extension on TranslationsVi {
 			'tour.steps.notificationsInbox.title' => 'Thông báo',
 			'tour.steps.notificationsInbox.text' => 'Tin tức từ các lãnh đạo của bạn đến ở đây, kèm hình ảnh và tệp PDF.',
 			'books.title' => 'Sách',
-			'books.moreSubtitle' => 'Danh mục của ZTF Books',
 			'books.search' => 'Tên sách, tác giả hoặc chủ đề',
 			'books.free' => 'Miễn phí',
 			'books.freeRow' => 'Đọc miễn phí',

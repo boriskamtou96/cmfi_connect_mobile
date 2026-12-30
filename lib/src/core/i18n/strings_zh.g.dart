@@ -50,6 +50,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final Translations$miniPlayer$zh miniPlayer = Translations$miniPlayer$zh.internal(_root);
 	@override late final Translations$globalSearch$zh globalSearch = Translations$globalSearch$zh.internal(_root);
 	@override late final Translations$home$zh home = Translations$home$zh.internal(_root);
+	@override late final Translations$spaces$zh spaces = Translations$spaces$zh.internal(_root);
 	@override late final Translations$reports$zh reports = Translations$reports$zh.internal(_root);
 	@override late final Translations$reminder$zh reminder = Translations$reminder$zh.internal(_root);
 	@override late final Translations$export$zh export = Translations$export$zh.internal(_root);
@@ -317,8 +318,6 @@ class Translations$home$zh extends Translations$home$fr {
 	@override String get weekTitle => '你的一周';
 	@override String get community => 'CMFI 近况';
 	@override String get eventsTitle => '活动';
-	@override String get hymnsTitle => '诗歌';
-	@override String get hymnsOpen => '打开诗歌本';
 	@override String get continueMyReport => '继续填写汇报';
 	@override String get startMyReport => '开始填写汇报';
 	@override String get items => '项';
@@ -326,7 +325,6 @@ class Translations$home$zh extends Translations$home$fr {
 	@override String get retreatsTitle => '灵修';
 	@override String retreatsValue({required Object n}) => '4 次中 ${n} 次';
 	@override String get streakTitle => '连续';
-	@override String get resume => '继续';
 	@override String hymnNumber({required Object number}) => '第 ${number} 首诗歌';
 	@override String get seeAll => '查看全部';
 	@override String get retreatsDone => '今天的 4 次灵修都已完成';
@@ -344,9 +342,25 @@ class Translations$home$zh extends Translations$home$fr {
 	@override String soulsText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '今天 ${n} 人',
 	);
-	@override String timeToday({required Object time}) => '今天与神同在 ${time}';
-	@override String get timeTodayNone => '今天还没有记录与神同在的时间';
 	@override String timeSpoken({required Object time}) => '与神同在的时间：${time}';
+	@override String get myReport => '我的汇报';
+	@override String timeWithGod({required Object time}) => '与神同在 ${time}';
+}
+
+// Path: spaces
+class Translations$spaces$zh extends Translations$spaces$fr {
+	Translations$spaces$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '我的板块';
+	@override String get moreSubtitle => '笔记、财务、禁食、阅读……';
+	@override String get pray => '祷告';
+	@override String get read => '阅读与聆听';
+	@override String get write => '写作';
+	@override String get serve => '服事与管理';
+	@override late final Translations$spaces$short$zh short = Translations$spaces$short$zh.internal(_root);
 }
 
 // Path: reports
@@ -1999,7 +2013,6 @@ class Translations$souls$zh extends Translations$souls$fr {
 		other: '今天要联系 ${n} 人。',
 	);
 	@override String get reminderChannel => '灵魂跟进';
-	@override String get moreSubtitle => '你传福音的对象';
 	@override String get prayToday => '今天为他代祷';
 	@override String get prayerReminder => '每天早上提醒我';
 	@override String get prayerReminderAt => '代祷提醒时间';
@@ -2016,7 +2029,6 @@ class Translations$notebook$zh extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => '我的笔记本';
-	@override String get moreSubtitle => '聚会、教导、你的领受';
 	@override String get add => '新建笔记';
 	@override String get search => '搜索我的笔记…';
 	@override String get empty => '在这里记下你从聚会或教导中领受的，以及你想要实践的。';
@@ -2064,7 +2076,6 @@ class Translations$sermons$zh extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => '我的讲道';
-	@override String get moreSubtitle => '预备、宣讲并保存你的信息';
 	@override String get add => '新的讲道';
 	@override String get search => '搜索讲道…';
 	@override String get empty => '在这里预备你的下一篇信息：大纲、经文和笔记，然后用手机宣讲。';
@@ -2110,7 +2121,6 @@ class Translations$finances$zh extends Translations$finances$fr {
 	@override String get reminderBody => '本月即将结束：花两分钟在神面前回顾你的财务。';
 	@override String get reminderChannel => '每月财务总结';
 	@override String get title => '我的财务';
-	@override String get moreSubtitle => '十一奉献、预算、储蓄和债务';
 	@override String stepOf({required Object n, required Object total}) => '第 ${n} 步，共 ${total} 步';
 	@override String get next => '下一步';
 	@override String get commit => '我立志';
@@ -2248,7 +2258,6 @@ class Translations$fasts$zh extends Translations$fasts$fr {
 	// Translations
 	@override String get title => '我的禁食';
 	@override String get intro => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。';
-	@override String get moreSubtitle => '完全或部分禁食，每天计入';
 	@override String get kind => '你的禁食';
 	@override Map<String, String> get kinds => {
 		'full': '完全禁食',
@@ -2394,7 +2403,6 @@ class Translations$menu$zh extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => '打开菜单';
-	@override String get discover => '探索';
 	@override String get seeProfile => '查看我的资料';
 }
 
@@ -2414,10 +2422,6 @@ class Translations$me$zh extends Translations$me$fr {
 	@override String get timeMonth => '本月与神同在';
 	@override String nextStep({required Object name}) => '下一个：${name}';
 	@override String soulsDue({required Object n}) => '${n} 人待再次联系';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
-		one: '${n} 人',
-		other: '${n} 人',
-	);
 }
 
 // Path: invite
@@ -2442,6 +2446,7 @@ class Translations$settings$zh extends Translations$settings$fr {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => '你的汇报和连续天数会在首页隐藏';
 	@override String get analytics => '帮助改进应用';
 	@override String get analyticsText => '使用统计，不含你的姓名、号码或你写的内容';
 	@override String get title => '设置';
@@ -2463,7 +2468,6 @@ class Translations$reading$zh extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => '我的阅读';
-	@override String get moreSubtitle => '你在读的书，一页又一页';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 本书在读',
 	);
@@ -2730,7 +2734,6 @@ class Translations$books$zh extends Translations$books$fr {
 
 	// Translations
 	@override String get title => '图书';
-	@override String get moreSubtitle => 'ZTF Books 书目';
 	@override String get search => '书名、作者或主题';
 	@override String get free => '免费';
 	@override String get freeRow => '免费阅读';
@@ -3006,6 +3009,20 @@ class Translations$globalSearch$kinds$zh extends Translations$globalSearch$kinds
 	@override String get documents => '文件';
 	@override String get events => '活动';
 	@override String get prayer => '代祷事项';
+}
+
+// Path: spaces.short
+class Translations$spaces$short$zh extends Translations$spaces$short$fr {
+	Translations$spaces$short$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => '笔记';
+	@override String get sermons => '讲道';
+	@override String get finances => '财务';
+	@override String get fasts => '禁食';
+	@override String get reading => '阅读';
 }
 
 // Path: reports.tabs
@@ -5020,15 +5037,11 @@ class Translations$journey$daily$zh extends Translations$journey$daily$fr {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '今日四步';
-	@override String progress({required Object n}) => '${n} / 4';
-	@override String get report => '填写我的报告';
-	@override String get prayer => '做一次退修祷告';
 	@override String get word => '读一章圣经';
-	@override String get wordPlan => '读计划中的章节';
 	@override String get meditation => '默想神的话语';
 	@override String get allDone => '四步都完成了。愿你与神同度美好的一天！';
 	@override String get done => '已完成';
+	@override String steps({required Object n}) => '4 步中已完成 ${n} 步';
 }
 
 // Path: journey.grace
@@ -6021,7 +6034,7 @@ class Translations$tour$steps$homeDay$zh extends Translations$tour$steps$homeDay
 
 	// Translations
 	@override String get title => '一眼看清你的一天';
-	@override String get text => '金色圆环随着你的每日汇报逐渐填满。旁边是你的目标、退修祷告、连续天数和本周的每一天。';
+	@override String get text => '金色圆环随着你的每日汇报逐渐填满。下方是本周的每一天和你的连续天数。';
 }
 
 // Path: tour.steps.homeReport
@@ -6042,8 +6055,8 @@ class Translations$tour$steps$homeShortcuts$zh extends Translations$tour$steps$h
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '诗歌与祷告';
-	@override String get text => '团契的诗歌本和你的 15 分钟退修祷告，轻点一下就到。';
+	@override String get title => '我的板块';
+	@override String get text => '祷告、诗歌、教导、笔记、财务……轻点一下即可打开。“查看全部”会列出全部。';
 }
 
 // Path: tour.steps.homeBell
@@ -6207,8 +6220,8 @@ class Translations$tour$steps$youDiscover$zh extends Translations$tour$steps$you
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '发现';
-	@override String get text => '活动、我们的事工、音频教导和团契的文档。';
+	@override String get title => '你的工具在首页';
+	@override String get text => '笔记、财务、禁食、阅读……“我的板块”汇集了全部。';
 }
 
 // Path: tour.steps.youSettings
@@ -6726,8 +6739,6 @@ extension on TranslationsZh {
 			'home.weekTitle' => '你的一周',
 			'home.community' => 'CMFI 近况',
 			'home.eventsTitle' => '活动',
-			'home.hymnsTitle' => '诗歌',
-			'home.hymnsOpen' => '打开诗歌本',
 			'home.continueMyReport' => '继续填写汇报',
 			'home.startMyReport' => '开始填写汇报',
 			'home.items' => '项',
@@ -6735,7 +6746,6 @@ extension on TranslationsZh {
 			'home.retreatsTitle' => '灵修',
 			'home.retreatsValue' => ({required Object n}) => '4 次中 ${n} 次',
 			'home.streakTitle' => '连续',
-			'home.resume' => '继续',
 			'home.hymnNumber' => ({required Object number}) => '第 ${number} 首诗歌',
 			'home.seeAll' => '查看全部',
 			'home.retreatsDone' => '今天的 4 次灵修都已完成',
@@ -6749,9 +6759,20 @@ extension on TranslationsZh {
 			'home.soulsTitle' => '需要再联系的人',
 			'home.listenTitle' => '教导',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '今天 ${n} 人', ), 
-			'home.timeToday' => ({required Object time}) => '今天与神同在 ${time}',
-			'home.timeTodayNone' => '今天还没有记录与神同在的时间',
 			'home.timeSpoken' => ({required Object time}) => '与神同在的时间：${time}',
+			'home.myReport' => '我的汇报',
+			'home.timeWithGod' => ({required Object time}) => '与神同在 ${time}',
+			'spaces.title' => '我的板块',
+			'spaces.moreSubtitle' => '笔记、财务、禁食、阅读……',
+			'spaces.pray' => '祷告',
+			'spaces.read' => '阅读与聆听',
+			'spaces.write' => '写作',
+			'spaces.serve' => '服事与管理',
+			'spaces.short.notes' => '笔记',
+			'spaces.short.sermons' => '讲道',
+			'spaces.short.finances' => '财务',
+			'spaces.short.fasts' => '禁食',
+			'spaces.short.reading' => '阅读',
 			'reports.title' => '每日汇报',
 			'reports.myItems' => '我的项目',
 			'reports.tabs.today' => '今天',
@@ -6987,6 +7008,8 @@ extension on TranslationsZh {
 			'newItem.duration' => '时长',
 			'newItem.durationHint' => '以小时和分钟计',
 			'newItem.noMeasure' => '请至少选择一项：数量、时长，或两者都选。',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => '在汇报中的预览',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => '项目名称',
@@ -6995,8 +7018,6 @@ extension on TranslationsZh {
 			'newItem.codeTaken' => '此代码已被使用，可能是标准项目，也可能是你自己的某个项目（包括已归档的）。',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '传福音',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => '编辑项目',
 			'newItem.save' => '保存',
 			'newItem.saved' => ({required Object code}) => '${code} 已更新',
@@ -7501,6 +7522,8 @@ extension on TranslationsZh {
 			'premium.moreSubtitle' => '小组件、你的一年、离线教导、无限项目',
 			'premium.become' => '成为 Premium 会员',
 			'premium.moreActive' => '已开启',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => '用 Premium 解锁',
 			'premium.termsShort' => '条款',
 			'premium.crown' => '高级版会员',
@@ -7509,8 +7532,6 @@ extension on TranslationsZh {
 			'premium.yearTitle' => '“你与神同行的一年”',
 			'premium.yearText' => '你一年的故事：你的忠心、祷告时间、精彩时刻，可保存也可分享。',
 			'premium.freeForAll' => '圣经、祷告、退修、报告和诗歌对所有人始终免费。',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Premium 包含',
 			'premium.end.channel' => 'Premium 到期',
 			'premium.end.weekTitle' => '你的 Premium 即将到期',
@@ -8015,6 +8036,8 @@ extension on TranslationsZh {
 			'bible.searchHint' => '一个词，或“约翰福音 3:16”',
 			'bible.searchTip' => '搜索一个词（“爱”），或直接前往经文（“诗篇 23”、“约翰福音 3:16”）。',
 			'bible.searchNone' => '没有经文包含这些词。',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 节经文', ), 
 			'bible.searchLimit' => ({required Object n}) => '前 ${n} 节经文',
 			'bible.searchNeedsDownload' => '下载这本圣经后，即可在全书中搜索词语。现在已经可以输入经文：“约翰福音 3:16”。',
@@ -8023,8 +8046,6 @@ extension on TranslationsZh {
 			'bible.searchThemesAll' => '查看全部',
 			'bible.open' => ({required Object reference}) => '打开 ${reference}',
 			'bible.previous' => '上一章',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => '下一章',
 			'bible.markRead' => '我读完了这一章',
 			'bible.markedRead' => '今天已读',
@@ -8529,6 +8550,8 @@ extension on TranslationsZh {
 			'documents.empty' => '暂无文件。团契发布的文件会显示在这里。',
 			'documents.none' => '没有符合搜索的文件。',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8537,8 +8560,6 @@ extension on TranslationsZh {
 			'documents.share' => '分享',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 个文件', ), 
 			'documents.more' => '查看更多',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => '管理文件',
 			'documents.admin.manage' => '管理文件',
 			'documents.admin.create' => '新建文件',
@@ -8910,7 +8931,6 @@ extension on TranslationsZh {
 			'souls.reminderTitle' => '灵魂跟进',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '今天要联系 ${n} 人。', other: '今天要联系 ${n} 人。', ), 
 			'souls.reminderChannel' => '灵魂跟进',
-			'souls.moreSubtitle' => '你传福音的对象',
 			'souls.prayToday' => '今天为他代祷',
 			'souls.prayerReminder' => '每天早上提醒我',
 			'souls.prayerReminderAt' => '代祷提醒时间',
@@ -8918,7 +8938,6 @@ extension on TranslationsZh {
 			'souls.prayerBody' => '花点时间为今天的这个人祷告。',
 			'souls.prayerChannel' => '为灵魂代祷',
 			'notebook.title' => '我的笔记本',
-			'notebook.moreSubtitle' => '聚会、教导、你的领受',
 			'notebook.add' => '新建笔记',
 			'notebook.search' => '搜索我的笔记…',
 			'notebook.empty' => '在这里记下你从聚会或教导中领受的，以及你想要实践的。',
@@ -8957,7 +8976,6 @@ extension on TranslationsZh {
 			'notebook.saved' => '已保存',
 			'notebook.resume' => '继续我的笔记',
 			'sermons.title' => '我的讲道',
-			'sermons.moreSubtitle' => '预备、宣讲并保存你的信息',
 			'sermons.add' => '新的讲道',
 			'sermons.search' => '搜索讲道…',
 			'sermons.empty' => '在这里预备你的下一篇信息：大纲、经文和笔记，然后用手机宣讲。',
@@ -9002,7 +9020,6 @@ extension on TranslationsZh {
 			'finances.reminderBody' => '本月即将结束：花两分钟在神面前回顾你的财务。',
 			'finances.reminderChannel' => '每月财务总结',
 			'finances.title' => '我的财务',
-			'finances.moreSubtitle' => '十一奉献、预算、储蓄和债务',
 			'finances.stepOf' => ({required Object n, required Object total}) => '第 ${n} 步，共 ${total} 步',
 			'finances.next' => '下一步',
 			'finances.commit' => '我立志',
@@ -9047,12 +9064,12 @@ extension on TranslationsZh {
 			'finances.income' => '收入',
 			'finances.titheDue' => '本月应缴十一',
 			'finances.titheAhead' => '十一：已提前',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => '已献十一',
 			'finances.offeringGiven' => '奉献',
 			'finances.faithful' => '在十一上忠心',
 			'finances.left' => ({required Object amount}) => '剩余 ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '超出 ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}”的计划',
 			'finances.plannedLabel' => '本月计划金额',
@@ -9425,7 +9442,6 @@ extension on TranslationsZh {
 			'finances.offline.logoutText' => '在没有网络时于“我的财务”所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。',
 			'fasts.title' => '我的禁食',
 			'fasts.intro' => '为神分别出来：选择你的禁食和代祷事项。每坚持一天都会计入你的报告。',
-			'fasts.moreSubtitle' => '完全或部分禁食，每天计入',
 			'fasts.kind' => '你的禁食',
 			'fasts.kinds.full' => '完全禁食',
 			'fasts.kinds.partial' => '部分禁食',
@@ -9535,15 +9551,11 @@ extension on TranslationsZh {
 			'journey.steps.firstSending.text' => '在应用中把报告发给属灵带领者。',
 			'journey.steps.firstEncouragement.title' => '鼓励者',
 			'journey.steps.firstEncouragement.text' => '给门徒发送一句鼓励的话。',
-			'journey.daily.title' => '今日四步',
-			'journey.daily.progress' => ({required Object n}) => '${n} / 4',
-			'journey.daily.report' => '填写我的报告',
-			'journey.daily.prayer' => '做一次退修祷告',
 			'journey.daily.word' => '读一章圣经',
-			'journey.daily.wordPlan' => '读计划中的章节',
 			'journey.daily.meditation' => '默想神的话语',
 			'journey.daily.allDone' => '四步都完成了。愿你与神同度美好的一天！',
 			'journey.daily.done' => '已完成',
+			'journey.daily.steps' => ({required Object n}) => '4 步中已完成 ${n} 步',
 			'journey.grace.day' => '恩典日',
 			'journey.grace.used' => ({required Object day}) => '恩典日 ${day}：你的连续记录继续。',
 			'journey.grace.title' => '恩典日',
@@ -9565,9 +9577,9 @@ extension on TranslationsZh {
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '还差 ${n} 个灵魂', ), 
 			'gamification.cap.title' => '本周目标',
 			'gamification.cap.intro' => '为这一周选一个目标。它属于你，随这一周结束，不会拿走你什么。',
+			'gamification.cap.none' => '本周没有目标。',
 			_ => null,
 		} ?? switch (path) {
-			'gamification.cap.none' => '本周没有目标。',
 			'gamification.cap.noneText' => '这样也很好：你想选的时候随时可以选。',
 			'gamification.cap.choose' => '选择目标',
 			'gamification.cap.change' => '更改',
@@ -9598,7 +9610,6 @@ extension on TranslationsZh {
 			'gamification.collective.noDisciples' => '路也可以一起走：当你陪伴门徒时，他们这一周的行程会显示在这里，不显示姓名。',
 			'gamification.collective.anonymous' => '全组总数，不显示姓名，也不排名。',
 			'menu.open' => '打开菜单',
-			'menu.discover' => '探索',
 			'menu.seeProfile' => '查看我的资料',
 			'me.title' => '我的资料',
 			'me.firstDay' => '填写你的第一份报告：你的连续记录从今天开始。',
@@ -9609,7 +9620,6 @@ extension on TranslationsZh {
 			'me.timeMonth' => '本月与神同在',
 			'me.nextStep' => ({required Object name}) => '下一个：${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} 人待再次联系',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, one: '${n} 人', other: '${n} 人', ), 
 			'invite.menuTitle' => '邀请朋友',
 			'invite.menuSubtitle' => '对方完成第一周后，各得 1 个月 Premium',
 			'invite.renameWarning' => '如果你更改昵称，已经发出的邀请链接将失效。',
@@ -9633,6 +9643,7 @@ extension on TranslationsZh {
 			'invite.field.disciple' => ({required Object name}) => '${name} 成为我的门徒培育者 · 会看到我的报告',
 			'invite.field.request' => ({required Object name}) => '${name} 会收到你的请求。',
 			'invite.alreadyMember' => '你已经有账户了：这个邀请是给新成员的。',
+			'settings.hideNumbersText' => '你的汇报和连续天数会在首页隐藏',
 			'settings.analytics' => '帮助改进应用',
 			'settings.analyticsText' => '使用统计，不含你的姓名、号码或你写的内容',
 			'settings.title' => '设置',
@@ -9645,7 +9656,6 @@ extension on TranslationsZh {
 			'settings.storage' => '存储',
 			'settings.bibleAudio' => '已下载的有声圣经',
 			'reading.title' => '我的阅读',
-			'reading.moreSubtitle' => '你在读的书，一页又一页',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 本书在读', ), 
 			'reading.add' => '添加书籍',
 			'reading.reading' => '在读',
@@ -9881,11 +9891,11 @@ extension on TranslationsZh {
 			'tour.spaces.documents' => '我们的文档',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '一眼看清你的一天',
-			'tour.steps.homeDay.text' => '金色圆环随着你的每日汇报逐渐填满。旁边是你的目标、退修祷告、连续天数和本周的每一天。',
+			'tour.steps.homeDay.text' => '金色圆环随着你的每日汇报逐渐填满。下方是本周的每一天和你的连续天数。',
 			'tour.steps.homeReport.title' => '今天的汇报',
 			'tour.steps.homeReport.text' => '在这里开始，或从上次停下的地方继续。没有网络也能保存。',
-			'tour.steps.homeShortcuts.title' => '诗歌与祷告',
-			'tour.steps.homeShortcuts.text' => '团契的诗歌本和你的 15 分钟退修祷告，轻点一下就到。',
+			'tour.steps.homeShortcuts.title' => '我的板块',
+			'tour.steps.homeShortcuts.text' => '祷告、诗歌、教导、笔记、财务……轻点一下即可打开。“查看全部”会列出全部。',
 			'tour.steps.homeBell.title' => '公告',
 			'tour.steps.homeBell.text' => '铃铛为你带来负责人的消息；有新消息时会显示小圆点。',
 			'tour.steps.reportsViews.title' => '今天、历史、总结',
@@ -9914,8 +9924,8 @@ extension on TranslationsZh {
 			'tour.steps.youCard.text' => '你的照片、姓名和用户名：弟兄姊妹通过用户名找到你。',
 			'tour.steps.youNumbers.title' => '你的属灵道路',
 			'tour.steps.youNumbers.text' => '你的连续天数、阶段和本月与神同在的时间。它们属于你：由你决定分享什么。',
-			'tour.steps.youDiscover.title' => '发现',
-			'tour.steps.youDiscover.text' => '活动、我们的事工、音频教导和团契的文档。',
+			'tour.steps.youDiscover.title' => '你的工具在首页',
+			'tour.steps.youDiscover.text' => '笔记、财务、禁食、阅读……“我的板块”汇集了全部。',
 			'tour.steps.youSettings.title' => '设置',
 			'tour.steps.youSettings.text' => '提醒、外观、语言……还可以随时重新查看这些介绍。',
 			'tour.steps.prayerToday.title' => '今天的祷告',
@@ -9965,7 +9975,6 @@ extension on TranslationsZh {
 			'tour.steps.notificationsInbox.title' => '公告',
 			'tour.steps.notificationsInbox.text' => '负责人的消息会出现在这里，附带图片和 PDF。',
 			'books.title' => '图书',
-			'books.moreSubtitle' => 'ZTF Books 书目',
 			'books.search' => '书名、作者或主题',
 			'books.free' => '免费',
 			'books.freeRow' => '免费阅读',

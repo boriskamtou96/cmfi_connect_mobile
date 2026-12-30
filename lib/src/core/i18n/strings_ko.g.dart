@@ -50,6 +50,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$ko miniPlayer = _Translations$miniPlayer$ko._(_root);
 	@override late final _Translations$globalSearch$ko globalSearch = _Translations$globalSearch$ko._(_root);
 	@override late final _Translations$home$ko home = _Translations$home$ko._(_root);
+	@override late final _Translations$spaces$ko spaces = _Translations$spaces$ko._(_root);
 	@override late final _Translations$reports$ko reports = _Translations$reports$ko._(_root);
 	@override late final _Translations$reminder$ko reminder = _Translations$reminder$ko._(_root);
 	@override late final _Translations$export$ko export = _Translations$export$ko._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$ko extends Translations$home$fr {
 	@override String get weekTitle => '이번 주';
 	@override String get community => '지금 CMFI에서';
 	@override String get eventsTitle => '행사';
-	@override String get hymnsTitle => '찬송가';
-	@override String get hymnsOpen => '찬송가 열기';
 	@override String get continueMyReport => '보고서 이어 쓰기';
 	@override String get startMyReport => '보고서 시작하기';
 	@override String get items => '항목';
@@ -326,7 +325,6 @@ class _Translations$home$ko extends Translations$home$fr {
 	@override String get retreatsTitle => '수양회';
 	@override String retreatsValue({required Object n}) => '4개 중 ${n}개';
 	@override String get streakTitle => '연속 기록';
-	@override String get resume => '하던 곳에서 이어서';
 	@override String hymnNumber({required Object number}) => '찬송가 ${number}장';
 	@override String get seeAll => '모두 보기';
 	@override String get retreatsDone => '오늘의 수양회 4개를 모두 마쳤어요';
@@ -344,9 +342,25 @@ class _Translations$home$ko extends Translations$home$fr {
 	@override String soulsText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '오늘 ${n}명',
 	);
-	@override String timeToday({required Object time}) => '오늘 하나님과 ${time}';
-	@override String get timeTodayNone => '오늘은 하나님과 보낸 시간을 아직 기록하지 않았어요';
 	@override String timeSpoken({required Object time}) => '하나님과 보낸 시간: ${time}';
+	@override String get myReport => '내 보고서';
+	@override String timeWithGod({required Object time}) => '하나님과 ${time}';
+}
+
+// Path: spaces
+class _Translations$spaces$ko extends Translations$spaces$fr {
+	_Translations$spaces$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '나의 공간';
+	@override String get moreSubtitle => '노트, 재정, 금식, 독서…';
+	@override String get pray => '기도하기';
+	@override String get read => '읽고 듣기';
+	@override String get write => '쓰기';
+	@override String get serve => '섬김과 관리';
+	@override late final _Translations$spaces$short$ko short = _Translations$spaces$short$ko._(_root);
 }
 
 // Path: reports
@@ -1988,7 +2002,6 @@ class _Translations$souls$ko extends Translations$souls$fr {
 		other: '오늘 연락할 사람 ${n}명.',
 	);
 	@override String get reminderChannel => '영혼 돌봄';
-	@override String get moreSubtitle => '복음을 전하는 사람들';
 	@override String get prayToday => '오늘 기도할 사람';
 	@override String get prayerReminder => '매일 아침 알려 주기';
 	@override String get prayerReminderAt => '기도 알림 시간';
@@ -2005,7 +2018,6 @@ class _Translations$notebook$ko extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => '나의 노트';
-	@override String get moreSubtitle => '예배, 가르침, 마음에 남은 것';
 	@override String get add => '새 노트';
 	@override String get search => '내 노트 검색…';
 	@override String get empty => '예배나 가르침에서 마음에 남은 것과 실천하고 싶은 것을 여기에 적어 봐.';
@@ -2053,7 +2065,6 @@ class _Translations$sermons$ko extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => '내 설교';
-	@override String get moreSubtitle => '메시지를 준비하고, 전하고, 간직해';
 	@override String get add => '새 설교';
 	@override String get search => '설교 검색…';
 	@override String get empty => '다음 메시지를 여기에서 준비해 봐. 개요, 구절, 메모를 담고 휴대폰을 보며 전하면 돼.';
@@ -2099,7 +2110,6 @@ class _Translations$finances$ko extends Translations$finances$fr {
 	@override String get reminderBody => '한 달이 끝나가요. 2분만 내어 하나님 앞에서 이번 달을 돌아보세요.';
 	@override String get reminderChannel => '월간 재정 점검';
 	@override String get title => '내 재정';
-	@override String get moreSubtitle => '십일조, 예산, 저축, 빚';
 	@override String stepOf({required Object total, required Object n}) => '${total}단계 중 ${n}단계';
 	@override String get next => '다음';
 	@override String get commit => '다짐해요';
@@ -2237,7 +2247,6 @@ class _Translations$fasts$ko extends Translations$fasts$fr {
 	// Translations
 	@override String get title => '나의 금식';
 	@override String get intro => '하나님을 위해 자신을 구별해요. 금식의 종류와 금식하는 이유를 정해 보세요. 지킨 날마다 보고서에 기록돼요.';
-	@override String get moreSubtitle => '완전 금식 또는 부분 금식, 날마다 기록';
 	@override String get kind => '나의 금식';
 	@override Map<String, String> get kinds => {
 		'full': '완전 금식',
@@ -2381,7 +2390,6 @@ class _Translations$menu$ko extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => '메뉴 열기';
-	@override String get discover => '둘러보기';
 	@override String get seeProfile => '내 프로필 보기';
 }
 
@@ -2401,9 +2409,6 @@ class _Translations$me$ko extends Translations$me$fr {
 	@override String get timeMonth => '이번 달 하나님과 함께';
 	@override String nextStep({required Object name}) => '다음: ${name}';
 	@override String soulsDue({required Object n}) => '다시 연락할 사람 ${n}명';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
-		other: '${n}명',
-	);
 }
 
 // Path: invite
@@ -2428,6 +2433,7 @@ class _Translations$settings$ko extends Translations$settings$fr {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => '홈에서 보고서와 연속 기록이 숨겨져 있어요';
 	@override String get analytics => '앱 개선에 도움 주기';
 	@override String get analyticsText => '이름, 번호, 작성 내용 없이 이용 통계만 수집해요';
 	@override String get title => '설정';
@@ -2449,7 +2455,6 @@ class _Translations$reading$ko extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => '나의 독서';
-	@override String get moreSubtitle => '한 쪽 한 쪽 읽어 가는 책들';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '읽는 중인 책 ${n}권',
 	);
@@ -2717,7 +2722,6 @@ class _Translations$books$ko extends Translations$books$fr {
 
 	// Translations
 	@override String get title => '책';
-	@override String get moreSubtitle => 'ZTF Books 도서 목록';
 	@override String get search => '제목, 저자 또는 주제';
 	@override String get free => '무료';
 	@override String get freeRow => '무료로 읽기 좋은 책';
@@ -2993,6 +2997,20 @@ class _Translations$globalSearch$kinds$ko extends Translations$globalSearch$kind
 	@override String get documents => '문서';
 	@override String get events => '행사';
 	@override String get prayer => '기도 제목';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$ko extends Translations$spaces$short$fr {
+	_Translations$spaces$short$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => '노트';
+	@override String get sermons => '설교';
+	@override String get finances => '재정';
+	@override String get fasts => '금식';
+	@override String get reading => '독서';
 }
 
 // Path: reports.tabs
@@ -5013,15 +5031,11 @@ class _Translations$journey$daily$ko extends Translations$journey$daily$fr {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '오늘의 4단계';
-	@override String progress({required Object n}) => '4개 중 ${n}개';
-	@override String get report => '보고서 작성';
-	@override String get prayer => '기도 수양회 하기';
 	@override String get word => '성경 한 장 읽기';
-	@override String get wordPlan => '계획된 장 읽기';
 	@override String get meditation => '말씀 묵상하기';
 	@override String get allDone => '4단계를 모두 마쳤어요. 하나님과 함께 좋은 하루 보내세요!';
 	@override String get done => '완료';
+	@override String steps({required Object n}) => '4단계 중 ${n}단계';
 }
 
 // Path: journey.grace
@@ -6014,7 +6028,7 @@ class _Translations$tour$steps$homeDay$ko extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => '하루를 한눈에';
-	@override String get text => '금빛 고리가 일일 보고서와 함께 채워져요. 옆에는 목표, 수양회, 연속 기록, 이번 주의 날들이 있어요.';
+	@override String get text => '금빛 고리가 일일 보고서와 함께 채워져요. 아래에는 이번 주의 날들과 연속 기록이 있어요.';
 }
 
 // Path: tour.steps.homeReport
@@ -6035,8 +6049,8 @@ class _Translations$tour$steps$homeShortcuts$ko extends Translations$tour$steps$
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '찬송가와 기도';
-	@override String get text => '공동체의 찬송가집과 15분 수양회가 한 번의 탭으로 열려요.';
+	@override String get title => '나의 공간';
+	@override String get text => '기도, 찬송가, 가르침, 노트, 재정… 모두 한 번만 누르면 열려요. ‘모두 보기’를 누르면 전부 보여요.';
 }
 
 // Path: tour.steps.homeBell
@@ -6200,8 +6214,8 @@ class _Translations$tour$steps$youDiscover$ko extends Translations$tour$steps$yo
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '둘러보기';
-	@override String get text => '행사, 우리의 사역, 오디오 말씀 가르침, 공동체의 문서가 있어요.';
+	@override String get title => '도구는 홈에 있어요';
+	@override String get text => '노트, 재정, 금식, 독서…: ‘나의 공간’에 모두 모여 있어요.';
 }
 
 // Path: tour.steps.youSettings
@@ -6719,8 +6733,6 @@ extension on TranslationsKo {
 			'home.weekTitle' => '이번 주',
 			'home.community' => '지금 CMFI에서',
 			'home.eventsTitle' => '행사',
-			'home.hymnsTitle' => '찬송가',
-			'home.hymnsOpen' => '찬송가 열기',
 			'home.continueMyReport' => '보고서 이어 쓰기',
 			'home.startMyReport' => '보고서 시작하기',
 			'home.items' => '항목',
@@ -6728,7 +6740,6 @@ extension on TranslationsKo {
 			'home.retreatsTitle' => '수양회',
 			'home.retreatsValue' => ({required Object n}) => '4개 중 ${n}개',
 			'home.streakTitle' => '연속 기록',
-			'home.resume' => '하던 곳에서 이어서',
 			'home.hymnNumber' => ({required Object number}) => '찬송가 ${number}장',
 			'home.seeAll' => '모두 보기',
 			'home.retreatsDone' => '오늘의 수양회 4개를 모두 마쳤어요',
@@ -6742,9 +6753,20 @@ extension on TranslationsKo {
 			'home.soulsTitle' => '다시 연락할 영혼들',
 			'home.listenTitle' => '말씀 가르침',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '오늘 ${n}명', ), 
-			'home.timeToday' => ({required Object time}) => '오늘 하나님과 ${time}',
-			'home.timeTodayNone' => '오늘은 하나님과 보낸 시간을 아직 기록하지 않았어요',
 			'home.timeSpoken' => ({required Object time}) => '하나님과 보낸 시간: ${time}',
+			'home.myReport' => '내 보고서',
+			'home.timeWithGod' => ({required Object time}) => '하나님과 ${time}',
+			'spaces.title' => '나의 공간',
+			'spaces.moreSubtitle' => '노트, 재정, 금식, 독서…',
+			'spaces.pray' => '기도하기',
+			'spaces.read' => '읽고 듣기',
+			'spaces.write' => '쓰기',
+			'spaces.serve' => '섬김과 관리',
+			'spaces.short.notes' => '노트',
+			'spaces.short.sermons' => '설교',
+			'spaces.short.finances' => '재정',
+			'spaces.short.fasts' => '금식',
+			'spaces.short.reading' => '독서',
 			'reports.title' => '일일 보고서',
 			'reports.myItems' => '내 항목',
 			'reports.tabs.today' => '오늘',
@@ -6980,6 +7002,8 @@ extension on TranslationsKo {
 			'newItem.duration' => '시간',
 			'newItem.durationHint' => '시간과 분 단위',
 			'newItem.noMeasure' => '수량, 시간 또는 둘 다, 하나 이상 선택해 주세요.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => '보고서에서 보이는 모습',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => '항목 이름',
@@ -6988,8 +7012,6 @@ extension on TranslationsKo {
 			'newItem.codeTaken' => '이 코드는 이미 쓰고 있어요. 기본 항목이나 내 항목(보관한 것 포함)에서 쓰고 있어요.',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '전도',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => '항목 수정',
 			'newItem.save' => '저장',
 			'newItem.saved' => ({required Object code}) => '${code}을(를) 수정했어요.',
@@ -7494,6 +7516,8 @@ extension on TranslationsKo {
 			'premium.moreSubtitle' => '위젯, 한 해 돌아보기, 오프라인 말씀, 항목 무제한',
 			'premium.become' => 'Premium 시작하기',
 			'premium.moreActive' => '이용 중',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Premium으로 열기',
 			'premium.termsShort' => '약관',
 			'premium.crown' => 'Premium 회원',
@@ -7502,8 +7526,6 @@ extension on TranslationsKo {
 			'premium.yearTitle' => '“하나님과 함께한 한 해”',
 			'premium.yearText' => '한 해의 이야기를 간직하고 나눠 보세요. 꾸준함, 기도 시간, 소중한 순간들이 담겨 있어요.',
 			'premium.freeForAll' => '성경, 기도, 수양회, 보고서, 찬송가는 모두에게 계속 무료예요.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Premium에서는',
 			'premium.end.channel' => 'Premium 종료',
 			'premium.end.weekTitle' => 'Premium이 곧 끝나요',
@@ -8008,6 +8030,8 @@ extension on TranslationsKo {
 			'bible.searchHint' => '단어 또는 "요한복음 3:16"',
 			'bible.searchTip' => '단어("사랑")를 검색하거나 구절("시편 23", "요한복음 3:16")로 바로 이동해 보세요.',
 			'bible.searchNone' => '이 단어가 들어간 구절이 없어요.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}구절', ), 
 			'bible.searchLimit' => ({required Object n}) => '처음 ${n}구절',
 			'bible.searchNeedsDownload' => '성경 전체에서 단어를 검색하려면 먼저 내려받아 주세요. 구절은 지금도 입력할 수 있어요: "요한복음 3:16".',
@@ -8016,8 +8040,6 @@ extension on TranslationsKo {
 			'bible.searchThemesAll' => '모두 보기',
 			'bible.open' => ({required Object reference}) => '${reference} 열기',
 			'bible.previous' => '이전 장',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => '다음 장',
 			'bible.markRead' => '이 장을 읽었어요',
 			'bible.markedRead' => '오늘 읽음',
@@ -8522,6 +8544,8 @@ extension on TranslationsKo {
 			'documents.empty' => '아직 문서가 없어요. 공동체가 올린 문서가 여기에 나타나요.',
 			'documents.none' => '검색과 일치하는 문서가 없어요.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8530,8 +8554,6 @@ extension on TranslationsKo {
 			'documents.share' => '공유',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '문서 ${n}개', ), 
 			'documents.more' => '더 보기',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => '문서 관리',
 			'documents.admin.manage' => '문서 관리',
 			'documents.admin.create' => '새 문서',
@@ -8903,7 +8925,6 @@ extension on TranslationsKo {
 			'souls.reminderTitle' => '영혼 돌봄',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '오늘 연락할 사람 ${n}명.', ), 
 			'souls.reminderChannel' => '영혼 돌봄',
-			'souls.moreSubtitle' => '복음을 전하는 사람들',
 			'souls.prayToday' => '오늘 기도할 사람',
 			'souls.prayerReminder' => '매일 아침 알려 주기',
 			'souls.prayerReminderAt' => '기도 알림 시간',
@@ -8911,7 +8932,6 @@ extension on TranslationsKo {
 			'souls.prayerBody' => '오늘 기도할 사람을 위해 잠시 기도해 보세요.',
 			'souls.prayerChannel' => '영혼을 위한 기도',
 			'notebook.title' => '나의 노트',
-			'notebook.moreSubtitle' => '예배, 가르침, 마음에 남은 것',
 			'notebook.add' => '새 노트',
 			'notebook.search' => '내 노트 검색…',
 			'notebook.empty' => '예배나 가르침에서 마음에 남은 것과 실천하고 싶은 것을 여기에 적어 봐.',
@@ -8950,7 +8970,6 @@ extension on TranslationsKo {
 			'notebook.saved' => '저장됨',
 			'notebook.resume' => '내 노트 이어 쓰기',
 			'sermons.title' => '내 설교',
-			'sermons.moreSubtitle' => '메시지를 준비하고, 전하고, 간직해',
 			'sermons.add' => '새 설교',
 			'sermons.search' => '설교 검색…',
 			'sermons.empty' => '다음 메시지를 여기에서 준비해 봐. 개요, 구절, 메모를 담고 휴대폰을 보며 전하면 돼.',
@@ -8995,7 +9014,6 @@ extension on TranslationsKo {
 			'finances.reminderBody' => '한 달이 끝나가요. 2분만 내어 하나님 앞에서 이번 달을 돌아보세요.',
 			'finances.reminderChannel' => '월간 재정 점검',
 			'finances.title' => '내 재정',
-			'finances.moreSubtitle' => '십일조, 예산, 저축, 빚',
 			'finances.stepOf' => ({required Object total, required Object n}) => '${total}단계 중 ${n}단계',
 			'finances.next' => '다음',
 			'finances.commit' => '다짐해요',
@@ -9040,12 +9058,12 @@ extension on TranslationsKo {
 			'finances.income' => '수입',
 			'finances.titheDue' => '이번 달 드릴 십일조',
 			'finances.titheAhead' => '십일조: 미리 드림',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => '드린 십일조',
 			'finances.offeringGiven' => '헌금',
 			'finances.faithful' => '십일조에 신실함',
 			'finances.left' => ({required Object amount}) => '${amount} 남음',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} 초과',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” 계획',
 			'finances.plannedLabel' => '이번 달 계획 금액',
@@ -9425,7 +9443,6 @@ extension on TranslationsKo {
 			'finances.offline.logoutText' => '네트워크 없이 내 재정에서 한 변경이 아직 전송되지 않았어요. 지금 로그아웃하면 사라져요.',
 			'fasts.title' => '나의 금식',
 			'fasts.intro' => '하나님을 위해 자신을 구별해요. 금식의 종류와 금식하는 이유를 정해 보세요. 지킨 날마다 보고서에 기록돼요.',
-			'fasts.moreSubtitle' => '완전 금식 또는 부분 금식, 날마다 기록',
 			'fasts.kind' => '나의 금식',
 			'fasts.kinds.full' => '완전 금식',
 			'fasts.kinds.partial' => '부분 금식',
@@ -9535,15 +9552,11 @@ extension on TranslationsKo {
 			'journey.steps.firstSending.text' => '앱에서 영적 리더에게 보고서를 보내세요.',
 			'journey.steps.firstEncouragement.title' => '격려자',
 			'journey.steps.firstEncouragement.text' => '제자에게 격려의 말을 보내세요.',
-			'journey.daily.title' => '오늘의 4단계',
-			'journey.daily.progress' => ({required Object n}) => '4개 중 ${n}개',
-			'journey.daily.report' => '보고서 작성',
-			'journey.daily.prayer' => '기도 수양회 하기',
 			'journey.daily.word' => '성경 한 장 읽기',
-			'journey.daily.wordPlan' => '계획된 장 읽기',
 			'journey.daily.meditation' => '말씀 묵상하기',
 			'journey.daily.allDone' => '4단계를 모두 마쳤어요. 하나님과 함께 좋은 하루 보내세요!',
 			'journey.daily.done' => '완료',
+			'journey.daily.steps' => ({required Object n}) => '4단계 중 ${n}단계',
 			'journey.grace.day' => '은혜의 날',
 			'journey.grace.used' => ({required Object day}) => '은혜의 날 ${day}: 연속 기록이 이어져요.',
 			'journey.grace.title' => '은혜의 날',
@@ -9558,9 +9571,9 @@ extension on TranslationsKo {
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '카드 ${total}장 중 ${n}장', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '보고서 ${n}개 남음', ), 
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}단계 남음', ), 
+			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}일 남음', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}일 남음', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '온전한 하루 ${n}번 남음', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '수양회 ${n}번 남음', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}장 남음', ), 
@@ -9598,7 +9611,6 @@ extension on TranslationsKo {
 			'gamification.collective.noDisciples' => '이 길은 함께 걷는 길이기도 해요. 제자들과 동행하면 이번 주의 걸음이 이름 없이 여기에 나타나요.',
 			'gamification.collective.anonymous' => '이름도 순위도 없는 그룹 전체의 합계예요.',
 			'menu.open' => '메뉴 열기',
-			'menu.discover' => '둘러보기',
 			'menu.seeProfile' => '내 프로필 보기',
 			'me.title' => '내 프로필',
 			'me.firstDay' => '첫 보고서를 작성해 보세요. 오늘부터 연속 기록이 시작돼요.',
@@ -9609,7 +9621,6 @@ extension on TranslationsKo {
 			'me.timeMonth' => '이번 달 하나님과 함께',
 			'me.nextStep' => ({required Object name}) => '다음: ${name}',
 			'me.soulsDue' => ({required Object n}) => '다시 연락할 사람 ${n}명',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}명', ), 
 			'invite.menuTitle' => '친구 초대',
 			'invite.menuSubtitle' => '첫 주를 마치면 서로 Premium 1개월',
 			'invite.renameWarning' => '바꾸면 이미 보낸 초대 링크가 더 이상 작동하지 않아요.',
@@ -9633,6 +9644,7 @@ extension on TranslationsKo {
 			'invite.field.disciple' => ({required Object name}) => '${name}님이 나의 제자 삼는 분이 돼요 · 내 보고서를 보게 돼요',
 			'invite.field.request' => ({required Object name}) => '${name}님이 요청을 받게 돼요.',
 			'invite.alreadyMember' => '이미 계정이 있어요. 이 초대는 새 회원을 위한 거예요.',
+			'settings.hideNumbersText' => '홈에서 보고서와 연속 기록이 숨겨져 있어요',
 			'settings.analytics' => '앱 개선에 도움 주기',
 			'settings.analyticsText' => '이름, 번호, 작성 내용 없이 이용 통계만 수집해요',
 			'settings.title' => '설정',
@@ -9645,7 +9657,6 @@ extension on TranslationsKo {
 			'settings.storage' => '저장 공간',
 			'settings.bibleAudio' => '내려받은 오디오 성경',
 			'reading.title' => '나의 독서',
-			'reading.moreSubtitle' => '한 쪽 한 쪽 읽어 가는 책들',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '읽는 중인 책 ${n}권', ), 
 			'reading.add' => '책 추가',
 			'reading.reading' => '읽는 중',
@@ -9881,11 +9892,11 @@ extension on TranslationsKo {
 			'tour.spaces.documents' => '우리의 문서',
 			'tour.spaces.notifications' => '알림',
 			'tour.steps.homeDay.title' => '하루를 한눈에',
-			'tour.steps.homeDay.text' => '금빛 고리가 일일 보고서와 함께 채워져요. 옆에는 목표, 수양회, 연속 기록, 이번 주의 날들이 있어요.',
+			'tour.steps.homeDay.text' => '금빛 고리가 일일 보고서와 함께 채워져요. 아래에는 이번 주의 날들과 연속 기록이 있어요.',
 			'tour.steps.homeReport.title' => '오늘의 보고서',
 			'tour.steps.homeReport.text' => '여기서 시작하거나 하던 곳에서 이어서 쓰세요. 연결이 없어도 저장돼요.',
-			'tour.steps.homeShortcuts.title' => '찬송가와 기도',
-			'tour.steps.homeShortcuts.text' => '공동체의 찬송가집과 15분 수양회가 한 번의 탭으로 열려요.',
+			'tour.steps.homeShortcuts.title' => '나의 공간',
+			'tour.steps.homeShortcuts.text' => '기도, 찬송가, 가르침, 노트, 재정… 모두 한 번만 누르면 열려요. ‘모두 보기’를 누르면 전부 보여요.',
 			'tour.steps.homeBell.title' => '공지',
 			'tour.steps.homeBell.text' => '종 아이콘에서 리더들의 소식을 볼 수 있어요. 새 소식이 있으면 배지로 알려 줘요.',
 			'tour.steps.reportsViews.title' => '오늘, 기록, 요약',
@@ -9914,8 +9925,8 @@ extension on TranslationsKo {
 			'tour.steps.youCard.text' => '사진, 이름, 사용자 이름이 보여요. 형제자매들은 사용자 이름으로 나를 찾아요.',
 			'tour.steps.youNumbers.title' => '나의 동행',
 			'tour.steps.youNumbers.text' => '연속 기록, 발자취, 이번 달 하나님과 함께한 시간이에요. 모두 나의 것이고, 무엇을 나눌지는 내가 정해요.',
-			'tour.steps.youDiscover.title' => '둘러보기',
-			'tour.steps.youDiscover.text' => '행사, 우리의 사역, 오디오 말씀 가르침, 공동체의 문서가 있어요.',
+			'tour.steps.youDiscover.title' => '도구는 홈에 있어요',
+			'tour.steps.youDiscover.text' => '노트, 재정, 금식, 독서…: ‘나의 공간’에 모두 모여 있어요.',
 			'tour.steps.youSettings.title' => '설정',
 			'tour.steps.youSettings.text' => '알림, 화면 모드, 언어 등을 바꾸고, 이 안내를 언제든 다시 볼 수 있어요.',
 			'tour.steps.prayerToday.title' => '오늘의 기도',
@@ -9965,7 +9976,6 @@ extension on TranslationsKo {
 			'tour.steps.notificationsInbox.title' => '공지',
 			'tour.steps.notificationsInbox.text' => '리더들의 소식이 사진과 PDF와 함께 여기에 도착해요.',
 			'books.title' => '책',
-			'books.moreSubtitle' => 'ZTF Books 도서 목록',
 			'books.search' => '제목, 저자 또는 주제',
 			'books.free' => '무료',
 			'books.freeRow' => '무료로 읽기 좋은 책',

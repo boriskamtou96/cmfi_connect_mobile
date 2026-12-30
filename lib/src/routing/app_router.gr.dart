@@ -3699,6 +3699,22 @@ class SoulsRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [SpacesScreen]
+class SpacesRoute extends PageRouteInfo<void> {
+  const SpacesRoute({List<PageRouteInfo>? children})
+    : super(SpacesRoute.name, initialChildren: children);
+
+  static const String name = 'SpacesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const SpacesScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [SplashScreen]
 class SplashRoute extends PageRouteInfo<void> {
   const SplashRoute({List<PageRouteInfo>? children})

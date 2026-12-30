@@ -70,10 +70,13 @@ class BookCover extends ConsumerWidget {
               start: width * 0.16,
               end: width * 0.08,
               top: width * 0.14,
+              // as on a printed cover: its size is the one of the cover, a
+              // large text would break the words
               child: Text(
                 title,
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
+                textScaler: TextScaler.noScaling,
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: width * 0.11,

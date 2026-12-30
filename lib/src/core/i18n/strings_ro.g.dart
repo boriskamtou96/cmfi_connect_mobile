@@ -50,6 +50,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$ro miniPlayer = _Translations$miniPlayer$ro._(_root);
 	@override late final _Translations$globalSearch$ro globalSearch = _Translations$globalSearch$ro._(_root);
 	@override late final _Translations$home$ro home = _Translations$home$ro._(_root);
+	@override late final _Translations$spaces$ro spaces = _Translations$spaces$ro._(_root);
 	@override late final _Translations$reports$ro reports = _Translations$reports$ro._(_root);
 	@override late final _Translations$reminder$ro reminder = _Translations$reminder$ro._(_root);
 	@override late final _Translations$export$ro export = _Translations$export$ro._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$ro extends Translations$home$fr {
 	@override String get weekTitle => 'Săptămâna ta';
 	@override String get community => 'Acum la CMFI';
 	@override String get eventsTitle => 'Evenimente';
-	@override String get hymnsTitle => 'Cântări';
-	@override String get hymnsOpen => 'Deschide cărticica de cântări';
 	@override String get continueMyReport => 'Continuă raportul meu';
 	@override String get startMyReport => 'Începe raportul meu';
 	@override String get items => 'elemente';
@@ -326,7 +325,6 @@ class _Translations$home$ro extends Translations$home$fr {
 	@override String get retreatsTitle => 'Retrageri';
 	@override String retreatsValue({required Object n}) => '${n} din 4';
 	@override String get streakTitle => 'Serie';
-	@override String get resume => 'Continuă de unde ai rămas';
 	@override String hymnNumber({required Object number}) => 'Cântarea nr. ${number}';
 	@override String get seeAll => 'Vezi tot';
 	@override String get retreatsDone => 'Cele 4 retrageri ale zilei sunt făcute';
@@ -348,9 +346,25 @@ class _Translations$home$ro extends Translations$home$fr {
 		few: '${n} persoane azi',
 		other: '${n} de persoane azi',
 	);
-	@override String timeToday({required Object time}) => '${time} cu Dumnezeu azi';
-	@override String get timeTodayNone => 'Încă niciun timp cu Dumnezeu notat azi';
 	@override String timeSpoken({required Object time}) => 'Timp cu Dumnezeu: ${time}';
+	@override String get myReport => 'Raportul meu';
+	@override String timeWithGod({required Object time}) => '${time} cu Dumnezeu';
+}
+
+// Path: spaces
+class _Translations$spaces$ro extends Translations$spaces$fr {
+	_Translations$spaces$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Spațiile mele';
+	@override String get moreSubtitle => 'Notițe, finanțe, posturi, lecturi…';
+	@override String get pray => 'A te ruga';
+	@override String get read => 'A citi și a asculta';
+	@override String get write => 'A scrie';
+	@override String get serve => 'A sluji și a administra';
+	@override late final _Translations$spaces$short$ro short = _Translations$spaces$short$ro._(_root);
 }
 
 // Path: reports
@@ -2172,7 +2186,6 @@ class _Translations$souls$ro extends Translations$souls$fr {
 		other: '${n} de persoane de contactat azi.',
 	);
 	@override String get reminderChannel => 'Urmărirea sufletelor';
-	@override String get moreSubtitle => 'Persoanele cărora le vorbești despre Evanghelie';
 	@override String get prayToday => 'Azi, roagă-te pentru';
 	@override String get prayerReminder => 'Amintește-mi în fiecare dimineață';
 	@override String get prayerReminderAt => 'Ora mementoului de rugăciune';
@@ -2189,7 +2202,6 @@ class _Translations$notebook$ro extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Caietul meu de notițe';
-	@override String get moreSubtitle => 'Servicii divine, învățături, ce păstrezi';
 	@override String get add => 'Notiță nouă';
 	@override String get search => 'Caută în notițele mele…';
 	@override String get empty => 'Notează aici ce păstrezi dintr-un serviciu divin sau dintr-o învățătură și ce vrei să pui în practică.';
@@ -2237,7 +2249,6 @@ class _Translations$sermons$ro extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Predicile mele';
-	@override String get moreSubtitle => 'Pregătește, predică și păstrează mesajele tale';
 	@override String get add => 'Predică nouă';
 	@override String get search => 'Caută o predică…';
 	@override String get empty => 'Pregătește aici următorul tău mesaj: planul, versetele, notițele. Apoi predică-l de pe telefon.';
@@ -2285,7 +2296,6 @@ class _Translations$finances$ro extends Translations$finances$fr {
 	@override String get reminderBody => 'Luna se încheie: ia două minute ca să faci bilanțul ei înaintea lui Dumnezeu.';
 	@override String get reminderChannel => 'Bilanț financiar lunar';
 	@override String get title => 'Finanțele mele';
-	@override String get moreSubtitle => 'Zeciuială, buget, economii și datorii';
 	@override String stepOf({required Object n, required Object total}) => 'Pasul ${n} din ${total}';
 	@override String get next => 'Continuă';
 	@override String get commit => 'Mă angajez';
@@ -2425,7 +2435,6 @@ class _Translations$fasts$ro extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Posturile mele';
 	@override String get intro => 'Pune-te deoparte pentru Dumnezeu: alege-ți postul și pentru ce postești. Fiecare zi ținută contează în raportul tău.';
-	@override String get moreSubtitle => 'Post complet sau parțial, numărat în fiecare zi';
 	@override String get kind => 'Postul tău';
 	@override Map<String, String> get kinds => {
 		'full': 'Post complet',
@@ -2575,7 +2584,6 @@ class _Translations$menu$ro extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Deschide meniul';
-	@override String get discover => 'Descoperă';
 	@override String get seeProfile => 'Vezi profilul meu';
 }
 
@@ -2595,11 +2603,6 @@ class _Translations$me$ro extends Translations$me$fr {
 	@override String get timeMonth => 'Cu Dumnezeu luna aceasta';
 	@override String nextStep({required Object name}) => 'următorul: ${name}';
 	@override String soulsDue({required Object n}) => '${n} de contactat din nou';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
-		one: '${n} persoană',
-		few: '${n} persoane',
-		other: '${n} de persoane',
-	);
 }
 
 // Path: invite
@@ -2624,6 +2627,7 @@ class _Translations$settings$ro extends Translations$settings$fr {
 	final TranslationsRo _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Raportul și seria ta rămân ascunse pe ecranul principal';
 	@override String get analytics => 'Ajută la îmbunătățirea aplicației';
 	@override String get analyticsText => 'Statistici de utilizare, fără numele tău, numărul tău sau ce scrii';
 	@override String get title => 'Setări';
@@ -2645,7 +2649,6 @@ class _Translations$reading$ro extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Lectura mea';
-	@override String get moreSubtitle => 'Cărțile pe care le citești, pagină după pagină';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
 		one: '${n} carte în curs',
 		few: '${n} cărți în curs',
@@ -2949,7 +2952,6 @@ class _Translations$books$ro extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Cărți';
-	@override String get moreSubtitle => 'Catalogul ZTF Books';
 	@override String get search => 'Titlu, autor sau temă';
 	@override String get free => 'Gratuit';
 	@override String get freeRow => 'De citit gratuit';
@@ -3227,6 +3229,20 @@ class _Translations$globalSearch$kinds$ro extends Translations$globalSearch$kind
 	@override String get documents => 'Documente';
 	@override String get events => 'Evenimente';
 	@override String get prayer => 'Subiecte de rugăciune';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$ro extends Translations$spaces$short$fr {
+	_Translations$spaces$short$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Notițe';
+	@override String get sermons => 'Predici';
+	@override String get finances => 'Finanțe';
+	@override String get fasts => 'Posturi';
+	@override String get reading => 'Lecturi';
 }
 
 // Path: reports.tabs
@@ -5303,15 +5319,11 @@ class _Translations$journey$daily$ro extends Translations$journey$daily$fr {
 	final TranslationsRo _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Cei 4 pași ai zilei tale';
-	@override String progress({required Object n}) => '${n} din 4';
-	@override String get report => 'Completează raportul meu';
-	@override String get prayer => 'Fă o retragere de rugăciune';
 	@override String get word => 'Citește un capitol din Biblie';
-	@override String get wordPlan => 'Citește capitolele din plan';
 	@override String get meditation => 'Meditează la Cuvânt';
 	@override String get allDone => 'Toți cei patru pași sunt făcuți. O zi bună cu Dumnezeu!';
 	@override String get done => 'Gata';
+	@override String steps({required Object n}) => '${n} din 4 pași';
 }
 
 // Path: journey.grace
@@ -6354,7 +6366,7 @@ class _Translations$tour$steps$homeDay$ro extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Ziua ta dintr-o privire';
-	@override String get text => 'Inelul auriu se umple odată cu raportul tău zilnic. Lângă el: obiectivele tale, retragerile, seria și zilele săptămânii tale.';
+	@override String get text => 'Inelul auriu se umple odată cu raportul tău zilnic. Dedesubt: zilele săptămânii tale și seria ta.';
 }
 
 // Path: tour.steps.homeReport
@@ -6375,8 +6387,8 @@ class _Translations$tour$steps$homeShortcuts$ro extends Translations$tour$steps$
 	final TranslationsRo _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Cântări și rugăciune';
-	@override String get text => 'Cărticelele de cântări ale comunității și retragerile tale de 15 minute sunt la o atingere distanță.';
+	@override String get title => 'Spațiile mele';
+	@override String get text => 'Rugăciune, cântări, învățături, notițe, finanțe… fiecare e la o atingere distanță. „Vezi tot” le arată pe toate.';
 }
 
 // Path: tour.steps.homeBell
@@ -6540,8 +6552,8 @@ class _Translations$tour$steps$youDiscover$ro extends Translations$tour$steps$yo
 	final TranslationsRo _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Descoperă';
-	@override String get text => 'Evenimente, lucrarea noastră, învățături audio și documentele comunității.';
+	@override String get title => 'Instrumentele tale sunt pe ecranul principal';
+	@override String get text => 'Notițe, finanțe, posturi, lecturi…: „Spațiile mele” le adună pe toate.';
 }
 
 // Path: tour.steps.youSettings
@@ -7059,8 +7071,6 @@ extension on TranslationsRo {
 			'home.weekTitle' => 'Săptămâna ta',
 			'home.community' => 'Acum la CMFI',
 			'home.eventsTitle' => 'Evenimente',
-			'home.hymnsTitle' => 'Cântări',
-			'home.hymnsOpen' => 'Deschide cărticica de cântări',
 			'home.continueMyReport' => 'Continuă raportul meu',
 			'home.startMyReport' => 'Începe raportul meu',
 			'home.items' => 'elemente',
@@ -7068,7 +7078,6 @@ extension on TranslationsRo {
 			'home.retreatsTitle' => 'Retrageri',
 			'home.retreatsValue' => ({required Object n}) => '${n} din 4',
 			'home.streakTitle' => 'Serie',
-			'home.resume' => 'Continuă de unde ai rămas',
 			'home.hymnNumber' => ({required Object number}) => 'Cântarea nr. ${number}',
 			'home.seeAll' => 'Vezi tot',
 			'home.retreatsDone' => 'Cele 4 retrageri ale zilei sunt făcute',
@@ -7082,9 +7091,20 @@ extension on TranslationsRo {
 			'home.soulsTitle' => 'Suflete de contactat din nou',
 			'home.listenTitle' => 'Învățături',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} persoană azi', few: '${n} persoane azi', other: '${n} de persoane azi', ), 
-			'home.timeToday' => ({required Object time}) => '${time} cu Dumnezeu azi',
-			'home.timeTodayNone' => 'Încă niciun timp cu Dumnezeu notat azi',
 			'home.timeSpoken' => ({required Object time}) => 'Timp cu Dumnezeu: ${time}',
+			'home.myReport' => 'Raportul meu',
+			'home.timeWithGod' => ({required Object time}) => '${time} cu Dumnezeu',
+			'spaces.title' => 'Spațiile mele',
+			'spaces.moreSubtitle' => 'Notițe, finanțe, posturi, lecturi…',
+			'spaces.pray' => 'A te ruga',
+			'spaces.read' => 'A citi și a asculta',
+			'spaces.write' => 'A scrie',
+			'spaces.serve' => 'A sluji și a administra',
+			'spaces.short.notes' => 'Notițe',
+			'spaces.short.sermons' => 'Predici',
+			'spaces.short.finances' => 'Finanțe',
+			'spaces.short.fasts' => 'Posturi',
+			'spaces.short.reading' => 'Lecturi',
 			'reports.title' => 'Raport zilnic',
 			'reports.myItems' => 'Elementele mele',
 			'reports.tabs.today' => 'Azi',
@@ -7320,6 +7340,8 @@ extension on TranslationsRo {
 			'newItem.duration' => 'O durată',
 			'newItem.durationHint' => 'În ore și minute',
 			'newItem.noMeasure' => 'Alege cel puțin o măsură: o cantitate, o durată sau ambele.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Previzualizare în raportul tău',
 			'newItem.previewCode' => 'COD',
 			'newItem.previewLabel' => 'Numele elementului',
@@ -7328,8 +7350,6 @@ extension on TranslationsRo {
 			'newItem.codeTaken' => 'Acest cod este deja folosit, de un element standard sau de unul dintre elementele tale (chiar arhivat).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Evanghelizare',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Modifică elementul',
 			'newItem.save' => 'Salvează',
 			'newItem.saved' => ({required Object code}) => '${code} a fost actualizat.',
@@ -7834,6 +7854,8 @@ extension on TranslationsRo {
 			'premium.moreSubtitle' => 'Widget, anul tău, învățături offline, elemente nelimitate',
 			'premium.become' => 'Treci la Premium',
 			'premium.moreActive' => 'Activ',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Deblochează cu Premium',
 			'premium.termsShort' => 'Condiții',
 			'premium.crown' => 'Membru Premium',
@@ -7842,8 +7864,6 @@ extension on TranslationsRo {
 			'premium.yearTitle' => '„Anul tău cu Dumnezeu”',
 			'premium.yearText' => 'Povestea anului tău: credincioșia ta, timpul tău de rugăciune, momentele tale de vârf, de păstrat și de împărtășit.',
 			'premium.freeForAll' => 'Biblia, rugăciunea, retragerile, raportul și cântările rămân gratuite pentru toți.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Cu Premium',
 			'premium.end.channel' => 'Sfârșitul Premium',
 			'premium.end.weekTitle' => 'Premium se termină în curând',
@@ -8348,6 +8368,8 @@ extension on TranslationsRo {
 			'bible.searchHint' => 'Un cuvânt sau „Ioan 3:16”',
 			'bible.searchTip' => 'Caută un cuvânt („dragoste”) sau mergi direct la un pasaj („Psalmul 23”, „Ioan 3:16”).',
 			'bible.searchNone' => 'Niciun verset nu conține aceste cuvinte.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} verset', few: '${n} versete', other: '${n} de versete', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Primele ${n} versete',
 			'bible.searchNeedsDownload' => 'Ca să cauți cuvinte în toată Biblia, descarc-o. Poți deja să scrii un pasaj: „Ioan 3:16”.',
@@ -8356,8 +8378,6 @@ extension on TranslationsRo {
 			'bible.searchThemesAll' => 'Vezi tot',
 			'bible.open' => ({required Object reference}) => 'Deschide ${reference}',
 			'bible.previous' => 'Capitolul anterior',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Capitolul următor',
 			'bible.markRead' => 'Am citit acest capitol',
 			'bible.markedRead' => 'Citit azi',
@@ -8862,6 +8882,8 @@ extension on TranslationsRo {
 			'documents.empty' => 'Încă niciun document. Documentele publicate de comunitate vor apărea aici.',
 			'documents.none' => 'Niciun document nu se potrivește cu căutarea ta.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8870,8 +8892,6 @@ extension on TranslationsRo {
 			'documents.share' => 'Distribuie',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} document', few: '${n} documente', other: '${n} de documente', ), 
 			'documents.more' => 'Arată mai multe',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Gestionează documentele',
 			'documents.admin.manage' => 'Gestionează documentele',
 			'documents.admin.create' => 'Document nou',
@@ -9243,7 +9263,6 @@ extension on TranslationsRo {
 			'souls.reminderTitle' => 'Urmărirea sufletelor',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} persoană de contactat azi.', few: '${n} persoane de contactat azi.', other: '${n} de persoane de contactat azi.', ), 
 			'souls.reminderChannel' => 'Urmărirea sufletelor',
-			'souls.moreSubtitle' => 'Persoanele cărora le vorbești despre Evanghelie',
 			'souls.prayToday' => 'Azi, roagă-te pentru',
 			'souls.prayerReminder' => 'Amintește-mi în fiecare dimineață',
 			'souls.prayerReminderAt' => 'Ora mementoului de rugăciune',
@@ -9251,7 +9270,6 @@ extension on TranslationsRo {
 			'souls.prayerBody' => 'Ia un moment ca să te rogi pentru persoana de azi.',
 			'souls.prayerChannel' => 'Rugăciune pentru suflete',
 			'notebook.title' => 'Caietul meu de notițe',
-			'notebook.moreSubtitle' => 'Servicii divine, învățături, ce păstrezi',
 			'notebook.add' => 'Notiță nouă',
 			'notebook.search' => 'Caută în notițele mele…',
 			'notebook.empty' => 'Notează aici ce păstrezi dintr-un serviciu divin sau dintr-o învățătură și ce vrei să pui în practică.',
@@ -9290,7 +9308,6 @@ extension on TranslationsRo {
 			'notebook.saved' => 'Salvat',
 			'notebook.resume' => 'Continuă notița mea',
 			'sermons.title' => 'Predicile mele',
-			'sermons.moreSubtitle' => 'Pregătește, predică și păstrează mesajele tale',
 			'sermons.add' => 'Predică nouă',
 			'sermons.search' => 'Caută o predică…',
 			'sermons.empty' => 'Pregătește aici următorul tău mesaj: planul, versetele, notițele. Apoi predică-l de pe telefon.',
@@ -9335,7 +9352,6 @@ extension on TranslationsRo {
 			'finances.reminderBody' => 'Luna se încheie: ia două minute ca să faci bilanțul ei înaintea lui Dumnezeu.',
 			'finances.reminderChannel' => 'Bilanț financiar lunar',
 			'finances.title' => 'Finanțele mele',
-			'finances.moreSubtitle' => 'Zeciuială, buget, economii și datorii',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Pasul ${n} din ${total}',
 			'finances.next' => 'Continuă',
 			'finances.commit' => 'Mă angajez',
@@ -9380,12 +9396,12 @@ extension on TranslationsRo {
 			'finances.income' => 'Venituri',
 			'finances.titheDue' => 'Zeciuiala de dat luna aceasta',
 			'finances.titheAhead' => 'Zeciuială: în avans',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Zeciuială dată',
 			'finances.offeringGiven' => 'Dar',
 			'finances.faithful' => 'Credincios în zeciuială',
 			'finances.left' => ({required Object amount}) => 'Mai rămân ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Depășit cu ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Planificat pentru „${name}”',
 			'finances.plannedLabel' => 'Suma planificată luna aceasta',
@@ -9763,7 +9779,6 @@ extension on TranslationsRo {
 			'finances.offline.logoutText' => 'Modificările făcute fără rețea în Finanțele mele nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde.',
 			'fasts.title' => 'Posturile mele',
 			'fasts.intro' => 'Pune-te deoparte pentru Dumnezeu: alege-ți postul și pentru ce postești. Fiecare zi ținută contează în raportul tău.',
-			'fasts.moreSubtitle' => 'Post complet sau parțial, numărat în fiecare zi',
 			'fasts.kind' => 'Postul tău',
 			'fasts.kinds.full' => 'Post complet',
 			'fasts.kinds.partial' => 'Post parțial',
@@ -9873,15 +9888,11 @@ extension on TranslationsRo {
 			'journey.steps.firstSending.text' => 'Trimite-ți raportul unui lider în aplicație.',
 			'journey.steps.firstEncouragement.title' => 'Încurajator',
 			'journey.steps.firstEncouragement.text' => 'Trimite un cuvânt de încurajare unui ucenic.',
-			'journey.daily.title' => 'Cei 4 pași ai zilei tale',
-			'journey.daily.progress' => ({required Object n}) => '${n} din 4',
-			'journey.daily.report' => 'Completează raportul meu',
-			'journey.daily.prayer' => 'Fă o retragere de rugăciune',
 			'journey.daily.word' => 'Citește un capitol din Biblie',
-			'journey.daily.wordPlan' => 'Citește capitolele din plan',
 			'journey.daily.meditation' => 'Meditează la Cuvânt',
 			'journey.daily.allDone' => 'Toți cei patru pași sunt făcuți. O zi bună cu Dumnezeu!',
 			'journey.daily.done' => 'Gata',
+			'journey.daily.steps' => ({required Object n}) => '${n} din 4 pași',
 			'journey.grace.day' => 'Zi de har',
 			'journey.grace.used' => ({required Object day}) => 'Ziua de har ${day}: seria ta continuă.',
 			'journey.grace.title' => 'O zi de har',
@@ -9898,9 +9909,9 @@ extension on TranslationsRo {
 			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} pas', few: 'Mai au ${n} pași', other: 'Mai au ${n} de pași', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} zi', few: 'Mai au ${n} zile', other: 'Mai au ${n} de zile', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} zi plină', few: 'Mai au ${n} zile pline', other: 'Mai au ${n} de zile pline', ), 
+			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} retragere', few: 'Mai au ${n} retrageri', other: 'Mai au ${n} de retrageri', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} retragere', few: 'Mai au ${n} retrageri', other: 'Mai au ${n} de retrageri', ), 
 			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} capitol', few: 'Mai au ${n} capitole', other: 'Mai au ${n} de capitole', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Mai are ${n} suflet', few: 'Mai au ${n} suflete', other: 'Mai au ${n} de suflete', ), 
 			'gamification.cap.title' => 'Obiectivul săptămânii',
@@ -9936,7 +9947,6 @@ extension on TranslationsRo {
 			'gamification.collective.noDisciples' => 'Drumul se parcurge și împreună: când însoțești ucenici, drumul lor din săptămână va apărea aici, fără nume.',
 			'gamification.collective.anonymous' => 'Un total pentru grup, fără nume și fără clasament.',
 			'menu.open' => 'Deschide meniul',
-			'menu.discover' => 'Descoperă',
 			'menu.seeProfile' => 'Vezi profilul meu',
 			'me.title' => 'Profilul meu',
 			'me.firstDay' => 'Completează-ți primul raport: seria ta începe azi.',
@@ -9947,7 +9957,6 @@ extension on TranslationsRo {
 			'me.timeMonth' => 'Cu Dumnezeu luna aceasta',
 			'me.nextStep' => ({required Object name}) => 'următorul: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} de contactat din nou',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} persoană', few: '${n} persoane', other: '${n} de persoane', ), 
 			'invite.menuTitle' => 'Invită prieteni',
 			'invite.menuSubtitle' => '1 lună de Premium fiecăruia după prima lor săptămână',
 			'invite.renameWarning' => 'Dacă îl schimbi, linkurile de invitație pe care le-ai trimis deja nu vor mai funcționa.',
@@ -9971,6 +9980,7 @@ extension on TranslationsRo {
 			'invite.field.disciple' => ({required Object name}) => '${name} devine ucenicizatorul meu · îmi va vedea rapoartele',
 			'invite.field.request' => ({required Object name}) => '${name} va primi cererea ta.',
 			'invite.alreadyMember' => 'Ai deja un cont: această invitație este pentru membrii noi.',
+			'settings.hideNumbersText' => 'Raportul și seria ta rămân ascunse pe ecranul principal',
 			'settings.analytics' => 'Ajută la îmbunătățirea aplicației',
 			'settings.analyticsText' => 'Statistici de utilizare, fără numele tău, numărul tău sau ce scrii',
 			'settings.title' => 'Setări',
@@ -9983,7 +9993,6 @@ extension on TranslationsRo {
 			'settings.storage' => 'Stocare',
 			'settings.bibleAudio' => 'Biblia audio descărcată',
 			'reading.title' => 'Lectura mea',
-			'reading.moreSubtitle' => 'Cărțile pe care le citești, pagină după pagină',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} carte în curs', few: '${n} cărți în curs', other: '${n} de cărți în curs', ), 
 			'reading.add' => 'Adaugă o carte',
 			'reading.reading' => 'În curs',
@@ -10219,11 +10228,11 @@ extension on TranslationsRo {
 			'tour.spaces.documents' => 'Documentele noastre',
 			'tour.spaces.notifications' => 'Notificări',
 			'tour.steps.homeDay.title' => 'Ziua ta dintr-o privire',
-			'tour.steps.homeDay.text' => 'Inelul auriu se umple odată cu raportul tău zilnic. Lângă el: obiectivele tale, retragerile, seria și zilele săptămânii tale.',
+			'tour.steps.homeDay.text' => 'Inelul auriu se umple odată cu raportul tău zilnic. Dedesubt: zilele săptămânii tale și seria ta.',
 			'tour.steps.homeReport.title' => 'Raportul de azi',
 			'tour.steps.homeReport.text' => 'Începe-l de aici sau continuă de unde ai rămas. Se salvează chiar și fără conexiune.',
-			'tour.steps.homeShortcuts.title' => 'Cântări și rugăciune',
-			'tour.steps.homeShortcuts.text' => 'Cărticelele de cântări ale comunității și retragerile tale de 15 minute sunt la o atingere distanță.',
+			'tour.steps.homeShortcuts.title' => 'Spațiile mele',
+			'tour.steps.homeShortcuts.text' => 'Rugăciune, cântări, învățături, notițe, finanțe… fiecare e la o atingere distanță. „Vezi tot” le arată pe toate.',
 			'tour.steps.homeBell.title' => 'Anunțuri',
 			'tour.steps.homeBell.text' => 'Clopoțelul îți aduce vești de la liderii tăi; o insignă te anunță când e ceva nou.',
 			'tour.steps.reportsViews.title' => 'Azi, Istoric, Rezumat',
@@ -10252,8 +10261,8 @@ extension on TranslationsRo {
 			'tour.steps.youCard.text' => 'Fotografia, numele și numele tău de utilizator: frații și surorile tale te găsesc după numele de utilizator.',
 			'tour.steps.youNumbers.title' => 'Drumul tău',
 			'tour.steps.youNumbers.text' => 'Seria, pașii și timpul tău cu Dumnezeu în luna aceasta. Sunt ale tale: tu alegi ce împărtășești.',
-			'tour.steps.youDiscover.title' => 'Descoperă',
-			'tour.steps.youDiscover.text' => 'Evenimente, lucrarea noastră, învățături audio și documentele comunității.',
+			'tour.steps.youDiscover.title' => 'Instrumentele tale sunt pe ecranul principal',
+			'tour.steps.youDiscover.text' => 'Notițe, finanțe, posturi, lecturi…: „Spațiile mele” le adună pe toate.',
 			'tour.steps.youSettings.title' => 'Setări',
 			'tour.steps.youSettings.text' => 'Mementouri, aspect, limbă… și o cale de a revedea aceste tururi oricând vrei.',
 			'tour.steps.prayerToday.title' => 'Rugăciunea de azi',
@@ -10303,7 +10312,6 @@ extension on TranslationsRo {
 			'tour.steps.notificationsInbox.title' => 'Anunțuri',
 			'tour.steps.notificationsInbox.text' => 'Veștile de la liderii tăi ajung aici, cu imaginile și PDF-urile lor.',
 			'books.title' => 'Cărți',
-			'books.moreSubtitle' => 'Catalogul ZTF Books',
 			'books.search' => 'Titlu, autor sau temă',
 			'books.free' => 'Gratuit',
 			'books.freeRow' => 'De citit gratuit',

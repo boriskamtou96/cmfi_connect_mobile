@@ -169,7 +169,7 @@ void main() {
       },
     );
 
-    testWidgets('the home and the summary show how far the goals go', (
+    testWidgets('the day and the summary show how far the goals go', (
       tester,
     ) async {
       final app = await pumpApp(
@@ -182,11 +182,14 @@ void main() {
       app.container.invalidate(reportHistoryProvider);
       await tester.pumpAndSettle();
 
+      // the goals are in « Compte rendu », no more on the home screen
+      expect(find.text('Objectifs'), findsNothing);
+
       // today is not filled in yet
-      expect(find.text('Objectifs'), findsOneWidget);
+      await openReports(tester);
+      expect(find.text('Objectifs de la journée'), findsOneWidget);
       expect(find.text('0\u00a0%'), findsOneWidget);
 
-      await openReports(tester);
       await tester.tap(find.text('Bilan'));
       await tester.pumpAndSettle();
 
@@ -209,7 +212,6 @@ void main() {
       await tester.pumpAndSettle();
 
       // the streak of the summary
-      expect(find.text('Série'), findsOneWidget);
       expect(find.text('3 j'), findsOneWidget);
       expect(find.bySemanticsLabel(RegExp('Série : 3 jours')), findsOneWidget);
     });

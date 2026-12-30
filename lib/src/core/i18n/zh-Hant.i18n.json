@@ -287,8 +287,6 @@
     "weekTitle": "你的一週",
     "community": "現在在 CMFI",
     "eventsTitle": "活動",
-    "hymnsTitle": "詩歌",
-    "hymnsOpen": "打開詩歌本",
     "continueMyReport": "繼續填寫我的報告",
     "startMyReport": "開始填寫我的報告",
     "items": "個項目",
@@ -296,7 +294,6 @@
     "retreatsTitle": "退修",
     "retreatsValue": "{n} / 4",
     "streakTitle": "連續天數",
-    "resume": "從上次中斷的地方繼續",
     "hymnNumber": "詩歌第 {number} 首",
     "seeAll": "查看全部",
     "retreatsDone": "今天的 4 次退修都完成了",
@@ -314,9 +311,24 @@
     "soulsText(plural, param=n)": {
       "other": "今天 {n} 人"
     },
-    "timeToday": "今天與神同在 {time}",
-    "timeTodayNone": "今天還沒有記錄與神同在的時間",
-    "timeSpoken": "與神同在：{time}"
+    "timeSpoken": "與神同在：{time}",
+    "myReport": "我的報告",
+    "timeWithGod": "與神同在 {time}"
+  },
+  "spaces": {
+    "title": "我的區域",
+    "moreSubtitle": "筆記、財務、禁食、閱讀……",
+    "pray": "禱告",
+    "read": "閱讀與聆聽",
+    "write": "寫作",
+    "serve": "服事與管理",
+    "short": {
+      "notes": "筆記",
+      "sermons": "講道",
+      "finances": "財務",
+      "fasts": "禁食",
+      "reading": "閱讀"
+    }
   },
   "reports": {
     "title": "每日報告",
@@ -3012,7 +3024,6 @@
       "other": "今天有 {n} 個人要聯絡。"
     },
     "reminderChannel": "靈魂跟進",
-    "moreSubtitle": "你傳福音的對象",
     "prayToday": "今天，為這些人禱告",
     "prayerReminder": "每天早上提醒我",
     "prayerReminderAt": "禱告提醒時間",
@@ -3022,7 +3033,6 @@
   },
   "notebook": {
     "title": "我的筆記本",
-    "moreSubtitle": "聚會、教導、你的領受",
     "add": "新增筆記",
     "search": "搜尋我的筆記…",
     "empty": "在這裡記下你從聚會或教導中領受的，以及你想要實踐的。",
@@ -3063,7 +3073,6 @@
   },
   "sermons": {
     "title": "我的講道",
-    "moreSubtitle": "預備、宣講並保存你的信息",
     "add": "新的講道",
     "search": "搜尋講道…",
     "empty": "在這裡預備你的下一篇信息：大綱、經文和筆記，然後用手機宣講。",
@@ -3116,7 +3125,6 @@
     "reminderBody": "這個月快結束了：花兩分鐘在神面前回顧一下吧。",
     "reminderChannel": "每月財務回顧",
     "title": "我的財務",
-    "moreSubtitle": "十一奉獻、預算、儲蓄與債務",
     "stepOf": "第 {n} 步，共 {total} 步",
     "next": "下一步",
     "commit": "我承諾",
@@ -3607,7 +3615,6 @@
   "fasts": {
     "title": "我的禁食",
     "intro": "為神分別出來：選擇你的禁食方式和禁食的目的。每守住一天，都會計入你的報告。",
-    "moreSubtitle": "完全禁食或部分禁食，每天計算",
     "kind": "你的禁食",
     "kinds(map)": {
       "full": "完全禁食",
@@ -3772,15 +3779,11 @@
       }
     },
     "daily": {
-      "title": "你今天的 4 個步驟",
-      "progress": "{n} / 4",
-      "report": "填寫我的報告",
-      "prayer": "完成一次禱告退修",
       "word": "讀一章聖經",
-      "wordPlan": "讀計畫中的章節",
       "meditation": "默想神的話語",
       "allDone": "四個步驟都完成了。願你與神同在，度過美好的一天！",
-      "done": "完成"
+      "done": "完成",
+      "steps": "4 步中已完成 {n} 步"
     },
     "grace": {
       "day": "恩典日",
@@ -3882,7 +3885,6 @@
   },
   "menu": {
     "open": "打開選單",
-    "discover": "探索",
     "seeProfile": "查看我的個人資料"
   },
   "me": {
@@ -3894,10 +3896,7 @@
     "steps": "腳蹤",
     "timeMonth": "本月與神同在",
     "nextStep": "下一個：{name}",
-    "soulsDue": "{n} 位需要再次聯絡",
-    "souls(plural, param=n)": {
-      "other": "{n} 人"
-    }
+    "soulsDue": "{n} 位需要再次聯絡"
   },
   "invite": {
     "menuTitle": "邀請朋友",
@@ -3935,6 +3934,7 @@
     "alreadyMember": "你已經有帳號了：這個邀請是給新成員的。"
   },
   "settings": {
+    "hideNumbersText": "你的報告和連續天數會在首頁隱藏",
     "analytics": "協助改善應用程式",
     "analyticsText": "使用統計資料，不包含你的姓名、號碼或你寫的內容",
     "title": "設定",
@@ -3949,7 +3949,6 @@
   },
   "reading": {
     "title": "我的閱讀",
-    "moreSubtitle": "你正在讀的書，一頁一頁讀下去",
     "moreCount(plural, param=n)": {
       "other": "{n} 本書閱讀中"
     },
@@ -4240,15 +4239,15 @@
     "steps": {
       "homeDay": {
         "title": "一眼看完你的一天",
-        "text": "金色圓環會隨著你的每日報告填滿。旁邊是：你的目標、你的退修、你的連續天數，以及你這一週的每一天。"
+        "text": "金色圓環會隨著你的每日報告填滿。下方是你這一週的每一天和你的連續天數。"
       },
       "homeReport": {
         "title": "今天的報告",
         "text": "從這裡開始，或從上次中斷的地方繼續。沒有網路也能儲存。"
       },
       "homeShortcuts": {
-        "title": "詩歌和禱告",
-        "text": "團契的詩歌本和你的 15 分鐘退修，一點就到。"
+        "title": "我的區域",
+        "text": "禱告、詩歌、教導、筆記、財務……輕點一下即可開啟。「查看全部」會列出全部。"
       },
       "homeBell": {
         "title": "公告",
@@ -4307,8 +4306,8 @@
         "text": "你的連續天數、腳蹤，以及你本月與神同在的時間。這些屬於你：要分享什麼由你決定。"
       },
       "youDiscover": {
-        "title": "探索",
-        "text": "活動、我們的事工、有聲教導，以及團契的文件。"
+        "title": "你的工具在首頁",
+        "text": "筆記、財務、禁食、閱讀……「我的區域」彙集了全部。"
       },
       "youSettings": {
         "title": "設定",
@@ -4410,7 +4409,6 @@
   },
   "books": {
     "title": "書籍",
-    "moreSubtitle": "ZTF Books 書目",
     "search": "書名、作者或主題",
     "free": "免費",
     "freeRow": "免費閱讀",

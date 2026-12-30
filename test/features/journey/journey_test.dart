@@ -1,15 +1,18 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/current_day.dart';
+import 'package:cmfi_connect/src/core/theme/app_icons.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
+import 'package:cmfi_connect/src/features/home/presentation/widgets/home_kit.dart';
+import 'package:cmfi_connect/src/features/home/presentation/widgets/today_card.dart';
 import 'package:cmfi_connect/src/features/journey/application/journey_steps.dart';
 import 'package:cmfi_connect/src/features/journey/domain/journey_step.dart';
-import 'package:cmfi_connect/src/features/journey/presentation/daily_steps_card.dart';
 import 'package:cmfi_connect/src/features/journey/presentation/journey_screen.dart';
 import 'package:cmfi_connect/src/features/prayer/application/retreats.dart';
 import 'package:cmfi_connect/src/features/prayer/domain/prayer.dart';
 import 'package:cmfi_connect/src/features/reports/application/reports_providers.dart';
 import 'package:cmfi_connect/src/features/reports/domain/activity_type.dart';
 import 'package:cmfi_connect/src/features/reports/domain/daily_report.dart';
+import 'package:cmfi_connect/src/features/verses/presentation/meditation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -43,27 +46,36 @@ void main() {
     );
   }
 
+  /// A row of « Aujourd'hui ».
+  Finder row(String title) => find.ancestor(
+    of: find.descendant(of: find.byType(TodayCard), matching: find.text(title)),
+    matching: find.byType(HomeRow),
+  );
+  Finder done(String title) =>
+      find.descendant(of: row(title), matching: find.byIcon(AppIcons.check));
+
   testWidgets('home shows the 4 steps of the day, checked as they are done', (
     tester,
   ) async {
-    final prayer = FakePrayerApi();
-    await pumpApp(tester, token: 't', prayerApi: prayer);
+    await pumpApp(tester, token: 't', prayerApi: FakePrayerApi());
 
-    expect(find.text('Tes 4 pas du jour'), findsOneWidget);
+    expect(find.text('0 pas sur 4'), findsOneWidget);
+    expect(find.byType(HomeRow, skipOffstage: false), findsAtLeast(4));
+    for (final step in [
+      'Méditer la Parole',
+      'Lire un chapitre de la Bible',
+      'Compte rendu',
+    ]) {
+      expect(row(step), findsOneWidget, reason: step);
+      expect(done(step), findsNothing, reason: step);
+    }
+    // the retreat of the moment, started from here
     expect(
       find.descendant(
-        of: find.byType(DailyStepsCard),
-        matching: find.text('0 sur 4'),
+        of: find.byType(TodayCard),
+        matching: find.byTooltip('Commencer'),
       ),
       findsOneWidget,
-    );
-    expect(find.text('Remplir mon compte rendu'), findsOneWidget);
-    expect(find.text('Faire une retraite de 15m'), findsOneWidget);
-    expect(find.text('Lire un chapitre de la Bible'), findsOneWidget);
-    expect(find.text('Méditer la Parole'), findsOneWidget);
-    expect(
-      find.bySemanticsLabel('Faire une retraite de 15m, Fait'),
-      findsNothing,
     );
   });
 
@@ -102,18 +114,24 @@ void main() {
       },
     );
 
-    expect(find.bySemanticsLabel('Méditer la Parole, Fait'), findsOneWidget);
+    expect(done('Méditer la Parole'), findsOneWidget);
     expect(
-      find.bySemanticsLabel('Remplir mon compte rendu, Fait'),
+      find.bySemanticsLabel(RegExp(r'^Méditer la Parole[\s\S]*Fait$')),
       findsOneWidget,
     );
-    expect(
-      find.descendant(
-        of: find.byType(DailyStepsCard),
-        matching: find.text('2 sur 4'),
-      ),
-      findsOneWidget,
-    );
+    expect(done('Compte rendu'), findsOneWidget);
+    expect(done('Lire un chapitre de la Bible'), findsNothing);
+    expect(find.text('2 pas sur 4'), findsOneWidget);
+  });
+
+  testWidgets('« Méditer la Parole » opens the guided meditation', (
+    tester,
+  ) async {
+    await pumpApp(tester, token: 't');
+    await scrollTo(tester, find.text('Méditer la Parole'));
+    await tester.tap(find.text('Méditer la Parole'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MeditationScreen), findsOneWidget);
   });
 
   testWidgets('a step reached on the tabs: Zoé shows it, then « Mes étapes »', (
@@ -192,10 +210,7 @@ void main() {
         RetreatRecord(day: today(), moment: RetreatMoment.morning),
       );
     final app = await pumpApp(tester, token: 't', prayerApi: prayer);
-    expect(
-      find.bySemanticsLabel('Faire une retraite de 15m, Fait'),
-      findsOneWidget,
-    );
+    expect(find.text('1 pas sur 4'), findsOneWidget);
 
     // the app comes back the next day: yesterday's retreat is not today's
     final now = today();
@@ -205,11 +220,7 @@ void main() {
       now.day + 1,
     );
     await tester.pumpAndSettle();
-    expect(
-      find.bySemanticsLabel('Faire une retraite de 15m, Fait'),
-      findsNothing,
-    );
-    expect(find.bySemanticsLabel('Faire une retraite de 15m'), findsOneWidget);
+    expect(find.text('0 pas sur 4'), findsOneWidget);
   });
 
   testWidgets('the four retreats of a day: « Une journée de prière »', (

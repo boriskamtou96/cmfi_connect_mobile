@@ -100,10 +100,7 @@ void main() {
       activities: fastItems,
       initialPreferences: preferences,
     );
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Mes jeûnes'));
-    await tester.tap(inMenu('Mes jeûnes'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Mes jeûnes');
     return app;
   }
 

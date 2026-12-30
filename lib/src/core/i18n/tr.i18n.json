@@ -287,8 +287,6 @@
     "weekTitle": "Haftan",
     "community": "Şu anda CMFI'de",
     "eventsTitle": "Etkinlikler",
-    "hymnsTitle": "İlahiler",
-    "hymnsOpen": "İlahi kitabını aç",
     "continueMyReport": "Raporuma devam et",
     "startMyReport": "Raporuma başla",
     "items": "öğe",
@@ -296,7 +294,6 @@
     "retreatsTitle": "İnziva zamanları",
     "retreatsValue": "{n} / 4",
     "streakTitle": "Seri",
-    "resume": "Kaldığın yerden devam et",
     "hymnNumber": "İlahi no. {number}",
     "seeAll": "Tümünü gör",
     "retreatsDone": "Günün 4 inziva zamanı tamamlandı",
@@ -316,9 +313,24 @@
       "one": "Bugün {n} kişi",
       "other": "Bugün {n} kişi"
     },
-    "timeToday": "Bugün Tanrı ile {time}",
-    "timeTodayNone": "Bugün Tanrı ile geçirilen süre henüz kaydedilmedi",
-    "timeSpoken": "Tanrı ile geçirilen süre: {time}"
+    "timeSpoken": "Tanrı ile geçirilen süre: {time}",
+    "myReport": "Raporum",
+    "timeWithGod": "Tanrı ile {time}"
+  },
+  "spaces": {
+    "title": "Alanlarım",
+    "moreSubtitle": "Notlar, finans, oruçlar, okuma…",
+    "pray": "Dua et",
+    "read": "Oku ve dinle",
+    "write": "Yaz",
+    "serve": "Hizmet et ve yönet",
+    "short": {
+      "notes": "Notlar",
+      "sermons": "Vaazlar",
+      "finances": "Finans",
+      "fasts": "Oruçlar",
+      "reading": "Okuma"
+    }
   },
   "reports": {
     "title": "Günlük rapor",
@@ -3136,7 +3148,6 @@
       "other": "Bugün görüşülecek {n} kişi var."
     },
     "reminderChannel": "Can takibi",
-    "moreSubtitle": "Müjdeyi paylaştığın kişiler",
     "prayToday": "Bugün şu kişi için dua et",
     "prayerReminder": "Her sabah hatırlat",
     "prayerReminderAt": "Dua hatırlatma saati",
@@ -3146,7 +3157,6 @@
   },
   "notebook": {
     "title": "Not defterim",
-    "moreSubtitle": "İbadetler, öğretiler, aklında kalanlar",
     "add": "Yeni not",
     "search": "Notlarımda ara…",
     "empty": "Bir ibadetten veya öğretiden aklında kalanları ve uygulamak istediklerini buraya yaz.",
@@ -3187,7 +3197,6 @@
   },
   "sermons": {
     "title": "Vaazlarım",
-    "moreSubtitle": "Mesajlarını hazırla, vaaz et ve sakla",
     "add": "Yeni vaaz",
     "search": "Vaaz ara…",
     "empty": "Bir sonraki mesajını burada hazırla: planın, ayetler, notların. Sonra telefonundan vaaz et.",
@@ -3241,7 +3250,6 @@
     "reminderBody": "Ay bitiyor: Tanrı'nın önünde onu gözden geçirmek için iki dakika ayır.",
     "reminderChannel": "Aylık finansal değerlendirme",
     "title": "Finanslarım",
-    "moreSubtitle": "Ondalık, bütçe, birikim ve borçlar",
     "stepOf": "Adım {n} / {total}",
     "next": "İleri",
     "commit": "Söz veriyorum",
@@ -3736,7 +3744,6 @@
   "fasts": {
     "title": "Oruçlarım",
     "intro": "Kendini Tanrı için ayır: orucunu ve ne için oruç tuttuğunu seç. Tutulan her gün raporunda sayılır.",
-    "moreSubtitle": "Tam ya da kısmi oruç, her gün sayılır",
     "kind": "Orucun",
     "kinds(map)": {
       "full": "Tam oruç",
@@ -3904,15 +3911,11 @@
       }
     },
     "daily": {
-      "title": "Günün 4 adımı",
-      "progress": "4 adımın {n} tanesi",
-      "report": "Raporumu doldur",
-      "prayer": "Bir dua inzivası yap",
       "word": "Kutsal Kitap'tan bir bölüm oku",
-      "wordPlan": "Planın bölümlerini oku",
       "meditation": "Söz üzerinde tefekkür et",
       "allDone": "Dört adım da tamam. Tanrı ile güzel bir gün geçir!",
-      "done": "Tamam"
+      "done": "Tamam",
+      "steps": "4 adımdan {n}"
     },
     "grace": {
       "day": "Lütuf günü",
@@ -4030,7 +4033,6 @@
   },
   "menu": {
     "open": "Menüyü aç",
-    "discover": "Keşfet",
     "seeProfile": "Profilimi gör"
   },
   "me": {
@@ -4042,11 +4044,7 @@
     "steps": "Adımlar",
     "timeMonth": "Bu ay Tanrı ile",
     "nextStep": "sıradaki: {name}",
-    "soulsDue": "{n} kişi tekrar görüşülecek",
-    "souls(plural, param=n)": {
-      "one": "{n} kişi",
-      "other": "{n} kişi"
-    }
+    "soulsDue": "{n} kişi tekrar görüşülecek"
   },
   "invite": {
     "menuTitle": "Arkadaşlarını davet et",
@@ -4087,6 +4085,7 @@
     "alreadyMember": "Zaten bir hesabın var: bu davet yeni üyeler içindir."
   },
   "settings": {
+    "hideNumbersText": "Raporun ve serin ana ekranda gizli kalır",
     "analytics": "Uygulamayı geliştirmeye yardım et",
     "analyticsText": "Adın, numaran ya da yazdıkların olmadan kullanım istatistikleri",
     "title": "Ayarlar",
@@ -4101,7 +4100,6 @@
   },
   "reading": {
     "title": "Okumam",
-    "moreSubtitle": "Okuduğun kitaplar, sayfa sayfa",
     "moreCount(plural, param=n)": {
       "one": "{n} kitap sürüyor",
       "other": "{n} kitap sürüyor"
@@ -4410,15 +4408,15 @@
     "steps": {
       "homeDay": {
         "title": "Bir bakışta günün",
-        "text": "Altın halka günlük raporunla dolar. Yanında: hedeflerin, inziva zamanların, serin ve haftanın günleri."
+        "text": "Altın halka günlük raporunla dolar. Altında: haftanın günleri ve serin."
       },
       "homeReport": {
         "title": "Bugünün raporu",
         "text": "Buradan başla ya da kaldığın yerden devam et. Bağlantı olmasa bile kaydedilir."
       },
       "homeShortcuts": {
-        "title": "İlahiler ve dua",
-        "text": "Cemaatin ilahi kitapları ve 15 dakikalık inziva zamanların bir dokunuş uzakta."
+        "title": "Alanlarım",
+        "text": "Dua, ilahiler, öğretiler, notlar, finans… her biri bir dokunuş uzağında. “Tümünü gör” hepsini gösterir."
       },
       "homeBell": {
         "title": "Duyurular",
@@ -4477,8 +4475,8 @@
         "text": "Serin, adımların ve bu ay Tanrı ile geçirdiğin süre. Bunlar senin: neyi paylaşacağını sen seçersin."
       },
       "youDiscover": {
-        "title": "Keşfet",
-        "text": "Etkinlikler, hizmetimiz, sesli öğretiler ve cemaatin belgeleri."
+        "title": "Araçların ana ekranda",
+        "text": "Notlar, finans, oruçlar, okuma…: “Alanlarım” hepsini bir araya getirir."
       },
       "youSettings": {
         "title": "Ayarlar",
@@ -4580,7 +4578,6 @@
   },
   "books": {
     "title": "Kitaplar",
-    "moreSubtitle": "ZTF Books kataloğu",
     "search": "Başlık, yazar veya konu",
     "free": "Ücretsiz",
     "freeRow": "Ücretsiz okunacaklar",

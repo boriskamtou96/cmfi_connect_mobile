@@ -1,5 +1,6 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
+import 'package:cmfi_connect/src/features/home/presentation/widgets/home_summary.dart';
 import 'package:cmfi_connect/src/features/reports/application/day_report_controller.dart';
 import 'package:cmfi_connect/src/features/reports/domain/daily_report.dart';
 import 'package:cmfi_connect/src/features/reports/domain/report_summary.dart';
@@ -64,10 +65,22 @@ void main() {
     );
   });
 
-  testWidgets('home tells the time with God of the day', (tester) async {
+  testWidgets('home: nothing prayed yet, what is filled in instead', (
+    tester,
+  ) async {
     await pumpApp(tester, token: 't');
     expect(
-      find.text("Pas encore de temps avec Dieu noté aujourd'hui"),
+      find.descendant(
+        of: find.byType(HomeSummary),
+        matching: find.textContaining('avec Dieu'),
+      ),
+      findsNothing,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(HomeSummary),
+        matching: find.text('éléments renseignés'),
+      ),
       findsOneWidget,
     );
   });
@@ -80,7 +93,7 @@ void main() {
     app.container.invalidate(dayReportControllerProvider(today()));
     await tester.pumpAndSettle();
 
-    expect(find.text("1 h 25 avec Dieu aujourd'hui"), findsOneWidget);
+    expect(find.text('1 h 25 avec Dieu'), findsOneWidget);
   });
 
   testWidgets('Bilan: the time of the period, a day on average, by item', (

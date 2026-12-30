@@ -287,8 +287,6 @@
     "weekTitle": "Viikkosi",
     "community": "Tällä hetkellä CMFI:ssä",
     "eventsTitle": "Tapahtumat",
-    "hymnsTitle": "Virret",
-    "hymnsOpen": "Avaa virsikirja",
     "continueMyReport": "Jatka raporttiani",
     "startMyReport": "Aloita raporttini",
     "items": "kohtaa",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Retriitit",
     "retreatsValue": "{n}/4",
     "streakTitle": "Putki",
-    "resume": "Jatka siitä, mihin jäit",
     "hymnNumber": "Virsi {number}",
     "seeAll": "Näytä kaikki",
     "retreatsDone": "Päivän 4 retriittiä on tehty",
@@ -316,9 +313,24 @@
       "one": "{n} henkilö tänään",
       "other": "{n} henkilöä tänään"
     },
-    "timeToday": "{time} Jumalan kanssa tänään",
-    "timeTodayNone": "Tänään ei ole vielä kirjattu aikaa Jumalan kanssa",
-    "timeSpoken": "Aika Jumalan kanssa: {time}"
+    "timeSpoken": "Aika Jumalan kanssa: {time}",
+    "myReport": "Raporttini",
+    "timeWithGod": "{time} Jumalan kanssa"
+  },
+  "spaces": {
+    "title": "Osioni",
+    "moreSubtitle": "Muistiinpanot, talous, paastot, lukeminen…",
+    "pray": "Rukoile",
+    "read": "Lue ja kuuntele",
+    "write": "Kirjoita",
+    "serve": "Palvele ja hoida",
+    "short": {
+      "notes": "Muistiot",
+      "sermons": "Saarnat",
+      "finances": "Talous",
+      "fasts": "Paastot",
+      "reading": "Luettavat"
+    }
   },
   "reports": {
     "title": "Päiväraportti",
@@ -3136,7 +3148,6 @@
       "other": "{n} henkilöä, joihin ottaa yhteyttä tänään."
     },
     "reminderChannel": "Sielujen seuranta",
-    "moreSubtitle": "Ihmiset, joille jaat evankeliumia",
     "prayToday": "Rukoile tänään",
     "prayerReminder": "Muistuta minua joka aamu",
     "prayerReminderAt": "Rukousmuistutuksen aika",
@@ -3146,7 +3157,6 @@
   },
   "notebook": {
     "title": "Muistikirjani",
-    "moreSubtitle": "Jumalanpalvelukset, opetukset, mitä jäi mieleen",
     "add": "Uusi muistiinpano",
     "search": "Hae muistiinpanoistani…",
     "empty": "Kirjoita tähän, mitä jumalanpalveluksesta tai opetuksesta jäi mieleen ja mitä haluat toteuttaa käytännössä.",
@@ -3187,7 +3197,6 @@
   },
   "sermons": {
     "title": "Saarnani",
-    "moreSubtitle": "Valmistele, saarnaa ja säilytä sanomasi",
     "add": "Uusi saarna",
     "search": "Etsi saarnaa…",
     "empty": "Valmistele seuraava sanomasi täällä: jäsentely, jakeet ja muistiinpanot. Saarnaa se sitten puhelimestasi.",
@@ -3241,7 +3250,6 @@
     "reminderBody": "Kuukausi päättyy: käytä kaksi minuuttia käydäksesi sen läpi Jumalan edessä.",
     "reminderChannel": "Kuukauden talouskatsaus",
     "title": "Talouteni",
-    "moreSubtitle": "Kymmenykset, budjetti, säästöt ja velat",
     "stepOf": "Vaihe {n}/{total}",
     "next": "Seuraava",
     "commit": "Sitoudun",
@@ -3735,7 +3743,6 @@
   "fasts": {
     "title": "Paastoni",
     "intro": "Erota itsesi Jumalalle: valitse paastosi ja se, minkä puolesta paastoat. Jokainen pidetty päivä lasketaan raportissasi.",
-    "moreSubtitle": "Täydellinen tai osittainen paasto, lasketaan päivittäin",
     "kind": "Paastosi",
     "kinds(map)": {
       "full": "Täydellinen paasto",
@@ -3903,15 +3910,11 @@
       }
     },
     "daily": {
-      "title": "Päivän 4 askeltasi",
-      "progress": "{n}/4",
-      "report": "Täytä raporttini",
-      "prayer": "Tee rukousretriitti",
       "word": "Lue Raamatun luku",
-      "wordPlan": "Lue suunnitelman luvut",
       "meditation": "Mietiskele Sanaa",
       "allDone": "Kaikki neljä askelta on tehty. Hyvää päivää Jumalan kanssa!",
-      "done": "Tehty"
+      "done": "Tehty",
+      "steps": "{n}/4 askelta"
     },
     "grace": {
       "day": "Armon päivä",
@@ -4029,7 +4032,6 @@
   },
   "menu": {
     "open": "Avaa valikko",
-    "discover": "Tutustu",
     "seeProfile": "Katso profiilini"
   },
   "me": {
@@ -4041,11 +4043,7 @@
     "steps": "Askeleet",
     "timeMonth": "Jumalan kanssa tässä kuussa",
     "nextStep": "seuraava: {name}",
-    "soulsDue": "{n} otettava uudelleen yhteyttä",
-    "souls(plural, param=n)": {
-      "one": "{n} henkilö",
-      "other": "{n} henkilöä"
-    }
+    "soulsDue": "{n} otettava uudelleen yhteyttä"
   },
   "invite": {
     "menuTitle": "Kutsu ystäviä",
@@ -4086,6 +4084,7 @@
     "alreadyMember": "Sinulla on jo tili: tämä kutsu on uusille jäsenille."
   },
   "settings": {
+    "hideNumbersText": "Raporttisi ja putkesi pysyvät piilossa aloitusnäytöllä",
     "analytics": "Auta parantamaan sovellusta",
     "analyticsText": "Käyttötilastoja ilman nimeäsi, numeroasi tai kirjoittamaasi",
     "title": "Asetukset",
@@ -4100,7 +4099,6 @@
   },
   "reading": {
     "title": "Lukemiseni",
-    "moreSubtitle": "Lukemasi kirjat, sivu sivulta",
     "moreCount(plural, param=n)": {
       "one": "{n} kirja kesken",
       "other": "{n} kirjaa kesken"
@@ -4409,15 +4407,15 @@
     "steps": {
       "homeDay": {
         "title": "Päiväsi yhdellä silmäyksellä",
-        "text": "Kultainen rengas täyttyy päiväraportistasi. Sen vieressä: tavoitteesi, retriittisi, putkesi ja viikkosi päivät."
+        "text": "Kultainen rengas täyttyy päiväraportistasi. Sen alla: viikkosi päivät ja putkesi."
       },
       "homeReport": {
         "title": "Päivän raportti",
         "text": "Aloita se tästä tai jatka siitä, mihin jäit. Se tallentuu ilman verkkoyhteyttäkin."
       },
       "homeShortcuts": {
-        "title": "Virret ja rukous",
-        "text": "Yhteisön virsikirjat ja 15 minuutin retriittisi ovat yhden napautuksen päässä."
+        "title": "Osioni",
+        "text": "Rukous, virret, opetukset, muistiinpanot, talous… jokainen on yhden napautuksen päässä. ”Näytä kaikki” näyttää ne kaikki."
       },
       "homeBell": {
         "title": "Tiedotteet",
@@ -4476,8 +4474,8 @@
         "text": "Putkesi, askeleesi ja aikasi Jumalan kanssa tässä kuussa. Ne ovat sinun: sinä valitset, mitä jaat."
       },
       "youDiscover": {
-        "title": "Tutustu",
-        "text": "Tapahtumat, palvelutyömme, äänitetyt opetukset ja yhteisön asiakirjat."
+        "title": "Työkalusi ovat aloitusnäytöllä",
+        "text": "Muistiinpanot, talous, paastot, lukeminen…: ”Osioni” kokoaa ne kaikki."
       },
       "youSettings": {
         "title": "Asetukset",
@@ -4579,7 +4577,6 @@
   },
   "books": {
     "title": "Kirjat",
-    "moreSubtitle": "ZTF Booksin luettelo",
     "search": "Nimi, kirjoittaja tai aihe",
     "free": "Ilmainen",
     "freeRow": "Ilmaiseksi luettavissa",

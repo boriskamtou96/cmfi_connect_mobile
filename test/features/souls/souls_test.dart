@@ -52,10 +52,7 @@ void main() {
       biometrics: biometrics,
       initialPreferences: preferences,
     );
-    await openMenu(tester);
-    await scrollTo(tester, inMenu('Suivi des âmes'));
-    await tester.tap(inMenu('Suivi des âmes'));
-    await tester.pumpAndSettle();
+    await openSpace(tester, 'Suivi des âmes');
     return app;
   }
 

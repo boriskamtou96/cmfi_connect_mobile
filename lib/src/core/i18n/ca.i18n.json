@@ -287,8 +287,6 @@
     "weekTitle": "La teva setmana",
     "community": "Ara mateix a CMFI",
     "eventsTitle": "Esdeveniments",
-    "hymnsTitle": "Cants",
-    "hymnsOpen": "Obre el cançoner",
     "continueMyReport": "Continua el meu informe",
     "startMyReport": "Comença el meu informe",
     "items": "elements",
@@ -296,7 +294,6 @@
     "retreatsTitle": "Retirs",
     "retreatsValue": "{n} de 4",
     "streakTitle": "Ratxa",
-    "resume": "Continua on ho havies deixat",
     "hymnNumber": "Cant núm. {number}",
     "seeAll": "Mostra-ho tot",
     "retreatsDone": "Els 4 retirs del dia estan fets",
@@ -316,9 +313,24 @@
       "one": "{n} persona avui",
       "other": "{n} persones avui"
     },
-    "timeToday": "{time} amb Déu avui",
-    "timeTodayNone": "Encara no has anotat temps amb Déu avui",
-    "timeSpoken": "Temps amb Déu: {time}"
+    "timeSpoken": "Temps amb Déu: {time}",
+    "myReport": "El meu informe",
+    "timeWithGod": "{time} amb Déu"
+  },
+  "spaces": {
+    "title": "Els meus espais",
+    "moreSubtitle": "Notes, finances, dejunis, lectures…",
+    "pray": "Pregar",
+    "read": "Llegir i escoltar",
+    "write": "Escriure",
+    "serve": "Servir i gestionar",
+    "short": {
+      "notes": "Notes",
+      "sermons": "Prèdiques",
+      "finances": "Finances",
+      "fasts": "Dejunis",
+      "reading": "Lectures"
+    }
   },
   "reports": {
     "title": "Informe diari",
@@ -3136,7 +3148,6 @@
       "other": "{n} persones per contactar avui."
     },
     "reminderChannel": "Seguiment d'ànimes",
-    "moreSubtitle": "Les persones a qui anuncies l'Evangeli",
     "prayToday": "Avui, prega per",
     "prayerReminder": "Recorda-m'ho cada matí",
     "prayerReminderAt": "Hora del recordatori d'oració",
@@ -3146,7 +3157,6 @@
   },
   "notebook": {
     "title": "El meu quadern de notes",
-    "moreSubtitle": "Cultes, ensenyaments, el que en guardes",
     "add": "Nota nova",
     "search": "Cerca a les meves notes…",
     "empty": "Anota aquí el que guardes d'un culte o d'un ensenyament, i el que vols posar en pràctica.",
@@ -3187,7 +3197,6 @@
   },
   "sermons": {
     "title": "Les meves prèdiques",
-    "moreSubtitle": "Prepara, predica i guarda els teus missatges",
     "add": "Nova prèdica",
     "search": "Cerca una prèdica…",
     "empty": "Prepara aquí el teu proper missatge: l'esquema, els versets, les notes. Després, predica'l des del telèfon.",
@@ -3241,7 +3250,6 @@
     "reminderBody": "El mes s'acaba: pren-te dos minuts per revisar-lo davant de Déu.",
     "reminderChannel": "Balanç financer mensual",
     "title": "Les meves finances",
-    "moreSubtitle": "Delme, pressupost, estalvi i deutes",
     "stepOf": "Pas {n} de {total}",
     "next": "Següent",
     "commit": "Em comprometo",
@@ -3735,7 +3743,6 @@
   "fasts": {
     "title": "Els meus dejunis",
     "intro": "Aparta't per a Déu: tria el teu dejuni i per què dejunes. Cada dia complert compta al teu informe.",
-    "moreSubtitle": "Dejuni complet o parcial, comptat cada dia",
     "kind": "El teu dejuni",
     "kinds(map)": {
       "full": "Dejuni complet",
@@ -3903,15 +3910,11 @@
       }
     },
     "daily": {
-      "title": "Els teus 4 passos del dia",
-      "progress": "{n} de 4",
-      "report": "Omple el meu informe",
-      "prayer": "Fes un retir d'oració",
       "word": "Llegeix un capítol de la Bíblia",
-      "wordPlan": "Llegeix els capítols del pla",
       "meditation": "Medita la Paraula",
       "allDone": "Els quatre passos estan fets. Bon dia amb Déu!",
-      "done": "Fet"
+      "done": "Fet",
+      "steps": "{n} de 4 passos"
     },
     "grace": {
       "day": "Dia de gràcia",
@@ -4029,7 +4032,6 @@
   },
   "menu": {
     "open": "Obre el menú",
-    "discover": "Descobreix",
     "seeProfile": "Mostra el meu perfil"
   },
   "me": {
@@ -4041,11 +4043,7 @@
     "steps": "Passos",
     "timeMonth": "Amb Déu aquest mes",
     "nextStep": "següent: {name}",
-    "soulsDue": "{n} per tornar a contactar",
-    "souls(plural, param=n)": {
-      "one": "{n} persona",
-      "other": "{n} persones"
-    }
+    "soulsDue": "{n} per tornar a contactar"
   },
   "invite": {
     "menuTitle": "Convida amics",
@@ -4086,6 +4084,7 @@
     "alreadyMember": "Ja tens un compte: aquesta invitació és per als membres nous."
   },
   "settings": {
+    "hideNumbersText": "El teu informe i la teva ratxa queden amagats a l'inici",
     "analytics": "Ajuda a millorar l'app",
     "analyticsText": "Estadístiques d'ús, sense el teu nom, el teu número ni el que escrius",
     "title": "Configuració",
@@ -4100,7 +4099,6 @@
   },
   "reading": {
     "title": "La meva lectura",
-    "moreSubtitle": "Els llibres que llegeixes, pàgina a pàgina",
     "moreCount(plural, param=n)": {
       "one": "{n} llibre en curs",
       "other": "{n} llibres en curs"
@@ -4409,15 +4407,15 @@
     "steps": {
       "homeDay": {
         "title": "El teu dia d'un cop d'ull",
-        "text": "L'anell daurat s'omple amb el teu informe diari. Al costat: els teus objectius, els teus retirs, la teva ratxa i els dies de la teva setmana."
+        "text": "L'anell daurat s'omple amb el teu informe diari. A sota: els dies de la teva setmana i la teva ratxa."
       },
       "homeReport": {
         "title": "L'informe d'avui",
         "text": "Comença'l aquí, o continua on ho havies deixat. Es desa fins i tot sense connexió."
       },
       "homeShortcuts": {
-        "title": "Cants i oració",
-        "text": "Els cançoners de la comunitat i els teus retirs de 15 minuts són a un toc."
+        "title": "Els meus espais",
+        "text": "Oració, cants, ensenyaments, notes, finances… cadascun és a un toc d'aquí. «Mostra-ho tot» els mostra tots."
       },
       "homeBell": {
         "title": "Anuncis",
@@ -4476,8 +4474,8 @@
         "text": "La teva ratxa, els teus passos i el teu temps amb Déu aquest mes. Són teus: tu tries què comparteixes."
       },
       "youDiscover": {
-        "title": "Descobreix",
-        "text": "Esdeveniments, el nostre ministeri, ensenyaments en àudio i els documents de la comunitat."
+        "title": "Les teves eines són a l'inici",
+        "text": "Notes, finances, dejunis, lectures…: «Els meus espais» els reuneix tots."
       },
       "youSettings": {
         "title": "Configuració",
@@ -4579,7 +4577,6 @@
   },
   "books": {
     "title": "Llibres",
-    "moreSubtitle": "El catàleg de ZTF Books",
     "search": "Títol, autor o tema",
     "free": "Gratuït",
     "freeRow": "Per llegir gratis",

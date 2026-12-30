@@ -50,6 +50,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$ja miniPlayer = _Translations$miniPlayer$ja._(_root);
 	@override late final _Translations$globalSearch$ja globalSearch = _Translations$globalSearch$ja._(_root);
 	@override late final _Translations$home$ja home = _Translations$home$ja._(_root);
+	@override late final _Translations$spaces$ja spaces = _Translations$spaces$ja._(_root);
 	@override late final _Translations$reports$ja reports = _Translations$reports$ja._(_root);
 	@override late final _Translations$reminder$ja reminder = _Translations$reminder$ja._(_root);
 	@override late final _Translations$export$ja export = _Translations$export$ja._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$ja extends Translations$home$fr {
 	@override String get weekTitle => '今週';
 	@override String get community => 'いまのCMFI';
 	@override String get eventsTitle => 'イベント';
-	@override String get hymnsTitle => '賛美歌';
-	@override String get hymnsOpen => '賛美歌集を開く';
 	@override String get continueMyReport => '報告を続ける';
 	@override String get startMyReport => '報告を始める';
 	@override String get items => '項目';
@@ -326,7 +325,6 @@ class _Translations$home$ja extends Translations$home$fr {
 	@override String get retreatsTitle => 'リトリート';
 	@override String retreatsValue({required Object n}) => '4回中${n}回';
 	@override String get streakTitle => '連続記録';
-	@override String get resume => '続きから';
 	@override String hymnNumber({required Object number}) => '賛美歌 ${number}番';
 	@override String get seeAll => 'すべて見る';
 	@override String get retreatsDone => '今日の4回のリトリートを終えました';
@@ -344,9 +342,25 @@ class _Translations$home$ja extends Translations$home$fr {
 	@override String soulsText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '今日は${n}人',
 	);
-	@override String timeToday({required Object time}) => '今日は神と${time}';
-	@override String get timeTodayNone => '今日はまだ神との時間の記録がありません';
 	@override String timeSpoken({required Object time}) => '神との時間: ${time}';
+	@override String get myReport => '私の報告';
+	@override String timeWithGod({required Object time}) => '神と${time}';
+}
+
+// Path: spaces
+class _Translations$spaces$ja extends Translations$spaces$fr {
+	_Translations$spaces$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '私のスペース';
+	@override String get moreSubtitle => 'ノート、家計、断食、読書など';
+	@override String get pray => '祈る';
+	@override String get read => '読む・聴く';
+	@override String get write => '書く';
+	@override String get serve => '仕える・管理する';
+	@override late final _Translations$spaces$short$ja short = _Translations$spaces$short$ja._(_root);
 }
 
 // Path: reports
@@ -1988,7 +2002,6 @@ class _Translations$souls$ja extends Translations$souls$fr {
 		other: '今日連絡する人が${n}人います。',
 	);
 	@override String get reminderChannel => '魂のフォロー';
-	@override String get moreSubtitle => '福音を伝えている人たち';
 	@override String get prayToday => '今日祈る人';
 	@override String get prayerReminder => '毎朝リマインドする';
 	@override String get prayerReminderAt => '祈りのリマインダーの時刻';
@@ -2005,7 +2018,6 @@ class _Translations$notebook$ja extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => '私のノート';
-	@override String get moreSubtitle => '礼拝、教え、心に残ったこと';
 	@override String get add => '新しいノート';
 	@override String get search => 'ノートを検索…';
 	@override String get empty => '礼拝や教えで心に残ったこと、実践したいことをここに書きましょう。';
@@ -2053,7 +2065,6 @@ class _Translations$sermons$ja extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'わたしの説教';
-	@override String get moreSubtitle => 'メッセージを準備し、語り、残そう';
 	@override String get add => '新しい説教';
 	@override String get search => '説教を検索…';
 	@override String get empty => '次のメッセージをここで準備しよう。構成、聖句、メモをまとめて、スマホを見ながら語れます。';
@@ -2099,7 +2110,6 @@ class _Translations$finances$ja extends Translations$finances$fr {
 	@override String get reminderBody => '月末です。2分だけ取って、神の前で今月をふり返ろう。';
 	@override String get reminderChannel => '毎月の家計ふり返り';
 	@override String get title => 'わたしの家計';
-	@override String get moreSubtitle => '十分の一献金、予算、貯金、借金';
 	@override String stepOf({required Object n, required Object total}) => 'ステップ ${n} / ${total}';
 	@override String get next => '次へ';
 	@override String get commit => '決心する';
@@ -2237,7 +2247,6 @@ class _Translations$fasts$ja extends Translations$fasts$fr {
 	// Translations
 	@override String get title => '私の断食';
 	@override String get intro => '神のために自分を聖別しよう。断食の種類と、何のために断食するかを選んでね。守った日は報告に数えられます。';
-	@override String get moreSubtitle => '完全断食か部分断食、毎日数えます';
 	@override String get kind => 'あなたの断食';
 	@override Map<String, String> get kinds => {
 		'full': '完全断食',
@@ -2381,7 +2390,6 @@ class _Translations$menu$ja extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'メニューを開く';
-	@override String get discover => '発見';
 	@override String get seeProfile => 'プロフィールを見る';
 }
 
@@ -2401,9 +2409,6 @@ class _Translations$me$ja extends Translations$me$fr {
 	@override String get timeMonth => '今月の神との時間';
 	@override String nextStep({required Object name}) => '次: ${name}';
 	@override String soulsDue({required Object n}) => 'もう一度連絡する人: ${n}人';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
-		other: '${n}人',
-	);
 }
 
 // Path: invite
@@ -2428,6 +2433,7 @@ class _Translations$settings$ja extends Translations$settings$fr {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'ホームでは報告と連続記録が隠れたままになります';
 	@override String get analytics => 'アプリの改善に協力する';
 	@override String get analyticsText => '利用統計のみ。名前、電話番号、書いた内容は含みません';
 	@override String get title => '設定';
@@ -2449,7 +2455,6 @@ class _Translations$reading$ja extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => '私の読書';
-	@override String get moreSubtitle => '1ページずつ読み進める本';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '読書中の本${n}冊',
 	);
@@ -2717,7 +2722,6 @@ class _Translations$books$ja extends Translations$books$fr {
 
 	// Translations
 	@override String get title => '本';
-	@override String get moreSubtitle => 'ZTF Books のカタログ';
 	@override String get search => 'タイトル、著者、テーマ';
 	@override String get free => '無料';
 	@override String get freeRow => '無料で読める本';
@@ -2993,6 +2997,20 @@ class _Translations$globalSearch$kinds$ja extends Translations$globalSearch$kind
 	@override String get documents => '資料';
 	@override String get events => 'イベント';
 	@override String get prayer => '祈りの課題';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$ja extends Translations$spaces$short$fr {
+	_Translations$spaces$short$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'ノート';
+	@override String get sermons => '説教';
+	@override String get finances => '家計';
+	@override String get fasts => '断食';
+	@override String get reading => '読書';
 }
 
 // Path: reports.tabs
@@ -5014,15 +5032,11 @@ class _Translations$journey$daily$ja extends Translations$journey$daily$fr {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '今日の4つのステップ';
-	@override String progress({required Object n}) => '4つ中${n}つ';
-	@override String get report => '報告を記入する';
-	@override String get prayer => '祈りのリトリートを行う';
 	@override String get word => '聖書を1章読む';
-	@override String get wordPlan => 'プランの章を読む';
 	@override String get meditation => '御言葉を黙想する';
 	@override String get allDone => '4つのステップをすべて終えました。神とともに、よい一日を!';
 	@override String get done => '完了';
+	@override String steps({required Object n}) => '4つ中${n}つ完了';
 }
 
 // Path: journey.grace
@@ -6015,7 +6029,7 @@ class _Translations$tour$steps$homeDay$ja extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => '今日をひと目で';
-	@override String get text => '金色のリングが、日々の報告で満ちていきます。そのとなりに、目標、リトリート、連続記録、今週の日々が並びます。';
+	@override String get text => '金色のリングが、日々の報告で満ちていきます。その下に、今週の日々と連続記録が並びます。';
 }
 
 // Path: tour.steps.homeReport
@@ -6036,8 +6050,8 @@ class _Translations$tour$steps$homeShortcuts$ja extends Translations$tour$steps$
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '賛美歌と祈り';
-	@override String get text => '共同体の賛美歌集と、15分のリトリートは、ワンタップで開けます。';
+	@override String get title => '私のスペース';
+	@override String get text => '祈り、賛美歌、教え、ノート、家計など、どれもワンタップで開けます。「すべて見る」ですべて表示されます。';
 }
 
 // Path: tour.steps.homeBell
@@ -6201,8 +6215,8 @@ class _Translations$tour$steps$youDiscover$ja extends Translations$tour$steps$yo
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '発見';
-	@override String get text => 'イベント、私たちの働き、音声の教え、共同体の資料。';
+	@override String get title => 'ツールはホームにあります';
+	@override String get text => 'ノート、家計、断食、読書など、「私のスペース」にすべてまとまっています。';
 }
 
 // Path: tour.steps.youSettings
@@ -6720,8 +6734,6 @@ extension on TranslationsJa {
 			'home.weekTitle' => '今週',
 			'home.community' => 'いまのCMFI',
 			'home.eventsTitle' => 'イベント',
-			'home.hymnsTitle' => '賛美歌',
-			'home.hymnsOpen' => '賛美歌集を開く',
 			'home.continueMyReport' => '報告を続ける',
 			'home.startMyReport' => '報告を始める',
 			'home.items' => '項目',
@@ -6729,7 +6741,6 @@ extension on TranslationsJa {
 			'home.retreatsTitle' => 'リトリート',
 			'home.retreatsValue' => ({required Object n}) => '4回中${n}回',
 			'home.streakTitle' => '連続記録',
-			'home.resume' => '続きから',
 			'home.hymnNumber' => ({required Object number}) => '賛美歌 ${number}番',
 			'home.seeAll' => 'すべて見る',
 			'home.retreatsDone' => '今日の4回のリトリートを終えました',
@@ -6743,9 +6754,20 @@ extension on TranslationsJa {
 			'home.soulsTitle' => 'もう一度連絡する魂',
 			'home.listenTitle' => '教え',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '今日は${n}人', ), 
-			'home.timeToday' => ({required Object time}) => '今日は神と${time}',
-			'home.timeTodayNone' => '今日はまだ神との時間の記録がありません',
 			'home.timeSpoken' => ({required Object time}) => '神との時間: ${time}',
+			'home.myReport' => '私の報告',
+			'home.timeWithGod' => ({required Object time}) => '神と${time}',
+			'spaces.title' => '私のスペース',
+			'spaces.moreSubtitle' => 'ノート、家計、断食、読書など',
+			'spaces.pray' => '祈る',
+			'spaces.read' => '読む・聴く',
+			'spaces.write' => '書く',
+			'spaces.serve' => '仕える・管理する',
+			'spaces.short.notes' => 'ノート',
+			'spaces.short.sermons' => '説教',
+			'spaces.short.finances' => '家計',
+			'spaces.short.fasts' => '断食',
+			'spaces.short.reading' => '読書',
 			'reports.title' => '日々の報告',
 			'reports.myItems' => 'マイ項目',
 			'reports.tabs.today' => '今日',
@@ -6981,6 +7003,8 @@ extension on TranslationsJa {
 			'newItem.duration' => '時間',
 			'newItem.durationHint' => '時間と分で',
 			'newItem.noMeasure' => '数量か時間、またはその両方を1つ以上選んでね。',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => '報告での表示',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => '項目名',
@@ -6989,8 +7013,6 @@ extension on TranslationsJa {
 			'newItem.codeTaken' => 'このコードはすでに使われています(標準項目か、アーカイブ済みを含むあなたの項目)。',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => '伝道',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => '項目を編集',
 			'newItem.save' => '保存',
 			'newItem.saved' => ({required Object code}) => '${code}を更新しました。',
@@ -7495,6 +7517,8 @@ extension on TranslationsJa {
 			'premium.moreSubtitle' => 'ウィジェット、1年の振り返り、オフラインの教え、無制限の項目',
 			'premium.become' => 'Premiumにする',
 			'premium.moreActive' => '有効',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Premiumで使えるようになります',
 			'premium.termsShort' => '規約',
 			'premium.crown' => 'Premiumメンバー',
@@ -7503,8 +7527,6 @@ extension on TranslationsJa {
 			'premium.yearTitle' => '「神とともに歩んだ1年」',
 			'premium.yearText' => 'あなたの1年の物語。忠実さ、祈りの時間、ハイライトを、残して分かち合えます。',
 			'premium.freeForAll' => '聖書、祈り、リトリート、報告、賛美歌は、これからもみんな無料です。',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'Premiumの内容',
 			'premium.end.channel' => 'Premiumの終了',
 			'premium.end.weekTitle' => 'まもなくPremiumが終了します',
@@ -8009,6 +8031,8 @@ extension on TranslationsJa {
 			'bible.searchHint' => '言葉、または「ヨハネ 3:16」',
 			'bible.searchTip' => '言葉(「愛」)で探すか、箇所(「詩編 23」「ヨハネ 3:16」)へ直接移動できます。',
 			'bible.searchNone' => 'この言葉を含む節はありません。',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}節', ), 
 			'bible.searchLimit' => ({required Object n}) => '最初の${n}節',
 			'bible.searchNeedsDownload' => '聖書全体から言葉を検索するには、ダウンロードしてね。「ヨハネ 3:16」のように箇所は入力できます。',
@@ -8017,8 +8041,6 @@ extension on TranslationsJa {
 			'bible.searchThemesAll' => 'すべて見る',
 			'bible.open' => ({required Object reference}) => '${reference}を開く',
 			'bible.previous' => '前の章',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => '次の章',
 			'bible.markRead' => 'この章を読んだ',
 			'bible.markedRead' => '今日読みました',
@@ -8523,6 +8545,8 @@ extension on TranslationsJa {
 			'documents.empty' => 'まだ資料がありません。共同体が公開する資料がここに表示されます。',
 			'documents.none' => '検索に合う資料はありません。',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -8531,8 +8555,6 @@ extension on TranslationsJa {
 			'documents.share' => '共有',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '資料${n}件', ), 
 			'documents.more' => 'もっと見る',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => '資料を管理',
 			'documents.admin.manage' => '資料を管理',
 			'documents.admin.create' => '新しい資料',
@@ -8904,7 +8926,6 @@ extension on TranslationsJa {
 			'souls.reminderTitle' => '魂のフォロー',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '今日連絡する人が${n}人います。', ), 
 			'souls.reminderChannel' => '魂のフォロー',
-			'souls.moreSubtitle' => '福音を伝えている人たち',
 			'souls.prayToday' => '今日祈る人',
 			'souls.prayerReminder' => '毎朝リマインドする',
 			'souls.prayerReminderAt' => '祈りのリマインダーの時刻',
@@ -8912,7 +8933,6 @@ extension on TranslationsJa {
 			'souls.prayerBody' => '今日の人のために、少し祈る時間を持とう。',
 			'souls.prayerChannel' => '魂のための祈り',
 			'notebook.title' => '私のノート',
-			'notebook.moreSubtitle' => '礼拝、教え、心に残ったこと',
 			'notebook.add' => '新しいノート',
 			'notebook.search' => 'ノートを検索…',
 			'notebook.empty' => '礼拝や教えで心に残ったこと、実践したいことをここに書きましょう。',
@@ -8951,7 +8971,6 @@ extension on TranslationsJa {
 			'notebook.saved' => '保存済み',
 			'notebook.resume' => 'ノートの続きを書く',
 			'sermons.title' => 'わたしの説教',
-			'sermons.moreSubtitle' => 'メッセージを準備し、語り、残そう',
 			'sermons.add' => '新しい説教',
 			'sermons.search' => '説教を検索…',
 			'sermons.empty' => '次のメッセージをここで準備しよう。構成、聖句、メモをまとめて、スマホを見ながら語れます。',
@@ -8996,7 +9015,6 @@ extension on TranslationsJa {
 			'finances.reminderBody' => '月末です。2分だけ取って、神の前で今月をふり返ろう。',
 			'finances.reminderChannel' => '毎月の家計ふり返り',
 			'finances.title' => 'わたしの家計',
-			'finances.moreSubtitle' => '十分の一献金、予算、貯金、借金',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'ステップ ${n} / ${total}',
 			'finances.next' => '次へ',
 			'finances.commit' => '決心する',
@@ -9041,12 +9059,12 @@ extension on TranslationsJa {
 			'finances.income' => '収入',
 			'finances.titheDue' => '今月の十分の一献金',
 			'finances.titheAhead' => '十分の一献金: 先払い済み',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'ささげた十分の一献金',
 			'finances.offeringGiven' => '献金',
 			'finances.faithful' => '十分の一献金に忠実',
 			'finances.left' => ({required Object amount}) => '残り ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} 超過',
 			'finances.plannedTitle' => ({required Object name}) => '「${name}」の予定',
 			'finances.plannedLabel' => '今月の予定額',
@@ -9427,7 +9445,6 @@ extension on TranslationsJa {
 			'finances.offline.logoutText' => 'ネットワークなしで「わたしの家計」に行った変更がまだ送信されていません。今ログアウトすると失われます。',
 			'fasts.title' => '私の断食',
 			'fasts.intro' => '神のために自分を聖別しよう。断食の種類と、何のために断食するかを選んでね。守った日は報告に数えられます。',
-			'fasts.moreSubtitle' => '完全断食か部分断食、毎日数えます',
 			'fasts.kind' => 'あなたの断食',
 			'fasts.kinds.full' => '完全断食',
 			'fasts.kinds.partial' => '部分断食',
@@ -9537,15 +9554,11 @@ extension on TranslationsJa {
 			'journey.steps.firstSending.text' => 'アプリでリーダーに報告を送る。',
 			'journey.steps.firstEncouragement.title' => '励ます人',
 			'journey.steps.firstEncouragement.text' => '弟子に励ましの言葉を送る。',
-			'journey.daily.title' => '今日の4つのステップ',
-			'journey.daily.progress' => ({required Object n}) => '4つ中${n}つ',
-			'journey.daily.report' => '報告を記入する',
-			'journey.daily.prayer' => '祈りのリトリートを行う',
 			'journey.daily.word' => '聖書を1章読む',
-			'journey.daily.wordPlan' => 'プランの章を読む',
 			'journey.daily.meditation' => '御言葉を黙想する',
 			'journey.daily.allDone' => '4つのステップをすべて終えました。神とともに、よい一日を!',
 			'journey.daily.done' => '完了',
+			'journey.daily.steps' => ({required Object n}) => '4つ中${n}つ完了',
 			'journey.grace.day' => '恵みの日',
 			'journey.grace.used' => ({required Object day}) => '恵みの日 ${day}: 連続記録は続いています。',
 			'journey.grace.title' => '恵みの日',
@@ -9559,9 +9572,9 @@ extension on TranslationsJa {
 			'gamification.next.allReached' => 'あなたが挑戦できる節目をすべて達成しました。道は、日々続いていきます。',
 			'gamification.next.cardsCount' => ({required num n, required Object total}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'カード${total}枚中${n}枚', ), 
 			'gamification.next.remainingReports' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと報告${n}回', ), 
+			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}ステップ', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingActions' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}ステップ', ), 
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと${n}日', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あと完全な日${n}日', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'あとリトリート${n}回', ), 
@@ -9600,7 +9613,6 @@ extension on TranslationsJa {
 			'gamification.collective.noDisciples' => '道はともに歩くものです。弟子に同伴すると、今週の歩みが名前なしでここに表示されます。',
 			'gamification.collective.anonymous' => 'グループの合計です。名前も順位もありません。',
 			'menu.open' => 'メニューを開く',
-			'menu.discover' => '発見',
 			'menu.seeProfile' => 'プロフィールを見る',
 			'me.title' => 'マイプロフィール',
 			'me.firstDay' => '最初の報告を記入しよう。連続記録は今日から始まります。',
@@ -9611,7 +9623,6 @@ extension on TranslationsJa {
 			'me.timeMonth' => '今月の神との時間',
 			'me.nextStep' => ({required Object name}) => '次: ${name}',
 			'me.soulsDue' => ({required Object n}) => 'もう一度連絡する人: ${n}人',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}人', ), 
 			'invite.menuTitle' => '友だちを招待',
 			'invite.menuSubtitle' => '最初の1週間のあと、それぞれにPremium 1か月',
 			'invite.renameWarning' => '変更すると、すでに送った招待リンクは使えなくなります。',
@@ -9635,6 +9646,7 @@ extension on TranslationsJa {
 			'invite.field.disciple' => ({required Object name}) => '${name}さんがわたしの弟子づくりの師になります · わたしの報告を見られます',
 			'invite.field.request' => ({required Object name}) => '${name}さんにリクエストが届きます。',
 			'invite.alreadyMember' => 'すでにアカウントがあります。この招待は新しいメンバー向けです。',
+			'settings.hideNumbersText' => 'ホームでは報告と連続記録が隠れたままになります',
 			'settings.analytics' => 'アプリの改善に協力する',
 			'settings.analyticsText' => '利用統計のみ。名前、電話番号、書いた内容は含みません',
 			'settings.title' => '設定',
@@ -9647,7 +9659,6 @@ extension on TranslationsJa {
 			'settings.storage' => 'ストレージ',
 			'settings.bibleAudio' => 'ダウンロードした音声聖書',
 			'reading.title' => '私の読書',
-			'reading.moreSubtitle' => '1ページずつ読み進める本',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '読書中の本${n}冊', ), 
 			'reading.add' => '本を追加',
 			'reading.reading' => '読書中',
@@ -9883,11 +9894,11 @@ extension on TranslationsJa {
 			'tour.spaces.documents' => '資料',
 			'tour.spaces.notifications' => '通知',
 			'tour.steps.homeDay.title' => '今日をひと目で',
-			'tour.steps.homeDay.text' => '金色のリングが、日々の報告で満ちていきます。そのとなりに、目標、リトリート、連続記録、今週の日々が並びます。',
+			'tour.steps.homeDay.text' => '金色のリングが、日々の報告で満ちていきます。その下に、今週の日々と連続記録が並びます。',
 			'tour.steps.homeReport.title' => '今日の報告',
 			'tour.steps.homeReport.text' => 'ここから始めたり、続きから再開したりできます。接続がなくても保存されます。',
-			'tour.steps.homeShortcuts.title' => '賛美歌と祈り',
-			'tour.steps.homeShortcuts.text' => '共同体の賛美歌集と、15分のリトリートは、ワンタップで開けます。',
+			'tour.steps.homeShortcuts.title' => '私のスペース',
+			'tour.steps.homeShortcuts.text' => '祈り、賛美歌、教え、ノート、家計など、どれもワンタップで開けます。「すべて見る」ですべて表示されます。',
 			'tour.steps.homeBell.title' => 'お知らせ',
 			'tour.steps.homeBell.text' => 'ベルのアイコンから、リーダーたちのお知らせが届きます。新着があるとバッジでわかります。',
 			'tour.steps.reportsViews.title' => '今日、履歴、まとめ',
@@ -9916,8 +9927,8 @@ extension on TranslationsJa {
 			'tour.steps.youCard.text' => '写真、名前、ユーザー名。兄弟姉妹は、ユーザー名であなたを見つけます。',
 			'tour.steps.youNumbers.title' => 'あなたの歩み',
 			'tour.steps.youNumbers.text' => '連続記録、節目、今月の神との時間。これはあなたのもので、何を共有するかは自分で選べます。',
-			'tour.steps.youDiscover.title' => '発見',
-			'tour.steps.youDiscover.text' => 'イベント、私たちの働き、音声の教え、共同体の資料。',
+			'tour.steps.youDiscover.title' => 'ツールはホームにあります',
+			'tour.steps.youDiscover.text' => 'ノート、家計、断食、読書など、「私のスペース」にすべてまとまっています。',
 			'tour.steps.youSettings.title' => '設定',
 			'tour.steps.youSettings.text' => 'リマインダー、外観、言語など。そして、この案内をいつでももう一度見る方法も。',
 			'tour.steps.prayerToday.title' => '今日の祈り',
@@ -9967,7 +9978,6 @@ extension on TranslationsJa {
 			'tour.steps.notificationsInbox.title' => 'お知らせ',
 			'tour.steps.notificationsInbox.text' => 'リーダーたちのお知らせが、画像やPDFとともにここに届きます。',
 			'books.title' => '本',
-			'books.moreSubtitle' => 'ZTF Books のカタログ',
 			'books.search' => 'タイトル、著者、テーマ',
 			'books.free' => '無料',
 			'books.freeRow' => '無料で読める本',

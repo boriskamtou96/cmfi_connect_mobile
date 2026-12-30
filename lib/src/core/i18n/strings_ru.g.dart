@@ -50,6 +50,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$miniPlayer$ru miniPlayer = _Translations$miniPlayer$ru._(_root);
 	@override late final _Translations$globalSearch$ru globalSearch = _Translations$globalSearch$ru._(_root);
 	@override late final _Translations$home$ru home = _Translations$home$ru._(_root);
+	@override late final _Translations$spaces$ru spaces = _Translations$spaces$ru._(_root);
 	@override late final _Translations$reports$ru reports = _Translations$reports$ru._(_root);
 	@override late final _Translations$reminder$ru reminder = _Translations$reminder$ru._(_root);
 	@override late final _Translations$export$ru export = _Translations$export$ru._(_root);
@@ -317,8 +318,6 @@ class _Translations$home$ru extends Translations$home$fr {
 	@override String get weekTitle => 'Твоя неделя';
 	@override String get community => 'Сейчас в CMFI';
 	@override String get eventsTitle => 'Мероприятия';
-	@override String get hymnsTitle => 'Гимны';
-	@override String get hymnsOpen => 'Открыть сборник';
 	@override String get continueMyReport => 'Продолжить отчёт';
 	@override String get startMyReport => 'Начать отчёт';
 	@override String get items => 'пункты';
@@ -326,7 +325,6 @@ class _Translations$home$ru extends Translations$home$fr {
 	@override String get retreatsTitle => 'Уединения';
 	@override String retreatsValue({required Object n}) => '${n} из 4';
 	@override String get streakTitle => 'Серия';
-	@override String get resume => 'Продолжить';
 	@override String hymnNumber({required Object number}) => 'Гимн № ${number}';
 	@override String get seeAll => 'Все';
 	@override String get retreatsDone => 'Все 4 уединения дня пройдены';
@@ -350,9 +348,25 @@ class _Translations$home$ru extends Translations$home$fr {
 		many: '${n} человек сегодня',
 		other: '${n} человека сегодня',
 	);
-	@override String timeToday({required Object time}) => '${time} с Богом сегодня';
-	@override String get timeTodayNone => 'Сегодня время с Богом ещё не отмечено';
 	@override String timeSpoken({required Object time}) => 'Время с Богом: ${time}';
+	@override String get myReport => 'Мой отчёт';
+	@override String timeWithGod({required Object time}) => '${time} с Богом';
+}
+
+// Path: spaces
+class _Translations$spaces$ru extends Translations$spaces$fr {
+	_Translations$spaces$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Мои разделы';
+	@override String get moreSubtitle => 'Заметки, финансы, посты, чтение…';
+	@override String get pray => 'Молиться';
+	@override String get read => 'Читать и слушать';
+	@override String get write => 'Писать';
+	@override String get serve => 'Служить и управлять';
+	@override late final _Translations$spaces$short$ru short = _Translations$spaces$short$ru._(_root);
 }
 
 // Path: reports
@@ -2264,7 +2278,6 @@ class _Translations$souls$ru extends Translations$souls$fr {
 		other: 'Сегодня нужно связаться с ${n} человека.',
 	);
 	@override String get reminderChannel => 'Забота о душах';
-	@override String get moreSubtitle => 'Люди, которым ты благовествуешь';
 	@override String get prayToday => 'Сегодня молись за';
 	@override String get prayerReminder => 'Напоминать каждое утро';
 	@override String get prayerReminderAt => 'Время напоминания о молитве';
@@ -2281,7 +2294,6 @@ class _Translations$notebook$ru extends Translations$notebook$fr {
 
 	// Translations
 	@override String get title => 'Моя тетрадь';
-	@override String get moreSubtitle => 'Служения, проповеди, что ты уносишь с собой';
 	@override String get add => 'Новая запись';
 	@override String get search => 'Искать в моих записях…';
 	@override String get empty => 'Записывай здесь, что ты уносишь со служения или из учения и что хочешь применить на деле.';
@@ -2329,7 +2341,6 @@ class _Translations$sermons$ru extends Translations$sermons$fr {
 
 	// Translations
 	@override String get title => 'Мои проповеди';
-	@override String get moreSubtitle => 'Готовь, проповедуй и храни свои послания';
 	@override String get add => 'Новая проповедь';
 	@override String get search => 'Найти проповедь…';
 	@override String get empty => 'Подготовь здесь своё следующее послание: план, стихи, заметки. А потом проповедуй прямо с телефона.';
@@ -2378,7 +2389,6 @@ class _Translations$finances$ru extends Translations$finances$fr {
 	@override String get reminderBody => 'Месяц подходит к концу: удели две минуты, чтобы подвести его итог перед Богом.';
 	@override String get reminderChannel => 'Ежемесячный финансовый итог';
 	@override String get title => 'Мои финансы';
-	@override String get moreSubtitle => 'Десятина, бюджет, сбережения и долги';
 	@override String stepOf({required Object n, required Object total}) => 'Шаг ${n} из ${total}';
 	@override String get next => 'Далее';
 	@override String get commit => 'Я обязуюсь';
@@ -2519,7 +2529,6 @@ class _Translations$fasts$ru extends Translations$fasts$fr {
 	// Translations
 	@override String get title => 'Мои посты';
 	@override String get intro => 'Отделись для Бога: выбери вид поста и то, ради чего постишься. Каждый выдержанный день учитывается в отчёте.';
-	@override String get moreSubtitle => 'Полный или частичный пост, учёт каждый день';
 	@override String get kind => 'Твой пост';
 	@override Map<String, String> get kinds => {
 		'full': 'Полный пост',
@@ -2672,7 +2681,6 @@ class _Translations$menu$ru extends Translations$menu$fr {
 
 	// Translations
 	@override String get open => 'Открыть меню';
-	@override String get discover => 'Обзор';
 	@override String get seeProfile => 'Мой профиль';
 }
 
@@ -2692,12 +2700,6 @@ class _Translations$me$ru extends Translations$me$fr {
 	@override String get timeMonth => 'С Богом в этом месяце';
 	@override String nextStep({required Object name}) => 'следующий: ${name}';
 	@override String soulsDue({required Object n}) => '${n} — связаться снова';
-	@override String souls({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
-		one: '${n} человек',
-		few: '${n} человека',
-		many: '${n} человек',
-		other: '${n} человека',
-	);
 }
 
 // Path: invite
@@ -2722,6 +2724,7 @@ class _Translations$settings$ru extends Translations$settings$fr {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
+	@override String get hideNumbersText => 'Отчёт и серия скрыты на главном экране';
 	@override String get analytics => 'Помогать улучшать приложение';
 	@override String get analyticsText => 'Статистика использования, без твоего имени, номера и того, что ты пишешь';
 	@override String get title => 'Настройки';
@@ -2743,7 +2746,6 @@ class _Translations$reading$ru extends Translations$reading$fr {
 
 	// Translations
 	@override String get title => 'Мои книги';
-	@override String get moreSubtitle => 'Книги, которые ты читаешь, страница за страницей';
 	@override String moreCount({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
 		one: '${n} книга в процессе',
 		few: '${n} книги в процессе',
@@ -3065,7 +3067,6 @@ class _Translations$books$ru extends Translations$books$fr {
 
 	// Translations
 	@override String get title => 'Книги';
-	@override String get moreSubtitle => 'Каталог ZTF Books';
 	@override String get search => 'Название, автор или тема';
 	@override String get free => 'Бесплатно';
 	@override String get freeRow => 'Читать бесплатно';
@@ -3344,6 +3345,20 @@ class _Translations$globalSearch$kinds$ru extends Translations$globalSearch$kind
 	@override String get documents => 'Документы';
 	@override String get events => 'Мероприятия';
 	@override String get prayer => 'Молитвенные нужды';
+}
+
+// Path: spaces.short
+class _Translations$spaces$short$ru extends Translations$spaces$short$fr {
+	_Translations$spaces$short$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get notes => 'Заметки';
+	@override String get sermons => 'Проповеди';
+	@override String get finances => 'Финансы';
+	@override String get fasts => 'Посты';
+	@override String get reading => 'Чтение';
 }
 
 // Path: reports.tabs
@@ -5448,15 +5463,11 @@ class _Translations$journey$daily$ru extends Translations$journey$daily$fr {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Твои 4 шага дня';
-	@override String progress({required Object n}) => '${n} из 4';
-	@override String get report => 'Заполнить отчёт';
-	@override String get prayer => 'Уединение на 15 мин';
 	@override String get word => 'Прочитать главу Библии';
-	@override String get wordPlan => 'Прочитать главы плана';
 	@override String get meditation => 'Размышлять над Словом';
 	@override String get allDone => 'Все четыре шага сделаны. Прекрасный день с Богом!';
 	@override String get done => 'Готово';
+	@override String steps({required Object n}) => '${n} из 4 шагов';
 }
 
 // Path: journey.grace
@@ -6524,7 +6535,7 @@ class _Translations$tour$steps$homeDay$ru extends Translations$tour$steps$homeDa
 
 	// Translations
 	@override String get title => 'Твой день с одного взгляда';
-	@override String get text => 'Золотое кольцо заполняется вместе с твоим отчётом. Рядом — твои цели, уединения, серия и дни недели.';
+	@override String get text => 'Золотое кольцо заполняется вместе с твоим отчётом. Ниже — дни твоей недели и твоя серия.';
 }
 
 // Path: tour.steps.homeReport
@@ -6545,8 +6556,8 @@ class _Translations$tour$steps$homeShortcuts$ru extends Translations$tour$steps$
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Гимны и молитва';
-	@override String get text => 'Сборники общины и твои 15-минутные уединения — в одном касании отсюда.';
+	@override String get title => 'Мои разделы';
+	@override String get text => 'Молитва, гимны, учения, заметки, финансы… до каждого — одно касание. «Все» покажет их целиком.';
 }
 
 // Path: tour.steps.homeBell
@@ -6710,8 +6721,8 @@ class _Translations$tour$steps$youDiscover$ru extends Translations$tour$steps$yo
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Обзор';
-	@override String get text => 'Мероприятия, наше служение, аудиоучения и документы общины.';
+	@override String get title => 'Твои инструменты — на главном экране';
+	@override String get text => 'Заметки, финансы, посты, чтение…: «Мои разделы» собирает их вместе.';
 }
 
 // Path: tour.steps.youSettings
@@ -7229,8 +7240,6 @@ extension on TranslationsRu {
 			'home.weekTitle' => 'Твоя неделя',
 			'home.community' => 'Сейчас в CMFI',
 			'home.eventsTitle' => 'Мероприятия',
-			'home.hymnsTitle' => 'Гимны',
-			'home.hymnsOpen' => 'Открыть сборник',
 			'home.continueMyReport' => 'Продолжить отчёт',
 			'home.startMyReport' => 'Начать отчёт',
 			'home.items' => 'пункты',
@@ -7238,7 +7247,6 @@ extension on TranslationsRu {
 			'home.retreatsTitle' => 'Уединения',
 			'home.retreatsValue' => ({required Object n}) => '${n} из 4',
 			'home.streakTitle' => 'Серия',
-			'home.resume' => 'Продолжить',
 			'home.hymnNumber' => ({required Object number}) => 'Гимн № ${number}',
 			'home.seeAll' => 'Все',
 			'home.retreatsDone' => 'Все 4 уединения дня пройдены',
@@ -7252,9 +7260,20 @@ extension on TranslationsRu {
 			'home.soulsTitle' => 'Души, с которыми нужно связаться',
 			'home.listenTitle' => 'Учения',
 			'home.soulsText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} человек сегодня', few: '${n} человека сегодня', many: '${n} человек сегодня', other: '${n} человека сегодня', ), 
-			'home.timeToday' => ({required Object time}) => '${time} с Богом сегодня',
-			'home.timeTodayNone' => 'Сегодня время с Богом ещё не отмечено',
 			'home.timeSpoken' => ({required Object time}) => 'Время с Богом: ${time}',
+			'home.myReport' => 'Мой отчёт',
+			'home.timeWithGod' => ({required Object time}) => '${time} с Богом',
+			'spaces.title' => 'Мои разделы',
+			'spaces.moreSubtitle' => 'Заметки, финансы, посты, чтение…',
+			'spaces.pray' => 'Молиться',
+			'spaces.read' => 'Читать и слушать',
+			'spaces.write' => 'Писать',
+			'spaces.serve' => 'Служить и управлять',
+			'spaces.short.notes' => 'Заметки',
+			'spaces.short.sermons' => 'Проповеди',
+			'spaces.short.finances' => 'Финансы',
+			'spaces.short.fasts' => 'Посты',
+			'spaces.short.reading' => 'Чтение',
 			'reports.title' => 'Отчёт',
 			'reports.myItems' => 'Мои пункты',
 			'reports.tabs.today' => 'Сегодня',
@@ -7490,6 +7509,8 @@ extension on TranslationsRu {
 			'newItem.duration' => 'Время',
 			'newItem.durationHint' => 'В часах и минутах',
 			'newItem.noMeasure' => 'Выбери хотя бы одно: количество, время или оба.',
+			_ => null,
+		} ?? switch (path) {
 			'newItem.preview' => 'Как это будет в отчёте',
 			'newItem.previewCode' => 'КОД',
 			'newItem.previewLabel' => 'Название пункта',
@@ -7498,8 +7519,6 @@ extension on TranslationsRu {
 			'newItem.codeTaken' => 'Этот код уже занят стандартным пунктом или одним из твоих (даже в архиве).',
 			'newItem.codeHint' => 'EVG',
 			'newItem.labelHint' => 'Евангелизация',
-			_ => null,
-		} ?? switch (path) {
 			'newItem.editTitle' => 'Изменить пункт',
 			'newItem.save' => 'Сохранить',
 			'newItem.saved' => ({required Object code}) => '${code} изменён.',
@@ -8004,6 +8023,8 @@ extension on TranslationsRu {
 			'premium.moreSubtitle' => 'Виджет, год, учения офлайн, пункты без ограничений',
 			'premium.become' => 'Стать Premium',
 			'premium.moreActive' => 'Активен',
+			_ => null,
+		} ?? switch (path) {
 			'premium.unlock' => 'Открыть с Premium',
 			'premium.termsShort' => 'Условия',
 			'premium.crown' => 'Участник Premium',
@@ -8012,8 +8033,6 @@ extension on TranslationsRu {
 			'premium.yearTitle' => '«Твой год с Богом»',
 			'premium.yearText' => 'История твоего года: верность, время молитвы, яркие моменты — чтобы сохранить и поделиться.',
 			'premium.freeForAll' => 'Библия, молитва, уединения, отчёт и гимны остаются бесплатными для всех.',
-			_ => null,
-		} ?? switch (path) {
 			'premium.includes' => 'С Premium',
 			'premium.end.channel' => 'Окончание Premium',
 			'premium.end.weekTitle' => 'Твой Premium скоро закончится',
@@ -8518,6 +8537,8 @@ extension on TranslationsRu {
 			'bible.searchHint' => 'Слово или «Иоанна 3:16»',
 			'bible.searchTip' => 'Ищи слово («любовь») или переходи сразу к отрывку («Псалом 23», «Иоанна 3:16»).',
 			'bible.searchNone' => 'Ни один стих не содержит этих слов.',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} стих', few: '${n} стиха', many: '${n} стихов', other: '${n} стиха', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Первые ${n} стихов',
 			'bible.searchNeedsDownload' => 'Чтобы искать слова по всей Библии, скачай её. Отрывок можно ввести и сейчас: «Иоанна 3:16».',
@@ -8526,8 +8547,6 @@ extension on TranslationsRu {
 			'bible.searchThemesAll' => 'Показать все',
 			'bible.open' => ({required Object reference}) => 'Открыть ${reference}',
 			'bible.previous' => 'Предыдущая глава',
-			_ => null,
-		} ?? switch (path) {
 			'bible.next' => 'Следующая глава',
 			'bible.markRead' => 'Я прочитал эту главу',
 			'bible.markedRead' => 'Прочитано сегодня',
@@ -9032,6 +9051,8 @@ extension on TranslationsRu {
 			'documents.empty' => 'Документов пока нет. Документы, опубликованные общиной, появятся здесь.',
 			'documents.none' => 'Ничего не найдено.',
 			'documents.sizeKb' => ({required Object n}) => '${n} КБ',
+			_ => null,
+		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} МБ',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9040,8 +9061,6 @@ extension on TranslationsRu {
 			'documents.share' => 'Поделиться',
 			'documents.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} документ', few: '${n} документа', many: '${n} документов', other: '${n} документа', ), 
 			'documents.more' => 'Ещё',
-			_ => null,
-		} ?? switch (path) {
 			'documents.admin.title' => 'Управление документами',
 			'documents.admin.manage' => 'Управление документами',
 			'documents.admin.create' => 'Новый документ',
@@ -9413,7 +9432,6 @@ extension on TranslationsRu {
 			'souls.reminderTitle' => 'Забота о душах',
 			'souls.reminderBody' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Сегодня нужно связаться с ${n} человеком.', few: 'Сегодня нужно связаться с ${n} людьми.', many: 'Сегодня нужно связаться с ${n} людьми.', other: 'Сегодня нужно связаться с ${n} человека.', ), 
 			'souls.reminderChannel' => 'Забота о душах',
-			'souls.moreSubtitle' => 'Люди, которым ты благовествуешь',
 			'souls.prayToday' => 'Сегодня молись за',
 			'souls.prayerReminder' => 'Напоминать каждое утро',
 			'souls.prayerReminderAt' => 'Время напоминания о молитве',
@@ -9421,7 +9439,6 @@ extension on TranslationsRu {
 			'souls.prayerBody' => 'Удели минуту, чтобы помолиться за человека дня.',
 			'souls.prayerChannel' => 'Молитва за души',
 			'notebook.title' => 'Моя тетрадь',
-			'notebook.moreSubtitle' => 'Служения, проповеди, что ты уносишь с собой',
 			'notebook.add' => 'Новая запись',
 			'notebook.search' => 'Искать в моих записях…',
 			'notebook.empty' => 'Записывай здесь, что ты уносишь со служения или из учения и что хочешь применить на деле.',
@@ -9460,7 +9477,6 @@ extension on TranslationsRu {
 			'notebook.saved' => 'Сохранено',
 			'notebook.resume' => 'Продолжить запись',
 			'sermons.title' => 'Мои проповеди',
-			'sermons.moreSubtitle' => 'Готовь, проповедуй и храни свои послания',
 			'sermons.add' => 'Новая проповедь',
 			'sermons.search' => 'Найти проповедь…',
 			'sermons.empty' => 'Подготовь здесь своё следующее послание: план, стихи, заметки. А потом проповедуй прямо с телефона.',
@@ -9505,7 +9521,6 @@ extension on TranslationsRu {
 			'finances.reminderBody' => 'Месяц подходит к концу: удели две минуты, чтобы подвести его итог перед Богом.',
 			'finances.reminderChannel' => 'Ежемесячный финансовый итог',
 			'finances.title' => 'Мои финансы',
-			'finances.moreSubtitle' => 'Десятина, бюджет, сбережения и долги',
 			'finances.stepOf' => ({required Object n, required Object total}) => 'Шаг ${n} из ${total}',
 			'finances.next' => 'Далее',
 			'finances.commit' => 'Я обязуюсь',
@@ -9550,12 +9565,12 @@ extension on TranslationsRu {
 			'finances.income' => 'Доходы',
 			'finances.titheDue' => 'Десятина к отдаче в этом месяце',
 			'finances.titheAhead' => 'Десятина: с опережением',
+			_ => null,
+		} ?? switch (path) {
 			'finances.titheGiven' => 'Десятина отдана',
 			'finances.offeringGiven' => 'Пожертвование',
 			'finances.faithful' => 'Верен в десятине',
 			'finances.left' => ({required Object amount}) => 'Осталось ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Превышено на ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Запланировано на «${name}»',
 			'finances.plannedLabel' => 'Сумма, запланированная на этот месяц',
@@ -9932,7 +9947,6 @@ extension on TranslationsRu {
 			'finances.offline.logoutText' => 'Изменения, сделанные без сети в разделе «Мои финансы», ещё не отправлены. Если выйти сейчас, они будут потеряны.',
 			'fasts.title' => 'Мои посты',
 			'fasts.intro' => 'Отделись для Бога: выбери вид поста и то, ради чего постишься. Каждый выдержанный день учитывается в отчёте.',
-			'fasts.moreSubtitle' => 'Полный или частичный пост, учёт каждый день',
 			'fasts.kind' => 'Твой пост',
 			'fasts.kinds.full' => 'Полный пост',
 			'fasts.kinds.partial' => 'Частичный пост',
@@ -10042,15 +10056,11 @@ extension on TranslationsRu {
 			'journey.steps.firstSending.text' => 'Отправь отчёт руководителю в приложении.',
 			'journey.steps.firstEncouragement.title' => 'Ободряющий',
 			'journey.steps.firstEncouragement.text' => 'Отправить ученику слово ободрения.',
-			'journey.daily.title' => 'Твои 4 шага дня',
-			'journey.daily.progress' => ({required Object n}) => '${n} из 4',
-			'journey.daily.report' => 'Заполнить отчёт',
-			'journey.daily.prayer' => 'Уединение на 15 мин',
 			'journey.daily.word' => 'Прочитать главу Библии',
-			'journey.daily.wordPlan' => 'Прочитать главы плана',
 			'journey.daily.meditation' => 'Размышлять над Словом',
 			'journey.daily.allDone' => 'Все четыре шага сделаны. Прекрасный день с Богом!',
 			'journey.daily.done' => 'Готово',
+			'journey.daily.steps' => ({required Object n}) => '${n} из 4 шагов',
 			'journey.grace.day' => 'День благодати',
 			'journey.grace.used' => ({required Object day}) => 'День благодати ${day}: твоя серия продолжается.',
 			'journey.grace.title' => 'День благодати',
@@ -10068,9 +10078,9 @@ extension on TranslationsRu {
 			'gamification.next.remainingDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Ещё ${n} день', few: 'Ещё ${n} дня', many: 'Ещё ${n} дней', other: 'Ещё ${n} дня', ), 
 			'gamification.next.remainingFullDays' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Ещё ${n} полный день', few: 'Ещё ${n} полных дня', many: 'Ещё ${n} полных дней', other: 'Ещё ${n} полных дня', ), 
 			'gamification.next.remainingRetreats' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Ещё ${n} уединение', few: 'Ещё ${n} уединения', many: 'Ещё ${n} уединений', other: 'Ещё ${n} уединения', ), 
+			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Ещё ${n} глава', few: 'Ещё ${n} главы', many: 'Ещё ${n} глав', other: 'Ещё ${n} главы', ), 
 			_ => null,
 		} ?? switch (path) {
-			'gamification.next.remainingChapters' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Ещё ${n} глава', few: 'Ещё ${n} главы', many: 'Ещё ${n} глав', other: 'Ещё ${n} главы', ), 
 			'gamification.next.remainingSouls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'Ещё ${n} душа', few: 'Ещё ${n} души', many: 'Ещё ${n} душ', other: 'Ещё ${n} души', ), 
 			'gamification.cap.title' => 'Цель недели',
 			'gamification.cap.intro' => 'Выбери цель на эту неделю. Она твоя и заканчивается вместе с неделей, ничего у тебя не отнимая.',
@@ -10105,7 +10115,6 @@ extension on TranslationsRu {
 			'gamification.collective.noDisciples' => 'Путь можно проходить и вместе: когда ты будешь сопровождать учеников, их неделя появится здесь, без имён.',
 			'gamification.collective.anonymous' => 'Общий итог группы, без имён и без рейтинга.',
 			'menu.open' => 'Открыть меню',
-			'menu.discover' => 'Обзор',
 			'menu.seeProfile' => 'Мой профиль',
 			'me.title' => 'Мой профиль',
 			'me.firstDay' => 'Заполни свой первый отчёт: твоя серия начинается сегодня.',
@@ -10116,7 +10125,6 @@ extension on TranslationsRu {
 			'me.timeMonth' => 'С Богом в этом месяце',
 			'me.nextStep' => ({required Object name}) => 'следующий: ${name}',
 			'me.soulsDue' => ({required Object n}) => '${n} — связаться снова',
-			'me.souls' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} человек', few: '${n} человека', many: '${n} человек', other: '${n} человека', ), 
 			'invite.menuTitle' => 'Пригласить друзей',
 			'invite.menuSubtitle' => 'По месяцу Premium каждому после их первой недели',
 			'invite.renameWarning' => 'Если ты его изменишь, уже отправленные ссылки-приглашения перестанут работать.',
@@ -10140,6 +10148,7 @@ extension on TranslationsRu {
 			'invite.field.disciple' => ({required Object name}) => '${name} становится моим наставником · будет видеть мои отчёты',
 			'invite.field.request' => ({required Object name}) => '${name} получит твой запрос.',
 			'invite.alreadyMember' => 'У тебя уже есть аккаунт: это приглашение для новых участников.',
+			'settings.hideNumbersText' => 'Отчёт и серия скрыты на главном экране',
 			'settings.analytics' => 'Помогать улучшать приложение',
 			'settings.analyticsText' => 'Статистика использования, без твоего имени, номера и того, что ты пишешь',
 			'settings.title' => 'Настройки',
@@ -10152,7 +10161,6 @@ extension on TranslationsRu {
 			'settings.storage' => 'Хранилище',
 			'settings.bibleAudio' => 'Скачанная аудиобиблия',
 			'reading.title' => 'Мои книги',
-			'reading.moreSubtitle' => 'Книги, которые ты читаешь, страница за страницей',
 			'reading.moreCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} книга в процессе', few: '${n} книги в процессе', many: '${n} книг в процессе', other: '${n} книги в процессе', ), 
 			'reading.add' => 'Добавить книгу',
 			'reading.reading' => 'Читаю',
@@ -10388,11 +10396,11 @@ extension on TranslationsRu {
 			'tour.spaces.documents' => 'Наши документы',
 			'tour.spaces.notifications' => 'Уведомления',
 			'tour.steps.homeDay.title' => 'Твой день с одного взгляда',
-			'tour.steps.homeDay.text' => 'Золотое кольцо заполняется вместе с твоим отчётом. Рядом — твои цели, уединения, серия и дни недели.',
+			'tour.steps.homeDay.text' => 'Золотое кольцо заполняется вместе с твоим отчётом. Ниже — дни твоей недели и твоя серия.',
 			'tour.steps.homeReport.title' => 'Твой отчёт за день',
 			'tour.steps.homeReport.text' => 'Начни его здесь или продолжи с того места, где остановился. Он сохраняется даже без сети.',
-			'tour.steps.homeShortcuts.title' => 'Гимны и молитва',
-			'tour.steps.homeShortcuts.text' => 'Сборники общины и твои 15-минутные уединения — в одном касании отсюда.',
+			'tour.steps.homeShortcuts.title' => 'Мои разделы',
+			'tour.steps.homeShortcuts.text' => 'Молитва, гимны, учения, заметки, финансы… до каждого — одно касание. «Все» покажет их целиком.',
 			'tour.steps.homeBell.title' => 'Объявления',
 			'tour.steps.homeBell.text' => 'Колокольчик приносит новости от твоих руководителей; значок покажет, что есть новые.',
 			'tour.steps.reportsViews.title' => 'Сегодня, История, Итоги',
@@ -10421,8 +10429,8 @@ extension on TranslationsRu {
 			'tour.steps.youCard.text' => 'Твоё фото, имя и ник: именно по нику тебя находят братья и сёстры.',
 			'tour.steps.youNumbers.title' => 'Твой путь',
 			'tour.steps.youNumbers.text' => 'Твоя серия, этапы и время с Богом в этом месяце. Они принадлежат тебе: ты выбираешь, чем делиться.',
-			'tour.steps.youDiscover.title' => 'Обзор',
-			'tour.steps.youDiscover.text' => 'Мероприятия, наше служение, аудиоучения и документы общины.',
+			'tour.steps.youDiscover.title' => 'Твои инструменты — на главном экране',
+			'tour.steps.youDiscover.text' => 'Заметки, финансы, посты, чтение…: «Мои разделы» собирает их вместе.',
 			'tour.steps.youSettings.title' => 'Настройки',
 			'tour.steps.youSettings.text' => 'Напоминания, оформление, язык… и возможность снова посмотреть эти обзоры когда захочешь.',
 			'tour.steps.prayerToday.title' => 'Твоя молитва сегодня',
@@ -10472,7 +10480,6 @@ extension on TranslationsRu {
 			'tour.steps.notificationsInbox.title' => 'Объявления',
 			'tour.steps.notificationsInbox.text' => 'Новости от твоих руководителей приходят сюда, с изображениями и PDF.',
 			'books.title' => 'Книги',
-			'books.moreSubtitle' => 'Каталог ZTF Books',
 			'books.search' => 'Название, автор или тема',
 			'books.free' => 'Бесплатно',
 			'books.freeRow' => 'Читать бесплатно',

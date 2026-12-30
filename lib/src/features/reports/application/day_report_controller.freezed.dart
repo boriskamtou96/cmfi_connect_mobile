@@ -15,9 +15,9 @@ T _$identity<T>(T value) => value;
 mixin _$DayDraft {
 
  DateTime get date; List<ReportEntry> get entries;/// Items shared by everyone; the others are the user's own.
- Set<int> get standardIds; String get note;/// The day exists on the server (saved at least once).
+ Set<int> get standardIds; String get note;/// The day was saved at least once (on the server, or on its way).
  bool get submitted;/// Changed since the last save.
- bool get dirty; bool get saving;/// Saved on the phone without network, not sent to the server yet.
+ bool get dirty;/// Saved, but the network keeps it on the phone for now.
  bool get pending;
 /// Create a copy of DayDraft
 /// with the given fields replaced by the non-null parameter values.
@@ -29,16 +29,16 @@ $DayDraftCopyWith<DayDraft> get copyWith => _$DayDraftCopyWithImpl<DayDraft>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DayDraft&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other.entries, entries)&&const DeepCollectionEquality().equals(other.standardIds, standardIds)&&(identical(other.note, note) || other.note == note)&&(identical(other.submitted, submitted) || other.submitted == submitted)&&(identical(other.dirty, dirty) || other.dirty == dirty)&&(identical(other.saving, saving) || other.saving == saving)&&(identical(other.pending, pending) || other.pending == pending));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DayDraft&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other.entries, entries)&&const DeepCollectionEquality().equals(other.standardIds, standardIds)&&(identical(other.note, note) || other.note == note)&&(identical(other.submitted, submitted) || other.submitted == submitted)&&(identical(other.dirty, dirty) || other.dirty == dirty)&&(identical(other.pending, pending) || other.pending == pending));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,date,const DeepCollectionEquality().hash(entries),const DeepCollectionEquality().hash(standardIds),note,submitted,dirty,saving,pending);
+int get hashCode => Object.hash(runtimeType,date,const DeepCollectionEquality().hash(entries),const DeepCollectionEquality().hash(standardIds),note,submitted,dirty,pending);
 
 @override
 String toString() {
-  return 'DayDraft(date: $date, entries: $entries, standardIds: $standardIds, note: $note, submitted: $submitted, dirty: $dirty, saving: $saving, pending: $pending)';
+  return 'DayDraft(date: $date, entries: $entries, standardIds: $standardIds, note: $note, submitted: $submitted, dirty: $dirty, pending: $pending)';
 }
 
 
@@ -49,7 +49,7 @@ abstract mixin class $DayDraftCopyWith<$Res>  {
   factory $DayDraftCopyWith(DayDraft value, $Res Function(DayDraft) _then) = _$DayDraftCopyWithImpl;
 @useResult
 $Res call({
- DateTime date, List<ReportEntry> entries, Set<int> standardIds, String note, bool submitted, bool dirty, bool saving, bool pending
+ DateTime date, List<ReportEntry> entries, Set<int> standardIds, String note, bool submitted, bool dirty, bool pending
 });
 
 
@@ -66,7 +66,7 @@ class _$DayDraftCopyWithImpl<$Res>
 
 /// Create a copy of DayDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? entries = null,Object? standardIds = null,Object? note = null,Object? submitted = null,Object? dirty = null,Object? saving = null,Object? pending = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? entries = null,Object? standardIds = null,Object? note = null,Object? submitted = null,Object? dirty = null,Object? pending = null,}) {
   return _then(_self.copyWith(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,entries: null == entries ? _self.entries : entries // ignore: cast_nullable_to_non_nullable
@@ -74,7 +74,6 @@ as List<ReportEntry>,standardIds: null == standardIds ? _self.standardIds : stan
 as Set<int>,note: null == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as String,submitted: null == submitted ? _self.submitted : submitted // ignore: cast_nullable_to_non_nullable
 as bool,dirty: null == dirty ? _self.dirty : dirty // ignore: cast_nullable_to_non_nullable
-as bool,saving: null == saving ? _self.saving : saving // ignore: cast_nullable_to_non_nullable
 as bool,pending: null == pending ? _self.pending : pending // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -161,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime date,  List<ReportEntry> entries,  Set<int> standardIds,  String note,  bool submitted,  bool dirty,  bool saving,  bool pending)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( DateTime date,  List<ReportEntry> entries,  Set<int> standardIds,  String note,  bool submitted,  bool dirty,  bool pending)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _DayDraft() when $default != null:
-return $default(_that.date,_that.entries,_that.standardIds,_that.note,_that.submitted,_that.dirty,_that.saving,_that.pending);case _:
+return $default(_that.date,_that.entries,_that.standardIds,_that.note,_that.submitted,_that.dirty,_that.pending);case _:
   return orElse();
 
 }
@@ -182,10 +181,10 @@ return $default(_that.date,_that.entries,_that.standardIds,_that.note,_that.subm
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime date,  List<ReportEntry> entries,  Set<int> standardIds,  String note,  bool submitted,  bool dirty,  bool saving,  bool pending)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( DateTime date,  List<ReportEntry> entries,  Set<int> standardIds,  String note,  bool submitted,  bool dirty,  bool pending)  $default,) {final _that = this;
 switch (_that) {
 case _DayDraft():
-return $default(_that.date,_that.entries,_that.standardIds,_that.note,_that.submitted,_that.dirty,_that.saving,_that.pending);case _:
+return $default(_that.date,_that.entries,_that.standardIds,_that.note,_that.submitted,_that.dirty,_that.pending);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +201,10 @@ return $default(_that.date,_that.entries,_that.standardIds,_that.note,_that.subm
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime date,  List<ReportEntry> entries,  Set<int> standardIds,  String note,  bool submitted,  bool dirty,  bool saving,  bool pending)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( DateTime date,  List<ReportEntry> entries,  Set<int> standardIds,  String note,  bool submitted,  bool dirty,  bool pending)?  $default,) {final _that = this;
 switch (_that) {
 case _DayDraft() when $default != null:
-return $default(_that.date,_that.entries,_that.standardIds,_that.note,_that.submitted,_that.dirty,_that.saving,_that.pending);case _:
+return $default(_that.date,_that.entries,_that.standardIds,_that.note,_that.submitted,_that.dirty,_that.pending);case _:
   return null;
 
 }
@@ -217,7 +216,7 @@ return $default(_that.date,_that.entries,_that.standardIds,_that.note,_that.subm
 
 
 class _DayDraft extends DayDraft {
-  const _DayDraft({required this.date, required final  List<ReportEntry> entries, required final  Set<int> standardIds, this.note = '', this.submitted = false, this.dirty = false, this.saving = false, this.pending = false}): _entries = entries,_standardIds = standardIds,super._();
+  const _DayDraft({required this.date, required final  List<ReportEntry> entries, required final  Set<int> standardIds, this.note = '', this.submitted = false, this.dirty = false, this.pending = false}): _entries = entries,_standardIds = standardIds,super._();
   
 
 @override final  DateTime date;
@@ -238,12 +237,11 @@ class _DayDraft extends DayDraft {
 }
 
 @override@JsonKey() final  String note;
-/// The day exists on the server (saved at least once).
+/// The day was saved at least once (on the server, or on its way).
 @override@JsonKey() final  bool submitted;
 /// Changed since the last save.
 @override@JsonKey() final  bool dirty;
-@override@JsonKey() final  bool saving;
-/// Saved on the phone without network, not sent to the server yet.
+/// Saved, but the network keeps it on the phone for now.
 @override@JsonKey() final  bool pending;
 
 /// Create a copy of DayDraft
@@ -256,16 +254,16 @@ _$DayDraftCopyWith<_DayDraft> get copyWith => __$DayDraftCopyWithImpl<_DayDraft>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DayDraft&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other._entries, _entries)&&const DeepCollectionEquality().equals(other._standardIds, _standardIds)&&(identical(other.note, note) || other.note == note)&&(identical(other.submitted, submitted) || other.submitted == submitted)&&(identical(other.dirty, dirty) || other.dirty == dirty)&&(identical(other.saving, saving) || other.saving == saving)&&(identical(other.pending, pending) || other.pending == pending));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DayDraft&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other._entries, _entries)&&const DeepCollectionEquality().equals(other._standardIds, _standardIds)&&(identical(other.note, note) || other.note == note)&&(identical(other.submitted, submitted) || other.submitted == submitted)&&(identical(other.dirty, dirty) || other.dirty == dirty)&&(identical(other.pending, pending) || other.pending == pending));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,date,const DeepCollectionEquality().hash(_entries),const DeepCollectionEquality().hash(_standardIds),note,submitted,dirty,saving,pending);
+int get hashCode => Object.hash(runtimeType,date,const DeepCollectionEquality().hash(_entries),const DeepCollectionEquality().hash(_standardIds),note,submitted,dirty,pending);
 
 @override
 String toString() {
-  return 'DayDraft(date: $date, entries: $entries, standardIds: $standardIds, note: $note, submitted: $submitted, dirty: $dirty, saving: $saving, pending: $pending)';
+  return 'DayDraft(date: $date, entries: $entries, standardIds: $standardIds, note: $note, submitted: $submitted, dirty: $dirty, pending: $pending)';
 }
 
 
@@ -276,7 +274,7 @@ abstract mixin class _$DayDraftCopyWith<$Res> implements $DayDraftCopyWith<$Res>
   factory _$DayDraftCopyWith(_DayDraft value, $Res Function(_DayDraft) _then) = __$DayDraftCopyWithImpl;
 @override @useResult
 $Res call({
- DateTime date, List<ReportEntry> entries, Set<int> standardIds, String note, bool submitted, bool dirty, bool saving, bool pending
+ DateTime date, List<ReportEntry> entries, Set<int> standardIds, String note, bool submitted, bool dirty, bool pending
 });
 
 
@@ -293,7 +291,7 @@ class __$DayDraftCopyWithImpl<$Res>
 
 /// Create a copy of DayDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? date = null,Object? entries = null,Object? standardIds = null,Object? note = null,Object? submitted = null,Object? dirty = null,Object? saving = null,Object? pending = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? date = null,Object? entries = null,Object? standardIds = null,Object? note = null,Object? submitted = null,Object? dirty = null,Object? pending = null,}) {
   return _then(_DayDraft(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,entries: null == entries ? _self._entries : entries // ignore: cast_nullable_to_non_nullable
@@ -301,7 +299,6 @@ as List<ReportEntry>,standardIds: null == standardIds ? _self._standardIds : sta
 as Set<int>,note: null == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as String,submitted: null == submitted ? _self.submitted : submitted // ignore: cast_nullable_to_non_nullable
 as bool,dirty: null == dirty ? _self.dirty : dirty // ignore: cast_nullable_to_non_nullable
-as bool,saving: null == saving ? _self.saving : saving // ignore: cast_nullable_to_non_nullable
 as bool,pending: null == pending ? _self.pending : pending // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

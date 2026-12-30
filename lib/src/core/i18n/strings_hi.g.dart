@@ -181,6 +181,7 @@ class _Translations$errors$hi extends Translations$errors$fr {
 	@override String get peoplePaid => 'भुगतान किए गए पंजीकरण में लोगों की संख्या अब नहीं बदल सकती।';
 	@override String get cardsDisabled => 'कार्ड से भुगतान अभी उपलब्ध नहीं है।';
 	@override String get cardMinimum => 'यह राशि कार्ड के लिए बहुत कम है: मोबाइल मनी से भुगतान करो।';
+	@override String get changeRefused => 'एक बदलाव स्वीकार नहीं हुआ। उसे वापस ले लिया गया है।';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$hi extends Translations$more$fr {
 		other: 'बिना नेटवर्क के सेव किए गए ${n} दिन अभी तक भेजे नहीं गए हैं। अगर अभी लॉग आउट किया, तो वे खो जाएँगे।',
 	);
 	@override String get logoutAnyway => 'फिर भी लॉग आउट करो';
+	@override String get logoutPrayerTitle => 'प्रार्थना के बदलाव अभी भेजे नहीं गए';
+	@override String get logoutPrayerText => 'प्रार्थना में किए गए बदलाव अभी भेजे नहीं गए हैं। अगर आप अभी साइन आउट करते हैं, तो वे खो जाएँगे।';
 	@override String get logoutSyncTitle => 'अभी तुम्हारे खाते में नहीं';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुआ है। इस फ़ोन पर अगली बार लॉग इन करने पर वह भेज दिया जाएगा।',
@@ -5092,7 +5095,6 @@ class _Translations$finances$offline$hi extends Translations$finances$offline$fr
 		one: '${n} बदलाव भेजे जाने के लिए नेटवर्क का इंतज़ार कर रहा है',
 		other: '${n} बदलाव भेजे जाने के लिए नेटवर्क का इंतज़ार कर रहे हैं',
 	);
-	@override String get refused => 'बिना नेटवर्क के किया गया एक बदलाव स्वीकार नहीं हुआ। उसे वापस ले लिया गया है।';
 	@override String get logoutTitle => 'मेरे वित्त अभी भेजे नहीं गए';
 	@override String get logoutText => 'मेरे वित्त में बिना नेटवर्क के किए गए बदलाव अभी भेजे नहीं गए हैं। अगर आप अभी साइन आउट करते हैं, तो वे खो जाएँगे।';
 }
@@ -6748,6 +6750,7 @@ extension on TranslationsHi {
 			'errors.peoplePaid' => 'भुगतान किए गए पंजीकरण में लोगों की संख्या अब नहीं बदल सकती।',
 			'errors.cardsDisabled' => 'कार्ड से भुगतान अभी उपलब्ध नहीं है।',
 			'errors.cardMinimum' => 'यह राशि कार्ड के लिए बहुत कम है: मोबाइल मनी से भुगतान करो।',
+			'errors.changeRefused' => 'एक बदलाव स्वीकार नहीं हुआ। उसे वापस ले लिया गया है।',
 			'validation.required' => 'यह फ़ील्ड ज़रूरी है',
 			'validation.phoneRequired' => 'अपना नंबर लिखो',
 			'validation.passwordRequired' => 'अपना पासवर्ड लिखो',
@@ -7209,9 +7212,9 @@ extension on TranslationsHi {
 			'newItem.unitHint' => 'लोग',
 			'newItem.duration' => 'अवधि',
 			'newItem.durationHint' => 'घंटों और मिनटों में',
-			'newItem.noMeasure' => 'कम से कम एक माप चुनो: मात्रा, अवधि या दोनों।',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'कम से कम एक माप चुनो: मात्रा, अवधि या दोनों।',
 			'newItem.preview' => 'तुम्हारी रिपोर्ट में ऐसा दिखेगा',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => 'आइटम का नाम',
@@ -7246,6 +7249,8 @@ extension on TranslationsHi {
 			'more.logoutPendingTitle' => 'कुछ दिन अभी भेजे नहीं गए',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: 'बिना नेटवर्क के सेव किया गया ${n} दिन अभी तक भेजा नहीं गया है। अगर अभी लॉग आउट किया, तो वह खो जाएगा।', other: 'बिना नेटवर्क के सेव किए गए ${n} दिन अभी तक भेजे नहीं गए हैं। अगर अभी लॉग आउट किया, तो वे खो जाएँगे।', ), 
 			'more.logoutAnyway' => 'फिर भी लॉग आउट करो',
+			'more.logoutPrayerTitle' => 'प्रार्थना के बदलाव अभी भेजे नहीं गए',
+			'more.logoutPrayerText' => 'प्रार्थना में किए गए बदलाव अभी भेजे नहीं गए हैं। अगर आप अभी साइन आउट करते हैं, तो वे खो जाएँगे।',
 			'more.logoutSyncTitle' => 'अभी तुम्हारे खाते में नहीं',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुआ है। इस फ़ोन पर अगली बार लॉग इन करने पर वह भेज दिया जाएगा।', other: '${n} बदलाव (बाइबल, मनन…) अभी तुम्हारे खाते में सेव नहीं हुए हैं। इस फ़ोन पर अगली बार लॉग इन करने पर वे भेज दिए जाएँगे।', ), 
 			'more.admin' => 'प्रबंधन',
@@ -7721,11 +7726,11 @@ extension on TranslationsHi {
 			'premium.activeTitle' => 'तुम्हारे पास Premium है',
 			'premium.activeText' => 'CMFI Connect का साथ देने के लिए धन्यवाद! विजेट, आपका साल, लेखा-जोखा, ऑफ़लाइन शिक्षाएँ और असीमित आइटम खुले हैं।',
 			'premium.staffText' => 'तुम CMFI Connect टीम का हिस्सा हो, इसलिए Premium तुम्हें मुफ़्त मिला है।',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'विजेट, आपका साल, शिक्षाएँ ऑफ़लाइन, असीमित आइटम',
 			'premium.become' => 'Premium लें',
 			'premium.moreActive' => 'चालू',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Premium से खोलो',
 			'premium.termsShort' => 'शर्तें',
 			'premium.crown' => 'प्रीमियम सदस्य',
@@ -8235,11 +8240,11 @@ extension on TranslationsHi {
 			'bible.version' => 'अनुवाद',
 			'bible.versions' => 'बाइबल का अनुवाद',
 			'bible.search' => 'बाइबल में खोजें',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'कोई विषय, कोई शब्द, या “यूहन्ना 3:16”',
 			'bible.searchTip' => 'कोई विषय (“डर”), कोई शब्द (“प्रेम”) खोजो या सीधे किसी अंश पर जाओ (“भजन संहिता 23”, “यूहन्ना 3:16”).',
 			'bible.searchNone' => 'किसी भी पद में ये शब्द नहीं हैं।',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पद', other: '${n} पद', ), 
 			'bible.searchLimit' => ({required Object n}) => 'पहले ${n} पद',
 			'bible.searchNeedsDownload' => 'पूरी बाइबल में शब्द खोजने के लिए इसे डाउनलोड करें। आप अभी कोई अंश लिख सकते हैं: “यूहन्ना 3:16”।',
@@ -8749,11 +8754,11 @@ extension on TranslationsHi {
 			'documents.moreSubtitle' => 'समुदाय का पुस्तकालय',
 			'documents.search' => 'दस्तावेज़ खोजें',
 			'documents.all' => 'सभी',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'अभी कोई दस्तावेज़ नहीं। समुदाय द्वारा प्रकाशित दस्तावेज़ यहाँ दिखेंगे।',
 			'documents.none' => 'तुम्हारी खोज से कोई दस्तावेज़ मेल नहीं खाता।',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9263,11 +9268,11 @@ extension on TranslationsHi {
 			'finances.envelopes.utilities' => 'बिल',
 			'finances.envelopes.leisure' => 'घूमना-फिरना',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'आय',
 			'finances.titheAhead' => 'दशमांश: पहले से दिया',
 			'finances.left' => ({required Object amount}) => '${amount} बाकी',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} से ज़्यादा',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” के लिए तय',
 			'finances.plannedLabel' => 'इस महीने तय राशि',
@@ -9614,7 +9619,6 @@ extension on TranslationsHi {
 			'finances.export.doc.kind' => 'प्रकार',
 			'finances.export.doc.detail' => 'विवरण',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} बदलाव भेजे जाने के लिए नेटवर्क का इंतज़ार कर रहा है', other: '${n} बदलाव भेजे जाने के लिए नेटवर्क का इंतज़ार कर रहे हैं', ), 
-			'finances.offline.refused' => 'बिना नेटवर्क के किया गया एक बदलाव स्वीकार नहीं हुआ। उसे वापस ले लिया गया है।',
 			'finances.offline.logoutTitle' => 'मेरे वित्त अभी भेजे नहीं गए',
 			'finances.offline.logoutText' => 'मेरे वित्त में बिना नेटवर्क के किए गए बदलाव अभी भेजे नहीं गए हैं। अगर आप अभी साइन आउट करते हैं, तो वे खो जाएँगे।',
 			'finances.clear.action' => ({required Object month}) => '${month} को शून्य करो',
@@ -9778,10 +9782,10 @@ extension on TranslationsHi {
 			'journey.steps.firstEncouragement.text' => 'किसी चेले को प्रोत्साहन का संदेश भेजो।',
 			'journey.daily.word' => 'बाइबल का एक अध्याय पढ़ो',
 			'journey.daily.meditation' => 'वचन पर मनन करो',
-			'journey.daily.allDone' => 'चारों क़दम पूरे हुए। परमेश्वर के साथ तुम्हारा दिन शुभ हो!',
-			'journey.daily.done' => 'पूरा',
 			_ => null,
 		} ?? switch (path) {
+			'journey.daily.allDone' => 'चारों क़दम पूरे हुए। परमेश्वर के साथ तुम्हारा दिन शुभ हो!',
+			'journey.daily.done' => 'पूरा',
 			'journey.daily.steps' => ({required Object n}) => '4 में से ${n} क़दम',
 			'journey.grace.day' => 'अनुग्रह का दिन',
 			'journey.grace.used' => ({required Object day}) => 'अनुग्रह का दिन ${day}: तुम्हारा सिलसिला जारी है।',

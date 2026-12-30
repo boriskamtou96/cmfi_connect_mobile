@@ -181,6 +181,7 @@ class _Translations$errors$ro extends Translations$errors$fr {
 	@override String get peoplePaid => 'Numărul de persoane al unei înscrieri plătite nu mai poate fi schimbat.';
 	@override String get cardsDisabled => 'Plata cu cardul nu este disponibilă acum.';
 	@override String get cardMinimum => 'Această sumă este prea mică pentru card: plătește prin mobile money.';
+	@override String get changeRefused => 'O modificare nu a fost acceptată. A fost anulată.';
 }
 
 // Path: validation
@@ -577,6 +578,8 @@ class _Translations$more$ro extends Translations$more$fr {
 		other: '${n} de zile salvate fără rețea nu au fost încă trimise. Dacă te deconectezi acum, vor fi pierdute.',
 	);
 	@override String get logoutAnyway => 'Deconectează-te';
+	@override String get logoutPrayerTitle => 'Rugăciune încă netrimisă';
+	@override String get logoutPrayerText => 'Modificările făcute în Rugăciune nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde.';
 	@override String get logoutSyncTitle => 'Încă nu sunt în contul tău';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
 		one: '${n} modificare (Biblie, meditații…) nu este încă salvată în contul tău. Va fi trimisă data viitoare când te conectezi pe acest telefon.',
@@ -5253,7 +5256,6 @@ class _Translations$finances$offline$ro extends Translations$finances$offline$fr
 		few: '${n} modificări așteaptă rețeaua pentru a fi trimise',
 		other: '${n} de modificări așteaptă rețeaua pentru a fi trimise',
 	);
-	@override String get refused => 'O modificare făcută fără rețea nu a fost acceptată. A fost anulată.';
 	@override String get logoutTitle => 'Finanțele mele încă netrimise';
 	@override String get logoutText => 'Modificările făcute fără rețea în Finanțele mele nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde.';
 }
@@ -6936,6 +6938,7 @@ extension on TranslationsRo {
 			'errors.peoplePaid' => 'Numărul de persoane al unei înscrieri plătite nu mai poate fi schimbat.',
 			'errors.cardsDisabled' => 'Plata cu cardul nu este disponibilă acum.',
 			'errors.cardMinimum' => 'Această sumă este prea mică pentru card: plătește prin mobile money.',
+			'errors.changeRefused' => 'O modificare nu a fost acceptată. A fost anulată.',
 			'validation.required' => 'Acest câmp este obligatoriu',
 			'validation.phoneRequired' => 'Introdu numărul tău',
 			'validation.passwordRequired' => 'Introdu parola ta',
@@ -7397,9 +7400,9 @@ extension on TranslationsRo {
 			'newItem.unitHint' => 'persoane',
 			'newItem.duration' => 'O durată',
 			'newItem.durationHint' => 'În ore și minute',
-			'newItem.noMeasure' => 'Alege cel puțin o măsură: o cantitate, o durată sau ambele.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Alege cel puțin o măsură: o cantitate, o durată sau ambele.',
 			'newItem.preview' => 'Previzualizare în raportul tău',
 			'newItem.previewCode' => 'COD',
 			'newItem.previewLabel' => 'Numele elementului',
@@ -7434,6 +7437,8 @@ extension on TranslationsRo {
 			'more.logoutPendingTitle' => 'Zile netrimise încă',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} zi salvată fără rețea nu a fost încă trimisă. Dacă te deconectezi acum, va fi pierdută.', few: '${n} zile salvate fără rețea nu au fost încă trimise. Dacă te deconectezi acum, vor fi pierdute.', other: '${n} de zile salvate fără rețea nu au fost încă trimise. Dacă te deconectezi acum, vor fi pierdute.', ), 
 			'more.logoutAnyway' => 'Deconectează-te',
+			'more.logoutPrayerTitle' => 'Rugăciune încă netrimisă',
+			'more.logoutPrayerText' => 'Modificările făcute în Rugăciune nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde.',
 			'more.logoutSyncTitle' => 'Încă nu sunt în contul tău',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} modificare (Biblie, meditații…) nu este încă salvată în contul tău. Va fi trimisă data viitoare când te conectezi pe acest telefon.', few: '${n} modificări (Biblie, meditații…) nu sunt încă salvate în contul tău. Vor fi trimise data viitoare când te conectezi pe acest telefon.', other: '${n} de modificări (Biblie, meditații…) nu sunt încă salvate în contul tău. Vor fi trimise data viitoare când te conectezi pe acest telefon.', ), 
 			'more.admin' => 'Administrare',
@@ -7909,11 +7914,11 @@ extension on TranslationsRo {
 			'premium.activeTitle' => 'Ai Premium',
 			'premium.activeText' => 'Mulțumim că susții CMFI Connect! Widgetul, anul tău, retrospectiva ta, învățăturile offline și elementele nelimitate sunt deschise.',
 			'premium.staffText' => 'Premium îți este oferit ca membru al echipei CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, anul tău, învățături offline, elemente nelimitate',
 			'premium.become' => 'Treci la Premium',
 			'premium.moreActive' => 'Activ',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Deblochează cu Premium',
 			'premium.termsShort' => 'Condiții',
 			'premium.crown' => 'Membru Premium',
@@ -8423,11 +8428,11 @@ extension on TranslationsRo {
 			'bible.version' => 'Versiune',
 			'bible.versions' => 'Versiunea Bibliei',
 			'bible.search' => 'Caută în Biblie',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Un cuvânt sau „Ioan 3:16”',
 			'bible.searchTip' => 'Caută un cuvânt („dragoste”) sau mergi direct la un pasaj („Psalmul 23”, „Ioan 3:16”).',
 			'bible.searchNone' => 'Niciun verset nu conține aceste cuvinte.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} verset', few: '${n} versete', other: '${n} de versete', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Primele ${n} versete',
 			'bible.searchNeedsDownload' => 'Ca să cauți cuvinte în toată Biblia, descarc-o. Poți deja să scrii un pasaj: „Ioan 3:16”.',
@@ -8937,11 +8942,11 @@ extension on TranslationsRo {
 			'documents.moreSubtitle' => 'Biblioteca comunității',
 			'documents.search' => 'Caută un document',
 			'documents.all' => 'Toate',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Încă niciun document. Documentele publicate de comunitate vor apărea aici.',
 			'documents.none' => 'Niciun document nu se potrivește cu căutarea ta.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9451,11 +9456,11 @@ extension on TranslationsRo {
 			'finances.envelopes.utilities' => 'Facturi',
 			'finances.envelopes.leisure' => 'Ieșiri',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Venituri',
 			'finances.titheAhead' => 'Zeciuială: în avans',
 			'finances.left' => ({required Object amount}) => 'Mai rămân ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Depășit cu ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Planificat pentru „${name}”',
 			'finances.plannedLabel' => 'Suma planificată luna aceasta',
@@ -9814,7 +9819,6 @@ extension on TranslationsRo {
 			'finances.export.doc.kind' => 'Tip',
 			'finances.export.doc.detail' => 'Detaliu',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} modificare așteaptă rețeaua pentru a fi trimisă', few: '${n} modificări așteaptă rețeaua pentru a fi trimise', other: '${n} de modificări așteaptă rețeaua pentru a fi trimise', ), 
-			'finances.offline.refused' => 'O modificare făcută fără rețea nu a fost acceptată. A fost anulată.',
 			'finances.offline.logoutTitle' => 'Finanțele mele încă netrimise',
 			'finances.offline.logoutText' => 'Modificările făcute fără rețea în Finanțele mele nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde.',
 			'finances.clear.action' => ({required Object month}) => 'Resetează ${month}',
@@ -9966,10 +9970,10 @@ extension on TranslationsRo {
 			'journey.steps.planDone.text' => 'Termină un plan de citire a Bibliei.',
 			'journey.steps.lyricsShared.title' => 'O cântare distribuită',
 			'journey.steps.lyricsShared.text' => 'Distribuie versurile unei cântări.',
-			'journey.steps.firstSoul.title' => 'Semănător',
-			'journey.steps.firstSoul.text' => 'Urmărește primul tău suflet.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.firstSoul.title' => 'Semănător',
+			'journey.steps.firstSoul.text' => 'Urmărește primul tău suflet.',
 			'journey.steps.tenSouls.title' => 'Zece suflete urmărite',
 			'journey.steps.tenSouls.text' => 'Urmărește 10 persoane în urmărirea sufletelor.',
 			'journey.steps.soulBaptized.title' => 'Un suflet botezat',

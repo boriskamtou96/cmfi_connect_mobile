@@ -181,6 +181,7 @@ class _Translations$errors$en extends Translations$errors$fr {
 	@override String get peoplePaid => 'The number of people of a paid registration can no longer change.';
 	@override String get cardsDisabled => 'Card payment is not available right now.';
 	@override String get cardMinimum => 'This amount is too small for a card: pay by mobile money.';
+	@override String get changeRefused => 'A change was not accepted. It has been undone.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$en extends Translations$more$fr {
 		other: '${n} days saved without network haven\'t been sent yet. If you sign out now, they will be lost.',
 	);
 	@override String get logoutAnyway => 'Sign out';
+	@override String get logoutPrayerTitle => 'Prayer not sent yet';
+	@override String get logoutPrayerText => 'Changes made in Prayer have not been sent yet. If you sign out now, they will be lost.';
 	@override String get logoutSyncTitle => 'Not on your account yet';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
 		one: '${n} change (Bible, meditations…) isn\'t saved on your account yet. It will be sent the next time you sign in on this phone.',
@@ -5106,7 +5109,6 @@ class _Translations$finances$offline$en extends Translations$finances$offline$fr
 		one: '${n} change is waiting for the network to be sent',
 		other: '${n} changes are waiting for the network to be sent',
 	);
-	@override String get refused => 'A change made without network was not accepted. It has been undone.';
 	@override String get logoutTitle => 'My finances not sent yet';
 	@override String get logoutText => 'Changes made without network in My finances have not been sent yet. If you sign out now, they will be lost.';
 }
@@ -6762,6 +6764,7 @@ extension on TranslationsEn {
 			'errors.peoplePaid' => 'The number of people of a paid registration can no longer change.',
 			'errors.cardsDisabled' => 'Card payment is not available right now.',
 			'errors.cardMinimum' => 'This amount is too small for a card: pay by mobile money.',
+			'errors.changeRefused' => 'A change was not accepted. It has been undone.',
 			'validation.required' => 'This field is required',
 			'validation.phoneRequired' => 'Enter your number',
 			'validation.passwordRequired' => 'Enter your password',
@@ -7223,9 +7226,9 @@ extension on TranslationsEn {
 			'newItem.unitHint' => 'people',
 			'newItem.duration' => 'A duration',
 			'newItem.durationHint' => 'In hours and minutes',
-			'newItem.noMeasure' => 'Pick at least one measure: a quantity, a duration or both.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Pick at least one measure: a quantity, a duration or both.',
 			'newItem.preview' => 'Preview in your report',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => 'Item name',
@@ -7260,6 +7263,8 @@ extension on TranslationsEn {
 			'more.logoutPendingTitle' => 'Days not sent yet',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} day saved without network hasn\'t been sent yet. If you sign out now, it will be lost.', other: '${n} days saved without network haven\'t been sent yet. If you sign out now, they will be lost.', ), 
 			'more.logoutAnyway' => 'Sign out',
+			'more.logoutPrayerTitle' => 'Prayer not sent yet',
+			'more.logoutPrayerText' => 'Changes made in Prayer have not been sent yet. If you sign out now, they will be lost.',
 			'more.logoutSyncTitle' => 'Not on your account yet',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} change (Bible, meditations…) isn\'t saved on your account yet. It will be sent the next time you sign in on this phone.', other: '${n} changes (Bible, meditations…) aren\'t saved on your account yet. They will be sent the next time you sign in on this phone.', ), 
 			'more.admin' => 'Administration',
@@ -7735,11 +7740,11 @@ extension on TranslationsEn {
 			'premium.activeTitle' => 'You have Premium',
 			'premium.activeText' => 'Thank you for supporting CMFI Connect! The widget, your year, your review, offline teachings and unlimited items are open.',
 			'premium.staffText' => 'Premium is offered to you as a member of the CMFI Connect team.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, your year, teachings offline, unlimited items',
 			'premium.become' => 'Go Premium',
 			'premium.moreActive' => 'Active',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Unlock with Premium',
 			'premium.termsShort' => 'Terms',
 			'premium.crown' => 'Premium member',
@@ -8249,11 +8254,11 @@ extension on TranslationsEn {
 			'bible.version' => 'Version',
 			'bible.versions' => 'Bible version',
 			'bible.search' => 'Search the Bible',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'A theme, a word, or "John 3:16"',
 			'bible.searchTip' => 'Search a theme ("fear"), a word ("love") or go straight to a passage ("Psalm 23", "John 3:16").',
 			'bible.searchNone' => 'No verse contains these words.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} verse', other: '${n} verses', ), 
 			'bible.searchLimit' => ({required Object n}) => 'The first ${n} verses',
 			'bible.searchNeedsDownload' => 'To search for words in the whole Bible, download it. You can already type a passage: "John 3:16".',
@@ -8763,11 +8768,11 @@ extension on TranslationsEn {
 			'documents.moreSubtitle' => 'The library of the community',
 			'documents.search' => 'Search a document',
 			'documents.all' => 'All',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'No document yet. The documents the community publishes will show here.',
 			'documents.none' => 'No document matches your search.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9277,11 +9282,11 @@ extension on TranslationsEn {
 			'finances.envelopes.utilities' => 'Bills',
 			'finances.envelopes.leisure' => 'Outings',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Income',
 			'finances.titheAhead' => 'Tithe: ahead',
 			'finances.left' => ({required Object amount}) => '${amount} left',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Over by ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Planned for “${name}”',
 			'finances.plannedLabel' => 'Amount planned this month',
@@ -9638,7 +9643,6 @@ extension on TranslationsEn {
 			'finances.export.doc.kind' => 'Kind',
 			'finances.export.doc.detail' => 'Detail',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} change is waiting for the network to be sent', other: '${n} changes are waiting for the network to be sent', ), 
-			'finances.offline.refused' => 'A change made without network was not accepted. It has been undone.',
 			'finances.offline.logoutTitle' => 'My finances not sent yet',
 			'finances.offline.logoutText' => 'Changes made without network in My finances have not been sent yet. If you sign out now, they will be lost.',
 			'finances.clear.action' => ({required Object month}) => 'Reset ${month}',
@@ -9792,10 +9796,10 @@ extension on TranslationsEn {
 			'journey.steps.lyricsShared.text' => 'Share the words of a hymn.',
 			'journey.steps.firstSoul.title' => 'Sower',
 			'journey.steps.firstSoul.text' => 'Follow your first soul.',
-			'journey.steps.tenSouls.title' => 'Ten souls followed',
-			'journey.steps.tenSouls.text' => 'Follow 10 people in soul follow-up.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.tenSouls.title' => 'Ten souls followed',
+			'journey.steps.tenSouls.text' => 'Follow 10 people in soul follow-up.',
 			'journey.steps.soulBaptized.title' => 'A soul baptized',
 			'journey.steps.soulBaptized.text' => 'Someone you follow reaches baptism.',
 			'journey.steps.firstSending.title' => 'Accountable',

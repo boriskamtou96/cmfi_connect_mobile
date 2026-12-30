@@ -181,6 +181,7 @@ class _Translations$errors$ja extends Translations$errors$fr {
 	@override String get peoplePaid => '支払い済みの登録は、人数を変更できません。';
 	@override String get cardsDisabled => '今、カード払いは使えません。';
 	@override String get cardMinimum => 'この金額はカード払いには少なすぎます。モバイルマネーで支払ってね。';
+	@override String get changeRefused => '変更が受け付けられませんでした。取り消されました。';
 }
 
 // Path: validation
@@ -563,6 +564,8 @@ class _Translations$more$ja extends Translations$more$fr {
 		other: 'ネットワークなしで保存した${n}日分がまだ送信されていません。今ログアウトすると失われます。',
 	);
 	@override String get logoutAnyway => 'ログアウト';
+	@override String get logoutPrayerTitle => '「祈り」の変更はまだ送信されていません';
+	@override String get logoutPrayerText => '「祈り」で行った変更がまだ送信されていません。今ログアウトすると失われます。';
 	@override String get logoutSyncTitle => 'まだアカウントに保存されていません';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n}件の変更(聖書、黙想…)がまだアカウントに保存されていません。次にこのスマホでログインしたときに送信されます。',
@@ -4966,7 +4969,6 @@ class _Translations$finances$offline$ja extends Translations$finances$offline$fr
 	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n} 件の変更が送信のためネットワークを待っています',
 	);
-	@override String get refused => 'ネットワークなしで行った変更が受け付けられませんでした。取り消されました。';
 	@override String get logoutTitle => 'わたしの家計はまだ送信されていません';
 	@override String get logoutText => 'ネットワークなしで「わたしの家計」に行った変更がまだ送信されていません。今ログアウトすると失われます。';
 }
@@ -6595,6 +6597,7 @@ extension on TranslationsJa {
 			'errors.peoplePaid' => '支払い済みの登録は、人数を変更できません。',
 			'errors.cardsDisabled' => '今、カード払いは使えません。',
 			'errors.cardMinimum' => 'この金額はカード払いには少なすぎます。モバイルマネーで支払ってね。',
+			'errors.changeRefused' => '変更が受け付けられませんでした。取り消されました。',
 			'validation.required' => 'この項目は必須です',
 			'validation.phoneRequired' => '番号を入力してね',
 			'validation.passwordRequired' => 'パスワードを入力してね',
@@ -7056,9 +7059,9 @@ extension on TranslationsJa {
 			'newItem.unitHint' => '人',
 			'newItem.duration' => '時間',
 			'newItem.durationHint' => '時間と分で',
-			'newItem.noMeasure' => '数量か時間、またはその両方を1つ以上選んでね。',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => '数量か時間、またはその両方を1つ以上選んでね。',
 			'newItem.preview' => '報告での表示',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => '項目名',
@@ -7093,6 +7096,8 @@ extension on TranslationsJa {
 			'more.logoutPendingTitle' => '未送信の日があります',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'ネットワークなしで保存した${n}日分がまだ送信されていません。今ログアウトすると失われます。', ), 
 			'more.logoutAnyway' => 'ログアウト',
+			'more.logoutPrayerTitle' => '「祈り」の変更はまだ送信されていません',
+			'more.logoutPrayerText' => '「祈り」で行った変更がまだ送信されていません。今ログアウトすると失われます。',
 			'more.logoutSyncTitle' => 'まだアカウントに保存されていません',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}件の変更(聖書、黙想…)がまだアカウントに保存されていません。次にこのスマホでログインしたときに送信されます。', ), 
 			'more.admin' => '管理',
@@ -7568,11 +7573,11 @@ extension on TranslationsJa {
 			'premium.activeTitle' => 'Premiumをご利用中です',
 			'premium.activeText' => 'CMFI Connectを支えてくれてありがとう! ウィジェット、1年の振り返り、オフラインの教え、無制限の項目が使えます。',
 			'premium.staffText' => 'CMFI Connectチームのメンバーとして、Premiumを提供しています。',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'ウィジェット、1年の振り返り、オフラインの教え、無制限の項目',
 			'premium.become' => 'Premiumにする',
 			'premium.moreActive' => '有効',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Premiumで使えるようになります',
 			'premium.termsShort' => '規約',
 			'premium.crown' => 'Premiumメンバー',
@@ -8082,11 +8087,11 @@ extension on TranslationsJa {
 			'bible.version' => '訳',
 			'bible.versions' => '聖書の訳',
 			'bible.search' => '聖書を検索',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => '言葉、または「ヨハネ 3:16」',
 			'bible.searchTip' => '言葉(「愛」)で探すか、箇所(「詩編 23」「ヨハネ 3:16」)へ直接移動できます。',
 			'bible.searchNone' => 'この言葉を含む節はありません。',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}節', ), 
 			'bible.searchLimit' => ({required Object n}) => '最初の${n}節',
 			'bible.searchNeedsDownload' => '聖書全体から言葉を検索するには、ダウンロードしてね。「ヨハネ 3:16」のように箇所は入力できます。',
@@ -8596,11 +8601,11 @@ extension on TranslationsJa {
 			'documents.moreSubtitle' => '共同体のライブラリ',
 			'documents.search' => '資料を検索',
 			'documents.all' => 'すべて',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'まだ資料がありません。共同体が公開する資料がここに表示されます。',
 			'documents.none' => '検索に合う資料はありません。',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9110,11 +9115,11 @@ extension on TranslationsJa {
 			'finances.envelopes.utilities' => '公共料金',
 			'finances.envelopes.leisure' => 'お出かけ',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => '収入',
 			'finances.titheAhead' => '十分の一献金: 先払い済み',
 			'finances.left' => ({required Object amount}) => '残り ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} 超過',
 			'finances.plannedTitle' => ({required Object name}) => '「${name}」の予定',
 			'finances.plannedLabel' => '今月の予定額',
@@ -9476,7 +9481,6 @@ extension on TranslationsJa {
 			'finances.export.doc.kind' => '種類',
 			'finances.export.doc.detail' => '詳細',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n} 件の変更が送信のためネットワークを待っています', ), 
-			'finances.offline.refused' => 'ネットワークなしで行った変更が受け付けられませんでした。取り消されました。',
 			'finances.offline.logoutTitle' => 'わたしの家計はまだ送信されていません',
 			'finances.offline.logoutText' => 'ネットワークなしで「わたしの家計」に行った変更がまだ送信されていません。今ログアウトすると失われます。',
 			'finances.clear.action' => ({required Object month}) => '${month}をゼロに戻す',
@@ -9625,10 +9629,10 @@ extension on TranslationsJa {
 			'journey.steps.fourRetreats.title' => '祈りの一日',
 			'journey.steps.fourRetreats.text' => '同じ日に4回のリトリートを行う。',
 			'journey.steps.planDone.title' => 'プラン完了',
-			'journey.steps.planDone.text' => '聖書通読プランを終える。',
-			'journey.steps.lyricsShared.title' => '分かち合った歌',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.planDone.text' => '聖書通読プランを終える。',
+			'journey.steps.lyricsShared.title' => '分かち合った歌',
 			'journey.steps.lyricsShared.text' => '賛美歌の歌詞を共有する。',
 			'journey.steps.firstSoul.title' => '種をまく人',
 			'journey.steps.firstSoul.text' => '最初の魂をフォローする。',

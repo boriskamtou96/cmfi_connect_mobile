@@ -53,7 +53,8 @@
     "eventHasPayments": "Medlemmar har betalat: återbetala först deras betalningar från adminwebbplatsen.",
     "peoplePaid": "Antalet personer i en betald anmälan kan inte längre ändras.",
     "cardsDisabled": "Kortbetalning är inte tillgänglig just nu.",
-    "cardMinimum": "Beloppet är för litet för kortbetalning: betala med mobila pengar."
+    "cardMinimum": "Beloppet är för litet för kortbetalning: betala med mobila pengar.",
+    "changeRefused": "En ändring godtogs inte. Den har ångrats."
   },
   "validation": {
     "required": "Det här fältet är obligatoriskt",
@@ -688,6 +689,8 @@
       "other": "{n} dagar som sparades utan nätverk har inte skickats ännu. Om du loggar ut nu går de förlorade."
     },
     "logoutAnyway": "Logga ut",
+    "logoutPrayerTitle": "Bön inte skickad än",
+    "logoutPrayerText": "Ändringar i Bön har inte skickats än. Om du loggar ut nu går de förlorade.",
     "logoutSyncTitle": "Inte på ditt konto än",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} ändring (Bibeln, meditationer…) är inte sparad på ditt konto än. Den skickas nästa gång du loggar in på den här telefonen.",
@@ -3717,7 +3720,6 @@
         "one": "{n} ändring väntar på nätverk för att skickas",
         "other": "{n} ändringar väntar på nätverk för att skickas"
       },
-      "refused": "En ändring som gjordes utan nätverk godtogs inte. Den har ångrats.",
       "logoutTitle": "Min ekonomi inte skickad än",
       "logoutText": "Ändringar som gjorts utan nätverk i Min ekonomi har inte skickats än. Om du loggar ut nu går de förlorade."
     },

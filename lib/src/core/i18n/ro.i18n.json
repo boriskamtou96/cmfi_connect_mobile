@@ -53,7 +53,8 @@
     "eventHasPayments": "Membrii au plătit: rambursează mai întâi plățile lor din site-ul de administrare.",
     "peoplePaid": "Numărul de persoane al unei înscrieri plătite nu mai poate fi schimbat.",
     "cardsDisabled": "Plata cu cardul nu este disponibilă acum.",
-    "cardMinimum": "Această sumă este prea mică pentru card: plătește prin mobile money."
+    "cardMinimum": "Această sumă este prea mică pentru card: plătește prin mobile money.",
+    "changeRefused": "O modificare nu a fost acceptată. A fost anulată."
   },
   "validation": {
     "required": "Acest câmp este obligatoriu",
@@ -704,6 +705,8 @@
       "other": "{n} de zile salvate fără rețea nu au fost încă trimise. Dacă te deconectezi acum, vor fi pierdute."
     },
     "logoutAnyway": "Deconectează-te",
+    "logoutPrayerTitle": "Rugăciune încă netrimisă",
+    "logoutPrayerText": "Modificările făcute în Rugăciune nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde.",
     "logoutSyncTitle": "Încă nu sunt în contul tău",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} modificare (Biblie, meditații…) nu este încă salvată în contul tău. Va fi trimisă data viitoare când te conectezi pe acest telefon.",
@@ -3848,7 +3851,6 @@
         "few": "{n} modificări așteaptă rețeaua pentru a fi trimise",
         "other": "{n} de modificări așteaptă rețeaua pentru a fi trimise"
       },
-      "refused": "O modificare făcută fără rețea nu a fost acceptată. A fost anulată.",
       "logoutTitle": "Finanțele mele încă netrimise",
       "logoutText": "Modificările făcute fără rețea în Finanțele mele nu au fost încă trimise. Dacă te deconectezi acum, se vor pierde."
     },

@@ -169,7 +169,7 @@ final class RetreatPlanProvider
   }
 }
 
-String _$retreatPlanHash() => r'3eb4ad3e1cac83503db30a7f5fe5cdabb6bd83ff';
+String _$retreatPlanHash() => r'1f1101c038b85fdaab2fdc39b20e4c4a62a82c3f';
 
 /// The fifteen points of a retreat, filled with the user's data. The texts
 /// are in the app; what comes from the network (the assembly, the
@@ -207,18 +207,24 @@ final class RetreatPlanFamily extends $Family
   String toString() => r'retreatPlanProvider';
 }
 
-/// The retreats of the last week: from the server, with those made without
-/// network (sent as soon as it comes back).
+/// The retreats of the last week: from the server, or the copy kept on the
+/// phone, with what waits to be sent. A retreat made (or taken back) is kept
+/// on the phone, shown at once and sent behind; it never waits for the
+/// network.
 
 @ProviderFor(RetreatLog)
 final retreatLogProvider = RetreatLogProvider._();
 
-/// The retreats of the last week: from the server, with those made without
-/// network (sent as soon as it comes back).
+/// The retreats of the last week: from the server, or the copy kept on the
+/// phone, with what waits to be sent. A retreat made (or taken back) is kept
+/// on the phone, shown at once and sent behind; it never waits for the
+/// network.
 final class RetreatLogProvider
     extends $AsyncNotifierProvider<RetreatLog, List<RetreatRecord>> {
-  /// The retreats of the last week: from the server, with those made without
-  /// network (sent as soon as it comes back).
+  /// The retreats of the last week: from the server, or the copy kept on the
+  /// phone, with what waits to be sent. A retreat made (or taken back) is kept
+  /// on the phone, shown at once and sent behind; it never waits for the
+  /// network.
   RetreatLogProvider._()
     : super(
         from: null,
@@ -238,10 +244,12 @@ final class RetreatLogProvider
   RetreatLog create() => RetreatLog();
 }
 
-String _$retreatLogHash() => r'48d61e53c3055118fb92bb5ee6fd9177c1486a7d';
+String _$retreatLogHash() => r'54441851270cb14f314d6abf1907f63b29793e4d';
 
-/// The retreats of the last week: from the server, with those made without
-/// network (sent as soon as it comes back).
+/// The retreats of the last week: from the server, or the copy kept on the
+/// phone, with what waits to be sent. A retreat made (or taken back) is kept
+/// on the phone, shown at once and sent behind; it never waits for the
+/// network.
 
 abstract class _$RetreatLog extends $AsyncNotifier<List<RetreatRecord>> {
   FutureOr<List<RetreatRecord>> build();

@@ -53,7 +53,8 @@
     "eventHasPayments": "Lede het betaal: betaal eers hul betalings terug vanaf die administrasiewebwerf.",
     "peoplePaid": "Die aantal mense van 'n betaalde inskrywing kan nie meer verander nie.",
     "cardsDisabled": "Kaartbetaling is nou nie beskikbaar nie.",
-    "cardMinimum": "Hierdie bedrag is te klein vir 'n kaart: betaal met mobiele geld."
+    "cardMinimum": "Hierdie bedrag is te klein vir 'n kaart: betaal met mobiele geld.",
+    "changeRefused": "'n Verandering is nie aanvaar nie. Dit is ongedaan gemaak."
   },
   "validation": {
     "required": "Hierdie veld is verpligtend",
@@ -688,6 +689,8 @@
       "other": "{n} dae wat sonder netwerk gestoor is, is nog nie gestuur nie. As jy nou uitteken, sal hulle verlore gaan."
     },
     "logoutAnyway": "Teken uit",
+    "logoutPrayerTitle": "Gebed nog nie gestuur nie",
+    "logoutPrayerText": "Veranderinge in Gebed is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan.",
     "logoutSyncTitle": "Nog nie op jou rekening nie",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} verandering (Bybel, meditasies…) is nog nie op jou rekening gestoor nie. Dit sal gestuur word die volgende keer dat jy op hierdie foon aanteken.",
@@ -3717,7 +3720,6 @@
         "one": "{n} verandering wag vir die netwerk om gestuur te word",
         "other": "{n} veranderinge wag vir die netwerk om gestuur te word"
       },
-      "refused": "'n Verandering wat sonder netwerk gemaak is, is nie aanvaar nie. Dit is ongedaan gemaak.",
       "logoutTitle": "My finansies nog nie gestuur nie",
       "logoutText": "Veranderinge wat sonder netwerk in My finansies gemaak is, is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan."
     },

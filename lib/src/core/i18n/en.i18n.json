@@ -53,7 +53,8 @@
     "eventHasPayments": "Members have paid: refund their payments first from the admin site.",
     "peoplePaid": "The number of people of a paid registration can no longer change.",
     "cardsDisabled": "Card payment is not available right now.",
-    "cardMinimum": "This amount is too small for a card: pay by mobile money."
+    "cardMinimum": "This amount is too small for a card: pay by mobile money.",
+    "changeRefused": "A change was not accepted. It has been undone."
   },
   "validation": {
     "required": "This field is required",
@@ -688,6 +689,8 @@
       "other": "{n} days saved without network haven't been sent yet. If you sign out now, they will be lost."
     },
     "logoutAnyway": "Sign out",
+    "logoutPrayerTitle": "Prayer not sent yet",
+    "logoutPrayerText": "Changes made in Prayer have not been sent yet. If you sign out now, they will be lost.",
     "logoutSyncTitle": "Not on your account yet",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} change (Bible, meditations…) isn't saved on your account yet. It will be sent the next time you sign in on this phone.",
@@ -3717,7 +3720,6 @@
         "one": "{n} change is waiting for the network to be sent",
         "other": "{n} changes are waiting for the network to be sent"
       },
-      "refused": "A change made without network was not accepted. It has been undone.",
       "logoutTitle": "My finances not sent yet",
       "logoutText": "Changes made without network in My finances have not been sent yet. If you sign out now, they will be lost."
     },

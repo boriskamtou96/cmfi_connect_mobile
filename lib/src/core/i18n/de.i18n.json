@@ -53,7 +53,8 @@
     "eventHasPayments": "Mitglieder haben bezahlt: erstatte zuerst ihre Zahlungen auf der Admin-Seite.",
     "peoplePaid": "Die Personenzahl einer bezahlten Anmeldung lässt sich nicht mehr ändern.",
     "cardsDisabled": "Kartenzahlung ist derzeit nicht verfügbar.",
-    "cardMinimum": "Dieser Betrag ist für eine Karte zu klein: Bezahle mit Mobile Money."
+    "cardMinimum": "Dieser Betrag ist für eine Karte zu klein: Bezahle mit Mobile Money.",
+    "changeRefused": "Eine Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht."
   },
   "validation": {
     "required": "Dieses Feld ist erforderlich",
@@ -688,6 +689,8 @@
       "other": "{n} ohne Netz gespeicherte Tage wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren."
     },
     "logoutAnyway": "Trotzdem abmelden",
+    "logoutPrayerTitle": "Gebet noch nicht gesendet",
+    "logoutPrayerText": "Änderungen in Gebet wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.",
     "logoutSyncTitle": "Noch nicht in deinem Konto",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} Änderung (Bibel, Meditationen …) ist noch nicht in deinem Konto gespeichert. Sie wird bei deiner nächsten Anmeldung auf diesem Handy übertragen.",
@@ -3708,7 +3711,6 @@
         "one": "{n} Änderung wartet auf das Netz, um gesendet zu werden",
         "other": "{n} Änderungen warten auf das Netz, um gesendet zu werden"
       },
-      "refused": "Eine ohne Netz gemachte Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.",
       "logoutTitle": "Meine Finanzen noch nicht gesendet",
       "logoutText": "Ohne Netz gemachte Änderungen in Meine Finanzen wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren."
     },

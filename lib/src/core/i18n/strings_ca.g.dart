@@ -181,6 +181,7 @@ class _Translations$errors$ca extends Translations$errors$fr {
 	@override String get peoplePaid => 'El nombre de persones d\'una inscripció pagada ja no es pot canviar.';
 	@override String get cardsDisabled => 'El pagament amb targeta no està disponible ara mateix.';
 	@override String get cardMinimum => 'Aquest import és massa petit per a una targeta: paga amb mobile money.';
+	@override String get changeRefused => 'Un canvi no s\'ha acceptat. S\'ha desfet.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$ca extends Translations$more$fr {
 		other: '${n} dies desats sense xarxa encara no s\'han enviat. Si tanques la sessió ara, es perdran.',
 	);
 	@override String get logoutAnyway => 'Tanca la sessió';
+	@override String get logoutPrayerTitle => 'Oració encara no enviada';
+	@override String get logoutPrayerText => 'Alguns canvis fets a Oració encara no s\'han enviat. Si tanques la sessió ara, es perdran.';
 	@override String get logoutSyncTitle => 'Encara no és al teu compte';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
 		one: '${n} canvi (Bíblia, meditacions…) encara no s\'ha desat al teu compte. S\'enviarà la propera vegada que iniciïs la sessió en aquest telèfon.',
@@ -5106,7 +5109,6 @@ class _Translations$finances$offline$ca extends Translations$finances$offline$fr
 		one: '${n} canvi espera la xarxa per enviar-se',
 		other: '${n} canvis esperen la xarxa per enviar-se',
 	);
-	@override String get refused => 'Un canvi fet sense xarxa no s\'ha acceptat. S\'ha desfet.';
 	@override String get logoutTitle => 'Les meves finances encara no enviades';
 	@override String get logoutText => 'Els canvis fets sense xarxa a Les meves finances encara no s\'han enviat. Si tanques la sessió ara, es perdran.';
 }
@@ -6762,6 +6764,7 @@ extension on TranslationsCa {
 			'errors.peoplePaid' => 'El nombre de persones d\'una inscripció pagada ja no es pot canviar.',
 			'errors.cardsDisabled' => 'El pagament amb targeta no està disponible ara mateix.',
 			'errors.cardMinimum' => 'Aquest import és massa petit per a una targeta: paga amb mobile money.',
+			'errors.changeRefused' => 'Un canvi no s\'ha acceptat. S\'ha desfet.',
 			'validation.required' => 'Aquest camp és obligatori',
 			'validation.phoneRequired' => 'Introdueix el teu número',
 			'validation.passwordRequired' => 'Introdueix la teva contrasenya',
@@ -7223,9 +7226,9 @@ extension on TranslationsCa {
 			'newItem.unitHint' => 'persones',
 			'newItem.duration' => 'Una durada',
 			'newItem.durationHint' => 'En hores i minuts',
-			'newItem.noMeasure' => 'Tria almenys una mesura: una quantitat, una durada o totes dues.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Tria almenys una mesura: una quantitat, una durada o totes dues.',
 			'newItem.preview' => 'Previsualització al teu informe',
 			'newItem.previewCode' => 'CODI',
 			'newItem.previewLabel' => 'Nom de l\'element',
@@ -7260,6 +7263,8 @@ extension on TranslationsCa {
 			'more.logoutPendingTitle' => 'Dies encara no enviats',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} dia desat sense xarxa encara no s\'ha enviat. Si tanques la sessió ara, es perdrà.', other: '${n} dies desats sense xarxa encara no s\'han enviat. Si tanques la sessió ara, es perdran.', ), 
 			'more.logoutAnyway' => 'Tanca la sessió',
+			'more.logoutPrayerTitle' => 'Oració encara no enviada',
+			'more.logoutPrayerText' => 'Alguns canvis fets a Oració encara no s\'han enviat. Si tanques la sessió ara, es perdran.',
 			'more.logoutSyncTitle' => 'Encara no és al teu compte',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} canvi (Bíblia, meditacions…) encara no s\'ha desat al teu compte. S\'enviarà la propera vegada que iniciïs la sessió en aquest telèfon.', other: '${n} canvis (Bíblia, meditacions…) encara no s\'han desat al teu compte. S\'enviaran la propera vegada que iniciïs la sessió en aquest telèfon.', ), 
 			'more.admin' => 'Administració',
@@ -7735,11 +7740,11 @@ extension on TranslationsCa {
 			'premium.activeTitle' => 'Tens Premium',
 			'premium.activeText' => 'Gràcies per donar suport a CMFI Connect! El widget, el teu any, el teu balanç, els ensenyaments sense connexió i els elements il·limitats estan oberts.',
 			'premium.staffText' => 'Premium t\'és ofert com a membre de l\'equip de CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, el teu any, ensenyaments sense connexió, elements il·limitats',
 			'premium.become' => 'Passa a Premium',
 			'premium.moreActive' => 'Actiu',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Desbloqueja amb Premium',
 			'premium.termsShort' => 'Condicions',
 			'premium.crown' => 'Membre Premium',
@@ -8249,11 +8254,11 @@ extension on TranslationsCa {
 			'bible.version' => 'Versió',
 			'bible.versions' => 'Versió de la Bíblia',
 			'bible.search' => 'Cerca a la Bíblia',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Una paraula, o «Joan 3:16»',
 			'bible.searchTip' => 'Cerca una paraula («amor») o ves directament a un passatge («Salm 23», «Joan 3:16»).',
 			'bible.searchNone' => 'Cap vers conté aquestes paraules.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} vers', other: '${n} versos', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Els primers ${n} versos',
 			'bible.searchNeedsDownload' => 'Per cercar paraules a tota la Bíblia, descarrega-la. Ja pots escriure un passatge: «Joan 3:16».',
@@ -8763,11 +8768,11 @@ extension on TranslationsCa {
 			'documents.moreSubtitle' => 'La biblioteca de la comunitat',
 			'documents.search' => 'Cerca un document',
 			'documents.all' => 'Tots',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Encara no hi ha cap document. Els documents que publiqui la comunitat apareixeran aquí.',
 			'documents.none' => 'Cap document coincideix amb la teva cerca.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9277,11 +9282,11 @@ extension on TranslationsCa {
 			'finances.envelopes.utilities' => 'Factures',
 			'finances.envelopes.leisure' => 'Sortides',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Ingressos',
 			'finances.titheAhead' => 'Delme: avançat',
 			'finances.left' => ({required Object amount}) => 'Queden ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Superat en ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Previst per a «${name}»',
 			'finances.plannedLabel' => 'Import previst aquest mes',
@@ -9638,7 +9643,6 @@ extension on TranslationsCa {
 			'finances.export.doc.kind' => 'Tipus',
 			'finances.export.doc.detail' => 'Detall',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} canvi espera la xarxa per enviar-se', other: '${n} canvis esperen la xarxa per enviar-se', ), 
-			'finances.offline.refused' => 'Un canvi fet sense xarxa no s\'ha acceptat. S\'ha desfet.',
 			'finances.offline.logoutTitle' => 'Les meves finances encara no enviades',
 			'finances.offline.logoutText' => 'Els canvis fets sense xarxa a Les meves finances encara no s\'han enviat. Si tanques la sessió ara, es perdran.',
 			'finances.clear.action' => ({required Object month}) => 'Posa ${month} a zero',
@@ -9792,10 +9796,10 @@ extension on TranslationsCa {
 			'journey.steps.lyricsShared.text' => 'Comparteix la lletra d\'un cant.',
 			'journey.steps.firstSoul.title' => 'Sembrador',
 			'journey.steps.firstSoul.text' => 'Segueix la teva primera ànima.',
-			'journey.steps.tenSouls.title' => 'Deu ànimes seguides',
-			'journey.steps.tenSouls.text' => 'Segueix 10 persones al seguiment d\'ànimes.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.tenSouls.title' => 'Deu ànimes seguides',
+			'journey.steps.tenSouls.text' => 'Segueix 10 persones al seguiment d\'ànimes.',
 			'journey.steps.soulBaptized.title' => 'Una ànima batejada',
 			'journey.steps.soulBaptized.text' => 'Algú que segueixes arriba al baptisme.',
 			'journey.steps.firstSending.title' => 'Responsable',

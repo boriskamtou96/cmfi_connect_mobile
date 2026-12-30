@@ -181,6 +181,7 @@ class _Translations$errors$ru extends Translations$errors$fr {
 	@override String get peoplePaid => 'Число человек в оплаченной регистрации изменить нельзя.';
 	@override String get cardsDisabled => 'Оплата картой сейчас недоступна.';
 	@override String get cardMinimum => 'Сумма слишком мала для оплаты картой: оплати через Mobile Money.';
+	@override String get changeRefused => 'Изменение не было принято. Оно отменено.';
 }
 
 // Path: validation
@@ -584,6 +585,8 @@ class _Translations$more$ru extends Translations$more$fr {
 		other: '${n} дня, сохранённые без сети, ещё не отправлены. Если выйти сейчас, они будут потеряны.',
 	);
 	@override String get logoutAnyway => 'Всё равно выйти';
+	@override String get logoutPrayerTitle => 'Молитва ещё не отправлена';
+	@override String get logoutPrayerText => 'Изменения в разделе «Молитва» ещё не отправлены. Если выйти сейчас, они будут потеряны.';
 	@override String get logoutSyncTitle => 'Ещё не сохранено в аккаунте';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
 		one: '${n} изменение (Библия, размышления…) ещё не сохранено в твоём аккаунте. Оно будет отправлено, когда ты снова войдёшь на этом телефоне.',
@@ -5397,7 +5400,6 @@ class _Translations$finances$offline$ru extends Translations$finances$offline$fr
 		many: '${n} изменений ждут сети для отправки',
 		other: '${n} изменения ждут сети для отправки',
 	);
-	@override String get refused => 'Изменение, сделанное без сети, не было принято. Оно отменено.';
 	@override String get logoutTitle => 'Мои финансы ещё не отправлены';
 	@override String get logoutText => 'Изменения, сделанные без сети в разделе «Мои финансы», ещё не отправлены. Если выйти сейчас, они будут потеряны.';
 }
@@ -7107,6 +7109,7 @@ extension on TranslationsRu {
 			'errors.peoplePaid' => 'Число человек в оплаченной регистрации изменить нельзя.',
 			'errors.cardsDisabled' => 'Оплата картой сейчас недоступна.',
 			'errors.cardMinimum' => 'Сумма слишком мала для оплаты картой: оплати через Mobile Money.',
+			'errors.changeRefused' => 'Изменение не было принято. Оно отменено.',
 			'validation.required' => 'Обязательное поле',
 			'validation.phoneRequired' => 'Введи свой номер',
 			'validation.passwordRequired' => 'Введи пароль',
@@ -7568,9 +7571,9 @@ extension on TranslationsRu {
 			'newItem.unitHint' => 'человек',
 			'newItem.duration' => 'Время',
 			'newItem.durationHint' => 'В часах и минутах',
-			'newItem.noMeasure' => 'Выбери хотя бы одно: количество, время или оба.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Выбери хотя бы одно: количество, время или оба.',
 			'newItem.preview' => 'Как это будет в отчёте',
 			'newItem.previewCode' => 'КОД',
 			'newItem.previewLabel' => 'Название пункта',
@@ -7605,6 +7608,8 @@ extension on TranslationsRu {
 			'more.logoutPendingTitle' => 'Дни ещё не отправлены',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} день, сохранённый без сети, ещё не отправлен. Если выйти сейчас, он будет потерян.', few: '${n} дня, сохранённые без сети, ещё не отправлены. Если выйти сейчас, они будут потеряны.', many: '${n} дней, сохранённых без сети, ещё не отправлены. Если выйти сейчас, они будут потеряны.', other: '${n} дня, сохранённые без сети, ещё не отправлены. Если выйти сейчас, они будут потеряны.', ), 
 			'more.logoutAnyway' => 'Всё равно выйти',
+			'more.logoutPrayerTitle' => 'Молитва ещё не отправлена',
+			'more.logoutPrayerText' => 'Изменения в разделе «Молитва» ещё не отправлены. Если выйти сейчас, они будут потеряны.',
 			'more.logoutSyncTitle' => 'Ещё не сохранено в аккаунте',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} изменение (Библия, размышления…) ещё не сохранено в твоём аккаунте. Оно будет отправлено, когда ты снова войдёшь на этом телефоне.', few: '${n} изменения (Библия, размышления…) ещё не сохранены в твоём аккаунте. Они будут отправлены, когда ты снова войдёшь на этом телефоне.', many: '${n} изменений (Библия, размышления…) ещё не сохранены в твоём аккаунте. Они будут отправлены, когда ты снова войдёшь на этом телефоне.', other: '${n} изменения (Библия, размышления…) ещё не сохранены в твоём аккаунте. Они будут отправлены, когда ты снова войдёшь на этом телефоне.', ), 
 			'more.admin' => 'Администрирование',
@@ -8080,11 +8085,11 @@ extension on TranslationsRu {
 			'premium.activeTitle' => 'У тебя Premium',
 			'premium.activeText' => 'Спасибо, что поддерживаешь CMFI Connect! Тебе открыты виджет, твой год, итоги, учения офлайн и пункты без ограничений.',
 			'premium.staffText' => 'Premium подарен тебе, потому что ты в команде CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Виджет, год, учения офлайн, пункты без ограничений',
 			'premium.become' => 'Стать Premium',
 			'premium.moreActive' => 'Активен',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Открыть с Premium',
 			'premium.termsShort' => 'Условия',
 			'premium.crown' => 'Участник Premium',
@@ -8594,11 +8599,11 @@ extension on TranslationsRu {
 			'bible.version' => 'Перевод',
 			'bible.versions' => 'Перевод Библии',
 			'bible.search' => 'Поиск по Библии',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Слово или «Иоанна 3:16»',
 			'bible.searchTip' => 'Ищи слово («любовь») или переходи сразу к отрывку («Псалом 23», «Иоанна 3:16»).',
 			'bible.searchNone' => 'Ни один стих не содержит этих слов.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} стих', few: '${n} стиха', many: '${n} стихов', other: '${n} стиха', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Первые ${n} стихов',
 			'bible.searchNeedsDownload' => 'Чтобы искать слова по всей Библии, скачай её. Отрывок можно ввести и сейчас: «Иоанна 3:16».',
@@ -9108,11 +9113,11 @@ extension on TranslationsRu {
 			'documents.moreSubtitle' => 'Библиотека общины',
 			'documents.search' => 'Найти документ',
 			'documents.all' => 'Все',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Документов пока нет. Документы, опубликованные общиной, появятся здесь.',
 			'documents.none' => 'Ничего не найдено.',
 			'documents.sizeKb' => ({required Object n}) => '${n} КБ',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} МБ',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9622,11 +9627,11 @@ extension on TranslationsRu {
 			'finances.envelopes.utilities' => 'Счета',
 			'finances.envelopes.leisure' => 'Досуг',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Доходы',
 			'finances.titheAhead' => 'Десятина: с опережением',
 			'finances.left' => ({required Object amount}) => 'Осталось ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Превышено на ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Запланировано на «${name}»',
 			'finances.plannedLabel' => 'Сумма, запланированная на этот месяц',
@@ -9984,7 +9989,6 @@ extension on TranslationsRu {
 			'finances.export.doc.kind' => 'Тип',
 			'finances.export.doc.detail' => 'Подробности',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} изменение ждёт сети для отправки', few: '${n} изменения ждут сети для отправки', many: '${n} изменений ждут сети для отправки', other: '${n} изменения ждут сети для отправки', ), 
-			'finances.offline.refused' => 'Изменение, сделанное без сети, не было принято. Оно отменено.',
 			'finances.offline.logoutTitle' => 'Мои финансы ещё не отправлены',
 			'finances.offline.logoutText' => 'Изменения, сделанные без сети в разделе «Мои финансы», ещё не отправлены. Если выйти сейчас, они будут потеряны.',
 			'finances.clear.action' => ({required Object month}) => 'Обнулить ${month}',
@@ -10137,10 +10141,10 @@ extension on TranslationsRu {
 			'journey.steps.lyricsShared.title' => 'Песнь, которой поделились',
 			'journey.steps.lyricsShared.text' => 'Поделиться словами гимна.',
 			'journey.steps.firstSoul.title' => 'Сеятель',
-			'journey.steps.firstSoul.text' => 'Начать заботу о первой душе.',
-			'journey.steps.tenSouls.title' => 'Десять душ',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.firstSoul.text' => 'Начать заботу о первой душе.',
+			'journey.steps.tenSouls.title' => 'Десять душ',
 			'journey.steps.tenSouls.text' => 'Сопровождать 10 человек в «Заботе о душах».',
 			'journey.steps.soulBaptized.title' => 'Крещёная душа',
 			'journey.steps.soulBaptized.text' => 'Человек, которого ты сопровождаешь, принял крещение.',

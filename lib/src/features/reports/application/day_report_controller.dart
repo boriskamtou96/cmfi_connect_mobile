@@ -4,16 +4,14 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/network/app_exception.dart';
+import '../../../core/network/fetch_policy.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../domain/activity_type.dart';
 import '../domain/daily_report.dart';
-import '../domain/report_goal.dart';
 import '../infrastructure/reports_api.dart';
 import '../infrastructure/reports_local_store.dart';
 import 'comeback_nudges.dart';
 import 'pending_reports.dart';
-import 'reading_books.dart';
-import 'report_goals.dart';
 import 'report_reminder.dart';
 import 'reports_providers.dart';
 
@@ -31,14 +29,13 @@ abstract class DayDraft with _$DayDraft {
     required Set<int> standardIds,
     @Default('') String note,
 
-    /// The day exists on the server (saved at least once).
+    /// The day was saved at least once (on the server, or on its way).
     @Default(false) bool submitted,
 
     /// Changed since the last save.
     @Default(false) bool dirty,
-    @Default(false) bool saving,
 
-    /// Saved on the phone without network, not sent to the server yet.
+    /// Saved, but the network keeps it on the phone for now.
     @Default(false) bool pending,
   }) = _DayDraft;
 
@@ -55,44 +52,49 @@ abstract class DayDraft with _$DayDraft {
       .toList();
 }
 
-/// What a save did.
-enum SaveOutcome {
-  /// The server has the day.
-  sent,
-
-  /// No network: the day waits on the phone and is sent later.
-  keptOffline,
-}
-
 /// One day of report. A day with unsaved changes stays in memory (switching
-/// day or tab doesn't lose it) until it is saved. Without network, the day
-/// shown is the one kept on the phone, and a save waits there to be sent.
+/// day or tab doesn't lose it) until it is saved. A day saved is kept on the
+/// phone first, then sent behind ([PendingReports]); without network, the day
+/// shown is the one kept on the phone.
 @riverpod
 class DayReportController extends _$DayReportController {
   /// Lets the provider be disposed again once the changes are saved.
   void Function()? _releaseDraft;
 
+  /// The copy shown while the server was slow to answer.
+  DailyReport? _copy;
+
   @override
   Future<DayDraft> build(DateTime date) async {
-    // rebuilt when the items change (one created or archived): keep what was typed
+    final store = ref.watch(reportsLocalStoreProvider);
+    final activities = ref.watch(activitiesProvider.future);
+    ref.listen(pendingReportsProvider, _follow);
+    final (loaded, items) = await (
+      switch (store.pending()[date.dateOnly]) {
+        final waiting? => Future.value(waiting),
+        null => _loadDay(store, activities),
+      },
+      activities,
+    ).wait;
+
+    final standardIds = {
+      for (final activity in items)
+        if (activity.isStandard) activity.id,
+    };
+    if (!ref.mounted) {
+      return _toDraft(loaded, standardIds);
+    }
+    // saved while it was read: what was saved is newer
+    final draft = _toDraft(
+      store.pending()[date.dateOnly] ?? loaded,
+      standardIds,
+    ).copyWith(pending: _held);
+    // rebuilt when the items change (one created or archived): keep what was
+    // typed, before or meanwhile
     final unsaved = switch (state.value) {
       final draft? when draft.dirty => draft,
       _ => null,
     };
-
-    final store = ref.watch(reportsLocalStoreProvider);
-    final activities = ref.watch(activitiesProvider.future);
-    // a day kept offline shows as saved, until it is sent
-    final waiting = store.pending()[date.dateOnly];
-    final (report, items) = await (
-      waiting == null ? _loadDay(store, activities) : Future.value(waiting),
-      activities,
-    ).wait;
-
-    final draft = _toDraft(report, {
-      for (final activity in items)
-        if (activity.isStandard) activity.id,
-    }).copyWith(pending: waiting != null);
     if (unsaved == null) {
       return draft;
     }
@@ -106,16 +108,22 @@ class DayReportController extends _$DayReportController {
       entries: [
         for (final entry in draft.entries)
           if (typed[entry.activityTypeId] case final old?)
-            entry.copyWith(
-              quantity: old.quantity,
-              durationMinutes: old.durationMinutes,
-              book: old.book,
-            )
+            _withValuesOf(old, entry)
           else
             entry,
       ],
     );
   }
+
+  bool get _held =>
+      ref.read(pendingReportsProvider).held.contains(date.dateOnly);
+
+  static ReportEntry _withValuesOf(ReportEntry values, ReportEntry entry) =>
+      entry.copyWith(
+        quantity: values.quantity,
+        durationMinutes: values.durationMinutes,
+        book: values.book,
+      );
 
   /// [book]: the book read (Lecture de la littérature chrétienne), null to
   /// name none; cleared with the item.
@@ -147,71 +155,62 @@ class DayReportController extends _$DayReportController {
   void updateNote(String note) =>
       _change((draft) => draft.copyWith(note: note));
 
-  /// Sends the whole day, or keeps it on the phone when there is no network.
-  /// Throws an AppException on other failures (the draft is kept).
-  Future<SaveOutcome> save() async {
+  /// Saves the whole day: kept on the phone, shown as saved, and sent
+  /// behind. Never waits for the network; [PendingReports.outcomeOf] tells
+  /// what became of it.
+  Future<void> save() async {
     final draft = state.value;
-    if (draft == null || draft.saving) {
-      return SaveOutcome.sent;
+    if (draft == null) {
+      return;
     }
-    state = AsyncData(draft.copyWith(saving: true));
     final pending = ref.read(pendingReportsProvider.notifier);
-
-    try {
-      final saved = await ref
-          .read(reportsApiProvider)
-          .saveDay(
-            date,
-            note: draft.note,
-            entries: draft.entries,
-            goalPercent: dayGoalPercent(
-              ref.read(reportGoalsProvider),
-              draft.entries,
-            ),
-          );
-      await ref.read(reportsLocalStoreProvider).saveDay(saved);
-      await pending.forget(date);
-      if (!ref.mounted) {
-        return SaveOutcome.sent;
-      }
-      state = AsyncData(_toDraft(saved, draft.standardIds));
+    state = AsyncData(draft.copyWith(dirty: false, submitted: true));
+    await pending.keep(
+      DailyReport(
+        date: date.dateOnly,
+        note: draft.note.trim(),
+        submitted: true,
+        entries: draft.entries,
+      ),
+    );
+    if (ref.mounted) {
       _saved();
-      // history, week and summary now include this day, and the books its
-      // pages moved
-      ref
-        ..invalidate(reportHistoryProvider)
-        ..invalidate(reportSummaryProvider)
-        ..invalidate(readingBooksProvider)
-        ..invalidate(readingStatsProvider);
-      // the network is back: the days kept offline can go too
-      await pending.send();
-      return SaveOutcome.sent;
-    } on NetworkException {
-      await pending.keep(
-        DailyReport(
-          date: date.dateOnly,
-          note: draft.note.trim(),
-          submitted: true,
-          entries: draft.entries,
+    }
+    unawaited(pending.send());
+  }
+
+  /// The day on its way to the server: said to wait when the network keeps
+  /// it, as the server has it once there, to be corrected when refused.
+  void _follow(PendingDays? before, PendingDays next) {
+    final draft = state.value;
+    if (draft == null) {
+      return;
+    }
+    final day = date.dateOnly;
+    final gone =
+        (before?.days.contains(day) ?? false) && !next.days.contains(day);
+    if (!gone) {
+      final held = next.held.contains(day);
+      if (draft.pending != held) {
+        state = AsyncData(draft.copyWith(pending: held));
+      }
+      return;
+    }
+    final kept = ref.read(reportsLocalStoreProvider).day(day);
+    if (ref.read(pendingReportsProvider.notifier).refusalOf(day) != null) {
+      _releaseDraft ??= ref.keepAlive().close;
+      state = AsyncData(
+        draft.copyWith(
+          dirty: true,
+          pending: false,
+          submitted: kept?.submitted ?? false,
         ),
       );
-      if (ref.mounted) {
-        state = AsyncData(
-          draft.copyWith(
-            saving: false,
-            dirty: false,
-            submitted: true,
-            pending: true,
-          ),
-        );
-        _saved();
-      }
-      return SaveOutcome.keptOffline;
-    } catch (_) {
-      if (ref.mounted) {
-        state = AsyncData(draft);
-      }
-      rethrow;
+    } else if (draft.dirty || kept == null) {
+      // changed again meanwhile
+      state = AsyncData(draft.copyWith(pending: false));
+    } else {
+      state = AsyncData(_toDraft(kept, draft.standardIds));
     }
   }
 
@@ -230,38 +229,96 @@ class DayReportController extends _$DayReportController {
     }
   }
 
-  /// The day from the server, or the copy kept on the phone without network
-  /// (an empty form when the day was never opened).
+  /// The day from the server, or the copy kept on the phone when it does not
+  /// answer; without network and never opened here, an empty form.
   Future<DailyReport> _loadDay(
     ReportsLocalStore store,
     Future<List<ActivityType>> activities,
   ) async {
+    final api = ref.watch(reportsApiProvider);
+    final pending = ref.read(pendingReportsProvider.notifier);
+    final saves = pending.savesOf(date);
     try {
-      final day = await ref.watch(reportsApiProvider).getDay(date);
-      await store.saveDay(day);
-      return day;
+      return await serverOrCopy(
+        network: () async {
+          final day = await api.getDay(date);
+          if (pending.savesOf(date) != saves) {
+            // saved here meanwhile: this answer is older
+            return store.pending()[date.dateOnly] ?? store.day(date) ?? day;
+          }
+          if (ref.mounted) {
+            await store.saveDay(day);
+          }
+          return day;
+        },
+        // never opened here: the server may have it filled in, an empty form
+        // saved over it would lose that
+        cached: () => _copy = store.day(date),
+        onLate: _refresh,
+      );
     } on NetworkException {
-      return store.day(date) ??
-          DailyReport(
-            date: date.dateOnly,
-            entries: [
-              for (final activity in await activities)
-                ReportEntry(
-                  activityTypeId: activity.id,
-                  code: activity.code,
-                  label: activity.label,
-                  tracksQuantity: activity.tracksQuantity,
-                  quantityUnit: activity.quantityUnit,
-                  tracksDuration: activity.tracksDuration,
-                ),
-            ],
-          );
+      return DailyReport(
+        date: date.dateOnly,
+        entries: [
+          for (final activity in await activities)
+            ReportEntry(
+              activityTypeId: activity.id,
+              code: activity.code,
+              label: activity.label,
+              tracksQuantity: activity.tracksQuantity,
+              quantityUnit: activity.quantityUnit,
+              tracksDuration: activity.tracksDuration,
+            ),
+        ],
+      );
     }
+  }
+
+  /// The answer of the server, come after its copy was shown: what was typed
+  /// since stays, the rest is as the server has it.
+  void _refresh(DailyReport fresh) {
+    final draft = ref.mounted ? state.value : null;
+    if (draft == null) {
+      return;
+    }
+    final server = _toDraft(fresh, draft.standardIds).copyWith(pending: _held);
+    if (!draft.dirty) {
+      state = AsyncData(server);
+      return;
+    }
+    final copy = _copy;
+    final before = {
+      for (final entry in copy?.entries ?? const <ReportEntry>[])
+        entry.activityTypeId: entry,
+    };
+    final now = {
+      for (final entry in draft.entries) entry.activityTypeId: entry,
+    };
+    bool typed(int id) {
+      final (old, mine) = (before[id], now[id]);
+      return mine != null &&
+          (mine.quantity != old?.quantity ||
+              mine.durationMinutes != old?.durationMinutes ||
+              mine.book != old?.book);
+    }
+
+    state = AsyncData(
+      server.copyWith(
+        dirty: true,
+        note: draft.note == (copy?.note ?? '') ? server.note : draft.note,
+        entries: [
+          for (final entry in server.entries)
+            typed(entry.activityTypeId)
+                ? _withValuesOf(now[entry.activityTypeId]!, entry)
+                : entry,
+        ],
+      ),
+    );
   }
 
   void _change(DayDraft Function(DayDraft draft) update) {
     final draft = state.value;
-    if (draft == null || draft.saving) {
+    if (draft == null) {
       return;
     }
     _releaseDraft ??= ref.keepAlive().close;

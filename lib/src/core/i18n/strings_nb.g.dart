@@ -181,6 +181,7 @@ class _Translations$errors$nb extends Translations$errors$fr {
 	@override String get peoplePaid => 'Antall personer i en betalt påmelding kan ikke lenger endres.';
 	@override String get cardsDisabled => 'Kortbetaling er ikke tilgjengelig akkurat nå.';
 	@override String get cardMinimum => 'Dette beløpet er for lavt for kort: betal med mobilpenger.';
+	@override String get changeRefused => 'En endring ble ikke godtatt. Den er angret.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$nb extends Translations$more$fr {
 		other: '${n} dager som ble lagret uten nettverk, er ikke sendt ennå. Hvis du logger ut nå, går de tapt.',
 	);
 	@override String get logoutAnyway => 'Logg ut';
+	@override String get logoutPrayerTitle => 'Bønn er ikke sendt ennå';
+	@override String get logoutPrayerText => 'Endringer i Bønn er ikke sendt ennå. Hvis du logger ut nå, går de tapt.';
 	@override String get logoutSyncTitle => 'Ikke på kontoen din ennå';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n,
 		one: '${n} endring (Bibelen, meditasjoner …) er ikke lagret på kontoen din ennå. Den sendes neste gang du logger inn på denne telefonen.',
@@ -5103,7 +5106,6 @@ class _Translations$finances$offline$nb extends Translations$finances$offline$fr
 		one: '${n} endring venter på nettverk for å bli sendt',
 		other: '${n} endringer venter på nettverk for å bli sendt',
 	);
-	@override String get refused => 'En endring gjort uten nettverk ble ikke godtatt. Den er angret.';
 	@override String get logoutTitle => 'Min økonomi er ikke sendt ennå';
 	@override String get logoutText => 'Endringer gjort uten nettverk i Min økonomi er ikke sendt ennå. Hvis du logger ut nå, går de tapt.';
 }
@@ -6759,6 +6761,7 @@ extension on TranslationsNb {
 			'errors.peoplePaid' => 'Antall personer i en betalt påmelding kan ikke lenger endres.',
 			'errors.cardsDisabled' => 'Kortbetaling er ikke tilgjengelig akkurat nå.',
 			'errors.cardMinimum' => 'Dette beløpet er for lavt for kort: betal med mobilpenger.',
+			'errors.changeRefused' => 'En endring ble ikke godtatt. Den er angret.',
 			'validation.required' => 'Dette feltet er påkrevd',
 			'validation.phoneRequired' => 'Skriv inn nummeret ditt',
 			'validation.passwordRequired' => 'Skriv inn passordet ditt',
@@ -7220,9 +7223,9 @@ extension on TranslationsNb {
 			'newItem.unitHint' => 'personer',
 			'newItem.duration' => 'En varighet',
 			'newItem.durationHint' => 'I timer og minutter',
-			'newItem.noMeasure' => 'Velg minst ett mål: et antall, en varighet eller begge deler.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Velg minst ett mål: et antall, en varighet eller begge deler.',
 			'newItem.preview' => 'Forhåndsvisning i rapporten din',
 			'newItem.previewCode' => 'KODE',
 			'newItem.previewLabel' => 'Navn på punktet',
@@ -7257,6 +7260,8 @@ extension on TranslationsNb {
 			'more.logoutPendingTitle' => 'Dager som ikke er sendt ennå',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} dag som ble lagret uten nettverk, er ikke sendt ennå. Hvis du logger ut nå, går den tapt.', other: '${n} dager som ble lagret uten nettverk, er ikke sendt ennå. Hvis du logger ut nå, går de tapt.', ), 
 			'more.logoutAnyway' => 'Logg ut',
+			'more.logoutPrayerTitle' => 'Bønn er ikke sendt ennå',
+			'more.logoutPrayerText' => 'Endringer i Bønn er ikke sendt ennå. Hvis du logger ut nå, går de tapt.',
 			'more.logoutSyncTitle' => 'Ikke på kontoen din ennå',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} endring (Bibelen, meditasjoner …) er ikke lagret på kontoen din ennå. Den sendes neste gang du logger inn på denne telefonen.', other: '${n} endringer (Bibelen, meditasjoner …) er ikke lagret på kontoen din ennå. De sendes neste gang du logger inn på denne telefonen.', ), 
 			'more.admin' => 'Administrasjon',
@@ -7732,11 +7737,11 @@ extension on TranslationsNb {
 			'premium.activeTitle' => 'Du har Premium',
 			'premium.activeText' => 'Takk for at du støtter CMFI Connect! Widgeten, året ditt, tilbakeblikket, undervisning uten nett og ubegrenset antall punkter er åpnet.',
 			'premium.staffText' => 'Premium er gitt deg som medlem av CMFI Connect-teamet.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, året ditt, undervisning uten nett, ubegrenset antall punkter',
 			'premium.become' => 'Bli Premium',
 			'premium.moreActive' => 'Aktiv',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Lås opp med Premium',
 			'premium.termsShort' => 'Vilkår',
 			'premium.crown' => 'Premium-medlem',
@@ -8246,11 +8251,11 @@ extension on TranslationsNb {
 			'bible.version' => 'Oversettelse',
 			'bible.versions' => 'Bibeloversettelse',
 			'bible.search' => 'Søk i Bibelen',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Et ord, eller «Johannes 3,16»',
 			'bible.searchTip' => 'Søk etter et ord («kjærlighet») eller gå rett til en tekst («Salme 23», «Johannes 3,16»).',
 			'bible.searchNone' => 'Ingen vers inneholder disse ordene.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} vers', other: '${n} vers', ), 
 			'bible.searchLimit' => ({required Object n}) => 'De første ${n} versene',
 			'bible.searchNeedsDownload' => 'For å søke etter ord i hele Bibelen må du laste den ned. Du kan allerede skrive inn en tekst: «Johannes 3,16».',
@@ -8760,11 +8765,11 @@ extension on TranslationsNb {
 			'documents.moreSubtitle' => 'Fellesskapets bibliotek',
 			'documents.search' => 'Søk etter et dokument',
 			'documents.all' => 'Alle',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Ingen dokumenter ennå. Dokumentene fellesskapet publiserer, vises her.',
 			'documents.none' => 'Ingen dokumenter samsvarer med søket ditt.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9274,11 +9279,11 @@ extension on TranslationsNb {
 			'finances.envelopes.utilities' => 'Regninger',
 			'finances.envelopes.leisure' => 'Utflukter',
 			'finances.percent' => ({required Object n}) => '${n} %',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Inntekt',
 			'finances.titheAhead' => 'Tiende: i forkant',
 			'finances.left' => ({required Object amount}) => '${amount} igjen',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} over',
 			'finances.plannedTitle' => ({required Object name}) => 'Planlagt for «${name}»',
 			'finances.plannedLabel' => 'Planlagt beløp denne måneden',
@@ -9632,7 +9637,6 @@ extension on TranslationsNb {
 			'finances.export.doc.kind' => 'Type',
 			'finances.export.doc.detail' => 'Detaljer',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nb'))(n, one: '${n} endring venter på nettverk for å bli sendt', other: '${n} endringer venter på nettverk for å bli sendt', ), 
-			'finances.offline.refused' => 'En endring gjort uten nettverk ble ikke godtatt. Den er angret.',
 			'finances.offline.logoutTitle' => 'Min økonomi er ikke sendt ennå',
 			'finances.offline.logoutText' => 'Endringer gjort uten nettverk i Min økonomi er ikke sendt ennå. Hvis du logger ut nå, går de tapt.',
 			'finances.clear.action' => ({required Object month}) => 'Nullstill ${month}',
@@ -9789,10 +9793,10 @@ extension on TranslationsNb {
 			'journey.steps.tenSouls.title' => 'Ti sjeler fulgt opp',
 			'journey.steps.tenSouls.text' => 'Følg opp 10 personer i oppfølgingen av sjeler.',
 			'journey.steps.soulBaptized.title' => 'En sjel døpt',
-			'journey.steps.soulBaptized.text' => 'Noen du følger opp, blir døpt.',
-			'journey.steps.firstSending.title' => 'Ansvarlig',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.soulBaptized.text' => 'Noen du følger opp, blir døpt.',
+			'journey.steps.firstSending.title' => 'Ansvarlig',
 			'journey.steps.firstSending.text' => 'Send rapporten din til en leder i appen.',
 			'journey.steps.firstEncouragement.title' => 'Oppmuntrer',
 			'journey.steps.firstEncouragement.text' => 'Send et oppmuntrende ord til en disippel.',

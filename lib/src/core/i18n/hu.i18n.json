@@ -53,7 +53,8 @@
     "eventHasPayments": "A tagok már fizettek: előbb térítsd vissza a befizetéseiket az admin oldalon.",
     "peoplePaid": "A fizetett regisztráció létszáma már nem módosítható.",
     "cardsDisabled": "A kártyás fizetés most nem érhető el.",
-    "cardMinimum": "Ez az összeg túl kevés kártyás fizetéshez: fizess mobilpénzzel."
+    "cardMinimum": "Ez az összeg túl kevés kártyás fizetéshez: fizess mobilpénzzel.",
+    "changeRefused": "Egy módosítást nem fogadtak el. Visszavontuk."
   },
   "validation": {
     "required": "Ez a mező kötelező",
@@ -688,6 +689,8 @@
       "other": "{n} hálózat nélkül elmentett nap még nincs elküldve. Ha most kijelentkezel, el fognak veszni."
     },
     "logoutAnyway": "Kijelentkezés",
+    "logoutPrayerTitle": "Az Ima még nincs elküldve",
+    "logoutPrayerText": "Az Ima részben végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek.",
     "logoutSyncTitle": "Még nincs a fiókodban",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} módosítás (Biblia, elmélkedések…) még nincs elmentve a fiókodba. A következő bejelentkezéskor küldjük el erről a telefonról.",
@@ -3719,7 +3722,6 @@
         "one": "{n} módosítás vár a hálózatra, hogy elküldhessük",
         "other": "{n} módosítás vár a hálózatra, hogy elküldhessük"
       },
-      "refused": "Egy hálózat nélkül végzett módosítást nem fogadtak el. Visszavontuk.",
       "logoutTitle": "Pénzügyeim még nincsenek elküldve",
       "logoutText": "A Pénzügyeimben hálózat nélkül végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek."
     },

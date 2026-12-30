@@ -16,7 +16,6 @@ import '../../../core/utils/date_format.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/widgets/adaptive.dart';
 import '../../../core/widgets/adaptive_dialogs.dart';
-import '../../../core/widgets/app_toast.dart';
 import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/skeleton.dart';
@@ -294,10 +293,6 @@ class _MonthPage extends HookConsumerWidget {
     final waiting = ref.watch(financeWaitingProvider);
     final cleared =
         ref.watch(financeClearedProvider) == financeMonthKey(shown.value);
-    // a change made without network that the server refused, undone
-    ref.listen(financeRefusalsProvider, (_, _) {
-      ref.read(toasterProvider).of(context).error(t.offline.refused);
-    });
 
     final data = month.value;
 

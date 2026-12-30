@@ -9,17 +9,23 @@ part of 'prayer_people.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// The user's own lists (those who have not believed yet, believers,
-/// backsliders, co-workers): from the server, or the copy kept on the phone.
+/// backsliders, co-workers): from the server, or the copy kept on the phone,
+/// with the changes that wait to be sent. A change is kept on the phone,
+/// shown at once and sent behind; it never waits for the network.
 
 @ProviderFor(PrayerPeople)
 final prayerPeopleProvider = PrayerPeopleProvider._();
 
 /// The user's own lists (those who have not believed yet, believers,
-/// backsliders, co-workers): from the server, or the copy kept on the phone.
+/// backsliders, co-workers): from the server, or the copy kept on the phone,
+/// with the changes that wait to be sent. A change is kept on the phone,
+/// shown at once and sent behind; it never waits for the network.
 final class PrayerPeopleProvider
     extends $AsyncNotifierProvider<PrayerPeople, List<PrayerPerson>> {
   /// The user's own lists (those who have not believed yet, believers,
-  /// backsliders, co-workers): from the server, or the copy kept on the phone.
+  /// backsliders, co-workers): from the server, or the copy kept on the phone,
+  /// with the changes that wait to be sent. A change is kept on the phone,
+  /// shown at once and sent behind; it never waits for the network.
   PrayerPeopleProvider._()
     : super(
         from: null,
@@ -39,10 +45,12 @@ final class PrayerPeopleProvider
   PrayerPeople create() => PrayerPeople();
 }
 
-String _$prayerPeopleHash() => r'f4b33cb83f6d96ae941c88169fc36540a5b7386a';
+String _$prayerPeopleHash() => r'1e3a2b91ea26365d608bc3b9a5ea0511bda561dc';
 
 /// The user's own lists (those who have not believed yet, believers,
-/// backsliders, co-workers): from the server, or the copy kept on the phone.
+/// backsliders, co-workers): from the server, or the copy kept on the phone,
+/// with the changes that wait to be sent. A change is kept on the phone,
+/// shown at once and sent behind; it never waits for the network.
 
 abstract class _$PrayerPeople extends $AsyncNotifier<List<PrayerPerson>> {
   FutureOr<List<PrayerPerson>> build();

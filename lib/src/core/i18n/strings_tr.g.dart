@@ -181,6 +181,7 @@ class _Translations$errors$tr extends Translations$errors$fr {
 	@override String get peoplePaid => 'Ücretli bir kayıttaki kişi sayısı artık değiştirilemez.';
 	@override String get cardsDisabled => 'Kartla ödeme şu anda kullanılamıyor.';
 	@override String get cardMinimum => 'Bu tutar kart için çok düşük: mobil para ile öde.';
+	@override String get changeRefused => 'Bir değişiklik kabul edilmedi. Geri alındı.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$tr extends Translations$more$fr {
 		other: 'Ağ yokken kaydedilen ${n} gün henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.',
 	);
 	@override String get logoutAnyway => 'Çıkış yap';
+	@override String get logoutPrayerTitle => 'Dua henüz gönderilmedi';
+	@override String get logoutPrayerText => 'Dua bölümünde yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.';
 	@override String get logoutSyncTitle => 'Henüz hesabında değil';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
 		one: '${n} değişiklik (Kutsal Kitap, tefekkürler…) henüz hesabına kaydedilmedi. Bu telefonda bir sonraki girişinde gönderilecek.',
@@ -5107,7 +5110,6 @@ class _Translations$finances$offline$tr extends Translations$finances$offline$fr
 		one: '${n} değişiklik gönderilmek için ağı bekliyor',
 		other: '${n} değişiklik gönderilmek için ağı bekliyor',
 	);
-	@override String get refused => 'Ağ olmadan yapılan bir değişiklik kabul edilmedi. Geri alındı.';
 	@override String get logoutTitle => 'Finanslarım henüz gönderilmedi';
 	@override String get logoutText => 'Finanslarım\'da ağ olmadan yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.';
 }
@@ -6763,6 +6765,7 @@ extension on TranslationsTr {
 			'errors.peoplePaid' => 'Ücretli bir kayıttaki kişi sayısı artık değiştirilemez.',
 			'errors.cardsDisabled' => 'Kartla ödeme şu anda kullanılamıyor.',
 			'errors.cardMinimum' => 'Bu tutar kart için çok düşük: mobil para ile öde.',
+			'errors.changeRefused' => 'Bir değişiklik kabul edilmedi. Geri alındı.',
 			'validation.required' => 'Bu alan zorunlu',
 			'validation.phoneRequired' => 'Numaranı gir',
 			'validation.passwordRequired' => 'Parolanı gir',
@@ -7224,9 +7227,9 @@ extension on TranslationsTr {
 			'newItem.unitHint' => 'kişi',
 			'newItem.duration' => 'Bir süre',
 			'newItem.durationHint' => 'Saat ve dakika olarak',
-			'newItem.noMeasure' => 'En az bir ölçü seç: miktar, süre ya da ikisi.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'En az bir ölçü seç: miktar, süre ya da ikisi.',
 			'newItem.preview' => 'Raporunda önizleme',
 			'newItem.previewCode' => 'KOD',
 			'newItem.previewLabel' => 'Öğe adı',
@@ -7261,6 +7264,8 @@ extension on TranslationsTr {
 			'more.logoutPendingTitle' => 'Henüz gönderilmeyen günler',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Ağ yokken kaydedilen ${n} gün henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacak.', other: 'Ağ yokken kaydedilen ${n} gün henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.', ), 
 			'more.logoutAnyway' => 'Çıkış yap',
+			'more.logoutPrayerTitle' => 'Dua henüz gönderilmedi',
+			'more.logoutPrayerText' => 'Dua bölümünde yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.',
 			'more.logoutSyncTitle' => 'Henüz hesabında değil',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} değişiklik (Kutsal Kitap, tefekkürler…) henüz hesabına kaydedilmedi. Bu telefonda bir sonraki girişinde gönderilecek.', other: '${n} değişiklik (Kutsal Kitap, tefekkürler…) henüz hesabına kaydedilmedi. Bu telefonda bir sonraki girişinde gönderilecek.', ), 
 			'more.admin' => 'Yönetim',
@@ -7736,11 +7741,11 @@ extension on TranslationsTr {
 			'premium.activeTitle' => 'Premium üyesisin',
 			'premium.activeText' => 'CMFI Connect\'e destek olduğun için teşekkürler! Widget, yılın, özetin, çevrimdışı öğretiler ve sınırsız öğe açıldı.',
 			'premium.staffText' => 'Premium, CMFI Connect ekibinin bir üyesi olarak sana sunuluyor.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, yılın, çevrimdışı öğretiler, sınırsız öğe',
 			'premium.become' => 'Premium ol',
 			'premium.moreActive' => 'Etkin',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Premium ile aç',
 			'premium.termsShort' => 'Koşullar',
 			'premium.crown' => 'Premium üye',
@@ -8250,11 +8255,11 @@ extension on TranslationsTr {
 			'bible.version' => 'Çeviri',
 			'bible.versions' => 'Kutsal Kitap çevirisi',
 			'bible.search' => 'Kutsal Kitap\'ta ara',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Bir sözcük ya da "Yuhanna 3:16"',
 			'bible.searchTip' => 'Bir sözcük ara ("sevgi") ya da doğrudan bir bölüme git ("Mezmur 23", "Yuhanna 3:16").',
 			'bible.searchNone' => 'Bu sözcükleri içeren ayet yok.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} ayet', other: '${n} ayet', ), 
 			'bible.searchLimit' => ({required Object n}) => 'İlk ${n} ayet',
 			'bible.searchNeedsDownload' => 'Tüm Kutsal Kitap\'ta sözcük aramak için indir. Bir bölüm yazmak şimdiden mümkün: "Yuhanna 3:16".',
@@ -8764,11 +8769,11 @@ extension on TranslationsTr {
 			'documents.moreSubtitle' => 'Cemaatin kitaplığı',
 			'documents.search' => 'Belge ara',
 			'documents.all' => 'Tümü',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Henüz belge yok. Cemaatin yayımladığı belgeler burada görünecek.',
 			'documents.none' => 'Aramanla eşleşen belge yok.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9278,11 +9283,11 @@ extension on TranslationsTr {
 			'finances.envelopes.utilities' => 'Faturalar',
 			'finances.envelopes.leisure' => 'Gezmeler',
 			'finances.percent' => ({required Object n}) => '%${n}',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Gelir',
 			'finances.titheAhead' => 'Ondalık: öndesin',
 			'finances.left' => ({required Object amount}) => '${amount} kaldı',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} aşıldı',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” için planlanan',
 			'finances.plannedLabel' => 'Bu ay planlanan tutar',
@@ -9640,7 +9645,6 @@ extension on TranslationsTr {
 			'finances.export.doc.kind' => 'Tür',
 			'finances.export.doc.detail' => 'Ayrıntı',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} değişiklik gönderilmek için ağı bekliyor', other: '${n} değişiklik gönderilmek için ağı bekliyor', ), 
-			'finances.offline.refused' => 'Ağ olmadan yapılan bir değişiklik kabul edilmedi. Geri alındı.',
 			'finances.offline.logoutTitle' => 'Finanslarım henüz gönderilmedi',
 			'finances.offline.logoutText' => 'Finanslarım\'da ağ olmadan yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.',
 			'finances.clear.action' => ({required Object month}) => '${month} ayını sıfırla',
@@ -9793,10 +9797,10 @@ extension on TranslationsTr {
 			'journey.steps.lyricsShared.title' => 'Paylaşılan bir ilahi',
 			'journey.steps.lyricsShared.text' => 'Bir ilahinin sözlerini paylaş.',
 			'journey.steps.firstSoul.title' => 'Tohum eken',
-			'journey.steps.firstSoul.text' => 'İlk canını takip et.',
-			'journey.steps.tenSouls.title' => 'On can takip edildi',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.firstSoul.text' => 'İlk canını takip et.',
+			'journey.steps.tenSouls.title' => 'On can takip edildi',
 			'journey.steps.tenSouls.text' => 'Can takibinde 10 kişiyi takip et.',
 			'journey.steps.soulBaptized.title' => 'Vaftiz olan bir can',
 			'journey.steps.soulBaptized.text' => 'Takip ettiğin biri vaftize ulaşır.',

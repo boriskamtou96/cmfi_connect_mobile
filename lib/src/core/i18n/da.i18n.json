@@ -53,7 +53,8 @@
     "eventHasPayments": "Medlemmer har betalt: tilbagebetal først deres betalinger fra administrationssiden.",
     "peoplePaid": "Antallet af personer i en betalt tilmelding kan ikke længere ændres.",
     "cardsDisabled": "Kortbetaling er ikke tilgængelig lige nu.",
-    "cardMinimum": "Dette beløb er for lille til kort: betal med mobile money."
+    "cardMinimum": "Dette beløb er for lille til kort: betal med mobile money.",
+    "changeRefused": "En ændring blev ikke accepteret. Den er fortrudt."
   },
   "validation": {
     "required": "Dette felt er påkrævet",
@@ -688,6 +689,8 @@
       "other": "{n} dage gemt uden netværk er endnu ikke sendt. Hvis du logger ud nu, går de tabt."
     },
     "logoutAnyway": "Log ud",
+    "logoutPrayerTitle": "Bøn er ikke sendt endnu",
+    "logoutPrayerText": "Ændringer i Bøn er ikke sendt endnu. Hvis du logger ud nu, går de tabt.",
     "logoutSyncTitle": "Endnu ikke på din konto",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} ændring (Bibel, meditationer…) er endnu ikke gemt på din konto. Den bliver sendt, næste gang du logger ind på denne telefon.",
@@ -3717,7 +3720,6 @@
         "one": "{n} ændring venter på netværk for at blive sendt",
         "other": "{n} ændringer venter på netværk for at blive sendt"
       },
-      "refused": "En ændring lavet uden netværk blev ikke accepteret. Den er fortrudt.",
       "logoutTitle": "Min økonomi er ikke sendt endnu",
       "logoutText": "Ændringer lavet uden netværk i Min økonomi er ikke sendt endnu. Hvis du logger ud nu, går de tabt."
     },

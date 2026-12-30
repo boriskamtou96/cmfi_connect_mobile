@@ -3,34 +3,53 @@ import 'dart:async';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/network/app_exception.dart';
+import '../../../core/network/fetch_policy.dart';
 import '../../../core/services/app_log.dart';
+import '../../../core/sync/refused_changes.dart';
 import '../../members/domain/member.dart';
 import '../domain/prayer.dart';
 import '../infrastructure/prayer_api.dart';
 import '../infrastructure/prayer_local_store.dart';
+import 'prayer_sending.dart';
 
 part 'importunities.g.dart';
 
-/// The importunity topics the user prays for or is invited to. The
-/// proclamations counted without network are added to what the server says,
-/// and sent as soon as it comes back.
+/// The importunity topics the user prays for or is invited to: from the
+/// server, or the copy kept on the phone. The proclamations counted and not
+/// sent yet are added to what the server says.
 @Riverpod(keepAlive: true)
 class Importunities extends _$Importunities {
+  /// Goes up each time the server answers with a topic (a count sent, a
+  /// topic created…): a list read before it is older.
+  var _epoch = 0;
+
   @override
   Future<List<Importunity>> build() async {
     final store = ref.watch(prayerLocalStoreProvider);
-    await sendCounts();
-    try {
-      final topics = await ref.watch(prayerApiProvider).importunities();
-      await store.saveImportunities(topics);
-      return _withPending(topics);
-    } on NetworkException {
-      final cached = store.importunities();
-      if (cached == null) {
-        rethrow;
-      }
-      return _withPending(cached);
-    }
+    final api = ref.watch(prayerApiProvider);
+    final topics = await serverOrCopy(
+      network: () async {
+        while (true) {
+          await sendCounts();
+          final epoch = _epoch;
+          final topics = await api.importunities();
+          if (!ref.mounted) {
+            return topics;
+          }
+          if (epoch == _epoch) {
+            await store.saveImportunities(topics);
+            return topics;
+          }
+        }
+      },
+      cached: store.importunities,
+      onLate: (topics) {
+        if (ref.mounted) {
+          state = AsyncData(_withPending(topics));
+        }
+      },
+    );
+    return ref.mounted ? _withPending(topics) : topics;
   }
 
   /// Creates a topic; throws an AppException on failure.
@@ -170,18 +189,27 @@ class Importunities extends _$Importunities {
     } else {
       pending[topic.id] = waiting;
     }
-    await store.savePendingCounts(pending);
-    if (ref.mounted) {
-      state = AsyncData([
-        for (final other in state.value ?? const <Importunity>[])
-          other.id == topic.id
-              ? other.copyWith(
-                  total: other.total + amount,
-                  myCount: other.myCount + amount,
-                )
-              : other,
-      ]);
+    // the store has them at once: a sending under way sees them
+    final writing = store.savePendingCounts(pending);
+    _add(topic.id, amount);
+    await writing;
+  }
+
+  /// [amount] more proclamations shown on the topic [id].
+  void _add(int id, int amount) {
+    final topics = state.value;
+    if (topics == null) {
+      return;
     }
+    state = AsyncData([
+      for (final topic in topics)
+        topic.id == id
+            ? topic.copyWith(
+                total: topic.total + amount,
+                myCount: topic.myCount + amount,
+              )
+            : topic,
+    ]);
   }
 
   /// Proclamations of [id] not sent yet.
@@ -189,43 +217,71 @@ class Importunities extends _$Importunities {
       ref.read(prayerLocalStoreProvider).pendingCounts()[id] ?? 0;
 
   /// Sends the proclamations counted on the phone. Without network they
-  /// wait; refused for good (topic closed, deleted…) they are dropped.
-  Future<void> sendCounts() async {
+  /// wait; refused for good (topic closed, deleted…) they are dropped, and
+  /// [RefusedChanges] says it.
+  Future<void> sendCounts() {
+    if (ref.read(prayerLocalStoreProvider).pendingCounts().isEmpty) {
+      return Future.value();
+    }
+    return ref.read(prayerSendingProvider).counts.run(_sendAll);
+  }
+
+  Future<void> _sendAll() async {
+    if (!ref.mounted) {
+      return;
+    }
     final store = ref.read(prayerLocalStoreProvider);
-    final pending = store.pendingCounts();
-    for (final entry in pending.entries.toList()) {
-      var left = entry.value;
+    final api = ref.read(prayerApiProvider);
+    // the topics the server failed on: next time
+    final failed = <int>{};
+    while (true) {
+      // read again each time: more may be counted while these are sent
+      final waiting = store
+          .pendingCounts()
+          .entries
+          .where((entry) => !failed.contains(entry.key))
+          .firstOrNull;
+      if (waiting == null) {
+        return;
+      }
+      final id = waiting.key;
       try {
         // the server takes 10 000 at most at once (given or taken back)
-        while (left != 0) {
-          final amount = left.clamp(-10000, 10000);
-          final topic = await ref
-              .read(prayerApiProvider)
-              .count(entry.key, amount);
-          left -= amount;
-          final now = store.pendingCounts()..[entry.key] = left;
-          await store.savePendingCounts(now);
-          if (left == 0 && ref.mounted && state.hasValue) {
-            await _show(topic);
-          }
+        final amount = waiting.value.clamp(-10000, 10000);
+        final topic = await api.count(id, amount);
+        final now = store.pendingCounts();
+        if (now[id] case final counted?) {
+          // those counted meanwhile wait for the next turn
+          await store.savePendingCounts(now..[id] = counted - amount);
         }
-      } on NetworkException {
-        return;
-      } on UnauthorizedException {
-        // the session ended: kept until the next sign-in
-        return;
+        if (ref.mounted && state.hasValue) {
+          await _show(topic);
+        }
       } on UnknownException catch (error, stack) {
         AppLog.error(error, stack, reason: 'proclamations not sent: kept');
         return;
       } on ApiException catch (error, stack) {
+        if (error.isTemporary) {
+          failed.add(id);
+          AppLog.error(error, stack, reason: 'proclamations not sent: kept');
+          continue;
+        }
         // the topic is gone or closed: these proclamations can't be counted
+        final now = store.pendingCounts();
+        final lost = now.remove(id) ?? 0;
         AppLog.error(
           error,
           stack,
-          reason: '$left proclamations refused (${error.code}): dropped',
+          reason: '$lost proclamations refused (${error.code}): dropped',
         );
-        final now = store.pendingCounts()..remove(entry.key);
         await store.savePendingCounts(now);
+        if (ref.mounted) {
+          _add(id, -lost);
+          ref.read(refusedChangesProvider.notifier).tell();
+        }
+      } on AppException {
+        // no network, or the session ended: kept
+        return;
       }
     }
   }
@@ -237,21 +293,34 @@ class Importunities extends _$Importunities {
     return topic;
   }
 
-  List<Importunity> _withPending(List<Importunity> topics) {
+  /// [topics] of the server with the proclamations it does not know yet.
+  List<Importunity> _withPending(List<Importunity> topics) =>
+      _withCounts(topics, 1);
+
+  List<Importunity> _withCounts(List<Importunity> topics, int sign) {
     final pending = ref.read(prayerLocalStoreProvider).pendingCounts();
     return [
       for (final topic in topics)
         switch (pending[topic.id]) {
           final amount? when amount != 0 => topic.copyWith(
-            total: topic.total + amount,
-            myCount: topic.myCount + amount,
+            total: topic.total + amount * sign,
+            myCount: topic.myCount + amount * sign,
           ),
           _ => topic,
         },
     ];
   }
 
+  /// The copy of the phone is the server's: without what waits, added again
+  /// each time the copy is shown.
+  Future<void> _keep(List<Importunity> topics) => ref
+      .read(prayerLocalStoreProvider)
+      .saveImportunities(_withCounts(topics, -1));
+
   Future<void> _show(Importunity topic) async {
+    if (!ref.mounted) {
+      return;
+    }
     final shown = _withPending([topic]).single;
     final topics = [...?state.value];
     final at = topics.indexWhere((other) => other.id == topic.id);
@@ -260,23 +329,24 @@ class Importunities extends _$Importunities {
     } else {
       topics[at] = shown;
     }
-    if (ref.mounted) {
-      state = AsyncData(topics);
-    }
-    await ref.read(prayerLocalStoreProvider).saveImportunities(topics);
+    _epoch++;
+    state = AsyncData(topics);
+    await _keep(topics);
   }
 
   Future<void> _forget(int id) async {
+    if (!ref.mounted) {
+      return;
+    }
     final topics = [
       for (final other in state.value ?? const <Importunity>[])
         if (other.id != id) other,
     ];
-    if (ref.mounted) {
-      state = AsyncData(topics);
-    }
+    _epoch++;
+    state = AsyncData(topics);
     final store = ref.read(prayerLocalStoreProvider);
-    await store.saveImportunities(topics);
     await store.savePendingCounts(store.pendingCounts()..remove(id));
+    await _keep(topics);
   }
 }
 

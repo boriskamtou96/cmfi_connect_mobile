@@ -181,6 +181,7 @@ class _Translations$errors$el extends Translations$errors$fr {
 	@override String get peoplePaid => 'Ο αριθμός των ατόμων σε μια εγγραφή επί πληρωμή δεν μπορεί πια να αλλάξει.';
 	@override String get cardsDisabled => 'Η πληρωμή με κάρτα δεν είναι διαθέσιμη αυτή τη στιγμή.';
 	@override String get cardMinimum => 'Αυτό το ποσό είναι πολύ μικρό για κάρτα: πλήρωσε με mobile money.';
+	@override String get changeRefused => 'Μια αλλαγή δεν έγινε δεκτή. Αναιρέθηκε.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$el extends Translations$more$fr {
 		other: '${n} ημέρες που αποθηκεύτηκαν χωρίς δίκτυο δεν έχουν σταλεί ακόμη. Αν αποσυνδεθείς τώρα, θα χαθούν.',
 	);
 	@override String get logoutAnyway => 'Αποσύνδεση';
+	@override String get logoutPrayerTitle => 'Η Προσευχή δεν έχει σταλεί ακόμα';
+	@override String get logoutPrayerText => 'Αλλαγές στην Προσευχή δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς τώρα, θα χαθούν.';
 	@override String get logoutSyncTitle => 'Δεν είναι ακόμη στον λογαριασμό σου';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
 		one: '${n} αλλαγή (Βίβλος, περισυλλογές…) δεν έχει αποθηκευτεί ακόμη στον λογαριασμό σου. Θα σταλεί την επόμενη φορά που θα συνδεθείς σε αυτό το τηλέφωνο.',
@@ -5106,7 +5109,6 @@ class _Translations$finances$offline$el extends Translations$finances$offline$fr
 		one: '${n} αλλαγή περιμένει το δίκτυο για να σταλεί',
 		other: '${n} αλλαγές περιμένουν το δίκτυο για να σταλούν',
 	);
-	@override String get refused => 'Μια αλλαγή χωρίς δίκτυο δεν έγινε δεκτή. Αναιρέθηκε.';
 	@override String get logoutTitle => 'Τα οικονομικά μου δεν έχουν σταλεί ακόμα';
 	@override String get logoutText => 'Αλλαγές που έγιναν χωρίς δίκτυο στα Οικονομικά μου δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς τώρα, θα χαθούν.';
 }
@@ -6762,6 +6764,7 @@ extension on TranslationsEl {
 			'errors.peoplePaid' => 'Ο αριθμός των ατόμων σε μια εγγραφή επί πληρωμή δεν μπορεί πια να αλλάξει.',
 			'errors.cardsDisabled' => 'Η πληρωμή με κάρτα δεν είναι διαθέσιμη αυτή τη στιγμή.',
 			'errors.cardMinimum' => 'Αυτό το ποσό είναι πολύ μικρό για κάρτα: πλήρωσε με mobile money.',
+			'errors.changeRefused' => 'Μια αλλαγή δεν έγινε δεκτή. Αναιρέθηκε.',
 			'validation.required' => 'Αυτό το πεδίο είναι υποχρεωτικό',
 			'validation.phoneRequired' => 'Γράψε τον αριθμό σου',
 			'validation.passwordRequired' => 'Γράψε τον κωδικό σου',
@@ -7223,9 +7226,9 @@ extension on TranslationsEl {
 			'newItem.unitHint' => 'άτομα',
 			'newItem.duration' => 'Μια διάρκεια',
 			'newItem.durationHint' => 'Σε ώρες και λεπτά',
-			'newItem.noMeasure' => 'Διάλεξε τουλάχιστον ένα μέτρο: μια ποσότητα, μια διάρκεια ή και τα δύο.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Διάλεξε τουλάχιστον ένα μέτρο: μια ποσότητα, μια διάρκεια ή και τα δύο.',
 			'newItem.preview' => 'Προεπισκόπηση στην αναφορά σου',
 			'newItem.previewCode' => 'ΚΩΔΙΚΟΣ',
 			'newItem.previewLabel' => 'Όνομα στοιχείου',
@@ -7260,6 +7263,8 @@ extension on TranslationsEl {
 			'more.logoutPendingTitle' => 'Ημέρες που δεν έχουν σταλεί ακόμη',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} ημέρα που αποθηκεύτηκε χωρίς δίκτυο δεν έχει σταλεί ακόμη. Αν αποσυνδεθείς τώρα, θα χαθεί.', other: '${n} ημέρες που αποθηκεύτηκαν χωρίς δίκτυο δεν έχουν σταλεί ακόμη. Αν αποσυνδεθείς τώρα, θα χαθούν.', ), 
 			'more.logoutAnyway' => 'Αποσύνδεση',
+			'more.logoutPrayerTitle' => 'Η Προσευχή δεν έχει σταλεί ακόμα',
+			'more.logoutPrayerText' => 'Αλλαγές στην Προσευχή δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς τώρα, θα χαθούν.',
 			'more.logoutSyncTitle' => 'Δεν είναι ακόμη στον λογαριασμό σου',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} αλλαγή (Βίβλος, περισυλλογές…) δεν έχει αποθηκευτεί ακόμη στον λογαριασμό σου. Θα σταλεί την επόμενη φορά που θα συνδεθείς σε αυτό το τηλέφωνο.', other: '${n} αλλαγές (Βίβλος, περισυλλογές…) δεν έχουν αποθηκευτεί ακόμη στον λογαριασμό σου. Θα σταλούν την επόμενη φορά που θα συνδεθείς σε αυτό το τηλέφωνο.', ), 
 			'more.admin' => 'Διαχείριση',
@@ -7735,11 +7740,11 @@ extension on TranslationsEl {
 			'premium.activeTitle' => 'Έχεις Premium',
 			'premium.activeText' => 'Ευχαριστούμε που στηρίζεις το CMFI Connect! Το widget, η χρονιά σου, ο απολογισμός σου, οι διδασκαλίες εκτός σύνδεσης και τα απεριόριστα στοιχεία είναι ανοιχτά.',
 			'premium.staffText' => 'Το Premium σου προσφέρεται ως μέλος της ομάδας του CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, η χρονιά σου, διδασκαλίες εκτός σύνδεσης, απεριόριστα στοιχεία',
 			'premium.become' => 'Γίνε Premium',
 			'premium.moreActive' => 'Ενεργό',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Ξεκλείδωσε με το Premium',
 			'premium.termsShort' => 'Όροι',
 			'premium.crown' => 'Μέλος Premium',
@@ -8249,11 +8254,11 @@ extension on TranslationsEl {
 			'bible.version' => 'Μετάφραση',
 			'bible.versions' => 'Μετάφραση της Βίβλου',
 			'bible.search' => 'Αναζήτηση στη Βίβλο',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Μια λέξη ή «Ιωάννης 3:16»',
 			'bible.searchTip' => 'Ψάξε μια λέξη («αγάπη») ή πήγαινε κατευθείαν σε ένα χωρίο («Ψαλμός 23», «Ιωάννης 3:16»).',
 			'bible.searchNone' => 'Κανένας στίχος δεν περιέχει αυτές τις λέξεις.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} στίχος', other: '${n} στίχοι', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Οι πρώτοι ${n} στίχοι',
 			'bible.searchNeedsDownload' => 'Για να αναζητήσεις λέξεις σε ολόκληρη τη Βίβλο, κατέβασέ την. Μπορείς ήδη να γράψεις ένα χωρίο: «Ιωάννης 3:16».',
@@ -8763,11 +8768,11 @@ extension on TranslationsEl {
 			'documents.moreSubtitle' => 'Η βιβλιοθήκη της κοινότητας',
 			'documents.search' => 'Αναζήτηση εγγράφου',
 			'documents.all' => 'Όλα',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Δεν υπάρχει ακόμη έγγραφο. Τα έγγραφα που δημοσιεύει η κοινότητα θα εμφανίζονται εδώ.',
 			'documents.none' => 'Κανένα έγγραφο δεν ταιριάζει με την αναζήτησή σου.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9277,11 +9282,11 @@ extension on TranslationsEl {
 			'finances.envelopes.utilities' => 'Λογαριασμοί',
 			'finances.envelopes.leisure' => 'Έξοδοι',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Εισόδημα',
 			'finances.titheAhead' => 'Δέκατο: σε προπορεία',
 			'finances.left' => ({required Object amount}) => 'Απομένουν ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Υπέρβαση κατά ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Προγραμματισμένο για «${name}»',
 			'finances.plannedLabel' => 'Προγραμματισμένο ποσό αυτόν τον μήνα',
@@ -9638,7 +9643,6 @@ extension on TranslationsEl {
 			'finances.export.doc.kind' => 'Είδος',
 			'finances.export.doc.detail' => 'Λεπτομέρειες',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} αλλαγή περιμένει το δίκτυο για να σταλεί', other: '${n} αλλαγές περιμένουν το δίκτυο για να σταλούν', ), 
-			'finances.offline.refused' => 'Μια αλλαγή χωρίς δίκτυο δεν έγινε δεκτή. Αναιρέθηκε.',
 			'finances.offline.logoutTitle' => 'Τα οικονομικά μου δεν έχουν σταλεί ακόμα',
 			'finances.offline.logoutText' => 'Αλλαγές που έγιναν χωρίς δίκτυο στα Οικονομικά μου δεν έχουν σταλεί ακόμα. Αν αποσυνδεθείς τώρα, θα χαθούν.',
 			'finances.clear.action' => ({required Object month}) => 'Μηδενισμός: ${month}',
@@ -9792,10 +9796,10 @@ extension on TranslationsEl {
 			'journey.steps.lyricsShared.text' => 'Κοινοποίησε τους στίχους ενός ύμνου.',
 			'journey.steps.firstSoul.title' => 'Σπορέας',
 			'journey.steps.firstSoul.text' => 'Παρακολούθησε την πρώτη σου ψυχή.',
-			'journey.steps.tenSouls.title' => 'Δέκα ψυχές υπό παρακολούθηση',
-			'journey.steps.tenSouls.text' => 'Παρακολούθησε 10 άτομα στην παρακολούθηση ψυχών.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.tenSouls.title' => 'Δέκα ψυχές υπό παρακολούθηση',
+			'journey.steps.tenSouls.text' => 'Παρακολούθησε 10 άτομα στην παρακολούθηση ψυχών.',
 			'journey.steps.soulBaptized.title' => 'Μια ψυχή βαπτισμένη',
 			'journey.steps.soulBaptized.text' => 'Κάποιος που παρακολουθείς φτάνει στο βάπτισμα.',
 			'journey.steps.firstSending.title' => 'Υπόλογος',

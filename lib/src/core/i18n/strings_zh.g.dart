@@ -181,6 +181,7 @@ class Translations$errors$zh extends Translations$errors$fr {
 	@override String get peoplePaid => '已付款报名的人数不能再更改。';
 	@override String get cardsDisabled => '银行卡付款暂不可用。';
 	@override String get cardMinimum => '这个金额太小，无法用银行卡支付：请用手机钱包支付。';
+	@override String get changeRefused => '一项更改未被接受，已被撤销。';
 }
 
 // Path: validation
@@ -563,6 +564,8 @@ class Translations$more$zh extends Translations$more$fr {
 		other: '有 ${n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。',
 	);
 	@override String get logoutAnyway => '仍然退出';
+	@override String get logoutPrayerTitle => '祷告尚未发送';
+	@override String get logoutPrayerText => '在“祷告”中所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。';
 	@override String get logoutSyncTitle => '尚未保存到你的账户';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '有 ${n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。',
@@ -4971,7 +4974,6 @@ class Translations$finances$offline$zh extends Translations$finances$offline$fr 
 	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 项更改正在等待网络以便发送',
 	);
-	@override String get refused => '一项在没有网络时做的更改未被接受，已被撤销。';
 	@override String get logoutTitle => '我的财务尚未发送';
 	@override String get logoutText => '在没有网络时于“我的财务”所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。';
 }
@@ -6600,6 +6602,7 @@ extension on TranslationsZh {
 			'errors.peoplePaid' => '已付款报名的人数不能再更改。',
 			'errors.cardsDisabled' => '银行卡付款暂不可用。',
 			'errors.cardMinimum' => '这个金额太小，无法用银行卡支付：请用手机钱包支付。',
+			'errors.changeRefused' => '一项更改未被接受，已被撤销。',
 			'validation.required' => '此项为必填',
 			'validation.phoneRequired' => '请输入你的号码',
 			'validation.passwordRequired' => '请输入你的密码',
@@ -7061,9 +7064,9 @@ extension on TranslationsZh {
 			'newItem.unitHint' => '人',
 			'newItem.duration' => '时长',
 			'newItem.durationHint' => '以小时和分钟计',
-			'newItem.noMeasure' => '请至少选择一项：数量、时长，或两者都选。',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => '请至少选择一项：数量、时长，或两者都选。',
 			'newItem.preview' => '在汇报中的预览',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => '项目名称',
@@ -7098,6 +7101,8 @@ extension on TranslationsZh {
 			'more.logoutPendingTitle' => '还有未发送的汇报',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。', ), 
 			'more.logoutAnyway' => '仍然退出',
+			'more.logoutPrayerTitle' => '祷告尚未发送',
+			'more.logoutPrayerText' => '在“祷告”中所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。',
 			'more.logoutSyncTitle' => '尚未保存到你的账户',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。', ), 
 			'more.admin' => '管理',
@@ -7573,11 +7578,11 @@ extension on TranslationsZh {
 			'premium.activeTitle' => '你已拥有 Premium',
 			'premium.activeText' => '感谢支持 CMFI Connect！小组件、你的一年、年度回顾、离线教导和无限项目已开启。',
 			'premium.staffText' => '你是 CMFI Connect 团队的成员，Premium 免费为你开放。',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => '小组件、你的一年、离线教导、无限项目',
 			'premium.become' => '成为 Premium 会员',
 			'premium.moreActive' => '已开启',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => '用 Premium 解锁',
 			'premium.termsShort' => '条款',
 			'premium.crown' => '高级版会员',
@@ -8087,11 +8092,11 @@ extension on TranslationsZh {
 			'bible.version' => '译本',
 			'bible.versions' => '圣经译本',
 			'bible.search' => '搜索圣经',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => '一个词，或“约翰福音 3:16”',
 			'bible.searchTip' => '搜索一个词（“爱”），或直接前往经文（“诗篇 23”、“约翰福音 3:16”）。',
 			'bible.searchNone' => '没有经文包含这些词。',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 节经文', ), 
 			'bible.searchLimit' => ({required Object n}) => '前 ${n} 节经文',
 			'bible.searchNeedsDownload' => '下载这本圣经后，即可在全书中搜索词语。现在已经可以输入经文：“约翰福音 3:16”。',
@@ -8601,11 +8606,11 @@ extension on TranslationsZh {
 			'documents.moreSubtitle' => '团契的资料库',
 			'documents.search' => '搜索文件',
 			'documents.all' => '全部',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => '暂无文件。团契发布的文件会显示在这里。',
 			'documents.none' => '没有符合搜索的文件。',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9115,11 +9120,11 @@ extension on TranslationsZh {
 			'finances.envelopes.utilities' => '账单',
 			'finances.envelopes.leisure' => '外出',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => '收入',
 			'finances.titheAhead' => '十一：已提前',
 			'finances.left' => ({required Object amount}) => '剩余 ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '超出 ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}”的计划',
 			'finances.plannedLabel' => '本月计划金额',
@@ -9473,7 +9478,6 @@ extension on TranslationsZh {
 			'finances.export.doc.kind' => '类别',
 			'finances.export.doc.detail' => '明细',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 项更改正在等待网络以便发送', ), 
-			'finances.offline.refused' => '一项在没有网络时做的更改未被接受，已被撤销。',
 			'finances.offline.logoutTitle' => '我的财务尚未发送',
 			'finances.offline.logoutText' => '在没有网络时于“我的财务”所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。',
 			'finances.clear.action' => ({required Object month}) => '将${month}清零',
@@ -9630,10 +9634,10 @@ extension on TranslationsZh {
 			'journey.steps.tenSouls.title' => '跟进十个灵魂',
 			'journey.steps.tenSouls.text' => '在灵魂跟进中跟进 10 个人。',
 			'journey.steps.soulBaptized.title' => '一个灵魂受洗',
-			'journey.steps.soulBaptized.text' => '你跟进的人受洗了。',
-			'journey.steps.firstSending.title' => '交账',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.soulBaptized.text' => '你跟进的人受洗了。',
+			'journey.steps.firstSending.title' => '交账',
 			'journey.steps.firstSending.text' => '在应用中把报告发给属灵带领者。',
 			'journey.steps.firstEncouragement.title' => '鼓励者',
 			'journey.steps.firstEncouragement.text' => '给门徒发送一句鼓励的话。',

@@ -20,6 +20,7 @@ import '../../../core/services/push_messaging.dart';
 import '../../../core/services/social_photo.dart';
 import '../../../core/session/session.dart';
 import '../../../core/sync/account_sync.dart';
+import '../../../core/sync/refused_changes.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../../../core/widgets/app_toast.dart';
 import '../../../routing/app_router.dart';
@@ -43,6 +44,7 @@ import '../../journey/presentation/journey_watcher.dart';
 import '../../notifications/application/inbox.dart';
 import '../../notifications/application/push_registration.dart';
 import '../../prayer/application/importunities.dart';
+import '../../prayer/application/pending_prayer.dart';
 import '../../prayer/application/prayer_topics.dart';
 import '../../prayer/application/retreat_reminders.dart';
 import '../../prayer/application/retreats.dart';
@@ -569,10 +571,8 @@ class SignedInTasks extends HookConsumerWidget {
       }
 
       // what was prayed without network
-      void sendPrayer() {
-        unawaited(ref.read(retreatLogProvider.notifier).sendPending());
-        unawaited(ref.read(importunitiesProvider.notifier).sendCounts());
-      }
+      void sendPrayer() =>
+          unawaited(ref.read(pendingPrayerProvider.notifier).send());
 
       unawaited(pending.send());
       sendPrayer();
@@ -659,6 +659,27 @@ class SignedInTasks extends HookConsumerWidget {
         lifecycle.dispose();
         links.close();
       };
+    }, const []);
+
+    // a change kept on the phone, then refused by the server and undone:
+    // said wherever the member is by then
+    useEffect(() {
+      DateTime? said;
+      final refusals = ref.listenManual(refusedChangesProvider, (_, _) {
+        final now = DateTime.now();
+        // what followed from it is refused with it: said once
+        if (!context.mounted ||
+            (said != null &&
+                now.difference(said!) < const Duration(seconds: 5))) {
+          return;
+        }
+        said = now;
+        ref
+            .read(toasterProvider)
+            .of(context)
+            .error(context.t.errors.changeRefused);
+      });
+      return refusals.close;
     }, const []);
 
     // the new version, offered once; the one Google Play downloaded,

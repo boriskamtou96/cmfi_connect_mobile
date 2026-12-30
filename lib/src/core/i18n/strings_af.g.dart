@@ -181,6 +181,7 @@ class _Translations$errors$af extends Translations$errors$fr {
 	@override String get peoplePaid => 'Die aantal mense van \'n betaalde inskrywing kan nie meer verander nie.';
 	@override String get cardsDisabled => 'Kaartbetaling is nou nie beskikbaar nie.';
 	@override String get cardMinimum => 'Hierdie bedrag is te klein vir \'n kaart: betaal met mobiele geld.';
+	@override String get changeRefused => '\'n Verandering is nie aanvaar nie. Dit is ongedaan gemaak.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$af extends Translations$more$fr {
 		other: '${n} dae wat sonder netwerk gestoor is, is nog nie gestuur nie. As jy nou uitteken, sal hulle verlore gaan.',
 	);
 	@override String get logoutAnyway => 'Teken uit';
+	@override String get logoutPrayerTitle => 'Gebed nog nie gestuur nie';
+	@override String get logoutPrayerText => 'Veranderinge in Gebed is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan.';
 	@override String get logoutSyncTitle => 'Nog nie op jou rekening nie';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
 		one: '${n} verandering (Bybel, meditasies…) is nog nie op jou rekening gestoor nie. Dit sal gestuur word die volgende keer dat jy op hierdie foon aanteken.',
@@ -5106,7 +5109,6 @@ class _Translations$finances$offline$af extends Translations$finances$offline$fr
 		one: '${n} verandering wag vir die netwerk om gestuur te word',
 		other: '${n} veranderinge wag vir die netwerk om gestuur te word',
 	);
-	@override String get refused => '\'n Verandering wat sonder netwerk gemaak is, is nie aanvaar nie. Dit is ongedaan gemaak.';
 	@override String get logoutTitle => 'My finansies nog nie gestuur nie';
 	@override String get logoutText => 'Veranderinge wat sonder netwerk in My finansies gemaak is, is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan.';
 }
@@ -6762,6 +6764,7 @@ extension on TranslationsAf {
 			'errors.peoplePaid' => 'Die aantal mense van \'n betaalde inskrywing kan nie meer verander nie.',
 			'errors.cardsDisabled' => 'Kaartbetaling is nou nie beskikbaar nie.',
 			'errors.cardMinimum' => 'Hierdie bedrag is te klein vir \'n kaart: betaal met mobiele geld.',
+			'errors.changeRefused' => '\'n Verandering is nie aanvaar nie. Dit is ongedaan gemaak.',
 			'validation.required' => 'Hierdie veld is verpligtend',
 			'validation.phoneRequired' => 'Voer jou nommer in',
 			'validation.passwordRequired' => 'Voer jou wagwoord in',
@@ -7223,9 +7226,9 @@ extension on TranslationsAf {
 			'newItem.unitHint' => 'mense',
 			'newItem.duration' => '\'n Duur',
 			'newItem.durationHint' => 'In ure en minute',
-			'newItem.noMeasure' => 'Kies minstens een maatstaf: \'n hoeveelheid, \'n duur of albei.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Kies minstens een maatstaf: \'n hoeveelheid, \'n duur of albei.',
 			'newItem.preview' => 'Voorskou in jou verslag',
 			'newItem.previewCode' => 'KODE',
 			'newItem.previewLabel' => 'Itemnaam',
@@ -7260,6 +7263,8 @@ extension on TranslationsAf {
 			'more.logoutPendingTitle' => 'Dae nog nie gestuur nie',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} dag wat sonder netwerk gestoor is, is nog nie gestuur nie. As jy nou uitteken, sal dit verlore gaan.', other: '${n} dae wat sonder netwerk gestoor is, is nog nie gestuur nie. As jy nou uitteken, sal hulle verlore gaan.', ), 
 			'more.logoutAnyway' => 'Teken uit',
+			'more.logoutPrayerTitle' => 'Gebed nog nie gestuur nie',
+			'more.logoutPrayerText' => 'Veranderinge in Gebed is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan.',
 			'more.logoutSyncTitle' => 'Nog nie op jou rekening nie',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} verandering (Bybel, meditasies…) is nog nie op jou rekening gestoor nie. Dit sal gestuur word die volgende keer dat jy op hierdie foon aanteken.', other: '${n} veranderinge (Bybel, meditasies…) is nog nie op jou rekening gestoor nie. Hulle sal gestuur word die volgende keer dat jy op hierdie foon aanteken.', ), 
 			'more.admin' => 'Administrasie',
@@ -7735,11 +7740,11 @@ extension on TranslationsAf {
 			'premium.activeTitle' => 'Jy het Premium',
 			'premium.activeText' => 'Dankie dat jy CMFI Connect ondersteun! Die legstuk, jou jaar, jou oorsig, leringe sonder internet en onbeperkte items is oop.',
 			'premium.staffText' => 'Premium word aan jou aangebied as lid van die CMFI Connect-span.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Legstuk, jou jaar, leringe sonder internet, onbeperkte items',
 			'premium.become' => 'Kry Premium',
 			'premium.moreActive' => 'Aktief',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Ontsluit met Premium',
 			'premium.termsShort' => 'Voorwaardes',
 			'premium.crown' => 'Premium-lid',
@@ -8249,11 +8254,11 @@ extension on TranslationsAf {
 			'bible.version' => 'Vertaling',
 			'bible.versions' => 'Bybelvertaling',
 			'bible.search' => 'Soek in die Bybel',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => '\'n Woord, of "Johannes 3:16"',
 			'bible.searchTip' => 'Soek \'n woord ("liefde") of gaan reguit na \'n gedeelte ("Psalm 23", "Johannes 3:16").',
 			'bible.searchNone' => 'Geen vers bevat hierdie woorde nie.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} vers', other: '${n} verse', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Die eerste ${n} verse',
 			'bible.searchNeedsDownload' => 'Om na woorde in die hele Bybel te soek, laai dit af. Jy kan reeds \'n gedeelte tik: "Johannes 3:16".',
@@ -8763,11 +8768,11 @@ extension on TranslationsAf {
 			'documents.moreSubtitle' => 'Die gemeenskap se biblioteek',
 			'documents.search' => 'Soek \'n dokument',
 			'documents.all' => 'Almal',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Nog geen dokument nie. Die dokumente wat die gemeenskap publiseer, sal hier wys.',
 			'documents.none' => 'Geen dokument stem met jou soektog ooreen nie.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9277,11 +9282,11 @@ extension on TranslationsAf {
 			'finances.envelopes.utilities' => 'Rekeninge',
 			'finances.envelopes.leisure' => 'Uitstappies',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Inkomste',
 			'finances.titheAhead' => 'Tiende: vooruit',
 			'finances.left' => ({required Object amount}) => '${amount} oor',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} oor die perk',
 			'finances.plannedTitle' => ({required Object name}) => 'Beplan vir “${name}”',
 			'finances.plannedLabel' => 'Bedrag beplan hierdie maand',
@@ -9638,7 +9643,6 @@ extension on TranslationsAf {
 			'finances.export.doc.kind' => 'Soort',
 			'finances.export.doc.detail' => 'Besonderhede',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} verandering wag vir die netwerk om gestuur te word', other: '${n} veranderinge wag vir die netwerk om gestuur te word', ), 
-			'finances.offline.refused' => '\'n Verandering wat sonder netwerk gemaak is, is nie aanvaar nie. Dit is ongedaan gemaak.',
 			'finances.offline.logoutTitle' => 'My finansies nog nie gestuur nie',
 			'finances.offline.logoutText' => 'Veranderinge wat sonder netwerk in My finansies gemaak is, is nog nie gestuur nie. As jy nou afmeld, sal hulle verlore gaan.',
 			'finances.clear.action' => ({required Object month}) => 'Stel ${month} terug na nul',
@@ -9792,10 +9796,10 @@ extension on TranslationsAf {
 			'journey.steps.lyricsShared.text' => 'Deel die woorde van \'n lied.',
 			'journey.steps.firstSoul.title' => 'Saaier',
 			'journey.steps.firstSoul.text' => 'Volg jou eerste siel op.',
-			'journey.steps.tenSouls.title' => 'Tien siele opgevolg',
-			'journey.steps.tenSouls.text' => 'Volg 10 mense op in siele-opvolg.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.tenSouls.title' => 'Tien siele opgevolg',
+			'journey.steps.tenSouls.text' => 'Volg 10 mense op in siele-opvolg.',
 			'journey.steps.soulBaptized.title' => '\'n Siel gedoop',
 			'journey.steps.soulBaptized.text' => 'Iemand wat jy opvolg, word gedoop.',
 			'journey.steps.firstSending.title' => 'Verantwoordbaar',

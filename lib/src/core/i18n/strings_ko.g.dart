@@ -181,6 +181,7 @@ class _Translations$errors$ko extends Translations$errors$fr {
 	@override String get peoplePaid => '결제가 끝난 등록은 인원수를 바꿀 수 없어요.';
 	@override String get cardsDisabled => '카드 결제는 지금 사용할 수 없어요.';
 	@override String get cardMinimum => '카드로 결제하기에는 금액이 너무 적어요. 모바일 머니로 결제해 주세요.';
+	@override String get changeRefused => '변경이 받아들여지지 않아 취소되었어요.';
 }
 
 // Path: validation
@@ -563,6 +564,8 @@ class _Translations$more$ko extends Translations$more$fr {
 		other: '네트워크 없이 저장한 ${n}일치 기록을 아직 보내지 못했어요. 지금 로그아웃하면 사라져요.',
 	);
 	@override String get logoutAnyway => '로그아웃';
+	@override String get logoutPrayerTitle => '기도가 아직 전송되지 않았어요';
+	@override String get logoutPrayerText => '기도에서 한 변경이 아직 전송되지 않았어요. 지금 로그아웃하면 사라져요.';
 	@override String get logoutSyncTitle => '아직 계정에 저장되지 않았어요';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '변경 사항 ${n}개(성경, 묵상…)가 아직 계정에 저장되지 않았어요. 다음에 이 휴대폰에서 로그인할 때 전송돼요.',
@@ -4965,7 +4968,6 @@ class _Translations$finances$offline$ko extends Translations$finances$offline$fr
 	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '${n}개의 변경 사항이 전송을 위해 네트워크를 기다리고 있어요',
 	);
-	@override String get refused => '네트워크 없이 한 변경이 받아들여지지 않아 취소되었어요.';
 	@override String get logoutTitle => '내 재정이 아직 전송되지 않았어요';
 	@override String get logoutText => '네트워크 없이 내 재정에서 한 변경이 아직 전송되지 않았어요. 지금 로그아웃하면 사라져요.';
 }
@@ -6594,6 +6596,7 @@ extension on TranslationsKo {
 			'errors.peoplePaid' => '결제가 끝난 등록은 인원수를 바꿀 수 없어요.',
 			'errors.cardsDisabled' => '카드 결제는 지금 사용할 수 없어요.',
 			'errors.cardMinimum' => '카드로 결제하기에는 금액이 너무 적어요. 모바일 머니로 결제해 주세요.',
+			'errors.changeRefused' => '변경이 받아들여지지 않아 취소되었어요.',
 			'validation.required' => '필수 항목이에요',
 			'validation.phoneRequired' => '번호를 입력해 주세요',
 			'validation.passwordRequired' => '비밀번호를 입력해 주세요',
@@ -7055,9 +7058,9 @@ extension on TranslationsKo {
 			'newItem.unitHint' => '명',
 			'newItem.duration' => '시간',
 			'newItem.durationHint' => '시간과 분 단위',
-			'newItem.noMeasure' => '수량, 시간 또는 둘 다, 하나 이상 선택해 주세요.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => '수량, 시간 또는 둘 다, 하나 이상 선택해 주세요.',
 			'newItem.preview' => '보고서에서 보이는 모습',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => '항목 이름',
@@ -7092,6 +7095,8 @@ extension on TranslationsKo {
 			'more.logoutPendingTitle' => '아직 전송 안 된 기록',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '네트워크 없이 저장한 ${n}일치 기록을 아직 보내지 못했어요. 지금 로그아웃하면 사라져요.', ), 
 			'more.logoutAnyway' => '로그아웃',
+			'more.logoutPrayerTitle' => '기도가 아직 전송되지 않았어요',
+			'more.logoutPrayerText' => '기도에서 한 변경이 아직 전송되지 않았어요. 지금 로그아웃하면 사라져요.',
 			'more.logoutSyncTitle' => '아직 계정에 저장되지 않았어요',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '변경 사항 ${n}개(성경, 묵상…)가 아직 계정에 저장되지 않았어요. 다음에 이 휴대폰에서 로그인할 때 전송돼요.', ), 
 			'more.admin' => '관리',
@@ -7567,11 +7572,11 @@ extension on TranslationsKo {
 			'premium.activeTitle' => 'Premium 이용 중이에요',
 			'premium.activeText' => 'CMFI Connect를 후원해 주셔서 감사해요! 위젯, 한 해 돌아보기, 오프라인 말씀, 항목 무제한을 모두 쓸 수 있어요.',
 			'premium.staffText' => 'CMFI Connect 팀원으로서 Premium을 제공해 드려요.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => '위젯, 한 해 돌아보기, 오프라인 말씀, 항목 무제한',
 			'premium.become' => 'Premium 시작하기',
 			'premium.moreActive' => '이용 중',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Premium으로 열기',
 			'premium.termsShort' => '약관',
 			'premium.crown' => 'Premium 회원',
@@ -8081,11 +8086,11 @@ extension on TranslationsKo {
 			'bible.version' => '번역본',
 			'bible.versions' => '성경 번역본',
 			'bible.search' => '성경 검색',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => '단어 또는 "요한복음 3:16"',
 			'bible.searchTip' => '단어("사랑")를 검색하거나 구절("시편 23", "요한복음 3:16")로 바로 이동해 보세요.',
 			'bible.searchNone' => '이 단어가 들어간 구절이 없어요.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}구절', ), 
 			'bible.searchLimit' => ({required Object n}) => '처음 ${n}구절',
 			'bible.searchNeedsDownload' => '성경 전체에서 단어를 검색하려면 먼저 내려받아 주세요. 구절은 지금도 입력할 수 있어요: "요한복음 3:16".',
@@ -8595,11 +8600,11 @@ extension on TranslationsKo {
 			'documents.moreSubtitle' => '공동체의 자료실',
 			'documents.search' => '문서 검색',
 			'documents.all' => '전체',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => '아직 문서가 없어요. 공동체가 올린 문서가 여기에 나타나요.',
 			'documents.none' => '검색과 일치하는 문서가 없어요.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9109,11 +9114,11 @@ extension on TranslationsKo {
 			'finances.envelopes.utilities' => '공과금',
 			'finances.envelopes.leisure' => '외출',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => '수입',
 			'finances.titheAhead' => '십일조: 미리 드림',
 			'finances.left' => ({required Object amount}) => '${amount} 남음',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} 초과',
 			'finances.plannedTitle' => ({required Object name}) => '“${name}” 계획',
 			'finances.plannedLabel' => '이번 달 계획 금액',
@@ -9474,7 +9479,6 @@ extension on TranslationsKo {
 			'finances.export.doc.kind' => '종류',
 			'finances.export.doc.detail' => '내용',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}개의 변경 사항이 전송을 위해 네트워크를 기다리고 있어요', ), 
-			'finances.offline.refused' => '네트워크 없이 한 변경이 받아들여지지 않아 취소되었어요.',
 			'finances.offline.logoutTitle' => '내 재정이 아직 전송되지 않았어요',
 			'finances.offline.logoutText' => '네트워크 없이 내 재정에서 한 변경이 아직 전송되지 않았어요. 지금 로그아웃하면 사라져요.',
 			'finances.clear.action' => ({required Object month}) => '${month} 초기화',
@@ -9624,10 +9628,10 @@ extension on TranslationsKo {
 			'journey.steps.fourRetreats.text' => '같은 날 수양회 4개를 모두 하세요.',
 			'journey.steps.planDone.title' => '계획 완주',
 			'journey.steps.planDone.text' => '성경 읽기 계획을 마치세요.',
-			'journey.steps.lyricsShared.title' => '나눈 찬양',
-			'journey.steps.lyricsShared.text' => '찬송가 가사를 공유하세요.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.lyricsShared.title' => '나눈 찬양',
+			'journey.steps.lyricsShared.text' => '찬송가 가사를 공유하세요.',
 			'journey.steps.firstSoul.title' => '씨 뿌리는 사람',
 			'journey.steps.firstSoul.text' => '첫 영혼을 돌보세요.',
 			'journey.steps.tenSouls.title' => '열 영혼 돌봄',

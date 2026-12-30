@@ -53,7 +53,8 @@
     "eventHasPayments": "Jäsenet ovat maksaneet: palauta ensin heidän maksunsa ylläpitosivustolla.",
     "peoplePaid": "Maksetun ilmoittautumisen henkilömäärää ei voi enää muuttaa.",
     "cardsDisabled": "Korttimaksu ei ole käytettävissä juuri nyt.",
-    "cardMinimum": "Summa on liian pieni korttimaksuun: maksa mobiilirahalla."
+    "cardMinimum": "Summa on liian pieni korttimaksuun: maksa mobiilirahalla.",
+    "changeRefused": "Muutosta ei hyväksytty. Se peruttiin."
   },
   "validation": {
     "required": "Tämä kenttä on pakollinen",
@@ -688,6 +689,8 @@
       "other": "{n} ilman verkkoyhteyttä tallennettua päivää ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne katoavat."
     },
     "logoutAnyway": "Kirjaudu ulos",
+    "logoutPrayerTitle": "Rukousta ei ole vielä lähetetty",
+    "logoutPrayerText": "Rukous-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään.",
     "logoutSyncTitle": "Ei vielä tililläsi",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} muutos (Raamattu, mietiskelyt…) ei ole vielä tallennettu tilillesi. Se lähetetään, kun kirjaudut seuraavan kerran sisään tällä puhelimella.",
@@ -3717,7 +3720,6 @@
         "one": "{n} muutos odottaa verkkoa lähettämistä varten",
         "other": "{n} muutosta odottaa verkkoa lähettämistä varten"
       },
-      "refused": "Ilman verkkoa tehtyä muutosta ei hyväksytty. Se peruttiin.",
       "logoutTitle": "Talouteni ei vielä lähetetty",
       "logoutText": "Ilman verkkoa Talouteni-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään."
     },

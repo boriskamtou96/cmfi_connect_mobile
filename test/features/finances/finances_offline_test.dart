@@ -4,6 +4,7 @@ import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/session/session.dart';
 import 'package:cmfi_connect/src/core/storage/local_store.dart';
 import 'package:cmfi_connect/src/core/storage/offline_store.dart';
+import 'package:cmfi_connect/src/core/sync/refused_changes.dart';
 import 'package:cmfi_connect/src/features/finances/application/finance_ledger.dart';
 import 'package:cmfi_connect/src/features/finances/application/finances.dart';
 import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
@@ -90,6 +91,7 @@ void main() {
       await app.container
           .read(financeMonthControllerProvider(december).notifier)
           .add(income(150000));
+      await tester.pumpAndSettle();
       var month = await readMonth(app, december);
       expect(month.entries.single.amount, 150000);
       expect(month.report.income, 150000);
@@ -164,13 +166,12 @@ void main() {
     final app = await launch(tester, server: server, store: store);
     await readMonth(app, december);
 
-    await expectLater(
-      app.container
-          .read(financeMonthControllerProvider(december).notifier)
-          .add(income(150000)),
-      throwsA(anything),
-    );
+    await app.container
+        .read(financeMonthControllerProvider(december).notifier)
+        .add(income(150000));
+    await tester.pumpAndSettle();
 
+    expect(app.container.read(refusedChangesProvider), 1);
     expect((await readMonth(app, december)).entries, isEmpty);
     expect(app.container.read(financeWaitingProvider), 0);
   });
@@ -186,13 +187,13 @@ void main() {
     await app.container
         .read(financeMonthControllerProvider(december).notifier)
         .add(income(150000));
-    expect(app.container.read(financeRefusalsProvider), 0);
+    expect(app.container.read(refusedChangesProvider), 0);
 
     server.offline = false;
     app.network.controller.add(true);
     await tester.pumpAndSettle();
 
-    expect(app.container.read(financeRefusalsProvider), 1);
+    expect(app.container.read(refusedChangesProvider), 1);
     expect((await readMonth(app, december)).entries, isEmpty);
   });
 
@@ -207,6 +208,7 @@ void main() {
     await app.container
         .read(financeMonthControllerProvider(december).notifier)
         .add(income(150000));
+    await tester.pumpAndSettle();
     expect(app.container.read(financeWaitingProvider), 1);
     expect((await readMonth(app, december)).report.income, 150000);
 
@@ -227,6 +229,7 @@ void main() {
     await app.container
         .read(financeMonthControllerProvider(december).notifier)
         .add(income(150000));
+    await tester.pumpAndSettle();
     expect(server.entries, hasLength(1), reason: 'noted, answer lost');
     expect(app.container.read(financeWaitingProvider), 1);
 
@@ -282,6 +285,7 @@ void main() {
       Debt(creditor: 'Banque', amount: 80000, startedOn: DateTime(2026, 11)),
     );
     await debts.pay(3, 50000, DateTime(2026, 12, 5));
+    await tester.pumpAndSettle();
     for (
       var i = 0;
       i < 5 && app.container.read(financeWaitingProvider) > 0;

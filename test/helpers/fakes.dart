@@ -518,8 +518,14 @@ class FakeActivitiesApi implements ActivitiesApi {
   /// No network: every call fails like a lost connection.
   bool offline = false;
 
+  /// The network is there but nothing answers (see [silentNetwork]).
+  bool silent = false;
+
   @override
   Future<List<ActivityType>> list() async {
+    if (silent) {
+      await silentNetwork();
+    }
     if (offline) {
       throw const NetworkException();
     }
@@ -724,6 +730,14 @@ class FakeReadingApi implements ReadingApi {
   }
 }
 
+/// A network that is there but does not answer (a weak signal, a Wi-Fi
+/// without internet): the call hangs as long as the app's own client waits
+/// (`dioProvider`), then fails.
+Future<void> silentNetwork() async {
+  await Future<void>.delayed(const Duration(seconds: 15));
+  throw const NetworkException();
+}
+
 /// Stores the saved days in memory, like the API would.
 class FakeReportsApi implements ReportsApi {
   FakeReportsApi({this.activities = sampleActivities});
@@ -733,7 +747,16 @@ class FakeReportsApi implements ReportsApi {
   /// No network: every call fails like a lost connection.
   bool offline = false;
 
-  void _online() {
+  /// The network is there but nothing answers (see [silentNetwork]).
+  bool silent = false;
+
+  /// The next PUTs of a day refused by the server, with it.
+  AppException? refusal;
+
+  Future<void> _online() async {
+    if (silent) {
+      await silentNetwork();
+    }
     if (offline) {
       throw const NetworkException();
     }
@@ -762,7 +785,7 @@ class FakeReportsApi implements ReportsApi {
     if (dayDelay > Duration.zero) {
       await Future<void>.delayed(dayDelay);
     }
-    _online();
+    await _online();
     final saved = days[date];
     final values = {
       for (final entry in saved?.entries ?? const <ReportEntry>[])
@@ -785,6 +808,9 @@ class FakeReportsApi implements ReportsApi {
   /// The share of the goals sent with each saved day (null: no goals).
   final goalPercents = <DateTime, int?>{};
 
+  /// A slow network: each day saved takes it.
+  Duration saveDelay = Duration.zero;
+
   @override
   Future<DailyReport> saveDay(
     DateTime date, {
@@ -792,7 +818,13 @@ class FakeReportsApi implements ReportsApi {
     required List<ReportEntry> entries,
     int? goalPercent,
   }) async {
-    _online();
+    if (saveDelay > Duration.zero) {
+      await Future<void>.delayed(saveDelay);
+    }
+    await _online();
+    if (refusal case final refusal?) {
+      throw refusal;
+    }
     goalPercents[date] = goalPercent;
     final report = DailyReport(
       date: date,
@@ -810,7 +842,7 @@ class FakeReportsApi implements ReportsApi {
     required DateTime from,
     required DateTime to,
   }) async {
-    _online();
+    await _online();
     return days.values
         .where((day) => !day.date.isBefore(from) && !day.date.isAfter(to))
         .toList()
@@ -822,7 +854,7 @@ class FakeReportsApi implements ReportsApi {
     required DateTime from,
     required DateTime to,
   }) async {
-    _online();
+    await _online();
     final inRange = await history(from: from, to: to);
     return ReportSummary(
       from: from,
@@ -2035,6 +2067,16 @@ class FakePrayerApi implements PrayerApi {
   /// No network: every call fails like a lost connection.
   bool offline = false;
 
+  /// The network is there but nothing answers (see [silentNetwork]).
+  bool silent = false;
+
+  /// A slow network: each count sent takes it.
+  Duration countDelay = Duration.zero;
+
+  /// The answer of the next person added is lost on the way back: the
+  /// server did it, the phone hears nothing.
+  bool answerLost = false;
+
   final retreatList = <RetreatRecord>[];
   final deletedRetreats = <(DateTime, RetreatMoment)>[];
   final markedPrayed = <List<int>>[];
@@ -2063,20 +2105,20 @@ class FakePrayerApi implements PrayerApi {
 
   @override
   Future<String> shareLink(int id) async {
-    _online();
+    await _online();
     sharedLinks.add(id);
     return 'abcdefgh234567ab';
   }
 
   @override
   Future<void> resetLink(int id) async {
-    _online();
+    await _online();
     resetLinks.add(id);
   }
 
   @override
   Future<Importunity> linkedImportunity(String code) async {
-    _online();
+    await _online();
     return linkedTopics[code] ??
         (throw const ApiException(status: 404, code: 'NOT_FOUND', message: ''));
   }
@@ -2097,7 +2139,10 @@ class FakePrayerApi implements PrayerApi {
   /// Every call fails with it (a session that ended, a server error…).
   AppException? failure;
 
-  void _online() {
+  Future<void> _online() async {
+    if (silent) {
+      await silentNetwork();
+    }
     if (offline) {
       throw const NetworkException();
     }
@@ -2111,13 +2156,13 @@ class FakePrayerApi implements PrayerApi {
     required DateTime day,
     bool archive = false,
   }) async {
-    _online();
+    await _online();
     return archive ? const [] : [...topicList];
   }
 
   @override
   Future<PrayerTopic> topic(int id, {required DateTime day}) async {
-    _online();
+    await _online();
     return topicList.firstWhere((topic) => topic.id == id);
   }
 
@@ -2126,7 +2171,7 @@ class FakePrayerApi implements PrayerApi {
 
   @override
   Future<Uint8List> document(String url) async {
-    _online();
+    await _online();
     documents.add(url);
     // "%PDF"
     return Uint8List.fromList(const [0x25, 0x50, 0x44, 0x46]);
@@ -2134,7 +2179,7 @@ class FakePrayerApi implements PrayerApi {
 
   @override
   Future<List<PrayerPerson>> people() async {
-    _online();
+    await _online();
     return [...peopleList];
   }
 
@@ -2144,7 +2189,7 @@ class FakePrayerApi implements PrayerApi {
     required String name,
     String note = '',
   }) async {
-    _online();
+    await _online();
     final person = PrayerPerson(
       id: _nextId++,
       list: list,
@@ -2152,12 +2197,16 @@ class FakePrayerApi implements PrayerApi {
       note: note,
     );
     peopleList.add(person);
+    if (answerLost) {
+      answerLost = false;
+      throw const NetworkException();
+    }
     return person;
   }
 
   @override
   Future<PrayerPerson> updatePerson(PrayerPerson person) async {
-    _online();
+    await _online();
     final at = peopleList.indexWhere((other) => other.id == person.id);
     peopleList[at] = person;
     return person;
@@ -2165,7 +2214,7 @@ class FakePrayerApi implements PrayerApi {
 
   @override
   Future<void> deletePerson(int id) async {
-    _online();
+    await _online();
     peopleList.removeWhere((person) => person.id == id);
   }
 
@@ -2174,7 +2223,7 @@ class FakePrayerApi implements PrayerApi {
     List<int> ids, {
     required DateTime day,
   }) async {
-    _online();
+    await _online();
     markedPrayed.add(ids);
     for (final (i, person) in peopleList.indexed) {
       if (ids.contains(person.id)) {
@@ -2189,7 +2238,7 @@ class FakePrayerApi implements PrayerApi {
     required DateTime from,
     required DateTime to,
   }) async {
-    _online();
+    await _online();
     return [...retreatList];
   }
 
@@ -2204,13 +2253,13 @@ class FakePrayerApi implements PrayerApi {
   Future<RetreatPresence> presence(DateTime day) async {
     presenceAsked.add(day);
     await presenceWait?.future;
-    _online();
+    await _online();
     return presenceAnswer;
   }
 
   @override
   Future<void> saveRetreat(RetreatRecord record) async {
-    _online();
+    await _online();
     retreatList
       ..removeWhere(
         (other) => other.day == record.day && other.moment == record.moment,
@@ -2220,7 +2269,7 @@ class FakePrayerApi implements PrayerApi {
 
   @override
   Future<void> deleteRetreat(DateTime day, RetreatMoment moment) async {
-    _online();
+    await _online();
     deletedRetreats.add((day, moment));
     retreatList.removeWhere(
       (record) => record.day == day && record.moment == moment,
@@ -2229,13 +2278,13 @@ class FakePrayerApi implements PrayerApi {
 
   @override
   Future<List<Importunity>> importunities() async {
-    _online();
+    await _online();
     return [...importunityList];
   }
 
   @override
   Future<Importunity> importunity(int id) async {
-    _online();
+    await _online();
     return importunityList.firstWhere((topic) => topic.id == id);
   }
 
@@ -2254,7 +2303,7 @@ class FakePrayerApi implements PrayerApi {
     String description = '',
     int? goal,
   }) async {
-    _online();
+    await _online();
     final topic = Importunity(
       id: _nextId++,
       title: title,
@@ -2277,7 +2326,7 @@ class FakePrayerApi implements PrayerApi {
     required int? goal,
     required ImportunityStatus status,
   }) async {
-    _online();
+    await _online();
     final topic = (await importunity(id)).copyWith(
       title: title,
       description: description,
@@ -2290,13 +2339,16 @@ class FakePrayerApi implements PrayerApi {
 
   @override
   Future<void> deleteImportunity(int id) async {
-    _online();
+    await _online();
     importunityList.removeWhere((topic) => topic.id == id);
   }
 
   @override
   Future<Importunity> count(int id, int amount) async {
-    _online();
+    if (countDelay > Duration.zero) {
+      await Future<void>.delayed(countDelay);
+    }
+    await _online();
     counts.add((id, amount));
     final topic = await importunity(id);
     final total = topic.total + amount;
@@ -2317,7 +2369,7 @@ class FakePrayerApi implements PrayerApi {
     List<String> usernames = const [],
     bool family = false,
   }) async {
-    _online();
+    await _online();
     invitations.add((id: id, usernames: usernames, family: family));
     final count = usernames.length + (family ? spiritualFamily.members : 0);
     _put((await importunity(id)).copyWith(invited: count));
@@ -2326,7 +2378,7 @@ class FakePrayerApi implements PrayerApi {
 
   @override
   Future<Importunity?> answer(int id, {required bool join}) async {
-    _online();
+    await _online();
     final topic = await importunity(id);
     if (!join) {
       importunityList.removeWhere((other) => other.id == id);
@@ -2342,13 +2394,13 @@ class FakePrayerApi implements PrayerApi {
 
   @override
   Future<void> leave(int id) async {
-    _online();
+    await _online();
     importunityList.removeWhere((topic) => topic.id == id);
   }
 
   @override
   Future<PrayerFamily> family() async {
-    _online();
+    await _online();
     return spiritualFamily;
   }
 
@@ -2369,7 +2421,7 @@ class FakePrayerApi implements PrayerApi {
   /// Like the server: their pending invitations to the user are removed.
   @override
   Future<void> block(String username) async {
-    _online();
+    await _online();
     final member = _member(username);
     if (!blockedList.any((other) => other.username == username)) {
       blockedList.add(member);
@@ -2381,13 +2433,13 @@ class FakePrayerApi implements PrayerApi {
 
   @override
   Future<void> unblock(String username) async {
-    _online();
+    await _online();
     blockedList.removeWhere((member) => member.username == username);
   }
 
   @override
   Future<List<MemberCard>> blocked() async {
-    _online();
+    await _online();
     return [...blockedList];
   }
 
@@ -2398,7 +2450,7 @@ class FakePrayerApi implements PrayerApi {
     int? importunityId,
     String comment = '',
   }) async {
-    _online();
+    await _online();
     _member(username);
     reports.add((
       username: username,
@@ -4509,6 +4561,9 @@ class FakeFinancesApi implements FinancesApi {
   final debtList = <Debt>[];
   var offline = false;
 
+  /// The network is there but nothing answers (see [silentNetwork]).
+  var silent = false;
+
   /// "saveProfile", "addEntry"…: each call that reached the server.
   final calls = <String>[];
   var starterEnvelopes = <StarterEnvelope>[];
@@ -4540,13 +4595,20 @@ class FakeFinancesApi implements FinancesApi {
   /// server that breaks down midway.
   final failAt = <String, int>{};
 
-  void _check(String call) {
+  /// 'updateEnvelope': 2 makes that call fail from the second one on, until
+  /// it is taken out: a server down for a while.
+  final failFrom = <String, int>{};
+
+  Future<void> _check(String call) async {
+    if (silent) {
+      await silentNetwork();
+    }
     if (offline) {
       throw const NetworkException();
     }
     calls.add(call);
     final count = calls.where((c) => c == call).length;
-    if (failAt[call] == count) {
+    if (failAt[call] == count || count >= (failFrom[call] ?? count + 1)) {
       throw const ApiException(
         status: 500,
         code: 'INTERNAL',
@@ -4573,7 +4635,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<FinanceProfile?> profile() async {
-    _check('profile');
+    await _check('profile');
     return savedProfile;
   }
 
@@ -4582,7 +4644,7 @@ class FakeFinancesApi implements FinancesApi {
     FinanceProfile profile, {
     List<StarterEnvelope> starterEnvelopes = const [],
   }) async {
-    _check('saveProfile');
+    await _check('saveProfile');
     final before = savedProfile;
     if (before != null &&
         before.currency != profile.currency &&
@@ -4670,7 +4732,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<FinanceMonth> month(DateTime month) async {
-    _check('month');
+    await _check('month');
     monthsAsked.add(financeMonthKey(month));
     if (unreadable.contains(financeMonthKey(month))) {
       throw const ApiException(
@@ -4774,7 +4836,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<FinanceEntry> addEntry(FinanceEntry entry, {String? clientId}) async {
-    _check('addEntry');
+    await _check('addEntry');
     final made = _made(clientId);
     if (made != null) {
       return entries.firstWhere((e) => e.id == made);
@@ -4822,7 +4884,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<FinanceEntry> updateEntry(FinanceEntry entry) async {
-    _check('updateEntry');
+    await _check('updateEntry');
     final index = entries.indexWhere((e) => e.id == entry.id);
     entries[index] = entry;
     return entry;
@@ -4830,13 +4892,13 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<void> deleteEntry(int id) async {
-    _check('deleteEntry');
+    await _check('deleteEntry');
     entries.removeWhere((e) => e.id == id);
   }
 
   @override
   Future<List<FinanceEnvelope>> envelopes() async {
-    _check('envelopes');
+    await _check('envelopes');
     return [
       for (final envelope in envelopeList)
         if (!archived.contains(envelope.id)) envelope,
@@ -4862,7 +4924,7 @@ class FakeFinancesApi implements FinancesApi {
     FinanceEnvelope envelope, {
     String? clientId,
   }) async {
-    _check('addEnvelope');
+    await _check('addEnvelope');
     final made = _made(clientId);
     if (made != null) {
       return envelopeList.firstWhere((e) => e.id == made);
@@ -4886,7 +4948,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<FinanceEnvelope> updateEnvelope(FinanceEnvelope envelope) async {
-    _check('updateEnvelope');
+    await _check('updateEnvelope');
     _checkShare(envelope);
     final index = envelopeList.indexWhere((e) => e.id == envelope.id);
     final before = envelopeList[index];
@@ -4913,7 +4975,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<void> deleteEnvelope(int id) async {
-    _check('deleteEnvelope');
+    await _check('deleteEnvelope');
     if (entries.any((e) => e.envelopeId == id)) {
       archived.add(id);
     } else {
@@ -4923,7 +4985,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<void> setPlanned(DateTime month, int envelopeId, int? planned) async {
-    _check('setPlanned');
+    await _check('setPlanned');
     final key = (financeMonthKey(month), envelopeId);
     if (planned != null) {
       this.planned[key] = planned;
@@ -4941,7 +5003,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<List<Debt>> debts() async {
-    _check('debts');
+    await _check('debts');
     return [...debtList]..sort((a, b) {
       if (a.closed != b.closed) {
         return a.closed ? 1 : -1;
@@ -4961,7 +5023,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<Debt> saveDebt(Debt debt, {String? clientId}) async {
-    _check('saveDebt');
+    await _check('saveDebt');
     if (debt.id == null) {
       final made = _made(clientId);
       if (made != null) {
@@ -4981,7 +5043,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<void> deleteDebt(int id) async {
-    _check('deleteDebt');
+    await _check('deleteDebt');
     debtList.removeWhere((d) => d.id == id);
   }
 
@@ -4992,7 +5054,7 @@ class FakeFinancesApi implements FinancesApi {
     DateTime paidOn, {
     String? clientId,
   }) async {
-    _check('addPayment');
+    await _check('addPayment');
     final index = debtList.indexWhere((d) => d.id == debtId);
     final debt = debtList[index];
     if (_made(clientId) != null) {
@@ -5017,7 +5079,7 @@ class FakeFinancesApi implements FinancesApi {
 
   @override
   Future<void> deletePayment(int debtId, int paymentId) async {
-    _check('deletePayment');
+    await _check('deletePayment');
     final index = debtList.indexWhere((d) => d.id == debtId);
     final debt = debtList[index];
     debtList[index] = _settled(

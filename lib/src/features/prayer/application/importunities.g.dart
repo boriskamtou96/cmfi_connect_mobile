@@ -8,21 +8,21 @@ part of 'importunities.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The importunity topics the user prays for or is invited to. The
-/// proclamations counted without network are added to what the server says,
-/// and sent as soon as it comes back.
+/// The importunity topics the user prays for or is invited to: from the
+/// server, or the copy kept on the phone. The proclamations counted and not
+/// sent yet are added to what the server says.
 
 @ProviderFor(Importunities)
 final importunitiesProvider = ImportunitiesProvider._();
 
-/// The importunity topics the user prays for or is invited to. The
-/// proclamations counted without network are added to what the server says,
-/// and sent as soon as it comes back.
+/// The importunity topics the user prays for or is invited to: from the
+/// server, or the copy kept on the phone. The proclamations counted and not
+/// sent yet are added to what the server says.
 final class ImportunitiesProvider
     extends $AsyncNotifierProvider<Importunities, List<Importunity>> {
-  /// The importunity topics the user prays for or is invited to. The
-  /// proclamations counted without network are added to what the server says,
-  /// and sent as soon as it comes back.
+  /// The importunity topics the user prays for or is invited to: from the
+  /// server, or the copy kept on the phone. The proclamations counted and not
+  /// sent yet are added to what the server says.
   ImportunitiesProvider._()
     : super(
         from: null,
@@ -42,11 +42,11 @@ final class ImportunitiesProvider
   Importunities create() => Importunities();
 }
 
-String _$importunitiesHash() => r'7023d55f4fc6660e8695a1e1cb1f8c1aa564c318';
+String _$importunitiesHash() => r'fc0d424070b5c1d1fa4c702fb9a6ac65533f6db2';
 
-/// The importunity topics the user prays for or is invited to. The
-/// proclamations counted without network are added to what the server says,
-/// and sent as soon as it comes back.
+/// The importunity topics the user prays for or is invited to: from the
+/// server, or the copy kept on the phone. The proclamations counted and not
+/// sent yet are added to what the server says.
 
 abstract class _$Importunities extends $AsyncNotifier<List<Importunity>> {
   FutureOr<List<Importunity>> build();

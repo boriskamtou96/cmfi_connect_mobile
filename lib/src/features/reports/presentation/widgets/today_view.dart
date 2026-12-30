@@ -34,6 +34,7 @@ import '../../../journey/application/journey_steps.dart';
 import '../../../journey/domain/journey_step.dart';
 import '../../application/day_report_controller.dart';
 import '../../application/item_limit.dart';
+import '../../application/pending_reports.dart';
 import '../../application/reading_books.dart';
 import '../../application/report_goals.dart';
 import '../../application/report_item_texts.dart';
@@ -538,20 +539,21 @@ class SaveDayBar extends HookConsumerWidget {
       // a milestone
       final before = ref.read(reportStreakProvider).value;
       try {
-        final outcome = await ref
-            .read(dayReportControllerProvider(day).notifier)
-            .save();
+        final pending = ref.read(pendingReportsProvider.notifier);
+        await ref.read(dayReportControllerProvider(day).notifier).save();
+        // kept on the phone: done for the member, whatever the network
         if (context.mounted) {
           savedFlash.forward(from: 0);
         }
+        final outcome = await pending.outcomeOf(day);
         unawaited(
           _measureSaved(ref, day, offline: outcome == SaveOutcome.keptOffline),
         );
         // no network: kept on the phone, a notice rather than a success
-        if (outcome == SaveOutcome.sent) {
-          toast.success(t.reports.saved);
-        } else {
+        if (outcome == SaveOutcome.keptOffline) {
           toast.info(t.reports.savedOffline);
+        } else {
+          toast.success(t.reports.saved);
         }
         // 7, 30, 100 or 365 days in a row: Zoé celebrates (once each), and
         // after the first week, the store rating may be asked
@@ -601,8 +603,6 @@ class SaveDayBar extends HookConsumerWidget {
       }
     }
 
-    final saving = draft?.saving ?? false;
-
     // iPhone: the button floats over the page, above the glass tab bar
     // (a surface here was a band behind the bar)
     final floating = context.isCupertino;
@@ -635,7 +635,7 @@ class SaveDayBar extends HookConsumerWidget {
               ? scheme.onSurfaceVariant
               : null,
         ),
-        onPressed: draft != null && draft.dirty && !saving ? save : null,
+        onPressed: draft != null && draft.dirty ? save : null,
         child: AnimatedSwitcher(
           duration: AppMotion.of(context, AppMotion.fast),
           switchInCurve: AppMotion.standard,
@@ -647,14 +647,7 @@ class SaveDayBar extends HookConsumerWidget {
               child: child,
             ),
           ),
-          child: saving
-              ? AppSpinner(
-                  key: const ValueKey('saving'),
-                  size: 20,
-                  strokeWidth: 2.4,
-                  color: scheme.onPrimary,
-                )
-              : showCheck
+          child: showCheck
               ? Icon(
                   AppIcons.check,
                   key: const ValueKey('saved'),

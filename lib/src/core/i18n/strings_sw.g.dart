@@ -181,6 +181,7 @@ class _Translations$errors$sw extends Translations$errors$fr {
 	@override String get peoplePaid => 'Idadi ya watu wa usajili uliolipiwa haiwezi kubadilishwa tena.';
 	@override String get cardsDisabled => 'Malipo kwa kadi hayapatikani kwa sasa.';
 	@override String get cardMinimum => 'Kiasi hiki ni kidogo mno kwa kadi: lipa kwa Mobile Money.';
+	@override String get changeRefused => 'Badiliko halikukubaliwa. Limefutwa.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$sw extends Translations$more$fr {
 		other: 'Siku ${n} zilizohifadhiwa bila mtandao bado hazijatumwa. Ukitoka sasa, zitapotea.',
 	);
 	@override String get logoutAnyway => 'Toka hata hivyo';
+	@override String get logoutPrayerTitle => 'Maombi bado hayajatumwa';
+	@override String get logoutPrayerText => 'Mabadiliko yaliyofanywa katika Maombi bado hayajatumwa. Ukitoka sasa, yatapotea.';
 	@override String get logoutSyncTitle => 'Bado haipo kwenye akaunti yako';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
 		one: 'Badiliko ${n} (Biblia, tafakari…) bado halijahifadhiwa kwenye akaunti yako. Litatumwa utakapoingia tena kwenye simu hii.',
@@ -5106,7 +5109,6 @@ class _Translations$finances$offline$sw extends Translations$finances$offline$fr
 		one: 'Badiliko ${n} linasubiri mtandao ili litumwe',
 		other: 'Mabadiliko ${n} yanasubiri mtandao ili yatumwe',
 	);
-	@override String get refused => 'Badiliko lililofanywa bila mtandao halikukubaliwa. Limefutwa.';
 	@override String get logoutTitle => 'Fedha zangu bado hazijatumwa';
 	@override String get logoutText => 'Mabadiliko yaliyofanywa bila mtandao katika Fedha zangu bado hayajatumwa. Ukitoka sasa, yatapotea.';
 }
@@ -6762,6 +6764,7 @@ extension on TranslationsSw {
 			'errors.peoplePaid' => 'Idadi ya watu wa usajili uliolipiwa haiwezi kubadilishwa tena.',
 			'errors.cardsDisabled' => 'Malipo kwa kadi hayapatikani kwa sasa.',
 			'errors.cardMinimum' => 'Kiasi hiki ni kidogo mno kwa kadi: lipa kwa Mobile Money.',
+			'errors.changeRefused' => 'Badiliko halikukubaliwa. Limefutwa.',
 			'validation.required' => 'Sehemu hii ni lazima',
 			'validation.phoneRequired' => 'Weka namba yako',
 			'validation.passwordRequired' => 'Weka nenosiri lako',
@@ -7223,9 +7226,9 @@ extension on TranslationsSw {
 			'newItem.unitHint' => 'watu',
 			'newItem.duration' => 'Muda',
 			'newItem.durationHint' => 'Kwa saa na dakika',
-			'newItem.noMeasure' => 'Chagua angalau kipimo kimoja: idadi, muda au vyote viwili.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Chagua angalau kipimo kimoja: idadi, muda au vyote viwili.',
 			'newItem.preview' => 'Muonekano katika ripoti yako',
 			'newItem.previewCode' => 'MSIMBO',
 			'newItem.previewLabel' => 'Jina la kipengele',
@@ -7260,6 +7263,8 @@ extension on TranslationsSw {
 			'more.logoutPendingTitle' => 'Siku ambazo bado hazijatumwa',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Siku ${n} iliyohifadhiwa bila mtandao bado haijatumwa. Ukitoka sasa, itapotea.', other: 'Siku ${n} zilizohifadhiwa bila mtandao bado hazijatumwa. Ukitoka sasa, zitapotea.', ), 
 			'more.logoutAnyway' => 'Toka hata hivyo',
+			'more.logoutPrayerTitle' => 'Maombi bado hayajatumwa',
+			'more.logoutPrayerText' => 'Mabadiliko yaliyofanywa katika Maombi bado hayajatumwa. Ukitoka sasa, yatapotea.',
 			'more.logoutSyncTitle' => 'Bado haipo kwenye akaunti yako',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Badiliko ${n} (Biblia, tafakari…) bado halijahifadhiwa kwenye akaunti yako. Litatumwa utakapoingia tena kwenye simu hii.', other: 'Mabadiliko ${n} (Biblia, tafakari…) bado hayajahifadhiwa kwenye akaunti yako. Yatatumwa utakapoingia tena kwenye simu hii.', ), 
 			'more.admin' => 'Utawala',
@@ -7735,11 +7740,11 @@ extension on TranslationsSw {
 			'premium.activeTitle' => 'Una Premium',
 			'premium.activeText' => 'Asante kwa kuitegemeza CMFI Connect! Wijeti, mwaka wako, muhtasari wako, mafundisho nje ya mtandao na vipengele bila kikomo vimefunguliwa.',
 			'premium.staffText' => 'Umepewa Premium bure kwa sababu wewe ni sehemu ya timu ya CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Wijeti, mwaka, mafundisho nje ya mtandao, vipengele bila kikomo',
 			'premium.become' => 'Pata Premium',
 			'premium.moreActive' => 'Imewashwa',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Fungua kwa Premium',
 			'premium.termsShort' => 'Masharti',
 			'premium.crown' => 'Mshirika wa Premium',
@@ -8249,11 +8254,11 @@ extension on TranslationsSw {
 			'bible.version' => 'Toleo',
 			'bible.versions' => 'Toleo la Biblia',
 			'bible.search' => 'Tafuta katika Biblia',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Neno, au « Yohana 3:16 »',
 			'bible.searchTip' => 'Tafuta neno (« upendo ») au nenda moja kwa moja kwenye kifungu (« Zaburi 23 », « Yohana 3:16 »).',
 			'bible.searchNone' => 'Hakuna mstari wenye maneno haya.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'mstari ${n}', other: 'mistari ${n}', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Mistari ${n} ya kwanza',
 			'bible.searchNeedsDownload' => 'Ili kutafuta maneno katika Biblia nzima, ipakue. Tayari unaweza kuandika kifungu: « Yohana 3:16 ».',
@@ -8763,11 +8768,11 @@ extension on TranslationsSw {
 			'documents.moreSubtitle' => 'Maktaba ya jumuiya',
 			'documents.search' => 'Tafuta hati',
 			'documents.all' => 'Zote',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Bado hakuna hati. Hati zitakazochapishwa na jumuiya zitaonekana hapa.',
 			'documents.none' => 'Hakuna hati inayolingana na utafutaji wako.',
 			'documents.sizeKb' => ({required Object n}) => 'KB ${n}',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => 'MB ${n}',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9277,11 +9282,11 @@ extension on TranslationsSw {
 			'finances.envelopes.utilities' => 'Bili',
 			'finances.envelopes.leisure' => 'Matembezi',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Mapato',
 			'finances.titheAhead' => 'Zaka: umetangulia',
 			'finances.left' => ({required Object amount}) => 'Imebaki ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Umezidi kwa ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Kilichopangwa kwa “${name}”',
 			'finances.plannedLabel' => 'Kiasi kilichopangwa mwezi huu',
@@ -9638,7 +9643,6 @@ extension on TranslationsSw {
 			'finances.export.doc.kind' => 'Aina',
 			'finances.export.doc.detail' => 'Maelezo',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Badiliko ${n} linasubiri mtandao ili litumwe', other: 'Mabadiliko ${n} yanasubiri mtandao ili yatumwe', ), 
-			'finances.offline.refused' => 'Badiliko lililofanywa bila mtandao halikukubaliwa. Limefutwa.',
 			'finances.offline.logoutTitle' => 'Fedha zangu bado hazijatumwa',
 			'finances.offline.logoutText' => 'Mabadiliko yaliyofanywa bila mtandao katika Fedha zangu bado hayajatumwa. Ukitoka sasa, yatapotea.',
 			'finances.clear.action' => ({required Object month}) => 'Rudisha ${month} sifuri',
@@ -9792,10 +9796,10 @@ extension on TranslationsSw {
 			'journey.steps.lyricsShared.text' => 'Shiriki maneno ya wimbo.',
 			'journey.steps.firstSoul.title' => 'Mpanzi',
 			'journey.steps.firstSoul.text' => 'Fuatilia roho yako ya kwanza.',
-			'journey.steps.tenSouls.title' => 'Roho kumi zinazofuatiliwa',
-			'journey.steps.tenSouls.text' => 'Fuatilia watu 10 katika ufuatiliaji wa roho.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.tenSouls.title' => 'Roho kumi zinazofuatiliwa',
+			'journey.steps.tenSouls.text' => 'Fuatilia watu 10 katika ufuatiliaji wa roho.',
 			'journey.steps.soulBaptized.title' => 'Roho iliyobatizwa',
 			'journey.steps.soulBaptized.text' => 'Mtu unayemfuatilia anafikia ubatizo.',
 			'journey.steps.firstSending.title' => 'Mwajibikaji',

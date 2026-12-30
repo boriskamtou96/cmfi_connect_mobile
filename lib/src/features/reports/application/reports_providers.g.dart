@@ -9,26 +9,20 @@ part of 'reports_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 /// Active report items (standard + personal), in display order. Without
-/// network, the ones seen last time, so a day can still be filled in.
+/// network (or on one that does not answer), the ones seen last time, so a
+/// day can still be filled in.
 
-@ProviderFor(activities)
+@ProviderFor(Activities)
 final activitiesProvider = ActivitiesProvider._();
 
 /// Active report items (standard + personal), in display order. Without
-/// network, the ones seen last time, so a day can still be filled in.
-
+/// network (or on one that does not answer), the ones seen last time, so a
+/// day can still be filled in.
 final class ActivitiesProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<ActivityType>>,
-          List<ActivityType>,
-          FutureOr<List<ActivityType>>
-        >
-    with
-        $FutureModifier<List<ActivityType>>,
-        $FutureProvider<List<ActivityType>> {
+    extends $AsyncNotifierProvider<Activities, List<ActivityType>> {
   /// Active report items (standard + personal), in display order. Without
-  /// network, the ones seen last time, so a day can still be filled in.
+  /// network (or on one that does not answer), the ones seen last time, so a
+  /// day can still be filled in.
   ActivitiesProvider._()
     : super(
         from: null,
@@ -45,17 +39,33 @@ final class ActivitiesProvider
 
   @$internal
   @override
-  $FutureProviderElement<List<ActivityType>> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<List<ActivityType>> create(Ref ref) {
-    return activities(ref);
-  }
+  Activities create() => Activities();
 }
 
-String _$activitiesHash() => r'3c92543eeb05641c54f91a7b362f32c96666093d';
+String _$activitiesHash() => r'3a58d80ab7df9cc792972945b9e3eb3e46589ef7';
+
+/// Active report items (standard + personal), in display order. Without
+/// network (or on one that does not answer), the ones seen last time, so a
+/// day can still be filled in.
+
+abstract class _$Activities extends $AsyncNotifier<List<ActivityType>> {
+  FutureOr<List<ActivityType>> build();
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref =
+        this.ref as $Ref<AsyncValue<List<ActivityType>>, List<ActivityType>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<ActivityType>>, List<ActivityType>>,
+              AsyncValue<List<ActivityType>>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, build);
+  }
+}
 
 /// The last history the server gave for each period, shown again while the
 /// network is gone. In memory only.
@@ -118,26 +128,17 @@ final class LastHistoryProvider
 String _$lastHistoryHash() => r'a26a845ace85fba0992a5feea05cf86caa4ca74e';
 
 /// Days with a report between [from] and [to] (included), newest first.
-/// The days saved offline and not sent yet are included, as the user sees them.
+/// The days not sent yet are included, as the user sees them.
 
-@ProviderFor(reportHistory)
+@ProviderFor(ReportHistory)
 final reportHistoryProvider = ReportHistoryFamily._();
 
 /// Days with a report between [from] and [to] (included), newest first.
-/// The days saved offline and not sent yet are included, as the user sees them.
-
+/// The days not sent yet are included, as the user sees them.
 final class ReportHistoryProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<DailyReport>>,
-          List<DailyReport>,
-          FutureOr<List<DailyReport>>
-        >
-    with
-        $FutureModifier<List<DailyReport>>,
-        $FutureProvider<List<DailyReport>> {
+    extends $AsyncNotifierProvider<ReportHistory, List<DailyReport>> {
   /// Days with a report between [from] and [to] (included), newest first.
-  /// The days saved offline and not sent yet are included, as the user sees them.
+  /// The days not sent yet are included, as the user sees them.
   ReportHistoryProvider._({
     required ReportHistoryFamily super.from,
     required ({DateTime from, DateTime to}) super.argument,
@@ -161,15 +162,7 @@ final class ReportHistoryProvider
 
   @$internal
   @override
-  $FutureProviderElement<List<DailyReport>> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<List<DailyReport>> create(Ref ref) {
-    final argument = this.argument as ({DateTime from, DateTime to});
-    return reportHistory(ref, from: argument.from, to: argument.to);
-  }
+  ReportHistory create() => ReportHistory();
 
   @override
   bool operator ==(Object other) {
@@ -182,14 +175,17 @@ final class ReportHistoryProvider
   }
 }
 
-String _$reportHistoryHash() => r'a420111e0bf955efff188d1bbc5f66b9d98f9a4a';
+String _$reportHistoryHash() => r'1fb9eaf9c8aa32a12513bf9627cacf4b1d09f596';
 
 /// Days with a report between [from] and [to] (included), newest first.
-/// The days saved offline and not sent yet are included, as the user sees them.
+/// The days not sent yet are included, as the user sees them.
 
 final class ReportHistoryFamily extends $Family
     with
-        $FunctionalFamilyOverride<
+        $ClassFamilyOverride<
+          ReportHistory,
+          AsyncValue<List<DailyReport>>,
+          List<DailyReport>,
           FutureOr<List<DailyReport>>,
           ({DateTime from, DateTime to})
         > {
@@ -203,13 +199,42 @@ final class ReportHistoryFamily extends $Family
       );
 
   /// Days with a report between [from] and [to] (included), newest first.
-  /// The days saved offline and not sent yet are included, as the user sees them.
+  /// The days not sent yet are included, as the user sees them.
 
   ReportHistoryProvider call({required DateTime from, required DateTime to}) =>
       ReportHistoryProvider._(argument: (from: from, to: to), from: this);
 
   @override
   String toString() => r'reportHistoryProvider';
+}
+
+/// Days with a report between [from] and [to] (included), newest first.
+/// The days not sent yet are included, as the user sees them.
+
+abstract class _$ReportHistory extends $AsyncNotifier<List<DailyReport>> {
+  late final _$args = ref.$arg as ({DateTime from, DateTime to});
+  DateTime get from => _$args.from;
+  DateTime get to => _$args.to;
+
+  FutureOr<List<DailyReport>> build({
+    required DateTime from,
+    required DateTime to,
+  });
+  @$mustCallSuper
+  @override
+  void runBuild() {
+    final ref =
+        this.ref as $Ref<AsyncValue<List<DailyReport>>, List<DailyReport>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<DailyReport>>, List<DailyReport>>,
+              AsyncValue<List<DailyReport>>,
+              Object?,
+              Object?
+            >;
+    element.handleCreate(ref, () => build(from: _$args.from, to: _$args.to));
+  }
 }
 
 /// The series of days with a report up to today, with its days of grace

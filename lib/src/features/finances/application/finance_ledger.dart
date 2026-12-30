@@ -9,6 +9,8 @@ import '../../../core/services/network_status.dart';
 import '../../../core/session/session.dart';
 import '../../../core/storage/account_storage.dart';
 import '../../../core/storage/offline_store.dart';
+import '../../../core/sync/one_at_a_time.dart';
+import '../../../core/sync/refused_changes.dart';
 import '../domain/finance.dart';
 import '../domain/finance_book.dart';
 import '../infrastructure/finances_api.dart';
@@ -43,18 +45,13 @@ class FinanceLedger extends _$FinanceLedger {
   /// Goes up each time a change is taken by the server: an answer read
   /// before it is older than the copy.
   var _epoch = 0;
-  Future<void>? _sending;
+  final _sending = OneAtATime();
 
   /// The last try stopped on the network (or none was made since the app
   /// opened with changes that wait): nothing to retry before it comes
   /// back.
   var _stopped = false;
   final _serverErrors = <int, int>{};
-
-  /// The changes whose maker waits for the answer ([change]): their
-  /// refusal is told by it, not by [FinanceRefusals].
-  final _awaited = <int>{};
-  final _refused = <int, AppException>{};
 
   /// The month put back to zero that can still be brought back
   /// ([clearMonth]), and the rows of its changes: always the last ones of
@@ -72,8 +69,6 @@ class FinanceLedger extends _$FinanceLedger {
     _ids = {};
     _lastPhoneId = 0;
     _serverErrors.clear();
-    _refused.clear();
-    _awaited.clear();
     _cleared = null;
     if (status != SessionStatus.authenticated) {
       return _base;
@@ -231,40 +226,23 @@ class FinanceLedger extends _$FinanceLedger {
 
   // ——— the changes ———
 
-  /// [change] made on the phone (kept, shown at once), then sent with
-  /// those that wait. Throws when the server refuses it for good (it is
-  /// then undone); without network it waits, and this returns.
+  /// [change] made on the phone: kept, shown at once, then sent behind
+  /// with those that wait. Never waits for the network: a network that does
+  /// not answer takes 15 seconds to say so. Throws only what the phone can
+  /// tell by itself ([_check]); a change the server refuses for good is
+  /// undone, and [RefusedChanges] says it.
   ///
   /// Made after a month was put back to zero, it makes that final: the
-  /// removals go first, one by one, and this does not wait for them (a
-  /// refusal is then told by [FinanceRefusals]).
+  /// removals go first.
   Future<void> change(FinanceChange change) async {
     await future;
     final mapped = change.withIds(_ids);
     _check(mapped);
-    final behind = _cleared != null;
     _cleared = null;
     final row = await _store.add(area, _account, jsonEncode(mapped.toJson()));
     _waiting = [..._waiting, (row: row, change: mapped, attempts: 0)];
-    if (behind) {
-      _show();
-      unawaited(send());
-      return;
-    }
-    _awaited.add(row);
     _show();
-    try {
-      await send();
-      if (_waiting.any((w) => w.row == row) && _sending == null && !_stopped) {
-        await send();
-      }
-    } finally {
-      _awaited.remove(row);
-    }
-    final refused = _refused.remove(row);
-    if (refused != null) {
-      throw refused;
-    }
+    unawaited(send());
   }
 
   /// « Remettre à zéro »: takes every entry of [month] ("2026-12") away
@@ -356,18 +334,8 @@ class FinanceLedger extends _$FinanceLedger {
   /// Sends the changes that wait, the oldest first. Stops at the first
   /// network error; a change refused for good (4xx) is undone and the next
   /// one goes.
-  Future<void> send() {
-    final running = _sending;
-    if (running != null) {
-      return running;
-    }
-    if (!_hasNext) {
-      return Future.value();
-    }
-    final sending = _sendAll();
-    _sending = sending;
-    return sending.whenComplete(() => _sending = null);
-  }
+  Future<void> send() =>
+      _hasNext ? _sending.run(_sendAll) : Future<void>.value();
 
   /// Something to send: not the changes of a month that can still be
   /// brought back.
@@ -401,14 +369,7 @@ class FinanceLedger extends _$FinanceLedger {
     final orphan = change.names.any((id) => id < 0 && !made.contains(id));
     if (orphan) {
       // what it names was refused before it
-      await _refuse(
-        waiting,
-        const ApiException(
-          status: 404,
-          code: 'NOT_FOUND',
-          message: 'made on the phone, refused',
-        ),
-      );
+      await _refuse(waiting);
       return false;
     }
     try {
@@ -434,7 +395,7 @@ class FinanceLedger extends _$FinanceLedger {
         stack,
         reason: 'finance change ${change.type} refused (${error.code}): undone',
       );
-      await _refuse(waiting, error);
+      await _refuse(waiting);
       return false;
     } on UnknownException catch (error, stack) {
       AppLog.error(
@@ -634,14 +595,12 @@ class FinanceLedger extends _$FinanceLedger {
     _show();
   }
 
-  Future<void> _refuse(_Waiting waiting, AppException error) async {
+  Future<void> _refuse(_Waiting waiting) async {
     _serverErrors.remove(waiting.row);
     _waiting = [..._waiting.where((w) => w.row != waiting.row)];
     await _store.remove(waiting.row);
-    if (_awaited.contains(waiting.row)) {
-      _refused[waiting.row] = error;
-    } else if (ref.mounted) {
-      ref.read(financeRefusalsProvider.notifier).refused();
+    if (ref.mounted) {
+      ref.read(refusedChangesProvider.notifier).tell();
     }
     _show();
   }
@@ -806,16 +765,6 @@ class FinanceSent extends _$FinanceSent {
   int build() => 0;
 
   void sent() => state++;
-}
-
-/// Goes up each time a change made without network is refused by the
-/// server and undone: Mes finances says so.
-@Riverpod(keepAlive: true)
-class FinanceRefusals extends _$FinanceRefusals {
-  @override
-  int build() => 0;
-
-  void refused() => state++;
 }
 
 /// How many changes of Mes finances wait for the network.

@@ -53,7 +53,8 @@
     "eventHasPayments": "Členové zaplatili: nejdřív jim vrať platby v administraci na webu.",
     "peoplePaid": "Počet osob u placené registrace už nelze změnit.",
     "cardsDisabled": "Platba kartou teď není dostupná.",
-    "cardMinimum": "Tato částka je na platbu kartou příliš malá: zaplať přes mobilní peníze."
+    "cardMinimum": "Tato částka je na platbu kartou příliš malá: zaplať přes mobilní peníze.",
+    "changeRefused": "Změna nebyla přijata. Byla vrácena."
   },
   "validation": {
     "required": "Toto pole je povinné",
@@ -704,6 +705,8 @@
       "other": "{n} dní uložených bez připojení ještě nebylo odesláno. Pokud se teď odhlásíš, ztratí se."
     },
     "logoutAnyway": "Odhlásit se",
+    "logoutPrayerTitle": "Modlitba ještě není odeslaná",
+    "logoutPrayerText": "Změny v sekci Modlitba ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.",
     "logoutSyncTitle": "Ještě není ve tvém účtu",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} změna (Bible, rozjímání…) ještě není uložena ve tvém účtu. Odešle se, až se na tomto telefonu příště přihlásíš.",
@@ -3846,7 +3849,6 @@
         "few": "{n} změny čekají na síť, aby se odeslaly",
         "other": "{n} změn čeká na síť, aby se odeslaly"
       },
-      "refused": "Změna provedená bez sítě nebyla přijata. Byla vrácena.",
       "logoutTitle": "Moje finance ještě nejsou odeslané",
       "logoutText": "Změny provedené bez sítě v Moje finance ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se."
     },

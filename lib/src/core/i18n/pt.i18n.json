@@ -53,7 +53,8 @@
     "eventHasPayments": "Há membros que já pagaram: reembolsa primeiro os pagamentos no site de administração.",
     "peoplePaid": "O número de pessoas de uma inscrição paga já não pode mudar.",
     "cardsDisabled": "O pagamento por cartão não está disponível de momento.",
-    "cardMinimum": "Este montante é demasiado baixo para cartão: paga por Mobile Money."
+    "cardMinimum": "Este montante é demasiado baixo para cartão: paga por Mobile Money.",
+    "changeRefused": "Uma alteração não foi aceite. Foi anulada."
   },
   "validation": {
     "required": "Este campo é obrigatório",
@@ -688,6 +689,8 @@
       "other": "{n} dias guardados sem rede ainda não foram enviados. Se terminares sessão agora, eles perder-se-ão."
     },
     "logoutAnyway": "Terminar sessão",
+    "logoutPrayerTitle": "Oração ainda não enviada",
+    "logoutPrayerText": "Algumas alterações feitas em Oração ainda não foram enviadas. Se terminares a sessão agora, serão perdidas.",
     "logoutSyncTitle": "Ainda não está na tua conta",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} alteração (Bíblia, meditações…) ainda não está guardada na tua conta. Será enviada da próxima vez que iniciares sessão neste telemóvel.",
@@ -3719,7 +3722,6 @@
         "one": "{n} alteração aguarda a rede para ser enviada",
         "other": "{n} alterações aguardam a rede para serem enviadas"
       },
-      "refused": "Uma alteração feita sem rede não foi aceite. Foi anulada.",
       "logoutTitle": "As minhas finanças ainda não enviadas",
       "logoutText": "As alterações feitas sem rede em As minhas finanças ainda não foram enviadas. Se terminares a sessão agora, serão perdidas."
     },

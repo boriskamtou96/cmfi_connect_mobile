@@ -53,7 +53,8 @@
     "eventHasPayments": "已有成員付款：請先從管理網站退還他們的款項。",
     "peoplePaid": "已付費報名的人數無法再更改。",
     "cardsDisabled": "信用卡付款目前無法使用。",
-    "cardMinimum": "這個金額太小，無法刷卡：請用行動支付（Mobile Money）付款。"
+    "cardMinimum": "這個金額太小，無法刷卡：請用行動支付（Mobile Money）付款。",
+    "changeRefused": "一項變更未被接受，已經撤銷。"
   },
   "validation": {
     "required": "此欄位必填",
@@ -672,6 +673,8 @@
       "other": "有 {n} 天在沒有網路時儲存的內容還沒有送出。如果現在登出，這些內容將會遺失。"
     },
     "logoutAnyway": "登出",
+    "logoutPrayerTitle": "禱告尚未傳送",
+    "logoutPrayerText": "在「禱告」中所做的變更尚未傳送。如果現在登出，這些變更將會遺失。",
     "logoutSyncTitle": "尚未存到你的帳號",
     "logoutSyncText(plural, param=n)": {
       "other": "有 {n} 項變更（聖經、默想……）尚未存到你的帳號。下次你在這支手機登入時，就會送出。"
@@ -3589,7 +3592,6 @@
       "waiting(plural, param=n)": {
         "other": "{n} 項變更正在等待網路以便傳送"
       },
-      "refused": "一項在沒有網路時做的變更未被接受，已經撤銷。",
       "logoutTitle": "我的財務尚未傳送",
       "logoutText": "在沒有網路時於「我的財務」所做的變更尚未傳送。如果現在登出，這些變更將會遺失。"
     },

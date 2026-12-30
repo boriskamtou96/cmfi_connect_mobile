@@ -1,5 +1,6 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/storage/local_store.dart';
+import 'package:cmfi_connect/src/core/sync/refused_changes.dart';
 import 'package:cmfi_connect/src/core/theme/app_theme.dart';
 import 'package:cmfi_connect/src/features/finances/application/finance_ledger.dart';
 import 'package:cmfi_connect/src/features/finances/application/finances.dart';
@@ -206,7 +207,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(app.toasts.errors, isEmpty);
-      expect(app.container.read(financeRefusalsProvider), 0);
+      expect(app.container.read(refusedChangesProvider), 0);
       expect(decemberOf(api), isEmpty);
     });
   });
@@ -269,6 +270,7 @@ void main() {
           day: DateTime(2026, 12, 9),
         ),
       );
+      await tester.pumpAndSettle();
       final before = await read(app, december);
       expect(before.entries, hasLength(5));
 

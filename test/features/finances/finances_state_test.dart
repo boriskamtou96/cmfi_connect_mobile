@@ -1,6 +1,6 @@
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
-import 'package:cmfi_connect/src/core/network/app_exception.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
+import 'package:cmfi_connect/src/core/sync/refused_changes.dart';
 import 'package:cmfi_connect/src/features/finances/application/finance_ledger.dart';
 import 'package:cmfi_connect/src/features/finances/application/finances.dart';
 import 'package:cmfi_connect/src/features/finances/domain/finance.dart';
@@ -37,6 +37,7 @@ void main() {
             day: DateTime(2026, 12, 3),
           ),
         );
+    await tester.pumpAndSettle();
 
     final month = await app.container.read(provider.future);
     expect(month.report.income, 100000);
@@ -197,11 +198,17 @@ void main() {
         financeMonthControllerProvider(december).notifier,
       );
       await notifier.addEnvelope(const FinanceEnvelope(name: 'Divers'));
+      await tester.pumpAndSettle();
+      await notifier.setPlanned(server.envelopeList.single.id, 40000);
+      await notifier.setPlanned(server.envelopeList.single.id, null);
+      await tester.pumpAndSettle();
 
-      await expectLater(
-        notifier.setPlanned(server.envelopeList.single.id, null),
-        throwsA(isA<ApiException>()),
+      // refused by the server: undone, and said
+      expect(app.container.read(refusedChangesProvider), 1);
+      final month = await app.container.read(
+        financeMonthControllerProvider(december).future,
       );
+      expect(month.envelopes.single.planned, 40000);
     });
 
     testWidgets('changing a share leaves the months before as they were', (
@@ -266,6 +273,7 @@ void main() {
             savingsPercent: 0,
             envelopePercents: {50: 0},
           );
+      await tester.pumpAndSettle();
 
       expect(server.envelopeList.single.hasShare, isFalse);
       expect(
@@ -290,6 +298,7 @@ void main() {
       await app.container
           .read(financeProfileControllerProvider.notifier)
           .save(const FinanceProfile(offeringPercent: 5));
+      await tester.pumpAndSettle();
 
       expect(server.savedProfile!.offeringPercent, 5);
       expect(

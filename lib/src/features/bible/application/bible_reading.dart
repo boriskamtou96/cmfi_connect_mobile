@@ -8,7 +8,6 @@ import '../../../core/services/current_day.dart';
 import '../../../core/storage/preferences.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../../reports/application/day_report_controller.dart';
-import '../../reports/application/report_counts.dart';
 import '../domain/bible.dart';
 import 'bible_plan.dart';
 
@@ -110,7 +109,7 @@ Future<int?> _addChapters(Ref ref, int chapters, {int minutes = 0}) async {
   // keeps the day alive while it is read and saved
   final subscription = ref.listen(provider, (_, _) {});
   try {
-    final draft = await readyDayDraft(ref, day);
+    final draft = await ref.read(provider.future);
     final entry = draft.entries
         .where(
           (entry) =>

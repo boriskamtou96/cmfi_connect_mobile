@@ -8,57 +8,62 @@ import '../../../core/sync/account_sync.dart';
 import '../../../core/widgets/adaptive_dialogs.dart';
 import '../../finances/application/finance_ledger.dart';
 import '../../notifications/application/push_registration.dart';
+import '../../prayer/application/pending_prayer.dart';
 import '../../reports/application/pending_reports.dart';
 
-/// Signs out, from Réglages or the menu: days saved offline and changes of
-/// Mes finances made without network would be lost, so it asks first. The changes kept on the account go up first; those that
-/// can't (offline) stay for this account on the phone, which it says. App
-/// listens to the session and opens the login screen.
+/// How long signing out waits for the network: one that does not answer
+/// takes 15 seconds to say so, for each call.
+const signOutPatience = Duration(seconds: 4);
+
+/// Signs out, from Réglages or the menu. What waits on the phone is sent
+/// first, all at once. What cannot be sent (days of the report, Mes finances,
+/// Prière) would be lost, so it asks; the changes kept on the account stay
+/// for it on the phone, which it says. App listens to the session and opens
+/// the login screen.
 Future<void> signOut(BuildContext context, WidgetRef ref) async {
   final t = context.t;
-  final pending = ref.read(pendingReportsProvider).length;
-  if (pending > 0) {
-    final confirmed = await showConfirmDialog(
-      context,
-      title: t.more.logoutPendingTitle,
-      text: t.more.logoutPendingText(n: pending),
-      confirmLabel: t.more.logoutAnyway,
-      destructive: true,
-    );
-    if (!confirmed) {
-      return;
-    }
-  }
-  // Mes finances: what was noted without network goes first; what can't
-  // would be lost (no amount stays on the phone after signing out)
   final finances = ref.read(financeLedgerProvider.notifier);
-  await finances.send();
-  if (finances.waitingCount() > 0 && context.mounted) {
-    final confirmed = await showConfirmDialog(
-      context,
-      title: t.finances.offline.logoutTitle,
-      text: t.finances.offline.logoutText,
-      confirmLabel: t.more.logoutAnyway,
-      destructive: true,
-    );
-    if (!confirmed) {
+  final prayer = ref.read(pendingPrayerProvider.notifier);
+  await _briefly(
+    [
+      ref.read(pendingReportsProvider.notifier).send(),
+      finances.send(),
+      prayer.send(),
+      ref.read(accountSyncProvider.notifier).flush(),
+    ].wait,
+  );
+
+  final days = ref.read(pendingReportsProvider).days.length;
+  final account = ref.read(accountSyncProvider);
+  for (final (title, text, lost) in [
+    if (days > 0)
+      (t.more.logoutPendingTitle, t.more.logoutPendingText(n: days), true),
+    if (finances.waitingCount() > 0)
+      (t.finances.offline.logoutTitle, t.finances.offline.logoutText, true),
+    if (prayer.hasAny())
+      (t.more.logoutPrayerTitle, t.more.logoutPrayerText, true),
+    if (account > 0)
+      (t.more.logoutSyncTitle, t.more.logoutSyncText(n: account), false),
+  ]) {
+    if (!context.mounted) {
       return;
     }
-  }
-  final waiting = await ref.read(accountSyncProvider.notifier).flush();
-  if (waiting > 0 && context.mounted) {
     final confirmed = await showConfirmDialog(
       context,
-      title: t.more.logoutSyncTitle,
-      text: t.more.logoutSyncText(n: waiting),
+      title: title,
+      text: text,
       confirmLabel: t.more.logoutAnyway,
+      destructive: lost,
     );
     if (!confirmed) {
       return;
     }
   }
   // while the session lasts: the server forgets this phone
-  await ref.read(pushRegistrationProvider.notifier).stop();
+  await _briefly(ref.read(pushRegistrationProvider.notifier).stop());
   await ref.read(premiumStoreProvider).logOut();
   await ref.read(sessionProvider.notifier).signOut();
 }
+
+Future<void> _briefly(Future<Object?> work) =>
+    work.then<void>((_) {}).timeout(signOutPatience, onTimeout: () {});

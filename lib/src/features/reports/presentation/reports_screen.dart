@@ -34,7 +34,7 @@ class ReportsScreen extends ConsumerWidget {
     final t = context.t;
     final scheme = Theme.of(context).colorScheme;
     final view = ref.watch(selectedReportsViewProvider);
-    final pending = ref.watch(pendingReportsProvider);
+    final pending = ref.watch(pendingReportsProvider).held;
     // today follows the clock: the next morning, the new day without a restart
     final now = ref.watch(currentDayProvider);
     final day = ref.watch(selectedReportDayProvider) ?? now;

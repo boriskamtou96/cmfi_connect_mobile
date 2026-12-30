@@ -181,6 +181,7 @@ class _Translations$errors$cs extends Translations$errors$fr {
 	@override String get peoplePaid => 'Počet osob u placené registrace už nelze změnit.';
 	@override String get cardsDisabled => 'Platba kartou teď není dostupná.';
 	@override String get cardMinimum => 'Tato částka je na platbu kartou příliš malá: zaplať přes mobilní peníze.';
+	@override String get changeRefused => 'Změna nebyla přijata. Byla vrácena.';
 }
 
 // Path: validation
@@ -577,6 +578,8 @@ class _Translations$more$cs extends Translations$more$fr {
 		other: '${n} dní uložených bez připojení ještě nebylo odesláno. Pokud se teď odhlásíš, ztratí se.',
 	);
 	@override String get logoutAnyway => 'Odhlásit se';
+	@override String get logoutPrayerTitle => 'Modlitba ještě není odeslaná';
+	@override String get logoutPrayerText => 'Změny v sekci Modlitba ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.';
 	@override String get logoutSyncTitle => 'Ještě není ve tvém účtu';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
 		one: '${n} změna (Bible, rozjímání…) ještě není uložena ve tvém účtu. Odešle se, až se na tomto telefonu příště přihlásíš.',
@@ -5251,7 +5254,6 @@ class _Translations$finances$offline$cs extends Translations$finances$offline$fr
 		few: '${n} změny čekají na síť, aby se odeslaly',
 		other: '${n} změn čeká na síť, aby se odeslaly',
 	);
-	@override String get refused => 'Změna provedená bez sítě nebyla přijata. Byla vrácena.';
 	@override String get logoutTitle => 'Moje finance ještě nejsou odeslané';
 	@override String get logoutText => 'Změny provedené bez sítě v Moje finance ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.';
 }
@@ -6934,6 +6936,7 @@ extension on TranslationsCs {
 			'errors.peoplePaid' => 'Počet osob u placené registrace už nelze změnit.',
 			'errors.cardsDisabled' => 'Platba kartou teď není dostupná.',
 			'errors.cardMinimum' => 'Tato částka je na platbu kartou příliš malá: zaplať přes mobilní peníze.',
+			'errors.changeRefused' => 'Změna nebyla přijata. Byla vrácena.',
 			'validation.required' => 'Toto pole je povinné',
 			'validation.phoneRequired' => 'Zadej své číslo',
 			'validation.passwordRequired' => 'Zadej své heslo',
@@ -7395,9 +7398,9 @@ extension on TranslationsCs {
 			'newItem.unitHint' => 'lidí',
 			'newItem.duration' => 'Dobu',
 			'newItem.durationHint' => 'V hodinách a minutách',
-			'newItem.noMeasure' => 'Vyber alespoň jednu míru: množství, dobu, nebo obojí.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Vyber alespoň jednu míru: množství, dobu, nebo obojí.',
 			'newItem.preview' => 'Náhled ve tvém hlášení',
 			'newItem.previewCode' => 'KÓD',
 			'newItem.previewLabel' => 'Název položky',
@@ -7432,6 +7435,8 @@ extension on TranslationsCs {
 			'more.logoutPendingTitle' => 'Dosud neodeslané dny',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} den uložený bez připojení ještě nebyl odeslán. Pokud se teď odhlásíš, ztratí se.', few: '${n} dny uložené bez připojení ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.', other: '${n} dní uložených bez připojení ještě nebylo odesláno. Pokud se teď odhlásíš, ztratí se.', ), 
 			'more.logoutAnyway' => 'Odhlásit se',
+			'more.logoutPrayerTitle' => 'Modlitba ještě není odeslaná',
+			'more.logoutPrayerText' => 'Změny v sekci Modlitba ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.',
 			'more.logoutSyncTitle' => 'Ještě není ve tvém účtu',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} změna (Bible, rozjímání…) ještě není uložena ve tvém účtu. Odešle se, až se na tomto telefonu příště přihlásíš.', few: '${n} změny (Bible, rozjímání…) ještě nejsou uloženy ve tvém účtu. Odešlou se, až se na tomto telefonu příště přihlásíš.', other: '${n} změn (Bible, rozjímání…) ještě není uloženo ve tvém účtu. Odešlou se, až se na tomto telefonu příště přihlásíš.', ), 
 			'more.admin' => 'Správa',
@@ -7907,11 +7912,11 @@ extension on TranslationsCs {
 			'premium.activeTitle' => 'Máš Premium',
 			'premium.activeText' => 'Děkujeme, že podporuješ CMFI Connect! Widget, tvůj rok, tvůj přehled, vyučování offline a neomezené položky jsou otevřeny.',
 			'premium.staffText' => 'Premium dostáváš jako člen týmu CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, tvůj rok, vyučování offline, neomezené položky',
 			'premium.become' => 'Přejít na Premium',
 			'premium.moreActive' => 'Aktivní',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Odemknout s Premium',
 			'premium.termsShort' => 'Podmínky',
 			'premium.crown' => 'Člen Premium',
@@ -8421,11 +8426,11 @@ extension on TranslationsCs {
 			'bible.version' => 'Překlad',
 			'bible.versions' => 'Překlad Bible',
 			'bible.search' => 'Hledat v Bibli',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Slovo nebo „Jan 3,16“',
 			'bible.searchTip' => 'Hledej slovo („láska“) nebo přejdi rovnou na místo („Žalm 23“, „Jan 3,16“).',
 			'bible.searchNone' => 'Žádný verš tato slova neobsahuje.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} verš', few: '${n} verše', other: '${n} veršů', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Prvních ${n} veršů',
 			'bible.searchNeedsDownload' => 'Chceš-li hledat slova v celé Bibli, stáhni si ji. Místo už zadat můžeš: „Jan 3,16“.',
@@ -8935,11 +8940,11 @@ extension on TranslationsCs {
 			'documents.moreSubtitle' => 'Knihovna společenství',
 			'documents.search' => 'Hledat dokument',
 			'documents.all' => 'Všechny',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Zatím žádný dokument. Dokumenty, které společenství zveřejní, se zobrazí tady.',
 			'documents.none' => 'Žádný dokument neodpovídá hledání.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9449,11 +9454,11 @@ extension on TranslationsCs {
 			'finances.envelopes.utilities' => 'Účty',
 			'finances.envelopes.leisure' => 'Výlety',
 			'finances.percent' => ({required Object n}) => '${n} %',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Příjmy',
 			'finances.titheAhead' => 'Desátek: v předstihu',
 			'finances.left' => ({required Object amount}) => 'Zbývá ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Překročeno o ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Plánováno pro „${name}“',
 			'finances.plannedLabel' => 'Částka plánovaná na tento měsíc',
@@ -9810,7 +9815,6 @@ extension on TranslationsCs {
 			'finances.export.doc.kind' => 'Druh',
 			'finances.export.doc.detail' => 'Podrobnosti',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} změna čeká na síť, aby se odeslala', few: '${n} změny čekají na síť, aby se odeslaly', other: '${n} změn čeká na síť, aby se odeslaly', ), 
-			'finances.offline.refused' => 'Změna provedená bez sítě nebyla přijata. Byla vrácena.',
 			'finances.offline.logoutTitle' => 'Moje finance ještě nejsou odeslané',
 			'finances.offline.logoutText' => 'Změny provedené bez sítě v Moje finance ještě nebyly odeslány. Pokud se teď odhlásíš, ztratí se.',
 			'finances.clear.action' => ({required Object month}) => 'Vynulovat ${month}',
@@ -9964,10 +9968,10 @@ extension on TranslationsCs {
 			'journey.steps.lyricsShared.text' => 'Sdílej text písně.',
 			'journey.steps.firstSoul.title' => 'Rozsévač',
 			'journey.steps.firstSoul.text' => 'Začni pečovat o svou první duši.',
-			'journey.steps.tenSouls.title' => 'Deset duší v péči',
-			'journey.steps.tenSouls.text' => 'Pečuj o 10 lidí v péči o duše.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.tenSouls.title' => 'Deset duší v péči',
+			'journey.steps.tenSouls.text' => 'Pečuj o 10 lidí v péči o duše.',
 			'journey.steps.soulBaptized.title' => 'Pokřtěná duše',
 			'journey.steps.soulBaptized.text' => 'Někdo, o koho pečuješ, přijme křest.',
 			'journey.steps.firstSending.title' => 'Zodpovědný',

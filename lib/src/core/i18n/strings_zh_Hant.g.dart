@@ -182,6 +182,7 @@ class _Translations$errors$zh_Hant extends Translations$errors$zh {
 	@override String get peoplePaid => '已付費報名的人數無法再更改。';
 	@override String get cardsDisabled => '信用卡付款目前無法使用。';
 	@override String get cardMinimum => '這個金額太小，無法刷卡：請用行動支付（Mobile Money）付款。';
+	@override String get changeRefused => '一項變更未被接受，已經撤銷。';
 }
 
 // Path: validation
@@ -564,6 +565,8 @@ class _Translations$more$zh_Hant extends Translations$more$zh {
 		other: '有 ${n} 天在沒有網路時儲存的內容還沒有送出。如果現在登出，這些內容將會遺失。',
 	);
 	@override String get logoutAnyway => '登出';
+	@override String get logoutPrayerTitle => '禱告尚未傳送';
+	@override String get logoutPrayerText => '在「禱告」中所做的變更尚未傳送。如果現在登出，這些變更將會遺失。';
 	@override String get logoutSyncTitle => '尚未存到你的帳號';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '有 ${n} 項變更（聖經、默想……）尚未存到你的帳號。下次你在這支手機登入時，就會送出。',
@@ -4963,7 +4966,6 @@ class _Translations$finances$offline$zh_Hant extends Translations$finances$offli
 	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 項變更正在等待網路以便傳送',
 	);
-	@override String get refused => '一項在沒有網路時做的變更未被接受，已經撤銷。';
 	@override String get logoutTitle => '我的財務尚未傳送';
 	@override String get logoutText => '在沒有網路時於「我的財務」所做的變更尚未傳送。如果現在登出，這些變更將會遺失。';
 }
@@ -6592,6 +6594,7 @@ extension on TranslationsZhHant {
 			'errors.peoplePaid' => '已付費報名的人數無法再更改。',
 			'errors.cardsDisabled' => '信用卡付款目前無法使用。',
 			'errors.cardMinimum' => '這個金額太小，無法刷卡：請用行動支付（Mobile Money）付款。',
+			'errors.changeRefused' => '一項變更未被接受，已經撤銷。',
 			'validation.required' => '此欄位必填',
 			'validation.phoneRequired' => '請輸入你的號碼',
 			'validation.passwordRequired' => '請輸入你的密碼',
@@ -7053,9 +7056,9 @@ extension on TranslationsZhHant {
 			'newItem.unitHint' => '人',
 			'newItem.duration' => '時間長度',
 			'newItem.durationHint' => '以小時和分鐘計算',
-			'newItem.noMeasure' => '請至少選擇一種衡量方式：數量、時間長度，或兩者皆選。',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => '請至少選擇一種衡量方式：數量、時間長度，或兩者皆選。',
 			'newItem.preview' => '在你的報告中的預覽',
 			'newItem.previewCode' => '代碼',
 			'newItem.previewLabel' => '項目名稱',
@@ -7090,6 +7093,8 @@ extension on TranslationsZhHant {
 			'more.logoutPendingTitle' => '尚未送出的日子',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 天在沒有網路時儲存的內容還沒有送出。如果現在登出，這些內容將會遺失。', ), 
 			'more.logoutAnyway' => '登出',
+			'more.logoutPrayerTitle' => '禱告尚未傳送',
+			'more.logoutPrayerText' => '在「禱告」中所做的變更尚未傳送。如果現在登出，這些變更將會遺失。',
 			'more.logoutSyncTitle' => '尚未存到你的帳號',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '有 ${n} 項變更（聖經、默想……）尚未存到你的帳號。下次你在這支手機登入時，就會送出。', ), 
 			'more.admin' => '管理',
@@ -7565,11 +7570,11 @@ extension on TranslationsZhHant {
 			'premium.activeTitle' => '你已是 Premium 會員',
 			'premium.activeText' => '謝謝你支持 CMFI Connect！小工具、你的年度回顧、離線教導和無限項目都已開通。',
 			'premium.staffText' => '身為 CMFI Connect 團隊的一員，Premium 免費提供給你。',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => '小工具、你的一年、離線教導、無限項目',
 			'premium.become' => '升級 Premium',
 			'premium.moreActive' => '已啟用',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => '升級 Premium 解鎖',
 			'premium.termsShort' => '條款',
 			'premium.crown' => 'Premium 會員',
@@ -8079,11 +8084,11 @@ extension on TranslationsZhHant {
 			'bible.version' => '譯本',
 			'bible.versions' => '聖經譯本',
 			'bible.search' => '搜尋聖經',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => '一個詞，或「約翰福音 3:16」',
 			'bible.searchTip' => '搜尋一個詞（「愛」），或直接前往某段經文（「詩篇 23」、「約翰福音 3:16」）。',
 			'bible.searchNone' => '沒有經節包含這些詞。',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 節經文', ), 
 			'bible.searchLimit' => ({required Object n}) => '前 ${n} 節經文',
 			'bible.searchNeedsDownload' => '若要在整本聖經中搜尋詞語，請先下載。你現在就可以輸入經文出處：「約翰福音 3:16」。',
@@ -8593,11 +8598,11 @@ extension on TranslationsZhHant {
 			'documents.moreSubtitle' => '團契的資料庫',
 			'documents.search' => '搜尋文件',
 			'documents.all' => '全部',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => '還沒有文件。團契發佈的文件會顯示在這裡。',
 			'documents.none' => '沒有符合你搜尋的文件。',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9107,11 +9112,11 @@ extension on TranslationsZhHant {
 			'finances.envelopes.utilities' => '帳單',
 			'finances.envelopes.leisure' => '外出',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => '收入',
 			'finances.titheAhead' => '十一奉獻：已提前',
 			'finances.left' => ({required Object amount}) => '還剩 ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '超出 ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => '「${name}」的預算',
 			'finances.plannedLabel' => '本月預算金額',
@@ -9469,7 +9474,6 @@ extension on TranslationsZhHant {
 			'finances.export.doc.kind' => '類型',
 			'finances.export.doc.detail' => '明細',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 項變更正在等待網路以便傳送', ), 
-			'finances.offline.refused' => '一項在沒有網路時做的變更未被接受，已經撤銷。',
 			'finances.offline.logoutTitle' => '我的財務尚未傳送',
 			'finances.offline.logoutText' => '在沒有網路時於「我的財務」所做的變更尚未傳送。如果現在登出，這些變更將會遺失。',
 			'finances.clear.action' => ({required Object month}) => '將${month}歸零',
@@ -9622,10 +9626,10 @@ extension on TranslationsZhHant {
 			'journey.steps.lyricsShared.title' => '分享一首詩歌',
 			'journey.steps.lyricsShared.text' => '分享一首詩歌的歌詞。',
 			'journey.steps.firstSoul.title' => '撒種的人',
-			'journey.steps.firstSoul.text' => '開始跟進你的第一個靈魂。',
-			'journey.steps.tenSouls.title' => '跟進十個靈魂',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.firstSoul.text' => '開始跟進你的第一個靈魂。',
+			'journey.steps.tenSouls.title' => '跟進十個靈魂',
 			'journey.steps.tenSouls.text' => '在靈魂跟進中跟進 10 個人。',
 			'journey.steps.soulBaptized.title' => '一個靈魂受洗',
 			'journey.steps.soulBaptized.text' => '你跟進的人受洗了。',

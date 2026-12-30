@@ -53,7 +53,8 @@
     "eventHasPayments": "Des membres ont payé : rembourse d'abord leurs paiements depuis le site d'administration.",
     "peoplePaid": "Le nombre de personnes d'une inscription payée ne change plus.",
     "cardsDisabled": "Le paiement par carte n'est pas disponible pour le moment.",
-    "cardMinimum": "Ce montant est trop petit pour une carte : paie par Mobile Money."
+    "cardMinimum": "Ce montant est trop petit pour une carte : paie par Mobile Money.",
+    "changeRefused": "Un changement n'a pas été accepté. Il a été annulé."
   },
   "validation": {
     "required": "Ce champ est obligatoire",
@@ -688,6 +689,8 @@
       "other": "{n} journées enregistrées sans réseau n'ont pas encore été envoyées. Si tu te déconnectes maintenant, elles seront perdues."
     },
     "logoutAnyway": "Me déconnecter",
+    "logoutPrayerTitle": "Prière pas encore envoyée",
+    "logoutPrayerText": "Des changements faits dans Prière n'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus.",
     "logoutSyncTitle": "Pas encore sur ton compte",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} changement (Bible, méditations…) n'est pas encore enregistré sur ton compte. Il partira à ta prochaine connexion sur ce téléphone.",
@@ -3716,7 +3719,6 @@
         "one": "{n} changement attend le réseau pour être envoyé",
         "other": "{n} changements attendent le réseau pour être envoyés"
       },
-      "refused": "Un changement fait sans réseau n'a pas été accepté. Il a été annulé.",
       "logoutTitle": "Mes finances pas encore envoyées",
       "logoutText": "Des changements faits sans réseau dans Mes finances n'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus."
     },

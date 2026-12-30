@@ -53,7 +53,8 @@
     "eventHasPayments": "Đã có thành viên thanh toán: hãy hoàn tiền cho họ trước từ trang quản trị.",
     "peoplePaid": "Không thể thay đổi số người của một đăng ký đã thanh toán.",
     "cardsDisabled": "Thanh toán bằng thẻ hiện chưa khả dụng.",
-    "cardMinimum": "Số tiền này quá nhỏ để thanh toán bằng thẻ: hãy thanh toán bằng ví điện thoại (mobile money)."
+    "cardMinimum": "Số tiền này quá nhỏ để thanh toán bằng thẻ: hãy thanh toán bằng ví điện thoại (mobile money).",
+    "changeRefused": "Một thay đổi đã không được chấp nhận. Thay đổi đó đã được hủy."
   },
   "validation": {
     "required": "Vui lòng điền mục này",
@@ -672,6 +673,8 @@
       "other": "{n} ngày được lưu khi không có mạng vẫn chưa được gửi. Nếu bạn đăng xuất bây giờ, những ngày này sẽ bị mất."
     },
     "logoutAnyway": "Đăng xuất",
+    "logoutPrayerTitle": "Cầu nguyện chưa được gửi",
+    "logoutPrayerText": "Các thay đổi trong Cầu nguyện chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất.",
     "logoutSyncTitle": "Chưa có trên tài khoản của bạn",
     "logoutSyncText(plural, param=n)": {
       "other": "{n} thay đổi (Kinh Thánh, suy ngẫm…) chưa được lưu vào tài khoản của bạn. Chúng sẽ được gửi vào lần tới bạn đăng nhập trên điện thoại này."
@@ -3589,7 +3592,6 @@
       "waiting(plural, param=n)": {
         "other": "{n} thay đổi đang chờ mạng để được gửi"
       },
-      "refused": "Một thay đổi thực hiện khi không có mạng đã không được chấp nhận. Thay đổi đó đã được hủy.",
       "logoutTitle": "Tài chính của tôi chưa được gửi",
       "logoutText": "Các thay đổi thực hiện khi không có mạng trong Tài chính của tôi chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất."
     },

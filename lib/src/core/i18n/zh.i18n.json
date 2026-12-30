@@ -53,7 +53,8 @@
     "eventHasPayments": "已有成员付款：请先在管理网站为他们退款。",
     "peoplePaid": "已付款报名的人数不能再更改。",
     "cardsDisabled": "银行卡付款暂不可用。",
-    "cardMinimum": "这个金额太小，无法用银行卡支付：请用手机钱包支付。"
+    "cardMinimum": "这个金额太小，无法用银行卡支付：请用手机钱包支付。",
+    "changeRefused": "一项更改未被接受，已被撤销。"
   },
   "validation": {
     "required": "此项为必填",
@@ -672,6 +673,8 @@
       "other": "有 {n} 天的汇报是在没有网络时保存的，尚未发送。如果现在退出登录，这些汇报将会丢失。"
     },
     "logoutAnyway": "仍然退出",
+    "logoutPrayerTitle": "祷告尚未发送",
+    "logoutPrayerText": "在“祷告”中所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。",
     "logoutSyncTitle": "尚未保存到你的账户",
     "logoutSyncText(plural, param=n)": {
       "other": "有 {n} 处更改（圣经、默想…）尚未保存到你的账户。下次你在这部手机上登录时会自动发送。"
@@ -3597,7 +3600,6 @@
       "waiting(plural, param=n)": {
         "other": "{n} 项更改正在等待网络以便发送"
       },
-      "refused": "一项在没有网络时做的更改未被接受，已被撤销。",
       "logoutTitle": "我的财务尚未发送",
       "logoutText": "在没有网络时于“我的财务”所做的更改尚未发送。如果现在退出登录，这些更改将会丢失。"
     },

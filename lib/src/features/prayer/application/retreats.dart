@@ -5,9 +5,11 @@ import 'package:flutter/services.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/network/app_exception.dart';
+import '../../../core/network/fetch_policy.dart';
 import '../../../core/services/analytics.dart';
 import '../../../core/services/app_log.dart';
 import '../../../core/services/current_day.dart';
+import '../../../core/sync/refused_changes.dart';
 import '../../../core/utils/countries.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../../authorities/application/authorities_controller.dart';
@@ -20,6 +22,7 @@ import '../domain/retreat.dart';
 import '../infrastructure/prayer_api.dart';
 import '../infrastructure/prayer_local_store.dart';
 import 'prayer_people.dart';
+import 'prayer_sending.dart';
 import 'retreat_presence.dart';
 import 'retreat_reminders.dart';
 
@@ -96,7 +99,7 @@ Future<List<PlannedPoint>> retreatPlan(
       : Future<List<PrayerPerson>?>.value();
   final profile = await profileAsked;
   final authorities = await authoritiesAsked;
-  final people = await peopleAsked ?? store.people();
+  final people = await peopleAsked ?? keptPeople(store);
   final day = today();
 
   final assembly =
@@ -182,35 +185,51 @@ const _networkWait = Duration(seconds: 2);
 String? _nonEmpty(String? value) =>
     value == null || value.trim().isEmpty ? null : value.trim();
 
-/// The retreats of the last week: from the server, with those made without
-/// network (sent as soon as it comes back).
+/// The retreats of the last week: from the server, or the copy kept on the
+/// phone, with what waits to be sent. A retreat made (or taken back) is kept
+/// on the phone, shown at once and sent behind; it never waits for the
+/// network.
 @Riverpod(keepAlive: true)
 class RetreatLog extends _$RetreatLog {
   /// Days shown (the strip of the Prière tab, the count of the week).
   static const days = 7;
 
+  /// Goes up each time the server takes something: a list read before it is
+  /// older than the copy.
+  var _epoch = 0;
+
   @override
   Future<List<RetreatRecord>> build() async {
     final store = ref.watch(prayerLocalStoreProvider);
-    await sendPending();
+    final api = ref.watch(prayerApiProvider);
     // the next day: its retreats, read again
     final now = ref.watch(currentDayProvider);
-    try {
-      final records = await ref
-          .watch(prayerApiProvider)
-          .retreats(
+    final records = await serverOrCopy<List<RetreatRecord>>(
+      network: () async {
+        while (true) {
+          await sendPending();
+          final epoch = _epoch;
+          final records = await api.retreats(
             from: DateTime(now.year, now.month, now.day - (days - 1)),
             to: now,
           );
-      await store.saveRetreats(records);
-      return _merge(records, store.pendingRetreats());
-    } on NetworkException {
-      return _merge(store.retreats() ?? const [], store.pendingRetreats());
-    }
+          if (!ref.mounted) {
+            return records;
+          }
+          if (epoch == _epoch) {
+            await store.saveRetreats(records);
+            return records;
+          }
+        }
+      },
+      cached: () => store.retreats() ?? const [],
+      onLate: (_) => _show(),
+    );
+    return _laidOn(store, records);
   }
 
-  /// The retreat is made: kept on the phone at once, sent when possible.
-  /// The people of the lists it prayed for move to the end of their list.
+  /// The retreat is made. The people of the lists it prayed for move to the
+  /// end of their list.
   Future<void> markDone(
     RetreatMoment moment, {
     int minutes = retreatMinutes,
@@ -223,78 +242,183 @@ class RetreatLog extends _$RetreatLog {
     );
     final store = ref.read(prayerLocalStoreProvider);
     ref.read(analyticsProvider).log('retreat_done', {'moment': moment.name});
-    state = AsyncData(_merge(state.value ?? const [], [record]));
-    try {
-      await ref.read(prayerApiProvider).saveRetreat(record);
-      // the member counts among those who prayed it now
-      ref.invalidate(retreatPresenceTodayProvider);
-    } on NetworkException {
-      await store.savePendingRetreats(
-        _merge(store.pendingRetreats(), [record]),
-      );
-    }
-    await store.saveRetreats(state.value ?? const []);
+    // the store has it at once, before any wait
+    final writing = [
+      store.saveUndoneRetreats(_without(store.undoneRetreats(), record)),
+      store.savePendingRetreats(_merge(store.pendingRetreats(), [record])),
+    ];
+    _show();
     if (prayedFor.isNotEmpty) {
       unawaited(
-        ref
-            .read(prayerPeopleProvider.notifier)
-            .markPrayed([for (final person in prayedFor) person.id])
-            .catchError((Object _) {}),
+        ref.read(prayerPeopleProvider.notifier).markPrayed([
+          for (final person in prayedFor) person.id,
+        ]),
       );
     }
     // a retreat done today doesn't need its reminder any more
     unawaited(ref.read(retreatRemindersProvider.notifier).reschedule());
+    await writing.wait;
+    if (ref.mounted) {
+      unawaited(sendPending());
+    }
   }
 
   /// Marked by mistake ("Annuler" after a retreat).
   Future<void> undo(RetreatMoment moment) async {
-    final day = today();
+    final record = RetreatRecord(day: today(), moment: moment);
     final store = ref.read(prayerLocalStoreProvider);
-    bool same(RetreatRecord record) =>
-        record.day.isSameDay(day) && record.moment == moment;
-    state = AsyncData([...?state.value?.where((record) => !same(record))]);
-    await store.savePendingRetreats(
-      store.pendingRetreats().where((record) => !same(record)).toList(),
-    );
-    await store.saveRetreats(state.value ?? const []);
-    try {
-      await ref.read(prayerApiProvider).deleteRetreat(day, moment);
-      ref.invalidate(retreatPresenceTodayProvider);
-    } on NetworkException {
-      // it will come back from the server; nothing more to do offline
+    final writing = [
+      store.savePendingRetreats(_without(store.pendingRetreats(), record)),
+      store.saveUndoneRetreats(_merge(store.undoneRetreats(), [record])),
+    ];
+    _show();
+    await writing.wait;
+    if (ref.mounted) {
+      unawaited(sendPending());
     }
   }
 
-  /// Sends the retreats made without network.
-  Future<void> sendPending() async {
+  /// Sends the retreats made and those taken back.
+  Future<void> sendPending() {
     final store = ref.read(prayerLocalStoreProvider);
-    final pending = store.pendingRetreats();
-    if (pending.isEmpty) {
+    if (store.pendingRetreats().isEmpty && store.undoneRetreats().isEmpty) {
+      return Future.value();
+    }
+    return ref.read(prayerSendingProvider).retreats.run(_sendAll);
+  }
+
+  Future<void> _sendAll() async {
+    if (!ref.mounted) {
       return;
     }
-    final left = <RetreatRecord>[];
-    for (final record in pending) {
-      try {
-        await ref.read(prayerApiProvider).saveRetreat(record);
-      } on NetworkException {
-        left.add(record);
-      } on UnauthorizedException {
-        // the session ended: kept until the next sign-in
-        left.add(record);
-      } on UnknownException catch (error, stack) {
-        left.add(record);
-        AppLog.error(error, stack, reason: 'retreat not sent: kept');
-      } on ApiException catch (error, stack) {
-        // refused for good: dropped
-        AppLog.error(
-          error,
-          stack,
-          reason: 'retreat refused (${error.code}): dropped',
-        );
+    final store = ref.read(prayerLocalStoreProvider);
+    final api = ref.read(prayerApiProvider);
+    var taken = false;
+    var refused = false;
+    // those the server failed on: next time
+    final failed = <RetreatRecord>[];
+    try {
+      while (true) {
+        final undone = _first(store.undoneRetreats(), failed);
+        final record = undone ?? _first(store.pendingRetreats(), failed);
+        if (record == null) {
+          break;
+        }
+        try {
+          if (undone != null) {
+            await _takeAway(api, undone);
+          } else {
+            await api.saveRetreat(record);
+          }
+          taken = true;
+          if (undone != null) {
+            if (_has(store.undoneRetreats(), record)) {
+              await store.saveRetreats(
+                _without(store.retreats() ?? const [], record),
+              );
+              await store.saveUndoneRetreats(
+                _without(store.undoneRetreats(), record),
+              );
+            }
+          } else if (_has(store.pendingRetreats(), record)) {
+            await store.saveRetreats(
+              _merge(store.retreats() ?? const [], [record]),
+            );
+            await store.savePendingRetreats(
+              _without(store.pendingRetreats(), record),
+            );
+          }
+        } on UnknownException catch (error, stack) {
+          failed.add(record);
+          AppLog.error(error, stack, reason: 'retreat not sent: kept');
+        } on ApiException catch (error, stack) {
+          if (error.isTemporary) {
+            failed.add(record);
+            AppLog.error(error, stack, reason: 'retreat not sent: kept');
+            continue;
+          }
+          // refused for good: dropped
+          AppLog.error(
+            error,
+            stack,
+            reason: 'retreat refused (${error.code}): dropped',
+          );
+          refused = true;
+          if (undone != null) {
+            await store.saveUndoneRetreats(
+              _without(store.undoneRetreats(), record),
+            );
+          } else {
+            await store.savePendingRetreats(
+              _without(store.pendingRetreats(), record),
+            );
+          }
+        }
+      }
+    } on AppException {
+      // no network, or the session ended: kept
+    }
+    if (!ref.mounted) {
+      return;
+    }
+    if (taken) {
+      _epoch++;
+      // the member counts among those who prayed it now
+      ref.invalidate(retreatPresenceTodayProvider);
+    }
+    if (refused) {
+      ref.read(refusedChangesProvider.notifier).tell();
+    }
+    if (taken || refused) {
+      _show();
+    }
+  }
+
+  static Future<void> _takeAway(PrayerApi api, RetreatRecord record) async {
+    try {
+      await api.deleteRetreat(record.day, record.moment);
+    } on ApiException catch (error) {
+      // never sent, or already gone
+      if (error.code != 'NOT_FOUND') {
+        rethrow;
       }
     }
-    await store.savePendingRetreats(left);
   }
+
+  void _show() {
+    if (ref.mounted) {
+      final store = ref.read(prayerLocalStoreProvider);
+      state = AsyncData(_laidOn(store, store.retreats() ?? const []));
+    }
+  }
+
+  /// [records] of the server with what it does not know yet.
+  static List<RetreatRecord> _laidOn(
+    PrayerLocalStore store,
+    List<RetreatRecord> records,
+  ) => _merge(
+    store.undoneRetreats().fold(records, _without),
+    store.pendingRetreats(),
+  );
+
+  static bool _same(RetreatRecord a, RetreatRecord b) =>
+      a.day.isSameDay(b.day) && a.moment == b.moment;
+
+  static bool _has(List<RetreatRecord> records, RetreatRecord record) =>
+      records.any((other) => _same(other, record));
+
+  static List<RetreatRecord> _without(
+    List<RetreatRecord> records,
+    RetreatRecord record,
+  ) => [
+    for (final other in records)
+      if (!_same(other, record)) other,
+  ];
+
+  static RetreatRecord? _first(
+    List<RetreatRecord> records,
+    List<RetreatRecord> failed,
+  ) => records.where((record) => !_has(failed, record)).firstOrNull;
 
   static List<RetreatRecord> _merge(
     List<RetreatRecord> records,
@@ -349,8 +473,10 @@ Future<List<RetreatRecord>> _retreatsBetween(
     final records = await ref
         .watch(prayerApiProvider)
         .retreats(from: from, to: to);
-    final pending = ref.read(prayerLocalStoreProvider).pendingRetreats();
-    return RetreatLog._merge(records, pending).where(inPeriod).toList();
+    return RetreatLog._laidOn(
+      ref.read(prayerLocalStoreProvider),
+      records,
+    ).where(inPeriod).toList();
   } on NetworkException {
     final log = await ref.watch(retreatLogProvider.future);
     return log.where(inPeriod).toList();

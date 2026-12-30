@@ -283,6 +283,9 @@ class Translations$errors$fr {
 
 	/// fr: 'Ce montant est trop petit pour une carte : paie par Mobile Money.'
 	String get cardMinimum => 'Ce montant est trop petit pour une carte : paie par Mobile Money.';
+
+	/// fr: 'Un changement n'a pas été accepté. Il a été annulé.'
+	String get changeRefused => 'Un changement n\'a pas été accepté. Il a été annulé.';
 }
 
 // Path: validation
@@ -1099,6 +1102,12 @@ class Translations$more$fr {
 
 	/// fr: 'Me déconnecter'
 	String get logoutAnyway => 'Me déconnecter';
+
+	/// fr: 'Prière pas encore envoyée'
+	String get logoutPrayerTitle => 'Prière pas encore envoyée';
+
+	/// fr: 'Des changements faits dans Prière n'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus.'
+	String get logoutPrayerText => 'Des changements faits dans Prière n\'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus.';
 
 	/// fr: 'Pas encore sur ton compte'
 	String get logoutSyncTitle => 'Pas encore sur ton compte';
@@ -10704,9 +10713,6 @@ class Translations$finances$offline$fr {
 		other: '${n} changements attendent le réseau pour être envoyés',
 	);
 
-	/// fr: 'Un changement fait sans réseau n'a pas été accepté. Il a été annulé.'
-	String get refused => 'Un changement fait sans réseau n\'a pas été accepté. Il a été annulé.';
-
 	/// fr: 'Mes finances pas encore envoyées'
 	String get logoutTitle => 'Mes finances pas encore envoyées';
 
@@ -13336,6 +13342,7 @@ extension on Translations {
 			'errors.peoplePaid' => 'Le nombre de personnes d\'une inscription payée ne change plus.',
 			'errors.cardsDisabled' => 'Le paiement par carte n\'est pas disponible pour le moment.',
 			'errors.cardMinimum' => 'Ce montant est trop petit pour une carte : paie par Mobile Money.',
+			'errors.changeRefused' => 'Un changement n\'a pas été accepté. Il a été annulé.',
 			'validation.required' => 'Ce champ est obligatoire',
 			'validation.phoneRequired' => 'Entre ton numéro',
 			'validation.passwordRequired' => 'Entre ton mot de passe',
@@ -13797,9 +13804,9 @@ extension on Translations {
 			'newItem.unitHint' => 'personnes',
 			'newItem.duration' => 'Une durée',
 			'newItem.durationHint' => 'En heures et minutes',
-			'newItem.noMeasure' => 'Choisis au moins une mesure : une quantité, une durée ou les deux.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Choisis au moins une mesure : une quantité, une durée ou les deux.',
 			'newItem.preview' => 'Aperçu dans ton compte rendu',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => 'Nom de l\'élément',
@@ -13834,6 +13841,8 @@ extension on Translations {
 			'more.logoutPendingTitle' => 'Journées pas encore envoyées',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} journée enregistrée sans réseau n\'a pas encore été envoyée. Si tu te déconnectes maintenant, elle sera perdue.', other: '${n} journées enregistrées sans réseau n\'ont pas encore été envoyées. Si tu te déconnectes maintenant, elles seront perdues.', ), 
 			'more.logoutAnyway' => 'Me déconnecter',
+			'more.logoutPrayerTitle' => 'Prière pas encore envoyée',
+			'more.logoutPrayerText' => 'Des changements faits dans Prière n\'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus.',
 			'more.logoutSyncTitle' => 'Pas encore sur ton compte',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} changement (Bible, méditations…) n\'est pas encore enregistré sur ton compte. Il partira à ta prochaine connexion sur ce téléphone.', other: '${n} changements (Bible, méditations…) ne sont pas encore enregistrés sur ton compte. Ils partiront à ta prochaine connexion sur ce téléphone.', ), 
 			'more.admin' => 'Administration',
@@ -14309,11 +14318,11 @@ extension on Translations {
 			'premium.activeTitle' => 'Tu as Premium',
 			'premium.activeText' => 'Merci de soutenir CMFI Connect ! Le widget, ton année, ton bilan, les enseignements hors ligne et les éléments illimités sont ouverts.',
 			'premium.staffText' => 'Premium t\'est offert parce que tu fais partie de l\'équipe de CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, année, enseignements hors ligne, éléments illimités',
 			'premium.become' => 'Devenir Premium',
 			'premium.moreActive' => 'Actif',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Débloquer avec Premium',
 			'premium.termsShort' => 'Conditions',
 			'premium.crown' => 'Membre Premium',
@@ -14823,11 +14832,11 @@ extension on Translations {
 			'bible.version' => 'Version',
 			'bible.versions' => 'Version de la Bible',
 			'bible.search' => 'Rechercher dans la Bible',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Un thème, un mot, ou « Jean 3:16 »',
 			'bible.searchTip' => 'Cherche un thème (« la peur »), un mot (« amour ») ou va directement à un passage (« Psaume 23 », « Jean 3:16 »).',
 			'bible.searchNone' => 'Aucun verset ne contient ces mots.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} verset', other: '${n} versets', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Les ${n} premiers versets',
 			'bible.searchNeedsDownload' => 'Pour chercher des mots dans toute la Bible, télécharge-la. Tu peux déjà taper un passage : « Jean 3:16 ».',
@@ -15337,11 +15346,11 @@ extension on Translations {
 			'documents.moreSubtitle' => 'La bibliothèque de la communauté',
 			'documents.search' => 'Rechercher un document',
 			'documents.all' => 'Tous',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Aucun document pour l\'instant. Les documents publiés par la communauté apparaîtront ici.',
 			'documents.none' => 'Aucun document ne correspond à ta recherche.',
 			'documents.sizeKb' => ({required Object n}) => '${n} Ko',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} Mo',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -15851,11 +15860,11 @@ extension on Translations {
 			'finances.envelopes.utilities' => 'Factures',
 			'finances.envelopes.leisure' => 'Sorties',
 			'finances.percent' => ({required Object n}) => '${n} %',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Revenus',
 			'finances.titheAhead' => 'Dîme : en avance',
 			'finances.left' => ({required Object amount}) => 'Reste ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} au-delà',
 			'finances.plannedTitle' => ({required Object name}) => 'Prévu pour « ${name} »',
 			'finances.plannedLabel' => 'Montant prévu ce mois',
@@ -16212,7 +16221,6 @@ extension on Translations {
 			'finances.export.doc.kind' => 'Nature',
 			'finances.export.doc.detail' => 'Détail',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fr'))(n, one: '${n} changement attend le réseau pour être envoyé', other: '${n} changements attendent le réseau pour être envoyés', ), 
-			'finances.offline.refused' => 'Un changement fait sans réseau n\'a pas été accepté. Il a été annulé.',
 			'finances.offline.logoutTitle' => 'Mes finances pas encore envoyées',
 			'finances.offline.logoutText' => 'Des changements faits sans réseau dans Mes finances n\'ont pas encore été envoyés. Si tu te déconnectes maintenant, ils seront perdus.',
 			'finances.clear.action' => ({required Object month}) => 'Remettre ${month} à zéro',
@@ -16366,10 +16374,10 @@ extension on Translations {
 			'journey.steps.lyricsShared.text' => 'Partager les paroles d\'un cantique.',
 			'journey.steps.firstSoul.title' => 'Semeur',
 			'journey.steps.firstSoul.text' => 'Suivre ta première âme.',
-			'journey.steps.tenSouls.title' => 'Dix âmes suivies',
-			'journey.steps.tenSouls.text' => 'Suivre 10 personnes dans le suivi des âmes.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.tenSouls.title' => 'Dix âmes suivies',
+			'journey.steps.tenSouls.text' => 'Suivre 10 personnes dans le suivi des âmes.',
 			'journey.steps.soulBaptized.title' => 'Une âme baptisée',
 			'journey.steps.soulBaptized.text' => 'Une personne que tu suis arrive au baptême.',
 			'journey.steps.firstSending.title' => 'Redevable',

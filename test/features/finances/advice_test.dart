@@ -364,7 +364,7 @@ void main() {
   testWidgets('a server failure midway keeps the plan and sends it later', (
     tester,
   ) async {
-    final api = server()..failAt['updateEnvelope'] = 3;
+    final api = server()..failFrom['updateEnvelope'] = 3;
     final app = await openFinances(tester, api: api, preferences: offered);
 
     await openAdvised(tester);
@@ -377,7 +377,8 @@ void main() {
     expect(inLine('envelope-3', 'Rien de prévu ce mois'), findsNothing);
     expect(app.container.read(financeWaitingProvider), greaterThan(0));
 
-    // the next try sends the rest
+    // the server is back: the next try sends the rest
+    api.failFrom.clear();
     await app.container.read(financeLedgerProvider.notifier).send();
     await tester.pumpAndSettle();
     expect([

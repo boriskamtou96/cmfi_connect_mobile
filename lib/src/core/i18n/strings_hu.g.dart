@@ -181,6 +181,7 @@ class _Translations$errors$hu extends Translations$errors$fr {
 	@override String get peoplePaid => 'A fizetett regisztráció létszáma már nem módosítható.';
 	@override String get cardsDisabled => 'A kártyás fizetés most nem érhető el.';
 	@override String get cardMinimum => 'Ez az összeg túl kevés kártyás fizetéshez: fizess mobilpénzzel.';
+	@override String get changeRefused => 'Egy módosítást nem fogadtak el. Visszavontuk.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$hu extends Translations$more$fr {
 		other: '${n} hálózat nélkül elmentett nap még nincs elküldve. Ha most kijelentkezel, el fognak veszni.',
 	);
 	@override String get logoutAnyway => 'Kijelentkezés';
+	@override String get logoutPrayerTitle => 'Az Ima még nincs elküldve';
+	@override String get logoutPrayerText => 'Az Ima részben végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek.';
 	@override String get logoutSyncTitle => 'Még nincs a fiókodban';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: '${n} módosítás (Biblia, elmélkedések…) még nincs elmentve a fiókodba. A következő bejelentkezéskor küldjük el erről a telefonról.',
@@ -5108,7 +5111,6 @@ class _Translations$finances$offline$hu extends Translations$finances$offline$fr
 		one: '${n} módosítás vár a hálózatra, hogy elküldhessük',
 		other: '${n} módosítás vár a hálózatra, hogy elküldhessük',
 	);
-	@override String get refused => 'Egy hálózat nélkül végzett módosítást nem fogadtak el. Visszavontuk.';
 	@override String get logoutTitle => 'Pénzügyeim még nincsenek elküldve';
 	@override String get logoutText => 'A Pénzügyeimben hálózat nélkül végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek.';
 }
@@ -6764,6 +6766,7 @@ extension on TranslationsHu {
 			'errors.peoplePaid' => 'A fizetett regisztráció létszáma már nem módosítható.',
 			'errors.cardsDisabled' => 'A kártyás fizetés most nem érhető el.',
 			'errors.cardMinimum' => 'Ez az összeg túl kevés kártyás fizetéshez: fizess mobilpénzzel.',
+			'errors.changeRefused' => 'Egy módosítást nem fogadtak el. Visszavontuk.',
 			'validation.required' => 'Ez a mező kötelező',
 			'validation.phoneRequired' => 'Add meg a számodat',
 			'validation.passwordRequired' => 'Add meg a jelszavadat',
@@ -7225,9 +7228,9 @@ extension on TranslationsHu {
 			'newItem.unitHint' => 'személy',
 			'newItem.duration' => 'Időtartamot',
 			'newItem.durationHint' => 'Órában és percben',
-			'newItem.noMeasure' => 'Válassz legalább egy mérést: mennyiséget, időtartamot vagy mindkettőt.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Válassz legalább egy mérést: mennyiséget, időtartamot vagy mindkettőt.',
 			'newItem.preview' => 'Előnézet a jelentésedben',
 			'newItem.previewCode' => 'KÓD',
 			'newItem.previewLabel' => 'Az elem neve',
@@ -7262,6 +7265,8 @@ extension on TranslationsHu {
 			'more.logoutPendingTitle' => 'Még el nem küldött napok',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} hálózat nélkül elmentett nap még nincs elküldve. Ha most kijelentkezel, elvész.', other: '${n} hálózat nélkül elmentett nap még nincs elküldve. Ha most kijelentkezel, el fognak veszni.', ), 
 			'more.logoutAnyway' => 'Kijelentkezés',
+			'more.logoutPrayerTitle' => 'Az Ima még nincs elküldve',
+			'more.logoutPrayerText' => 'Az Ima részben végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek.',
 			'more.logoutSyncTitle' => 'Még nincs a fiókodban',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} módosítás (Biblia, elmélkedések…) még nincs elmentve a fiókodba. A következő bejelentkezéskor küldjük el erről a telefonról.', other: '${n} módosítás (Biblia, elmélkedések…) még nincs elmentve a fiókodba. A következő bejelentkezéskor küldjük el őket erről a telefonról.', ), 
 			'more.admin' => 'Adminisztráció',
@@ -7737,11 +7742,11 @@ extension on TranslationsHu {
 			'premium.activeTitle' => 'Van Premiumod',
 			'premium.activeText' => 'Köszönjük, hogy támogatod a CMFI Connectet! A widget, az éved, az összegzésed, az offline tanítások és a korlátlan elemek megnyíltak.',
 			'premium.staffText' => 'A Premiumot a CMFI Connect csapatának tagjaként kapod.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, az éved, offline tanítások, korlátlan elemek',
 			'premium.become' => 'Premiumra váltok',
 			'premium.moreActive' => 'Aktív',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Feloldás a Premiummal',
 			'premium.termsShort' => 'Feltételek',
 			'premium.crown' => 'Premium tag',
@@ -8251,11 +8256,11 @@ extension on TranslationsHu {
 			'bible.version' => 'Fordítás',
 			'bible.versions' => 'Bibliafordítás',
 			'bible.search' => 'Keresés a Bibliában',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Egy szó vagy „János 3,16”',
 			'bible.searchTip' => 'Keress egy szót („szeretet”), vagy ugorj közvetlenül egy igeszakaszra („Zsoltárok 23”, „János 3,16”).',
 			'bible.searchNone' => 'Egy vers sem tartalmazza ezeket a szavakat.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} vers', other: '${n} vers', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Az első ${n} vers',
 			'bible.searchNeedsDownload' => 'Ha az egész Bibliában szavakra szeretnél keresni, töltsd le. Igehelyet már most beírhatsz: „János 3,16”.',
@@ -8765,11 +8770,11 @@ extension on TranslationsHu {
 			'documents.moreSubtitle' => 'A közösség könyvtára',
 			'documents.search' => 'Dokumentum keresése',
 			'documents.all' => 'Mind',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Még nincs dokumentum. A közösség által közzétett dokumentumok itt jelennek meg.',
 			'documents.none' => 'A keresésnek egy dokumentum sem felel meg.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9279,11 +9284,11 @@ extension on TranslationsHu {
 			'finances.envelopes.utilities' => 'Számlák',
 			'finances.envelopes.leisure' => 'Kikapcsolódás',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Jövedelem',
 			'finances.titheAhead' => 'Tized: előre megadva',
 			'finances.left' => ({required Object amount}) => '${amount} maradt',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Túllépés: ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Tervezett: „${name}”',
 			'finances.plannedLabel' => 'E hónapra tervezett összeg',
@@ -9642,7 +9647,6 @@ extension on TranslationsHu {
 			'finances.export.doc.kind' => 'Fajta',
 			'finances.export.doc.detail' => 'Részletek',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} módosítás vár a hálózatra, hogy elküldhessük', other: '${n} módosítás vár a hálózatra, hogy elküldhessük', ), 
-			'finances.offline.refused' => 'Egy hálózat nélkül végzett módosítást nem fogadtak el. Visszavontuk.',
 			'finances.offline.logoutTitle' => 'Pénzügyeim még nincsenek elküldve',
 			'finances.offline.logoutText' => 'A Pénzügyeimben hálózat nélkül végzett módosítások még nincsenek elküldve. Ha most kijelentkezel, elvesznek.',
 			'finances.clear.action' => ({required Object month}) => '${month} nullázása',
@@ -9794,10 +9798,10 @@ extension on TranslationsHu {
 			'journey.steps.planDone.text' => 'Fejezz be egy bibliaolvasási tervet.',
 			'journey.steps.lyricsShared.title' => 'Megosztott ének',
 			'journey.steps.lyricsShared.text' => 'Oszd meg egy ének szövegét.',
-			'journey.steps.firstSoul.title' => 'Magvető',
-			'journey.steps.firstSoul.text' => 'Kezdd el gondozni az első lelket.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.firstSoul.title' => 'Magvető',
+			'journey.steps.firstSoul.text' => 'Kezdd el gondozni az első lelket.',
 			'journey.steps.tenSouls.title' => 'Tíz gondozott lélek',
 			'journey.steps.tenSouls.text' => 'Gondozz 10 embert a lelkek gondozásában.',
 			'journey.steps.soulBaptized.title' => 'Egy megkeresztelt lélek',

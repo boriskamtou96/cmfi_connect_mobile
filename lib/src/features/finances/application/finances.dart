@@ -3,6 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/i18n/strings.g.dart';
 import '../../../core/network/app_exception.dart';
+import '../../../core/network/fetch_policy.dart';
 import '../../../core/services/biometrics.dart';
 import '../../../core/services/local_notifications.dart';
 import '../../../core/session/session.dart';
@@ -19,27 +20,28 @@ part 'finances.g.dart';
 /// Without a copy of [read]'s data yet: the server, then (no network)
 /// what the phone can tell; with one, the copy at once, read again from
 /// the server behind it.
-Future<T> _localFirst<T>(
+Future<T> _localFirst<T extends Object>(
   Ref ref, {
   required bool kept,
   required Future<void> Function() read,
   required T? Function(FinanceBook book) local,
 }) async {
+  Future<T?> onThePhone() async =>
+      local(await ref.read(financeLedgerProvider.future));
+
   if (kept) {
     _reread(read);
-  } else {
-    try {
-      await read();
-    } on NetworkException {
-      final copy = local(await ref.read(financeLedgerProvider.future));
-      if (copy != null) {
-        return copy;
-      }
-      rethrow;
-    }
+    return await onThePhone() ?? (throw const NetworkException());
   }
-  final book = await ref.read(financeLedgerProvider.future);
-  return local(book) ?? (throw const NetworkException());
+  // what the phone can tell, when the server is slow to answer: the book
+  // then changes with its answer
+  return serverOrCopy(
+    network: () async {
+      await read();
+      return await onThePhone() ?? (throw const NetworkException());
+    },
+    cached: onThePhone,
+  );
 }
 
 /// [read] from the server behind the copy; without network, the copy
@@ -216,8 +218,7 @@ class FinanceMonthController extends _$FinanceMonthController {
   /// change is left alone; at 0, one that had a percent loses it and plans
   /// nothing from this month on (a month gone by keeps what it showed,
   /// even when the plan is applied from it), one planned by hand or with a
-  /// fixed amount keeps what it had. Stops at the first refusal, which is
-  /// thrown (what came before it stays).
+  /// fixed amount keeps what it had.
   Future<void> applyPlan({
     required int offeringPercent,
     required int savingsPercent,

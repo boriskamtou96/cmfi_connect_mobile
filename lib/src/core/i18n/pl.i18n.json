@@ -53,7 +53,8 @@
     "eventHasPayments": "Członkowie dokonali płatności: najpierw zwróć im pieniądze w panelu administratora.",
     "peoplePaid": "Liczby osób w opłaconej rejestracji nie można już zmienić.",
     "cardsDisabled": "Płatność kartą jest teraz niedostępna.",
-    "cardMinimum": "Ta kwota jest za mała na płatność kartą: zapłać przez mobile money."
+    "cardMinimum": "Ta kwota jest za mała na płatność kartą: zapłać przez mobile money.",
+    "changeRefused": "Zmiana nie została przyjęta. Została cofnięta."
   },
   "validation": {
     "required": "To pole jest wymagane",
@@ -720,6 +721,8 @@
       "other": "{n} dnia zapisanego bez sieci nie zostało jeszcze wysłanego. Jeśli wylogujesz się teraz, zostanie utracone."
     },
     "logoutAnyway": "Wyloguj się",
+    "logoutPrayerTitle": "Modlitwa jeszcze niewysłana",
+    "logoutPrayerText": "Zmiany wprowadzone w sekcji Modlitwa nie zostały jeszcze wysłane. Jeśli wylogujesz się teraz, zostaną utracone.",
     "logoutSyncTitle": "Jeszcze nie na twoim koncie",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} zmiana (Biblia, rozważania…) nie jest jeszcze zapisana na twoim koncie. Zostanie wysłana, gdy następnym razem zalogujesz się na tym telefonie.",
@@ -3976,7 +3979,6 @@
         "many": "{n} zmian czeka na sieć, aby je wysłać",
         "other": "{n} zmiany czekają na sieć, aby je wysłać"
       },
-      "refused": "Zmiana wprowadzona bez sieci nie została przyjęta. Została cofnięta.",
       "logoutTitle": "Moje finanse jeszcze niewysłane",
       "logoutText": "Zmiany wprowadzone bez sieci w Moje finanse nie zostały jeszcze wysłane. Jeśli wylogujesz się teraz, zostaną utracone."
     },

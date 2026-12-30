@@ -54,7 +54,7 @@ final class FinanceLedgerProvider
   FinanceLedger create() => FinanceLedger();
 }
 
-String _$financeLedgerHash() => r'1f89b8c551b9c1efee5b2173dd927320a2fb888e';
+String _$financeLedgerHash() => r'1cfa92a1d4b159e31739538a5787b609ad8a3f13';
 
 /// Mes finances on the phone, first: the last copies of the server and the
 /// changes that wait for it, in SQLite (OfflineStore, area `finances`, one
@@ -126,68 +126,6 @@ String _$financeSentHash() => r'263169ad49f6591d967241a1c6e6875ce31a675a';
 /// it works out again (the tithe owed, the shares of the income…).
 
 abstract class _$FinanceSent extends $Notifier<int> {
-  int build();
-  @$mustCallSuper
-  @override
-  void runBuild() {
-    final ref = this.ref as $Ref<int, int>;
-    final element =
-        ref.element
-            as $ClassProviderElement<
-              AnyNotifier<int, int>,
-              int,
-              Object?,
-              Object?
-            >;
-    element.handleCreate(ref, build);
-  }
-}
-
-/// Goes up each time a change made without network is refused by the
-/// server and undone: Mes finances says so.
-
-@ProviderFor(FinanceRefusals)
-final financeRefusalsProvider = FinanceRefusalsProvider._();
-
-/// Goes up each time a change made without network is refused by the
-/// server and undone: Mes finances says so.
-final class FinanceRefusalsProvider
-    extends $NotifierProvider<FinanceRefusals, int> {
-  /// Goes up each time a change made without network is refused by the
-  /// server and undone: Mes finances says so.
-  FinanceRefusalsProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'financeRefusalsProvider',
-        isAutoDispose: false,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$financeRefusalsHash();
-
-  @$internal
-  @override
-  FinanceRefusals create() => FinanceRefusals();
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(int value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<int>(value),
-    );
-  }
-}
-
-String _$financeRefusalsHash() => r'12a05378b2ce37c283acb7ba6962de8c2084d8e5';
-
-/// Goes up each time a change made without network is refused by the
-/// server and undone: Mes finances says so.
-
-abstract class _$FinanceRefusals extends $Notifier<int> {
   int build();
   @$mustCallSuper
   @override

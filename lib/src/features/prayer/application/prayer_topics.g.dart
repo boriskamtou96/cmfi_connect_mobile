@@ -39,7 +39,7 @@ final class PrayerTopicsProvider
   PrayerTopics create() => PrayerTopics();
 }
 
-String _$prayerTopicsHash() => r'56dbea529afbcb77be0ed732e5a470e2330301d8';
+String _$prayerTopicsHash() => r'ea8ed9e9108d41ce76c63cfb6ec8feb05b1d8e61';
 
 /// The topics of the community for today: from the server, or the copy kept
 /// on the phone.

@@ -181,6 +181,7 @@ class _Translations$errors$sv extends Translations$errors$fr {
 	@override String get peoplePaid => 'Antalet personer i en betald anmälan kan inte längre ändras.';
 	@override String get cardsDisabled => 'Kortbetalning är inte tillgänglig just nu.';
 	@override String get cardMinimum => 'Beloppet är för litet för kortbetalning: betala med mobila pengar.';
+	@override String get changeRefused => 'En ändring godtogs inte. Den har ångrats.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$sv extends Translations$more$fr {
 		other: '${n} dagar som sparades utan nätverk har inte skickats ännu. Om du loggar ut nu går de förlorade.',
 	);
 	@override String get logoutAnyway => 'Logga ut';
+	@override String get logoutPrayerTitle => 'Bön inte skickad än';
+	@override String get logoutPrayerText => 'Ändringar i Bön har inte skickats än. Om du loggar ut nu går de förlorade.';
 	@override String get logoutSyncTitle => 'Inte på ditt konto än';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
 		one: '${n} ändring (Bibeln, meditationer…) är inte sparad på ditt konto än. Den skickas nästa gång du loggar in på den här telefonen.',
@@ -5106,7 +5109,6 @@ class _Translations$finances$offline$sv extends Translations$finances$offline$fr
 		one: '${n} ändring väntar på nätverk för att skickas',
 		other: '${n} ändringar väntar på nätverk för att skickas',
 	);
-	@override String get refused => 'En ändring som gjordes utan nätverk godtogs inte. Den har ångrats.';
 	@override String get logoutTitle => 'Min ekonomi inte skickad än';
 	@override String get logoutText => 'Ändringar som gjorts utan nätverk i Min ekonomi har inte skickats än. Om du loggar ut nu går de förlorade.';
 }
@@ -6762,6 +6764,7 @@ extension on TranslationsSv {
 			'errors.peoplePaid' => 'Antalet personer i en betald anmälan kan inte längre ändras.',
 			'errors.cardsDisabled' => 'Kortbetalning är inte tillgänglig just nu.',
 			'errors.cardMinimum' => 'Beloppet är för litet för kortbetalning: betala med mobila pengar.',
+			'errors.changeRefused' => 'En ändring godtogs inte. Den har ångrats.',
 			'validation.required' => 'Det här fältet är obligatoriskt',
 			'validation.phoneRequired' => 'Ange ditt nummer',
 			'validation.passwordRequired' => 'Ange ditt lösenord',
@@ -7223,9 +7226,9 @@ extension on TranslationsSv {
 			'newItem.unitHint' => 'personer',
 			'newItem.duration' => 'En tid',
 			'newItem.durationHint' => 'I timmar och minuter',
-			'newItem.noMeasure' => 'Välj minst ett mått: ett antal, en tid eller båda.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Välj minst ett mått: ett antal, en tid eller båda.',
 			'newItem.preview' => 'Förhandsvisning i din rapport',
 			'newItem.previewCode' => 'KOD',
 			'newItem.previewLabel' => 'Punktens namn',
@@ -7260,6 +7263,8 @@ extension on TranslationsSv {
 			'more.logoutPendingTitle' => 'Dagar som inte är skickade ännu',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} dag som sparades utan nätverk har inte skickats ännu. Om du loggar ut nu går den förlorad.', other: '${n} dagar som sparades utan nätverk har inte skickats ännu. Om du loggar ut nu går de förlorade.', ), 
 			'more.logoutAnyway' => 'Logga ut',
+			'more.logoutPrayerTitle' => 'Bön inte skickad än',
+			'more.logoutPrayerText' => 'Ändringar i Bön har inte skickats än. Om du loggar ut nu går de förlorade.',
 			'more.logoutSyncTitle' => 'Inte på ditt konto än',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} ändring (Bibeln, meditationer…) är inte sparad på ditt konto än. Den skickas nästa gång du loggar in på den här telefonen.', other: '${n} ändringar (Bibeln, meditationer…) är inte sparade på ditt konto än. De skickas nästa gång du loggar in på den här telefonen.', ), 
 			'more.admin' => 'Administration',
@@ -7735,11 +7740,11 @@ extension on TranslationsSv {
 			'premium.activeTitle' => 'Du har Premium',
 			'premium.activeText' => 'Tack för att du stöder CMFI Connect! Widgeten, ditt år, din återblick, undervisning offline och obegränsat antal punkter är öppna.',
 			'premium.staffText' => 'Premium erbjuds dig som medlem i teamet för CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, ditt år, undervisning offline, obegränsat antal punkter',
 			'premium.become' => 'Skaffa Premium',
 			'premium.moreActive' => 'Aktivt',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Lås upp med Premium',
 			'premium.termsShort' => 'Villkor',
 			'premium.crown' => 'Premiummedlem',
@@ -8249,11 +8254,11 @@ extension on TranslationsSv {
 			'bible.version' => 'Översättning',
 			'bible.versions' => 'Bibelöversättning',
 			'bible.search' => 'Sök i Bibeln',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Ett ord, eller ”Joh 3:16”',
 			'bible.searchTip' => 'Sök efter ett ord (”kärlek”) eller gå direkt till ett textställe (”Psaltaren 23”, ”Joh 3:16”).',
 			'bible.searchNone' => 'Inget bibelvers innehåller de här orden.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} vers', other: '${n} verser', ), 
 			'bible.searchLimit' => ({required Object n}) => 'De första ${n} verserna',
 			'bible.searchNeedsDownload' => 'För att söka efter ord i hela Bibeln måste du ladda ner den. Du kan redan skriva ett textställe: ”Joh 3:16”.',
@@ -8763,11 +8768,11 @@ extension on TranslationsSv {
 			'documents.moreSubtitle' => 'Gemenskapens bibliotek',
 			'documents.search' => 'Sök ett dokument',
 			'documents.all' => 'Alla',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Inget dokument ännu. De dokument som gemenskapen publicerar visas här.',
 			'documents.none' => 'Inget dokument matchar din sökning.',
 			'documents.sizeKb' => ({required Object n}) => '${n} kB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9277,11 +9282,11 @@ extension on TranslationsSv {
 			'finances.envelopes.utilities' => 'Räkningar',
 			'finances.envelopes.leisure' => 'Nöjen',
 			'finances.percent' => ({required Object n}) => '${n} %',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Inkomster',
 			'finances.titheAhead' => 'Tionde: i förväg',
 			'finances.left' => ({required Object amount}) => '${amount} kvar',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => '${amount} över',
 			'finances.plannedTitle' => ({required Object name}) => 'Planerat för ”${name}”',
 			'finances.plannedLabel' => 'Planerat belopp den här månaden',
@@ -9638,7 +9643,6 @@ extension on TranslationsSv {
 			'finances.export.doc.kind' => 'Typ',
 			'finances.export.doc.detail' => 'Detalj',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} ändring väntar på nätverk för att skickas', other: '${n} ändringar väntar på nätverk för att skickas', ), 
-			'finances.offline.refused' => 'En ändring som gjordes utan nätverk godtogs inte. Den har ångrats.',
 			'finances.offline.logoutTitle' => 'Min ekonomi inte skickad än',
 			'finances.offline.logoutText' => 'Ändringar som gjorts utan nätverk i Min ekonomi har inte skickats än. Om du loggar ut nu går de förlorade.',
 			'finances.clear.action' => ({required Object month}) => 'Nollställ ${month}',
@@ -9792,10 +9796,10 @@ extension on TranslationsSv {
 			'journey.steps.lyricsShared.text' => 'Dela texten till en psalm.',
 			'journey.steps.firstSoul.title' => 'Sådd',
 			'journey.steps.firstSoul.text' => 'Följ din första själ.',
-			'journey.steps.tenSouls.title' => 'Tio själar följda',
-			'journey.steps.tenSouls.text' => 'Följ 10 personer i själavården.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.tenSouls.title' => 'Tio själar följda',
+			'journey.steps.tenSouls.text' => 'Följ 10 personer i själavården.',
 			'journey.steps.soulBaptized.title' => 'En själ döpt',
 			'journey.steps.soulBaptized.text' => 'Någon du följer blir döpt.',
 			'journey.steps.firstSending.title' => 'Ansvarig',

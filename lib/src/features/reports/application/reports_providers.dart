@@ -1,8 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../core/network/app_exception.dart';
+import '../../../core/network/fetch_policy.dart';
 import '../../../core/services/current_day.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../domain/activity_type.dart';
@@ -18,22 +19,35 @@ import 'report_goals.dart';
 part 'reports_providers.g.dart';
 
 /// Active report items (standard + personal), in display order. Without
-/// network, the ones seen last time, so a day can still be filled in.
+/// network (or on one that does not answer), the ones seen last time, so a
+/// day can still be filled in.
 @riverpod
-Future<List<ActivityType>> activities(Ref ref) async {
-  final store = ref.watch(reportsLocalStoreProvider);
-  try {
-    final activities = await ref.watch(activitiesApiProvider).list();
-    await store.saveActivities(activities);
-    // the goals kept on the account
-    unawaited(ref.read(reportGoalsProvider.notifier).fromServer(activities));
-    return activities;
-  } on NetworkException {
-    final cached = store.activities();
-    if (cached == null) {
-      rethrow;
-    }
-    return cached;
+class Activities extends _$Activities {
+  @override
+  Future<List<ActivityType>> build() {
+    final store = ref.watch(reportsLocalStoreProvider);
+    final api = ref.watch(activitiesApiProvider);
+    return serverOrCopy(
+      network: () async {
+        final activities = await api.list();
+        if (ref.mounted) {
+          await store.saveActivities(activities);
+        }
+        if (ref.mounted) {
+          // the goals kept on the account
+          unawaited(
+            ref.read(reportGoalsProvider.notifier).fromServer(activities),
+          );
+        }
+        return activities;
+      },
+      cached: store.activities,
+      onLate: (activities) {
+        if (ref.mounted && !listEquals(state.value, activities)) {
+          state = AsyncData(activities);
+        }
+      },
+    );
   }
 }
 
@@ -43,43 +57,61 @@ Future<List<ActivityType>> activities(Ref ref) async {
 Map<(DateTime, DateTime), List<DailyReport>> lastHistory(Ref ref) => {};
 
 /// Days with a report between [from] and [to] (included), newest first.
-/// The days saved offline and not sent yet are included, as the user sees them.
+/// The days not sent yet are included, as the user sees them.
 @riverpod
-Future<List<DailyReport>> reportHistory(
-  Ref ref, {
+class ReportHistory extends _$ReportHistory {
+  @override
+  Future<List<DailyReport>> build({
+    required DateTime from,
+    required DateTime to,
+  }) async {
+    final memory = ref.watch(lastHistoryProvider);
+    final api = ref.watch(reportsApiProvider);
+    final store = ref.watch(reportsLocalStoreProvider);
+    List<DailyReport> shown(List<DailyReport> days) =>
+        withDays(days, store.pending().values, from: from, to: to);
+
+    // a day just saved shows at once, the server is not asked again for it
+    ref.listen(pendingReportsProvider, (_, _) {
+      if (memory[(from, to)] case final days? when state.hasValue) {
+        state = AsyncData(shown(days));
+      }
+    });
+    return shown(
+      await serverOrCopy(
+        network: () async =>
+            memory[(from, to)] = await api.history(from: from, to: to),
+        cached: () => memory[(from, to)],
+        onLate: (days) {
+          if (ref.mounted) {
+            state = AsyncData(shown(days));
+          }
+        },
+      ),
+    );
+  }
+}
+
+/// [days] with [more] in the place of the same dates (their filled items, as
+/// the server lists them), newest first; those out of the period left out.
+List<DailyReport> withDays(
+  List<DailyReport> days,
+  Iterable<DailyReport> more, {
   required DateTime from,
   required DateTime to,
-}) async {
-  // a day kept offline or sent: merged again (the server answer is reused offline)
-  ref.watch(pendingReportsProvider);
-  final memory = ref.watch(lastHistoryProvider);
-  Future<List<DailyReport>> fromServer() async {
-    try {
-      return memory[(from, to)] = await ref
-          .watch(reportsApiProvider)
-          .history(from: from, to: to);
-    } on NetworkException {
-      final last = memory[(from, to)];
-      if (last == null) {
-        rethrow;
-      }
-      return last;
-    }
-  }
-
-  final days = await fromServer();
-  final waiting = [
-    for (final day in ref.read(reportsLocalStoreProvider).pending().values)
+}) {
+  final added = [
+    for (final day in more)
       if (!day.date.isBefore(from) && !day.date.isAfter(to))
         day.copyWith(
           entries: day.entries.where((entry) => entry.isFilled).toList(),
         ),
   ];
-  if (waiting.isEmpty) {
+  if (added.isEmpty) {
     return days;
   }
-  final replaced = {for (final day in waiting) day.date};
-  return [...days.where((day) => !replaced.contains(day.date)), ...waiting]
+  final replaced = {for (final day in added) day.date};
+  return [...days.where((day) => !replaced.contains(day.date)), ...added]
     ..sort((a, b) => b.date.compareTo(a.date));
 }
 

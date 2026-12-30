@@ -27,6 +27,14 @@ sealed class AppException implements Exception {
       _ => UnknownException(e),
     };
   }
+
+  /// What was asked may go through later: no network, a session that ended,
+  /// a server that breaks down or asks to slow down. False: refused for
+  /// good.
+  bool get isTemporary => switch (this) {
+    ApiException(:final status) => status >= 500 || status == 429,
+    _ => true,
+  };
 }
 
 final class NetworkException extends AppException {

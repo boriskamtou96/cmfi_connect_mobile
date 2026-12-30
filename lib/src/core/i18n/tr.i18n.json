@@ -53,7 +53,8 @@
     "eventHasPayments": "Üyeler ödeme yaptı: önce yönetim sitesinden ödemelerini iade et.",
     "peoplePaid": "Ücretli bir kayıttaki kişi sayısı artık değiştirilemez.",
     "cardsDisabled": "Kartla ödeme şu anda kullanılamıyor.",
-    "cardMinimum": "Bu tutar kart için çok düşük: mobil para ile öde."
+    "cardMinimum": "Bu tutar kart için çok düşük: mobil para ile öde.",
+    "changeRefused": "Bir değişiklik kabul edilmedi. Geri alındı."
   },
   "validation": {
     "required": "Bu alan zorunlu",
@@ -688,6 +689,8 @@
       "other": "Ağ yokken kaydedilen {n} gün henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar."
     },
     "logoutAnyway": "Çıkış yap",
+    "logoutPrayerTitle": "Dua henüz gönderilmedi",
+    "logoutPrayerText": "Dua bölümünde yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar.",
     "logoutSyncTitle": "Henüz hesabında değil",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} değişiklik (Kutsal Kitap, tefekkürler…) henüz hesabına kaydedilmedi. Bu telefonda bir sonraki girişinde gönderilecek.",
@@ -3718,7 +3721,6 @@
         "one": "{n} değişiklik gönderilmek için ağı bekliyor",
         "other": "{n} değişiklik gönderilmek için ağı bekliyor"
       },
-      "refused": "Ağ olmadan yapılan bir değişiklik kabul edilmedi. Geri alındı.",
       "logoutTitle": "Finanslarım henüz gönderilmedi",
       "logoutText": "Finanslarım'da ağ olmadan yapılan değişiklikler henüz gönderilmedi. Şimdi çıkış yaparsan kaybolacaklar."
     },

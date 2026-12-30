@@ -181,6 +181,7 @@ class _Translations$errors$vi extends Translations$errors$fr {
 	@override String get peoplePaid => 'Không thể thay đổi số người của một đăng ký đã thanh toán.';
 	@override String get cardsDisabled => 'Thanh toán bằng thẻ hiện chưa khả dụng.';
 	@override String get cardMinimum => 'Số tiền này quá nhỏ để thanh toán bằng thẻ: hãy thanh toán bằng ví điện thoại (mobile money).';
+	@override String get changeRefused => 'Một thay đổi đã không được chấp nhận. Thay đổi đó đã được hủy.';
 }
 
 // Path: validation
@@ -563,6 +564,8 @@ class _Translations$more$vi extends Translations$more$fr {
 		other: '${n} ngày được lưu khi không có mạng vẫn chưa được gửi. Nếu bạn đăng xuất bây giờ, những ngày này sẽ bị mất.',
 	);
 	@override String get logoutAnyway => 'Đăng xuất';
+	@override String get logoutPrayerTitle => 'Cầu nguyện chưa được gửi';
+	@override String get logoutPrayerText => 'Các thay đổi trong Cầu nguyện chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất.';
 	@override String get logoutSyncTitle => 'Chưa có trên tài khoản của bạn';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} thay đổi (Kinh Thánh, suy ngẫm…) chưa được lưu vào tài khoản của bạn. Chúng sẽ được gửi vào lần tới bạn đăng nhập trên điện thoại này.',
@@ -4962,7 +4965,6 @@ class _Translations$finances$offline$vi extends Translations$finances$offline$fr
 	@override String waiting({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} thay đổi đang chờ mạng để được gửi',
 	);
-	@override String get refused => 'Một thay đổi thực hiện khi không có mạng đã không được chấp nhận. Thay đổi đó đã được hủy.';
 	@override String get logoutTitle => 'Tài chính của tôi chưa được gửi';
 	@override String get logoutText => 'Các thay đổi thực hiện khi không có mạng trong Tài chính của tôi chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất.';
 }
@@ -6591,6 +6593,7 @@ extension on TranslationsVi {
 			'errors.peoplePaid' => 'Không thể thay đổi số người của một đăng ký đã thanh toán.',
 			'errors.cardsDisabled' => 'Thanh toán bằng thẻ hiện chưa khả dụng.',
 			'errors.cardMinimum' => 'Số tiền này quá nhỏ để thanh toán bằng thẻ: hãy thanh toán bằng ví điện thoại (mobile money).',
+			'errors.changeRefused' => 'Một thay đổi đã không được chấp nhận. Thay đổi đó đã được hủy.',
 			'validation.required' => 'Vui lòng điền mục này',
 			'validation.phoneRequired' => 'Nhập số điện thoại của bạn',
 			'validation.passwordRequired' => 'Nhập mật khẩu của bạn',
@@ -7052,9 +7055,9 @@ extension on TranslationsVi {
 			'newItem.unitHint' => 'người',
 			'newItem.duration' => 'Một thời lượng',
 			'newItem.durationHint' => 'Tính bằng giờ và phút',
-			'newItem.noMeasure' => 'Hãy chọn ít nhất một cách đo: số lượng, thời lượng hoặc cả hai.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Hãy chọn ít nhất một cách đo: số lượng, thời lượng hoặc cả hai.',
 			'newItem.preview' => 'Xem trước trong báo cáo của bạn',
 			'newItem.previewCode' => 'MÃ',
 			'newItem.previewLabel' => 'Tên mục',
@@ -7089,6 +7092,8 @@ extension on TranslationsVi {
 			'more.logoutPendingTitle' => 'Có ngày chưa được gửi',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} ngày được lưu khi không có mạng vẫn chưa được gửi. Nếu bạn đăng xuất bây giờ, những ngày này sẽ bị mất.', ), 
 			'more.logoutAnyway' => 'Đăng xuất',
+			'more.logoutPrayerTitle' => 'Cầu nguyện chưa được gửi',
+			'more.logoutPrayerText' => 'Các thay đổi trong Cầu nguyện chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất.',
 			'more.logoutSyncTitle' => 'Chưa có trên tài khoản của bạn',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} thay đổi (Kinh Thánh, suy ngẫm…) chưa được lưu vào tài khoản của bạn. Chúng sẽ được gửi vào lần tới bạn đăng nhập trên điện thoại này.', ), 
 			'more.admin' => 'Quản trị',
@@ -7564,11 +7569,11 @@ extension on TranslationsVi {
 			'premium.activeTitle' => 'Bạn đang dùng Premium',
 			'premium.activeText' => 'Cảm ơn bạn đã đồng hành cùng CMFI Connect! Tiện ích, bản tổng kết năm, bản nhìn lại, bài giảng ngoại tuyến và số mục không giới hạn đều đã mở.',
 			'premium.staffText' => 'Premium được tặng cho bạn với tư cách thành viên đội ngũ CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Tiện ích, năm của bạn, bài giảng ngoại tuyến, không giới hạn số mục',
 			'premium.become' => 'Nâng cấp Premium',
 			'premium.moreActive' => 'Đang bật',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Mở khóa với Premium',
 			'premium.termsShort' => 'Điều khoản',
 			'premium.crown' => 'Thành viên Premium',
@@ -8078,11 +8083,11 @@ extension on TranslationsVi {
 			'bible.version' => 'Bản dịch',
 			'bible.versions' => 'Bản dịch Kinh Thánh',
 			'bible.search' => 'Tìm trong Kinh Thánh',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Một từ, hoặc “Giăng 3:16”',
 			'bible.searchTip' => 'Tìm một từ (“yêu thương”) hoặc đến thẳng một đoạn (“Thi Thiên 23”, “Giăng 3:16”).',
 			'bible.searchNone' => 'Không có câu nào chứa những từ này.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} câu', ), 
 			'bible.searchLimit' => ({required Object n}) => '${n} câu đầu tiên',
 			'bible.searchNeedsDownload' => 'Để tìm từ trong cả Kinh Thánh, hãy tải về. Bạn vẫn có thể gõ một đoạn: “Giăng 3:16”.',
@@ -8592,11 +8597,11 @@ extension on TranslationsVi {
 			'documents.moreSubtitle' => 'Thư viện của cộng đồng',
 			'documents.search' => 'Tìm một tài liệu',
 			'documents.all' => 'Tất cả',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Chưa có tài liệu nào. Các tài liệu cộng đồng đăng sẽ hiện ở đây.',
 			'documents.none' => 'Không có tài liệu nào khớp với tìm kiếm của bạn.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9106,11 +9111,11 @@ extension on TranslationsVi {
 			'finances.envelopes.utilities' => 'Hóa đơn',
 			'finances.envelopes.leisure' => 'Đi chơi',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Thu nhập',
 			'finances.titheAhead' => 'Phần mười: đã dâng trước',
 			'finances.left' => ({required Object amount}) => 'Còn ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Vượt ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Dự trù cho “${name}”',
 			'finances.plannedLabel' => 'Số tiền dự trù tháng này',
@@ -9468,7 +9473,6 @@ extension on TranslationsVi {
 			'finances.export.doc.kind' => 'Loại',
 			'finances.export.doc.detail' => 'Chi tiết',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} thay đổi đang chờ mạng để được gửi', ), 
-			'finances.offline.refused' => 'Một thay đổi thực hiện khi không có mạng đã không được chấp nhận. Thay đổi đó đã được hủy.',
 			'finances.offline.logoutTitle' => 'Tài chính của tôi chưa được gửi',
 			'finances.offline.logoutText' => 'Các thay đổi thực hiện khi không có mạng trong Tài chính của tôi chưa được gửi. Nếu bạn đăng xuất bây giờ, chúng sẽ bị mất.',
 			'finances.clear.action' => ({required Object month}) => 'Đặt lại ${month} về 0',
@@ -9621,10 +9625,10 @@ extension on TranslationsVi {
 			'journey.steps.lyricsShared.title' => 'Một bài hát được chia sẻ',
 			'journey.steps.lyricsShared.text' => 'Chia sẻ lời của một bài thánh ca.',
 			'journey.steps.firstSoul.title' => 'Người gieo giống',
-			'journey.steps.firstSoul.text' => 'Theo dõi linh hồn đầu tiên của bạn.',
-			'journey.steps.tenSouls.title' => 'Mười linh hồn được theo dõi',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.firstSoul.text' => 'Theo dõi linh hồn đầu tiên của bạn.',
+			'journey.steps.tenSouls.title' => 'Mười linh hồn được theo dõi',
 			'journey.steps.tenSouls.text' => 'Theo dõi 10 người trong mục theo dõi linh hồn.',
 			'journey.steps.soulBaptized.title' => 'Một linh hồn được báp-têm',
 			'journey.steps.soulBaptized.text' => 'Một người bạn theo dõi đã chịu báp-têm.',

@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../core/network/app_exception.dart';
+import '../../../core/network/fetch_policy.dart';
 import '../../../core/utils/date_extensions.dart';
 import '../domain/prayer.dart';
 import '../infrastructure/prayer_api.dart';
@@ -13,23 +13,30 @@ part 'prayer_topics.g.dart';
 @riverpod
 class PrayerTopics extends _$PrayerTopics {
   @override
-  Future<List<PrayerTopic>> build() async {
+  Future<List<PrayerTopic>> build() {
     final store = ref.watch(prayerLocalStoreProvider);
-    try {
-      final topics = await ref.watch(prayerApiProvider).topics(day: today());
-      await store.saveTopics(topics);
-      return topics;
-    } on NetworkException {
-      final cached = store.topics();
-      if (cached == null) {
-        rethrow;
-      }
+    final api = ref.watch(prayerApiProvider);
+    return serverOrCopy(
+      network: () async {
+        final topics = await api.topics(day: today());
+        if (ref.mounted) {
+          await store.saveTopics(topics);
+        }
+        return topics;
+      },
       // kept on another day: those ended since are left out
-      return [
-        for (final topic in cached)
-          if (topic.endsOn == null || !topic.endsOn!.isBefore(today())) topic,
-      ];
-    }
+      cached: () => store
+          .topics()
+          ?.where(
+            (topic) => topic.endsOn == null || !topic.endsOn!.isBefore(today()),
+          )
+          .toList(),
+      onLate: (topics) {
+        if (ref.mounted) {
+          state = AsyncData(topics);
+        }
+      },
+    );
   }
 }
 

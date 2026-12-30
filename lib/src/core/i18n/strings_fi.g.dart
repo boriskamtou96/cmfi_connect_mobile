@@ -181,6 +181,7 @@ class _Translations$errors$fi extends Translations$errors$fr {
 	@override String get peoplePaid => 'Maksetun ilmoittautumisen henkilömäärää ei voi enää muuttaa.';
 	@override String get cardsDisabled => 'Korttimaksu ei ole käytettävissä juuri nyt.';
 	@override String get cardMinimum => 'Summa on liian pieni korttimaksuun: maksa mobiilirahalla.';
+	@override String get changeRefused => 'Muutosta ei hyväksytty. Se peruttiin.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$fi extends Translations$more$fr {
 		other: '${n} ilman verkkoyhteyttä tallennettua päivää ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne katoavat.',
 	);
 	@override String get logoutAnyway => 'Kirjaudu ulos';
+	@override String get logoutPrayerTitle => 'Rukousta ei ole vielä lähetetty';
+	@override String get logoutPrayerText => 'Rukous-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään.';
 	@override String get logoutSyncTitle => 'Ei vielä tililläsi';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
 		one: '${n} muutos (Raamattu, mietiskelyt…) ei ole vielä tallennettu tilillesi. Se lähetetään, kun kirjaudut seuraavan kerran sisään tällä puhelimella.',
@@ -5106,7 +5109,6 @@ class _Translations$finances$offline$fi extends Translations$finances$offline$fr
 		one: '${n} muutos odottaa verkkoa lähettämistä varten',
 		other: '${n} muutosta odottaa verkkoa lähettämistä varten',
 	);
-	@override String get refused => 'Ilman verkkoa tehtyä muutosta ei hyväksytty. Se peruttiin.';
 	@override String get logoutTitle => 'Talouteni ei vielä lähetetty';
 	@override String get logoutText => 'Ilman verkkoa Talouteni-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään.';
 }
@@ -6762,6 +6764,7 @@ extension on TranslationsFi {
 			'errors.peoplePaid' => 'Maksetun ilmoittautumisen henkilömäärää ei voi enää muuttaa.',
 			'errors.cardsDisabled' => 'Korttimaksu ei ole käytettävissä juuri nyt.',
 			'errors.cardMinimum' => 'Summa on liian pieni korttimaksuun: maksa mobiilirahalla.',
+			'errors.changeRefused' => 'Muutosta ei hyväksytty. Se peruttiin.',
 			'validation.required' => 'Tämä kenttä on pakollinen',
 			'validation.phoneRequired' => 'Kirjoita numerosi',
 			'validation.passwordRequired' => 'Kirjoita salasanasi',
@@ -7223,9 +7226,9 @@ extension on TranslationsFi {
 			'newItem.unitHint' => 'ihmistä',
 			'newItem.duration' => 'Kesto',
 			'newItem.durationHint' => 'Tunteina ja minuutteina',
-			'newItem.noMeasure' => 'Valitse vähintään yksi mittari: määrä, kesto tai molemmat.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Valitse vähintään yksi mittari: määrä, kesto tai molemmat.',
 			'newItem.preview' => 'Esikatselu raportissasi',
 			'newItem.previewCode' => 'KOODI',
 			'newItem.previewLabel' => 'Kohdan nimi',
@@ -7260,6 +7263,8 @@ extension on TranslationsFi {
 			'more.logoutPendingTitle' => 'Lähettämättömiä päiviä',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} ilman verkkoyhteyttä tallennettua päivää ei ole vielä lähetetty. Jos kirjaudut nyt ulos, se katoaa.', other: '${n} ilman verkkoyhteyttä tallennettua päivää ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne katoavat.', ), 
 			'more.logoutAnyway' => 'Kirjaudu ulos',
+			'more.logoutPrayerTitle' => 'Rukousta ei ole vielä lähetetty',
+			'more.logoutPrayerText' => 'Rukous-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään.',
 			'more.logoutSyncTitle' => 'Ei vielä tililläsi',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} muutos (Raamattu, mietiskelyt…) ei ole vielä tallennettu tilillesi. Se lähetetään, kun kirjaudut seuraavan kerran sisään tällä puhelimella.', other: '${n} muutosta (Raamattu, mietiskelyt…) ei ole vielä tallennettu tilillesi. Ne lähetetään, kun kirjaudut seuraavan kerran sisään tällä puhelimella.', ), 
 			'more.admin' => 'Ylläpito',
@@ -7735,11 +7740,11 @@ extension on TranslationsFi {
 			'premium.activeTitle' => 'Sinulla on Premium',
 			'premium.activeText' => 'Kiitos, että tuet CMFI Connectia! Widget, vuotesi, katsauksesi, offline-opetukset ja rajattomat kohdat ovat käytössäsi.',
 			'premium.staffText' => 'Premium on tarjolla sinulle CMFI Connect -tiimin jäsenenä.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, vuotesi, offline-opetukset, rajattomat kohdat',
 			'premium.become' => 'Hanki Premium',
 			'premium.moreActive' => 'Aktiivinen',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Avaa Premiumilla',
 			'premium.termsShort' => 'Ehdot',
 			'premium.crown' => 'Premium-jäsen',
@@ -8249,11 +8254,11 @@ extension on TranslationsFi {
 			'bible.version' => 'Käännös',
 			'bible.versions' => 'Raamatunkäännös',
 			'bible.search' => 'Hae Raamatusta',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Sana tai "Johannes 3:16"',
 			'bible.searchTip' => 'Hae sanaa ("rakkaus") tai siirry suoraan kohtaan ("Psalmi 23", "Johannes 3:16").',
 			'bible.searchNone' => 'Yksikään jae ei sisällä näitä sanoja.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} jae', other: '${n} jaetta', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Ensimmäiset ${n} jaetta',
 			'bible.searchNeedsDownload' => 'Hakeaksesi sanoja koko Raamatusta lataa se. Voit jo kirjoittaa kohdan: "Johannes 3:16".',
@@ -8763,11 +8768,11 @@ extension on TranslationsFi {
 			'documents.moreSubtitle' => 'Yhteisön kirjasto',
 			'documents.search' => 'Hae asiakirjaa',
 			'documents.all' => 'Kaikki',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Ei vielä asiakirjoja. Yhteisön julkaisemat asiakirjat näkyvät täällä.',
 			'documents.none' => 'Hakuasi vastaavaa asiakirjaa ei löydy.',
 			'documents.sizeKb' => ({required Object n}) => '${n} kt',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} Mt',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9277,11 +9282,11 @@ extension on TranslationsFi {
 			'finances.envelopes.utilities' => 'Laskut',
 			'finances.envelopes.leisure' => 'Vapaa-aika',
 			'finances.percent' => ({required Object n}) => '${n} %',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Tulot',
 			'finances.titheAhead' => 'Kymmenykset: etuajassa',
 			'finances.left' => ({required Object amount}) => '${amount} jäljellä',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Ylitys ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Suunniteltu: ”${name}”',
 			'finances.plannedLabel' => 'Tälle kuulle suunniteltu summa',
@@ -9638,7 +9643,6 @@ extension on TranslationsFi {
 			'finances.export.doc.kind' => 'Laji',
 			'finances.export.doc.detail' => 'Tiedot',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} muutos odottaa verkkoa lähettämistä varten', other: '${n} muutosta odottaa verkkoa lähettämistä varten', ), 
-			'finances.offline.refused' => 'Ilman verkkoa tehtyä muutosta ei hyväksytty. Se peruttiin.',
 			'finances.offline.logoutTitle' => 'Talouteni ei vielä lähetetty',
 			'finances.offline.logoutText' => 'Ilman verkkoa Talouteni-osioon tehtyjä muutoksia ei ole vielä lähetetty. Jos kirjaudut nyt ulos, ne menetetään.',
 			'finances.clear.action' => ({required Object month}) => 'Nollaa ${month}',
@@ -9792,10 +9796,10 @@ extension on TranslationsFi {
 			'journey.steps.lyricsShared.text' => 'Jaa virren sanat.',
 			'journey.steps.firstSoul.title' => 'Kylväjä',
 			'journey.steps.firstSoul.text' => 'Seuraa ensimmäistä sieluasi.',
-			'journey.steps.tenSouls.title' => 'Kymmenen seurattua sielua',
-			'journey.steps.tenSouls.text' => 'Seuraa 10 ihmistä sielujen seurannassa.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.tenSouls.title' => 'Kymmenen seurattua sielua',
+			'journey.steps.tenSouls.text' => 'Seuraa 10 ihmistä sielujen seurannassa.',
 			'journey.steps.soulBaptized.title' => 'Kastettu sielu',
 			'journey.steps.soulBaptized.text' => 'Joku, jota seuraat, tulee kasteelle.',
 			'journey.steps.firstSending.title' => 'Tilivelvollinen',

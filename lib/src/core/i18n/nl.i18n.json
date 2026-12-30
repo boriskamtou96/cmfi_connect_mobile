@@ -53,7 +53,8 @@
     "eventHasPayments": "Er zijn leden die hebben betaald: betaal hun betalingen eerst terug via de beheerderssite.",
     "peoplePaid": "Het aantal personen van een betaalde inschrijving kan niet meer worden gewijzigd.",
     "cardsDisabled": "Betalen met een kaart is op dit moment niet beschikbaar.",
-    "cardMinimum": "Dit bedrag is te laag voor een kaart: betaal met mobiel geld."
+    "cardMinimum": "Dit bedrag is te laag voor een kaart: betaal met mobiel geld.",
+    "changeRefused": "Een wijziging is niet geaccepteerd. Ze is ongedaan gemaakt."
   },
   "validation": {
     "required": "Dit veld is verplicht",
@@ -688,6 +689,8 @@
       "other": "{n} dagen die zonder netwerk zijn opgeslagen, zijn nog niet verzonden. Als je nu uitlogt, gaan ze verloren."
     },
     "logoutAnyway": "Uitloggen",
+    "logoutPrayerTitle": "Gebed nog niet verzonden",
+    "logoutPrayerText": "Wijzigingen in Gebed zijn nog niet verzonden. Als je je nu afmeldt, gaan ze verloren.",
     "logoutSyncTitle": "Nog niet op je account",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} wijziging (Bijbel, overdenkingen…) is nog niet op je account opgeslagen. Die wordt verstuurd zodra je weer inlogt op deze telefoon.",
@@ -3719,7 +3722,6 @@
         "one": "{n} wijziging wacht op netwerk om verzonden te worden",
         "other": "{n} wijzigingen wachten op netwerk om verzonden te worden"
       },
-      "refused": "Een wijziging zonder netwerk is niet geaccepteerd. Ze is ongedaan gemaakt.",
       "logoutTitle": "Mijn financiën nog niet verzonden",
       "logoutText": "Wijzigingen die zonder netwerk in Mijn financiën zijn gemaakt, zijn nog niet verzonden. Als je je nu afmeldt, gaan ze verloren."
     },

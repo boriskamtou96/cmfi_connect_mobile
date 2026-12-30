@@ -181,6 +181,7 @@ class _Translations$errors$da extends Translations$errors$fr {
 	@override String get peoplePaid => 'Antallet af personer i en betalt tilmelding kan ikke længere ændres.';
 	@override String get cardsDisabled => 'Kortbetaling er ikke tilgængelig lige nu.';
 	@override String get cardMinimum => 'Dette beløb er for lille til kort: betal med mobile money.';
+	@override String get changeRefused => 'En ændring blev ikke accepteret. Den er fortrudt.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$da extends Translations$more$fr {
 		other: '${n} dage gemt uden netværk er endnu ikke sendt. Hvis du logger ud nu, går de tabt.',
 	);
 	@override String get logoutAnyway => 'Log ud';
+	@override String get logoutPrayerTitle => 'Bøn er ikke sendt endnu';
+	@override String get logoutPrayerText => 'Ændringer i Bøn er ikke sendt endnu. Hvis du logger ud nu, går de tabt.';
 	@override String get logoutSyncTitle => 'Endnu ikke på din konto';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
 		one: '${n} ændring (Bibel, meditationer…) er endnu ikke gemt på din konto. Den bliver sendt, næste gang du logger ind på denne telefon.',
@@ -5106,7 +5109,6 @@ class _Translations$finances$offline$da extends Translations$finances$offline$fr
 		one: '${n} ændring venter på netværk for at blive sendt',
 		other: '${n} ændringer venter på netværk for at blive sendt',
 	);
-	@override String get refused => 'En ændring lavet uden netværk blev ikke accepteret. Den er fortrudt.';
 	@override String get logoutTitle => 'Min økonomi er ikke sendt endnu';
 	@override String get logoutText => 'Ændringer lavet uden netværk i Min økonomi er ikke sendt endnu. Hvis du logger ud nu, går de tabt.';
 }
@@ -6762,6 +6764,7 @@ extension on TranslationsDa {
 			'errors.peoplePaid' => 'Antallet af personer i en betalt tilmelding kan ikke længere ændres.',
 			'errors.cardsDisabled' => 'Kortbetaling er ikke tilgængelig lige nu.',
 			'errors.cardMinimum' => 'Dette beløb er for lille til kort: betal med mobile money.',
+			'errors.changeRefused' => 'En ændring blev ikke accepteret. Den er fortrudt.',
 			'validation.required' => 'Dette felt er påkrævet',
 			'validation.phoneRequired' => 'Indtast dit nummer',
 			'validation.passwordRequired' => 'Indtast din adgangskode',
@@ -7223,9 +7226,9 @@ extension on TranslationsDa {
 			'newItem.unitHint' => 'personer',
 			'newItem.duration' => 'En varighed',
 			'newItem.durationHint' => 'I timer og minutter',
-			'newItem.noMeasure' => 'Vælg mindst ét mål: et antal, en varighed eller begge dele.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Vælg mindst ét mål: et antal, en varighed eller begge dele.',
 			'newItem.preview' => 'Forhåndsvisning i din rapport',
 			'newItem.previewCode' => 'KODE',
 			'newItem.previewLabel' => 'Punktets navn',
@@ -7260,6 +7263,8 @@ extension on TranslationsDa {
 			'more.logoutPendingTitle' => 'Dage, der endnu ikke er sendt',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} dag gemt uden netværk er endnu ikke sendt. Hvis du logger ud nu, går den tabt.', other: '${n} dage gemt uden netværk er endnu ikke sendt. Hvis du logger ud nu, går de tabt.', ), 
 			'more.logoutAnyway' => 'Log ud',
+			'more.logoutPrayerTitle' => 'Bøn er ikke sendt endnu',
+			'more.logoutPrayerText' => 'Ændringer i Bøn er ikke sendt endnu. Hvis du logger ud nu, går de tabt.',
 			'more.logoutSyncTitle' => 'Endnu ikke på din konto',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} ændring (Bibel, meditationer…) er endnu ikke gemt på din konto. Den bliver sendt, næste gang du logger ind på denne telefon.', other: '${n} ændringer (Bibel, meditationer…) er endnu ikke gemt på din konto. De bliver sendt, næste gang du logger ind på denne telefon.', ), 
 			'more.admin' => 'Administration',
@@ -7735,11 +7740,11 @@ extension on TranslationsDa {
 			'premium.activeTitle' => 'Du har Premium',
 			'premium.activeText' => 'Tak fordi du støtter CMFI Connect! Widgetten, dit år, din gennemgang, undervisning offline og ubegrænsede punkter er åbnet.',
 			'premium.staffText' => 'Premium tilbydes dig som medlem af CMFI Connect-teamet.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, dit år, undervisning offline, ubegrænsede punkter',
 			'premium.become' => 'Bliv Premium',
 			'premium.moreActive' => 'Aktiv',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Lås op med Premium',
 			'premium.termsShort' => 'Vilkår',
 			'premium.crown' => 'Premium-medlem',
@@ -8249,11 +8254,11 @@ extension on TranslationsDa {
 			'bible.version' => 'Udgave',
 			'bible.versions' => 'Bibeludgave',
 			'bible.search' => 'Søg i Bibelen',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Et ord eller "Johannes 3,16"',
 			'bible.searchTip' => 'Søg efter et ord ("kærlighed") eller gå direkte til en tekst ("Salme 23", "Johannes 3,16").',
 			'bible.searchNone' => 'Intet vers indeholder disse ord.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} vers', other: '${n} vers', ), 
 			'bible.searchLimit' => ({required Object n}) => 'De første ${n} vers',
 			'bible.searchNeedsDownload' => 'For at søge efter ord i hele Bibelen skal du downloade den. Du kan allerede skrive en tekst: "Johannes 3,16".',
@@ -8763,11 +8768,11 @@ extension on TranslationsDa {
 			'documents.moreSubtitle' => 'Fællesskabets bibliotek',
 			'documents.search' => 'Søg efter et dokument',
 			'documents.all' => 'Alle',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Intet dokument endnu. De dokumenter, fællesskabet udgiver, vises her.',
 			'documents.none' => 'Intet dokument passer til din søgning.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9277,11 +9282,11 @@ extension on TranslationsDa {
 			'finances.envelopes.utilities' => 'Regninger',
 			'finances.envelopes.leisure' => 'Udflugter',
 			'finances.percent' => ({required Object n}) => '${n} %',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Indtægter',
 			'finances.titheAhead' => 'Tiende: forud',
 			'finances.left' => ({required Object amount}) => '${amount} tilbage',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Overskredet med ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Planlagt til »${name}«',
 			'finances.plannedLabel' => 'Planlagt beløb denne måned',
@@ -9638,7 +9643,6 @@ extension on TranslationsDa {
 			'finances.export.doc.kind' => 'Type',
 			'finances.export.doc.detail' => 'Detaljer',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} ændring venter på netværk for at blive sendt', other: '${n} ændringer venter på netværk for at blive sendt', ), 
-			'finances.offline.refused' => 'En ændring lavet uden netværk blev ikke accepteret. Den er fortrudt.',
 			'finances.offline.logoutTitle' => 'Min økonomi er ikke sendt endnu',
 			'finances.offline.logoutText' => 'Ændringer lavet uden netværk i Min økonomi er ikke sendt endnu. Hvis du logger ud nu, går de tabt.',
 			'finances.clear.action' => ({required Object month}) => 'Nulstil ${month}',
@@ -9792,10 +9796,10 @@ extension on TranslationsDa {
 			'journey.steps.lyricsShared.text' => 'Del teksten til en salme.',
 			'journey.steps.firstSoul.title' => 'Sædemand',
 			'journey.steps.firstSoul.text' => 'Følg din første sjæl.',
-			'journey.steps.tenSouls.title' => 'Ti sjæle fulgt',
-			'journey.steps.tenSouls.text' => 'Følg 10 personer i opfølgningen af sjæle.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.tenSouls.title' => 'Ti sjæle fulgt',
+			'journey.steps.tenSouls.text' => 'Følg 10 personer i opfølgningen af sjæle.',
 			'journey.steps.soulBaptized.title' => 'En sjæl døbt',
 			'journey.steps.soulBaptized.text' => 'En, du følger, bliver døbt.',
 			'journey.steps.firstSending.title' => 'Til regnskab',

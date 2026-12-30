@@ -181,6 +181,7 @@ class _Translations$errors$sr extends Translations$errors$fr {
 	@override String get peoplePaid => 'Број особа у плаћеној пријави више не може да се мења.';
 	@override String get cardsDisabled => 'Плаћање картицом тренутно није доступно.';
 	@override String get cardMinimum => 'Овај износ је премали за картицу: плати мобилним новцем.';
+	@override String get changeRefused => 'Измена није прихваћена. Поништена је.';
 }
 
 // Path: validation
@@ -577,6 +578,8 @@ class _Translations$more$sr extends Translations$more$fr {
 		other: '${n} дана сачувано без мреже још није послато. Ако се одјавиш сада, биће изгубљено.',
 	);
 	@override String get logoutAnyway => 'Одјави се';
+	@override String get logoutPrayerTitle => 'Молитва још није послата';
+	@override String get logoutPrayerText => 'Измене у одељку Молитва још нису послате. Ако се сада одјавиш, биће изгубљене.';
 	@override String get logoutSyncTitle => 'Још није на твом налогу';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
 		one: '${n} измена (Библија, медитације…) још није сачувана на твом налогу. Биће послата следећи пут када се пријавиш на овом телефону.',
@@ -5252,7 +5255,6 @@ class _Translations$finances$offline$sr extends Translations$finances$offline$fr
 		few: '${n} измене чекају мрежу да би биле послате',
 		other: '${n} измена чека мрежу да би биле послате',
 	);
-	@override String get refused => 'Измена направљена без мреже није прихваћена. Поништена је.';
 	@override String get logoutTitle => 'Моје финансије још нису послате';
 	@override String get logoutText => 'Измене направљене без мреже у Мојим финансијама још нису послате. Ако се сада одјавиш, биће изгубљене.';
 }
@@ -6935,6 +6937,7 @@ extension on TranslationsSr {
 			'errors.peoplePaid' => 'Број особа у плаћеној пријави више не може да се мења.',
 			'errors.cardsDisabled' => 'Плаћање картицом тренутно није доступно.',
 			'errors.cardMinimum' => 'Овај износ је премали за картицу: плати мобилним новцем.',
+			'errors.changeRefused' => 'Измена није прихваћена. Поништена је.',
 			'validation.required' => 'Ово поље је обавезно',
 			'validation.phoneRequired' => 'Унеси свој број',
 			'validation.passwordRequired' => 'Унеси своју лозинку',
@@ -7396,9 +7399,9 @@ extension on TranslationsSr {
 			'newItem.unitHint' => 'особа',
 			'newItem.duration' => 'Трајање',
 			'newItem.durationHint' => 'У сатима и минутима',
-			'newItem.noMeasure' => 'Изабери бар једну меру: количину, трајање или обоје.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Изабери бар једну меру: количину, трајање или обоје.',
 			'newItem.preview' => 'Преглед у твом извештају',
 			'newItem.previewCode' => 'ШИФРА',
 			'newItem.previewLabel' => 'Назив ставке',
@@ -7433,6 +7436,8 @@ extension on TranslationsSr {
 			'more.logoutPendingTitle' => 'Дани који још нису послати',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} дан сачуван без мреже још није послат. Ако се одјавиш сада, биће изгубљен.', few: '${n} дана сачувана без мреже још нису послата. Ако се одјавиш сада, биће изгубљена.', other: '${n} дана сачувано без мреже још није послато. Ако се одјавиш сада, биће изгубљено.', ), 
 			'more.logoutAnyway' => 'Одјави се',
+			'more.logoutPrayerTitle' => 'Молитва још није послата',
+			'more.logoutPrayerText' => 'Измене у одељку Молитва још нису послате. Ако се сада одјавиш, биће изгубљене.',
 			'more.logoutSyncTitle' => 'Још није на твом налогу',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} измена (Библија, медитације…) још није сачувана на твом налогу. Биће послата следећи пут када се пријавиш на овом телефону.', few: '${n} измене (Библија, медитације…) још нису сачуване на твом налогу. Биће послате следећи пут када се пријавиш на овом телефону.', other: '${n} измена (Библија, медитације…) још није сачувано на твом налогу. Биће послате следећи пут када се пријавиш на овом телефону.', ), 
 			'more.admin' => 'Администрација',
@@ -7908,11 +7913,11 @@ extension on TranslationsSr {
 			'premium.activeTitle' => 'Имаш Premium',
 			'premium.activeText' => 'Хвала ти што подржаваш CMFI Connect! Виџет, твоја година, твој преглед, поуке без интернета и неограничене ставке су отворени.',
 			'premium.staffText' => 'Premium ти је дат као члану тима CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Виџет, твоја година, поуке без интернета, неограничене ставке',
 			'premium.become' => 'Пређи на Premium',
 			'premium.moreActive' => 'Активно',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Откључај уз Premium',
 			'premium.termsShort' => 'Услови',
 			'premium.crown' => 'Premium члан',
@@ -8422,11 +8427,11 @@ extension on TranslationsSr {
 			'bible.version' => 'Превод',
 			'bible.versions' => 'Превод Библије',
 			'bible.search' => 'Претражи Библију',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Реч или „Јован 3,16“',
 			'bible.searchTip' => 'Потражи реч („љубав“) или иди право на одломак („Псалам 23“, „Јован 3,16“).',
 			'bible.searchNone' => 'Ниједан стих не садржи ове речи.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} стих', few: '${n} стиха', other: '${n} стихова', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Првих ${n} стихова',
 			'bible.searchNeedsDownload' => 'Да претражујеш речи у целој Библији, преузми је. Већ можеш укуцати одломак: „Јован 3,16“.',
@@ -8936,11 +8941,11 @@ extension on TranslationsSr {
 			'documents.moreSubtitle' => 'Библиотека заједнице',
 			'documents.search' => 'Претражи документ',
 			'documents.all' => 'Сви',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Још нема докумената. Документи које заједница објави појавиће се овде.',
 			'documents.none' => 'Ниједан документ не одговара твојој претрази.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9450,11 +9455,11 @@ extension on TranslationsSr {
 			'finances.envelopes.utilities' => 'Рачуни',
 			'finances.envelopes.leisure' => 'Изласци',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Приходи',
 			'finances.titheAhead' => 'Десетак: унапред',
 			'finances.left' => ({required Object amount}) => 'Преостало ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Прекорачено за ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Планирано за „${name}“',
 			'finances.plannedLabel' => 'Износ планиран за овај месец',
@@ -9812,7 +9817,6 @@ extension on TranslationsSr {
 			'finances.export.doc.kind' => 'Врста',
 			'finances.export.doc.detail' => 'Детаљ',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} измена чека мрежу да би била послата', few: '${n} измене чекају мрежу да би биле послате', other: '${n} измена чека мрежу да би биле послате', ), 
-			'finances.offline.refused' => 'Измена направљена без мреже није прихваћена. Поништена је.',
 			'finances.offline.logoutTitle' => 'Моје финансије још нису послате',
 			'finances.offline.logoutText' => 'Измене направљене без мреже у Мојим финансијама још нису послате. Ако се сада одјавиш, биће изгубљене.',
 			'finances.clear.action' => ({required Object month}) => 'Врати ${month} на нулу',
@@ -9965,10 +9969,10 @@ extension on TranslationsSr {
 			'journey.steps.lyricsShared.title' => 'Подељена песма',
 			'journey.steps.lyricsShared.text' => 'Подели текст једне песме.',
 			'journey.steps.firstSoul.title' => 'Сејач',
-			'journey.steps.firstSoul.text' => 'Прати своју прву душу.',
-			'journey.steps.tenSouls.title' => 'Десет праћених душа',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.firstSoul.text' => 'Прати своју прву душу.',
+			'journey.steps.tenSouls.title' => 'Десет праћених душа',
 			'journey.steps.tenSouls.text' => 'Прати 10 људи у праћењу душа.',
 			'journey.steps.soulBaptized.title' => 'Једна крштена душа',
 			'journey.steps.soulBaptized.text' => 'Неко кога пратиш дође до крштења.',

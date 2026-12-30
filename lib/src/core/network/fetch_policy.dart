@@ -74,3 +74,63 @@ Future<T> fetchWithPolicy<T>({
       return copy;
   }
 }
+
+/// How long a screen waits for the server when the phone has something to
+/// show: a network that does not answer takes 15 seconds to fail.
+const networkPatience = Duration(seconds: 2);
+
+/// The answer of [network]; or [cached], the copy on the phone, when there
+/// is no network or when nothing came after [patience]. The answer that
+/// comes after the copy goes to [onLate] (check that it is still wanted: the
+/// screen may be gone); a failure that comes after it is dropped. Without a
+/// copy (null), the answer is waited for, and its failure thrown.
+///
+/// For a screen where a copy replaced a moment later would be in the way (a
+/// day being filled in, a list touched); otherwise see
+/// [FetchPolicy.cacheAndNetwork].
+Future<T> serverOrCopy<T extends Object>({
+  required Future<T> Function() network,
+  required FutureOr<T?> Function() cached,
+  void Function(T late)? onLate,
+  Duration patience = networkPatience,
+}) {
+  final shown = Completer<T>();
+
+  Future<void> showCopy({required void Function() orElse}) async {
+    final copy = await cached();
+    if (shown.isCompleted) {
+      return;
+    }
+    if (copy == null) {
+      orElse();
+    } else {
+      shown.complete(copy);
+    }
+  }
+
+  final timer = Timer(patience, () => unawaited(showCopy(orElse: () {})));
+  unawaited(
+    network().then(
+      (fresh) {
+        timer.cancel();
+        if (shown.isCompleted) {
+          onLate?.call(fresh);
+        } else {
+          shown.complete(fresh);
+        }
+      },
+      onError: (Object error, StackTrace stack) async {
+        timer.cancel();
+        if (shown.isCompleted) {
+          return;
+        }
+        if (error is NetworkException) {
+          await showCopy(orElse: () => shown.completeError(error, stack));
+        } else {
+          shown.completeError(error, stack);
+        }
+      },
+    ),
+  );
+  return shown.future;
+}

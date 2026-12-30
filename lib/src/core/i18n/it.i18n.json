@@ -53,7 +53,8 @@
     "eventHasPayments": "Alcuni membri hanno pagato: rimborsa prima i loro pagamenti dal sito di amministrazione.",
     "peoplePaid": "Il numero di persone di un'iscrizione pagata non può più cambiare.",
     "cardsDisabled": "Il pagamento con carta non è disponibile al momento.",
-    "cardMinimum": "Questo importo è troppo basso per una carta: paga con mobile money."
+    "cardMinimum": "Questo importo è troppo basso per una carta: paga con mobile money.",
+    "changeRefused": "Una modifica non è stata accettata. È stata annullata."
   },
   "validation": {
     "required": "Questo campo è obbligatorio",
@@ -688,6 +689,8 @@
       "other": "{n} giorni salvati senza rete non sono ancora stati inviati. Se esci ora, andranno persi."
     },
     "logoutAnyway": "Esci",
+    "logoutPrayerTitle": "Preghiera non ancora inviata",
+    "logoutPrayerText": "Alcune modifiche fatte in Preghiera non sono ancora state inviate. Se esci ora, andranno perse.",
     "logoutSyncTitle": "Non ancora sul tuo account",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} modifica (Bibbia, meditazioni…) non è ancora salvata sul tuo account. Verrà inviata la prossima volta che accederai da questo telefono.",
@@ -3717,7 +3720,6 @@
         "one": "{n} modifica attende la rete per essere inviata",
         "other": "{n} modifiche attendono la rete per essere inviate"
       },
-      "refused": "Una modifica fatta senza rete non è stata accettata. È stata annullata.",
       "logoutTitle": "Le mie finanze non ancora inviate",
       "logoutText": "Le modifiche fatte senza rete in Le mie finanze non sono ancora state inviate. Se esci ora, andranno perse."
     },

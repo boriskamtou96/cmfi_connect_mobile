@@ -181,6 +181,7 @@ class _Translations$errors$he extends Translations$errors$fr {
 	@override String get peoplePaid => 'אי אפשר עוד לשנות את מספר האנשים בהרשמה בתשלום.';
 	@override String get cardsDisabled => 'התשלום בכרטיס אינו זמין כרגע.';
 	@override String get cardMinimum => 'הסכום הזה קטן מדי לכרטיס: שלם בכסף נייד.';
+	@override String get changeRefused => 'שינוי לא התקבל. הוא בוטל.';
 }
 
 // Path: validation
@@ -577,6 +578,8 @@ class _Translations$more$he extends Translations$more$fr {
 		other: '${n} ימים שנשמרו ללא רשת טרם נשלחו. אם תתנתק עכשיו, הם יאבדו.',
 	);
 	@override String get logoutAnyway => 'התנתק';
+	@override String get logoutPrayerTitle => 'התפילה עדיין לא נשלחה';
+	@override String get logoutPrayerText => 'שינויים שנעשו בתפילה עדיין לא נשלחו. אם תתנתק עכשיו, הם יאבדו.';
 	@override String get logoutSyncTitle => 'עדיין לא בחשבון שלך';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
 		one: 'שינוי אחד (מקרא, הגות…) עדיין לא נשמר בחשבון שלך. הוא יישלח בפעם הבאה שתתחבר בטלפון הזה.',
@@ -5253,7 +5256,6 @@ class _Translations$finances$offline$he extends Translations$finances$offline$fr
 		two: 'שני שינויים ממתינים לרשת כדי להישלח',
 		other: '${n} שינויים ממתינים לרשת כדי להישלח',
 	);
-	@override String get refused => 'שינוי שנעשה בלי רשת לא התקבל. הוא בוטל.';
 	@override String get logoutTitle => 'הכספים שלי עדיין לא נשלחו';
 	@override String get logoutText => 'שינויים שנעשו בלי רשת בכספים שלי עדיין לא נשלחו. אם תתנתק עכשיו, הם יאבדו.';
 }
@@ -6936,6 +6938,7 @@ extension on TranslationsHe {
 			'errors.peoplePaid' => 'אי אפשר עוד לשנות את מספר האנשים בהרשמה בתשלום.',
 			'errors.cardsDisabled' => 'התשלום בכרטיס אינו זמין כרגע.',
 			'errors.cardMinimum' => 'הסכום הזה קטן מדי לכרטיס: שלם בכסף נייד.',
+			'errors.changeRefused' => 'שינוי לא התקבל. הוא בוטל.',
 			'validation.required' => 'שדה חובה',
 			'validation.phoneRequired' => 'הזן את המספר שלך',
 			'validation.passwordRequired' => 'הזן את הסיסמה שלך',
@@ -7397,9 +7400,9 @@ extension on TranslationsHe {
 			'newItem.unitHint' => 'אנשים',
 			'newItem.duration' => 'משך',
 			'newItem.durationHint' => 'בשעות ובדקות',
-			'newItem.noMeasure' => 'בחר לפחות מדד אחד: כמות, משך או שניהם.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'בחר לפחות מדד אחד: כמות, משך או שניהם.',
 			'newItem.preview' => 'תצוגה מקדימה בדוח שלך',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => 'שם הפריט',
@@ -7434,6 +7437,8 @@ extension on TranslationsHe {
 			'more.logoutPendingTitle' => 'ימים שטרם נשלחו',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'יום אחד שנשמר ללא רשת טרם נשלח. אם תתנתק עכשיו, הוא יאבד.', two: 'יומיים שנשמרו ללא רשת טרם נשלחו. אם תתנתק עכשיו, הם יאבדו.', other: '${n} ימים שנשמרו ללא רשת טרם נשלחו. אם תתנתק עכשיו, הם יאבדו.', ), 
 			'more.logoutAnyway' => 'התנתק',
+			'more.logoutPrayerTitle' => 'התפילה עדיין לא נשלחה',
+			'more.logoutPrayerText' => 'שינויים שנעשו בתפילה עדיין לא נשלחו. אם תתנתק עכשיו, הם יאבדו.',
 			'more.logoutSyncTitle' => 'עדיין לא בחשבון שלך',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'שינוי אחד (מקרא, הגות…) עדיין לא נשמר בחשבון שלך. הוא יישלח בפעם הבאה שתתחבר בטלפון הזה.', two: '${n} שינויים (מקרא, הגות…) עדיין לא נשמרו בחשבון שלך. הם יישלחו בפעם הבאה שתתחבר בטלפון הזה.', other: '${n} שינויים (מקרא, הגות…) עדיין לא נשמרו בחשבון שלך. הם יישלחו בפעם הבאה שתתחבר בטלפון הזה.', ), 
 			'more.admin' => 'ניהול',
@@ -7909,11 +7914,11 @@ extension on TranslationsHe {
 			'premium.activeTitle' => 'יש לך Premium',
 			'premium.activeText' => 'תודה שאתה תומך ב-CMFI Connect! הווידג׳ט, השנה שלך, הסיכום שלך, ההוראות במצב לא מקוון והפריטים ללא הגבלה פתוחים לפניך.',
 			'premium.staffText' => 'Premium ניתן לך כחבר בצוות CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'וידג׳ט, השנה שלך, הוראות במצב לא מקוון, פריטים ללא הגבלה',
 			'premium.become' => 'עבור ל-Premium',
 			'premium.moreActive' => 'פעיל',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'פתח עם Premium',
 			'premium.termsShort' => 'תנאים',
 			'premium.crown' => 'חבר Premium',
@@ -8423,11 +8428,11 @@ extension on TranslationsHe {
 			'bible.version' => 'תרגום',
 			'bible.versions' => 'תרגום המקרא',
 			'bible.search' => 'חפש במקרא',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'מילה, או "יוחנן ג׳ 16"',
 			'bible.searchTip' => 'חפש מילה ("אהבה") או עבור ישר לקטע ("תהלים כ״ג", "יוחנן ג׳ 16").',
 			'bible.searchNone' => 'אין פסוק שמכיל את המילים האלה.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'פסוק אחד', two: 'שני פסוקים', other: '${n} פסוקים', ), 
 			'bible.searchLimit' => ({required Object n}) => '${n} הפסוקים הראשונים',
 			'bible.searchNeedsDownload' => 'כדי לחפש מילים בכל המקרא, הורד אותו. אפשר כבר להקליד קטע: "יוחנן ג׳ 16".',
@@ -8937,11 +8942,11 @@ extension on TranslationsHe {
 			'documents.moreSubtitle' => 'הספרייה של הקהילה',
 			'documents.search' => 'חפש מסמך',
 			'documents.all' => 'הכול',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'עדיין אין מסמך. המסמכים שהקהילה מפרסמת יופיעו כאן.',
 			'documents.none' => 'אין מסמך שמתאים לחיפוש שלך.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9451,11 +9456,11 @@ extension on TranslationsHe {
 			'finances.envelopes.utilities' => 'חשבונות',
 			'finances.envelopes.leisure' => 'בילויים',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'הכנסות',
 			'finances.titheAhead' => 'מעשר: מראש',
 			'finances.left' => ({required Object amount}) => 'נותרו ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'חריגה של ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'מתוכנן עבור ״${name}״',
 			'finances.plannedLabel' => 'הסכום המתוכנן החודש',
@@ -9814,7 +9819,6 @@ extension on TranslationsHe {
 			'finances.export.doc.kind' => 'סוג',
 			'finances.export.doc.detail' => 'פירוט',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'שינוי אחד ממתין לרשת כדי להישלח', two: 'שני שינויים ממתינים לרשת כדי להישלח', other: '${n} שינויים ממתינים לרשת כדי להישלח', ), 
-			'finances.offline.refused' => 'שינוי שנעשה בלי רשת לא התקבל. הוא בוטל.',
 			'finances.offline.logoutTitle' => 'הכספים שלי עדיין לא נשלחו',
 			'finances.offline.logoutText' => 'שינויים שנעשו בלי רשת בכספים שלי עדיין לא נשלחו. אם תתנתק עכשיו, הם יאבדו.',
 			'finances.clear.action' => ({required Object month}) => 'איפוס ${month}',
@@ -9966,10 +9970,10 @@ extension on TranslationsHe {
 			'journey.steps.planDone.text' => 'סיים תוכנית קריאה במקרא.',
 			'journey.steps.lyricsShared.title' => 'שיר ששותף',
 			'journey.steps.lyricsShared.text' => 'שתף את המילים של שיר.',
-			'journey.steps.firstSoul.title' => 'זורע',
-			'journey.steps.firstSoul.text' => 'עקוב אחרי הנפש הראשונה שלך.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.firstSoul.title' => 'זורע',
+			'journey.steps.firstSoul.text' => 'עקוב אחרי הנפש הראשונה שלך.',
 			'journey.steps.tenSouls.title' => 'עשר נפשות במעקב',
 			'journey.steps.tenSouls.text' => 'עקוב אחרי 10 אנשים במעקב נפשות.',
 			'journey.steps.soulBaptized.title' => 'נפש שהוטבלה',

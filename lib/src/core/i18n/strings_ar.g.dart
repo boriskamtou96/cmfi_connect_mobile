@@ -181,6 +181,7 @@ class _Translations$errors$ar extends Translations$errors$fr {
 	@override String get peoplePaid => 'لم يعد ممكنًا تغيير عدد الأشخاص في تسجيل مدفوع.';
 	@override String get cardsDisabled => 'الدفع بالبطاقة غير متاح حاليًا.';
 	@override String get cardMinimum => 'هذا المبلغ صغير جدًا للدفع بالبطاقة: ادفع عبر المحفظة الإلكترونية.';
+	@override String get changeRefused => 'لم يُقبل أحد التغييرات، وقد أُلغي.';
 }
 
 // Path: validation
@@ -598,6 +599,8 @@ class _Translations$more$ar extends Translations$more$fr {
 		other: '${n} يوم محفوظ دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.',
 	);
 	@override String get logoutAnyway => 'تسجيل الخروج';
+	@override String get logoutPrayerTitle => 'تغييرات الصلاة لم تُرسل بعد';
+	@override String get logoutPrayerText => 'لم تُرسل بعد بعض التغييرات في الصلاة. إذا سجّلت الخروج الآن، فستضيع.';
 	@override String get logoutSyncTitle => 'ليست في حسابك بعد';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: '${n} تغيير (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.',
@@ -5585,7 +5588,6 @@ class _Translations$finances$offline$ar extends Translations$finances$offline$fr
 		many: '${n} تغييرًا بانتظار الشبكة لإرسالها',
 		other: '${n} تغيير بانتظار الشبكة لإرسالها',
 	);
-	@override String get refused => 'لم يُقبل تغيير أُجري دون شبكة، وقد أُلغي.';
 	@override String get logoutTitle => 'أموالي لم تُرسل بعد';
 	@override String get logoutText => 'لم تُرسل بعد تغييرات أُجريت دون شبكة في أموالي. إذا سجّلت الخروج الآن، فستضيع.';
 }
@@ -7344,6 +7346,7 @@ extension on TranslationsAr {
 			'errors.peoplePaid' => 'لم يعد ممكنًا تغيير عدد الأشخاص في تسجيل مدفوع.',
 			'errors.cardsDisabled' => 'الدفع بالبطاقة غير متاح حاليًا.',
 			'errors.cardMinimum' => 'هذا المبلغ صغير جدًا للدفع بالبطاقة: ادفع عبر المحفظة الإلكترونية.',
+			'errors.changeRefused' => 'لم يُقبل أحد التغييرات، وقد أُلغي.',
 			'validation.required' => 'هذا الحقل مطلوب',
 			'validation.phoneRequired' => 'أدخل رقمك',
 			'validation.passwordRequired' => 'أدخل كلمة المرور',
@@ -7805,9 +7808,9 @@ extension on TranslationsAr {
 			'newItem.unitHint' => 'أشخاص',
 			'newItem.duration' => 'مدة',
 			'newItem.durationHint' => 'بالساعات والدقائق',
-			'newItem.noMeasure' => 'اختر مقياسًا واحدًا على الأقل: كمية، أو مدة، أو كليهما.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'اختر مقياسًا واحدًا على الأقل: كمية، أو مدة، أو كليهما.',
 			'newItem.preview' => 'معاينة في تقريرك',
 			'newItem.previewCode' => 'رمز',
 			'newItem.previewLabel' => 'اسم العنصر',
@@ -7842,6 +7845,8 @@ extension on TranslationsAr {
 			'more.logoutPendingTitle' => 'أيام لم تُرسَل بعد',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} يوم محفوظ دون شبكة لم يُرسَل بعد. إذا سجّلت الخروج الآن، فسيضيع.', one: 'يوم واحد محفوظ دون شبكة لم يُرسَل بعد. إذا سجّلت الخروج الآن، فسيضيع.', two: 'يومان محفوظان دون شبكة لم يُرسَلا بعد. إذا سجّلت الخروج الآن، فسيضيعان.', few: '${n} أيام محفوظة دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', many: '${n} يومًا محفوظًا دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', other: '${n} يوم محفوظ دون شبكة لم تُرسَل بعد. إذا سجّلت الخروج الآن، فستضيع.', ), 
 			'more.logoutAnyway' => 'تسجيل الخروج',
+			'more.logoutPrayerTitle' => 'تغييرات الصلاة لم تُرسل بعد',
+			'more.logoutPrayerText' => 'لم تُرسل بعد بعض التغييرات في الصلاة. إذا سجّلت الخروج الآن، فستضيع.',
 			'more.logoutSyncTitle' => 'ليست في حسابك بعد',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} تغيير (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', one: 'تغيير واحد (الكتاب المقدس، التأملات…) لم يُحفَظ في حسابك بعد. سيُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', two: 'تغييران (الكتاب المقدس، التأملات…) لم يُحفَظا في حسابك بعد. سيُرسَلان عند تسجيل دخولك القادم على هذا الهاتف.', few: '${n} تغييرات (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', many: '${n} تغييرًا (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', other: '${n} تغيير (الكتاب المقدس، التأملات…) لم تُحفَظ في حسابك بعد. ستُرسَل عند تسجيل دخولك القادم على هذا الهاتف.', ), 
 			'more.admin' => 'الإدارة',
@@ -8317,11 +8322,11 @@ extension on TranslationsAr {
 			'premium.activeTitle' => 'لديك Premium',
 			'premium.activeText' => 'شكرًا لدعمك CMFI Connect! الأداة وسنتك وحصيلتك والتعاليم دون اتصال والعناصر بلا حدود مفتوحة.',
 			'premium.staffText' => 'Premium مقدَّم لك مجانًا لأنك من فريق CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'الأداة، سنتك، التعاليم دون اتصال، عناصر بلا حدود',
 			'premium.become' => 'اشترك في Premium',
 			'premium.moreActive' => 'مفعّل',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'افتح مع Premium',
 			'premium.termsShort' => 'الشروط',
 			'premium.crown' => 'عضو بريميوم',
@@ -8831,11 +8836,11 @@ extension on TranslationsAr {
 			'bible.version' => 'الترجمة',
 			'bible.versions' => 'ترجمة الكتاب المقدس',
 			'bible.search' => 'البحث في الكتاب المقدس',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'موضوع، أو كلمة، أو «يوحنا 3:16»',
 			'bible.searchTip' => 'ابحث عن موضوع («الخوف») أو كلمة («محبة») أو اذهب مباشرة إلى مقطع («مزمور 23»، «يوحنا 3:16»).',
 			'bible.searchNone' => 'لا توجد آية تحتوي على هذه الكلمات.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} آية', one: 'آية واحدة', two: 'آيتان', few: '${n} آيات', many: '${n} آية', other: '${n} آية', ), 
 			'bible.searchLimit' => ({required Object n}) => 'أول ${n} آية',
 			'bible.searchNeedsDownload' => 'للبحث عن كلمات في الكتاب المقدس كله، قم بتنزيله. يمكنك الآن كتابة مقطع: «يوحنا 3:16».',
@@ -9345,11 +9350,11 @@ extension on TranslationsAr {
 			'documents.moreSubtitle' => 'مكتبة المجتمع',
 			'documents.search' => 'ابحث عن مستند',
 			'documents.all' => 'الكل',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'لا توجد مستندات بعد. ستظهر هنا المستندات التي ينشرها المجتمع.',
 			'documents.none' => 'لا يوجد مستند يطابق بحثك.',
 			'documents.sizeKb' => ({required Object n}) => '${n} ك.ب',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} م.ب',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9859,11 +9864,11 @@ extension on TranslationsAr {
 			'finances.envelopes.utilities' => 'الفواتير',
 			'finances.envelopes.leisure' => 'النزهات',
 			'finances.percent' => ({required Object n}) => '${n}٪',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'المداخيل',
 			'finances.titheAhead' => 'العشور: مُقدَّمة',
 			'finances.left' => ({required Object amount}) => 'المتبقي ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'تجاوز بـ ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'المخطط لـ «${name}»',
 			'finances.plannedLabel' => 'المبلغ المخطط هذا الشهر',
@@ -10216,7 +10221,6 @@ extension on TranslationsAr {
 			'finances.export.doc.kind' => 'النوع',
 			'finances.export.doc.detail' => 'التفصيل',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} تغيير بانتظار الشبكة لإرساله', one: 'تغيير واحد بانتظار الشبكة لإرساله', two: 'تغييران بانتظار الشبكة لإرسالهما', few: '${n} تغييرات بانتظار الشبكة لإرسالها', many: '${n} تغييرًا بانتظار الشبكة لإرسالها', other: '${n} تغيير بانتظار الشبكة لإرسالها', ), 
-			'finances.offline.refused' => 'لم يُقبل تغيير أُجري دون شبكة، وقد أُلغي.',
 			'finances.offline.logoutTitle' => 'أموالي لم تُرسل بعد',
 			'finances.offline.logoutText' => 'لم تُرسل بعد تغييرات أُجريت دون شبكة في أموالي. إذا سجّلت الخروج الآن، فستضيع.',
 			'finances.clear.action' => ({required Object month}) => 'تصفير ${month}',
@@ -10374,10 +10378,10 @@ extension on TranslationsAr {
 			'journey.steps.tenSouls.text' => 'تابع 10 أشخاص في متابعة النفوس.',
 			'journey.steps.soulBaptized.title' => 'نفس معمَّدة',
 			'journey.steps.soulBaptized.text' => 'شخص تتابعه يصل إلى المعمودية.',
-			'journey.steps.firstSending.title' => 'المساءلة',
-			'journey.steps.firstSending.text' => 'أرسل تقريرك إلى مرشد داخل التطبيق.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.firstSending.title' => 'المساءلة',
+			'journey.steps.firstSending.text' => 'أرسل تقريرك إلى مرشد داخل التطبيق.',
 			'journey.steps.firstEncouragement.title' => 'المشجِّع',
 			'journey.steps.firstEncouragement.text' => 'أرسل كلمة تشجيع إلى تلميذ.',
 			'journey.daily.word' => 'قراءة إصحاح من الكتاب المقدس',

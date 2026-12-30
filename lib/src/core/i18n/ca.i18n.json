@@ -53,7 +53,8 @@
     "eventHasPayments": "Alguns membres han pagat: reemborsa'ls primer els pagaments des del web d'administració.",
     "peoplePaid": "El nombre de persones d'una inscripció pagada ja no es pot canviar.",
     "cardsDisabled": "El pagament amb targeta no està disponible ara mateix.",
-    "cardMinimum": "Aquest import és massa petit per a una targeta: paga amb mobile money."
+    "cardMinimum": "Aquest import és massa petit per a una targeta: paga amb mobile money.",
+    "changeRefused": "Un canvi no s'ha acceptat. S'ha desfet."
   },
   "validation": {
     "required": "Aquest camp és obligatori",
@@ -688,6 +689,8 @@
       "other": "{n} dies desats sense xarxa encara no s'han enviat. Si tanques la sessió ara, es perdran."
     },
     "logoutAnyway": "Tanca la sessió",
+    "logoutPrayerTitle": "Oració encara no enviada",
+    "logoutPrayerText": "Alguns canvis fets a Oració encara no s'han enviat. Si tanques la sessió ara, es perdran.",
     "logoutSyncTitle": "Encara no és al teu compte",
     "logoutSyncText(plural, param=n)": {
       "one": "{n} canvi (Bíblia, meditacions…) encara no s'ha desat al teu compte. S'enviarà la propera vegada que iniciïs la sessió en aquest telèfon.",
@@ -3717,7 +3720,6 @@
         "one": "{n} canvi espera la xarxa per enviar-se",
         "other": "{n} canvis esperen la xarxa per enviar-se"
       },
-      "refused": "Un canvi fet sense xarxa no s'ha acceptat. S'ha desfet.",
       "logoutTitle": "Les meves finances encara no enviades",
       "logoutText": "Els canvis fets sense xarxa a Les meves finances encara no s'han enviat. Si tanques la sessió ara, es perdran."
     },

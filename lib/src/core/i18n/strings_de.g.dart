@@ -181,6 +181,7 @@ class _Translations$errors$de extends Translations$errors$fr {
 	@override String get peoplePaid => 'Die Personenzahl einer bezahlten Anmeldung lässt sich nicht mehr ändern.';
 	@override String get cardsDisabled => 'Kartenzahlung ist derzeit nicht verfügbar.';
 	@override String get cardMinimum => 'Dieser Betrag ist für eine Karte zu klein: Bezahle mit Mobile Money.';
+	@override String get changeRefused => 'Eine Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class _Translations$more$de extends Translations$more$fr {
 		other: '${n} ohne Netz gespeicherte Tage wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.',
 	);
 	@override String get logoutAnyway => 'Trotzdem abmelden';
+	@override String get logoutPrayerTitle => 'Gebet noch nicht gesendet';
+	@override String get logoutPrayerText => 'Änderungen in Gebet wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.';
 	@override String get logoutSyncTitle => 'Noch nicht in deinem Konto';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: '${n} Änderung (Bibel, Meditationen …) ist noch nicht in deinem Konto gespeichert. Sie wird bei deiner nächsten Anmeldung auf diesem Handy übertragen.',
@@ -5097,7 +5100,6 @@ class _Translations$finances$offline$de extends Translations$finances$offline$fr
 		one: '${n} Änderung wartet auf das Netz, um gesendet zu werden',
 		other: '${n} Änderungen warten auf das Netz, um gesendet zu werden',
 	);
-	@override String get refused => 'Eine ohne Netz gemachte Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.';
 	@override String get logoutTitle => 'Meine Finanzen noch nicht gesendet';
 	@override String get logoutText => 'Ohne Netz gemachte Änderungen in Meine Finanzen wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.';
 }
@@ -6753,6 +6755,7 @@ extension on TranslationsDe {
 			'errors.peoplePaid' => 'Die Personenzahl einer bezahlten Anmeldung lässt sich nicht mehr ändern.',
 			'errors.cardsDisabled' => 'Kartenzahlung ist derzeit nicht verfügbar.',
 			'errors.cardMinimum' => 'Dieser Betrag ist für eine Karte zu klein: Bezahle mit Mobile Money.',
+			'errors.changeRefused' => 'Eine Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.',
 			'validation.required' => 'Dieses Feld ist erforderlich',
 			'validation.phoneRequired' => 'Gib deine Nummer ein',
 			'validation.passwordRequired' => 'Gib dein Passwort ein',
@@ -7214,9 +7217,9 @@ extension on TranslationsDe {
 			'newItem.unitHint' => 'Personen',
 			'newItem.duration' => 'Eine Dauer',
 			'newItem.durationHint' => 'In Stunden und Minuten',
-			'newItem.noMeasure' => 'Wähle mindestens eine Messgröße: eine Anzahl, eine Dauer oder beides.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Wähle mindestens eine Messgröße: eine Anzahl, eine Dauer oder beides.',
 			'newItem.preview' => 'Vorschau in deinem Bericht',
 			'newItem.previewCode' => 'CODE',
 			'newItem.previewLabel' => 'Name des Elements',
@@ -7251,6 +7254,8 @@ extension on TranslationsDe {
 			'more.logoutPendingTitle' => 'Noch nicht gesendete Tage',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} ohne Netz gespeicherter Tag wurde noch nicht gesendet. Wenn du dich jetzt abmeldest, geht er verloren.', other: '${n} ohne Netz gespeicherte Tage wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.', ), 
 			'more.logoutAnyway' => 'Trotzdem abmelden',
+			'more.logoutPrayerTitle' => 'Gebet noch nicht gesendet',
+			'more.logoutPrayerText' => 'Änderungen in Gebet wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.',
 			'more.logoutSyncTitle' => 'Noch nicht in deinem Konto',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Änderung (Bibel, Meditationen …) ist noch nicht in deinem Konto gespeichert. Sie wird bei deiner nächsten Anmeldung auf diesem Handy übertragen.', other: '${n} Änderungen (Bibel, Meditationen …) sind noch nicht in deinem Konto gespeichert. Sie werden bei deiner nächsten Anmeldung auf diesem Handy übertragen.', ), 
 			'more.admin' => 'Verwaltung',
@@ -7726,11 +7731,11 @@ extension on TranslationsDe {
 			'premium.activeTitle' => 'Du hast Premium',
 			'premium.activeText' => 'Danke, dass du CMFI Connect unterstützt! Widget, dein Jahr, deine Bilanz, die Lehren offline und unbegrenzte Elemente sind freigeschaltet.',
 			'premium.staffText' => 'Premium ist für dich kostenlos, weil du zum Team von CMFI Connect gehörst.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, dein Jahr, Lehren offline, unbegrenzte Elemente',
 			'premium.become' => 'Premium werden',
 			'premium.moreActive' => 'Aktiv',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Mit Premium freischalten',
 			'premium.termsShort' => 'Bedingungen',
 			'premium.crown' => 'Premium-Mitglied',
@@ -8240,11 +8245,11 @@ extension on TranslationsDe {
 			'bible.version' => 'Übersetzung',
 			'bible.versions' => 'Bibelübersetzung',
 			'bible.search' => 'In der Bibel suchen',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Ein Thema, ein Wort oder „Johannes 3,16“',
 			'bible.searchTip' => 'Suche ein Thema („Angst“), ein Wort („Liebe“) oder geh direkt zu einer Stelle („Psalm 23“, „Johannes 3,16“).',
 			'bible.searchNone' => 'Kein Vers enthält diese Wörter.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Vers', other: '${n} Verse', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Die ersten ${n} Verse',
 			'bible.searchNeedsDownload' => 'Um Wörter in der ganzen Bibel zu suchen, lade sie herunter. Eine Stelle kannst du schon eingeben: „Johannes 3,16“.',
@@ -8754,11 +8759,11 @@ extension on TranslationsDe {
 			'documents.moreSubtitle' => 'Die Bibliothek der Gemeinschaft',
 			'documents.search' => 'Ein Dokument suchen',
 			'documents.all' => 'Alle',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Noch keine Dokumente. Die Dokumente der Gemeinschaft erscheinen hier.',
 			'documents.none' => 'Kein Dokument passt zu deiner Suche.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9268,11 +9273,11 @@ extension on TranslationsDe {
 			'finances.envelopes.utilities' => 'Rechnungen',
 			'finances.envelopes.leisure' => 'Ausgehen',
 			'finances.percent' => ({required Object n}) => '${n} %',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Einnahmen',
 			'finances.titheAhead' => 'Zehnter: im Voraus',
 			'finances.left' => ({required Object amount}) => 'Noch ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Überschritten um ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Geplant für „${name}“',
 			'finances.plannedLabel' => 'Geplanter Betrag diesen Monat',
@@ -9621,7 +9626,6 @@ extension on TranslationsDe {
 			'finances.export.doc.kind' => 'Art',
 			'finances.export.doc.detail' => 'Einzelheit',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Änderung wartet auf das Netz, um gesendet zu werden', other: '${n} Änderungen warten auf das Netz, um gesendet zu werden', ), 
-			'finances.offline.refused' => 'Eine ohne Netz gemachte Änderung wurde nicht angenommen. Sie wurde rückgängig gemacht.',
 			'finances.offline.logoutTitle' => 'Meine Finanzen noch nicht gesendet',
 			'finances.offline.logoutText' => 'Ohne Netz gemachte Änderungen in Meine Finanzen wurden noch nicht gesendet. Wenn du dich jetzt abmeldest, gehen sie verloren.',
 			'finances.clear.action' => ({required Object month}) => '${month} zurücksetzen',
@@ -9783,10 +9787,10 @@ extension on TranslationsDe {
 			'journey.steps.firstSending.text' => 'Deinen Bericht in der App an eine Autorität senden.',
 			'journey.steps.firstEncouragement.title' => 'Ermutiger',
 			'journey.steps.firstEncouragement.text' => 'Einem Jünger ein ermutigendes Wort senden.',
-			'journey.daily.word' => 'Ein Kapitel der Bibel lesen',
-			'journey.daily.meditation' => 'Über das Wort nachsinnen',
 			_ => null,
 		} ?? switch (path) {
+			'journey.daily.word' => 'Ein Kapitel der Bibel lesen',
+			'journey.daily.meditation' => 'Über das Wort nachsinnen',
 			'journey.daily.allDone' => 'Die vier Schritte sind gemacht. Einen schönen Tag mit Gott!',
 			'journey.daily.done' => 'Erledigt',
 			'journey.daily.steps' => ({required Object n}) => '${n} von 4 Schritten',

@@ -181,6 +181,7 @@ class Translations$errors$pt extends Translations$errors$fr {
 	@override String get peoplePaid => 'O número de pessoas de uma inscrição paga já não pode mudar.';
 	@override String get cardsDisabled => 'O pagamento por cartão não está disponível de momento.';
 	@override String get cardMinimum => 'Este montante é demasiado baixo para cartão: paga por Mobile Money.';
+	@override String get changeRefused => 'Uma alteração não foi aceite. Foi anulada.';
 }
 
 // Path: validation
@@ -570,6 +571,8 @@ class Translations$more$pt extends Translations$more$fr {
 		other: '${n} dias guardados sem rede ainda não foram enviados. Se terminares sessão agora, eles perder-se-ão.',
 	);
 	@override String get logoutAnyway => 'Terminar sessão';
+	@override String get logoutPrayerTitle => 'Oração ainda não enviada';
+	@override String get logoutPrayerText => 'Algumas alterações feitas em Oração ainda não foram enviadas. Se terminares a sessão agora, serão perdidas.';
 	@override String get logoutSyncTitle => 'Ainda não está na tua conta';
 	@override String logoutSyncText({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n,
 		one: '${n} alteração (Bíblia, meditações…) ainda não está guardada na tua conta. Será enviada da próxima vez que iniciares sessão neste telemóvel.',
@@ -5108,7 +5111,6 @@ class Translations$finances$offline$pt extends Translations$finances$offline$fr 
 		one: '${n} alteração aguarda a rede para ser enviada',
 		other: '${n} alterações aguardam a rede para serem enviadas',
 	);
-	@override String get refused => 'Uma alteração feita sem rede não foi aceite. Foi anulada.';
 	@override String get logoutTitle => 'As minhas finanças ainda não enviadas';
 	@override String get logoutText => 'As alterações feitas sem rede em As minhas finanças ainda não foram enviadas. Se terminares a sessão agora, serão perdidas.';
 }
@@ -6764,6 +6766,7 @@ extension on TranslationsPt {
 			'errors.peoplePaid' => 'O número de pessoas de uma inscrição paga já não pode mudar.',
 			'errors.cardsDisabled' => 'O pagamento por cartão não está disponível de momento.',
 			'errors.cardMinimum' => 'Este montante é demasiado baixo para cartão: paga por Mobile Money.',
+			'errors.changeRefused' => 'Uma alteração não foi aceite. Foi anulada.',
 			'validation.required' => 'Este campo é obrigatório',
 			'validation.phoneRequired' => 'Introduz o teu número',
 			'validation.passwordRequired' => 'Introduz a tua palavra-passe',
@@ -7225,9 +7228,9 @@ extension on TranslationsPt {
 			'newItem.unitHint' => 'pessoas',
 			'newItem.duration' => 'Uma duração',
 			'newItem.durationHint' => 'Em horas e minutos',
-			'newItem.noMeasure' => 'Escolhe pelo menos uma medida: uma quantidade, uma duração ou as duas.',
 			_ => null,
 		} ?? switch (path) {
+			'newItem.noMeasure' => 'Escolhe pelo menos uma medida: uma quantidade, uma duração ou as duas.',
 			'newItem.preview' => 'Pré-visualização no teu relatório',
 			'newItem.previewCode' => 'CÓDIGO',
 			'newItem.previewLabel' => 'Nome do elemento',
@@ -7262,6 +7265,8 @@ extension on TranslationsPt {
 			'more.logoutPendingTitle' => 'Dias ainda não enviados',
 			'more.logoutPendingText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} dia guardado sem rede ainda não foi enviado. Se terminares sessão agora, ele perder-se-á.', other: '${n} dias guardados sem rede ainda não foram enviados. Se terminares sessão agora, eles perder-se-ão.', ), 
 			'more.logoutAnyway' => 'Terminar sessão',
+			'more.logoutPrayerTitle' => 'Oração ainda não enviada',
+			'more.logoutPrayerText' => 'Algumas alterações feitas em Oração ainda não foram enviadas. Se terminares a sessão agora, serão perdidas.',
 			'more.logoutSyncTitle' => 'Ainda não está na tua conta',
 			'more.logoutSyncText' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} alteração (Bíblia, meditações…) ainda não está guardada na tua conta. Será enviada da próxima vez que iniciares sessão neste telemóvel.', other: '${n} alterações (Bíblia, meditações…) ainda não estão guardadas na tua conta. Serão enviadas da próxima vez que iniciares sessão neste telemóvel.', ), 
 			'more.admin' => 'Administração',
@@ -7737,11 +7742,11 @@ extension on TranslationsPt {
 			'premium.activeTitle' => 'Tens o Premium',
 			'premium.activeText' => 'Obrigado por apoiares a CMFI Connect! O widget, o teu ano, o teu balanço, os ensinamentos offline e os elementos ilimitados estão desbloqueados.',
 			'premium.staffText' => 'O Premium é-te oferecido porque fazes parte da equipa da CMFI Connect.',
+			_ => null,
+		} ?? switch (path) {
 			'premium.moreSubtitle' => 'Widget, ano, ensinamentos offline, elementos ilimitados',
 			'premium.become' => 'Tornar-me Premium',
 			'premium.moreActive' => 'Ativo',
-			_ => null,
-		} ?? switch (path) {
 			'premium.unlock' => 'Desbloquear com o Premium',
 			'premium.termsShort' => 'Termos',
 			'premium.crown' => 'Membro Premium',
@@ -8251,11 +8256,11 @@ extension on TranslationsPt {
 			'bible.version' => 'Versão',
 			'bible.versions' => 'Versão da Bíblia',
 			'bible.search' => 'Pesquisar na Bíblia',
+			_ => null,
+		} ?? switch (path) {
 			'bible.searchHint' => 'Uma palavra, ou «João 3:16»',
 			'bible.searchTip' => 'Procura uma palavra («amor») ou vai diretamente a uma passagem («Salmo 23», «João 3:16»).',
 			'bible.searchNone' => 'Nenhum versículo contém estas palavras.',
-			_ => null,
-		} ?? switch (path) {
 			'bible.searchCount' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} versículo', other: '${n} versículos', ), 
 			'bible.searchLimit' => ({required Object n}) => 'Os ${n} primeiros versículos',
 			'bible.searchNeedsDownload' => 'Para procurares palavras em toda a Bíblia, descarrega-a. Já podes escrever uma passagem: «João 3:16».',
@@ -8765,11 +8770,11 @@ extension on TranslationsPt {
 			'documents.moreSubtitle' => 'A biblioteca da comunidade',
 			'documents.search' => 'Procurar um documento',
 			'documents.all' => 'Todos',
+			_ => null,
+		} ?? switch (path) {
 			'documents.empty' => 'Ainda não há documentos. Os documentos publicados pela comunidade vão aparecer aqui.',
 			'documents.none' => 'Nenhum documento corresponde à tua pesquisa.',
 			'documents.sizeKb' => ({required Object n}) => '${n} KB',
-			_ => null,
-		} ?? switch (path) {
 			'documents.sizeMb' => ({required Object n}) => '${n} MB',
 			'documents.pdf' => 'PDF',
 			'documents.word' => 'Word',
@@ -9279,11 +9284,11 @@ extension on TranslationsPt {
 			'finances.envelopes.utilities' => 'Contas',
 			'finances.envelopes.leisure' => 'Saídas',
 			'finances.percent' => ({required Object n}) => '${n}%',
+			_ => null,
+		} ?? switch (path) {
 			'finances.income' => 'Rendimentos',
 			'finances.titheAhead' => 'Dízimo: adiantado',
 			'finances.left' => ({required Object amount}) => 'Restam ${amount}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.over' => ({required Object amount}) => 'Excedido em ${amount}',
 			'finances.plannedTitle' => ({required Object name}) => 'Previsto para «${name}»',
 			'finances.plannedLabel' => 'Montante previsto este mês',
@@ -9642,7 +9647,6 @@ extension on TranslationsPt {
 			'finances.export.doc.kind' => 'Tipo',
 			'finances.export.doc.detail' => 'Detalhe',
 			'finances.offline.waiting' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pt'))(n, one: '${n} alteração aguarda a rede para ser enviada', other: '${n} alterações aguardam a rede para serem enviadas', ), 
-			'finances.offline.refused' => 'Uma alteração feita sem rede não foi aceite. Foi anulada.',
 			'finances.offline.logoutTitle' => 'As minhas finanças ainda não enviadas',
 			'finances.offline.logoutText' => 'As alterações feitas sem rede em As minhas finanças ainda não foram enviadas. Se terminares a sessão agora, serão perdidas.',
 			'finances.clear.action' => ({required Object month}) => 'Pôr ${month} a zero',
@@ -9794,10 +9798,10 @@ extension on TranslationsPt {
 			'journey.steps.planDone.text' => 'Terminar um plano de leitura da Bíblia.',
 			'journey.steps.lyricsShared.title' => 'Um cântico partilhado',
 			'journey.steps.lyricsShared.text' => 'Partilhar a letra de um cântico.',
-			'journey.steps.firstSoul.title' => 'Semeador',
-			'journey.steps.firstSoul.text' => 'Acompanhar a tua primeira alma.',
 			_ => null,
 		} ?? switch (path) {
+			'journey.steps.firstSoul.title' => 'Semeador',
+			'journey.steps.firstSoul.text' => 'Acompanhar a tua primeira alma.',
 			'journey.steps.tenSouls.title' => 'Dez almas acompanhadas',
 			'journey.steps.tenSouls.text' => 'Acompanhar 10 pessoas no acompanhamento das almas.',
 			'journey.steps.soulBaptized.title' => 'Uma alma batizada',

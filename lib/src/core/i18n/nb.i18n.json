@@ -4644,5 +4644,11 @@
       "one": "{n} bok",
       "other": "{n} bøker"
     }
+  },
+  "emailNews": {
+    "title": "Nyheter på e-post",
+    "signUp": "Jeg vil gjerne få nyhetene deres på e-post",
+    "text": "Arrangementer, undervisning, nytt i appen. Du kan slutte når du vil.",
+    "noAddress": "Kontoen din har ingen e-postadresse."
   }
 }

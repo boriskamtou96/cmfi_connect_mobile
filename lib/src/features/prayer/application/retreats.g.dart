@@ -244,7 +244,7 @@ final class RetreatLogProvider
   RetreatLog create() => RetreatLog();
 }
 
-String _$retreatLogHash() => r'54441851270cb14f314d6abf1907f63b29793e4d';
+String _$retreatLogHash() => r'88b13da9c98662dadeef973ec2584ebe150a80af';
 
 /// The retreats of the last week: from the server, or the copy kept on the
 /// phone, with what waits to be sent. A retreat made (or taken back) is kept

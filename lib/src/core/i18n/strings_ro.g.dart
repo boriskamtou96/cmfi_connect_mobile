@@ -104,6 +104,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$ro donation = _Translations$donation$ro._(_root);
 	@override late final _Translations$tour$ro tour = _Translations$tour$ro._(_root);
 	@override late final _Translations$books$ro books = _Translations$books$ro._(_root);
+	@override late final _Translations$emailNews$ro emailNews = _Translations$emailNews$ro._(_root);
 }
 
 // Path: app
@@ -2973,6 +2974,19 @@ class _Translations$books$ro extends Translations$books$fr {
 		few: '${n} cărți',
 		other: '${n} de cărți',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$ro extends Translations$emailNews$fr {
+	_Translations$emailNews$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Noutăți prin e-mail';
+	@override String get signUp => 'Vreau să primesc noutățile voastre prin e-mail';
+	@override String get text => 'Evenimente, învățături, noutăți din aplicație. Te oprești când vrei.';
+	@override String get noAddress => 'Contul tău nu are adresă de e-mail.';
 }
 
 // Path: welcome.seek
@@ -10429,6 +10443,10 @@ extension on TranslationsRo {
 			'books.seeBook' => 'Vezi cartea',
 			'books.addReading' => 'Adaugă la lecturile mele',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} carte', few: '${n} cărți', other: '${n} de cărți', ), 
+			'emailNews.title' => 'Noutăți prin e-mail',
+			'emailNews.signUp' => 'Vreau să primesc noutățile voastre prin e-mail',
+			'emailNews.text' => 'Evenimente, învățături, noutăți din aplicație. Te oprești când vrei.',
+			'emailNews.noAddress' => 'Contul tău nu are adresă de e-mail.',
 			_ => null,
 		};
 	}

@@ -4992,5 +4992,11 @@
       "many": "{n} książek",
       "other": "{n} książki"
     }
+  },
+  "emailNews": {
+    "title": "Wiadomości e-mailem",
+    "signUp": "Chcę otrzymywać wasze wiadomości e-mailem",
+    "text": "Wydarzenia, nauczania, nowości w aplikacji. Możesz przestać, kiedy chcesz.",
+    "noAddress": "Twoje konto nie ma adresu e-mail."
   }
 }

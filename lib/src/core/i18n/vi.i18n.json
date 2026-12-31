@@ -4476,5 +4476,11 @@
     "count(plural, param=n)": {
       "other": "{n} cuốn sách"
     }
+  },
+  "emailNews": {
+    "title": "Tin tức qua email",
+    "signUp": "Tôi muốn nhận tin tức của các bạn qua email",
+    "text": "Sự kiện, bài giảng, điều mới trong ứng dụng. Bạn có thể dừng bất cứ lúc nào.",
+    "noAddress": "Tài khoản của bạn không có địa chỉ email."
   }
 }

@@ -20,6 +20,7 @@ import '../../../routing/app_router.dart';
 import '../../members/presentation/widgets/username_field.dart';
 import '../application/register_controller.dart';
 import 'widgets/auth_footer.dart';
+import 'widgets/email_news_box.dart';
 import 'widgets/invited_by_field.dart';
 
 /// Sign-up, step 1 of 2: who you are. Step 2 (your church) is ChurchFormScreen.
@@ -39,6 +40,12 @@ class RegisterScreen extends HookConsumerWidget {
     final passwordController = useTextEditingController();
     final emailController = useTextEditingController();
     final usernameController = useTextEditingController();
+    // « Je veux recevoir vos nouvelles », asked once there is an address
+    final news = useState(false);
+    final hasEmail = useListenableSelector(
+      emailController,
+      () => emailController.text.trim().isNotEmpty,
+    );
     // « Qui t'a invité ? »
     final invitedBy = useMemoized(
       () => ValueNotifier<InvitedBy>((username: null, asDisciple: false)),
@@ -79,6 +86,7 @@ class RegisterScreen extends HookConsumerWidget {
             email: emailController.text,
             invitedBy: invitedBy.value.username,
             asDisciple: invitedBy.value.asDisciple,
+            news: hasEmail && news.value,
           );
       if (done && context.mounted) {
         await context.router.replaceAll([ChurchFormRoute()]);
@@ -215,6 +223,13 @@ class RegisterScreen extends HookConsumerWidget {
                             },
                           ),
                         ),
+                        if (hasEmail) ...[
+                          const SizedBox(height: AppSpacing.xs),
+                          EmailNewsBox(
+                            value: news.value,
+                            onChanged: (on) => news.value = on,
+                          ),
+                        ],
                         const SizedBox(height: AppSpacing.lg),
                         InvitedByField(value: invitedBy),
                       ],

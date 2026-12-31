@@ -104,6 +104,7 @@ class TranslationsPl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$pl donation = _Translations$donation$pl._(_root);
 	@override late final _Translations$tour$pl tour = _Translations$tour$pl._(_root);
 	@override late final _Translations$books$pl books = _Translations$books$pl._(_root);
+	@override late final _Translations$emailNews$pl emailNews = _Translations$emailNews$pl._(_root);
 }
 
 // Path: app
@@ -3089,6 +3090,19 @@ class _Translations$books$pl extends Translations$books$fr {
 		many: '${n} książek',
 		other: '${n} książki',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$pl extends Translations$emailNews$fr {
+	_Translations$emailNews$pl._(TranslationsPl root) : this._root = root, super.internal(root);
+
+	final TranslationsPl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Wiadomości e-mailem';
+	@override String get signUp => 'Chcę otrzymywać wasze wiadomości e-mailem';
+	@override String get text => 'Wydarzenia, nauczania, nowości w aplikacji. Możesz przestać, kiedy chcesz.';
+	@override String get noAddress => 'Twoje konto nie ma adresu e-mail.';
 }
 
 // Path: welcome.seek
@@ -10599,6 +10613,10 @@ extension on TranslationsPl {
 			'books.seeBook' => 'Zobacz książkę',
 			'books.addReading' => 'Dodaj do moich lektur',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('pl'))(n, one: '${n} książka', few: '${n} książki', many: '${n} książek', other: '${n} książki', ), 
+			'emailNews.title' => 'Wiadomości e-mailem',
+			'emailNews.signUp' => 'Chcę otrzymywać wasze wiadomości e-mailem',
+			'emailNews.text' => 'Wydarzenia, nauczania, nowości w aplikacji. Możesz przestać, kiedy chcesz.',
+			'emailNews.noAddress' => 'Twoje konto nie ma adresu e-mail.',
 			_ => null,
 		};
 	}

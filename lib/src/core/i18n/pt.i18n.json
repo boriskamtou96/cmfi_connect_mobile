@@ -4649,5 +4649,11 @@
       "one": "{n} livro",
       "other": "{n} livros"
     }
+  },
+  "emailNews": {
+    "title": "Novidades por e-mail",
+    "signUp": "Quero receber as vossas novidades por e-mail",
+    "text": "Eventos, ensinamentos, novidades da app. Paras quando quiseres.",
+    "noAddress": "A tua conta não tem endereço de e-mail."
   }
 }

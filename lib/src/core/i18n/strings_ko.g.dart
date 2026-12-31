@@ -104,6 +104,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$ko donation = _Translations$donation$ko._(_root);
 	@override late final _Translations$tour$ko tour = _Translations$tour$ko._(_root);
 	@override late final _Translations$books$ko books = _Translations$books$ko._(_root);
+	@override late final _Translations$emailNews$ko emailNews = _Translations$emailNews$ko._(_root);
 }
 
 // Path: app
@@ -2741,6 +2742,19 @@ class _Translations$books$ko extends Translations$books$fr {
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '책 ${n}권',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$ko extends Translations$emailNews$fr {
+	_Translations$emailNews$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '이메일 소식';
+	@override String get signUp => '이메일로 소식을 받고 싶어요';
+	@override String get text => '행사, 말씀 가르침, 앱의 새로운 기능. 언제든지 그만 받을 수 있어요.';
+	@override String get noAddress => '계정에 이메일 주소가 없어요.';
 }
 
 // Path: welcome.seek
@@ -10089,6 +10103,10 @@ extension on TranslationsKo {
 			'books.seeBook' => '책 보기',
 			'books.addReading' => '내 독서에 추가',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '책 ${n}권', ), 
+			'emailNews.title' => '이메일 소식',
+			'emailNews.signUp' => '이메일로 소식을 받고 싶어요',
+			'emailNews.text' => '행사, 말씀 가르침, 앱의 새로운 기능. 언제든지 그만 받을 수 있어요.',
+			'emailNews.noAddress' => '계정에 이메일 주소가 없어요.',
 			_ => null,
 		};
 	}

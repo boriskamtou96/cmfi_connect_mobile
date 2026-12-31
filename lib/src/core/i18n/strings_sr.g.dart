@@ -104,6 +104,7 @@ class TranslationsSr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$sr donation = _Translations$donation$sr._(_root);
 	@override late final _Translations$tour$sr tour = _Translations$tour$sr._(_root);
 	@override late final _Translations$books$sr books = _Translations$books$sr._(_root);
+	@override late final _Translations$emailNews$sr emailNews = _Translations$emailNews$sr._(_root);
 }
 
 // Path: app
@@ -2973,6 +2974,19 @@ class _Translations$books$sr extends Translations$books$fr {
 		few: '${n} књиге',
 		other: '${n} књига',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$sr extends Translations$emailNews$fr {
+	_Translations$emailNews$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Вести е-поштом';
+	@override String get signUp => 'Желим да примам ваше вести е-поштом';
+	@override String get text => 'Догађаји, поуке, новине у апликацији. Можеш да престанеш кад год желиш.';
+	@override String get noAddress => 'Твој налог нема адресу е-поште.';
 }
 
 // Path: welcome.seek
@@ -10427,6 +10441,10 @@ extension on TranslationsSr {
 			'books.seeBook' => 'Погледај књигу',
 			'books.addReading' => 'Додај у моје читање',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} књига', few: '${n} књиге', other: '${n} књига', ), 
+			'emailNews.title' => 'Вести е-поштом',
+			'emailNews.signUp' => 'Желим да примам ваше вести е-поштом',
+			'emailNews.text' => 'Догађаји, поуке, новине у апликацији. Можеш да престанеш кад год желиш.',
+			'emailNews.noAddress' => 'Твој налог нема адресу е-поште.',
 			_ => null,
 		};
 	}

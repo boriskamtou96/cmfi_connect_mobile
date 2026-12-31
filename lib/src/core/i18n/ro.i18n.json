@@ -4821,5 +4821,11 @@
       "few": "{n} cărți",
       "other": "{n} de cărți"
     }
+  },
+  "emailNews": {
+    "title": "Noutăți prin e-mail",
+    "signUp": "Vreau să primesc noutățile voastre prin e-mail",
+    "text": "Evenimente, învățături, noutăți din aplicație. Te oprești când vrei.",
+    "noAddress": "Contul tău nu are adresă de e-mail."
   }
 }

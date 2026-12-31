@@ -104,6 +104,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$hi donation = _Translations$donation$hi._(_root);
 	@override late final _Translations$tour$hi tour = _Translations$tour$hi._(_root);
 	@override late final _Translations$books$hi books = _Translations$books$hi._(_root);
+	@override late final _Translations$emailNews$hi emailNews = _Translations$emailNews$hi._(_root);
 }
 
 // Path: app
@@ -2853,6 +2854,19 @@ class _Translations$books$hi extends Translations$books$fr {
 		one: '${n} पुस्तक',
 		other: '${n} पुस्तकें',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$hi extends Translations$emailNews$fr {
+	_Translations$emailNews$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ईमेल से समाचार';
+	@override String get signUp => 'मैं ईमेल से आपके समाचार पाना चाहता/चाहती हूँ';
+	@override String get text => 'कार्यक्रम, शिक्षाएँ, ऐप में नया क्या है। जब चाहो बंद कर दो।';
+	@override String get noAddress => 'तुम्हारे खाते में कोई ईमेल पता नहीं है।';
 }
 
 // Path: welcome.seek
@@ -10229,6 +10243,10 @@ extension on TranslationsHi {
 			'books.seeBook' => 'पुस्तक देखें',
 			'books.addReading' => 'मेरी पढ़ाई में जोड़ो',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पुस्तक', other: '${n} पुस्तकें', ), 
+			'emailNews.title' => 'ईमेल से समाचार',
+			'emailNews.signUp' => 'मैं ईमेल से आपके समाचार पाना चाहता/चाहती हूँ',
+			'emailNews.text' => 'कार्यक्रम, शिक्षाएँ, ऐप में नया क्या है। जब चाहो बंद कर दो।',
+			'emailNews.noAddress' => 'तुम्हारे खाते में कोई ईमेल पता नहीं है।',
 			_ => null,
 		};
 	}

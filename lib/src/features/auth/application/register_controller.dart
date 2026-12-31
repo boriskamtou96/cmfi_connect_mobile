@@ -29,6 +29,7 @@ class RegisterController extends _$RegisterController {
     String? email,
     String? invitedBy,
     bool asDisciple = false,
+    bool news = false,
   }) async {
     state = const AsyncLoading();
 
@@ -46,6 +47,7 @@ class RegisterController extends _$RegisterController {
           email: email?.trim(),
           invitedBy: invitedBy,
           asDisciple: asDisciple,
+          news: news,
         );
         _registered = true;
         analytics.log('sign_up', {

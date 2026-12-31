@@ -4485,5 +4485,11 @@
     "count(plural, param=n)": {
       "other": "{n} 本书"
     }
+  },
+  "emailNews": {
+    "title": "邮件消息",
+    "signUp": "我想通过邮件接收你们的消息",
+    "text": "活动、教导、应用的新功能。你可以随时停止。",
+    "noAddress": "你的账户没有邮箱地址。"
   }
 }

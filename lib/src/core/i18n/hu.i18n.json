@@ -4649,5 +4649,11 @@
       "one": "{n} könyv",
       "other": "{n} könyv"
     }
+  },
+  "emailNews": {
+    "title": "Hírek e-mailben",
+    "signUp": "Szeretném megkapni a híreiteket e-mailben",
+    "text": "Események, tanítások, újdonságok az appban. Bármikor leállhatsz.",
+    "noAddress": "A fiókodhoz nincs e-mail-cím."
   }
 }

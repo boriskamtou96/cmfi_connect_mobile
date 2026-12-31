@@ -4649,5 +4649,11 @@
       "one": "{n} boek",
       "other": "{n} boeken"
     }
+  },
+  "emailNews": {
+    "title": "Nieuws per e-mail",
+    "signUp": "Ik wil jullie nieuws per e-mail ontvangen",
+    "text": "Evenementen, onderwijs, nieuws in de app. Je kunt altijd stoppen.",
+    "noAddress": "Je account heeft geen e-mailadres."
   }
 }

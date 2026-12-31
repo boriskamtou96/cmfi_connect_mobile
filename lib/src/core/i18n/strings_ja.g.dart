@@ -104,6 +104,7 @@ class TranslationsJa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$ja donation = _Translations$donation$ja._(_root);
 	@override late final _Translations$tour$ja tour = _Translations$tour$ja._(_root);
 	@override late final _Translations$books$ja books = _Translations$books$ja._(_root);
+	@override late final _Translations$emailNews$ja emailNews = _Translations$emailNews$ja._(_root);
 }
 
 // Path: app
@@ -2741,6 +2742,19 @@ class _Translations$books$ja extends Translations$books$fr {
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: '${n}冊',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$ja extends Translations$emailNews$fr {
+	_Translations$emailNews$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'メールでのお知らせ';
+	@override String get signUp => 'メールでお知らせを受け取る';
+	@override String get text => 'イベント、教え、アプリの新機能。いつでも停止できます。';
+	@override String get noAddress => 'アカウントにメールアドレスがありません。';
 }
 
 // Path: welcome.seek
@@ -10091,6 +10105,10 @@ extension on TranslationsJa {
 			'books.seeBook' => '本を見る',
 			'books.addReading' => '自分の読書に追加',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}冊', ), 
+			'emailNews.title' => 'メールでのお知らせ',
+			'emailNews.signUp' => 'メールでお知らせを受け取る',
+			'emailNews.text' => 'イベント、教え、アプリの新機能。いつでも停止できます。',
+			'emailNews.noAddress' => 'アカウントにメールアドレスがありません。',
 			_ => null,
 		};
 	}

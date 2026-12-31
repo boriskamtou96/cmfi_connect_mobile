@@ -4647,5 +4647,11 @@
       "one": "{n} bog",
       "other": "{n} bøger"
     }
+  },
+  "emailNews": {
+    "title": "Nyheder på e-mail",
+    "signUp": "Jeg vil gerne modtage jeres nyheder på e-mail",
+    "text": "Begivenheder, undervisning, nyt i appen. Du kan stoppe, når du vil.",
+    "noAddress": "Din konto har ingen e-mailadresse."
   }
 }

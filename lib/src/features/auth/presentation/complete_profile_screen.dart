@@ -23,6 +23,7 @@ import '../../../routing/app_router.dart';
 import '../application/pending_invite.dart';
 import '../infrastructure/auth_api.dart';
 import '../infrastructure/login_response.dart';
+import 'widgets/email_news_box.dart';
 import 'widgets/invited_by_field.dart';
 
 /// The first sign-in with Google or Apple: the name it gave, to check, and
@@ -49,6 +50,8 @@ class CompleteProfileScreen extends HookConsumerWidget {
     final invitedBy = useMemoized(
       () => ValueNotifier<InvitedBy>((username: null, asDisciple: false)),
     );
+    // « Je veux recevoir vos nouvelles » (a new account with an address)
+    final news = useState(false);
     // the number has an account: its password links it
     final phoneTaken = useState<String?>(null);
     useEffect(() {
@@ -128,6 +131,7 @@ class CompleteProfileScreen extends HookConsumerWidget {
               phoneNumber: number,
               invitedBy: invitedBy.value.username,
               asDisciple: invitedBy.value.asDisciple,
+              news: news.value,
             ),
           );
         }
@@ -268,6 +272,13 @@ class CompleteProfileScreen extends HookConsumerWidget {
             ] else ...[
               const SizedBox(height: AppSpacing.lg),
               InvitedByField(value: invitedBy),
+              if (account.email.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.sm),
+                EmailNewsBox(
+                  value: news.value,
+                  onChanged: (on) => news.value = on,
+                ),
+              ],
             ],
           ],
         ),

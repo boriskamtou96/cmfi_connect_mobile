@@ -104,6 +104,7 @@ class TranslationsFi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$fi donation = _Translations$donation$fi._(_root);
 	@override late final _Translations$tour$fi tour = _Translations$tour$fi._(_root);
 	@override late final _Translations$books$fi books = _Translations$books$fi._(_root);
+	@override late final _Translations$emailNews$fi emailNews = _Translations$emailNews$fi._(_root);
 }
 
 // Path: app
@@ -2857,6 +2858,19 @@ class _Translations$books$fi extends Translations$books$fr {
 		one: '${n} kirja',
 		other: '${n} kirjaa',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$fi extends Translations$emailNews$fr {
+	_Translations$emailNews$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Uutiset sähköpostilla';
+	@override String get signUp => 'Haluan saada uutisenne sähköpostilla';
+	@override String get text => 'Tapahtumat, opetukset, sovelluksen uutuudet. Voit lopettaa milloin haluat.';
+	@override String get noAddress => 'Tililläsi ei ole sähköpostiosoitetta.';
 }
 
 // Path: welcome.seek
@@ -10253,6 +10267,10 @@ extension on TranslationsFi {
 			'books.seeBook' => 'Katso kirja',
 			'books.addReading' => 'Lisää lukemisiini',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} kirja', other: '${n} kirjaa', ), 
+			'emailNews.title' => 'Uutiset sähköpostilla',
+			'emailNews.signUp' => 'Haluan saada uutisenne sähköpostilla',
+			'emailNews.text' => 'Tapahtumat, opetukset, sovelluksen uutuudet. Voit lopettaa milloin haluat.',
+			'emailNews.noAddress' => 'Tililläsi ei ole sähköpostiosoitetta.',
 			_ => null,
 		};
 	}

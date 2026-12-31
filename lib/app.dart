@@ -26,6 +26,7 @@ import 'src/features/finances/application/finances.dart';
 import 'src/features/games/application/game_downloads.dart';
 import 'src/features/games/infrastructure/game_storage.dart';
 import 'src/features/journey/application/weekly_caps.dart';
+import 'src/features/members/application/email_news.dart';
 import 'src/features/notifications/application/inbox.dart';
 import 'src/features/notifications/infrastructure/inbox_local_store.dart';
 import 'src/features/prayer/application/importunities.dart';
@@ -116,6 +117,7 @@ class App extends ConsumerWidget {
         unawaited(ref.read(comebackNudgesProvider.notifier).forget());
         unawaited(ref.read(reportSendingProvider.notifier).forget());
         unawaited(ref.read(reportGoalsProvider.notifier).clear());
+        unawaited(ref.read(emailNewsProvider.notifier).clear());
         unawaited(ref.read(crashReportingProvider).identify(null));
         unawaited(ref.read(analyticsProvider).identify(null));
         // Premium of the store too, whatever ended the session (sign-out, a

@@ -104,6 +104,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$tr donation = _Translations$donation$tr._(_root);
 	@override late final _Translations$tour$tr tour = _Translations$tour$tr._(_root);
 	@override late final _Translations$books$tr books = _Translations$books$tr._(_root);
+	@override late final _Translations$emailNews$tr emailNews = _Translations$emailNews$tr._(_root);
 }
 
 // Path: app
@@ -2857,6 +2858,19 @@ class _Translations$books$tr extends Translations$books$fr {
 		one: '${n} kitap',
 		other: '${n} kitap',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$tr extends Translations$emailNews$fr {
+	_Translations$emailNews$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'E-postayla haberler';
+	@override String get signUp => 'Haberlerinizi e-postayla almak istiyorum';
+	@override String get text => 'Etkinlikler, öğretiler, uygulamadaki yenilikler. İstediğin zaman bırakabilirsin.';
+	@override String get noAddress => 'Hesabında e-posta adresi yok.';
 }
 
 // Path: welcome.seek
@@ -10255,6 +10269,10 @@ extension on TranslationsTr {
 			'books.seeBook' => 'Kitabı gör',
 			'books.addReading' => 'Okumalarıma ekle',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kitap', other: '${n} kitap', ), 
+			'emailNews.title' => 'E-postayla haberler',
+			'emailNews.signUp' => 'Haberlerinizi e-postayla almak istiyorum',
+			'emailNews.text' => 'Etkinlikler, öğretiler, uygulamadaki yenilikler. İstediğin zaman bırakabilirsin.',
+			'emailNews.noAddress' => 'Hesabında e-posta adresi yok.',
 			_ => null,
 		};
 	}

@@ -50,7 +50,7 @@ final class PendingPrayerProvider
   }
 }
 
-String _$pendingPrayerHash() => r'e6c6bc194f6837b28074d0832e345c3fa414f1cd';
+String _$pendingPrayerHash() => r'ac1c8d9e169d9349b0ee418b736714dfc998da6e';
 
 /// What was done in Prière and waits on the phone (retreats, changes of the
 /// lists, proclamations): sent when the network comes back, when the app

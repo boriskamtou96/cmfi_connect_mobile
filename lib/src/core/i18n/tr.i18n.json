@@ -4648,5 +4648,11 @@
       "one": "{n} kitap",
       "other": "{n} kitap"
     }
+  },
+  "emailNews": {
+    "title": "E-postayla haberler",
+    "signUp": "Haberlerinizi e-postayla almak istiyorum",
+    "text": "Etkinlikler, öğretiler, uygulamadaki yenilikler. İstediğin zaman bırakabilirsin.",
+    "noAddress": "Hesabında e-posta adresi yok."
   }
 }

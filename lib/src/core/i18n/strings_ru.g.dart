@@ -104,6 +104,7 @@ class TranslationsRu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$ru donation = _Translations$donation$ru._(_root);
 	@override late final _Translations$tour$ru tour = _Translations$tour$ru._(_root);
 	@override late final _Translations$books$ru books = _Translations$books$ru._(_root);
+	@override late final _Translations$emailNews$ru emailNews = _Translations$emailNews$ru._(_root);
 }
 
 // Path: app
@@ -3089,6 +3090,19 @@ class _Translations$books$ru extends Translations$books$fr {
 		many: '${n} книг',
 		other: '${n} книги',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$ru extends Translations$emailNews$fr {
+	_Translations$emailNews$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Новости по эл. почте';
+	@override String get signUp => 'Хочу получать ваши новости по эл. почте';
+	@override String get text => 'Мероприятия, учения, новое в приложении. Можно отказаться в любой момент.';
+	@override String get noAddress => 'В твоём аккаунте нет адреса эл. почты.';
 }
 
 // Path: welcome.seek
@@ -10599,6 +10613,10 @@ extension on TranslationsRu {
 			'books.seeBook' => 'Открыть книгу',
 			'books.addReading' => 'Добавить в моё чтение',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} книга', few: '${n} книги', many: '${n} книг', other: '${n} книги', ), 
+			'emailNews.title' => 'Новости по эл. почте',
+			'emailNews.signUp' => 'Хочу получать ваши новости по эл. почте',
+			'emailNews.text' => 'Мероприятия, учения, новое в приложении. Можно отказаться в любой момент.',
+			'emailNews.noAddress' => 'В твоём аккаунте нет адреса эл. почты.',
 			_ => null,
 		};
 	}

@@ -104,6 +104,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$vi donation = _Translations$donation$vi._(_root);
 	@override late final _Translations$tour$vi tour = _Translations$tour$vi._(_root);
 	@override late final _Translations$books$vi books = _Translations$books$vi._(_root);
+	@override late final _Translations$emailNews$vi emailNews = _Translations$emailNews$vi._(_root);
 }
 
 // Path: app
@@ -2741,6 +2742,19 @@ class _Translations$books$vi extends Translations$books$fr {
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} cuốn sách',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$vi extends Translations$emailNews$fr {
+	_Translations$emailNews$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tin tức qua email';
+	@override String get signUp => 'Tôi muốn nhận tin tức của các bạn qua email';
+	@override String get text => 'Sự kiện, bài giảng, điều mới trong ứng dụng. Bạn có thể dừng bất cứ lúc nào.';
+	@override String get noAddress => 'Tài khoản của bạn không có địa chỉ email.';
 }
 
 // Path: welcome.seek
@@ -10083,6 +10097,10 @@ extension on TranslationsVi {
 			'books.seeBook' => 'Xem sách',
 			'books.addReading' => 'Thêm vào sách tôi đọc',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} cuốn sách', ), 
+			'emailNews.title' => 'Tin tức qua email',
+			'emailNews.signUp' => 'Tôi muốn nhận tin tức của các bạn qua email',
+			'emailNews.text' => 'Sự kiện, bài giảng, điều mới trong ứng dụng. Bạn có thể dừng bất cứ lúc nào.',
+			'emailNews.noAddress' => 'Tài khoản của bạn không có địa chỉ email.',
 			_ => null,
 		};
 	}

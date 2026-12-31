@@ -104,6 +104,7 @@ class TranslationsAf extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$af donation = _Translations$donation$af._(_root);
 	@override late final _Translations$tour$af tour = _Translations$tour$af._(_root);
 	@override late final _Translations$books$af books = _Translations$books$af._(_root);
+	@override late final _Translations$emailNews$af emailNews = _Translations$emailNews$af._(_root);
 }
 
 // Path: app
@@ -2857,6 +2858,19 @@ class _Translations$books$af extends Translations$books$fr {
 		one: '${n} boek',
 		other: '${n} boeke',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$af extends Translations$emailNews$fr {
+	_Translations$emailNews$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Nuus per e-pos';
+	@override String get signUp => 'Ek wil julle nuus per e-pos ontvang';
+	@override String get text => 'Geleenthede, leringe, nuwe dinge in die app. Jy kan enige tyd ophou.';
+	@override String get noAddress => 'Jou rekening het geen e-posadres nie.';
 }
 
 // Path: welcome.seek
@@ -10253,6 +10267,10 @@ extension on TranslationsAf {
 			'books.seeBook' => 'Sien die boek',
 			'books.addReading' => 'Voeg by my leeswerk',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} boek', other: '${n} boeke', ), 
+			'emailNews.title' => 'Nuus per e-pos',
+			'emailNews.signUp' => 'Ek wil julle nuus per e-pos ontvang',
+			'emailNews.text' => 'Geleenthede, leringe, nuwe dinge in die app. Jy kan enige tyd ophou.',
+			'emailNews.noAddress' => 'Jou rekening het geen e-posadres nie.',
 			_ => null,
 		};
 	}

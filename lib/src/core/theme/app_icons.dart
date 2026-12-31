@@ -162,6 +162,7 @@ abstract final class AppIcons {
   static const apple = PhosphorIconsFill.appleLogo;
   static const forgotPassword = PhosphorIconsDuotone.lockKeyOpen;
   static const contactTile = PhosphorIconsDuotone.envelopeSimple;
+  static const emailNewsTile = PhosphorIconsDuotone.newspaper;
   static const privacyTile = PhosphorIconsDuotone.lockSimple;
   static const termsTile = PhosphorIconsDuotone.fileText;
   static const bibleAppTile = PhosphorIconsDuotone.bookOpenText;

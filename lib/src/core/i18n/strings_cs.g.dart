@@ -104,6 +104,7 @@ class TranslationsCs extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$cs donation = _Translations$donation$cs._(_root);
 	@override late final _Translations$tour$cs tour = _Translations$tour$cs._(_root);
 	@override late final _Translations$books$cs books = _Translations$books$cs._(_root);
+	@override late final _Translations$emailNews$cs emailNews = _Translations$emailNews$cs._(_root);
 }
 
 // Path: app
@@ -2973,6 +2974,19 @@ class _Translations$books$cs extends Translations$books$fr {
 		few: '${n} knihy',
 		other: '${n} knih',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$cs extends Translations$emailNews$fr {
+	_Translations$emailNews$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Novinky e-mailem';
+	@override String get signUp => 'Chci dostávat vaše novinky e-mailem';
+	@override String get text => 'Události, vyučování, novinky v aplikaci. Můžeš kdykoli přestat.';
+	@override String get noAddress => 'Tvůj účet nemá e-mailovou adresu.';
 }
 
 // Path: welcome.seek
@@ -10425,6 +10439,10 @@ extension on TranslationsCs {
 			'books.seeBook' => 'Zobrazit knihu',
 			'books.addReading' => 'Přidat do mé četby',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} kniha', few: '${n} knihy', other: '${n} knih', ), 
+			'emailNews.title' => 'Novinky e-mailem',
+			'emailNews.signUp' => 'Chci dostávat vaše novinky e-mailem',
+			'emailNews.text' => 'Události, vyučování, novinky v aplikaci. Můžeš kdykoli přestat.',
+			'emailNews.noAddress' => 'Tvůj účet nemá e-mailovou adresu.',
 			_ => null,
 		};
 	}

@@ -105,6 +105,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$donation$zh_Hant donation = _Translations$donation$zh_Hant._(_root);
 	@override late final _Translations$tour$zh_Hant tour = _Translations$tour$zh_Hant._(_root);
 	@override late final _Translations$books$zh_Hant books = _Translations$books$zh_Hant._(_root);
+	@override late final _Translations$emailNews$zh_Hant emailNews = _Translations$emailNews$zh_Hant._(_root);
 }
 
 // Path: app
@@ -2742,6 +2743,19 @@ class _Translations$books$zh_Hant extends Translations$books$zh {
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 本書',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$zh_Hant extends Translations$emailNews$zh {
+	_Translations$emailNews$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '電子郵件消息';
+	@override String get signUp => '我想透過電子郵件接收你們的消息';
+	@override String get text => '活動、教導、應用程式的新功能。你可以隨時停止。';
+	@override String get noAddress => '你的帳戶沒有電子郵件地址。';
 }
 
 // Path: welcome.seek
@@ -10084,6 +10098,10 @@ extension on TranslationsZhHant {
 			'books.seeBook' => '查看書籍',
 			'books.addReading' => '加入我的閱讀',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 本書', ), 
+			'emailNews.title' => '電子郵件消息',
+			'emailNews.signUp' => '我想透過電子郵件接收你們的消息',
+			'emailNews.text' => '活動、教導、應用程式的新功能。你可以隨時停止。',
+			'emailNews.noAddress' => '你的帳戶沒有電子郵件地址。',
 			_ => null,
 		};
 	}

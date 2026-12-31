@@ -119,6 +119,32 @@ void main() {
     });
   });
 
+  testWidgets('news by email: the switch turns at once, sent later', (
+    tester,
+  ) async {
+    const setting = 'Nouvelles par e-mail';
+    bool shown() => tester
+        .widget<SwitchListTile>(find.widgetWithText(SwitchListTile, setting))
+        .value;
+    final app = await pumpApp(tester, token: 't', account: sampleAccount);
+    await openSettings(tester);
+    await scrollTo(tester, find.text(setting));
+    app.membersApi.silent = true;
+
+    await tester.tap(find.text(setting));
+    await aMoment(tester);
+    expect(shown(), isTrue);
+    await networkGivesUp(tester);
+    expect(shown(), isTrue);
+    expect(app.toasts.errors, isEmpty);
+    expect(app.membersApi.newsSent, isEmpty);
+
+    app.membersApi.silent = false;
+    await networkBack(tester, app);
+    expect(app.membersApi.newsSent, [true]);
+    expect(shown(), isTrue);
+  });
+
   group('Compte rendu', () {
     Future<void> openReports(WidgetTester tester) async {
       await tester.tap(find.text('Compte rendu').last);

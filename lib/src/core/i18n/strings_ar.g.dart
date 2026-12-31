@@ -104,6 +104,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$ar donation = _Translations$donation$ar._(_root);
 	@override late final _Translations$tour$ar tour = _Translations$tour$ar._(_root);
 	@override late final _Translations$books$ar books = _Translations$books$ar._(_root);
+	@override late final _Translations$emailNews$ar emailNews = _Translations$emailNews$ar._(_root);
 }
 
 // Path: app
@@ -3230,6 +3231,19 @@ class _Translations$books$ar extends Translations$books$fr {
 		many: '${n} كتابًا',
 		other: '${n} كتاب',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$ar extends Translations$emailNews$fr {
+	_Translations$emailNews$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'الأخبار بالبريد الإلكتروني';
+	@override String get signUp => 'أريد استلام أخباركم بالبريد الإلكتروني';
+	@override String get text => 'الفعاليات والتعاليم وجديد التطبيق. يمكنك التوقف متى شئت.';
+	@override String get noAddress => 'لا يوجد عنوان بريد إلكتروني في حسابك.';
 }
 
 // Path: welcome.seek
@@ -10831,6 +10845,10 @@ extension on TranslationsAr {
 			'books.seeBook' => 'عرض الكتاب',
 			'books.addReading' => 'أضف إلى قراءاتي',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا كتب', one: 'كتاب واحد', two: 'كتابان', few: '${n} كتب', many: '${n} كتابًا', other: '${n} كتاب', ), 
+			'emailNews.title' => 'الأخبار بالبريد الإلكتروني',
+			'emailNews.signUp' => 'أريد استلام أخباركم بالبريد الإلكتروني',
+			'emailNews.text' => 'الفعاليات والتعاليم وجديد التطبيق. يمكنك التوقف متى شئت.',
+			'emailNews.noAddress' => 'لا يوجد عنوان بريد إلكتروني في حسابك.',
 			_ => null,
 		};
 	}

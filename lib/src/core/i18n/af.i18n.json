@@ -4647,5 +4647,11 @@
       "one": "{n} boek",
       "other": "{n} boeke"
     }
+  },
+  "emailNews": {
+    "title": "Nuus per e-pos",
+    "signUp": "Ek wil julle nuus per e-pos ontvang",
+    "text": "Geleenthede, leringe, nuwe dinge in die app. Jy kan enige tyd ophou.",
+    "noAddress": "Jou rekening het geen e-posadres nie."
   }
 }

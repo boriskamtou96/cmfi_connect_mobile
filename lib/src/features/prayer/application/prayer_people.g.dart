@@ -45,7 +45,7 @@ final class PrayerPeopleProvider
   PrayerPeople create() => PrayerPeople();
 }
 
-String _$prayerPeopleHash() => r'1e3a2b91ea26365d608bc3b9a5ea0511bda561dc';
+String _$prayerPeopleHash() => r'ab8be623c51dc23fe4bacae9cbac69700f102e30';
 
 /// The user's own lists (those who have not believed yet, believers,
 /// backsliders, co-workers): from the server, or the copy kept on the phone,

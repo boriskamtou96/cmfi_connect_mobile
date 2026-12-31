@@ -104,6 +104,7 @@ class TranslationsDa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$da donation = _Translations$donation$da._(_root);
 	@override late final _Translations$tour$da tour = _Translations$tour$da._(_root);
 	@override late final _Translations$books$da books = _Translations$books$da._(_root);
+	@override late final _Translations$emailNews$da emailNews = _Translations$emailNews$da._(_root);
 }
 
 // Path: app
@@ -2857,6 +2858,19 @@ class _Translations$books$da extends Translations$books$fr {
 		one: '${n} bog',
 		other: '${n} bøger',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$da extends Translations$emailNews$fr {
+	_Translations$emailNews$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Nyheder på e-mail';
+	@override String get signUp => 'Jeg vil gerne modtage jeres nyheder på e-mail';
+	@override String get text => 'Begivenheder, undervisning, nyt i appen. Du kan stoppe, når du vil.';
+	@override String get noAddress => 'Din konto har ingen e-mailadresse.';
 }
 
 // Path: welcome.seek
@@ -10253,6 +10267,10 @@ extension on TranslationsDa {
 			'books.seeBook' => 'Se bogen',
 			'books.addReading' => 'Føj til min læsning',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} bog', other: '${n} bøger', ), 
+			'emailNews.title' => 'Nyheder på e-mail',
+			'emailNews.signUp' => 'Jeg vil gerne modtage jeres nyheder på e-mail',
+			'emailNews.text' => 'Begivenheder, undervisning, nyt i appen. Du kan stoppe, når du vil.',
+			'emailNews.noAddress' => 'Din konto har ingen e-mailadresse.',
 			_ => null,
 		};
 	}

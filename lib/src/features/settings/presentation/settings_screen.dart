@@ -38,6 +38,7 @@ import '../../reports/presentation/widgets/reminder_sheets.dart';
 import '../../seek_first/application/seek_first.dart';
 import '../../update/presentation/update_prompts.dart';
 import 'sign_out.dart';
+import 'widgets/email_news_tile.dart';
 import 'widgets/theme_sheet.dart';
 
 /// Where to write to the team (the address of the site's legal pages).
@@ -218,6 +219,7 @@ class SettingsScreen extends ConsumerWidget {
               title: t.auth.change.title,
               onTap: () => context.router.push(ChangePasswordRoute()),
             ),
+            const EmailNewsTile(),
             MenuTile(
               icon: AppIcons.blockedTile,
               title: t.blocking.listTitle,

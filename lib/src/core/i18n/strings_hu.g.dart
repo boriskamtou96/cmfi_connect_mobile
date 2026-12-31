@@ -104,6 +104,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$hu donation = _Translations$donation$hu._(_root);
 	@override late final _Translations$tour$hu tour = _Translations$tour$hu._(_root);
 	@override late final _Translations$books$hu books = _Translations$books$hu._(_root);
+	@override late final _Translations$emailNews$hu emailNews = _Translations$emailNews$hu._(_root);
 }
 
 // Path: app
@@ -2857,6 +2858,19 @@ class _Translations$books$hu extends Translations$books$fr {
 		one: '${n} könyv',
 		other: '${n} könyv',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$hu extends Translations$emailNews$fr {
+	_Translations$emailNews$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hírek e-mailben';
+	@override String get signUp => 'Szeretném megkapni a híreiteket e-mailben';
+	@override String get text => 'Események, tanítások, újdonságok az appban. Bármikor leállhatsz.';
+	@override String get noAddress => 'A fiókodhoz nincs e-mail-cím.';
 }
 
 // Path: welcome.seek
@@ -10257,6 +10271,10 @@ extension on TranslationsHu {
 			'books.seeBook' => 'Könyv megtekintése',
 			'books.addReading' => 'Hozzáadás az olvasmányaimhoz',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} könyv', other: '${n} könyv', ), 
+			'emailNews.title' => 'Hírek e-mailben',
+			'emailNews.signUp' => 'Szeretném megkapni a híreiteket e-mailben',
+			'emailNews.text' => 'Események, tanítások, újdonságok az appban. Bármikor leállhatsz.',
+			'emailNews.noAddress' => 'A fiókodhoz nincs e-mail-cím.',
 			_ => null,
 		};
 	}

@@ -40,7 +40,7 @@ final class RegisterControllerProvider
 }
 
 String _$registerControllerHash() =>
-    r'3a21d22cf983694d228279f22525f503114c43b6';
+    r'9b68192bd29929fa81894703bf5fb7f240023d4c';
 
 /// Step 1 of the sign-up: creates the account, then signs in with it
 /// (the API gives no token on register).

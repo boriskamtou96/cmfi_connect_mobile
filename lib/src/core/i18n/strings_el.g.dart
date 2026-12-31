@@ -104,6 +104,7 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$el donation = _Translations$donation$el._(_root);
 	@override late final _Translations$tour$el tour = _Translations$tour$el._(_root);
 	@override late final _Translations$books$el books = _Translations$books$el._(_root);
+	@override late final _Translations$emailNews$el emailNews = _Translations$emailNews$el._(_root);
 }
 
 // Path: app
@@ -2857,6 +2858,19 @@ class _Translations$books$el extends Translations$books$fr {
 		one: '${n} βιβλίο',
 		other: '${n} βιβλία',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$el extends Translations$emailNews$fr {
+	_Translations$emailNews$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Νέα με email';
+	@override String get signUp => 'Θέλω να λαμβάνω τα νέα σας με email';
+	@override String get text => 'Εκδηλώσεις, διδασκαλίες, νέα της εφαρμογής. Σταματάς όποτε θέλεις.';
+	@override String get noAddress => 'Ο λογαριασμός σου δεν έχει διεύθυνση email.';
 }
 
 // Path: welcome.seek
@@ -10253,6 +10267,10 @@ extension on TranslationsEl {
 			'books.seeBook' => 'Δες το βιβλίο',
 			'books.addReading' => 'Προσθήκη στα αναγνώσματά μου',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} βιβλίο', other: '${n} βιβλία', ), 
+			'emailNews.title' => 'Νέα με email',
+			'emailNews.signUp' => 'Θέλω να λαμβάνω τα νέα σας με email',
+			'emailNews.text' => 'Εκδηλώσεις, διδασκαλίες, νέα της εφαρμογής. Σταματάς όποτε θέλεις.',
+			'emailNews.noAddress' => 'Ο λογαριασμός σου δεν έχει διεύθυνση email.',
 			_ => null,
 		};
 	}

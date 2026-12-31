@@ -71,6 +71,7 @@ import 'package:cmfi_connect/src/features/hymns/domain/hymn.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_audio_files.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymn_book_storage.dart';
 import 'package:cmfi_connect/src/features/hymns/infrastructure/hymns_api.dart';
+import 'package:cmfi_connect/src/features/members/domain/email_preferences.dart';
 import 'package:cmfi_connect/src/features/members/domain/member.dart';
 import 'package:cmfi_connect/src/features/members/domain/referral_stats.dart';
 import 'package:cmfi_connect/src/features/members/infrastructure/members_api.dart';
@@ -171,6 +172,9 @@ class FakeAuthApi implements AuthApi {
   /// Who invited, as sent with the last sign-up (phone or Google/Apple).
   ({String? invitedBy, bool asDisciple})? registeredInvite;
 
+  /// Whether the last sign-up asked for the news by email.
+  bool? registeredNews;
+
   @override
   Future<String?> invitation(String username) async => invitations[username];
 
@@ -184,6 +188,7 @@ class FakeAuthApi implements AuthApi {
     String? email,
     String? invitedBy,
     bool asDisciple = false,
+    bool news = false,
   }) async {
     if (registerError case final error?) {
       throw error;
@@ -191,6 +196,7 @@ class FakeAuthApi implements AuthApi {
     registered.add(phoneNumber);
     registeredUsername = username;
     registeredInvite = (invitedBy: invitedBy, asDisciple: asDisciple);
+    registeredNews = news;
   }
 
   @override
@@ -262,11 +268,13 @@ class FakeAuthApi implements AuthApi {
     required String phoneNumber,
     String? invitedBy,
     bool asDisciple = false,
+    bool news = false,
   }) async {
     if (takenPhones.contains(phoneNumber)) {
       throw const ApiException(status: 409, code: 'PHONE_TAKEN', message: '');
     }
     registeredInvite = (invitedBy: invitedBy, asDisciple: asDisciple);
+    registeredNews = news;
     socialAccounts.add(firebaseToken);
     socialRegistered.add((firebaseToken, phoneNumber));
     return _social(phoneNumber);
@@ -1303,6 +1311,44 @@ class FakeMembersApi implements MembersApi {
 
   @override
   Future<Account> me() async => account;
+
+  /// « Nouvelles par e-mail » as the server has it, and each answer sent.
+  EmailPreferences email = const EmailPreferences(
+    address: 'boris@example.test',
+  );
+  final newsSent = <bool>[];
+
+  /// The network is there but nothing answers (see [silentNetwork]).
+  bool silent = false;
+
+  /// The server refuses the answers for good.
+  bool refusesNews = false;
+
+  /// Holds the answer of [setEmailNews] back, until it completes.
+  Future<void>? beforeNews;
+
+  @override
+  Future<EmailPreferences> emailPreferences() async {
+    if (silent) {
+      await silentNetwork();
+    }
+    return email;
+  }
+
+  @override
+  Future<EmailPreferences> setEmailNews({required bool news}) async {
+    if (silent) {
+      await silentNetwork();
+    }
+    if (beforeNews case final before?) {
+      await before;
+    }
+    if (refusesNews) {
+      throw const ApiException(status: 400, code: 'BAD_REQUEST', message: '');
+    }
+    newsSent.add(news);
+    return email = email.copyWith(news: news);
+  }
 
   /// What the invitations gave (« Inviter des amis »).
   ReferralStats referralStats = ReferralStats.none;

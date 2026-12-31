@@ -88,4 +88,40 @@ void main() {
       throwsA(isA<NetworkException>()),
     );
   });
+
+  test('the sign-up says yes to the news only when the member did', () async {
+    final sent = <Map<String, dynamic>>[];
+    dio.interceptors.add(
+      InterceptorsWrapper(
+        onRequest: (options, handler) {
+          sent.add(options.data as Map<String, dynamic>);
+          handler.resolve(
+            Response(
+              requestOptions: options,
+              statusCode: 201,
+              data: {'status': 201, 'content': <String, dynamic>{}},
+            ),
+          );
+        },
+      ),
+    );
+    Future<void> register({String? email, required bool news}) => api.register(
+      firstName: 'Grâce',
+      lastName: 'Mbarga',
+      phoneNumber: '+237690000002',
+      password: 'Secret123',
+      username: 'grace',
+      email: email,
+      news: news,
+    );
+
+    await register(email: 'grace@example.test', news: true);
+    await register(email: 'grace@example.test', news: false);
+    // no address: nowhere to send them
+    await register(news: true);
+
+    expect(sent[0]['news'], isTrue);
+    expect(sent[1].containsKey('news'), isFalse);
+    expect(sent[2].containsKey('news'), isFalse);
+  });
 }

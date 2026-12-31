@@ -104,6 +104,7 @@ class TranslationsCa extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$ca donation = _Translations$donation$ca._(_root);
 	@override late final _Translations$tour$ca tour = _Translations$tour$ca._(_root);
 	@override late final _Translations$books$ca books = _Translations$books$ca._(_root);
+	@override late final _Translations$emailNews$ca emailNews = _Translations$emailNews$ca._(_root);
 }
 
 // Path: app
@@ -2857,6 +2858,19 @@ class _Translations$books$ca extends Translations$books$fr {
 		one: '${n} llibre',
 		other: '${n} llibres',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$ca extends Translations$emailNews$fr {
+	_Translations$emailNews$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Notícies per correu';
+	@override String get signUp => 'Vull rebre les vostres notícies per correu';
+	@override String get text => 'Esdeveniments, ensenyaments, novetats de l\'app. Ho deixes quan vulguis.';
+	@override String get noAddress => 'El teu compte no té adreça de correu.';
 }
 
 // Path: welcome.seek
@@ -10253,6 +10267,10 @@ extension on TranslationsCa {
 			'books.seeBook' => 'Veure el llibre',
 			'books.addReading' => 'Afegeix a les meves lectures',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} llibre', other: '${n} llibres', ), 
+			'emailNews.title' => 'Notícies per correu',
+			'emailNews.signUp' => 'Vull rebre les vostres notícies per correu',
+			'emailNews.text' => 'Esdeveniments, ensenyaments, novetats de l\'app. Ho deixes quan vulguis.',
+			'emailNews.noAddress' => 'El teu compte no té adreça de correu.',
 			_ => null,
 		};
 	}

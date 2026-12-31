@@ -4647,5 +4647,11 @@
       "one": "Kitabu {n}",
       "other": "Vitabu {n}"
     }
+  },
+  "emailNews": {
+    "title": "Habari kwa barua pepe",
+    "signUp": "Nataka kupokea habari zenu kwa barua pepe",
+    "text": "Matukio, mafundisho, mambo mapya ya programu. Unaweza kuacha wakati wowote.",
+    "noAddress": "Akaunti yako haina anwani ya barua pepe."
   }
 }

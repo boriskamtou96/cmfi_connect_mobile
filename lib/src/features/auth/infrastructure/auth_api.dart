@@ -52,6 +52,7 @@ class AuthApi {
     String? email,
     String? invitedBy,
     bool asDisciple = false,
+    bool news = false,
   }) => apiCall(() async {
     await _dio.post<Map<String, dynamic>>(
       '/users/register',
@@ -65,7 +66,11 @@ class AuthApi {
         // the API names the plain password "hash_password"
         'hash_password': password,
         'username': username,
-        if (email != null && email.isNotEmpty) 'email': email,
+        if (email != null && email.isNotEmpty) ...{
+          'email': email,
+          // « Je veux recevoir vos nouvelles », only a yes
+          if (news) 'news': true,
+        },
       },
     );
   });
@@ -92,6 +97,7 @@ class AuthApi {
     required String phoneNumber,
     String? invitedBy,
     bool asDisciple = false,
+    bool news = false,
   }) => apiCall(() async {
     final response = await _dio.post<Map<String, dynamic>>(
       '/users/social/register',
@@ -102,6 +108,7 @@ class AuthApi {
         'first_name': firstName,
         'last_name': lastName,
         if (phoneNumber.isNotEmpty) 'phone_number': phoneNumber,
+        if (news) 'news': true,
       },
     );
     return LoginResponse.fromJson(response.content);

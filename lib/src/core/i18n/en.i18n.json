@@ -4647,5 +4647,11 @@
       "one": "{n} book",
       "other": "{n} books"
     }
+  },
+  "emailNews": {
+    "title": "News by email",
+    "signUp": "I want to receive your news by email",
+    "text": "Events, teachings, what's new in the app. You can stop whenever you like.",
+    "noAddress": "Your account has no email address."
   }
 }

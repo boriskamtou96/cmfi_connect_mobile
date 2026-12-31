@@ -4819,5 +4819,11 @@
       "few": "{n} knihy",
       "other": "{n} knih"
     }
+  },
+  "emailNews": {
+    "title": "Novinky e-mailem",
+    "signUp": "Chci dostávat vaše novinky e-mailem",
+    "text": "Události, vyučování, novinky v aplikaci. Můžeš kdykoli přestat.",
+    "noAddress": "Tvůj účet nemá e-mailovou adresu."
   }
 }

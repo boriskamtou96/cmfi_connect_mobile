@@ -104,6 +104,7 @@ class TranslationsSw extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$sw donation = _Translations$donation$sw._(_root);
 	@override late final _Translations$tour$sw tour = _Translations$tour$sw._(_root);
 	@override late final _Translations$books$sw books = _Translations$books$sw._(_root);
+	@override late final _Translations$emailNews$sw emailNews = _Translations$emailNews$sw._(_root);
 }
 
 // Path: app
@@ -2857,6 +2858,19 @@ class _Translations$books$sw extends Translations$books$fr {
 		one: 'Kitabu ${n}',
 		other: 'Vitabu ${n}',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$sw extends Translations$emailNews$fr {
+	_Translations$emailNews$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Habari kwa barua pepe';
+	@override String get signUp => 'Nataka kupokea habari zenu kwa barua pepe';
+	@override String get text => 'Matukio, mafundisho, mambo mapya ya programu. Unaweza kuacha wakati wowote.';
+	@override String get noAddress => 'Akaunti yako haina anwani ya barua pepe.';
 }
 
 // Path: welcome.seek
@@ -10253,6 +10267,10 @@ extension on TranslationsSw {
 			'books.seeBook' => 'Tazama kitabu',
 			'books.addReading' => 'Ongeza kwenye usomaji wangu',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Kitabu ${n}', other: 'Vitabu ${n}', ), 
+			'emailNews.title' => 'Habari kwa barua pepe',
+			'emailNews.signUp' => 'Nataka kupokea habari zenu kwa barua pepe',
+			'emailNews.text' => 'Matukio, mafundisho, mambo mapya ya programu. Unaweza kuacha wakati wowote.',
+			'emailNews.noAddress' => 'Akaunti yako haina anwani ya barua pepe.',
 			_ => null,
 		};
 	}

@@ -4638,5 +4638,11 @@
       "one": "{n} Buch",
       "other": "{n} Bücher"
     }
+  },
+  "emailNews": {
+    "title": "Neuigkeiten per E-Mail",
+    "signUp": "Ich möchte eure Neuigkeiten per E-Mail erhalten",
+    "text": "Veranstaltungen, Lehren, Neues in der App. Du kannst jederzeit aufhören.",
+    "noAddress": "Dein Konto hat keine E-Mail-Adresse."
   }
 }

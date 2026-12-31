@@ -4,6 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/network/api_call.dart';
 import '../../../core/network/dio_provider.dart';
 import '../../../core/session/account.dart';
+import '../domain/email_preferences.dart';
 import '../domain/member.dart';
 import '../domain/referral_stats.dart';
 
@@ -86,6 +87,23 @@ class MembersApi {
     );
     return Account.fromJson(response.content['user'] as Map<String, dynamic>);
   });
+
+  /// Yes or no to our news by email, and the address of the account.
+  Future<EmailPreferences> emailPreferences() => apiCall(() async {
+    final response = await _dio.get<Map<String, dynamic>>(
+      '/users/me/email-preferences',
+    );
+    return EmailPreferences.fromJson(response.content);
+  });
+
+  Future<EmailPreferences> setEmailNews({required bool news}) =>
+      apiCall(() async {
+        final response = await _dio.put<Map<String, dynamic>>(
+          '/users/me/email-preferences',
+          data: {'news': news},
+        );
+        return EmailPreferences.fromJson(response.content);
+      });
 }
 
 @Riverpod(keepAlive: true)

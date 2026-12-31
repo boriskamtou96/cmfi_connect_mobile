@@ -2255,11 +2255,11 @@ class _Translations$sermons$cs extends Translations$sermons$fr {
 	@override String get title => 'Moje kázání';
 	@override String get add => 'Nové kázání';
 	@override String get search => 'Hledat kázání…';
-	@override String get empty => 'Připrav si tu své další poselství: osnovu, verše, poznámky. Pak je kaž přímo z telefonu.';
+	@override String get empty => 'Tady si krok za krokem připrav své další kázání: od výběru textu až po kazatelnu.';
 	@override String get none => 'Žádné kázání neodpovídá.';
 	@override String get untitled => 'Bez názvu';
 	@override late final _Translations$sermons$starts$cs starts = _Translations$sermons$starts$cs._(_root);
-	@override late final _Translations$sermons$outline$cs outline = _Translations$sermons$outline$cs._(_root);
+	@override late final _Translations$sermons$method$cs method = _Translations$sermons$method$cs._(_root);
 	@override String get titleHint => 'Název poselství';
 	@override String get placeHint => 'Kde? (nepovinné)';
 	@override String get pointHint => 'Název této části';
@@ -4814,27 +4814,103 @@ class _Translations$sermons$starts$cs extends Translations$sermons$starts$fr {
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Začít s';
-	@override String get message => 'Poselství ve třech bodech';
-	@override String get study => 'Biblické studium';
+	@override String get title => 'Jaké kázání připravuješ?';
+	@override String get advised => 'Doporučeno';
 	@override String get blank => 'Prázdná stránka';
+	@override String get blankText => 'Píšeš volně, bez kroků.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$cs extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$cs extends Translations$sermons$method$fr {
+	_Translations$sermons$method$cs._(TranslationsCs root) : this._root = root, super.internal(root);
 
 	final TranslationsCs _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Úvod';
-	@override String get first => 'První bod';
-	@override String get second => 'Druhý bod';
-	@override String get third => 'Třetí bod';
-	@override String get conclusion => 'Závěr a výzva';
-	@override String get says => 'Co text říká';
-	@override String get means => 'Co to znamená';
-	@override String get changes => 'Co to pro nás mění';
+	@override late final _Translations$sermons$method$kinds$cs kinds = _Translations$sermons$method$kinds$cs._(_root);
+	@override String get prepare => 'Příprava';
+	@override String get plan => 'Moje osnova';
+	@override String get planEmpty => 'Tady bude krok za krokem vznikat tvoje osnova.';
+	@override String get credit => 'Podle metody Jamese Bragy, „How to Prepare Bible Messages“.';
+	@override String get help => 'Jak na to';
+	@override String get example => 'Příklad';
+	@override String get advice => 'Rady';
+	@override late final _Translations$sermons$method$steps$cs steps = _Translations$sermons$method$steps$cs._(_root);
+	@override String get kind => 'Typ kázání';
+	@override String get audience => 'Komu a při jaké příležitosti?';
+	@override String get audienceHint => 'Kdo přijde a co prožívá';
+	@override String get text => 'Text';
+	@override String get chooseText => 'Vybrat text';
+	@override String get topic => 'Biblické téma';
+	@override String get topicHint => 'Např. Boží odpuštění';
+	@override String get details => 'Kde, kdy, jak dlouho?';
+	@override late final _Translations$sermons$method$study$cs study = _Translations$sermons$method$study$cs._(_root);
+	@override String get related => 'Související verše';
+	@override String get subject => 'Předmět';
+	@override String get subjectHint => 'O čem tento oddíl mluví?';
+	@override String get complement => 'Doplnění';
+	@override String get complementHint => 'Co o tom říká?';
+	@override String get idea => 'Myšlenka textu';
+	@override String get ideaHint => 'Předmět a doplnění v jedné větě';
+	@override String get proposition => 'Teze';
+	@override String get propositionHint => 'Pravda, kterou ten text říká všem i dnes';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: '${n} slovo z ${max}',
+		few: '${n} slova z ${max}',
+		other: '${n} slov z ${max}',
+	);
+	@override String get question => 'Tázací věta';
+	@override String get questionHint => 'Proč? Jak? Které?';
+	@override String get keyword => 'Klíčové slovo';
+	@override String get keywordHint => 'Čím jsou všechny tvé body';
+	@override List<String> get keywords => [
+		'důvody',
+		'kroky',
+		'pravdy',
+		'lekce',
+		'zaslíbení',
+		'podmínky',
+		'prostředky',
+		'důkazy',
+		'znamení',
+		'příčiny',
+		'plody',
+		'nebezpečí',
+		'překážky',
+		'povinnosti',
+		'příklady',
+		'potřeby',
+		'výsady',
+		'odpovědi',
+	];
+	@override List<String> get vagueWords => [
+		'věci',
+		'věc',
+		'záležitosti',
+		'body',
+	];
+	@override String unity({required Object word}) => 'Zkouška jednoty: „${word}“ – jsou tím opravdu všechny tvé body?';
+	@override String get transition => 'Přechodová věta';
+	@override String get transitionHint => 'Vede k prvnímu bodu, s klíčovým slovem';
+	@override String get pointHint => 'Jedna myšlenka v krátké větě';
+	@override String get subpoint => 'Podbod';
+	@override String get support => 'Podpůrný verš';
+	@override String get addPoint => 'Přidat bod';
+	@override String get up => 'Nahoru';
+	@override String get down => 'Dolů';
+	@override String toPoint({required Object n}) => 'Přechod k bodu ${n}';
+	@override String get toConclusion => 'Přechod k závěru';
+	@override String get toHint => 'Věta s klíčovým slovem';
+	@override String get noPoints => 'Nejdřív napiš body v kroku „Postav osnovu“.';
+	@override String get introduction => 'Úvod';
+	@override String get conclusion => 'Závěr';
+	@override late final _Translations$sermons$method$blocks$cs blocks = _Translations$sermons$method$blocks$cs._(_root);
+	@override late final _Translations$sermons$method$ready$cs ready = _Translations$sermons$method$ready$cs._(_root);
+	@override String get prayer => 'Moje modlitba';
+	@override String get prayerHint => 'Pane…';
+	@override String get review => 'Projít své kázání';
+	@override String get reviewOk => 'Žádné připomínky. Kaž Slovo!';
+	@override late final _Translations$sermons$method$advices$cs advices = _Translations$sermons$method$advices$cs._(_root);
 }
 
 // Path: finances.envelopes
@@ -6229,6 +6305,129 @@ class _Translations$meditation$fire$fields$cs extends Translations$meditation$fi
 	@override String get ask => 'Prosím o…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$cs extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$cs expository = _Translations$sermons$method$kinds$expository$cs._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$cs textual = _Translations$sermons$method$kinds$textual$cs._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$cs topical = _Translations$sermons$method$kinds$topical$cs._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$cs extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$cs text = _Translations$sermons$method$steps$text$cs._(_root);
+	@override late final _Translations$sermons$method$steps$study$cs study = _Translations$sermons$method$steps$study$cs._(_root);
+	@override late final _Translations$sermons$method$steps$truth$cs truth = _Translations$sermons$method$steps$truth$cs._(_root);
+	@override late final _Translations$sermons$method$steps$outline$cs outline = _Translations$sermons$method$steps$outline$cs._(_root);
+	@override late final _Translations$sermons$method$steps$develop$cs develop = _Translations$sermons$method$steps$develop$cs._(_root);
+	@override late final _Translations$sermons$method$steps$close$cs close = _Translations$sermons$method$steps$close$cs._(_root);
+	@override late final _Translations$sermons$method$steps$pray$cs pray = _Translations$sermons$method$steps$pray$cs._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$cs extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Kdo?';
+	@override String get whoHint => 'Kdo mluví, ke komu, o kom?';
+	@override String get what => 'Co?';
+	@override String get whatHint => 'Co se děje, co se říká?';
+	@override String get when => 'Kdy?';
+	@override String get whenHint => 'Po čem a před čím?';
+	@override String get where => 'Kde?';
+	@override String get whereHint => 'Na jakém místě a co to mění?';
+	@override String get why => 'Proč?';
+	@override String get whyHint => 'Z jakého důvodu, s jakým cílem?';
+	@override String get how => 'Jak?';
+	@override String get howHint => 'Jakým způsobem, jakým prostředkem?';
+	@override String get words => 'Slova';
+	@override String get wordsHint => 'Důležitá a opakovaná';
+	@override String get context => 'Souvislosti';
+	@override String get contextHint => 'Před, po, dějiny, zvyky';
+	@override String get bible => 'Co o tom říká Bible';
+	@override String get bibleHint => 'Hlavní oddíly a co každý přináší';
+	@override String get contrast => 'Porovnání';
+	@override String get contrastHint => 'Čemu se to téma podobá a proti čemu stojí?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$cs extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Věta';
+	@override String get textHint => 'Krátká věta, jedna myšlenka';
+	@override String get explanation => 'Vysvětlení';
+	@override String get explanationHint => 'Co chce text říct';
+	@override String get argument => 'Argument';
+	@override String get argumentHint => 'Co ukazuje, že je to pravda';
+	@override String get quote => 'Citát';
+	@override String get quoteHint => 'Slova někoho jiného, s jeho jménem';
+	@override String get illustration => 'Ilustrace';
+	@override String get illustrationHint => 'Obraz, fakt, krátký příběh';
+	@override String get application => 'Aplikace';
+	@override String get applicationHint => 'Co to mění v našem životě';
+	@override String get recap => 'Rekapitulace';
+	@override String get recapHint => 'Tvé body znovu, v několika slovech';
+	@override String get motivation => 'Motivace';
+	@override String get motivationHint => 'Co probouzí chuť odpovědět Bohu';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$cs extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Modlím se za toto kázání a za ty, kdo ho uslyší.';
+	@override String get lived => 'To kázání mluví ke mně a žiju podle něj.';
+	@override String get people => 'Vím, ke komu budu mluvit a co prožívá.';
+	@override String get spirit => 'Spoléhám na Ducha svatého, ne na své síly.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$cs extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Textové kázání vychází z krátkého textu, nejvýš tří veršů. Pro tento oddíl raději zvol výkladové.';
+	@override String get textShort => 'Výkladové kázání potřebuje oddíl aspoň o čtyřech verších.';
+	@override String propositionLong({required Object max}) => 'Teze je dlouhá: zkrať ji, limit slov je ${max}.';
+	@override String get propositionQuestion => 'Tvá teze klade otázku: raději vyslov pravdu.';
+	@override String get propositionSeveral => 'Nech v tezi jedinou větu, tedy jedinou myšlenku.';
+	@override String get keywordVague => 'Klíčové slovo je neurčité: vezmi takové, které řekne, čím jsou tvé body.';
+	@override String get keywordMissing => 'V přechodové větě chybí klíčové slovo.';
+	@override String get pointsFew => 'Aby teze stála, potřebuje aspoň dva body.';
+	@override String get pointsMany => 'Víc než sedm bodů si nikdo nezapamatuje: spoj je.';
+	@override String subpointsMany({required Object points}) => 'Více než čtyři podbody: ${points}';
+	@override String supportMissing({required Object points}) => 'Bez podpůrného verše: ${points}';
+	@override String pointEmpty({required Object points}) => 'Ještě nerozvinuto: ${points}';
+	@override String noExplanation({required Object points}) => 'Bez vysvětlení: ${points}';
+	@override String noIllustration({required Object points}) => 'Bez ilustrace: ${points}';
+	@override String noApplication({required Object points}) => 'Bez aplikace: ${points}';
+	@override String unbalanced({required Object points}) => 'Mnohem delší než ostatní: ${points}';
+	@override String get introductionLong => 'Úvod je dlouhý: přejdi rychleji k věci.';
+	@override String get conclusionLong => 'Závěr je dlouhý: stačí pár vět.';
+	@override String get titleLong => 'Název je dlouhý: nejvýš deset slov se pamatuje lépe.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$cs extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$cs._(TranslationsCs root) : this._root = root, super.internal(root);
@@ -6890,6 +7089,194 @@ class _Translations$tour$steps$notificationsInbox$cs extends Translations$tour$s
 	// Translations
 	@override String get title => 'Oznámení';
 	@override String get text => 'Novinky od tvých vedoucích přicházejí sem, s jejich obrázky a soubory PDF.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$cs extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Výkladové';
+	@override String get text => 'Vysvětluješ oddíl o čtyřech a více verších. Body i podrobnosti vycházejí jen z něj.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$cs extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Textové';
+	@override String get text => 'Vycházíš z krátkého textu, nejvýš tří veršů. Jeho slova dávají body, zbytek Bible je osvětluje.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$cs extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Tematické';
+	@override String get text => 'Vycházíš z biblického tématu. Každý bod se opírá o verš, často odjinud.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$cs extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Vyber text';
+	@override String get why => 'Zeptej se Boha, co chce říct těm, kdo tě budou poslouchat.';
+	@override List<String> get tips => [
+		'Než vybereš, modli se: neseš jeho poselství, ne svoje.',
+		'Mysli na ty, kdo přijdou: na jejich radosti, zápasy, otázky a na příležitost, která je spojuje.',
+		'Vezmi celý oddíl, který svou myšlenku dovede do konce.',
+		'Lepší jedna myšlenka dobře řečená než několik jen nakousnutých.',
+	];
+	@override List<String> get example => [
+		'Bohoslužba na konci roku, rodiny, které viděly Boha jednat.',
+		'Text: L 17,11–19, deset malomocných.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$cs extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Prostuduj text';
+	@override String get why => 'Hledej, co text říká, dřív než budeš hledat, jak ho kázat.';
+	@override List<String> get tips => [
+		'Přečti si oddíl několikrát i s tím, co je před ním a po něm.',
+		'Polož mu šest otázek: kdo, co, kdy, kde, proč, jak.',
+		'Všímej si slov, která nesou smysl, a těch, která se opakují.',
+		'Nech Bibli vykládat Bibli: hledej verše, které mluví o tomtéž.',
+		'Zapisuj všechno. Potom vybereš, co slouží tvému kázání.',
+	];
+	@override List<String> get example => [
+		'Kdo: deset malomocných, mezi nimi Samařan, a Ježíš.',
+		'Co: volají, poslechnou, jsou uzdraveni; vrátí se jen jeden.',
+		'Souvislost: malomocný žil daleko od rodiny i bohoslužby.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$cs extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Najdi ústřední pravdu';
+	@override String get why => 'Kázání nese jednu velkou pravdu. Všechno ostatní vyrůstá z ní.';
+	@override List<String> get tips => [
+		'Předmět: o čem oddíl mluví? Doplnění: co o tom říká?',
+		'Spoj obojí do jedné věty: to je myšlenka textu.',
+		'Vyvoď z ní tezi: pravdu, kterou tento text říká všem a v každé době.',
+		'Napiš ji v přítomném čase, jednoduchou oznamovací větou, bez příkazu a bez otázky.',
+		'Neuváděj místa ani jména kromě Božích a zatím neohlašuj body.',
+	];
+	@override List<String> get example => [
+		'Předmět: cesta uzdraveného. Doplnění: vede od volání k uctívání.',
+		'Myšlenka textu: deset malomocných volá k Ježíši a jsou uzdraveni, jen jeden se vrací, aby ho uctíval.',
+		'Teze: přijatá milost nás vede k uctívání toho, kdo ji dává.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$cs extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Postav osnovu';
+	@override String get why => 'Polož své tezi otázku: tvé body jsou odpověďmi na ni.';
+	@override List<String> get tips => [
+		'Zvol přesné klíčové slovo, které se hodí ke všem bodům. Nikdy „věci“.',
+		'Vlož ho do věty, která vede od teze k prvnímu bodu.',
+		'Nejméně dva body, nejvýš sedm; tři až pět stačí téměř vždy.',
+		'Každý bod nese jednu myšlenku, jinou než ostatní, a posouvá kázání dál.',
+		'Dej jim stejný tvar: lépe se zapamatují.',
+		'Podbody vyvozuj z jejich bodu, nejvýš tři nebo čtyři.',
+	];
+	@override List<String> get example => [
+		'Otázka: jak nás milost vede k uctívání?',
+		'Klíčové slovo: kroky. Přechod: tento příběh nás vede třemi kroky.',
+		'I. Volat k Ježíši ve své bídě. II. Poslechnout jeho slovo dřív, než něco uvidíme. III. Vrátit se a vzdát mu slávu.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$cs extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Rozviň body';
+	@override String get why => 'Dej každému bodu to, co pomůže mu porozumět, uvěřit a žít ho.';
+	@override List<String> get tips => [
+		'Nejdřív vysvětli: souvislost, slova, zvyky, další verše.',
+		'Dokazuj Biblí, úvahou, spolehlivým svědectvím.',
+		'Cituj málo, krátce a přesně, a řekni koho.',
+		'Ilustruj, abys osvětlil: jasný, pravdivý, krátký obraz, obvykle jeden na bod.',
+		'Vztáhni to na dnešní život, konkrétně, a říkej raději „my“ než „vy“.',
+		'Vyškrtni, co je dobré, ale neslouží tezi.',
+	];
+	@override List<String> get example => [
+		'Vysvětlení: daleko od všech zbyl malomocným už jen hlas.',
+		'Ilustrace: dítě, které v noci volá, ví, koho volá.',
+		'Aplikace: jakou bídu před Ježíšem pořád schováváme?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$cs extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Závěr, úvod, název';
+	@override String get why => 'Kázání stojí: teď víš, jak ho ukončit, otevřít a pojmenovat.';
+	@override List<String> get tips => [
+		'Nejdřív závěr. Je to vrchol: nic nového, pár vět, které shrnou, zasáhnou a vyzvou k odpovědi.',
+		'Pečlivě zvol poslední slova a skonči, když je konec.',
+		'Pak úvod. Krátký, vzbudí zájem a dovede k tezi.',
+		'Piš krátké věty, jednu myšlenku na řádek.',
+		'Název nakonec: krátký, věrný textu, blízký životu, hodný Slova.',
+	];
+	@override List<String> get example => [
+		'Závěr: deset volalo, deset bylo uzdraveno, jeden se vrátil. Vrátíme se i my?',
+		'Úvod: dítě se rychle naučí říkat „prosím“, ale mnohem pomaleji „děkuji“.',
+		'Název: „Kde je těch devět?“',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$cs extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Modli se a připrav se';
+	@override String get why => 'Osnova je hotová. Zbývá připravit toho, kdo ji ponese.';
+	@override List<String> get tips => [
+		'Nech to kázání mluvit nejdřív k sobě a poslechni ho.',
+		'Modli se za ty, kdo ho uslyší, jmenovitě, pokud je znáš.',
+		'Čti osnovu, dokud od ní nedokážeš zvednout oči.',
+		'Mluv prostě, svými slovy.',
+	];
 }
 
 /// The flat map containing all translations for locale <cs>.
@@ -9385,21 +9772,216 @@ extension on TranslationsCs {
 			'sermons.title' => 'Moje kázání',
 			'sermons.add' => 'Nové kázání',
 			'sermons.search' => 'Hledat kázání…',
-			'sermons.empty' => 'Připrav si tu své další poselství: osnovu, verše, poznámky. Pak je kaž přímo z telefonu.',
+			'sermons.empty' => 'Tady si krok za krokem připrav své další kázání: od výběru textu až po kazatelnu.',
 			'sermons.none' => 'Žádné kázání neodpovídá.',
 			'sermons.untitled' => 'Bez názvu',
-			'sermons.starts.title' => 'Začít s',
-			'sermons.starts.message' => 'Poselství ve třech bodech',
-			'sermons.starts.study' => 'Biblické studium',
+			'sermons.starts.title' => 'Jaké kázání připravuješ?',
+			'sermons.starts.advised' => 'Doporučeno',
 			'sermons.starts.blank' => 'Prázdná stránka',
-			'sermons.outline.intro' => 'Úvod',
-			'sermons.outline.first' => 'První bod',
-			'sermons.outline.second' => 'Druhý bod',
-			'sermons.outline.third' => 'Třetí bod',
-			'sermons.outline.conclusion' => 'Závěr a výzva',
-			'sermons.outline.says' => 'Co text říká',
-			'sermons.outline.means' => 'Co to znamená',
-			'sermons.outline.changes' => 'Co to pro nás mění',
+			'sermons.starts.blankText' => 'Píšeš volně, bez kroků.',
+			'sermons.method.kinds.expository.name' => 'Výkladové',
+			'sermons.method.kinds.expository.text' => 'Vysvětluješ oddíl o čtyřech a více verších. Body i podrobnosti vycházejí jen z něj.',
+			'sermons.method.kinds.textual.name' => 'Textové',
+			'sermons.method.kinds.textual.text' => 'Vycházíš z krátkého textu, nejvýš tří veršů. Jeho slova dávají body, zbytek Bible je osvětluje.',
+			'sermons.method.kinds.topical.name' => 'Tematické',
+			'sermons.method.kinds.topical.text' => 'Vycházíš z biblického tématu. Každý bod se opírá o verš, často odjinud.',
+			'sermons.method.prepare' => 'Příprava',
+			'sermons.method.plan' => 'Moje osnova',
+			'sermons.method.planEmpty' => 'Tady bude krok za krokem vznikat tvoje osnova.',
+			'sermons.method.credit' => 'Podle metody Jamese Bragy, „How to Prepare Bible Messages“.',
+			'sermons.method.help' => 'Jak na to',
+			'sermons.method.example' => 'Příklad',
+			'sermons.method.advice' => 'Rady',
+			'sermons.method.steps.text.title' => 'Vyber text',
+			'sermons.method.steps.text.why' => 'Zeptej se Boha, co chce říct těm, kdo tě budou poslouchat.',
+			'sermons.method.steps.text.tips.0' => 'Než vybereš, modli se: neseš jeho poselství, ne svoje.',
+			'sermons.method.steps.text.tips.1' => 'Mysli na ty, kdo přijdou: na jejich radosti, zápasy, otázky a na příležitost, která je spojuje.',
+			'sermons.method.steps.text.tips.2' => 'Vezmi celý oddíl, který svou myšlenku dovede do konce.',
+			'sermons.method.steps.text.tips.3' => 'Lepší jedna myšlenka dobře řečená než několik jen nakousnutých.',
+			'sermons.method.steps.text.example.0' => 'Bohoslužba na konci roku, rodiny, které viděly Boha jednat.',
+			'sermons.method.steps.text.example.1' => 'Text: L 17,11–19, deset malomocných.',
+			'sermons.method.steps.study.title' => 'Prostuduj text',
+			'sermons.method.steps.study.why' => 'Hledej, co text říká, dřív než budeš hledat, jak ho kázat.',
+			'sermons.method.steps.study.tips.0' => 'Přečti si oddíl několikrát i s tím, co je před ním a po něm.',
+			'sermons.method.steps.study.tips.1' => 'Polož mu šest otázek: kdo, co, kdy, kde, proč, jak.',
+			'sermons.method.steps.study.tips.2' => 'Všímej si slov, která nesou smysl, a těch, která se opakují.',
+			'sermons.method.steps.study.tips.3' => 'Nech Bibli vykládat Bibli: hledej verše, které mluví o tomtéž.',
+			'sermons.method.steps.study.tips.4' => 'Zapisuj všechno. Potom vybereš, co slouží tvému kázání.',
+			'sermons.method.steps.study.example.0' => 'Kdo: deset malomocných, mezi nimi Samařan, a Ježíš.',
+			'sermons.method.steps.study.example.1' => 'Co: volají, poslechnou, jsou uzdraveni; vrátí se jen jeden.',
+			'sermons.method.steps.study.example.2' => 'Souvislost: malomocný žil daleko od rodiny i bohoslužby.',
+			'sermons.method.steps.truth.title' => 'Najdi ústřední pravdu',
+			'sermons.method.steps.truth.why' => 'Kázání nese jednu velkou pravdu. Všechno ostatní vyrůstá z ní.',
+			'sermons.method.steps.truth.tips.0' => 'Předmět: o čem oddíl mluví? Doplnění: co o tom říká?',
+			'sermons.method.steps.truth.tips.1' => 'Spoj obojí do jedné věty: to je myšlenka textu.',
+			'sermons.method.steps.truth.tips.2' => 'Vyvoď z ní tezi: pravdu, kterou tento text říká všem a v každé době.',
+			'sermons.method.steps.truth.tips.3' => 'Napiš ji v přítomném čase, jednoduchou oznamovací větou, bez příkazu a bez otázky.',
+			'sermons.method.steps.truth.tips.4' => 'Neuváděj místa ani jména kromě Božích a zatím neohlašuj body.',
+			'sermons.method.steps.truth.example.0' => 'Předmět: cesta uzdraveného. Doplnění: vede od volání k uctívání.',
+			'sermons.method.steps.truth.example.1' => 'Myšlenka textu: deset malomocných volá k Ježíši a jsou uzdraveni, jen jeden se vrací, aby ho uctíval.',
+			'sermons.method.steps.truth.example.2' => 'Teze: přijatá milost nás vede k uctívání toho, kdo ji dává.',
+			'sermons.method.steps.outline.title' => 'Postav osnovu',
+			'sermons.method.steps.outline.why' => 'Polož své tezi otázku: tvé body jsou odpověďmi na ni.',
+			'sermons.method.steps.outline.tips.0' => 'Zvol přesné klíčové slovo, které se hodí ke všem bodům. Nikdy „věci“.',
+			'sermons.method.steps.outline.tips.1' => 'Vlož ho do věty, která vede od teze k prvnímu bodu.',
+			'sermons.method.steps.outline.tips.2' => 'Nejméně dva body, nejvýš sedm; tři až pět stačí téměř vždy.',
+			'sermons.method.steps.outline.tips.3' => 'Každý bod nese jednu myšlenku, jinou než ostatní, a posouvá kázání dál.',
+			'sermons.method.steps.outline.tips.4' => 'Dej jim stejný tvar: lépe se zapamatují.',
+			'sermons.method.steps.outline.tips.5' => 'Podbody vyvozuj z jejich bodu, nejvýš tři nebo čtyři.',
+			'sermons.method.steps.outline.example.0' => 'Otázka: jak nás milost vede k uctívání?',
+			'sermons.method.steps.outline.example.1' => 'Klíčové slovo: kroky. Přechod: tento příběh nás vede třemi kroky.',
+			'sermons.method.steps.outline.example.2' => 'I. Volat k Ježíši ve své bídě. II. Poslechnout jeho slovo dřív, než něco uvidíme. III. Vrátit se a vzdát mu slávu.',
+			'sermons.method.steps.develop.title' => 'Rozviň body',
+			'sermons.method.steps.develop.why' => 'Dej každému bodu to, co pomůže mu porozumět, uvěřit a žít ho.',
+			'sermons.method.steps.develop.tips.0' => 'Nejdřív vysvětli: souvislost, slova, zvyky, další verše.',
+			'sermons.method.steps.develop.tips.1' => 'Dokazuj Biblí, úvahou, spolehlivým svědectvím.',
+			'sermons.method.steps.develop.tips.2' => 'Cituj málo, krátce a přesně, a řekni koho.',
+			'sermons.method.steps.develop.tips.3' => 'Ilustruj, abys osvětlil: jasný, pravdivý, krátký obraz, obvykle jeden na bod.',
+			'sermons.method.steps.develop.tips.4' => 'Vztáhni to na dnešní život, konkrétně, a říkej raději „my“ než „vy“.',
+			'sermons.method.steps.develop.tips.5' => 'Vyškrtni, co je dobré, ale neslouží tezi.',
+			'sermons.method.steps.develop.example.0' => 'Vysvětlení: daleko od všech zbyl malomocným už jen hlas.',
+			'sermons.method.steps.develop.example.1' => 'Ilustrace: dítě, které v noci volá, ví, koho volá.',
+			'sermons.method.steps.develop.example.2' => 'Aplikace: jakou bídu před Ježíšem pořád schováváme?',
+			'sermons.method.steps.close.title' => 'Závěr, úvod, název',
+			'sermons.method.steps.close.why' => 'Kázání stojí: teď víš, jak ho ukončit, otevřít a pojmenovat.',
+			'sermons.method.steps.close.tips.0' => 'Nejdřív závěr. Je to vrchol: nic nového, pár vět, které shrnou, zasáhnou a vyzvou k odpovědi.',
+			'sermons.method.steps.close.tips.1' => 'Pečlivě zvol poslední slova a skonči, když je konec.',
+			'sermons.method.steps.close.tips.2' => 'Pak úvod. Krátký, vzbudí zájem a dovede k tezi.',
+			'sermons.method.steps.close.tips.3' => 'Piš krátké věty, jednu myšlenku na řádek.',
+			'sermons.method.steps.close.tips.4' => 'Název nakonec: krátký, věrný textu, blízký životu, hodný Slova.',
+			'sermons.method.steps.close.example.0' => 'Závěr: deset volalo, deset bylo uzdraveno, jeden se vrátil. Vrátíme se i my?',
+			'sermons.method.steps.close.example.1' => 'Úvod: dítě se rychle naučí říkat „prosím“, ale mnohem pomaleji „děkuji“.',
+			'sermons.method.steps.close.example.2' => 'Název: „Kde je těch devět?“',
+			'sermons.method.steps.pray.title' => 'Modli se a připrav se',
+			'sermons.method.steps.pray.why' => 'Osnova je hotová. Zbývá připravit toho, kdo ji ponese.',
+			'sermons.method.steps.pray.tips.0' => 'Nech to kázání mluvit nejdřív k sobě a poslechni ho.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Modli se za ty, kdo ho uslyší, jmenovitě, pokud je znáš.',
+			'sermons.method.steps.pray.tips.2' => 'Čti osnovu, dokud od ní nedokážeš zvednout oči.',
+			'sermons.method.steps.pray.tips.3' => 'Mluv prostě, svými slovy.',
+			'sermons.method.kind' => 'Typ kázání',
+			'sermons.method.audience' => 'Komu a při jaké příležitosti?',
+			'sermons.method.audienceHint' => 'Kdo přijde a co prožívá',
+			'sermons.method.text' => 'Text',
+			'sermons.method.chooseText' => 'Vybrat text',
+			'sermons.method.topic' => 'Biblické téma',
+			'sermons.method.topicHint' => 'Např. Boží odpuštění',
+			'sermons.method.details' => 'Kde, kdy, jak dlouho?',
+			'sermons.method.study.who' => 'Kdo?',
+			'sermons.method.study.whoHint' => 'Kdo mluví, ke komu, o kom?',
+			'sermons.method.study.what' => 'Co?',
+			'sermons.method.study.whatHint' => 'Co se děje, co se říká?',
+			'sermons.method.study.when' => 'Kdy?',
+			'sermons.method.study.whenHint' => 'Po čem a před čím?',
+			'sermons.method.study.where' => 'Kde?',
+			'sermons.method.study.whereHint' => 'Na jakém místě a co to mění?',
+			'sermons.method.study.why' => 'Proč?',
+			'sermons.method.study.whyHint' => 'Z jakého důvodu, s jakým cílem?',
+			'sermons.method.study.how' => 'Jak?',
+			'sermons.method.study.howHint' => 'Jakým způsobem, jakým prostředkem?',
+			'sermons.method.study.words' => 'Slova',
+			'sermons.method.study.wordsHint' => 'Důležitá a opakovaná',
+			'sermons.method.study.context' => 'Souvislosti',
+			'sermons.method.study.contextHint' => 'Před, po, dějiny, zvyky',
+			'sermons.method.study.bible' => 'Co o tom říká Bible',
+			'sermons.method.study.bibleHint' => 'Hlavní oddíly a co každý přináší',
+			'sermons.method.study.contrast' => 'Porovnání',
+			'sermons.method.study.contrastHint' => 'Čemu se to téma podobá a proti čemu stojí?',
+			'sermons.method.related' => 'Související verše',
+			'sermons.method.subject' => 'Předmět',
+			'sermons.method.subjectHint' => 'O čem tento oddíl mluví?',
+			'sermons.method.complement' => 'Doplnění',
+			'sermons.method.complementHint' => 'Co o tom říká?',
+			'sermons.method.idea' => 'Myšlenka textu',
+			'sermons.method.ideaHint' => 'Předmět a doplnění v jedné větě',
+			'sermons.method.proposition' => 'Teze',
+			'sermons.method.propositionHint' => 'Pravda, kterou ten text říká všem i dnes',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} slovo z ${max}', few: '${n} slova z ${max}', other: '${n} slov z ${max}', ), 
+			'sermons.method.question' => 'Tázací věta',
+			'sermons.method.questionHint' => 'Proč? Jak? Které?',
+			'sermons.method.keyword' => 'Klíčové slovo',
+			'sermons.method.keywordHint' => 'Čím jsou všechny tvé body',
+			'sermons.method.keywords.0' => 'důvody',
+			'sermons.method.keywords.1' => 'kroky',
+			'sermons.method.keywords.2' => 'pravdy',
+			'sermons.method.keywords.3' => 'lekce',
+			'sermons.method.keywords.4' => 'zaslíbení',
+			'sermons.method.keywords.5' => 'podmínky',
+			'sermons.method.keywords.6' => 'prostředky',
+			'sermons.method.keywords.7' => 'důkazy',
+			'sermons.method.keywords.8' => 'znamení',
+			'sermons.method.keywords.9' => 'příčiny',
+			'sermons.method.keywords.10' => 'plody',
+			'sermons.method.keywords.11' => 'nebezpečí',
+			'sermons.method.keywords.12' => 'překážky',
+			'sermons.method.keywords.13' => 'povinnosti',
+			'sermons.method.keywords.14' => 'příklady',
+			'sermons.method.keywords.15' => 'potřeby',
+			'sermons.method.keywords.16' => 'výsady',
+			'sermons.method.keywords.17' => 'odpovědi',
+			'sermons.method.vagueWords.0' => 'věci',
+			'sermons.method.vagueWords.1' => 'věc',
+			'sermons.method.vagueWords.2' => 'záležitosti',
+			'sermons.method.vagueWords.3' => 'body',
+			'sermons.method.unity' => ({required Object word}) => 'Zkouška jednoty: „${word}“ – jsou tím opravdu všechny tvé body?',
+			'sermons.method.transition' => 'Přechodová věta',
+			'sermons.method.transitionHint' => 'Vede k prvnímu bodu, s klíčovým slovem',
+			'sermons.method.pointHint' => 'Jedna myšlenka v krátké větě',
+			'sermons.method.subpoint' => 'Podbod',
+			'sermons.method.support' => 'Podpůrný verš',
+			'sermons.method.addPoint' => 'Přidat bod',
+			'sermons.method.up' => 'Nahoru',
+			'sermons.method.down' => 'Dolů',
+			'sermons.method.toPoint' => ({required Object n}) => 'Přechod k bodu ${n}',
+			'sermons.method.toConclusion' => 'Přechod k závěru',
+			'sermons.method.toHint' => 'Věta s klíčovým slovem',
+			'sermons.method.noPoints' => 'Nejdřív napiš body v kroku „Postav osnovu“.',
+			'sermons.method.introduction' => 'Úvod',
+			'sermons.method.conclusion' => 'Závěr',
+			'sermons.method.blocks.text' => 'Věta',
+			'sermons.method.blocks.textHint' => 'Krátká věta, jedna myšlenka',
+			'sermons.method.blocks.explanation' => 'Vysvětlení',
+			'sermons.method.blocks.explanationHint' => 'Co chce text říct',
+			'sermons.method.blocks.argument' => 'Argument',
+			'sermons.method.blocks.argumentHint' => 'Co ukazuje, že je to pravda',
+			'sermons.method.blocks.quote' => 'Citát',
+			'sermons.method.blocks.quoteHint' => 'Slova někoho jiného, s jeho jménem',
+			'sermons.method.blocks.illustration' => 'Ilustrace',
+			'sermons.method.blocks.illustrationHint' => 'Obraz, fakt, krátký příběh',
+			'sermons.method.blocks.application' => 'Aplikace',
+			'sermons.method.blocks.applicationHint' => 'Co to mění v našem životě',
+			'sermons.method.blocks.recap' => 'Rekapitulace',
+			'sermons.method.blocks.recapHint' => 'Tvé body znovu, v několika slovech',
+			'sermons.method.blocks.motivation' => 'Motivace',
+			'sermons.method.blocks.motivationHint' => 'Co probouzí chuť odpovědět Bohu',
+			'sermons.method.ready.prayed' => 'Modlím se za toto kázání a za ty, kdo ho uslyší.',
+			'sermons.method.ready.lived' => 'To kázání mluví ke mně a žiju podle něj.',
+			'sermons.method.ready.people' => 'Vím, ke komu budu mluvit a co prožívá.',
+			'sermons.method.ready.spirit' => 'Spoléhám na Ducha svatého, ne na své síly.',
+			'sermons.method.prayer' => 'Moje modlitba',
+			'sermons.method.prayerHint' => 'Pane…',
+			'sermons.method.review' => 'Projít své kázání',
+			'sermons.method.reviewOk' => 'Žádné připomínky. Kaž Slovo!',
+			'sermons.method.advices.textLong' => 'Textové kázání vychází z krátkého textu, nejvýš tří veršů. Pro tento oddíl raději zvol výkladové.',
+			'sermons.method.advices.textShort' => 'Výkladové kázání potřebuje oddíl aspoň o čtyřech verších.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Teze je dlouhá: zkrať ji, limit slov je ${max}.',
+			'sermons.method.advices.propositionQuestion' => 'Tvá teze klade otázku: raději vyslov pravdu.',
+			'sermons.method.advices.propositionSeveral' => 'Nech v tezi jedinou větu, tedy jedinou myšlenku.',
+			'sermons.method.advices.keywordVague' => 'Klíčové slovo je neurčité: vezmi takové, které řekne, čím jsou tvé body.',
+			'sermons.method.advices.keywordMissing' => 'V přechodové větě chybí klíčové slovo.',
+			'sermons.method.advices.pointsFew' => 'Aby teze stála, potřebuje aspoň dva body.',
+			'sermons.method.advices.pointsMany' => 'Víc než sedm bodů si nikdo nezapamatuje: spoj je.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Více než čtyři podbody: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Bez podpůrného verše: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Ještě nerozvinuto: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Bez vysvětlení: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Bez ilustrace: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Bez aplikace: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Mnohem delší než ostatní: ${points}',
+			'sermons.method.advices.introductionLong' => 'Úvod je dlouhý: přejdi rychleji k věci.',
+			'sermons.method.advices.conclusionLong' => 'Závěr je dlouhý: stačí pár vět.',
+			'sermons.method.advices.titleLong' => 'Název je dlouhý: nejvýš deset slov se pamatuje lépe.',
 			'sermons.titleHint' => 'Název poselství',
 			'sermons.placeHint' => 'Kde? (nepovinné)',
 			'sermons.pointHint' => 'Název této části',
@@ -9468,8 +10050,6 @@ extension on TranslationsCs {
 			'finances.envelopes.utilities' => 'Účty',
 			'finances.envelopes.leisure' => 'Výlety',
 			'finances.percent' => ({required Object n}) => '${n} %',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Příjmy',
 			'finances.titheAhead' => 'Desátek: v předstihu',
 			'finances.left' => ({required Object amount}) => 'Zbývá ${amount}',
@@ -9789,6 +10369,8 @@ extension on TranslationsCs {
 			'finances.categoryWords.education.6' => 'kurz',
 			'finances.categoryWords.education.7' => 'studium',
 			'finances.categoryWords.family.0' => 'rodina',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.1' => 'rodiče',
 			'finances.categoryWords.family.2' => 'příbuzní',
 			'finances.categoryWords.family.3' => 'podpora',
@@ -9982,8 +10564,6 @@ extension on TranslationsCs {
 			'journey.steps.lyricsShared.text' => 'Sdílej text písně.',
 			'journey.steps.firstSoul.title' => 'Rozsévač',
 			'journey.steps.firstSoul.text' => 'Začni pečovat o svou první duši.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.tenSouls.title' => 'Deset duší v péči',
 			'journey.steps.tenSouls.text' => 'Pečuj o 10 lidí v péči o duše.',
 			'journey.steps.soulBaptized.title' => 'Pokřtěná duše',
@@ -10303,6 +10883,8 @@ extension on TranslationsCs {
 			'donation.giveCard' => ({required Object amount}) => 'Darovat ${amount} kartou',
 			'donation.unavailable' => 'Platba teď není dostupná. Zkus to později.',
 			'donation.waitingSlow' => 'Stále čekáme. Tvůj dar se zaznamená, jakmile platba dorazí, i když tuto stránku zavřeš.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.waitingCard' => 'Zadej údaje karty na zabezpečené platební stránce. Tvůj dar se tady potvrdí, jakmile bude platba přijata.',
 			'donation.thanksTitle' => 'Děkujeme za tvůj dar!',
 			'donation.thanksText' => ({required Object amount}) => 'Tvůj dar ${amount} byl přijat. Kéž ti Pán odplatí stonásobně.',

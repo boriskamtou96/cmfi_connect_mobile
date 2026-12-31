@@ -2163,11 +2163,11 @@ class _Translations$sermons$el extends Translations$sermons$fr {
 	@override String get title => 'Τα κηρύγματά μου';
 	@override String get add => 'Νέο κήρυγμα';
 	@override String get search => 'Αναζήτησε κήρυγμα…';
-	@override String get empty => 'Ετοίμασε εδώ το επόμενο μήνυμά σου: το σχέδιο, τα εδάφια, τις σημειώσεις σου. Μετά κήρυξέ το από το κινητό σου.';
+	@override String get empty => 'Ετοίμασε εδώ το επόμενο μήνυμά σου, βήμα βήμα: από την επιλογή του κειμένου ως τον άμβωνα.';
 	@override String get none => 'Κανένα κήρυγμα δεν ταιριάζει.';
 	@override String get untitled => 'Χωρίς τίτλο';
 	@override late final _Translations$sermons$starts$el starts = _Translations$sermons$starts$el._(_root);
-	@override late final _Translations$sermons$outline$el outline = _Translations$sermons$outline$el._(_root);
+	@override late final _Translations$sermons$method$el method = _Translations$sermons$method$el._(_root);
 	@override String get titleHint => 'Τίτλος του μηνύματος';
 	@override String get placeHint => 'Πού; (προαιρετικό)';
 	@override String get pointHint => 'Τίτλος αυτού του μέρους';
@@ -4672,27 +4672,101 @@ class _Translations$sermons$starts$el extends Translations$sermons$starts$fr {
 	final TranslationsEl _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Ξεκίνα με';
-	@override String get message => 'Μήνυμα σε τρία σημεία';
-	@override String get study => 'Μελέτη της Βίβλου';
+	@override String get title => 'Ποιο μήνυμα ετοιμάζεις;';
+	@override String get advised => 'Προτείνεται';
 	@override String get blank => 'Κενή σελίδα';
+	@override String get blankText => 'Γράφεις ελεύθερα, χωρίς βήματα.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$el extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$el._(TranslationsEl root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$el extends Translations$sermons$method$fr {
+	_Translations$sermons$method$el._(TranslationsEl root) : this._root = root, super.internal(root);
 
 	final TranslationsEl _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Εισαγωγή';
-	@override String get first => 'Πρώτο σημείο';
-	@override String get second => 'Δεύτερο σημείο';
-	@override String get third => 'Τρίτο σημείο';
-	@override String get conclusion => 'Συμπέρασμα και κάλεσμα';
-	@override String get says => 'Τι λέει το κείμενο';
-	@override String get means => 'Τι σημαίνει';
-	@override String get changes => 'Τι αλλάζει για εμάς';
+	@override late final _Translations$sermons$method$kinds$el kinds = _Translations$sermons$method$kinds$el._(_root);
+	@override String get prepare => 'Προετοιμασία';
+	@override String get plan => 'Το σχέδιό μου';
+	@override String get planEmpty => 'Το σχέδιό σου θα γράφεται εδώ, βήμα βήμα.';
+	@override String get credit => 'Σύμφωνα με τη μέθοδο του James Braga, «How to Prepare Bible Messages».';
+	@override String get help => 'Πώς γίνεται';
+	@override String get example => 'Παράδειγμα';
+	@override String get advice => 'Συμβουλές';
+	@override late final _Translations$sermons$method$steps$el steps = _Translations$sermons$method$steps$el._(_root);
+	@override String get kind => 'Είδος μηνύματος';
+	@override String get audience => 'Σε ποιους, σε ποια περίσταση;';
+	@override String get audienceHint => 'Ποιοι θα είναι εκεί, τι ζουν';
+	@override String get text => 'Το κείμενο';
+	@override String get chooseText => 'Διάλεξε την περικοπή';
+	@override String get topic => 'Το βιβλικό θέμα';
+	@override String get topicHint => 'Π.χ.: η συγχώρηση του Θεού';
+	@override String get details => 'Πού, πότε, πόση ώρα;';
+	@override late final _Translations$sermons$method$study$el study = _Translations$sermons$method$study$el._(_root);
+	@override String get related => 'Σχετικά εδάφια';
+	@override String get subject => 'Θέμα';
+	@override String get subjectHint => 'Για τι μιλά αυτή η περικοπή;';
+	@override String get complement => 'Συμπλήρωμα';
+	@override String get complementHint => 'Τι λέει για αυτό το θέμα;';
+	@override String get idea => 'Ιδέα του κειμένου';
+	@override String get ideaHint => 'Θέμα και συμπλήρωμα σε μία φράση';
+	@override String get proposition => 'Πρόταση';
+	@override String get propositionHint => 'Η αλήθεια που το κείμενο λέει σε όλους, και σήμερα';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: '${n} λέξη από ${max}',
+		other: '${n} λέξεις από ${max}',
+	);
+	@override String get question => 'Ερωτηματική φράση';
+	@override String get questionHint => 'Γιατί; Πώς; Ποια;';
+	@override String get keyword => 'Λέξη-κλειδί';
+	@override String get keywordHint => 'Αυτό που είναι όλα τα σημεία σου';
+	@override List<String> get keywords => [
+		'λόγοι',
+		'βήματα',
+		'αλήθειες',
+		'μαθήματα',
+		'υποσχέσεις',
+		'προϋποθέσεις',
+		'μέσα',
+		'αποδείξεις',
+		'σημάδια',
+		'αιτίες',
+		'καρποί',
+		'κίνδυνοι',
+		'εμπόδια',
+		'καθήκοντα',
+		'παραδείγματα',
+		'ανάγκες',
+		'προνόμια',
+		'απαντήσεις',
+	];
+	@override List<String> get vagueWords => [
+		'πράγματα',
+		'πράγμα',
+		'σημεία',
+	];
+	@override String unity({required Object word}) => 'Έλεγχος ενότητας: όλα τα σημεία σου είναι πράγματι «${word}»;';
+	@override String get transition => 'Μεταβατική φράση';
+	@override String get transitionHint => 'Οδηγεί στο πρώτο σημείο, με τη λέξη-κλειδί';
+	@override String get pointHint => 'Μία μόνο ιδέα, σε σύντομη φράση';
+	@override String get subpoint => 'Υποσημείο';
+	@override String get support => 'Υποστηρικτικό εδάφιο';
+	@override String get addPoint => 'Πρόσθεσε σημείο';
+	@override String get up => 'Πάνω';
+	@override String get down => 'Κάτω';
+	@override String toPoint({required Object n}) => 'Μετάβαση στο ${n}';
+	@override String get toConclusion => 'Μετάβαση στο συμπέρασμα';
+	@override String get toHint => 'Μια φράση που ξαναπιάνει τη λέξη-κλειδί';
+	@override String get noPoints => 'Γράψε πρώτα τα σημεία σου στο βήμα «Χτίσε το σχέδιο».';
+	@override String get introduction => 'Εισαγωγή';
+	@override String get conclusion => 'Συμπέρασμα';
+	@override late final _Translations$sermons$method$blocks$el blocks = _Translations$sermons$method$blocks$el._(_root);
+	@override late final _Translations$sermons$method$ready$el ready = _Translations$sermons$method$ready$el._(_root);
+	@override String get prayer => 'Η προσευχή μου';
+	@override String get prayerHint => 'Κύριε…';
+	@override String get review => 'Έλεγξε το μήνυμά μου';
+	@override String get reviewOk => 'Τίποτα να σημειώσω. Κήρυξε τον Λόγο!';
+	@override late final _Translations$sermons$method$advices$el advices = _Translations$sermons$method$advices$el._(_root);
 }
 
 // Path: finances.envelopes
@@ -6057,6 +6131,129 @@ class _Translations$meditation$fire$fields$el extends Translations$meditation$fi
 	@override String get ask => 'Ζητώ…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$el extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$el expository = _Translations$sermons$method$kinds$expository$el._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$el textual = _Translations$sermons$method$kinds$textual$el._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$el topical = _Translations$sermons$method$kinds$topical$el._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$el extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$el text = _Translations$sermons$method$steps$text$el._(_root);
+	@override late final _Translations$sermons$method$steps$study$el study = _Translations$sermons$method$steps$study$el._(_root);
+	@override late final _Translations$sermons$method$steps$truth$el truth = _Translations$sermons$method$steps$truth$el._(_root);
+	@override late final _Translations$sermons$method$steps$outline$el outline = _Translations$sermons$method$steps$outline$el._(_root);
+	@override late final _Translations$sermons$method$steps$develop$el develop = _Translations$sermons$method$steps$develop$el._(_root);
+	@override late final _Translations$sermons$method$steps$close$el close = _Translations$sermons$method$steps$close$el._(_root);
+	@override late final _Translations$sermons$method$steps$pray$el pray = _Translations$sermons$method$steps$pray$el._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$el extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Ποιος;';
+	@override String get whoHint => 'Ποιος μιλά, σε ποιον, για ποιον;';
+	@override String get what => 'Τι;';
+	@override String get whatHint => 'Τι συμβαίνει, τι λέγεται;';
+	@override String get when => 'Πότε;';
+	@override String get whenHint => 'Μετά από τι, πριν από τι;';
+	@override String get where => 'Πού;';
+	@override String get whereHint => 'Σε ποιον τόπο, και τι αλλάζει αυτό;';
+	@override String get why => 'Γιατί;';
+	@override String get whyHint => 'Για ποιον λόγο, με ποιον σκοπό;';
+	@override String get how => 'Πώς;';
+	@override String get howHint => 'Με ποιον τρόπο, με ποιο μέσο;';
+	@override String get words => 'Οι λέξεις';
+	@override String get wordsHint => 'Όσες βαραίνουν, όσες επαναλαμβάνονται';
+	@override String get context => 'Το πλαίσιο';
+	@override String get contextHint => 'Πριν, μετά, η ιστορία, τα έθιμα';
+	@override String get bible => 'Τι λέει η Βίβλος';
+	@override String get bibleHint => 'Οι μεγάλες περικοπές, τι προσθέτει η καθεμιά';
+	@override String get contrast => 'Σύγκριση';
+	@override String get contrastHint => 'Με τι μοιάζει αυτό το θέμα, σε τι αντιτίθεται;';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$el extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Φράση';
+	@override String get textHint => 'Μια σύντομη φράση, μια ιδέα';
+	@override String get explanation => 'Εξήγηση';
+	@override String get explanationHint => 'Τι θέλει να πει το κείμενο';
+	@override String get argument => 'Επιχείρημα';
+	@override String get argumentHint => 'Τι δείχνει ότι είναι αλήθεια';
+	@override String get quote => 'Παράθεμα';
+	@override String get quoteHint => 'Τα λόγια άλλου, με το όνομά του';
+	@override String get illustration => 'Παράδειγμα';
+	@override String get illustrationHint => 'Μια εικόνα, ένα γεγονός, μια μικρή ιστορία';
+	@override String get application => 'Εφαρμογή';
+	@override String get applicationHint => 'Τι αλλάζει στη ζωή μας';
+	@override String get recap => 'Ανακεφαλαίωση';
+	@override String get recapHint => 'Τα σημεία σου, ξανά με λίγα λόγια';
+	@override String get motivation => 'Παρακίνηση';
+	@override String get motivationHint => 'Αυτό που σε κάνει να θέλεις να απαντήσεις στον Θεό';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$el extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Προσευχήθηκα για αυτό το μήνυμα και για όσους θα το ακούσουν.';
+	@override String get lived => 'Αυτό το μήνυμα μου μίλησε και το εφαρμόζω.';
+	@override String get people => 'Ξέρω σε ποιους θα μιλήσω και τι ζουν.';
+	@override String get spirit => 'Βασίζομαι στο Άγιο Πνεύμα, όχι στις δυνάμεις μου.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$el extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Ένα κειμενικό μήνυμα ξεκινά από σύντομο κείμενο, το πολύ τρία εδάφια. Για αυτή την περικοπή, διάλεξε καλύτερα εκθετικό.';
+	@override String get textShort => 'Ένα εκθετικό μήνυμα ζητά περικοπή τουλάχιστον τεσσάρων εδαφίων.';
+	@override String propositionLong({required Object max}) => 'Η πρότασή σου είναι μεγάλη: κόψε την στις ${max} λέξεις το πολύ.';
+	@override String get propositionQuestion => 'Η πρότασή σου κάνει ερώτηση: καλύτερα να βεβαιώνει μια αλήθεια.';
+	@override String get propositionSeveral => 'Κράτα μία μόνο φράση στην πρότασή σου, άρα μία μόνο ιδέα.';
+	@override String get keywordVague => 'Αυτή η λέξη-κλειδί είναι αόριστη: διάλεξε μία που λέει τι είναι τα σημεία σου.';
+	@override String get keywordMissing => 'Η μεταβατική φράση σου δεν έχει τη λέξη-κλειδί.';
+	@override String get pointsFew => 'Χρειάζονται τουλάχιστον δύο σημεία για να στηρίξουν την πρόταση.';
+	@override String get pointsMany => 'Πάνω από επτά σημεία δεν συγκρατούνται: ομαδοποίησέ τα.';
+	@override String subpointsMany({required Object points}) => 'Πάνω από τέσσερα υποσημεία: ${points}';
+	@override String supportMissing({required Object points}) => 'Χωρίς υποστηρικτικό εδάφιο: ${points}';
+	@override String pointEmpty({required Object points}) => 'Δεν αναπτύχθηκε ακόμη: ${points}';
+	@override String noExplanation({required Object points}) => 'Χωρίς εξήγηση: ${points}';
+	@override String noIllustration({required Object points}) => 'Χωρίς παράδειγμα: ${points}';
+	@override String noApplication({required Object points}) => 'Χωρίς εφαρμογή: ${points}';
+	@override String unbalanced({required Object points}) => 'Πολύ μεγαλύτερο από τα άλλα: ${points}';
+	@override String get introductionLong => 'Η εισαγωγή σου είναι μεγάλη: μπες πιο γρήγορα στο θέμα.';
+	@override String get conclusionLong => 'Το συμπέρασμά σου είναι μεγάλο: λίγες φράσεις αρκούν.';
+	@override String get titleLong => 'Ο τίτλος σου είναι μεγάλος: ως δέκα λέξεις θυμούνται καλύτερα.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$el extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$el._(TranslationsEl root) : this._root = root, super.internal(root);
@@ -6718,6 +6915,194 @@ class _Translations$tour$steps$notificationsInbox$el extends Translations$tour$s
 	// Translations
 	@override String get title => 'Ανακοινώσεις';
 	@override String get text => 'Τα νέα από τους ηγέτες σου φτάνουν εδώ, με τις εικόνες και τα PDF τους.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$el extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Εκθετικό';
+	@override String get text => 'Εξηγείς μια περικοπή τεσσάρων εδαφίων ή περισσότερων. Τα σημεία σου και οι λεπτομέρειές τους βγαίνουν όλα από αυτήν.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$el extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Κειμενικό';
+	@override String get text => 'Ξεκινάς από ένα σύντομο κείμενο, το πολύ τρία εδάφια. Οι λέξεις του σου δίνουν τα σημεία και η υπόλοιπη Βίβλος τα φωτίζει.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$el extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Θεματικό';
+	@override String get text => 'Ξεκινάς από ένα θέμα της Βίβλου. Κάθε σημείο στηρίζεται σε ένα εδάφιο, συχνά από αλλού.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$el extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Διάλεξε το κείμενο';
+	@override String get why => 'Ρώτησε τον Θεό τι θέλει να πει σε όσους θα σε ακούσουν.';
+	@override List<String> get tips => [
+		'Προσευχήσου πριν διαλέξεις: το μήνυμα που φέρνεις είναι δικό Του, όχι δικό σου.',
+		'Σκέψου όσους θα είναι εκεί: τις χαρές τους, τους αγώνες τους, τα ερωτήματά τους, την περίσταση που τους μαζεύει.',
+		'Πάρε μια ολόκληρη περικοπή, που φτάνει την ιδέα της ως το τέλος.',
+		'Καλύτερα μία σκέψη καλά ειπωμένη παρά πολλές που μόλις τις αγγίζεις.',
+	];
+	@override List<String> get example => [
+		'Μια συνάθροιση στο τέλος της χρονιάς, οικογένειες που είδαν τον Θεό να ενεργεί.',
+		'Κείμενο: Λουκάς 17:11-19, οι δέκα λεπροί.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$el extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Μελέτησε το κείμενο';
+	@override String get why => 'Ψάξε τι λέει το κείμενο πριν ψάξεις πώς θα το κηρύξεις.';
+	@override List<String> get tips => [
+		'Διάβασε την περικοπή πολλές φορές, με ό,τι προηγείται και ό,τι ακολουθεί.',
+		'Κάνε της τις έξι ερωτήσεις: ποιος, τι, πότε, πού, γιατί, πώς.',
+		'Σημείωσε τις λέξεις που κρατούν το νόημα και όσες επαναλαμβάνονται.',
+		'Άσε τη Βίβλο να εξηγήσει τη Βίβλο: ψάξε τα εδάφια που μιλούν για το ίδιο.',
+		'Σημείωσέ τα όλα. Μετά θα διαλέξεις ό,τι υπηρετεί το μήνυμά σου.',
+	];
+	@override List<String> get example => [
+		'Ποιος: δέκα λεπροί, ανάμεσά τους ένας Σαμαρείτης, και ο Ιησούς.',
+		'Τι: φωνάζουν, υπακούουν, θεραπεύονται· μόνο ένας γυρίζει.',
+		'Πλαίσιο: ο λεπρός ζούσε μακριά από την οικογένειά του και τη λατρεία.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$el extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Βρες την κεντρική αλήθεια';
+	@override String get why => 'Ένα μήνυμα φέρνει μία μόνο μεγάλη αλήθεια. Όλα τα άλλα βγαίνουν από αυτήν.';
+	@override List<String> get tips => [
+		'Θέμα: για τι μιλά η περικοπή; Συμπλήρωμα: τι λέει γι\' αυτό;',
+		'Ένωσε τα δύο σε μία φράση: αυτή είναι η ιδέα του κειμένου.',
+		'Βγάλε από αυτήν την πρότασή σου: την αλήθεια που το κείμενο λέει σε όλους, σε κάθε εποχή.',
+		'Γράψε την στον ενεστώτα, σε μια απλή φράση που βεβαιώνει, χωρίς εντολή και χωρίς ερώτηση.',
+		'Μη βάλεις τόπους ή ονόματα, εκτός από του Θεού, και μην αναγγείλεις ακόμη τα σημεία σου.',
+	];
+	@override List<String> get example => [
+		'Θέμα: η πορεία του θεραπευμένου ανθρώπου. Συμπλήρωμα: πηγαίνει από την κραυγή στη λατρεία.',
+		'Ιδέα του κειμένου: δέκα λεπροί φωνάζουν στον Ιησού και θεραπεύονται, μόνο ένας γυρίζει να Τον λατρέψει.',
+		'Πρόταση: η χάρη που λάβαμε μας οδηγεί να λατρεύουμε Εκείνον που τη δίνει.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$el extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Χτίσε το σχέδιο';
+	@override String get why => 'Κάνε μια ερώτηση στην πρότασή σου: τα σημεία σου είναι οι απαντήσεις της.';
+	@override List<String> get tips => [
+		'Διάλεξε μια ακριβή λέξη-κλειδί, που ταιριάζει σε όλα τα σημεία. Ποτέ «πράγματα».',
+		'Βάλε την στη φράση που οδηγεί από την πρόταση στο πρώτο σημείο.',
+		'Τουλάχιστον δύο σημεία, το πολύ επτά· τρία ως πέντε αρκούν σχεδόν πάντα.',
+		'Κάθε σημείο έχει μία μόνο ιδέα, διαφορετική από τις άλλες, και προχωρά το μήνυμα.',
+		'Δώσε τους την ίδια μορφή: θα θυμούνται καλύτερα.',
+		'Βγάλε τα υποσημεία από το σημείο τους, το πολύ τρία ή τέσσερα.',
+	];
+	@override List<String> get example => [
+		'Ερώτηση: πώς μας οδηγεί η χάρη στη λατρεία;',
+		'Λέξη-κλειδί: βήματα. Μετάβαση: αυτή η διήγηση μας κάνει να ακολουθήσουμε τρία βήματα.',
+		'I. Να φωνάξουμε στον Ιησού την αθλιότητά μας. II. Να υπακούσουμε στον λόγο Του πριν δούμε. III. Να γυρίσουμε να Του δώσουμε δόξα.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$el extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ανάπτυξε';
+	@override String get why => 'Δώσε σε κάθε σημείο ό,τι χρειάζεται για να κατανοηθεί, να πιστευτεί και να βιωθεί.';
+	@override List<String> get tips => [
+		'Πρώτα εξήγησε: το πλαίσιο, τις λέξεις, τα έθιμα, άλλα εδάφια.',
+		'Απόδειξε με τη Βίβλο, με τη λογική, με μια αξιόπιστη μαρτυρία.',
+		'Παράθεσε λίγα, σύντομα και ακριβή, λέγοντας ποιανού είναι.',
+		'Χρησιμοποίησε παραδείγματα για να φωτίσεις: μια εικόνα καθαρή, αληθινή, σύντομη, συνήθως μία ανά σημείο.',
+		'Εφάρμοσε στη σημερινή ζωή, συγκεκριμένα, λέγοντας «εμείς» και όχι «εσείς».',
+		'Αφαίρεσε ό,τι είναι καλό αλλά δεν υπηρετεί την πρόταση.',
+	];
+	@override List<String> get example => [
+		'Εξήγηση: μακριά από όλους, στους λεπρούς είχε μείνει μόνο η φωνή τους.',
+		'Παράδειγμα: το παιδί που φωνάζει μέσα στη νύχτα ξέρει ποιον καλεί.',
+		'Εφαρμογή: ποια αθλιότητα κρύβουμε ακόμη από τον Ιησού;',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$el extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Συμπέρασμα, εισαγωγή, τίτλος';
+	@override String get why => 'Το μήνυμά σου χτίστηκε: τώρα ξέρεις πώς να το τελειώσεις, να το ανοίξεις και να το ονομάσεις.';
+	@override List<String> get tips => [
+		'Πρώτα το συμπέρασμα. Είναι η κορυφή: τίποτα νέο, λίγες φράσεις που συνοψίζουν, αγγίζουν και καλούν σε απόκριση.',
+		'Διάλεξε με προσοχή τις τελευταίες λέξεις και σταμάτα όταν τελειώσεις.',
+		'Μετά η εισαγωγή. Σύντομη, ξυπνά το ενδιαφέρον και οδηγεί στην πρόταση.',
+		'Γράψε σύντομες φράσεις, μία ιδέα ανά γραμμή.',
+		'Ο τίτλος τελευταίος: σύντομος, πιστός στο κείμενο, κοντά στη ζωή, άξιος του Λόγου.',
+	];
+	@override List<String> get example => [
+		'Συμπέρασμα: δέκα φώναξαν, δέκα θεραπεύτηκαν, μόνο ένας γύρισε. Θα γυρίσουμε εμείς;',
+		'Εισαγωγή: ένα παιδί μαθαίνει γρήγορα να λέει «παρακαλώ», πιο αργά να λέει «ευχαριστώ».',
+		'Τίτλος: Πού είναι οι άλλοι εννέα;',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$el extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Προσευχήσου και ετοιμάσου';
+	@override String get why => 'Το σχέδιό σου είναι έτοιμο. Μένει να ετοιμαστεί αυτός που θα το φέρει.';
+	@override List<String> get tips => [
+		'Άσε το μήνυμα να μιλήσει πρώτα σε σένα, και υπάκουσέ το.',
+		'Προσευχήσου για όσους θα το ακούσουν, με το όνομά τους αν τους ξέρεις.',
+		'Ξαναδιάβασε το σχέδιο ώσπου να μπορείς να σηκώνεις τα μάτια.',
+		'Μίλα απλά, με τα δικά σου λόγια.',
+	];
 }
 
 /// The flat map containing all translations for locale <el>.
@@ -9213,21 +9598,215 @@ extension on TranslationsEl {
 			'sermons.title' => 'Τα κηρύγματά μου',
 			'sermons.add' => 'Νέο κήρυγμα',
 			'sermons.search' => 'Αναζήτησε κήρυγμα…',
-			'sermons.empty' => 'Ετοίμασε εδώ το επόμενο μήνυμά σου: το σχέδιο, τα εδάφια, τις σημειώσεις σου. Μετά κήρυξέ το από το κινητό σου.',
+			'sermons.empty' => 'Ετοίμασε εδώ το επόμενο μήνυμά σου, βήμα βήμα: από την επιλογή του κειμένου ως τον άμβωνα.',
 			'sermons.none' => 'Κανένα κήρυγμα δεν ταιριάζει.',
 			'sermons.untitled' => 'Χωρίς τίτλο',
-			'sermons.starts.title' => 'Ξεκίνα με',
-			'sermons.starts.message' => 'Μήνυμα σε τρία σημεία',
-			'sermons.starts.study' => 'Μελέτη της Βίβλου',
+			'sermons.starts.title' => 'Ποιο μήνυμα ετοιμάζεις;',
+			'sermons.starts.advised' => 'Προτείνεται',
 			'sermons.starts.blank' => 'Κενή σελίδα',
-			'sermons.outline.intro' => 'Εισαγωγή',
-			'sermons.outline.first' => 'Πρώτο σημείο',
-			'sermons.outline.second' => 'Δεύτερο σημείο',
-			'sermons.outline.third' => 'Τρίτο σημείο',
-			'sermons.outline.conclusion' => 'Συμπέρασμα και κάλεσμα',
-			'sermons.outline.says' => 'Τι λέει το κείμενο',
-			'sermons.outline.means' => 'Τι σημαίνει',
-			'sermons.outline.changes' => 'Τι αλλάζει για εμάς',
+			'sermons.starts.blankText' => 'Γράφεις ελεύθερα, χωρίς βήματα.',
+			'sermons.method.kinds.expository.name' => 'Εκθετικό',
+			'sermons.method.kinds.expository.text' => 'Εξηγείς μια περικοπή τεσσάρων εδαφίων ή περισσότερων. Τα σημεία σου και οι λεπτομέρειές τους βγαίνουν όλα από αυτήν.',
+			'sermons.method.kinds.textual.name' => 'Κειμενικό',
+			'sermons.method.kinds.textual.text' => 'Ξεκινάς από ένα σύντομο κείμενο, το πολύ τρία εδάφια. Οι λέξεις του σου δίνουν τα σημεία και η υπόλοιπη Βίβλος τα φωτίζει.',
+			'sermons.method.kinds.topical.name' => 'Θεματικό',
+			'sermons.method.kinds.topical.text' => 'Ξεκινάς από ένα θέμα της Βίβλου. Κάθε σημείο στηρίζεται σε ένα εδάφιο, συχνά από αλλού.',
+			'sermons.method.prepare' => 'Προετοιμασία',
+			'sermons.method.plan' => 'Το σχέδιό μου',
+			'sermons.method.planEmpty' => 'Το σχέδιό σου θα γράφεται εδώ, βήμα βήμα.',
+			'sermons.method.credit' => 'Σύμφωνα με τη μέθοδο του James Braga, «How to Prepare Bible Messages».',
+			'sermons.method.help' => 'Πώς γίνεται',
+			'sermons.method.example' => 'Παράδειγμα',
+			'sermons.method.advice' => 'Συμβουλές',
+			'sermons.method.steps.text.title' => 'Διάλεξε το κείμενο',
+			'sermons.method.steps.text.why' => 'Ρώτησε τον Θεό τι θέλει να πει σε όσους θα σε ακούσουν.',
+			'sermons.method.steps.text.tips.0' => 'Προσευχήσου πριν διαλέξεις: το μήνυμα που φέρνεις είναι δικό Του, όχι δικό σου.',
+			'sermons.method.steps.text.tips.1' => 'Σκέψου όσους θα είναι εκεί: τις χαρές τους, τους αγώνες τους, τα ερωτήματά τους, την περίσταση που τους μαζεύει.',
+			'sermons.method.steps.text.tips.2' => 'Πάρε μια ολόκληρη περικοπή, που φτάνει την ιδέα της ως το τέλος.',
+			'sermons.method.steps.text.tips.3' => 'Καλύτερα μία σκέψη καλά ειπωμένη παρά πολλές που μόλις τις αγγίζεις.',
+			'sermons.method.steps.text.example.0' => 'Μια συνάθροιση στο τέλος της χρονιάς, οικογένειες που είδαν τον Θεό να ενεργεί.',
+			'sermons.method.steps.text.example.1' => 'Κείμενο: Λουκάς 17:11-19, οι δέκα λεπροί.',
+			'sermons.method.steps.study.title' => 'Μελέτησε το κείμενο',
+			'sermons.method.steps.study.why' => 'Ψάξε τι λέει το κείμενο πριν ψάξεις πώς θα το κηρύξεις.',
+			'sermons.method.steps.study.tips.0' => 'Διάβασε την περικοπή πολλές φορές, με ό,τι προηγείται και ό,τι ακολουθεί.',
+			'sermons.method.steps.study.tips.1' => 'Κάνε της τις έξι ερωτήσεις: ποιος, τι, πότε, πού, γιατί, πώς.',
+			'sermons.method.steps.study.tips.2' => 'Σημείωσε τις λέξεις που κρατούν το νόημα και όσες επαναλαμβάνονται.',
+			'sermons.method.steps.study.tips.3' => 'Άσε τη Βίβλο να εξηγήσει τη Βίβλο: ψάξε τα εδάφια που μιλούν για το ίδιο.',
+			'sermons.method.steps.study.tips.4' => 'Σημείωσέ τα όλα. Μετά θα διαλέξεις ό,τι υπηρετεί το μήνυμά σου.',
+			'sermons.method.steps.study.example.0' => 'Ποιος: δέκα λεπροί, ανάμεσά τους ένας Σαμαρείτης, και ο Ιησούς.',
+			'sermons.method.steps.study.example.1' => 'Τι: φωνάζουν, υπακούουν, θεραπεύονται· μόνο ένας γυρίζει.',
+			'sermons.method.steps.study.example.2' => 'Πλαίσιο: ο λεπρός ζούσε μακριά από την οικογένειά του και τη λατρεία.',
+			'sermons.method.steps.truth.title' => 'Βρες την κεντρική αλήθεια',
+			'sermons.method.steps.truth.why' => 'Ένα μήνυμα φέρνει μία μόνο μεγάλη αλήθεια. Όλα τα άλλα βγαίνουν από αυτήν.',
+			'sermons.method.steps.truth.tips.0' => 'Θέμα: για τι μιλά η περικοπή; Συμπλήρωμα: τι λέει γι\' αυτό;',
+			'sermons.method.steps.truth.tips.1' => 'Ένωσε τα δύο σε μία φράση: αυτή είναι η ιδέα του κειμένου.',
+			'sermons.method.steps.truth.tips.2' => 'Βγάλε από αυτήν την πρότασή σου: την αλήθεια που το κείμενο λέει σε όλους, σε κάθε εποχή.',
+			'sermons.method.steps.truth.tips.3' => 'Γράψε την στον ενεστώτα, σε μια απλή φράση που βεβαιώνει, χωρίς εντολή και χωρίς ερώτηση.',
+			'sermons.method.steps.truth.tips.4' => 'Μη βάλεις τόπους ή ονόματα, εκτός από του Θεού, και μην αναγγείλεις ακόμη τα σημεία σου.',
+			'sermons.method.steps.truth.example.0' => 'Θέμα: η πορεία του θεραπευμένου ανθρώπου. Συμπλήρωμα: πηγαίνει από την κραυγή στη λατρεία.',
+			'sermons.method.steps.truth.example.1' => 'Ιδέα του κειμένου: δέκα λεπροί φωνάζουν στον Ιησού και θεραπεύονται, μόνο ένας γυρίζει να Τον λατρέψει.',
+			'sermons.method.steps.truth.example.2' => 'Πρόταση: η χάρη που λάβαμε μας οδηγεί να λατρεύουμε Εκείνον που τη δίνει.',
+			'sermons.method.steps.outline.title' => 'Χτίσε το σχέδιο',
+			'sermons.method.steps.outline.why' => 'Κάνε μια ερώτηση στην πρότασή σου: τα σημεία σου είναι οι απαντήσεις της.',
+			'sermons.method.steps.outline.tips.0' => 'Διάλεξε μια ακριβή λέξη-κλειδί, που ταιριάζει σε όλα τα σημεία. Ποτέ «πράγματα».',
+			'sermons.method.steps.outline.tips.1' => 'Βάλε την στη φράση που οδηγεί από την πρόταση στο πρώτο σημείο.',
+			'sermons.method.steps.outline.tips.2' => 'Τουλάχιστον δύο σημεία, το πολύ επτά· τρία ως πέντε αρκούν σχεδόν πάντα.',
+			'sermons.method.steps.outline.tips.3' => 'Κάθε σημείο έχει μία μόνο ιδέα, διαφορετική από τις άλλες, και προχωρά το μήνυμα.',
+			'sermons.method.steps.outline.tips.4' => 'Δώσε τους την ίδια μορφή: θα θυμούνται καλύτερα.',
+			'sermons.method.steps.outline.tips.5' => 'Βγάλε τα υποσημεία από το σημείο τους, το πολύ τρία ή τέσσερα.',
+			'sermons.method.steps.outline.example.0' => 'Ερώτηση: πώς μας οδηγεί η χάρη στη λατρεία;',
+			'sermons.method.steps.outline.example.1' => 'Λέξη-κλειδί: βήματα. Μετάβαση: αυτή η διήγηση μας κάνει να ακολουθήσουμε τρία βήματα.',
+			'sermons.method.steps.outline.example.2' => 'I. Να φωνάξουμε στον Ιησού την αθλιότητά μας. II. Να υπακούσουμε στον λόγο Του πριν δούμε. III. Να γυρίσουμε να Του δώσουμε δόξα.',
+			'sermons.method.steps.develop.title' => 'Ανάπτυξε',
+			'sermons.method.steps.develop.why' => 'Δώσε σε κάθε σημείο ό,τι χρειάζεται για να κατανοηθεί, να πιστευτεί και να βιωθεί.',
+			'sermons.method.steps.develop.tips.0' => 'Πρώτα εξήγησε: το πλαίσιο, τις λέξεις, τα έθιμα, άλλα εδάφια.',
+			'sermons.method.steps.develop.tips.1' => 'Απόδειξε με τη Βίβλο, με τη λογική, με μια αξιόπιστη μαρτυρία.',
+			'sermons.method.steps.develop.tips.2' => 'Παράθεσε λίγα, σύντομα και ακριβή, λέγοντας ποιανού είναι.',
+			'sermons.method.steps.develop.tips.3' => 'Χρησιμοποίησε παραδείγματα για να φωτίσεις: μια εικόνα καθαρή, αληθινή, σύντομη, συνήθως μία ανά σημείο.',
+			'sermons.method.steps.develop.tips.4' => 'Εφάρμοσε στη σημερινή ζωή, συγκεκριμένα, λέγοντας «εμείς» και όχι «εσείς».',
+			'sermons.method.steps.develop.tips.5' => 'Αφαίρεσε ό,τι είναι καλό αλλά δεν υπηρετεί την πρόταση.',
+			'sermons.method.steps.develop.example.0' => 'Εξήγηση: μακριά από όλους, στους λεπρούς είχε μείνει μόνο η φωνή τους.',
+			'sermons.method.steps.develop.example.1' => 'Παράδειγμα: το παιδί που φωνάζει μέσα στη νύχτα ξέρει ποιον καλεί.',
+			'sermons.method.steps.develop.example.2' => 'Εφαρμογή: ποια αθλιότητα κρύβουμε ακόμη από τον Ιησού;',
+			'sermons.method.steps.close.title' => 'Συμπέρασμα, εισαγωγή, τίτλος',
+			'sermons.method.steps.close.why' => 'Το μήνυμά σου χτίστηκε: τώρα ξέρεις πώς να το τελειώσεις, να το ανοίξεις και να το ονομάσεις.',
+			'sermons.method.steps.close.tips.0' => 'Πρώτα το συμπέρασμα. Είναι η κορυφή: τίποτα νέο, λίγες φράσεις που συνοψίζουν, αγγίζουν και καλούν σε απόκριση.',
+			'sermons.method.steps.close.tips.1' => 'Διάλεξε με προσοχή τις τελευταίες λέξεις και σταμάτα όταν τελειώσεις.',
+			'sermons.method.steps.close.tips.2' => 'Μετά η εισαγωγή. Σύντομη, ξυπνά το ενδιαφέρον και οδηγεί στην πρόταση.',
+			'sermons.method.steps.close.tips.3' => 'Γράψε σύντομες φράσεις, μία ιδέα ανά γραμμή.',
+			'sermons.method.steps.close.tips.4' => 'Ο τίτλος τελευταίος: σύντομος, πιστός στο κείμενο, κοντά στη ζωή, άξιος του Λόγου.',
+			'sermons.method.steps.close.example.0' => 'Συμπέρασμα: δέκα φώναξαν, δέκα θεραπεύτηκαν, μόνο ένας γύρισε. Θα γυρίσουμε εμείς;',
+			'sermons.method.steps.close.example.1' => 'Εισαγωγή: ένα παιδί μαθαίνει γρήγορα να λέει «παρακαλώ», πιο αργά να λέει «ευχαριστώ».',
+			'sermons.method.steps.close.example.2' => 'Τίτλος: Πού είναι οι άλλοι εννέα;',
+			'sermons.method.steps.pray.title' => 'Προσευχήσου και ετοιμάσου',
+			'sermons.method.steps.pray.why' => 'Το σχέδιό σου είναι έτοιμο. Μένει να ετοιμαστεί αυτός που θα το φέρει.',
+			'sermons.method.steps.pray.tips.0' => 'Άσε το μήνυμα να μιλήσει πρώτα σε σένα, και υπάκουσέ το.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Προσευχήσου για όσους θα το ακούσουν, με το όνομά τους αν τους ξέρεις.',
+			'sermons.method.steps.pray.tips.2' => 'Ξαναδιάβασε το σχέδιο ώσπου να μπορείς να σηκώνεις τα μάτια.',
+			'sermons.method.steps.pray.tips.3' => 'Μίλα απλά, με τα δικά σου λόγια.',
+			'sermons.method.kind' => 'Είδος μηνύματος',
+			'sermons.method.audience' => 'Σε ποιους, σε ποια περίσταση;',
+			'sermons.method.audienceHint' => 'Ποιοι θα είναι εκεί, τι ζουν',
+			'sermons.method.text' => 'Το κείμενο',
+			'sermons.method.chooseText' => 'Διάλεξε την περικοπή',
+			'sermons.method.topic' => 'Το βιβλικό θέμα',
+			'sermons.method.topicHint' => 'Π.χ.: η συγχώρηση του Θεού',
+			'sermons.method.details' => 'Πού, πότε, πόση ώρα;',
+			'sermons.method.study.who' => 'Ποιος;',
+			'sermons.method.study.whoHint' => 'Ποιος μιλά, σε ποιον, για ποιον;',
+			'sermons.method.study.what' => 'Τι;',
+			'sermons.method.study.whatHint' => 'Τι συμβαίνει, τι λέγεται;',
+			'sermons.method.study.when' => 'Πότε;',
+			'sermons.method.study.whenHint' => 'Μετά από τι, πριν από τι;',
+			'sermons.method.study.where' => 'Πού;',
+			'sermons.method.study.whereHint' => 'Σε ποιον τόπο, και τι αλλάζει αυτό;',
+			'sermons.method.study.why' => 'Γιατί;',
+			'sermons.method.study.whyHint' => 'Για ποιον λόγο, με ποιον σκοπό;',
+			'sermons.method.study.how' => 'Πώς;',
+			'sermons.method.study.howHint' => 'Με ποιον τρόπο, με ποιο μέσο;',
+			'sermons.method.study.words' => 'Οι λέξεις',
+			'sermons.method.study.wordsHint' => 'Όσες βαραίνουν, όσες επαναλαμβάνονται',
+			'sermons.method.study.context' => 'Το πλαίσιο',
+			'sermons.method.study.contextHint' => 'Πριν, μετά, η ιστορία, τα έθιμα',
+			'sermons.method.study.bible' => 'Τι λέει η Βίβλος',
+			'sermons.method.study.bibleHint' => 'Οι μεγάλες περικοπές, τι προσθέτει η καθεμιά',
+			'sermons.method.study.contrast' => 'Σύγκριση',
+			'sermons.method.study.contrastHint' => 'Με τι μοιάζει αυτό το θέμα, σε τι αντιτίθεται;',
+			'sermons.method.related' => 'Σχετικά εδάφια',
+			'sermons.method.subject' => 'Θέμα',
+			'sermons.method.subjectHint' => 'Για τι μιλά αυτή η περικοπή;',
+			'sermons.method.complement' => 'Συμπλήρωμα',
+			'sermons.method.complementHint' => 'Τι λέει για αυτό το θέμα;',
+			'sermons.method.idea' => 'Ιδέα του κειμένου',
+			'sermons.method.ideaHint' => 'Θέμα και συμπλήρωμα σε μία φράση',
+			'sermons.method.proposition' => 'Πρόταση',
+			'sermons.method.propositionHint' => 'Η αλήθεια που το κείμενο λέει σε όλους, και σήμερα',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} λέξη από ${max}', other: '${n} λέξεις από ${max}', ), 
+			'sermons.method.question' => 'Ερωτηματική φράση',
+			'sermons.method.questionHint' => 'Γιατί; Πώς; Ποια;',
+			'sermons.method.keyword' => 'Λέξη-κλειδί',
+			'sermons.method.keywordHint' => 'Αυτό που είναι όλα τα σημεία σου',
+			'sermons.method.keywords.0' => 'λόγοι',
+			'sermons.method.keywords.1' => 'βήματα',
+			'sermons.method.keywords.2' => 'αλήθειες',
+			'sermons.method.keywords.3' => 'μαθήματα',
+			'sermons.method.keywords.4' => 'υποσχέσεις',
+			'sermons.method.keywords.5' => 'προϋποθέσεις',
+			'sermons.method.keywords.6' => 'μέσα',
+			'sermons.method.keywords.7' => 'αποδείξεις',
+			'sermons.method.keywords.8' => 'σημάδια',
+			'sermons.method.keywords.9' => 'αιτίες',
+			'sermons.method.keywords.10' => 'καρποί',
+			'sermons.method.keywords.11' => 'κίνδυνοι',
+			'sermons.method.keywords.12' => 'εμπόδια',
+			'sermons.method.keywords.13' => 'καθήκοντα',
+			'sermons.method.keywords.14' => 'παραδείγματα',
+			'sermons.method.keywords.15' => 'ανάγκες',
+			'sermons.method.keywords.16' => 'προνόμια',
+			'sermons.method.keywords.17' => 'απαντήσεις',
+			'sermons.method.vagueWords.0' => 'πράγματα',
+			'sermons.method.vagueWords.1' => 'πράγμα',
+			'sermons.method.vagueWords.2' => 'σημεία',
+			'sermons.method.unity' => ({required Object word}) => 'Έλεγχος ενότητας: όλα τα σημεία σου είναι πράγματι «${word}»;',
+			'sermons.method.transition' => 'Μεταβατική φράση',
+			'sermons.method.transitionHint' => 'Οδηγεί στο πρώτο σημείο, με τη λέξη-κλειδί',
+			'sermons.method.pointHint' => 'Μία μόνο ιδέα, σε σύντομη φράση',
+			'sermons.method.subpoint' => 'Υποσημείο',
+			'sermons.method.support' => 'Υποστηρικτικό εδάφιο',
+			'sermons.method.addPoint' => 'Πρόσθεσε σημείο',
+			'sermons.method.up' => 'Πάνω',
+			'sermons.method.down' => 'Κάτω',
+			'sermons.method.toPoint' => ({required Object n}) => 'Μετάβαση στο ${n}',
+			'sermons.method.toConclusion' => 'Μετάβαση στο συμπέρασμα',
+			'sermons.method.toHint' => 'Μια φράση που ξαναπιάνει τη λέξη-κλειδί',
+			'sermons.method.noPoints' => 'Γράψε πρώτα τα σημεία σου στο βήμα «Χτίσε το σχέδιο».',
+			'sermons.method.introduction' => 'Εισαγωγή',
+			'sermons.method.conclusion' => 'Συμπέρασμα',
+			'sermons.method.blocks.text' => 'Φράση',
+			'sermons.method.blocks.textHint' => 'Μια σύντομη φράση, μια ιδέα',
+			'sermons.method.blocks.explanation' => 'Εξήγηση',
+			'sermons.method.blocks.explanationHint' => 'Τι θέλει να πει το κείμενο',
+			'sermons.method.blocks.argument' => 'Επιχείρημα',
+			'sermons.method.blocks.argumentHint' => 'Τι δείχνει ότι είναι αλήθεια',
+			'sermons.method.blocks.quote' => 'Παράθεμα',
+			'sermons.method.blocks.quoteHint' => 'Τα λόγια άλλου, με το όνομά του',
+			'sermons.method.blocks.illustration' => 'Παράδειγμα',
+			'sermons.method.blocks.illustrationHint' => 'Μια εικόνα, ένα γεγονός, μια μικρή ιστορία',
+			'sermons.method.blocks.application' => 'Εφαρμογή',
+			'sermons.method.blocks.applicationHint' => 'Τι αλλάζει στη ζωή μας',
+			'sermons.method.blocks.recap' => 'Ανακεφαλαίωση',
+			'sermons.method.blocks.recapHint' => 'Τα σημεία σου, ξανά με λίγα λόγια',
+			'sermons.method.blocks.motivation' => 'Παρακίνηση',
+			'sermons.method.blocks.motivationHint' => 'Αυτό που σε κάνει να θέλεις να απαντήσεις στον Θεό',
+			'sermons.method.ready.prayed' => 'Προσευχήθηκα για αυτό το μήνυμα και για όσους θα το ακούσουν.',
+			'sermons.method.ready.lived' => 'Αυτό το μήνυμα μου μίλησε και το εφαρμόζω.',
+			'sermons.method.ready.people' => 'Ξέρω σε ποιους θα μιλήσω και τι ζουν.',
+			'sermons.method.ready.spirit' => 'Βασίζομαι στο Άγιο Πνεύμα, όχι στις δυνάμεις μου.',
+			'sermons.method.prayer' => 'Η προσευχή μου',
+			'sermons.method.prayerHint' => 'Κύριε…',
+			'sermons.method.review' => 'Έλεγξε το μήνυμά μου',
+			'sermons.method.reviewOk' => 'Τίποτα να σημειώσω. Κήρυξε τον Λόγο!',
+			'sermons.method.advices.textLong' => 'Ένα κειμενικό μήνυμα ξεκινά από σύντομο κείμενο, το πολύ τρία εδάφια. Για αυτή την περικοπή, διάλεξε καλύτερα εκθετικό.',
+			'sermons.method.advices.textShort' => 'Ένα εκθετικό μήνυμα ζητά περικοπή τουλάχιστον τεσσάρων εδαφίων.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Η πρότασή σου είναι μεγάλη: κόψε την στις ${max} λέξεις το πολύ.',
+			'sermons.method.advices.propositionQuestion' => 'Η πρότασή σου κάνει ερώτηση: καλύτερα να βεβαιώνει μια αλήθεια.',
+			'sermons.method.advices.propositionSeveral' => 'Κράτα μία μόνο φράση στην πρότασή σου, άρα μία μόνο ιδέα.',
+			'sermons.method.advices.keywordVague' => 'Αυτή η λέξη-κλειδί είναι αόριστη: διάλεξε μία που λέει τι είναι τα σημεία σου.',
+			'sermons.method.advices.keywordMissing' => 'Η μεταβατική φράση σου δεν έχει τη λέξη-κλειδί.',
+			'sermons.method.advices.pointsFew' => 'Χρειάζονται τουλάχιστον δύο σημεία για να στηρίξουν την πρόταση.',
+			'sermons.method.advices.pointsMany' => 'Πάνω από επτά σημεία δεν συγκρατούνται: ομαδοποίησέ τα.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Πάνω από τέσσερα υποσημεία: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Χωρίς υποστηρικτικό εδάφιο: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Δεν αναπτύχθηκε ακόμη: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Χωρίς εξήγηση: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Χωρίς παράδειγμα: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Χωρίς εφαρμογή: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Πολύ μεγαλύτερο από τα άλλα: ${points}',
+			'sermons.method.advices.introductionLong' => 'Η εισαγωγή σου είναι μεγάλη: μπες πιο γρήγορα στο θέμα.',
+			'sermons.method.advices.conclusionLong' => 'Το συμπέρασμά σου είναι μεγάλο: λίγες φράσεις αρκούν.',
+			'sermons.method.advices.titleLong' => 'Ο τίτλος σου είναι μεγάλος: ως δέκα λέξεις θυμούνται καλύτερα.',
 			'sermons.titleHint' => 'Τίτλος του μηνύματος',
 			'sermons.placeHint' => 'Πού; (προαιρετικό)',
 			'sermons.pointHint' => 'Τίτλος αυτού του μέρους',
@@ -9296,8 +9875,6 @@ extension on TranslationsEl {
 			'finances.envelopes.utilities' => 'Λογαριασμοί',
 			'finances.envelopes.leisure' => 'Έξοδοι',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Εισόδημα',
 			'finances.titheAhead' => 'Δέκατο: σε προπορεία',
 			'finances.left' => ({required Object amount}) => 'Απομένουν ${amount}',
@@ -9618,6 +10195,8 @@ extension on TranslationsEl {
 			'finances.categoryWords.education.7' => 'σπουδές',
 			'finances.categoryWords.family.0' => 'οικογένεια',
 			'finances.categoryWords.family.1' => 'γονείς',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.2' => 'συγγενείς',
 			'finances.categoryWords.family.3' => 'στήριξη',
 			'finances.categoryWords.clothing.0' => 'ρούχα',
@@ -9810,8 +10389,6 @@ extension on TranslationsEl {
 			'journey.steps.lyricsShared.text' => 'Κοινοποίησε τους στίχους ενός ύμνου.',
 			'journey.steps.firstSoul.title' => 'Σπορέας',
 			'journey.steps.firstSoul.text' => 'Παρακολούθησε την πρώτη σου ψυχή.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.tenSouls.title' => 'Δέκα ψυχές υπό παρακολούθηση',
 			'journey.steps.tenSouls.text' => 'Παρακολούθησε 10 άτομα στην παρακολούθηση ψυχών.',
 			'journey.steps.soulBaptized.title' => 'Μια ψυχή βαπτισμένη',
@@ -10132,6 +10709,8 @@ extension on TranslationsEl {
 			'donation.unavailable' => 'Η πληρωμή δεν είναι διαθέσιμη προς το παρόν. Δοκίμασε ξανά αργότερα.',
 			'donation.waitingSlow' => 'Ακόμη περιμένουμε. Η προσφορά σου θα καταγραφεί μόλις φτάσει η πληρωμή, ακόμη κι αν κλείσεις αυτή τη σελίδα.',
 			'donation.waitingCard' => 'Γράψε την κάρτα σου στην ασφαλή σελίδα πληρωμής. Η προσφορά σου επιβεβαιώνεται εδώ μόλις ληφθεί η πληρωμή.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.thanksTitle' => 'Ευχαριστούμε για την προσφορά σου!',
 			'donation.thanksText' => ({required Object amount}) => 'Η προσφορά σου των ${amount} ελήφθη. Ο Κύριος να σου το ανταποδώσει εκατονταπλάσια.',
 			'donation.verse' => '«Ο Θεός αγαπά αυτόν που δίνει με χαρά.» (2 Κορινθίους 9:7)',

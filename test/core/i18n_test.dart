@@ -60,6 +60,28 @@ void main() {
     }
   });
 
+  test('the method of preaching has as many lines in every language', () {
+    // the words too vague to be a key word: each language has its own
+    const free = {'vagueWords'};
+    Map<String, int> lengths(Map<String, dynamic> json, [String prefix = '']) =>
+        {
+          for (final MapEntry(:key, :value) in json.entries)
+            if (value is Map<String, dynamic>)
+              ...lengths(value, '$prefix$key.')
+            else if (value is List && !free.contains('$prefix$key'))
+              '$prefix$key': value.length,
+        };
+    Map<String, int> method(String language) => lengths(
+      (read(language)['sermons'] as Map<String, dynamic>)['method']
+          as Map<String, dynamic>,
+    );
+    final french = method('fr');
+    expect(french, isNotEmpty);
+    for (final locale in AppLocale.values) {
+      expect(method(locale.languageTag), french, reason: locale.languageTag);
+    }
+  });
+
   test('each language names itself in the language picker', () {
     expect(
       [

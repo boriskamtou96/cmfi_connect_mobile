@@ -50,7 +50,7 @@ final class SermonsProvider
   }
 }
 
-String _$sermonsHash() => r'ec4507a2236226fa6b8b1a770cbc2737432582fd';
+String _$sermonsHash() => r'3d94168c0e1957d2272fb0188ea3252bbfa22b29';
 
 /// The sermons of the member, by id, kept on the phone and on the account.
 /// What is typed shows at once and is written a moment later ([delay]), or

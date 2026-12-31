@@ -2449,11 +2449,11 @@ class _Translations$sermons$ar extends Translations$sermons$fr {
 	@override String get title => 'عظاتي';
 	@override String get add => 'عظة جديدة';
 	@override String get search => 'ابحث عن عظة…';
-	@override String get empty => 'حضّر هنا رسالتك القادمة: مخططك والآيات وملاحظاتك، ثم عِظ بها من هاتفك.';
+	@override String get empty => 'حضّر هنا رسالتك القادمة خطوة بخطوة: من اختيار النص حتى المنبر.';
 	@override String get none => 'لا توجد عظة مطابقة.';
 	@override String get untitled => 'بلا عنوان';
 	@override late final _Translations$sermons$starts$ar starts = _Translations$sermons$starts$ar._(_root);
-	@override late final _Translations$sermons$outline$ar outline = _Translations$sermons$outline$ar._(_root);
+	@override late final _Translations$sermons$method$ar method = _Translations$sermons$method$ar._(_root);
 	@override String get titleHint => 'عنوان الرسالة';
 	@override String get placeHint => 'أين؟ (اختياري)';
 	@override String get pointHint => 'عنوان هذا الجزء';
@@ -5143,27 +5143,106 @@ class _Translations$sermons$starts$ar extends Translations$sermons$starts$fr {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'ابدأ بـ';
-	@override String get message => 'رسالة من ثلاث نقاط';
-	@override String get study => 'دراسة كتابية';
-	@override String get blank => 'صفحة فارغة';
+	@override String get title => 'أيّ رسالة تحضّر؟';
+	@override String get advised => 'موصى به';
+	@override String get blank => 'صفحة بيضاء';
+	@override String get blankText => 'تكتب بحرية، بلا خطوات.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$ar extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$ar extends Translations$sermons$method$fr {
+	_Translations$sermons$method$ar._(TranslationsAr root) : this._root = root, super.internal(root);
 
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'مقدمة';
-	@override String get first => 'النقطة الأولى';
-	@override String get second => 'النقطة الثانية';
-	@override String get third => 'النقطة الثالثة';
-	@override String get conclusion => 'الخاتمة والدعوة';
-	@override String get says => 'ماذا يقول النص';
-	@override String get means => 'ماذا يعني';
-	@override String get changes => 'ماذا يغيّر فينا';
+	@override late final _Translations$sermons$method$kinds$ar kinds = _Translations$sermons$method$kinds$ar._(_root);
+	@override String get prepare => 'التحضير';
+	@override String get plan => 'مخططي';
+	@override String get planEmpty => 'سيُكتب مخططك هنا، خطوة بعد خطوة.';
+	@override String get credit => 'وفق طريقة James Braga، «How to Prepare Bible Messages».';
+	@override String get help => 'كيف تعمل';
+	@override String get example => 'مثال';
+	@override String get advice => 'نصائح';
+	@override late final _Translations$sermons$method$steps$ar steps = _Translations$sermons$method$steps$ar._(_root);
+	@override String get kind => 'نوع الرسالة';
+	@override String get audience => 'لمن، وفي أيّ مناسبة؟';
+	@override String get audienceHint => 'الحاضرون، وما يعيشونه';
+	@override String get text => 'النص';
+	@override String get chooseText => 'اختيار المقطع';
+	@override String get topic => 'الموضوع الكتابي';
+	@override String get topicHint => 'مثال: غفران الله';
+	@override String get details => 'أين، متى، وكم من الوقت؟';
+	@override late final _Translations$sermons$method$study$ar study = _Translations$sermons$method$study$ar._(_root);
+	@override String get related => 'آيات ذات صلة';
+	@override String get subject => 'الموضوع';
+	@override String get subjectHint => 'عمَّ يتكلم هذا المقطع؟';
+	@override String get complement => 'المكمّل';
+	@override String get complementHint => 'ماذا يقول عن هذا الموضوع؟';
+	@override String get idea => 'فكرة النص';
+	@override String get ideaHint => 'الموضوع والمكمّل في جملة واحدة';
+	@override String get proposition => 'القضية';
+	@override String get propositionHint => 'الحقيقة التي يقولها هذا النص للجميع، حتى اليوم';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: '${n} كلمة من ${max}',
+		one: 'كلمة واحدة من ${max}',
+		two: 'كلمتان من ${max}',
+		few: '${n} كلمات من ${max}',
+		many: '${n} كلمة من ${max}',
+		other: '${n} كلمة من ${max}',
+	);
+	@override String get question => 'الجملة الاستفهامية';
+	@override String get questionHint => 'لماذا؟ كيف؟ ما هي؟';
+	@override String get keyword => 'الكلمة المفتاحية';
+	@override String get keywordHint => 'ما هي نقاطك كلها';
+	@override List<String> get keywords => [
+		'أسباب',
+		'خطوات',
+		'حقائق',
+		'دروس',
+		'وعود',
+		'شروط',
+		'وسائل',
+		'براهين',
+		'علامات',
+		'علل',
+		'ثمار',
+		'مخاطر',
+		'عوائق',
+		'واجبات',
+		'أمثلة',
+		'احتياجات',
+		'امتيازات',
+		'أجوبة',
+	];
+	@override List<String> get vagueWords => [
+		'أشياء',
+		'شيء',
+		'أمور',
+		'نقاط',
+	];
+	@override String unity({required Object word}) => 'اختبار الوحدة: «${word}»، هل هذا فعلًا ما تمثله كل نقاطك؟';
+	@override String get transition => 'جملة الانتقال';
+	@override String get transitionHint => 'تقود إلى النقطة الأولى، ومعها الكلمة المفتاحية';
+	@override String get pointHint => 'فكرة واحدة في جملة قصيرة';
+	@override String get subpoint => 'نقطة فرعية';
+	@override String get support => 'آية داعمة';
+	@override String get addPoint => 'أضف نقطة';
+	@override String get up => 'ارفع';
+	@override String get down => 'أنزل';
+	@override String toPoint({required Object n}) => 'الانتقال إلى ${n}';
+	@override String get toConclusion => 'الانتقال إلى الخاتمة';
+	@override String get toHint => 'جملة تستعيد الكلمة المفتاحية';
+	@override String get noPoints => 'اكتب نقاطك أولًا في خطوة «ابنِ المخطط».';
+	@override String get introduction => 'المقدمة';
+	@override String get conclusion => 'الخاتمة';
+	@override late final _Translations$sermons$method$blocks$ar blocks = _Translations$sermons$method$blocks$ar._(_root);
+	@override late final _Translations$sermons$method$ready$ar ready = _Translations$sermons$method$ready$ar._(_root);
+	@override String get prayer => 'صلاتي';
+	@override String get prayerHint => 'يا رب…';
+	@override String get review => 'راجع رسالتي';
+	@override String get reviewOk => 'لا ملاحظات. اكرز بالكلمة!';
+	@override late final _Translations$sermons$method$advices$ar advices = _Translations$sermons$method$advices$ar._(_root);
 }
 
 // Path: finances.envelopes
@@ -6639,6 +6718,129 @@ class _Translations$meditation$fire$fields$ar extends Translations$meditation$fi
 	@override String get ask => 'أطلب…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$ar extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$ar expository = _Translations$sermons$method$kinds$expository$ar._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$ar textual = _Translations$sermons$method$kinds$textual$ar._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$ar topical = _Translations$sermons$method$kinds$topical$ar._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$ar extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$ar text = _Translations$sermons$method$steps$text$ar._(_root);
+	@override late final _Translations$sermons$method$steps$study$ar study = _Translations$sermons$method$steps$study$ar._(_root);
+	@override late final _Translations$sermons$method$steps$truth$ar truth = _Translations$sermons$method$steps$truth$ar._(_root);
+	@override late final _Translations$sermons$method$steps$outline$ar outline = _Translations$sermons$method$steps$outline$ar._(_root);
+	@override late final _Translations$sermons$method$steps$develop$ar develop = _Translations$sermons$method$steps$develop$ar._(_root);
+	@override late final _Translations$sermons$method$steps$close$ar close = _Translations$sermons$method$steps$close$ar._(_root);
+	@override late final _Translations$sermons$method$steps$pray$ar pray = _Translations$sermons$method$steps$pray$ar._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$ar extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'من؟';
+	@override String get whoHint => 'من يتكلم، ولمن، وعن من؟';
+	@override String get what => 'ماذا؟';
+	@override String get whatHint => 'ماذا يحدث، وماذا يقال؟';
+	@override String get when => 'متى؟';
+	@override String get whenHint => 'بعد ماذا، وقبل ماذا؟';
+	@override String get where => 'أين؟';
+	@override String get whereHint => 'في أيّ مكان، وماذا يغيّر ذلك؟';
+	@override String get why => 'لماذا؟';
+	@override String get whyHint => 'لأيّ سبب، ولأيّ غاية؟';
+	@override String get how => 'كيف؟';
+	@override String get howHint => 'بأيّ طريقة، وبأيّ وسيلة؟';
+	@override String get words => 'الكلمات';
+	@override String get wordsHint => 'المهمة منها، والمتكررة';
+	@override String get context => 'السياق';
+	@override String get contextHint => 'ما قبله، ما بعده، التاريخ، العادات';
+	@override String get bible => 'ما يقوله الكتاب المقدس عنه';
+	@override String get bibleHint => 'المقاطع الكبرى، وما يضيفه كل منها';
+	@override String get contrast => 'قارن';
+	@override String get contrastHint => 'بماذا يشبه هذا الموضوع، وماذا يناقضه؟';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$ar extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'جملة';
+	@override String get textHint => 'جملة قصيرة، فكرة واحدة';
+	@override String get explanation => 'الشرح';
+	@override String get explanationHint => 'ما يقصده النص';
+	@override String get argument => 'الحجة';
+	@override String get argumentHint => 'ما يبيّن أنه حق';
+	@override String get quote => 'اقتباس';
+	@override String get quoteHint => 'كلمات شخص آخر، مع اسمه';
+	@override String get illustration => 'توضيح';
+	@override String get illustrationHint => 'صورة أو واقعة أو قصة قصيرة';
+	@override String get application => 'التطبيق';
+	@override String get applicationHint => 'ما يغيّره هذا في حياتنا';
+	@override String get recap => 'التلخيص';
+	@override String get recapHint => 'نقاطك من جديد بكلمات قليلة';
+	@override String get motivation => 'الحافز';
+	@override String get motivationHint => 'ما يشوّق إلى التجاوب مع الله';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$ar extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'صلّيت من أجل هذه الرسالة ومن أجل سامعيها.';
+	@override String get lived => 'كلّمتني هذه الرسالة، وأنا أعمل بها.';
+	@override String get people => 'أعرف من سأكلّم وما يعيشونه.';
+	@override String get spirit => 'أعتمد على الروح القدس، لا على قوتي.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$ar extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'العظة النصّية تنطلق من نص قصير، ثلاث آيات على الأكثر. لهذا المقطع اختر العظة التفسيرية.';
+	@override String get textShort => 'العظة التفسيرية تحتاج إلى مقطع من أربع آيات على الأقل.';
+	@override String propositionLong({required Object max}) => 'قضيتك طويلة: اختصرها إلى ${max} كلمة على الأكثر.';
+	@override String get propositionQuestion => 'قضيتك تطرح سؤالًا: أثبت حقيقة بدل ذلك.';
+	@override String get propositionSeveral => 'أبقِ جملة واحدة في قضيتك، أي فكرة واحدة.';
+	@override String get keywordVague => 'هذه الكلمة المفتاحية مبهمة: اختر كلمة تقول ما هي نقاطك.';
+	@override String get keywordMissing => 'جملة الانتقال لا تحتوي على الكلمة المفتاحية.';
+	@override String get pointsFew => 'تحتاج إلى نقطتين على الأقل لدعم القضية.';
+	@override String get pointsMany => 'فوق سبع نقاط لا يعود الناس يحفظون: ادمجها.';
+	@override String subpointsMany({required Object points}) => 'أكثر من أربع نقاط فرعية: ${points}';
+	@override String supportMissing({required Object points}) => 'بلا آية داعمة: ${points}';
+	@override String pointEmpty({required Object points}) => 'لم تُطوَّر بعد: ${points}';
+	@override String noExplanation({required Object points}) => 'بلا شرح: ${points}';
+	@override String noIllustration({required Object points}) => 'بلا توضيح: ${points}';
+	@override String noApplication({required Object points}) => 'بلا تطبيق: ${points}';
+	@override String unbalanced({required Object points}) => 'أطول بكثير من غيرها: ${points}';
+	@override String get introductionLong => 'مقدمتك طويلة: ادخل الموضوع أسرع.';
+	@override String get conclusionLong => 'خاتمتك طويلة: تكفي جمل قليلة.';
+	@override String get titleLong => 'عنوانك طويل: عشر كلمات على الأكثر تُحفظ أفضل.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$ar extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -7300,6 +7502,194 @@ class _Translations$tour$steps$notificationsInbox$ar extends Translations$tour$s
 	// Translations
 	@override String get title => 'الإعلانات';
 	@override String get text => 'تصل إلى هنا أخبار مسؤوليك، مع صورها وملفات PDF.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$ar extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'عظة تفسيرية';
+	@override String get text => 'تشرح مقطعًا من أربع آيات أو أكثر. نقاطك وتفاصيلها كلها منه.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$ar extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'عظة نصّية';
+	@override String get text => 'تنطلق من نص قصير، ثلاث آيات على الأكثر. كلماته تعطيك النقاط، وباقي الكتاب المقدس ينيرها.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$ar extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'عظة موضوعية';
+	@override String get text => 'تنطلق من موضوع كتابي. كل نقطة تستند إلى آية، وغالبًا من موضع آخر.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$ar extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'اختر النص';
+	@override String get why => 'اسأل الله ماذا يريد أن يقول للذين سيسمعونك.';
+	@override List<String> get tips => [
+		'صلِّ قبل أن تختار: أنت تحمل رسالته لا رسالتك.',
+		'فكّر في الحاضرين: أفراحهم، صراعاتهم، أسئلتهم، والمناسبة التي تجمعهم.',
+		'خذ مقطعًا كاملًا، يمضي بفكرته إلى آخرها.',
+		'فكرة واحدة تُقال جيدًا خير من أفكار كثيرة تُلمس لمسًا.',
+	];
+	@override List<String> get example => [
+		'خدمة نهاية السنة، وعائلات رأت الله يعمل.',
+		'النص: لوقا 17: 11-19، البُرص العشرة.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$ar extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ادرس النص';
+	@override String get why => 'ابحث عمّا يقوله النص قبل أن تبحث كيف تعظ به.';
+	@override List<String> get tips => [
+		'اقرأ المقطع مرات عدة، مع ما قبله وما بعده.',
+		'اطرح عليه الأسئلة الستة: من، ماذا، متى، أين، لماذا، كيف.',
+		'سجّل الكلمات التي تحمل المعنى والتي تتكرر.',
+		'دع الكتاب المقدس يفسّر نفسه: ابحث عن الآيات التي تتحدث عن الأمر ذاته.',
+		'دوّن كل شيء. ثم تختار ما يخدم رسالتك.',
+	];
+	@override List<String> get example => [
+		'من: عشرة برص، بينهم سامري، ويسوع.',
+		'ماذا: يصرخون، يطيعون، يَطهُرون؛ وواحد فقط يرجع.',
+		'السياق: كان الأبرص يعيش بعيدًا عن أسرته وعن العبادة.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$ar extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'اكتشف الحقيقة المركزية';
+	@override String get why => 'الرسالة تحمل حقيقة كبرى واحدة. وكل ما عداها يخرج منها.';
+	@override List<String> get tips => [
+		'الموضوع: عمَّ يتكلم المقطع؟ المكمّل: ماذا يقول عنه؟',
+		'اجمع الاثنين في جملة واحدة: هذه فكرة النص.',
+		'استخرج منها قضيتك: الحقيقة التي يقولها هذا النص للجميع، في كل زمان.',
+		'اكتبها بصيغة المضارع، جملة بسيطة تُثبت، بلا أمر ولا سؤال.',
+		'لا تذكر فيها مكانًا ولا اسمًا، إلا أسماء الله، ولا تعلن نقاطك بعد.',
+	];
+	@override List<String> get example => [
+		'الموضوع: طريق الرجل الذي شُفي. المكمّل: يمضي من الصرخة إلى السجود.',
+		'فكرة النص: عشرة برص يصرخون إلى يسوع فيَطهُرون، وواحد فقط يرجع ليسجد له.',
+		'القضية: النعمة التي ننالها تقودنا إلى السجود لمن يعطيها.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$ar extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ابنِ المخطط';
+	@override String get why => 'اطرح سؤالًا على قضيتك: نقاطك هي أجوبته.';
+	@override List<String> get tips => [
+		'اختر كلمة مفتاحية دقيقة تناسب كل نقاطك. لا تقل «أشياء» أبدًا.',
+		'ضعها في الجملة التي تنقلك من القضية إلى النقطة الأولى.',
+		'نقطتان على الأقل وسبع على الأكثر؛ وثلاث إلى خمس تكفي غالبًا.',
+		'كل نقطة تحمل فكرة واحدة، مختلفة عن غيرها، وتتقدم بالرسالة.',
+		'اجعلها على صيغة واحدة: فتُحفظ بسهولة أكبر.',
+		'استخرج النقاط الفرعية من نقطتها، ثلاثًا أو أربعًا على الأكثر.',
+	];
+	@override List<String> get example => [
+		'السؤال: كيف تقودنا النعمة إلى السجود؟',
+		'الكلمة المفتاحية: خطوات. الانتقال: تقودنا هذه القصة إلى أن نتبع ثلاث خطوات.',
+		'I. أن نصرخ إلى يسوع ببؤسنا. II. أن نطيع كلمته قبل أن نرى. III. أن نرجع لنمجّده.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$ar extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'التوسّع';
+	@override String get why => 'أعطِ كل نقطة ما يجعلها تُفهم وتُصدَّق وتُعاش.';
+	@override List<String> get tips => [
+		'اشرح أولًا: السياق، الكلمات، العادات، الآيات الأخرى.',
+		'أثبت بالكتاب المقدس، وبالمنطق، وبشهادة موثوقة.',
+		'اقتبس قليلًا، بإيجاز ودقة، واذكر القائل.',
+		'وضّح لتُنير: صورة واضحة، صادقة، قصيرة، واحدة لكل نقطة عمومًا.',
+		'طبّق على حياة اليوم بدقة، وقل «نحن» بدل «أنتم».',
+		'احذف ما هو جيد لكنه لا يخدم القضية.',
+	];
+	@override List<String> get example => [
+		'الشرح: بعيدين عن الجميع، لم يبقَ للبرص إلا صوتهم.',
+		'التوضيح: الطفل الذي يصرخ في الليل يعرف من ينادي.',
+		'التطبيق: أيّ بؤس ما زلنا نخفيه عن يسوع؟',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$ar extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'اختم، قدّم، ضع العنوان';
+	@override String get why => 'رسالتك مبنية: الآن تعرف كيف تنهيها وتفتتحها وتسمّيها.';
+	@override List<String> get tips => [
+		'الخاتمة أولًا. هي القمة: لا جديد فيها، جمل قليلة تلخّص وتلمس وتدعو إلى التجاوب.',
+		'اختر كلماتك الأخيرة بعناية، وتوقف حين ينتهي الكلام.',
+		'ثم المقدمة. قصيرة، توقظ الانتباه وتقود إلى القضية.',
+		'اكتب جملًا قصيرة، فكرة في كل سطر.',
+		'العنوان أخيرًا: قصير، أمين للنص، قريب من الحياة، لائق بالكلمة.',
+	];
+	@override List<String> get example => [
+		'الخاتمة: صرخ عشرة، وطَهَر عشرة، ولم يرجع إلا واحد. فهل نرجع نحن؟',
+		'المقدمة: يتعلم الطفل بسرعة أن يقول «من فضلك»، وببطء أكثر أن يقول «شكرًا».',
+		'العنوان: أين التسعة الآخرون؟',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$ar extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'صلِّ واستعد';
+	@override String get why => 'مخططك جاهز. بقي أن تستعد أنت الذي تحمله.';
+	@override List<String> get tips => [
+		'دع هذه الرسالة تكلّمك أنت أولًا، وأطعها.',
+		'صلِّ من أجل الذين سيسمعونها، بأسمائهم إن كنت تعرفهم.',
+		'أعد قراءة مخططك حتى تقدر أن ترفع عينيك عنه.',
+		'تكلّم ببساطة، بكلماتك أنت.',
+	];
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -9795,21 +10185,216 @@ extension on TranslationsAr {
 			'sermons.title' => 'عظاتي',
 			'sermons.add' => 'عظة جديدة',
 			'sermons.search' => 'ابحث عن عظة…',
-			'sermons.empty' => 'حضّر هنا رسالتك القادمة: مخططك والآيات وملاحظاتك، ثم عِظ بها من هاتفك.',
+			'sermons.empty' => 'حضّر هنا رسالتك القادمة خطوة بخطوة: من اختيار النص حتى المنبر.',
 			'sermons.none' => 'لا توجد عظة مطابقة.',
 			'sermons.untitled' => 'بلا عنوان',
-			'sermons.starts.title' => 'ابدأ بـ',
-			'sermons.starts.message' => 'رسالة من ثلاث نقاط',
-			'sermons.starts.study' => 'دراسة كتابية',
-			'sermons.starts.blank' => 'صفحة فارغة',
-			'sermons.outline.intro' => 'مقدمة',
-			'sermons.outline.first' => 'النقطة الأولى',
-			'sermons.outline.second' => 'النقطة الثانية',
-			'sermons.outline.third' => 'النقطة الثالثة',
-			'sermons.outline.conclusion' => 'الخاتمة والدعوة',
-			'sermons.outline.says' => 'ماذا يقول النص',
-			'sermons.outline.means' => 'ماذا يعني',
-			'sermons.outline.changes' => 'ماذا يغيّر فينا',
+			'sermons.starts.title' => 'أيّ رسالة تحضّر؟',
+			'sermons.starts.advised' => 'موصى به',
+			'sermons.starts.blank' => 'صفحة بيضاء',
+			'sermons.starts.blankText' => 'تكتب بحرية، بلا خطوات.',
+			'sermons.method.kinds.expository.name' => 'عظة تفسيرية',
+			'sermons.method.kinds.expository.text' => 'تشرح مقطعًا من أربع آيات أو أكثر. نقاطك وتفاصيلها كلها منه.',
+			'sermons.method.kinds.textual.name' => 'عظة نصّية',
+			'sermons.method.kinds.textual.text' => 'تنطلق من نص قصير، ثلاث آيات على الأكثر. كلماته تعطيك النقاط، وباقي الكتاب المقدس ينيرها.',
+			'sermons.method.kinds.topical.name' => 'عظة موضوعية',
+			'sermons.method.kinds.topical.text' => 'تنطلق من موضوع كتابي. كل نقطة تستند إلى آية، وغالبًا من موضع آخر.',
+			'sermons.method.prepare' => 'التحضير',
+			'sermons.method.plan' => 'مخططي',
+			'sermons.method.planEmpty' => 'سيُكتب مخططك هنا، خطوة بعد خطوة.',
+			'sermons.method.credit' => 'وفق طريقة James Braga، «How to Prepare Bible Messages».',
+			'sermons.method.help' => 'كيف تعمل',
+			'sermons.method.example' => 'مثال',
+			'sermons.method.advice' => 'نصائح',
+			'sermons.method.steps.text.title' => 'اختر النص',
+			'sermons.method.steps.text.why' => 'اسأل الله ماذا يريد أن يقول للذين سيسمعونك.',
+			'sermons.method.steps.text.tips.0' => 'صلِّ قبل أن تختار: أنت تحمل رسالته لا رسالتك.',
+			'sermons.method.steps.text.tips.1' => 'فكّر في الحاضرين: أفراحهم، صراعاتهم، أسئلتهم، والمناسبة التي تجمعهم.',
+			'sermons.method.steps.text.tips.2' => 'خذ مقطعًا كاملًا، يمضي بفكرته إلى آخرها.',
+			'sermons.method.steps.text.tips.3' => 'فكرة واحدة تُقال جيدًا خير من أفكار كثيرة تُلمس لمسًا.',
+			'sermons.method.steps.text.example.0' => 'خدمة نهاية السنة، وعائلات رأت الله يعمل.',
+			'sermons.method.steps.text.example.1' => 'النص: لوقا 17: 11-19، البُرص العشرة.',
+			'sermons.method.steps.study.title' => 'ادرس النص',
+			'sermons.method.steps.study.why' => 'ابحث عمّا يقوله النص قبل أن تبحث كيف تعظ به.',
+			'sermons.method.steps.study.tips.0' => 'اقرأ المقطع مرات عدة، مع ما قبله وما بعده.',
+			'sermons.method.steps.study.tips.1' => 'اطرح عليه الأسئلة الستة: من، ماذا، متى، أين، لماذا، كيف.',
+			'sermons.method.steps.study.tips.2' => 'سجّل الكلمات التي تحمل المعنى والتي تتكرر.',
+			'sermons.method.steps.study.tips.3' => 'دع الكتاب المقدس يفسّر نفسه: ابحث عن الآيات التي تتحدث عن الأمر ذاته.',
+			'sermons.method.steps.study.tips.4' => 'دوّن كل شيء. ثم تختار ما يخدم رسالتك.',
+			'sermons.method.steps.study.example.0' => 'من: عشرة برص، بينهم سامري، ويسوع.',
+			'sermons.method.steps.study.example.1' => 'ماذا: يصرخون، يطيعون، يَطهُرون؛ وواحد فقط يرجع.',
+			'sermons.method.steps.study.example.2' => 'السياق: كان الأبرص يعيش بعيدًا عن أسرته وعن العبادة.',
+			'sermons.method.steps.truth.title' => 'اكتشف الحقيقة المركزية',
+			'sermons.method.steps.truth.why' => 'الرسالة تحمل حقيقة كبرى واحدة. وكل ما عداها يخرج منها.',
+			'sermons.method.steps.truth.tips.0' => 'الموضوع: عمَّ يتكلم المقطع؟ المكمّل: ماذا يقول عنه؟',
+			'sermons.method.steps.truth.tips.1' => 'اجمع الاثنين في جملة واحدة: هذه فكرة النص.',
+			'sermons.method.steps.truth.tips.2' => 'استخرج منها قضيتك: الحقيقة التي يقولها هذا النص للجميع، في كل زمان.',
+			'sermons.method.steps.truth.tips.3' => 'اكتبها بصيغة المضارع، جملة بسيطة تُثبت، بلا أمر ولا سؤال.',
+			'sermons.method.steps.truth.tips.4' => 'لا تذكر فيها مكانًا ولا اسمًا، إلا أسماء الله، ولا تعلن نقاطك بعد.',
+			'sermons.method.steps.truth.example.0' => 'الموضوع: طريق الرجل الذي شُفي. المكمّل: يمضي من الصرخة إلى السجود.',
+			'sermons.method.steps.truth.example.1' => 'فكرة النص: عشرة برص يصرخون إلى يسوع فيَطهُرون، وواحد فقط يرجع ليسجد له.',
+			'sermons.method.steps.truth.example.2' => 'القضية: النعمة التي ننالها تقودنا إلى السجود لمن يعطيها.',
+			'sermons.method.steps.outline.title' => 'ابنِ المخطط',
+			'sermons.method.steps.outline.why' => 'اطرح سؤالًا على قضيتك: نقاطك هي أجوبته.',
+			'sermons.method.steps.outline.tips.0' => 'اختر كلمة مفتاحية دقيقة تناسب كل نقاطك. لا تقل «أشياء» أبدًا.',
+			'sermons.method.steps.outline.tips.1' => 'ضعها في الجملة التي تنقلك من القضية إلى النقطة الأولى.',
+			'sermons.method.steps.outline.tips.2' => 'نقطتان على الأقل وسبع على الأكثر؛ وثلاث إلى خمس تكفي غالبًا.',
+			'sermons.method.steps.outline.tips.3' => 'كل نقطة تحمل فكرة واحدة، مختلفة عن غيرها، وتتقدم بالرسالة.',
+			'sermons.method.steps.outline.tips.4' => 'اجعلها على صيغة واحدة: فتُحفظ بسهولة أكبر.',
+			'sermons.method.steps.outline.tips.5' => 'استخرج النقاط الفرعية من نقطتها، ثلاثًا أو أربعًا على الأكثر.',
+			'sermons.method.steps.outline.example.0' => 'السؤال: كيف تقودنا النعمة إلى السجود؟',
+			'sermons.method.steps.outline.example.1' => 'الكلمة المفتاحية: خطوات. الانتقال: تقودنا هذه القصة إلى أن نتبع ثلاث خطوات.',
+			'sermons.method.steps.outline.example.2' => 'I. أن نصرخ إلى يسوع ببؤسنا. II. أن نطيع كلمته قبل أن نرى. III. أن نرجع لنمجّده.',
+			'sermons.method.steps.develop.title' => 'التوسّع',
+			'sermons.method.steps.develop.why' => 'أعطِ كل نقطة ما يجعلها تُفهم وتُصدَّق وتُعاش.',
+			'sermons.method.steps.develop.tips.0' => 'اشرح أولًا: السياق، الكلمات، العادات، الآيات الأخرى.',
+			'sermons.method.steps.develop.tips.1' => 'أثبت بالكتاب المقدس، وبالمنطق، وبشهادة موثوقة.',
+			'sermons.method.steps.develop.tips.2' => 'اقتبس قليلًا، بإيجاز ودقة، واذكر القائل.',
+			'sermons.method.steps.develop.tips.3' => 'وضّح لتُنير: صورة واضحة، صادقة، قصيرة، واحدة لكل نقطة عمومًا.',
+			'sermons.method.steps.develop.tips.4' => 'طبّق على حياة اليوم بدقة، وقل «نحن» بدل «أنتم».',
+			'sermons.method.steps.develop.tips.5' => 'احذف ما هو جيد لكنه لا يخدم القضية.',
+			'sermons.method.steps.develop.example.0' => 'الشرح: بعيدين عن الجميع، لم يبقَ للبرص إلا صوتهم.',
+			'sermons.method.steps.develop.example.1' => 'التوضيح: الطفل الذي يصرخ في الليل يعرف من ينادي.',
+			'sermons.method.steps.develop.example.2' => 'التطبيق: أيّ بؤس ما زلنا نخفيه عن يسوع؟',
+			'sermons.method.steps.close.title' => 'اختم، قدّم، ضع العنوان',
+			'sermons.method.steps.close.why' => 'رسالتك مبنية: الآن تعرف كيف تنهيها وتفتتحها وتسمّيها.',
+			'sermons.method.steps.close.tips.0' => 'الخاتمة أولًا. هي القمة: لا جديد فيها، جمل قليلة تلخّص وتلمس وتدعو إلى التجاوب.',
+			'sermons.method.steps.close.tips.1' => 'اختر كلماتك الأخيرة بعناية، وتوقف حين ينتهي الكلام.',
+			'sermons.method.steps.close.tips.2' => 'ثم المقدمة. قصيرة، توقظ الانتباه وتقود إلى القضية.',
+			'sermons.method.steps.close.tips.3' => 'اكتب جملًا قصيرة، فكرة في كل سطر.',
+			'sermons.method.steps.close.tips.4' => 'العنوان أخيرًا: قصير، أمين للنص، قريب من الحياة، لائق بالكلمة.',
+			'sermons.method.steps.close.example.0' => 'الخاتمة: صرخ عشرة، وطَهَر عشرة، ولم يرجع إلا واحد. فهل نرجع نحن؟',
+			'sermons.method.steps.close.example.1' => 'المقدمة: يتعلم الطفل بسرعة أن يقول «من فضلك»، وببطء أكثر أن يقول «شكرًا».',
+			'sermons.method.steps.close.example.2' => 'العنوان: أين التسعة الآخرون؟',
+			'sermons.method.steps.pray.title' => 'صلِّ واستعد',
+			'sermons.method.steps.pray.why' => 'مخططك جاهز. بقي أن تستعد أنت الذي تحمله.',
+			'sermons.method.steps.pray.tips.0' => 'دع هذه الرسالة تكلّمك أنت أولًا، وأطعها.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'صلِّ من أجل الذين سيسمعونها، بأسمائهم إن كنت تعرفهم.',
+			'sermons.method.steps.pray.tips.2' => 'أعد قراءة مخططك حتى تقدر أن ترفع عينيك عنه.',
+			'sermons.method.steps.pray.tips.3' => 'تكلّم ببساطة، بكلماتك أنت.',
+			'sermons.method.kind' => 'نوع الرسالة',
+			'sermons.method.audience' => 'لمن، وفي أيّ مناسبة؟',
+			'sermons.method.audienceHint' => 'الحاضرون، وما يعيشونه',
+			'sermons.method.text' => 'النص',
+			'sermons.method.chooseText' => 'اختيار المقطع',
+			'sermons.method.topic' => 'الموضوع الكتابي',
+			'sermons.method.topicHint' => 'مثال: غفران الله',
+			'sermons.method.details' => 'أين، متى، وكم من الوقت؟',
+			'sermons.method.study.who' => 'من؟',
+			'sermons.method.study.whoHint' => 'من يتكلم، ولمن، وعن من؟',
+			'sermons.method.study.what' => 'ماذا؟',
+			'sermons.method.study.whatHint' => 'ماذا يحدث، وماذا يقال؟',
+			'sermons.method.study.when' => 'متى؟',
+			'sermons.method.study.whenHint' => 'بعد ماذا، وقبل ماذا؟',
+			'sermons.method.study.where' => 'أين؟',
+			'sermons.method.study.whereHint' => 'في أيّ مكان، وماذا يغيّر ذلك؟',
+			'sermons.method.study.why' => 'لماذا؟',
+			'sermons.method.study.whyHint' => 'لأيّ سبب، ولأيّ غاية؟',
+			'sermons.method.study.how' => 'كيف؟',
+			'sermons.method.study.howHint' => 'بأيّ طريقة، وبأيّ وسيلة؟',
+			'sermons.method.study.words' => 'الكلمات',
+			'sermons.method.study.wordsHint' => 'المهمة منها، والمتكررة',
+			'sermons.method.study.context' => 'السياق',
+			'sermons.method.study.contextHint' => 'ما قبله، ما بعده، التاريخ، العادات',
+			'sermons.method.study.bible' => 'ما يقوله الكتاب المقدس عنه',
+			'sermons.method.study.bibleHint' => 'المقاطع الكبرى، وما يضيفه كل منها',
+			'sermons.method.study.contrast' => 'قارن',
+			'sermons.method.study.contrastHint' => 'بماذا يشبه هذا الموضوع، وماذا يناقضه؟',
+			'sermons.method.related' => 'آيات ذات صلة',
+			'sermons.method.subject' => 'الموضوع',
+			'sermons.method.subjectHint' => 'عمَّ يتكلم هذا المقطع؟',
+			'sermons.method.complement' => 'المكمّل',
+			'sermons.method.complementHint' => 'ماذا يقول عن هذا الموضوع؟',
+			'sermons.method.idea' => 'فكرة النص',
+			'sermons.method.ideaHint' => 'الموضوع والمكمّل في جملة واحدة',
+			'sermons.method.proposition' => 'القضية',
+			'sermons.method.propositionHint' => 'الحقيقة التي يقولها هذا النص للجميع، حتى اليوم',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: '${n} كلمة من ${max}', one: 'كلمة واحدة من ${max}', two: 'كلمتان من ${max}', few: '${n} كلمات من ${max}', many: '${n} كلمة من ${max}', other: '${n} كلمة من ${max}', ), 
+			'sermons.method.question' => 'الجملة الاستفهامية',
+			'sermons.method.questionHint' => 'لماذا؟ كيف؟ ما هي؟',
+			'sermons.method.keyword' => 'الكلمة المفتاحية',
+			'sermons.method.keywordHint' => 'ما هي نقاطك كلها',
+			'sermons.method.keywords.0' => 'أسباب',
+			'sermons.method.keywords.1' => 'خطوات',
+			'sermons.method.keywords.2' => 'حقائق',
+			'sermons.method.keywords.3' => 'دروس',
+			'sermons.method.keywords.4' => 'وعود',
+			'sermons.method.keywords.5' => 'شروط',
+			'sermons.method.keywords.6' => 'وسائل',
+			'sermons.method.keywords.7' => 'براهين',
+			'sermons.method.keywords.8' => 'علامات',
+			'sermons.method.keywords.9' => 'علل',
+			'sermons.method.keywords.10' => 'ثمار',
+			'sermons.method.keywords.11' => 'مخاطر',
+			'sermons.method.keywords.12' => 'عوائق',
+			'sermons.method.keywords.13' => 'واجبات',
+			'sermons.method.keywords.14' => 'أمثلة',
+			'sermons.method.keywords.15' => 'احتياجات',
+			'sermons.method.keywords.16' => 'امتيازات',
+			'sermons.method.keywords.17' => 'أجوبة',
+			'sermons.method.vagueWords.0' => 'أشياء',
+			'sermons.method.vagueWords.1' => 'شيء',
+			'sermons.method.vagueWords.2' => 'أمور',
+			'sermons.method.vagueWords.3' => 'نقاط',
+			'sermons.method.unity' => ({required Object word}) => 'اختبار الوحدة: «${word}»، هل هذا فعلًا ما تمثله كل نقاطك؟',
+			'sermons.method.transition' => 'جملة الانتقال',
+			'sermons.method.transitionHint' => 'تقود إلى النقطة الأولى، ومعها الكلمة المفتاحية',
+			'sermons.method.pointHint' => 'فكرة واحدة في جملة قصيرة',
+			'sermons.method.subpoint' => 'نقطة فرعية',
+			'sermons.method.support' => 'آية داعمة',
+			'sermons.method.addPoint' => 'أضف نقطة',
+			'sermons.method.up' => 'ارفع',
+			'sermons.method.down' => 'أنزل',
+			'sermons.method.toPoint' => ({required Object n}) => 'الانتقال إلى ${n}',
+			'sermons.method.toConclusion' => 'الانتقال إلى الخاتمة',
+			'sermons.method.toHint' => 'جملة تستعيد الكلمة المفتاحية',
+			'sermons.method.noPoints' => 'اكتب نقاطك أولًا في خطوة «ابنِ المخطط».',
+			'sermons.method.introduction' => 'المقدمة',
+			'sermons.method.conclusion' => 'الخاتمة',
+			'sermons.method.blocks.text' => 'جملة',
+			'sermons.method.blocks.textHint' => 'جملة قصيرة، فكرة واحدة',
+			'sermons.method.blocks.explanation' => 'الشرح',
+			'sermons.method.blocks.explanationHint' => 'ما يقصده النص',
+			'sermons.method.blocks.argument' => 'الحجة',
+			'sermons.method.blocks.argumentHint' => 'ما يبيّن أنه حق',
+			'sermons.method.blocks.quote' => 'اقتباس',
+			'sermons.method.blocks.quoteHint' => 'كلمات شخص آخر، مع اسمه',
+			'sermons.method.blocks.illustration' => 'توضيح',
+			'sermons.method.blocks.illustrationHint' => 'صورة أو واقعة أو قصة قصيرة',
+			'sermons.method.blocks.application' => 'التطبيق',
+			'sermons.method.blocks.applicationHint' => 'ما يغيّره هذا في حياتنا',
+			'sermons.method.blocks.recap' => 'التلخيص',
+			'sermons.method.blocks.recapHint' => 'نقاطك من جديد بكلمات قليلة',
+			'sermons.method.blocks.motivation' => 'الحافز',
+			'sermons.method.blocks.motivationHint' => 'ما يشوّق إلى التجاوب مع الله',
+			'sermons.method.ready.prayed' => 'صلّيت من أجل هذه الرسالة ومن أجل سامعيها.',
+			'sermons.method.ready.lived' => 'كلّمتني هذه الرسالة، وأنا أعمل بها.',
+			'sermons.method.ready.people' => 'أعرف من سأكلّم وما يعيشونه.',
+			'sermons.method.ready.spirit' => 'أعتمد على الروح القدس، لا على قوتي.',
+			'sermons.method.prayer' => 'صلاتي',
+			'sermons.method.prayerHint' => 'يا رب…',
+			'sermons.method.review' => 'راجع رسالتي',
+			'sermons.method.reviewOk' => 'لا ملاحظات. اكرز بالكلمة!',
+			'sermons.method.advices.textLong' => 'العظة النصّية تنطلق من نص قصير، ثلاث آيات على الأكثر. لهذا المقطع اختر العظة التفسيرية.',
+			'sermons.method.advices.textShort' => 'العظة التفسيرية تحتاج إلى مقطع من أربع آيات على الأقل.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'قضيتك طويلة: اختصرها إلى ${max} كلمة على الأكثر.',
+			'sermons.method.advices.propositionQuestion' => 'قضيتك تطرح سؤالًا: أثبت حقيقة بدل ذلك.',
+			'sermons.method.advices.propositionSeveral' => 'أبقِ جملة واحدة في قضيتك، أي فكرة واحدة.',
+			'sermons.method.advices.keywordVague' => 'هذه الكلمة المفتاحية مبهمة: اختر كلمة تقول ما هي نقاطك.',
+			'sermons.method.advices.keywordMissing' => 'جملة الانتقال لا تحتوي على الكلمة المفتاحية.',
+			'sermons.method.advices.pointsFew' => 'تحتاج إلى نقطتين على الأقل لدعم القضية.',
+			'sermons.method.advices.pointsMany' => 'فوق سبع نقاط لا يعود الناس يحفظون: ادمجها.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'أكثر من أربع نقاط فرعية: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'بلا آية داعمة: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'لم تُطوَّر بعد: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'بلا شرح: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'بلا توضيح: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'بلا تطبيق: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'أطول بكثير من غيرها: ${points}',
+			'sermons.method.advices.introductionLong' => 'مقدمتك طويلة: ادخل الموضوع أسرع.',
+			'sermons.method.advices.conclusionLong' => 'خاتمتك طويلة: تكفي جمل قليلة.',
+			'sermons.method.advices.titleLong' => 'عنوانك طويل: عشر كلمات على الأكثر تُحفظ أفضل.',
 			'sermons.titleHint' => 'عنوان الرسالة',
 			'sermons.placeHint' => 'أين؟ (اختياري)',
 			'sermons.pointHint' => 'عنوان هذا الجزء',
@@ -9878,8 +10463,6 @@ extension on TranslationsAr {
 			'finances.envelopes.utilities' => 'الفواتير',
 			'finances.envelopes.leisure' => 'النزهات',
 			'finances.percent' => ({required Object n}) => '${n}٪',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'المداخيل',
 			'finances.titheAhead' => 'العشور: مُقدَّمة',
 			'finances.left' => ({required Object amount}) => 'المتبقي ${amount}',
@@ -10199,6 +10782,8 @@ extension on TranslationsAr {
 			'finances.categoryWords.family.0' => 'عائلة',
 			'finances.categoryWords.family.1' => 'أسرة',
 			'finances.categoryWords.family.2' => 'والدين',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.3' => 'أقارب',
 			'finances.categoryWords.clothing.0' => 'ملابس',
 			'finances.categoryWords.clothing.1' => 'لباس',
@@ -10392,8 +10977,6 @@ extension on TranslationsAr {
 			'journey.steps.tenSouls.text' => 'تابع 10 أشخاص في متابعة النفوس.',
 			'journey.steps.soulBaptized.title' => 'نفس معمَّدة',
 			'journey.steps.soulBaptized.text' => 'شخص تتابعه يصل إلى المعمودية.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSending.title' => 'المساءلة',
 			'journey.steps.firstSending.text' => 'أرسل تقريرك إلى مرشد داخل التطبيق.',
 			'journey.steps.firstEncouragement.title' => 'المشجِّع',
@@ -10713,6 +11296,8 @@ extension on TranslationsAr {
 			'donation.thanksTitle' => 'شكرًا على عطائك!',
 			'donation.thanksText' => ({required Object amount}) => 'تم استلام عطائك البالغ ${amount}. ليعوّضك الرب مئة ضعف.',
 			'donation.verse' => '«الْمُعْطِيَ الْمَسْرُورَ يُحِبُّهُ اللهُ.» (٢ كورنثوس ٩: ٧)',
+			_ => null,
+		} ?? switch (path) {
 			'donation.done' => 'إنهاء',
 			'tour.skip' => 'تخطٍّ',
 			'tour.next' => 'التالي',

@@ -2255,11 +2255,11 @@ class _Translations$sermons$sr extends Translations$sermons$fr {
 	@override String get title => 'Моје проповеди';
 	@override String get add => 'Нова проповед';
 	@override String get search => 'Претражи проповеди…';
-	@override String get empty => 'Припреми овде своју следећу поруку: план, стихове, белешке. Затим је проповедај са телефона.';
+	@override String get empty => 'Припреми овде своју следећу проповед корак по корак: од избора текста до проповедаонице.';
 	@override String get none => 'Ниједна проповед не одговара.';
 	@override String get untitled => 'Без наслова';
 	@override late final _Translations$sermons$starts$sr starts = _Translations$sermons$starts$sr._(_root);
-	@override late final _Translations$sermons$outline$sr outline = _Translations$sermons$outline$sr._(_root);
+	@override late final _Translations$sermons$method$sr method = _Translations$sermons$method$sr._(_root);
 	@override String get titleHint => 'Наслов поруке';
 	@override String get placeHint => 'Где? (необавезно)';
 	@override String get pointHint => 'Наслов овог дела';
@@ -4814,27 +4814,103 @@ class _Translations$sermons$starts$sr extends Translations$sermons$starts$fr {
 	final TranslationsSr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Почни са';
-	@override String get message => 'Порука у три тачке';
-	@override String get study => 'Проучавање Библије';
+	@override String get title => 'Какву проповед припремаш?';
+	@override String get advised => 'Препоручено';
 	@override String get blank => 'Празна страница';
+	@override String get blankText => 'Пишеш слободно, без корака.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$sr extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$sr extends Translations$sermons$method$fr {
+	_Translations$sermons$method$sr._(TranslationsSr root) : this._root = root, super.internal(root);
 
 	final TranslationsSr _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Увод';
-	@override String get first => 'Прва тачка';
-	@override String get second => 'Друга тачка';
-	@override String get third => 'Трећа тачка';
-	@override String get conclusion => 'Закључак и позив';
-	@override String get says => 'Шта текст каже';
-	@override String get means => 'Шта то значи';
-	@override String get changes => 'Шта то мења за нас';
+	@override late final _Translations$sermons$method$kinds$sr kinds = _Translations$sermons$method$kinds$sr._(_root);
+	@override String get prepare => 'Припрема';
+	@override String get plan => 'Мој план';
+	@override String get planEmpty => 'Твој план ће настајати овде, корак по корак.';
+	@override String get credit => 'По методи Џејмса Браге, „How to Prepare Bible Messages“.';
+	@override String get help => 'Како се ради';
+	@override String get example => 'Пример';
+	@override String get advice => 'Савети';
+	@override late final _Translations$sermons$method$steps$sr steps = _Translations$sermons$method$steps$sr._(_root);
+	@override String get kind => 'Врста проповеди';
+	@override String get audience => 'Коме и којом приликом?';
+	@override String get audienceHint => 'Ко ће доћи и шта проживљава';
+	@override String get text => 'Текст';
+	@override String get chooseText => 'Изабери одломак';
+	@override String get topic => 'Библијска тема';
+	@override String get topicHint => 'Нпр. Божје опроштење';
+	@override String get details => 'Где, када, колико дуго?';
+	@override late final _Translations$sermons$method$study$sr study = _Translations$sermons$method$study$sr._(_root);
+	@override String get related => 'Повезани стихови';
+	@override String get subject => 'Предмет';
+	@override String get subjectHint => 'О чему говори овај одломак?';
+	@override String get complement => 'Допуна';
+	@override String get complementHint => 'Шта о томе каже?';
+	@override String get idea => 'Идеја текста';
+	@override String get ideaHint => 'Предмет и допуна у једној реченици';
+	@override String get proposition => 'Теза';
+	@override String get propositionHint => 'Истина коју овај текст говори свима и данас';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: '${n} реч од ${max}',
+		few: '${n} речи од ${max}',
+		other: '${n} речи од ${max}',
+	);
+	@override String get question => 'Упитна реченица';
+	@override String get questionHint => 'Зашто? Како? Које?';
+	@override String get keyword => 'Кључна реч';
+	@override String get keywordHint => 'Шта су све твоје тачке';
+	@override List<String> get keywords => [
+		'разлози',
+		'кораци',
+		'истине',
+		'поуке',
+		'обећања',
+		'услови',
+		'средства',
+		'докази',
+		'знаци',
+		'узроци',
+		'плодови',
+		'опасности',
+		'препреке',
+		'дужности',
+		'примери',
+		'потребе',
+		'повластице',
+		'одговори',
+	];
+	@override List<String> get vagueWords => [
+		'ствари',
+		'ствар',
+		'нешто',
+		'тачке',
+	];
+	@override String unity({required Object word}) => 'Провера јединства: „${word}“ – да ли су то све твоје тачке?';
+	@override String get transition => 'Прелазна реченица';
+	@override String get transitionHint => 'Води ка првој тачки, с кључном речју';
+	@override String get pointHint => 'Једна мисао у краткој реченици';
+	@override String get subpoint => 'Подтачка';
+	@override String get support => 'Стих као потпора';
+	@override String get addPoint => 'Додај тачку';
+	@override String get up => 'Горе';
+	@override String get down => 'Доле';
+	@override String toPoint({required Object n}) => 'Прелаз ка тачки ${n}';
+	@override String get toConclusion => 'Прелаз ка закључку';
+	@override String get toHint => 'Реченица с кључном речју';
+	@override String get noPoints => 'Прво напиши тачке у кораку „Направи план“.';
+	@override String get introduction => 'Увод';
+	@override String get conclusion => 'Закључак';
+	@override late final _Translations$sermons$method$blocks$sr blocks = _Translations$sermons$method$blocks$sr._(_root);
+	@override late final _Translations$sermons$method$ready$sr ready = _Translations$sermons$method$ready$sr._(_root);
+	@override String get prayer => 'Моја молитва';
+	@override String get prayerHint => 'Господе…';
+	@override String get review => 'Прегледај своју проповед';
+	@override String get reviewOk => 'Нема примедби. Проповедај Реч!';
+	@override late final _Translations$sermons$method$advices$sr advices = _Translations$sermons$method$advices$sr._(_root);
 }
 
 // Path: finances.envelopes
@@ -6230,6 +6306,129 @@ class _Translations$meditation$fire$fields$sr extends Translations$meditation$fi
 	@override String get ask => 'Молим…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$sr extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$sr expository = _Translations$sermons$method$kinds$expository$sr._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$sr textual = _Translations$sermons$method$kinds$textual$sr._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$sr topical = _Translations$sermons$method$kinds$topical$sr._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$sr extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$sr text = _Translations$sermons$method$steps$text$sr._(_root);
+	@override late final _Translations$sermons$method$steps$study$sr study = _Translations$sermons$method$steps$study$sr._(_root);
+	@override late final _Translations$sermons$method$steps$truth$sr truth = _Translations$sermons$method$steps$truth$sr._(_root);
+	@override late final _Translations$sermons$method$steps$outline$sr outline = _Translations$sermons$method$steps$outline$sr._(_root);
+	@override late final _Translations$sermons$method$steps$develop$sr develop = _Translations$sermons$method$steps$develop$sr._(_root);
+	@override late final _Translations$sermons$method$steps$close$sr close = _Translations$sermons$method$steps$close$sr._(_root);
+	@override late final _Translations$sermons$method$steps$pray$sr pray = _Translations$sermons$method$steps$pray$sr._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$sr extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Ко?';
+	@override String get whoHint => 'Ко говори, коме, о коме?';
+	@override String get what => 'Шта?';
+	@override String get whatHint => 'Шта се дешава, шта се говори?';
+	@override String get when => 'Када?';
+	@override String get whenHint => 'После чега и пре чега?';
+	@override String get where => 'Где?';
+	@override String get whereHint => 'На ком месту и шта то мења?';
+	@override String get why => 'Зашто?';
+	@override String get whyHint => 'Из ког разлога, с којим циљем?';
+	@override String get how => 'Како?';
+	@override String get howHint => 'На који начин, којим средством?';
+	@override String get words => 'Речи';
+	@override String get wordsHint => 'Важне и оне које се понављају';
+	@override String get context => 'Контекст';
+	@override String get contextHint => 'Пре, после, историја, обичаји';
+	@override String get bible => 'Шта о томе каже Библија';
+	@override String get bibleHint => 'Главни одломци и шта сваки доноси';
+	@override String get contrast => 'Поређење';
+	@override String get contrastHint => 'Чему је ова тема слична, а чему супротна?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$sr extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Реченица';
+	@override String get textHint => 'Кратка реченица, једна мисао';
+	@override String get explanation => 'Објашњење';
+	@override String get explanationHint => 'Шта текст жели да каже';
+	@override String get argument => 'Аргумент';
+	@override String get argumentHint => 'Шта показује да је то истина';
+	@override String get quote => 'Цитат';
+	@override String get quoteHint => 'Туђе речи, са именом аутора';
+	@override String get illustration => 'Илустрација';
+	@override String get illustrationHint => 'Слика, чињеница, кратка прича';
+	@override String get application => 'Примена';
+	@override String get applicationHint => 'Шта то мења у нашем животу';
+	@override String get recap => 'Рекапитулација';
+	@override String get recapHint => 'Твоје тачке још једном, у неколико речи';
+	@override String get motivation => 'Мотивација';
+	@override String get motivationHint => 'Шта буди жељу да се одговори Богу';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$sr extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Молим се за ову проповед и за оне који ће је чути.';
+	@override String get lived => 'Ова порука говори мени и спроводим је у дело.';
+	@override String get people => 'Знам коме ћу говорити и шта ти људи проживљавају.';
+	@override String get spirit => 'Уздам се у Светог Духа, а не у своју снагу.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$sr extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Текстуална проповед полази од кратког текста, највише три стиха. За овај одломак радије изабери изложбену.';
+	@override String get textShort => 'Изложбена проповед тражи одломак од најмање четири стиха.';
+	@override String propositionLong({required Object max}) => 'Теза је дугачка: скрати је, граница броја речи је ${max}.';
+	@override String get propositionQuestion => 'Твоја теза поставља питање: радије изреци истину.';
+	@override String get propositionSeveral => 'Задржи у тези само једну реченицу, дакле једну мисао.';
+	@override String get keywordVague => 'Кључна реч је нејасна: узми ону која каже шта су твоје тачке.';
+	@override String get keywordMissing => 'У прелазној реченици нема кључне речи.';
+	@override String get pointsFew => 'Потребне су најмање две тачке да подупру тезу.';
+	@override String get pointsMany => 'Више од седам тачака се не памти: споји их.';
+	@override String subpointsMany({required Object points}) => 'Више од четири подтачке: ${points}';
+	@override String supportMissing({required Object points}) => 'Без стиха као потпоре: ${points}';
+	@override String pointEmpty({required Object points}) => 'Још није разрађено: ${points}';
+	@override String noExplanation({required Object points}) => 'Без објашњења: ${points}';
+	@override String noIllustration({required Object points}) => 'Без илустрације: ${points}';
+	@override String noApplication({required Object points}) => 'Без примене: ${points}';
+	@override String unbalanced({required Object points}) => 'Много дуже од осталих: ${points}';
+	@override String get introductionLong => 'Увод је дугачак: брже пређи на тему.';
+	@override String get conclusionLong => 'Закључак је дугачак: довољно је неколико реченица.';
+	@override String get titleLong => 'Наслов је дугачак: до десет речи се боље памти.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$sr extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$sr._(TranslationsSr root) : this._root = root, super.internal(root);
@@ -6891,6 +7090,194 @@ class _Translations$tour$steps$notificationsInbox$sr extends Translations$tour$s
 	// Translations
 	@override String get title => 'Обавештења';
 	@override String get text => 'Вести од твојих вођа стижу овде, са њиховим сликама и PDF-овима.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$sr extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Изложбена';
+	@override String get text => 'Објашњаваш одломак од четири стиха или више. Све тачке и појединости долазе из њега.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$sr extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Текстуална';
+	@override String get text => 'Полазиш од кратког текста, највише три стиха. Његове речи дају тачке, а остатак Библије их осветљава.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$sr extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Тематска';
+	@override String get text => 'Полазиш од библијске теме. Свака тачка се ослања на стих, често са другог места.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$sr extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Изабери текст';
+	@override String get why => 'Питај Бога шта жели да каже онима који ће те слушати.';
+	@override List<String> get tips => [
+		'Помоли се пре избора: носиш Његову поруку, не своју.',
+		'Мисли на оне који ће доћи: на њихове радости, борбе, питања и на прилику која их окупља.',
+		'Узми цео одломак, који своју мисао доводи до краја.',
+		'Боље једна добро речена мисао него неколико тек додирнутих.',
+	];
+	@override List<String> get example => [
+		'Богослужење на крају године, породице које су виделе Божје дело.',
+		'Текст: Лука 17,11–19, десет губаваца.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$sr extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Проучи текст';
+	@override String get why => 'Тражи шта текст каже пре него што тражиш како да га проповедаш.';
+	@override List<String> get tips => [
+		'Прочитај одломак више пута, заједно са оним пре и после њега.',
+		'Постави му шест питања: ко, шта, када, где, зашто, како.',
+		'Забележи речи које носе смисао и оне које се понављају.',
+		'Нека Библија објашњава Библију: тражи стихове који говоре о истом.',
+		'Записуј све. После ћеш изабрати оно што служи твојој проповеди.',
+	];
+	@override List<String> get example => [
+		'Ко: десет губаваца, међу њима Самарјанин, и Исус.',
+		'Шта: вичу, слушају, бивају исцељени; враћа се само један.',
+		'Контекст: губавац је живео далеко од породице и богослужења.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$sr extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Нађи средишњу истину';
+	@override String get why => 'Проповед носи једну велику истину. Све остало расте из ње.';
+	@override List<String> get tips => [
+		'Предмет: о чему говори одломак? Допуна: шта о томе каже?',
+		'Споји их у једну реченицу: то је идеја текста.',
+		'Изведи из ње тезу: истину коју овај текст говори свима и у свако време.',
+		'Напиши је у садашњем времену, простом потврдном реченицом, без заповести и без питања.',
+		'Не наводи места ни имена, осим Божјих, и још не најављуј тачке.',
+	];
+	@override List<String> get example => [
+		'Предмет: пут исцељеног. Допуна: води од вапаја до обожавања.',
+		'Идеја текста: десет губаваца вапи Исусу и бива исцељено, само један се враћа да Га обожава.',
+		'Теза: примљена благодат води нас да обожавамо Онога који је даје.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$sr extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Направи план';
+	@override String get why => 'Постави тези питање: твоје тачке су одговори на њега.';
+	@override List<String> get tips => [
+		'Изабери прецизну кључну реч која одговара свим тачкама. Никад „ствари“.',
+		'Стави је у реченицу која води од тезе до прве тачке.',
+		'Најмање две тачке, највише седам; три до пет су скоро увек довољне.',
+		'Свака тачка носи једну мисао, различиту од других, и гура проповед напред.',
+		'Дај им исти облик: лакше се памте.',
+		'Подтачке изводи из њихове тачке, највише три или четири.',
+	];
+	@override List<String> get example => [
+		'Питање: како нас благодат води до обожавања?',
+		'Кључна реч: кораци. Прелаз: овај извештај нас води кроз три корака.',
+		'I. Вапити Исусу у својој беди. II. Послушати Његову реч пре него што видимо. III. Вратити се и дати Му славу.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$sr extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Разради тачке';
+	@override String get why => 'Дај свакој тачки оно што помаже да буде схваћена, да јој се верује и да се живи.';
+	@override List<String> get tips => [
+		'Прво објасни: контекст, речи, обичаје, друге стихове.',
+		'Докажи Библијом, расуђивањем, поузданим сведочанством.',
+		'Цитирај мало, кратко и тачно, и реци кога.',
+		'Илуструј да осветлиш: јасна, истинита, кратка слика, обично по једна за тачку.',
+		'Примени на данашњи живот, конкретно, говорећи „ми“ пре него „ви“.',
+		'Избаци оно што је добро, али не служи тези.',
+	];
+	@override List<String> get example => [
+		'Објашњење: далеко од свих, губавцима је остао само глас.',
+		'Илустрација: дете које виче у ноћи зна кога зове.',
+		'Примена: коју беду још кријемо од Исуса?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$sr extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Закључак, увод, наслов';
+	@override String get why => 'Проповед је сазидана: сада знаш како да је завршиш, отвориш и назовеш.';
+	@override List<String> get tips => [
+		'Прво закључак. То је врхунац: ништа ново, неколико реченица које сажимају, дирају и позивају на одговор.',
+		'Пажљиво изабери последње речи и стани када је готово.',
+		'Затим увод. Кратак, буди занимање и води ка тези.',
+		'Пиши кратке реченице, једна мисао у реду.',
+		'Наслов на крају: кратак, веран тексту, близак животу, достојан Речи.',
+	];
+	@override List<String> get example => [
+		'Закључак: десеторица су вапила, десеторица исцељена, један се вратио. Хоћемо ли се вратити и ми?',
+		'Увод: дете брзо научи да каже „молим те“, а много спорије „хвала“.',
+		'Наслов: „Где су деветорица?“',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$sr extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Помоли се и припреми се';
+	@override String get why => 'План је спреман. Остаје да се припреми онај који га носи.';
+	@override List<String> get tips => [
+		'Нека ова порука прво говори теби, и послушај је.',
+		'Моли се за оне који ће је чути, поименце ако их знаш.',
+		'Ишчитавај план док не будеш могао да подигнеш поглед.',
+		'Говори једноставно, својим речима.',
+	];
 }
 
 /// The flat map containing all translations for locale <sr>.
@@ -9386,21 +9773,216 @@ extension on TranslationsSr {
 			'sermons.title' => 'Моје проповеди',
 			'sermons.add' => 'Нова проповед',
 			'sermons.search' => 'Претражи проповеди…',
-			'sermons.empty' => 'Припреми овде своју следећу поруку: план, стихове, белешке. Затим је проповедај са телефона.',
+			'sermons.empty' => 'Припреми овде своју следећу проповед корак по корак: од избора текста до проповедаонице.',
 			'sermons.none' => 'Ниједна проповед не одговара.',
 			'sermons.untitled' => 'Без наслова',
-			'sermons.starts.title' => 'Почни са',
-			'sermons.starts.message' => 'Порука у три тачке',
-			'sermons.starts.study' => 'Проучавање Библије',
+			'sermons.starts.title' => 'Какву проповед припремаш?',
+			'sermons.starts.advised' => 'Препоручено',
 			'sermons.starts.blank' => 'Празна страница',
-			'sermons.outline.intro' => 'Увод',
-			'sermons.outline.first' => 'Прва тачка',
-			'sermons.outline.second' => 'Друга тачка',
-			'sermons.outline.third' => 'Трећа тачка',
-			'sermons.outline.conclusion' => 'Закључак и позив',
-			'sermons.outline.says' => 'Шта текст каже',
-			'sermons.outline.means' => 'Шта то значи',
-			'sermons.outline.changes' => 'Шта то мења за нас',
+			'sermons.starts.blankText' => 'Пишеш слободно, без корака.',
+			'sermons.method.kinds.expository.name' => 'Изложбена',
+			'sermons.method.kinds.expository.text' => 'Објашњаваш одломак од четири стиха или више. Све тачке и појединости долазе из њега.',
+			'sermons.method.kinds.textual.name' => 'Текстуална',
+			'sermons.method.kinds.textual.text' => 'Полазиш од кратког текста, највише три стиха. Његове речи дају тачке, а остатак Библије их осветљава.',
+			'sermons.method.kinds.topical.name' => 'Тематска',
+			'sermons.method.kinds.topical.text' => 'Полазиш од библијске теме. Свака тачка се ослања на стих, често са другог места.',
+			'sermons.method.prepare' => 'Припрема',
+			'sermons.method.plan' => 'Мој план',
+			'sermons.method.planEmpty' => 'Твој план ће настајати овде, корак по корак.',
+			'sermons.method.credit' => 'По методи Џејмса Браге, „How to Prepare Bible Messages“.',
+			'sermons.method.help' => 'Како се ради',
+			'sermons.method.example' => 'Пример',
+			'sermons.method.advice' => 'Савети',
+			'sermons.method.steps.text.title' => 'Изабери текст',
+			'sermons.method.steps.text.why' => 'Питај Бога шта жели да каже онима који ће те слушати.',
+			'sermons.method.steps.text.tips.0' => 'Помоли се пре избора: носиш Његову поруку, не своју.',
+			'sermons.method.steps.text.tips.1' => 'Мисли на оне који ће доћи: на њихове радости, борбе, питања и на прилику која их окупља.',
+			'sermons.method.steps.text.tips.2' => 'Узми цео одломак, који своју мисао доводи до краја.',
+			'sermons.method.steps.text.tips.3' => 'Боље једна добро речена мисао него неколико тек додирнутих.',
+			'sermons.method.steps.text.example.0' => 'Богослужење на крају године, породице које су виделе Божје дело.',
+			'sermons.method.steps.text.example.1' => 'Текст: Лука 17,11–19, десет губаваца.',
+			'sermons.method.steps.study.title' => 'Проучи текст',
+			'sermons.method.steps.study.why' => 'Тражи шта текст каже пре него што тражиш како да га проповедаш.',
+			'sermons.method.steps.study.tips.0' => 'Прочитај одломак више пута, заједно са оним пре и после њега.',
+			'sermons.method.steps.study.tips.1' => 'Постави му шест питања: ко, шта, када, где, зашто, како.',
+			'sermons.method.steps.study.tips.2' => 'Забележи речи које носе смисао и оне које се понављају.',
+			'sermons.method.steps.study.tips.3' => 'Нека Библија објашњава Библију: тражи стихове који говоре о истом.',
+			'sermons.method.steps.study.tips.4' => 'Записуј све. После ћеш изабрати оно што служи твојој проповеди.',
+			'sermons.method.steps.study.example.0' => 'Ко: десет губаваца, међу њима Самарјанин, и Исус.',
+			'sermons.method.steps.study.example.1' => 'Шта: вичу, слушају, бивају исцељени; враћа се само један.',
+			'sermons.method.steps.study.example.2' => 'Контекст: губавац је живео далеко од породице и богослужења.',
+			'sermons.method.steps.truth.title' => 'Нађи средишњу истину',
+			'sermons.method.steps.truth.why' => 'Проповед носи једну велику истину. Све остало расте из ње.',
+			'sermons.method.steps.truth.tips.0' => 'Предмет: о чему говори одломак? Допуна: шта о томе каже?',
+			'sermons.method.steps.truth.tips.1' => 'Споји их у једну реченицу: то је идеја текста.',
+			'sermons.method.steps.truth.tips.2' => 'Изведи из ње тезу: истину коју овај текст говори свима и у свако време.',
+			'sermons.method.steps.truth.tips.3' => 'Напиши је у садашњем времену, простом потврдном реченицом, без заповести и без питања.',
+			'sermons.method.steps.truth.tips.4' => 'Не наводи места ни имена, осим Божјих, и још не најављуј тачке.',
+			'sermons.method.steps.truth.example.0' => 'Предмет: пут исцељеног. Допуна: води од вапаја до обожавања.',
+			'sermons.method.steps.truth.example.1' => 'Идеја текста: десет губаваца вапи Исусу и бива исцељено, само један се враћа да Га обожава.',
+			'sermons.method.steps.truth.example.2' => 'Теза: примљена благодат води нас да обожавамо Онога који је даје.',
+			'sermons.method.steps.outline.title' => 'Направи план',
+			'sermons.method.steps.outline.why' => 'Постави тези питање: твоје тачке су одговори на њега.',
+			'sermons.method.steps.outline.tips.0' => 'Изабери прецизну кључну реч која одговара свим тачкама. Никад „ствари“.',
+			'sermons.method.steps.outline.tips.1' => 'Стави је у реченицу која води од тезе до прве тачке.',
+			'sermons.method.steps.outline.tips.2' => 'Најмање две тачке, највише седам; три до пет су скоро увек довољне.',
+			'sermons.method.steps.outline.tips.3' => 'Свака тачка носи једну мисао, различиту од других, и гура проповед напред.',
+			'sermons.method.steps.outline.tips.4' => 'Дај им исти облик: лакше се памте.',
+			'sermons.method.steps.outline.tips.5' => 'Подтачке изводи из њихове тачке, највише три или четири.',
+			'sermons.method.steps.outline.example.0' => 'Питање: како нас благодат води до обожавања?',
+			'sermons.method.steps.outline.example.1' => 'Кључна реч: кораци. Прелаз: овај извештај нас води кроз три корака.',
+			'sermons.method.steps.outline.example.2' => 'I. Вапити Исусу у својој беди. II. Послушати Његову реч пре него што видимо. III. Вратити се и дати Му славу.',
+			'sermons.method.steps.develop.title' => 'Разради тачке',
+			'sermons.method.steps.develop.why' => 'Дај свакој тачки оно што помаже да буде схваћена, да јој се верује и да се живи.',
+			'sermons.method.steps.develop.tips.0' => 'Прво објасни: контекст, речи, обичаје, друге стихове.',
+			'sermons.method.steps.develop.tips.1' => 'Докажи Библијом, расуђивањем, поузданим сведочанством.',
+			'sermons.method.steps.develop.tips.2' => 'Цитирај мало, кратко и тачно, и реци кога.',
+			'sermons.method.steps.develop.tips.3' => 'Илуструј да осветлиш: јасна, истинита, кратка слика, обично по једна за тачку.',
+			'sermons.method.steps.develop.tips.4' => 'Примени на данашњи живот, конкретно, говорећи „ми“ пре него „ви“.',
+			'sermons.method.steps.develop.tips.5' => 'Избаци оно што је добро, али не служи тези.',
+			'sermons.method.steps.develop.example.0' => 'Објашњење: далеко од свих, губавцима је остао само глас.',
+			'sermons.method.steps.develop.example.1' => 'Илустрација: дете које виче у ноћи зна кога зове.',
+			'sermons.method.steps.develop.example.2' => 'Примена: коју беду још кријемо од Исуса?',
+			'sermons.method.steps.close.title' => 'Закључак, увод, наслов',
+			'sermons.method.steps.close.why' => 'Проповед је сазидана: сада знаш како да је завршиш, отвориш и назовеш.',
+			'sermons.method.steps.close.tips.0' => 'Прво закључак. То је врхунац: ништа ново, неколико реченица које сажимају, дирају и позивају на одговор.',
+			'sermons.method.steps.close.tips.1' => 'Пажљиво изабери последње речи и стани када је готово.',
+			'sermons.method.steps.close.tips.2' => 'Затим увод. Кратак, буди занимање и води ка тези.',
+			'sermons.method.steps.close.tips.3' => 'Пиши кратке реченице, једна мисао у реду.',
+			'sermons.method.steps.close.tips.4' => 'Наслов на крају: кратак, веран тексту, близак животу, достојан Речи.',
+			'sermons.method.steps.close.example.0' => 'Закључак: десеторица су вапила, десеторица исцељена, један се вратио. Хоћемо ли се вратити и ми?',
+			'sermons.method.steps.close.example.1' => 'Увод: дете брзо научи да каже „молим те“, а много спорије „хвала“.',
+			'sermons.method.steps.close.example.2' => 'Наслов: „Где су деветорица?“',
+			'sermons.method.steps.pray.title' => 'Помоли се и припреми се',
+			'sermons.method.steps.pray.why' => 'План је спреман. Остаје да се припреми онај који га носи.',
+			'sermons.method.steps.pray.tips.0' => 'Нека ова порука прво говори теби, и послушај је.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Моли се за оне који ће је чути, поименце ако их знаш.',
+			'sermons.method.steps.pray.tips.2' => 'Ишчитавај план док не будеш могао да подигнеш поглед.',
+			'sermons.method.steps.pray.tips.3' => 'Говори једноставно, својим речима.',
+			'sermons.method.kind' => 'Врста проповеди',
+			'sermons.method.audience' => 'Коме и којом приликом?',
+			'sermons.method.audienceHint' => 'Ко ће доћи и шта проживљава',
+			'sermons.method.text' => 'Текст',
+			'sermons.method.chooseText' => 'Изабери одломак',
+			'sermons.method.topic' => 'Библијска тема',
+			'sermons.method.topicHint' => 'Нпр. Божје опроштење',
+			'sermons.method.details' => 'Где, када, колико дуго?',
+			'sermons.method.study.who' => 'Ко?',
+			'sermons.method.study.whoHint' => 'Ко говори, коме, о коме?',
+			'sermons.method.study.what' => 'Шта?',
+			'sermons.method.study.whatHint' => 'Шта се дешава, шта се говори?',
+			'sermons.method.study.when' => 'Када?',
+			'sermons.method.study.whenHint' => 'После чега и пре чега?',
+			'sermons.method.study.where' => 'Где?',
+			'sermons.method.study.whereHint' => 'На ком месту и шта то мења?',
+			'sermons.method.study.why' => 'Зашто?',
+			'sermons.method.study.whyHint' => 'Из ког разлога, с којим циљем?',
+			'sermons.method.study.how' => 'Како?',
+			'sermons.method.study.howHint' => 'На који начин, којим средством?',
+			'sermons.method.study.words' => 'Речи',
+			'sermons.method.study.wordsHint' => 'Важне и оне које се понављају',
+			'sermons.method.study.context' => 'Контекст',
+			'sermons.method.study.contextHint' => 'Пре, после, историја, обичаји',
+			'sermons.method.study.bible' => 'Шта о томе каже Библија',
+			'sermons.method.study.bibleHint' => 'Главни одломци и шта сваки доноси',
+			'sermons.method.study.contrast' => 'Поређење',
+			'sermons.method.study.contrastHint' => 'Чему је ова тема слична, а чему супротна?',
+			'sermons.method.related' => 'Повезани стихови',
+			'sermons.method.subject' => 'Предмет',
+			'sermons.method.subjectHint' => 'О чему говори овај одломак?',
+			'sermons.method.complement' => 'Допуна',
+			'sermons.method.complementHint' => 'Шта о томе каже?',
+			'sermons.method.idea' => 'Идеја текста',
+			'sermons.method.ideaHint' => 'Предмет и допуна у једној реченици',
+			'sermons.method.proposition' => 'Теза',
+			'sermons.method.propositionHint' => 'Истина коју овај текст говори свима и данас',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} реч од ${max}', few: '${n} речи од ${max}', other: '${n} речи од ${max}', ), 
+			'sermons.method.question' => 'Упитна реченица',
+			'sermons.method.questionHint' => 'Зашто? Како? Које?',
+			'sermons.method.keyword' => 'Кључна реч',
+			'sermons.method.keywordHint' => 'Шта су све твоје тачке',
+			'sermons.method.keywords.0' => 'разлози',
+			'sermons.method.keywords.1' => 'кораци',
+			'sermons.method.keywords.2' => 'истине',
+			'sermons.method.keywords.3' => 'поуке',
+			'sermons.method.keywords.4' => 'обећања',
+			'sermons.method.keywords.5' => 'услови',
+			'sermons.method.keywords.6' => 'средства',
+			'sermons.method.keywords.7' => 'докази',
+			'sermons.method.keywords.8' => 'знаци',
+			'sermons.method.keywords.9' => 'узроци',
+			'sermons.method.keywords.10' => 'плодови',
+			'sermons.method.keywords.11' => 'опасности',
+			'sermons.method.keywords.12' => 'препреке',
+			'sermons.method.keywords.13' => 'дужности',
+			'sermons.method.keywords.14' => 'примери',
+			'sermons.method.keywords.15' => 'потребе',
+			'sermons.method.keywords.16' => 'повластице',
+			'sermons.method.keywords.17' => 'одговори',
+			'sermons.method.vagueWords.0' => 'ствари',
+			'sermons.method.vagueWords.1' => 'ствар',
+			'sermons.method.vagueWords.2' => 'нешто',
+			'sermons.method.vagueWords.3' => 'тачке',
+			'sermons.method.unity' => ({required Object word}) => 'Провера јединства: „${word}“ – да ли су то све твоје тачке?',
+			'sermons.method.transition' => 'Прелазна реченица',
+			'sermons.method.transitionHint' => 'Води ка првој тачки, с кључном речју',
+			'sermons.method.pointHint' => 'Једна мисао у краткој реченици',
+			'sermons.method.subpoint' => 'Подтачка',
+			'sermons.method.support' => 'Стих као потпора',
+			'sermons.method.addPoint' => 'Додај тачку',
+			'sermons.method.up' => 'Горе',
+			'sermons.method.down' => 'Доле',
+			'sermons.method.toPoint' => ({required Object n}) => 'Прелаз ка тачки ${n}',
+			'sermons.method.toConclusion' => 'Прелаз ка закључку',
+			'sermons.method.toHint' => 'Реченица с кључном речју',
+			'sermons.method.noPoints' => 'Прво напиши тачке у кораку „Направи план“.',
+			'sermons.method.introduction' => 'Увод',
+			'sermons.method.conclusion' => 'Закључак',
+			'sermons.method.blocks.text' => 'Реченица',
+			'sermons.method.blocks.textHint' => 'Кратка реченица, једна мисао',
+			'sermons.method.blocks.explanation' => 'Објашњење',
+			'sermons.method.blocks.explanationHint' => 'Шта текст жели да каже',
+			'sermons.method.blocks.argument' => 'Аргумент',
+			'sermons.method.blocks.argumentHint' => 'Шта показује да је то истина',
+			'sermons.method.blocks.quote' => 'Цитат',
+			'sermons.method.blocks.quoteHint' => 'Туђе речи, са именом аутора',
+			'sermons.method.blocks.illustration' => 'Илустрација',
+			'sermons.method.blocks.illustrationHint' => 'Слика, чињеница, кратка прича',
+			'sermons.method.blocks.application' => 'Примена',
+			'sermons.method.blocks.applicationHint' => 'Шта то мења у нашем животу',
+			'sermons.method.blocks.recap' => 'Рекапитулација',
+			'sermons.method.blocks.recapHint' => 'Твоје тачке још једном, у неколико речи',
+			'sermons.method.blocks.motivation' => 'Мотивација',
+			'sermons.method.blocks.motivationHint' => 'Шта буди жељу да се одговори Богу',
+			'sermons.method.ready.prayed' => 'Молим се за ову проповед и за оне који ће је чути.',
+			'sermons.method.ready.lived' => 'Ова порука говори мени и спроводим је у дело.',
+			'sermons.method.ready.people' => 'Знам коме ћу говорити и шта ти људи проживљавају.',
+			'sermons.method.ready.spirit' => 'Уздам се у Светог Духа, а не у своју снагу.',
+			'sermons.method.prayer' => 'Моја молитва',
+			'sermons.method.prayerHint' => 'Господе…',
+			'sermons.method.review' => 'Прегледај своју проповед',
+			'sermons.method.reviewOk' => 'Нема примедби. Проповедај Реч!',
+			'sermons.method.advices.textLong' => 'Текстуална проповед полази од кратког текста, највише три стиха. За овај одломак радије изабери изложбену.',
+			'sermons.method.advices.textShort' => 'Изложбена проповед тражи одломак од најмање четири стиха.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Теза је дугачка: скрати је, граница броја речи је ${max}.',
+			'sermons.method.advices.propositionQuestion' => 'Твоја теза поставља питање: радије изреци истину.',
+			'sermons.method.advices.propositionSeveral' => 'Задржи у тези само једну реченицу, дакле једну мисао.',
+			'sermons.method.advices.keywordVague' => 'Кључна реч је нејасна: узми ону која каже шта су твоје тачке.',
+			'sermons.method.advices.keywordMissing' => 'У прелазној реченици нема кључне речи.',
+			'sermons.method.advices.pointsFew' => 'Потребне су најмање две тачке да подупру тезу.',
+			'sermons.method.advices.pointsMany' => 'Више од седам тачака се не памти: споји их.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Више од четири подтачке: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Без стиха као потпоре: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Још није разрађено: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Без објашњења: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Без илустрације: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Без примене: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Много дуже од осталих: ${points}',
+			'sermons.method.advices.introductionLong' => 'Увод је дугачак: брже пређи на тему.',
+			'sermons.method.advices.conclusionLong' => 'Закључак је дугачак: довољно је неколико реченица.',
+			'sermons.method.advices.titleLong' => 'Наслов је дугачак: до десет речи се боље памти.',
 			'sermons.titleHint' => 'Наслов поруке',
 			'sermons.placeHint' => 'Где? (необавезно)',
 			'sermons.pointHint' => 'Наслов овог дела',
@@ -9469,8 +10051,6 @@ extension on TranslationsSr {
 			'finances.envelopes.utilities' => 'Рачуни',
 			'finances.envelopes.leisure' => 'Изласци',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Приходи',
 			'finances.titheAhead' => 'Десетак: унапред',
 			'finances.left' => ({required Object amount}) => 'Преостало ${amount}',
@@ -9790,6 +10370,8 @@ extension on TranslationsSr {
 			'finances.categoryWords.education.6' => 'обука',
 			'finances.categoryWords.education.7' => 'студије',
 			'finances.categoryWords.family.0' => 'породица',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.1' => 'родитељи',
 			'finances.categoryWords.family.2' => 'рођаци',
 			'finances.categoryWords.family.3' => 'подршка',
@@ -9983,8 +10565,6 @@ extension on TranslationsSr {
 			'journey.steps.lyricsShared.title' => 'Подељена песма',
 			'journey.steps.lyricsShared.text' => 'Подели текст једне песме.',
 			'journey.steps.firstSoul.title' => 'Сејач',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'Прати своју прву душу.',
 			'journey.steps.tenSouls.title' => 'Десет праћених душа',
 			'journey.steps.tenSouls.text' => 'Прати 10 људи у праћењу душа.',
@@ -10304,6 +10884,8 @@ extension on TranslationsSr {
 			'donation.give' => ({required Object amount}) => 'Дај ${amount}',
 			'donation.giveCard' => ({required Object amount}) => 'Дај ${amount} картицом',
 			'donation.unavailable' => 'Плаћање тренутно није доступно. Покушај поново касније.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.waitingSlow' => 'Још чекамо. Твој дар биће евидентиран чим уплата стигне, чак и ако затвориш ову страницу.',
 			'donation.waitingCard' => 'Унеси своју картицу на безбедној страници за плаћање. Твој дар се овде потврђује чим уплата буде примљена.',
 			'donation.thanksTitle' => 'Хвала ти на твом дару!',

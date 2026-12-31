@@ -2347,11 +2347,11 @@ class _Translations$sermons$ru extends Translations$sermons$fr {
 	@override String get title => 'Мои проповеди';
 	@override String get add => 'Новая проповедь';
 	@override String get search => 'Найти проповедь…';
-	@override String get empty => 'Подготовь здесь своё следующее послание: план, стихи, заметки. А потом проповедуй прямо с телефона.';
+	@override String get empty => 'Готовь здесь свою следующую проповедь шаг за шагом: от выбора текста до кафедры.';
 	@override String get none => 'Подходящих проповедей нет.';
 	@override String get untitled => 'Без названия';
 	@override late final _Translations$sermons$starts$ru starts = _Translations$sermons$starts$ru._(_root);
-	@override late final _Translations$sermons$outline$ru outline = _Translations$sermons$outline$ru._(_root);
+	@override late final _Translations$sermons$method$ru method = _Translations$sermons$method$ru._(_root);
 	@override String get titleHint => 'Название послания';
 	@override String get placeHint => 'Где? (необязательно)';
 	@override String get pointHint => 'Название этой части';
@@ -4956,27 +4956,104 @@ class _Translations$sermons$starts$ru extends Translations$sermons$starts$fr {
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Начать с';
-	@override String get message => 'Послание из трёх пунктов';
-	@override String get study => 'Изучение Библии';
+	@override String get title => 'Какую проповедь ты готовишь?';
+	@override String get advised => 'Советуем';
 	@override String get blank => 'Чистая страница';
+	@override String get blankText => 'Пишешь свободно, без шагов.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$ru extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$ru extends Translations$sermons$method$fr {
+	_Translations$sermons$method$ru._(TranslationsRu root) : this._root = root, super.internal(root);
 
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Введение';
-	@override String get first => 'Первый пункт';
-	@override String get second => 'Второй пункт';
-	@override String get third => 'Третий пункт';
-	@override String get conclusion => 'Заключение и призыв';
-	@override String get says => 'Что говорит текст';
-	@override String get means => 'Что это значит';
-	@override String get changes => 'Что это меняет для нас';
+	@override late final _Translations$sermons$method$kinds$ru kinds = _Translations$sermons$method$kinds$ru._(_root);
+	@override String get prepare => 'Подготовка';
+	@override String get plan => 'Мой план';
+	@override String get planEmpty => 'Твой план будет появляться здесь, шаг за шагом.';
+	@override String get credit => 'По методу Джеймса Браги, «How to Prepare Bible Messages».';
+	@override String get help => 'Как это делать';
+	@override String get example => 'Пример';
+	@override String get advice => 'Советы';
+	@override late final _Translations$sermons$method$steps$ru steps = _Translations$sermons$method$steps$ru._(_root);
+	@override String get kind => 'Тип проповеди';
+	@override String get audience => 'Кому и по какому поводу?';
+	@override String get audienceHint => 'Кто придёт и чем они живут';
+	@override String get text => 'Текст';
+	@override String get chooseText => 'Выбрать отрывок';
+	@override String get topic => 'Библейская тема';
+	@override String get topicHint => 'Напр.: Божье прощение';
+	@override String get details => 'Где, когда, сколько времени?';
+	@override late final _Translations$sermons$method$study$ru study = _Translations$sermons$method$study$ru._(_root);
+	@override String get related => 'Связанные стихи';
+	@override String get subject => 'Предмет';
+	@override String get subjectHint => 'О чём этот отрывок?';
+	@override String get complement => 'Дополнение';
+	@override String get complementHint => 'Что он об этом говорит?';
+	@override String get idea => 'Идея текста';
+	@override String get ideaHint => 'Предмет и дополнение одним предложением';
+	@override String get proposition => 'Тезис';
+	@override String get propositionHint => 'Истина, которую этот текст говорит всем и сегодня';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: '${n} слово из ${max}',
+		few: '${n} слова из ${max}',
+		many: '${n} слов из ${max}',
+		other: '${n} слова из ${max}',
+	);
+	@override String get question => 'Вопросительное предложение';
+	@override String get questionHint => 'Почему? Как? Какие?';
+	@override String get keyword => 'Ключевое слово';
+	@override String get keywordHint => 'Чем являются все твои пункты';
+	@override List<String> get keywords => [
+		'причины',
+		'шаги',
+		'истины',
+		'уроки',
+		'обещания',
+		'условия',
+		'средства',
+		'доказательства',
+		'признаки',
+		'источники',
+		'плоды',
+		'опасности',
+		'препятствия',
+		'обязанности',
+		'примеры',
+		'нужды',
+		'преимущества',
+		'ответы',
+	];
+	@override List<String> get vagueWords => [
+		'вещи',
+		'вещь',
+		'штуки',
+		'пункты',
+	];
+	@override String unity({required Object word}) => 'Проверка единства: «${word}» — все ли твои пункты это?';
+	@override String get transition => 'Переходное предложение';
+	@override String get transitionHint => 'Ведёт к первому пункту, с ключевым словом';
+	@override String get pointHint => 'Одна мысль в короткой фразе';
+	@override String get subpoint => 'Подпункт';
+	@override String get support => 'Стих в подтверждение';
+	@override String get addPoint => 'Добавить пункт';
+	@override String get up => 'Выше';
+	@override String get down => 'Ниже';
+	@override String toPoint({required Object n}) => 'Переход к пункту ${n}';
+	@override String get toConclusion => 'Переход к заключению';
+	@override String get toHint => 'Фраза с ключевым словом';
+	@override String get noPoints => 'Сначала запиши пункты на шаге «Построй план».';
+	@override String get introduction => 'Вступление';
+	@override String get conclusion => 'Заключение';
+	@override late final _Translations$sermons$method$blocks$ru blocks = _Translations$sermons$method$blocks$ru._(_root);
+	@override late final _Translations$sermons$method$ready$ru ready = _Translations$sermons$method$ready$ru._(_root);
+	@override String get prayer => 'Моя молитва';
+	@override String get prayerHint => 'Господи…';
+	@override String get review => 'Перечитать проповедь';
+	@override String get reviewOk => 'Замечаний нет. Проповедуй Слово!';
+	@override late final _Translations$sermons$method$advices$ru advices = _Translations$sermons$method$advices$ru._(_root);
 }
 
 // Path: finances.envelopes
@@ -6402,6 +6479,129 @@ class _Translations$meditation$fire$fields$ru extends Translations$meditation$fi
 	@override String get ask => 'Я прошу…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$ru extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$ru expository = _Translations$sermons$method$kinds$expository$ru._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$ru textual = _Translations$sermons$method$kinds$textual$ru._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$ru topical = _Translations$sermons$method$kinds$topical$ru._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$ru extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$ru text = _Translations$sermons$method$steps$text$ru._(_root);
+	@override late final _Translations$sermons$method$steps$study$ru study = _Translations$sermons$method$steps$study$ru._(_root);
+	@override late final _Translations$sermons$method$steps$truth$ru truth = _Translations$sermons$method$steps$truth$ru._(_root);
+	@override late final _Translations$sermons$method$steps$outline$ru outline = _Translations$sermons$method$steps$outline$ru._(_root);
+	@override late final _Translations$sermons$method$steps$develop$ru develop = _Translations$sermons$method$steps$develop$ru._(_root);
+	@override late final _Translations$sermons$method$steps$close$ru close = _Translations$sermons$method$steps$close$ru._(_root);
+	@override late final _Translations$sermons$method$steps$pray$ru pray = _Translations$sermons$method$steps$pray$ru._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$ru extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Кто?';
+	@override String get whoHint => 'Кто говорит, кому, о ком?';
+	@override String get what => 'Что?';
+	@override String get whatHint => 'Что происходит, что говорят?';
+	@override String get when => 'Когда?';
+	@override String get whenHint => 'После чего и перед чем?';
+	@override String get where => 'Где?';
+	@override String get whereHint => 'В каком месте и что это меняет?';
+	@override String get why => 'Почему?';
+	@override String get whyHint => 'По какой причине, с какой целью?';
+	@override String get how => 'Как?';
+	@override String get howHint => 'Каким образом, каким путём?';
+	@override String get words => 'Слова';
+	@override String get wordsHint => 'Важные и повторяющиеся';
+	@override String get context => 'Контекст';
+	@override String get contextHint => 'До, после, история, обычаи';
+	@override String get bible => 'Что говорит об этом Библия';
+	@override String get bibleHint => 'Главные места и что даёт каждое';
+	@override String get contrast => 'Сравнение';
+	@override String get contrastHint => 'На что похожа эта тема, чему противостоит?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$ru extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Фраза';
+	@override String get textHint => 'Короткая фраза, одна мысль';
+	@override String get explanation => 'Объяснение';
+	@override String get explanationHint => 'Что хочет сказать текст';
+	@override String get argument => 'Довод';
+	@override String get argumentHint => 'Что показывает, что это правда';
+	@override String get quote => 'Цитата';
+	@override String get quoteHint => 'Чужие слова, с именем автора';
+	@override String get illustration => 'Иллюстрация';
+	@override String get illustrationHint => 'Образ, факт, короткая история';
+	@override String get application => 'Применение';
+	@override String get applicationHint => 'Что это меняет в нашей жизни';
+	@override String get recap => 'Повторение';
+	@override String get recapHint => 'Твои пункты ещё раз, в нескольких словах';
+	@override String get motivation => 'Побуждение';
+	@override String get motivationHint => 'Что вызывает желание ответить Богу';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$ru extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Я молюсь об этой проповеди и о тех, кто её услышит.';
+	@override String get lived => 'Эта проповедь говорит со мной, и я живу по ней.';
+	@override String get people => 'Я знаю, к кому обращаюсь и чем эти люди живут.';
+	@override String get spirit => 'Я полагаюсь на Святого Духа, а не на свои силы.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$ru extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Текстуальная проповедь берёт короткий текст, не больше трёх стихов. Для этого отрывка лучше выбрать разъяснительную.';
+	@override String get textShort => 'Разъяснительной проповеди нужен отрывок хотя бы из четырёх стихов.';
+	@override String propositionLong({required Object max}) => 'Тезис длинный: сократи его, чтобы слов было не больше ${max}.';
+	@override String get propositionQuestion => 'В тезисе вопрос: лучше утверждай истину.';
+	@override String get propositionSeveral => 'Оставь в тезисе одно предложение, то есть одну мысль.';
+	@override String get keywordVague => 'Ключевое слово расплывчато: возьми такое, что называет твои пункты.';
+	@override String get keywordMissing => 'В переходном предложении нет ключевого слова.';
+	@override String get pointsFew => 'Чтобы поддержать тезис, нужно хотя бы два пункта.';
+	@override String get pointsMany => 'Больше семи пунктов не запомнить: объедини их.';
+	@override String subpointsMany({required Object points}) => 'Больше четырёх подпунктов: ${points}';
+	@override String supportMissing({required Object points}) => 'Без стиха в подтверждение: ${points}';
+	@override String pointEmpty({required Object points}) => 'Ещё не раскрыто: ${points}';
+	@override String noExplanation({required Object points}) => 'Без объяснения: ${points}';
+	@override String noIllustration({required Object points}) => 'Без иллюстрации: ${points}';
+	@override String noApplication({required Object points}) => 'Без применения: ${points}';
+	@override String unbalanced({required Object points}) => 'Намного длиннее остальных: ${points}';
+	@override String get introductionLong => 'Вступление длинное: быстрее переходи к теме.';
+	@override String get conclusionLong => 'Заключение длинное: достаточно нескольких фраз.';
+	@override String get titleLong => 'Название длинное: до десяти слов запоминается лучше.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$ru extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -7063,6 +7263,194 @@ class _Translations$tour$steps$notificationsInbox$ru extends Translations$tour$s
 	// Translations
 	@override String get title => 'Объявления';
 	@override String get text => 'Новости от твоих руководителей приходят сюда, с изображениями и PDF.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$ru extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Разъяснительная';
+	@override String get text => 'Объясняешь отрывок из четырёх стихов и больше. Все пункты и детали берутся из него.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$ru extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Текстуальная';
+	@override String get text => 'Берёшь короткий текст, не больше трёх стихов. Его слова дают пункты, а остальная Библия их освещает.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$ru extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Тематическая';
+	@override String get text => 'Берёшь библейскую тему. Каждый пункт опирается на стих, часто из другого места.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$ru extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Выбери текст';
+	@override String get why => 'Спроси Бога, что Он хочет сказать тем, кто будет тебя слушать.';
+	@override List<String> get tips => [
+		'Помолись, прежде чем выбирать: ты несёшь Его весть, а не свою.',
+		'Подумай о тех, кто придёт: об их радостях, борьбе, вопросах, о поводе, который их собрал.',
+		'Бери целый отрывок, в котором мысль доведена до конца.',
+		'Лучше одна мысль, сказанная хорошо, чем несколько задетых вскользь.',
+	];
+	@override List<String> get example => [
+		'Служение в конце года; семьи, которые видели Божьи дела.',
+		'Текст: Луки 17:11–19, десять прокажённых.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$ru extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Изучи текст';
+	@override String get why => 'Пойми, что говорит текст, прежде чем искать, как его проповедовать.';
+	@override List<String> get tips => [
+		'Прочти отрывок несколько раз, вместе с тем, что до и после него.',
+		'Задай ему шесть вопросов: кто, что, когда, где, почему, как.',
+		'Отметь слова, несущие смысл, и те, что повторяются.',
+		'Пусть Библия объясняет Библию: ищи стихи, которые говорят о том же.',
+		'Записывай всё. Потом выберешь то, что служит твоей проповеди.',
+	];
+	@override List<String> get example => [
+		'Кто: десять прокажённых, среди них самарянин, и Иисус.',
+		'Что: они кричат, слушаются, исцеляются; возвращается только один.',
+		'Контекст: прокажённый жил вдали от семьи и богослужения.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$ru extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Найди главную истину';
+	@override String get why => 'В проповеди одна большая истина. Всё остальное растёт из неё.';
+	@override List<String> get tips => [
+		'Предмет: о чём говорит отрывок? Дополнение: что он об этом говорит?',
+		'Соедини их в одно предложение: это идея текста.',
+		'Выведи из неё тезис: истину, которую этот текст говорит всем и во все времена.',
+		'Запиши его в настоящем времени, простым утвердительным предложением, без приказа и вопроса.',
+		'Не называй мест и имён, кроме Божьих, и пока не объявляй пункты.',
+	];
+	@override List<String> get example => [
+		'Предмет: путь исцелённого. Дополнение: он идёт от крика к поклонению.',
+		'Идея текста: десять прокажённых взывают к Иисусу и исцеляются, только один возвращается поклониться Ему.',
+		'Тезис: полученная благодать ведёт нас к поклонению Тому, Кто её даёт.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$ru extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Построй план';
+	@override String get why => 'Задай тезису вопрос: твои пункты — ответы на него.';
+	@override List<String> get tips => [
+		'Выбери точное ключевое слово, подходящее ко всем пунктам. Только не «вещи».',
+		'Поставь его в предложение, которое ведёт от тезиса к первому пункту.',
+		'Пунктов не меньше двух и не больше семи; почти всегда хватает трёх–пяти.',
+		'В каждом пункте одна мысль, отличная от других, и она двигает проповедь вперёд.',
+		'Дай им одинаковую форму: так они лучше запомнятся.',
+		'Подпункты бери из самого пункта, не больше трёх-четырёх.',
+	];
+	@override List<String> get example => [
+		'Вопрос: как благодать приводит нас к поклонению?',
+		'Ключевое слово: шаги. Переход: этот рассказ ведёт нас тремя шагами.',
+		'I. Взывать к Иисусу в своей беде. II. Послушаться Его слова, ещё не видя. III. Вернуться и воздать Ему славу.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$ru extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Раскрой пункты';
+	@override String get why => 'Дай каждому пункту всё, чтобы его поняли, поверили ему и жили им.';
+	@override List<String> get tips => [
+		'Сначала объясни: контекст, слова, обычаи, другие стихи.',
+		'Докажи Библией, рассуждением, надёжным свидетельством.',
+		'Цитируй мало, коротко и точно, называя автора.',
+		'Иллюстрируй, чтобы прояснить: ясный, правдивый, короткий образ, обычно по одному на пункт.',
+		'Применяй к сегодняшней жизни, конкретно, говоря «мы», а не «вы».',
+		'Убери то, что хорошо, но не служит тезису.',
+	];
+	@override List<String> get example => [
+		'Объяснение: вдали от всех у прокажённых остался только голос.',
+		'Иллюстрация: ребёнок, кричащий в ночи, знает, кого он зовёт.',
+		'Применение: какую беду мы всё ещё прячем от Иисуса?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$ru extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Заключение, вступление, название';
+	@override String get why => 'Проповедь построена: теперь ясно, как её закончить, начать и назвать.';
+	@override List<String> get tips => [
+		'Сначала заключение. Это вершина: ничего нового, несколько фраз, которые подводят итог, трогают и зовут ответить.',
+		'Тщательно выбери последние слова и остановись, когда всё сказано.',
+		'Потом вступление. Короткое, оно пробуждает интерес и ведёт к тезису.',
+		'Пиши короткими фразами, по одной мысли в строке.',
+		'Название в последнюю очередь: короткое, верное тексту, близкое к жизни, достойное Слова.',
+	];
+	@override List<String> get example => [
+		'Заключение: десять кричали, десять исцелились, вернулся один. Вернёмся ли мы?',
+		'Вступление: ребёнок быстро учится говорить «пожалуйста» и куда медленнее — «спасибо».',
+		'Название: «Где же девять?»',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$ru extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Помолись и приготовься';
+	@override String get why => 'План готов. Осталось приготовить того, кто его понесёт.';
+	@override List<String> get tips => [
+		'Пусть эта проповедь сначала поговорит с тобой, и послушайся её.',
+		'Молись о тех, кто её услышит, по именам, если знаешь их.',
+		'Перечитывай план, пока не сможешь поднимать от него глаза.',
+		'Говори просто, своими словами.',
+	];
 }
 
 /// The flat map containing all translations for locale <ru>.
@@ -9558,21 +9946,216 @@ extension on TranslationsRu {
 			'sermons.title' => 'Мои проповеди',
 			'sermons.add' => 'Новая проповедь',
 			'sermons.search' => 'Найти проповедь…',
-			'sermons.empty' => 'Подготовь здесь своё следующее послание: план, стихи, заметки. А потом проповедуй прямо с телефона.',
+			'sermons.empty' => 'Готовь здесь свою следующую проповедь шаг за шагом: от выбора текста до кафедры.',
 			'sermons.none' => 'Подходящих проповедей нет.',
 			'sermons.untitled' => 'Без названия',
-			'sermons.starts.title' => 'Начать с',
-			'sermons.starts.message' => 'Послание из трёх пунктов',
-			'sermons.starts.study' => 'Изучение Библии',
+			'sermons.starts.title' => 'Какую проповедь ты готовишь?',
+			'sermons.starts.advised' => 'Советуем',
 			'sermons.starts.blank' => 'Чистая страница',
-			'sermons.outline.intro' => 'Введение',
-			'sermons.outline.first' => 'Первый пункт',
-			'sermons.outline.second' => 'Второй пункт',
-			'sermons.outline.third' => 'Третий пункт',
-			'sermons.outline.conclusion' => 'Заключение и призыв',
-			'sermons.outline.says' => 'Что говорит текст',
-			'sermons.outline.means' => 'Что это значит',
-			'sermons.outline.changes' => 'Что это меняет для нас',
+			'sermons.starts.blankText' => 'Пишешь свободно, без шагов.',
+			'sermons.method.kinds.expository.name' => 'Разъяснительная',
+			'sermons.method.kinds.expository.text' => 'Объясняешь отрывок из четырёх стихов и больше. Все пункты и детали берутся из него.',
+			'sermons.method.kinds.textual.name' => 'Текстуальная',
+			'sermons.method.kinds.textual.text' => 'Берёшь короткий текст, не больше трёх стихов. Его слова дают пункты, а остальная Библия их освещает.',
+			'sermons.method.kinds.topical.name' => 'Тематическая',
+			'sermons.method.kinds.topical.text' => 'Берёшь библейскую тему. Каждый пункт опирается на стих, часто из другого места.',
+			'sermons.method.prepare' => 'Подготовка',
+			'sermons.method.plan' => 'Мой план',
+			'sermons.method.planEmpty' => 'Твой план будет появляться здесь, шаг за шагом.',
+			'sermons.method.credit' => 'По методу Джеймса Браги, «How to Prepare Bible Messages».',
+			'sermons.method.help' => 'Как это делать',
+			'sermons.method.example' => 'Пример',
+			'sermons.method.advice' => 'Советы',
+			'sermons.method.steps.text.title' => 'Выбери текст',
+			'sermons.method.steps.text.why' => 'Спроси Бога, что Он хочет сказать тем, кто будет тебя слушать.',
+			'sermons.method.steps.text.tips.0' => 'Помолись, прежде чем выбирать: ты несёшь Его весть, а не свою.',
+			'sermons.method.steps.text.tips.1' => 'Подумай о тех, кто придёт: об их радостях, борьбе, вопросах, о поводе, который их собрал.',
+			'sermons.method.steps.text.tips.2' => 'Бери целый отрывок, в котором мысль доведена до конца.',
+			'sermons.method.steps.text.tips.3' => 'Лучше одна мысль, сказанная хорошо, чем несколько задетых вскользь.',
+			'sermons.method.steps.text.example.0' => 'Служение в конце года; семьи, которые видели Божьи дела.',
+			'sermons.method.steps.text.example.1' => 'Текст: Луки 17:11–19, десять прокажённых.',
+			'sermons.method.steps.study.title' => 'Изучи текст',
+			'sermons.method.steps.study.why' => 'Пойми, что говорит текст, прежде чем искать, как его проповедовать.',
+			'sermons.method.steps.study.tips.0' => 'Прочти отрывок несколько раз, вместе с тем, что до и после него.',
+			'sermons.method.steps.study.tips.1' => 'Задай ему шесть вопросов: кто, что, когда, где, почему, как.',
+			'sermons.method.steps.study.tips.2' => 'Отметь слова, несущие смысл, и те, что повторяются.',
+			'sermons.method.steps.study.tips.3' => 'Пусть Библия объясняет Библию: ищи стихи, которые говорят о том же.',
+			'sermons.method.steps.study.tips.4' => 'Записывай всё. Потом выберешь то, что служит твоей проповеди.',
+			'sermons.method.steps.study.example.0' => 'Кто: десять прокажённых, среди них самарянин, и Иисус.',
+			'sermons.method.steps.study.example.1' => 'Что: они кричат, слушаются, исцеляются; возвращается только один.',
+			'sermons.method.steps.study.example.2' => 'Контекст: прокажённый жил вдали от семьи и богослужения.',
+			'sermons.method.steps.truth.title' => 'Найди главную истину',
+			'sermons.method.steps.truth.why' => 'В проповеди одна большая истина. Всё остальное растёт из неё.',
+			'sermons.method.steps.truth.tips.0' => 'Предмет: о чём говорит отрывок? Дополнение: что он об этом говорит?',
+			'sermons.method.steps.truth.tips.1' => 'Соедини их в одно предложение: это идея текста.',
+			'sermons.method.steps.truth.tips.2' => 'Выведи из неё тезис: истину, которую этот текст говорит всем и во все времена.',
+			'sermons.method.steps.truth.tips.3' => 'Запиши его в настоящем времени, простым утвердительным предложением, без приказа и вопроса.',
+			'sermons.method.steps.truth.tips.4' => 'Не называй мест и имён, кроме Божьих, и пока не объявляй пункты.',
+			'sermons.method.steps.truth.example.0' => 'Предмет: путь исцелённого. Дополнение: он идёт от крика к поклонению.',
+			'sermons.method.steps.truth.example.1' => 'Идея текста: десять прокажённых взывают к Иисусу и исцеляются, только один возвращается поклониться Ему.',
+			'sermons.method.steps.truth.example.2' => 'Тезис: полученная благодать ведёт нас к поклонению Тому, Кто её даёт.',
+			'sermons.method.steps.outline.title' => 'Построй план',
+			'sermons.method.steps.outline.why' => 'Задай тезису вопрос: твои пункты — ответы на него.',
+			'sermons.method.steps.outline.tips.0' => 'Выбери точное ключевое слово, подходящее ко всем пунктам. Только не «вещи».',
+			'sermons.method.steps.outline.tips.1' => 'Поставь его в предложение, которое ведёт от тезиса к первому пункту.',
+			'sermons.method.steps.outline.tips.2' => 'Пунктов не меньше двух и не больше семи; почти всегда хватает трёх–пяти.',
+			'sermons.method.steps.outline.tips.3' => 'В каждом пункте одна мысль, отличная от других, и она двигает проповедь вперёд.',
+			'sermons.method.steps.outline.tips.4' => 'Дай им одинаковую форму: так они лучше запомнятся.',
+			'sermons.method.steps.outline.tips.5' => 'Подпункты бери из самого пункта, не больше трёх-четырёх.',
+			'sermons.method.steps.outline.example.0' => 'Вопрос: как благодать приводит нас к поклонению?',
+			'sermons.method.steps.outline.example.1' => 'Ключевое слово: шаги. Переход: этот рассказ ведёт нас тремя шагами.',
+			'sermons.method.steps.outline.example.2' => 'I. Взывать к Иисусу в своей беде. II. Послушаться Его слова, ещё не видя. III. Вернуться и воздать Ему славу.',
+			'sermons.method.steps.develop.title' => 'Раскрой пункты',
+			'sermons.method.steps.develop.why' => 'Дай каждому пункту всё, чтобы его поняли, поверили ему и жили им.',
+			'sermons.method.steps.develop.tips.0' => 'Сначала объясни: контекст, слова, обычаи, другие стихи.',
+			'sermons.method.steps.develop.tips.1' => 'Докажи Библией, рассуждением, надёжным свидетельством.',
+			'sermons.method.steps.develop.tips.2' => 'Цитируй мало, коротко и точно, называя автора.',
+			'sermons.method.steps.develop.tips.3' => 'Иллюстрируй, чтобы прояснить: ясный, правдивый, короткий образ, обычно по одному на пункт.',
+			'sermons.method.steps.develop.tips.4' => 'Применяй к сегодняшней жизни, конкретно, говоря «мы», а не «вы».',
+			'sermons.method.steps.develop.tips.5' => 'Убери то, что хорошо, но не служит тезису.',
+			'sermons.method.steps.develop.example.0' => 'Объяснение: вдали от всех у прокажённых остался только голос.',
+			'sermons.method.steps.develop.example.1' => 'Иллюстрация: ребёнок, кричащий в ночи, знает, кого он зовёт.',
+			'sermons.method.steps.develop.example.2' => 'Применение: какую беду мы всё ещё прячем от Иисуса?',
+			'sermons.method.steps.close.title' => 'Заключение, вступление, название',
+			'sermons.method.steps.close.why' => 'Проповедь построена: теперь ясно, как её закончить, начать и назвать.',
+			'sermons.method.steps.close.tips.0' => 'Сначала заключение. Это вершина: ничего нового, несколько фраз, которые подводят итог, трогают и зовут ответить.',
+			'sermons.method.steps.close.tips.1' => 'Тщательно выбери последние слова и остановись, когда всё сказано.',
+			'sermons.method.steps.close.tips.2' => 'Потом вступление. Короткое, оно пробуждает интерес и ведёт к тезису.',
+			'sermons.method.steps.close.tips.3' => 'Пиши короткими фразами, по одной мысли в строке.',
+			'sermons.method.steps.close.tips.4' => 'Название в последнюю очередь: короткое, верное тексту, близкое к жизни, достойное Слова.',
+			'sermons.method.steps.close.example.0' => 'Заключение: десять кричали, десять исцелились, вернулся один. Вернёмся ли мы?',
+			'sermons.method.steps.close.example.1' => 'Вступление: ребёнок быстро учится говорить «пожалуйста» и куда медленнее — «спасибо».',
+			'sermons.method.steps.close.example.2' => 'Название: «Где же девять?»',
+			'sermons.method.steps.pray.title' => 'Помолись и приготовься',
+			'sermons.method.steps.pray.why' => 'План готов. Осталось приготовить того, кто его понесёт.',
+			'sermons.method.steps.pray.tips.0' => 'Пусть эта проповедь сначала поговорит с тобой, и послушайся её.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Молись о тех, кто её услышит, по именам, если знаешь их.',
+			'sermons.method.steps.pray.tips.2' => 'Перечитывай план, пока не сможешь поднимать от него глаза.',
+			'sermons.method.steps.pray.tips.3' => 'Говори просто, своими словами.',
+			'sermons.method.kind' => 'Тип проповеди',
+			'sermons.method.audience' => 'Кому и по какому поводу?',
+			'sermons.method.audienceHint' => 'Кто придёт и чем они живут',
+			'sermons.method.text' => 'Текст',
+			'sermons.method.chooseText' => 'Выбрать отрывок',
+			'sermons.method.topic' => 'Библейская тема',
+			'sermons.method.topicHint' => 'Напр.: Божье прощение',
+			'sermons.method.details' => 'Где, когда, сколько времени?',
+			'sermons.method.study.who' => 'Кто?',
+			'sermons.method.study.whoHint' => 'Кто говорит, кому, о ком?',
+			'sermons.method.study.what' => 'Что?',
+			'sermons.method.study.whatHint' => 'Что происходит, что говорят?',
+			'sermons.method.study.when' => 'Когда?',
+			'sermons.method.study.whenHint' => 'После чего и перед чем?',
+			'sermons.method.study.where' => 'Где?',
+			'sermons.method.study.whereHint' => 'В каком месте и что это меняет?',
+			'sermons.method.study.why' => 'Почему?',
+			'sermons.method.study.whyHint' => 'По какой причине, с какой целью?',
+			'sermons.method.study.how' => 'Как?',
+			'sermons.method.study.howHint' => 'Каким образом, каким путём?',
+			'sermons.method.study.words' => 'Слова',
+			'sermons.method.study.wordsHint' => 'Важные и повторяющиеся',
+			'sermons.method.study.context' => 'Контекст',
+			'sermons.method.study.contextHint' => 'До, после, история, обычаи',
+			'sermons.method.study.bible' => 'Что говорит об этом Библия',
+			'sermons.method.study.bibleHint' => 'Главные места и что даёт каждое',
+			'sermons.method.study.contrast' => 'Сравнение',
+			'sermons.method.study.contrastHint' => 'На что похожа эта тема, чему противостоит?',
+			'sermons.method.related' => 'Связанные стихи',
+			'sermons.method.subject' => 'Предмет',
+			'sermons.method.subjectHint' => 'О чём этот отрывок?',
+			'sermons.method.complement' => 'Дополнение',
+			'sermons.method.complementHint' => 'Что он об этом говорит?',
+			'sermons.method.idea' => 'Идея текста',
+			'sermons.method.ideaHint' => 'Предмет и дополнение одним предложением',
+			'sermons.method.proposition' => 'Тезис',
+			'sermons.method.propositionHint' => 'Истина, которую этот текст говорит всем и сегодня',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} слово из ${max}', few: '${n} слова из ${max}', many: '${n} слов из ${max}', other: '${n} слова из ${max}', ), 
+			'sermons.method.question' => 'Вопросительное предложение',
+			'sermons.method.questionHint' => 'Почему? Как? Какие?',
+			'sermons.method.keyword' => 'Ключевое слово',
+			'sermons.method.keywordHint' => 'Чем являются все твои пункты',
+			'sermons.method.keywords.0' => 'причины',
+			'sermons.method.keywords.1' => 'шаги',
+			'sermons.method.keywords.2' => 'истины',
+			'sermons.method.keywords.3' => 'уроки',
+			'sermons.method.keywords.4' => 'обещания',
+			'sermons.method.keywords.5' => 'условия',
+			'sermons.method.keywords.6' => 'средства',
+			'sermons.method.keywords.7' => 'доказательства',
+			'sermons.method.keywords.8' => 'признаки',
+			'sermons.method.keywords.9' => 'источники',
+			'sermons.method.keywords.10' => 'плоды',
+			'sermons.method.keywords.11' => 'опасности',
+			'sermons.method.keywords.12' => 'препятствия',
+			'sermons.method.keywords.13' => 'обязанности',
+			'sermons.method.keywords.14' => 'примеры',
+			'sermons.method.keywords.15' => 'нужды',
+			'sermons.method.keywords.16' => 'преимущества',
+			'sermons.method.keywords.17' => 'ответы',
+			'sermons.method.vagueWords.0' => 'вещи',
+			'sermons.method.vagueWords.1' => 'вещь',
+			'sermons.method.vagueWords.2' => 'штуки',
+			'sermons.method.vagueWords.3' => 'пункты',
+			'sermons.method.unity' => ({required Object word}) => 'Проверка единства: «${word}» — все ли твои пункты это?',
+			'sermons.method.transition' => 'Переходное предложение',
+			'sermons.method.transitionHint' => 'Ведёт к первому пункту, с ключевым словом',
+			'sermons.method.pointHint' => 'Одна мысль в короткой фразе',
+			'sermons.method.subpoint' => 'Подпункт',
+			'sermons.method.support' => 'Стих в подтверждение',
+			'sermons.method.addPoint' => 'Добавить пункт',
+			'sermons.method.up' => 'Выше',
+			'sermons.method.down' => 'Ниже',
+			'sermons.method.toPoint' => ({required Object n}) => 'Переход к пункту ${n}',
+			'sermons.method.toConclusion' => 'Переход к заключению',
+			'sermons.method.toHint' => 'Фраза с ключевым словом',
+			'sermons.method.noPoints' => 'Сначала запиши пункты на шаге «Построй план».',
+			'sermons.method.introduction' => 'Вступление',
+			'sermons.method.conclusion' => 'Заключение',
+			'sermons.method.blocks.text' => 'Фраза',
+			'sermons.method.blocks.textHint' => 'Короткая фраза, одна мысль',
+			'sermons.method.blocks.explanation' => 'Объяснение',
+			'sermons.method.blocks.explanationHint' => 'Что хочет сказать текст',
+			'sermons.method.blocks.argument' => 'Довод',
+			'sermons.method.blocks.argumentHint' => 'Что показывает, что это правда',
+			'sermons.method.blocks.quote' => 'Цитата',
+			'sermons.method.blocks.quoteHint' => 'Чужие слова, с именем автора',
+			'sermons.method.blocks.illustration' => 'Иллюстрация',
+			'sermons.method.blocks.illustrationHint' => 'Образ, факт, короткая история',
+			'sermons.method.blocks.application' => 'Применение',
+			'sermons.method.blocks.applicationHint' => 'Что это меняет в нашей жизни',
+			'sermons.method.blocks.recap' => 'Повторение',
+			'sermons.method.blocks.recapHint' => 'Твои пункты ещё раз, в нескольких словах',
+			'sermons.method.blocks.motivation' => 'Побуждение',
+			'sermons.method.blocks.motivationHint' => 'Что вызывает желание ответить Богу',
+			'sermons.method.ready.prayed' => 'Я молюсь об этой проповеди и о тех, кто её услышит.',
+			'sermons.method.ready.lived' => 'Эта проповедь говорит со мной, и я живу по ней.',
+			'sermons.method.ready.people' => 'Я знаю, к кому обращаюсь и чем эти люди живут.',
+			'sermons.method.ready.spirit' => 'Я полагаюсь на Святого Духа, а не на свои силы.',
+			'sermons.method.prayer' => 'Моя молитва',
+			'sermons.method.prayerHint' => 'Господи…',
+			'sermons.method.review' => 'Перечитать проповедь',
+			'sermons.method.reviewOk' => 'Замечаний нет. Проповедуй Слово!',
+			'sermons.method.advices.textLong' => 'Текстуальная проповедь берёт короткий текст, не больше трёх стихов. Для этого отрывка лучше выбрать разъяснительную.',
+			'sermons.method.advices.textShort' => 'Разъяснительной проповеди нужен отрывок хотя бы из четырёх стихов.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Тезис длинный: сократи его, чтобы слов было не больше ${max}.',
+			'sermons.method.advices.propositionQuestion' => 'В тезисе вопрос: лучше утверждай истину.',
+			'sermons.method.advices.propositionSeveral' => 'Оставь в тезисе одно предложение, то есть одну мысль.',
+			'sermons.method.advices.keywordVague' => 'Ключевое слово расплывчато: возьми такое, что называет твои пункты.',
+			'sermons.method.advices.keywordMissing' => 'В переходном предложении нет ключевого слова.',
+			'sermons.method.advices.pointsFew' => 'Чтобы поддержать тезис, нужно хотя бы два пункта.',
+			'sermons.method.advices.pointsMany' => 'Больше семи пунктов не запомнить: объедини их.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Больше четырёх подпунктов: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Без стиха в подтверждение: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Ещё не раскрыто: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Без объяснения: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Без иллюстрации: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Без применения: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Намного длиннее остальных: ${points}',
+			'sermons.method.advices.introductionLong' => 'Вступление длинное: быстрее переходи к теме.',
+			'sermons.method.advices.conclusionLong' => 'Заключение длинное: достаточно нескольких фраз.',
+			'sermons.method.advices.titleLong' => 'Название длинное: до десяти слов запоминается лучше.',
 			'sermons.titleHint' => 'Название послания',
 			'sermons.placeHint' => 'Где? (необязательно)',
 			'sermons.pointHint' => 'Название этой части',
@@ -9641,8 +10224,6 @@ extension on TranslationsRu {
 			'finances.envelopes.utilities' => 'Счета',
 			'finances.envelopes.leisure' => 'Досуг',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Доходы',
 			'finances.titheAhead' => 'Десятина: с опережением',
 			'finances.left' => ({required Object amount}) => 'Осталось ${amount}',
@@ -9962,6 +10543,8 @@ extension on TranslationsRu {
 			'finances.categoryWords.education.5' => 'книги',
 			'finances.categoryWords.education.6' => 'курсы',
 			'finances.categoryWords.education.7' => 'обучение',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.0' => 'семья',
 			'finances.categoryWords.family.1' => 'родители',
 			'finances.categoryWords.family.2' => 'родственники',
@@ -10155,8 +10738,6 @@ extension on TranslationsRu {
 			'journey.steps.lyricsShared.title' => 'Песнь, которой поделились',
 			'journey.steps.lyricsShared.text' => 'Поделиться словами гимна.',
 			'journey.steps.firstSoul.title' => 'Сеятель',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'Начать заботу о первой душе.',
 			'journey.steps.tenSouls.title' => 'Десять душ',
 			'journey.steps.tenSouls.text' => 'Сопровождать 10 человек в «Заботе о душах».',
@@ -10476,6 +11057,8 @@ extension on TranslationsRu {
 			'donation.give' => ({required Object amount}) => 'Пожертвовать ${amount}',
 			'donation.giveCard' => ({required Object amount}) => 'Пожертвовать ${amount} картой',
 			'donation.unavailable' => 'Оплата сейчас недоступна. Повтори позже.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.waitingSlow' => 'Всё ещё ждём. Твоё пожертвование будет записано, как только придёт платёж, даже если ты закроешь эту страницу.',
 			'donation.waitingCard' => 'Введи данные карты на защищённой странице оплаты. Пожертвование подтвердится здесь, как только платёж будет получен.',
 			'donation.thanksTitle' => 'Спасибо за твоё пожертвование!',

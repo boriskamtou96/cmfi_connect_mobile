@@ -2163,11 +2163,11 @@ class _Translations$sermons$ca extends Translations$sermons$fr {
 	@override String get title => 'Les meves prèdiques';
 	@override String get add => 'Nova prèdica';
 	@override String get search => 'Cerca una prèdica…';
-	@override String get empty => 'Prepara aquí el teu proper missatge: l\'esquema, els versets, les notes. Després, predica\'l des del telèfon.';
+	@override String get empty => 'Prepara aquí el teu proper missatge, pas a pas: des de triar el text fins al púlpit.';
 	@override String get none => 'Cap prèdica coincideix.';
 	@override String get untitled => 'Sense títol';
 	@override late final _Translations$sermons$starts$ca starts = _Translations$sermons$starts$ca._(_root);
-	@override late final _Translations$sermons$outline$ca outline = _Translations$sermons$outline$ca._(_root);
+	@override late final _Translations$sermons$method$ca method = _Translations$sermons$method$ca._(_root);
 	@override String get titleHint => 'Títol del missatge';
 	@override String get placeHint => 'On? (opcional)';
 	@override String get pointHint => 'Títol d\'aquesta part';
@@ -4672,27 +4672,101 @@ class _Translations$sermons$starts$ca extends Translations$sermons$starts$fr {
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Comença amb';
-	@override String get message => 'Un missatge en tres punts';
-	@override String get study => 'Un estudi bíblic';
+	@override String get title => 'Quin missatge prepares?';
+	@override String get advised => 'Recomanat';
 	@override String get blank => 'Una pàgina en blanc';
+	@override String get blankText => 'Escrius lliurement, sense passos.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$ca extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$ca extends Translations$sermons$method$fr {
+	_Translations$sermons$method$ca._(TranslationsCa root) : this._root = root, super.internal(root);
 
 	final TranslationsCa _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Introducció';
-	@override String get first => 'Primer punt';
-	@override String get second => 'Segon punt';
-	@override String get third => 'Tercer punt';
-	@override String get conclusion => 'Conclusió i crida';
-	@override String get says => 'Què diu el text';
-	@override String get means => 'Què vol dir';
-	@override String get changes => 'Què canvia per a nosaltres';
+	@override late final _Translations$sermons$method$kinds$ca kinds = _Translations$sermons$method$kinds$ca._(_root);
+	@override String get prepare => 'Prepara';
+	@override String get plan => 'El meu esquema';
+	@override String get planEmpty => 'El teu esquema s\'anirà escrivint aquí, pas a pas.';
+	@override String get credit => 'Segons el mètode de James Braga, «How to Prepare Bible Messages».';
+	@override String get help => 'Com fer-ho';
+	@override String get example => 'Exemple';
+	@override String get advice => 'Consells';
+	@override late final _Translations$sermons$method$steps$ca steps = _Translations$sermons$method$steps$ca._(_root);
+	@override String get kind => 'Tipus de missatge';
+	@override String get audience => 'A qui, en quina ocasió?';
+	@override String get audienceHint => 'Qui hi serà, què està vivint';
+	@override String get text => 'El text';
+	@override String get chooseText => 'Tria el passatge';
+	@override String get topic => 'El tema bíblic';
+	@override String get topicHint => 'Ex.: el perdó de Déu';
+	@override String get details => 'On, quan, quant de temps?';
+	@override late final _Translations$sermons$method$study$ca study = _Translations$sermons$method$study$ca._(_root);
+	@override String get related => 'Versets relacionats';
+	@override String get subject => 'Tema';
+	@override String get subjectHint => 'De què parla aquest passatge?';
+	@override String get complement => 'Complement';
+	@override String get complementHint => 'Què diu d\'aquest tema?';
+	@override String get idea => 'Idea del text';
+	@override String get ideaHint => 'El tema i el complement en una frase';
+	@override String get proposition => 'Proposició';
+	@override String get propositionHint => 'La veritat que aquest text diu a tothom, avui encara';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: '${n} paraula de ${max}',
+		other: '${n} paraules de ${max}',
+	);
+	@override String get question => 'Frase interrogativa';
+	@override String get questionHint => 'Per què? Com? Quins?';
+	@override String get keyword => 'Paraula clau';
+	@override String get keywordHint => 'El que són tots els teus punts';
+	@override List<String> get keywords => [
+		'raons',
+		'passos',
+		'veritats',
+		'lliçons',
+		'promeses',
+		'condicions',
+		'mitjans',
+		'proves',
+		'senyals',
+		'causes',
+		'fruits',
+		'perills',
+		'obstacles',
+		'deures',
+		'exemples',
+		'necessitats',
+		'privilegis',
+		'respostes',
+	];
+	@override List<String> get vagueWords => [
+		'coses',
+		'cosa',
+		'punts',
+	];
+	@override String unity({required Object word}) => 'Prova d\'unitat: de debò tots els teus punts són «${word}»?';
+	@override String get transition => 'Frase de transició';
+	@override String get transitionHint => 'Porta al primer punt, amb la paraula clau';
+	@override String get pointHint => 'Una sola idea, en una frase curta';
+	@override String get subpoint => 'Subpunt';
+	@override String get support => 'Verset de suport';
+	@override String get addPoint => 'Afegeix un punt';
+	@override String get up => 'Puja';
+	@override String get down => 'Baixa';
+	@override String toPoint({required Object n}) => 'Transició cap al ${n}';
+	@override String get toConclusion => 'Transició cap a la conclusió';
+	@override String get toHint => 'Una frase que reprengui la paraula clau';
+	@override String get noPoints => 'Primer escriu els teus punts al pas «Construir l\'esquema».';
+	@override String get introduction => 'Introducció';
+	@override String get conclusion => 'Conclusió';
+	@override late final _Translations$sermons$method$blocks$ca blocks = _Translations$sermons$method$blocks$ca._(_root);
+	@override late final _Translations$sermons$method$ready$ca ready = _Translations$sermons$method$ready$ca._(_root);
+	@override String get prayer => 'La meva pregària';
+	@override String get prayerHint => 'Senyor…';
+	@override String get review => 'Repassa el meu missatge';
+	@override String get reviewOk => 'Res a assenyalar. Predica la Paraula!';
+	@override late final _Translations$sermons$method$advices$ca advices = _Translations$sermons$method$advices$ca._(_root);
 }
 
 // Path: finances.envelopes
@@ -6057,6 +6131,129 @@ class _Translations$meditation$fire$fields$ca extends Translations$meditation$fi
 	@override String get ask => 'Demano…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$ca extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$ca expository = _Translations$sermons$method$kinds$expository$ca._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$ca textual = _Translations$sermons$method$kinds$textual$ca._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$ca topical = _Translations$sermons$method$kinds$topical$ca._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$ca extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$ca text = _Translations$sermons$method$steps$text$ca._(_root);
+	@override late final _Translations$sermons$method$steps$study$ca study = _Translations$sermons$method$steps$study$ca._(_root);
+	@override late final _Translations$sermons$method$steps$truth$ca truth = _Translations$sermons$method$steps$truth$ca._(_root);
+	@override late final _Translations$sermons$method$steps$outline$ca outline = _Translations$sermons$method$steps$outline$ca._(_root);
+	@override late final _Translations$sermons$method$steps$develop$ca develop = _Translations$sermons$method$steps$develop$ca._(_root);
+	@override late final _Translations$sermons$method$steps$close$ca close = _Translations$sermons$method$steps$close$ca._(_root);
+	@override late final _Translations$sermons$method$steps$pray$ca pray = _Translations$sermons$method$steps$pray$ca._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$ca extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Qui?';
+	@override String get whoHint => 'Qui parla, a qui, de qui?';
+	@override String get what => 'Què?';
+	@override String get whatHint => 'Què passa, què es diu?';
+	@override String get when => 'Quan?';
+	@override String get whenHint => 'Després de què, abans de què?';
+	@override String get where => 'On?';
+	@override String get whereHint => 'En quin lloc, i què canvia això?';
+	@override String get why => 'Per què?';
+	@override String get whyHint => 'Per quina raó, amb quin objectiu?';
+	@override String get how => 'Com?';
+	@override String get howHint => 'De quina manera, per quin mitjà?';
+	@override String get words => 'Les paraules';
+	@override String get wordsHint => 'Les que compten, les que es repeteixen';
+	@override String get context => 'El context';
+	@override String get contextHint => 'Abans, després, la història, els costums';
+	@override String get bible => 'Què en diu la Bíblia';
+	@override String get bibleHint => 'Els grans passatges, què aporta cadascun';
+	@override String get contrast => 'Comparar';
+	@override String get contrastHint => 'A què s\'assembla aquest tema, a què s\'oposa?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$ca extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Frase';
+	@override String get textHint => 'Una frase curta, una idea';
+	@override String get explanation => 'Explicació';
+	@override String get explanationHint => 'El que vol dir el text';
+	@override String get argument => 'Argument';
+	@override String get argumentHint => 'El que mostra que és veritat';
+	@override String get quote => 'Citació';
+	@override String get quoteHint => 'Les paraules d\'un altre, amb el seu nom';
+	@override String get illustration => 'Il·lustració';
+	@override String get illustrationHint => 'Una imatge, un fet, una història curta';
+	@override String get application => 'Aplicació';
+	@override String get applicationHint => 'El que canvia a la nostra vida';
+	@override String get recap => 'Recapitulació';
+	@override String get recapHint => 'Els teus punts, repetits en poques paraules';
+	@override String get motivation => 'Motivació';
+	@override String get motivationHint => 'El que fa venir ganes de respondre a Déu';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$ca extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'He pregat per aquest missatge i pels qui l\'escoltaran.';
+	@override String get lived => 'Aquest missatge m\'ha parlat, i el poso en pràctica.';
+	@override String get people => 'Sé a qui parlaré i què està vivint.';
+	@override String get spirit => 'Compto amb l\'Esperit Sant, no amb les meves forces.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$ca extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Un missatge textual parteix d\'un text curt, de tres versets com a màxim. Per a aquest passatge, tria millor l\'expositiu.';
+	@override String get textShort => 'Un missatge expositiu demana un passatge de quatre versets com a mínim.';
+	@override String propositionLong({required Object max}) => 'La teva proposició és llarga: deixa-la en ${max} paraules com a màxim.';
+	@override String get propositionQuestion => 'La teva proposició fa una pregunta: millor afirma una veritat.';
+	@override String get propositionSeveral => 'Deixa una sola frase a la proposició, és a dir, una sola idea.';
+	@override String get keywordVague => 'Aquesta paraula clau és vaga: agafa\'n una que digui què són els teus punts.';
+	@override String get keywordMissing => 'La teva frase de transició no conté la paraula clau.';
+	@override String get pointsFew => 'Calen almenys dos punts per sostenir la proposició.';
+	@override String get pointsMany => 'Més de set punts ja no es recorden: agrupa\'ls.';
+	@override String subpointsMany({required Object points}) => 'Més de quatre subpunts: ${points}';
+	@override String supportMissing({required Object points}) => 'Sense verset de suport: ${points}';
+	@override String pointEmpty({required Object points}) => 'Encara sense desenvolupar: ${points}';
+	@override String noExplanation({required Object points}) => 'Sense explicació: ${points}';
+	@override String noIllustration({required Object points}) => 'Sense il·lustració: ${points}';
+	@override String noApplication({required Object points}) => 'Sense aplicació: ${points}';
+	@override String unbalanced({required Object points}) => 'Molt més llarg que els altres: ${points}';
+	@override String get introductionLong => 'La teva introducció és llarga: ves abans al tema.';
+	@override String get conclusionLong => 'La teva conclusió és llarga: unes poques frases basten.';
+	@override String get titleLong => 'El teu títol és llarg: amb deu paraules com a màxim es recorda millor.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$ca extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$ca._(TranslationsCa root) : this._root = root, super.internal(root);
@@ -6718,6 +6915,194 @@ class _Translations$tour$steps$notificationsInbox$ca extends Translations$tour$s
 	// Translations
 	@override String get title => 'Anuncis';
 	@override String get text => 'Les notícies dels teus responsables arriben aquí, amb les seves imatges i PDF.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$ca extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Expositiu';
+	@override String get text => 'Expliques un passatge de quatre versets o més. Els teus punts i els seus detalls surten tots d\'ell.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$ca extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Textual';
+	@override String get text => 'Parteixes d\'un text curt, de tres versets com a màxim. Les seves paraules et donen els punts i la resta de la Bíblia els il·lumina.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$ca extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Temàtic (tòpic)';
+	@override String get text => 'Parteixes d\'un tema de la Bíblia. Cada punt es recolza en un verset, sovint agafat d\'un altre lloc.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$ca extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Triar el text';
+	@override String get why => 'Demana a Déu què vol dir als qui t\'escoltaran.';
+	@override List<String> get tips => [
+		'Prega abans de triar: el missatge que portes és seu, no teu.',
+		'Pensa en els qui hi seran: les seves alegries, les seves lluites, les seves preguntes, l\'ocasió que els reuneix.',
+		'Agafa un passatge sencer, que porti la idea fins al final.',
+		'Val més un sol pensament ben dit que uns quants tocats per sobre.',
+	];
+	@override List<String> get example => [
+		'Un culte de final d\'any, famílies que han vist Déu obrar.',
+		'Text: Lluc 17,11-19, els deu leprosos.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$ca extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Estudiar el text';
+	@override String get why => 'Busca què diu el text abans de buscar com predicar-lo.';
+	@override List<String> get tips => [
+		'Llegeix el passatge diverses vegades, amb el que ve abans i després.',
+		'Fes-li les sis preguntes: qui, què, quan, on, per què, com.',
+		'Assenyala les paraules que porten el sentit i les que es repeteixen.',
+		'Deixa que la Bíblia expliqui la Bíblia: busca els versets que parlen del mateix.',
+		'Apunta-ho tot. Després triaràs el que serveix al teu missatge.',
+	];
+	@override List<String> get example => [
+		'Qui: deu leprosos, entre ells un samarità, i Jesús.',
+		'Què: criden, obeeixen, queden guarits; només un torna.',
+		'Context: un leprós vivia lluny de la família i del culte.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$ca extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Trobar la veritat central';
+	@override String get why => 'Un missatge porta una sola gran veritat. Tota la resta en surt.';
+	@override List<String> get tips => [
+		'Tema: de què parla el passatge? Complement: què en diu?',
+		'Uneix tots dos en una frase: és la idea del text.',
+		'Treu-ne la teva proposició: la veritat que aquest text diu a tothom, en tot temps.',
+		'Escriu-la en present, en una frase senzilla que afirmi, sense donar ordres ni preguntar.',
+		'No hi posis llocs ni noms, tret dels de Déu, i encara no anunciïs els teus punts.',
+	];
+	@override List<String> get example => [
+		'Tema: el camí de l\'home guarit. Complement: va del crit a l\'adoració.',
+		'Idea del text: deu leprosos criden a Jesús i queden guarits, un de sol torna a adorar-lo.',
+		'Proposició: la gràcia rebuda ens porta a adorar qui la dona.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$ca extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Construir l\'esquema';
+	@override String get why => 'Fes una pregunta a la teva proposició: els teus punts en són les respostes.';
+	@override List<String> get tips => [
+		'Tria una paraula clau precisa, que valgui per a tots els punts. Mai «coses».',
+		'Posa-la a la frase que porta de la proposició al primer punt.',
+		'Dos punts com a mínim, set com a màxim; de tres a cinc gairebé sempre n\'hi ha prou.',
+		'Cada punt porta una sola idea, diferent de les altres, i fa avançar el missatge.',
+		'Dona\'ls la mateixa forma: es recordaran millor.',
+		'Treu els subpunts del seu punt, tres o quatre com a màxim.',
+	];
+	@override List<String> get example => [
+		'Pregunta: com ens porta la gràcia a l\'adoració?',
+		'Paraula clau: passos. Transició: aquest relat ens fa seguir tres passos.',
+		'I. Cridar a Jesús la nostra misèria. II. Obeir la seva paraula abans de veure. III. Tornar a donar-li glòria.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$ca extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Desenvolupar';
+	@override String get why => 'Dona a cada punt el que cal perquè s\'entengui, es cregui i es visqui.';
+	@override List<String> get tips => [
+		'Primer explica: el context, les paraules, els costums, altres versets.',
+		'Demostra-ho amb la Bíblia, amb el raonament, amb un testimoni segur.',
+		'Cita poc, curt i exacte, dient de qui.',
+		'Il·lustra per aclarir: una imatge clara, certa i curta, en general una per punt.',
+		'Aplica a la vida d\'avui, amb precisió, dient «nosaltres» més que «vosaltres».',
+		'Treu el que és bo però no serveix a la proposició.',
+	];
+	@override List<String> get example => [
+		'Explicació: lluny de tothom, als leprosos només els quedava la veu.',
+		'Il·lustració: l\'infant que crida de nit sap a qui crida.',
+		'Aplicació: quina misèria amaguem encara a Jesús?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$ca extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Concloure, introduir, titular';
+	@override String get why => 'El teu missatge està construït: ara saps com acabar-lo, obrir-lo i posar-li nom.';
+	@override List<String> get tips => [
+		'Primer la conclusió. És el cim: res de nou, unes frases que resumeixin, toquin i cridin a respondre.',
+		'Tria amb cura les últimes paraules, i atura\'t quan hagis acabat.',
+		'Després la introducció. Curta, desperta l\'interès i porta a la proposició.',
+		'Escriu frases breus, una idea per línia.',
+		'El títol al final: curt, fidel al text, proper a la vida, digne de la Paraula.',
+	];
+	@override List<String> get example => [
+		'Conclusió: deu van cridar, deu van quedar guarits, un de sol va tornar. Hi tornarem nosaltres?',
+		'Introducció: un infant aprèn aviat a dir «si us plau», més a poc a poc a dir «gràcies».',
+		'Títol: On són els altres nou?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$ca extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pregar i preparar-se';
+	@override String get why => 'El teu esquema és a punt. Falta preparar qui el porta.';
+	@override List<String> get tips => [
+		'Deixa que aquest missatge et parli primer a tu, i obeeix-lo.',
+		'Prega pels qui l\'escoltaran, pel seu nom si els coneixes.',
+		'Rellegeix l\'esquema fins que puguis aixecar la vista.',
+		'Parla amb senzillesa, amb les teves paraules.',
+	];
 }
 
 /// The flat map containing all translations for locale <ca>.
@@ -9213,21 +9598,215 @@ extension on TranslationsCa {
 			'sermons.title' => 'Les meves prèdiques',
 			'sermons.add' => 'Nova prèdica',
 			'sermons.search' => 'Cerca una prèdica…',
-			'sermons.empty' => 'Prepara aquí el teu proper missatge: l\'esquema, els versets, les notes. Després, predica\'l des del telèfon.',
+			'sermons.empty' => 'Prepara aquí el teu proper missatge, pas a pas: des de triar el text fins al púlpit.',
 			'sermons.none' => 'Cap prèdica coincideix.',
 			'sermons.untitled' => 'Sense títol',
-			'sermons.starts.title' => 'Comença amb',
-			'sermons.starts.message' => 'Un missatge en tres punts',
-			'sermons.starts.study' => 'Un estudi bíblic',
+			'sermons.starts.title' => 'Quin missatge prepares?',
+			'sermons.starts.advised' => 'Recomanat',
 			'sermons.starts.blank' => 'Una pàgina en blanc',
-			'sermons.outline.intro' => 'Introducció',
-			'sermons.outline.first' => 'Primer punt',
-			'sermons.outline.second' => 'Segon punt',
-			'sermons.outline.third' => 'Tercer punt',
-			'sermons.outline.conclusion' => 'Conclusió i crida',
-			'sermons.outline.says' => 'Què diu el text',
-			'sermons.outline.means' => 'Què vol dir',
-			'sermons.outline.changes' => 'Què canvia per a nosaltres',
+			'sermons.starts.blankText' => 'Escrius lliurement, sense passos.',
+			'sermons.method.kinds.expository.name' => 'Expositiu',
+			'sermons.method.kinds.expository.text' => 'Expliques un passatge de quatre versets o més. Els teus punts i els seus detalls surten tots d\'ell.',
+			'sermons.method.kinds.textual.name' => 'Textual',
+			'sermons.method.kinds.textual.text' => 'Parteixes d\'un text curt, de tres versets com a màxim. Les seves paraules et donen els punts i la resta de la Bíblia els il·lumina.',
+			'sermons.method.kinds.topical.name' => 'Temàtic (tòpic)',
+			'sermons.method.kinds.topical.text' => 'Parteixes d\'un tema de la Bíblia. Cada punt es recolza en un verset, sovint agafat d\'un altre lloc.',
+			'sermons.method.prepare' => 'Prepara',
+			'sermons.method.plan' => 'El meu esquema',
+			'sermons.method.planEmpty' => 'El teu esquema s\'anirà escrivint aquí, pas a pas.',
+			'sermons.method.credit' => 'Segons el mètode de James Braga, «How to Prepare Bible Messages».',
+			'sermons.method.help' => 'Com fer-ho',
+			'sermons.method.example' => 'Exemple',
+			'sermons.method.advice' => 'Consells',
+			'sermons.method.steps.text.title' => 'Triar el text',
+			'sermons.method.steps.text.why' => 'Demana a Déu què vol dir als qui t\'escoltaran.',
+			'sermons.method.steps.text.tips.0' => 'Prega abans de triar: el missatge que portes és seu, no teu.',
+			'sermons.method.steps.text.tips.1' => 'Pensa en els qui hi seran: les seves alegries, les seves lluites, les seves preguntes, l\'ocasió que els reuneix.',
+			'sermons.method.steps.text.tips.2' => 'Agafa un passatge sencer, que porti la idea fins al final.',
+			'sermons.method.steps.text.tips.3' => 'Val més un sol pensament ben dit que uns quants tocats per sobre.',
+			'sermons.method.steps.text.example.0' => 'Un culte de final d\'any, famílies que han vist Déu obrar.',
+			'sermons.method.steps.text.example.1' => 'Text: Lluc 17,11-19, els deu leprosos.',
+			'sermons.method.steps.study.title' => 'Estudiar el text',
+			'sermons.method.steps.study.why' => 'Busca què diu el text abans de buscar com predicar-lo.',
+			'sermons.method.steps.study.tips.0' => 'Llegeix el passatge diverses vegades, amb el que ve abans i després.',
+			'sermons.method.steps.study.tips.1' => 'Fes-li les sis preguntes: qui, què, quan, on, per què, com.',
+			'sermons.method.steps.study.tips.2' => 'Assenyala les paraules que porten el sentit i les que es repeteixen.',
+			'sermons.method.steps.study.tips.3' => 'Deixa que la Bíblia expliqui la Bíblia: busca els versets que parlen del mateix.',
+			'sermons.method.steps.study.tips.4' => 'Apunta-ho tot. Després triaràs el que serveix al teu missatge.',
+			'sermons.method.steps.study.example.0' => 'Qui: deu leprosos, entre ells un samarità, i Jesús.',
+			'sermons.method.steps.study.example.1' => 'Què: criden, obeeixen, queden guarits; només un torna.',
+			'sermons.method.steps.study.example.2' => 'Context: un leprós vivia lluny de la família i del culte.',
+			'sermons.method.steps.truth.title' => 'Trobar la veritat central',
+			'sermons.method.steps.truth.why' => 'Un missatge porta una sola gran veritat. Tota la resta en surt.',
+			'sermons.method.steps.truth.tips.0' => 'Tema: de què parla el passatge? Complement: què en diu?',
+			'sermons.method.steps.truth.tips.1' => 'Uneix tots dos en una frase: és la idea del text.',
+			'sermons.method.steps.truth.tips.2' => 'Treu-ne la teva proposició: la veritat que aquest text diu a tothom, en tot temps.',
+			'sermons.method.steps.truth.tips.3' => 'Escriu-la en present, en una frase senzilla que afirmi, sense donar ordres ni preguntar.',
+			'sermons.method.steps.truth.tips.4' => 'No hi posis llocs ni noms, tret dels de Déu, i encara no anunciïs els teus punts.',
+			'sermons.method.steps.truth.example.0' => 'Tema: el camí de l\'home guarit. Complement: va del crit a l\'adoració.',
+			'sermons.method.steps.truth.example.1' => 'Idea del text: deu leprosos criden a Jesús i queden guarits, un de sol torna a adorar-lo.',
+			'sermons.method.steps.truth.example.2' => 'Proposició: la gràcia rebuda ens porta a adorar qui la dona.',
+			'sermons.method.steps.outline.title' => 'Construir l\'esquema',
+			'sermons.method.steps.outline.why' => 'Fes una pregunta a la teva proposició: els teus punts en són les respostes.',
+			'sermons.method.steps.outline.tips.0' => 'Tria una paraula clau precisa, que valgui per a tots els punts. Mai «coses».',
+			'sermons.method.steps.outline.tips.1' => 'Posa-la a la frase que porta de la proposició al primer punt.',
+			'sermons.method.steps.outline.tips.2' => 'Dos punts com a mínim, set com a màxim; de tres a cinc gairebé sempre n\'hi ha prou.',
+			'sermons.method.steps.outline.tips.3' => 'Cada punt porta una sola idea, diferent de les altres, i fa avançar el missatge.',
+			'sermons.method.steps.outline.tips.4' => 'Dona\'ls la mateixa forma: es recordaran millor.',
+			'sermons.method.steps.outline.tips.5' => 'Treu els subpunts del seu punt, tres o quatre com a màxim.',
+			'sermons.method.steps.outline.example.0' => 'Pregunta: com ens porta la gràcia a l\'adoració?',
+			'sermons.method.steps.outline.example.1' => 'Paraula clau: passos. Transició: aquest relat ens fa seguir tres passos.',
+			'sermons.method.steps.outline.example.2' => 'I. Cridar a Jesús la nostra misèria. II. Obeir la seva paraula abans de veure. III. Tornar a donar-li glòria.',
+			'sermons.method.steps.develop.title' => 'Desenvolupar',
+			'sermons.method.steps.develop.why' => 'Dona a cada punt el que cal perquè s\'entengui, es cregui i es visqui.',
+			'sermons.method.steps.develop.tips.0' => 'Primer explica: el context, les paraules, els costums, altres versets.',
+			'sermons.method.steps.develop.tips.1' => 'Demostra-ho amb la Bíblia, amb el raonament, amb un testimoni segur.',
+			'sermons.method.steps.develop.tips.2' => 'Cita poc, curt i exacte, dient de qui.',
+			'sermons.method.steps.develop.tips.3' => 'Il·lustra per aclarir: una imatge clara, certa i curta, en general una per punt.',
+			'sermons.method.steps.develop.tips.4' => 'Aplica a la vida d\'avui, amb precisió, dient «nosaltres» més que «vosaltres».',
+			'sermons.method.steps.develop.tips.5' => 'Treu el que és bo però no serveix a la proposició.',
+			'sermons.method.steps.develop.example.0' => 'Explicació: lluny de tothom, als leprosos només els quedava la veu.',
+			'sermons.method.steps.develop.example.1' => 'Il·lustració: l\'infant que crida de nit sap a qui crida.',
+			'sermons.method.steps.develop.example.2' => 'Aplicació: quina misèria amaguem encara a Jesús?',
+			'sermons.method.steps.close.title' => 'Concloure, introduir, titular',
+			'sermons.method.steps.close.why' => 'El teu missatge està construït: ara saps com acabar-lo, obrir-lo i posar-li nom.',
+			'sermons.method.steps.close.tips.0' => 'Primer la conclusió. És el cim: res de nou, unes frases que resumeixin, toquin i cridin a respondre.',
+			'sermons.method.steps.close.tips.1' => 'Tria amb cura les últimes paraules, i atura\'t quan hagis acabat.',
+			'sermons.method.steps.close.tips.2' => 'Després la introducció. Curta, desperta l\'interès i porta a la proposició.',
+			'sermons.method.steps.close.tips.3' => 'Escriu frases breus, una idea per línia.',
+			'sermons.method.steps.close.tips.4' => 'El títol al final: curt, fidel al text, proper a la vida, digne de la Paraula.',
+			'sermons.method.steps.close.example.0' => 'Conclusió: deu van cridar, deu van quedar guarits, un de sol va tornar. Hi tornarem nosaltres?',
+			'sermons.method.steps.close.example.1' => 'Introducció: un infant aprèn aviat a dir «si us plau», més a poc a poc a dir «gràcies».',
+			'sermons.method.steps.close.example.2' => 'Títol: On són els altres nou?',
+			'sermons.method.steps.pray.title' => 'Pregar i preparar-se',
+			'sermons.method.steps.pray.why' => 'El teu esquema és a punt. Falta preparar qui el porta.',
+			'sermons.method.steps.pray.tips.0' => 'Deixa que aquest missatge et parli primer a tu, i obeeix-lo.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Prega pels qui l\'escoltaran, pel seu nom si els coneixes.',
+			'sermons.method.steps.pray.tips.2' => 'Rellegeix l\'esquema fins que puguis aixecar la vista.',
+			'sermons.method.steps.pray.tips.3' => 'Parla amb senzillesa, amb les teves paraules.',
+			'sermons.method.kind' => 'Tipus de missatge',
+			'sermons.method.audience' => 'A qui, en quina ocasió?',
+			'sermons.method.audienceHint' => 'Qui hi serà, què està vivint',
+			'sermons.method.text' => 'El text',
+			'sermons.method.chooseText' => 'Tria el passatge',
+			'sermons.method.topic' => 'El tema bíblic',
+			'sermons.method.topicHint' => 'Ex.: el perdó de Déu',
+			'sermons.method.details' => 'On, quan, quant de temps?',
+			'sermons.method.study.who' => 'Qui?',
+			'sermons.method.study.whoHint' => 'Qui parla, a qui, de qui?',
+			'sermons.method.study.what' => 'Què?',
+			'sermons.method.study.whatHint' => 'Què passa, què es diu?',
+			'sermons.method.study.when' => 'Quan?',
+			'sermons.method.study.whenHint' => 'Després de què, abans de què?',
+			'sermons.method.study.where' => 'On?',
+			'sermons.method.study.whereHint' => 'En quin lloc, i què canvia això?',
+			'sermons.method.study.why' => 'Per què?',
+			'sermons.method.study.whyHint' => 'Per quina raó, amb quin objectiu?',
+			'sermons.method.study.how' => 'Com?',
+			'sermons.method.study.howHint' => 'De quina manera, per quin mitjà?',
+			'sermons.method.study.words' => 'Les paraules',
+			'sermons.method.study.wordsHint' => 'Les que compten, les que es repeteixen',
+			'sermons.method.study.context' => 'El context',
+			'sermons.method.study.contextHint' => 'Abans, després, la història, els costums',
+			'sermons.method.study.bible' => 'Què en diu la Bíblia',
+			'sermons.method.study.bibleHint' => 'Els grans passatges, què aporta cadascun',
+			'sermons.method.study.contrast' => 'Comparar',
+			'sermons.method.study.contrastHint' => 'A què s\'assembla aquest tema, a què s\'oposa?',
+			'sermons.method.related' => 'Versets relacionats',
+			'sermons.method.subject' => 'Tema',
+			'sermons.method.subjectHint' => 'De què parla aquest passatge?',
+			'sermons.method.complement' => 'Complement',
+			'sermons.method.complementHint' => 'Què diu d\'aquest tema?',
+			'sermons.method.idea' => 'Idea del text',
+			'sermons.method.ideaHint' => 'El tema i el complement en una frase',
+			'sermons.method.proposition' => 'Proposició',
+			'sermons.method.propositionHint' => 'La veritat que aquest text diu a tothom, avui encara',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} paraula de ${max}', other: '${n} paraules de ${max}', ), 
+			'sermons.method.question' => 'Frase interrogativa',
+			'sermons.method.questionHint' => 'Per què? Com? Quins?',
+			'sermons.method.keyword' => 'Paraula clau',
+			'sermons.method.keywordHint' => 'El que són tots els teus punts',
+			'sermons.method.keywords.0' => 'raons',
+			'sermons.method.keywords.1' => 'passos',
+			'sermons.method.keywords.2' => 'veritats',
+			'sermons.method.keywords.3' => 'lliçons',
+			'sermons.method.keywords.4' => 'promeses',
+			'sermons.method.keywords.5' => 'condicions',
+			'sermons.method.keywords.6' => 'mitjans',
+			'sermons.method.keywords.7' => 'proves',
+			'sermons.method.keywords.8' => 'senyals',
+			'sermons.method.keywords.9' => 'causes',
+			'sermons.method.keywords.10' => 'fruits',
+			'sermons.method.keywords.11' => 'perills',
+			'sermons.method.keywords.12' => 'obstacles',
+			'sermons.method.keywords.13' => 'deures',
+			'sermons.method.keywords.14' => 'exemples',
+			'sermons.method.keywords.15' => 'necessitats',
+			'sermons.method.keywords.16' => 'privilegis',
+			'sermons.method.keywords.17' => 'respostes',
+			'sermons.method.vagueWords.0' => 'coses',
+			'sermons.method.vagueWords.1' => 'cosa',
+			'sermons.method.vagueWords.2' => 'punts',
+			'sermons.method.unity' => ({required Object word}) => 'Prova d\'unitat: de debò tots els teus punts són «${word}»?',
+			'sermons.method.transition' => 'Frase de transició',
+			'sermons.method.transitionHint' => 'Porta al primer punt, amb la paraula clau',
+			'sermons.method.pointHint' => 'Una sola idea, en una frase curta',
+			'sermons.method.subpoint' => 'Subpunt',
+			'sermons.method.support' => 'Verset de suport',
+			'sermons.method.addPoint' => 'Afegeix un punt',
+			'sermons.method.up' => 'Puja',
+			'sermons.method.down' => 'Baixa',
+			'sermons.method.toPoint' => ({required Object n}) => 'Transició cap al ${n}',
+			'sermons.method.toConclusion' => 'Transició cap a la conclusió',
+			'sermons.method.toHint' => 'Una frase que reprengui la paraula clau',
+			'sermons.method.noPoints' => 'Primer escriu els teus punts al pas «Construir l\'esquema».',
+			'sermons.method.introduction' => 'Introducció',
+			'sermons.method.conclusion' => 'Conclusió',
+			'sermons.method.blocks.text' => 'Frase',
+			'sermons.method.blocks.textHint' => 'Una frase curta, una idea',
+			'sermons.method.blocks.explanation' => 'Explicació',
+			'sermons.method.blocks.explanationHint' => 'El que vol dir el text',
+			'sermons.method.blocks.argument' => 'Argument',
+			'sermons.method.blocks.argumentHint' => 'El que mostra que és veritat',
+			'sermons.method.blocks.quote' => 'Citació',
+			'sermons.method.blocks.quoteHint' => 'Les paraules d\'un altre, amb el seu nom',
+			'sermons.method.blocks.illustration' => 'Il·lustració',
+			'sermons.method.blocks.illustrationHint' => 'Una imatge, un fet, una història curta',
+			'sermons.method.blocks.application' => 'Aplicació',
+			'sermons.method.blocks.applicationHint' => 'El que canvia a la nostra vida',
+			'sermons.method.blocks.recap' => 'Recapitulació',
+			'sermons.method.blocks.recapHint' => 'Els teus punts, repetits en poques paraules',
+			'sermons.method.blocks.motivation' => 'Motivació',
+			'sermons.method.blocks.motivationHint' => 'El que fa venir ganes de respondre a Déu',
+			'sermons.method.ready.prayed' => 'He pregat per aquest missatge i pels qui l\'escoltaran.',
+			'sermons.method.ready.lived' => 'Aquest missatge m\'ha parlat, i el poso en pràctica.',
+			'sermons.method.ready.people' => 'Sé a qui parlaré i què està vivint.',
+			'sermons.method.ready.spirit' => 'Compto amb l\'Esperit Sant, no amb les meves forces.',
+			'sermons.method.prayer' => 'La meva pregària',
+			'sermons.method.prayerHint' => 'Senyor…',
+			'sermons.method.review' => 'Repassa el meu missatge',
+			'sermons.method.reviewOk' => 'Res a assenyalar. Predica la Paraula!',
+			'sermons.method.advices.textLong' => 'Un missatge textual parteix d\'un text curt, de tres versets com a màxim. Per a aquest passatge, tria millor l\'expositiu.',
+			'sermons.method.advices.textShort' => 'Un missatge expositiu demana un passatge de quatre versets com a mínim.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'La teva proposició és llarga: deixa-la en ${max} paraules com a màxim.',
+			'sermons.method.advices.propositionQuestion' => 'La teva proposició fa una pregunta: millor afirma una veritat.',
+			'sermons.method.advices.propositionSeveral' => 'Deixa una sola frase a la proposició, és a dir, una sola idea.',
+			'sermons.method.advices.keywordVague' => 'Aquesta paraula clau és vaga: agafa\'n una que digui què són els teus punts.',
+			'sermons.method.advices.keywordMissing' => 'La teva frase de transició no conté la paraula clau.',
+			'sermons.method.advices.pointsFew' => 'Calen almenys dos punts per sostenir la proposició.',
+			'sermons.method.advices.pointsMany' => 'Més de set punts ja no es recorden: agrupa\'ls.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Més de quatre subpunts: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Sense verset de suport: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Encara sense desenvolupar: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Sense explicació: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Sense il·lustració: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Sense aplicació: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Molt més llarg que els altres: ${points}',
+			'sermons.method.advices.introductionLong' => 'La teva introducció és llarga: ves abans al tema.',
+			'sermons.method.advices.conclusionLong' => 'La teva conclusió és llarga: unes poques frases basten.',
+			'sermons.method.advices.titleLong' => 'El teu títol és llarg: amb deu paraules com a màxim es recorda millor.',
 			'sermons.titleHint' => 'Títol del missatge',
 			'sermons.placeHint' => 'On? (opcional)',
 			'sermons.pointHint' => 'Títol d\'aquesta part',
@@ -9296,8 +9875,6 @@ extension on TranslationsCa {
 			'finances.envelopes.utilities' => 'Factures',
 			'finances.envelopes.leisure' => 'Sortides',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Ingressos',
 			'finances.titheAhead' => 'Delme: avançat',
 			'finances.left' => ({required Object amount}) => 'Queden ${amount}',
@@ -9618,6 +10195,8 @@ extension on TranslationsCa {
 			'finances.categoryWords.education.7' => 'estudis',
 			'finances.categoryWords.family.0' => 'família',
 			'finances.categoryWords.family.1' => 'pares',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.2' => 'parents',
 			'finances.categoryWords.family.3' => 'ajuda',
 			'finances.categoryWords.clothing.0' => 'roba',
@@ -9810,8 +10389,6 @@ extension on TranslationsCa {
 			'journey.steps.lyricsShared.text' => 'Comparteix la lletra d\'un cant.',
 			'journey.steps.firstSoul.title' => 'Sembrador',
 			'journey.steps.firstSoul.text' => 'Segueix la teva primera ànima.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.tenSouls.title' => 'Deu ànimes seguides',
 			'journey.steps.tenSouls.text' => 'Segueix 10 persones al seguiment d\'ànimes.',
 			'journey.steps.soulBaptized.title' => 'Una ànima batejada',
@@ -10132,6 +10709,8 @@ extension on TranslationsCa {
 			'donation.unavailable' => 'El pagament no està disponible per ara. Torna-ho a provar més tard.',
 			'donation.waitingSlow' => 'Encara esperant. El teu donatiu es registrarà tan bon punt arribi el pagament, encara que tanquis aquesta pàgina.',
 			'donation.waitingCard' => 'Introdueix la teva targeta a la pàgina de pagament segura. El teu donatiu es confirma aquí tan bon punt es rebi el pagament.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.thanksTitle' => 'Gràcies pel teu donatiu!',
 			'donation.thanksText' => ({required Object amount}) => 'Hem rebut el teu donatiu de ${amount}. Que el Senyor et ho torni cent vegades més.',
 			'donation.verse' => '«Déu estima el qui dóna de bon grat.» (2 Corintis 9:7)',

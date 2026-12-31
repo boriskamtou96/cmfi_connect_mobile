@@ -2163,11 +2163,11 @@ class _Translations$sermons$af extends Translations$sermons$fr {
 	@override String get title => 'My preke';
 	@override String get add => 'Nuwe preek';
 	@override String get search => 'Soek \'n preek…';
-	@override String get empty => 'Berei hier jou volgende boodskap voor: jou raamwerk, die verse, jou notas. Preek dit dan vanaf jou foon.';
+	@override String get empty => 'Berei hier jou volgende boodskap voor, stap vir stap: van die tekskeuse tot by die preekstoel.';
 	@override String get none => 'Geen preek pas nie.';
 	@override String get untitled => 'Sonder titel';
 	@override late final _Translations$sermons$starts$af starts = _Translations$sermons$starts$af._(_root);
-	@override late final _Translations$sermons$outline$af outline = _Translations$sermons$outline$af._(_root);
+	@override late final _Translations$sermons$method$af method = _Translations$sermons$method$af._(_root);
 	@override String get titleHint => 'Titel van die boodskap';
 	@override String get placeHint => 'Waar? (opsioneel)';
 	@override String get pointHint => 'Titel van hierdie deel';
@@ -4672,27 +4672,102 @@ class _Translations$sermons$starts$af extends Translations$sermons$starts$fr {
 	final TranslationsAf _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Begin met';
-	@override String get message => '\'n Boodskap in drie punte';
-	@override String get study => '\'n Bybelstudie';
+	@override String get title => 'Watter boodskap berei jy voor?';
+	@override String get advised => 'Aanbeveel';
 	@override String get blank => '\'n Leë bladsy';
+	@override String get blankText => 'Jy skryf vrylik, sonder stappe.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$af extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$af._(TranslationsAf root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$af extends Translations$sermons$method$fr {
+	_Translations$sermons$method$af._(TranslationsAf root) : this._root = root, super.internal(root);
 
 	final TranslationsAf _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Inleiding';
-	@override String get first => 'Eerste punt';
-	@override String get second => 'Tweede punt';
-	@override String get third => 'Derde punt';
-	@override String get conclusion => 'Slot en oproep';
-	@override String get says => 'Wat die teks sê';
-	@override String get means => 'Wat dit beteken';
-	@override String get changes => 'Wat dit vir ons verander';
+	@override late final _Translations$sermons$method$kinds$af kinds = _Translations$sermons$method$kinds$af._(_root);
+	@override String get prepare => 'Berei voor';
+	@override String get plan => 'My raamwerk';
+	@override String get planEmpty => 'Jou raamwerk sal hier geskryf word, stap vir stap.';
+	@override String get credit => 'Volgens James Braga se metode, “How to Prepare Bible Messages”.';
+	@override String get help => 'Hoe om dit te doen';
+	@override String get example => 'Voorbeeld';
+	@override String get advice => 'Wenke';
+	@override late final _Translations$sermons$method$steps$af steps = _Translations$sermons$method$steps$af._(_root);
+	@override String get kind => 'Soort preek';
+	@override String get audience => 'Vir wie, by watter geleentheid?';
+	@override String get audienceHint => 'Wie daar gaan wees, wat hulle beleef';
+	@override String get text => 'Die teks';
+	@override String get chooseText => 'Kies die gedeelte';
+	@override String get topic => 'Die Bybelse onderwerp';
+	@override String get topicHint => 'Bv. God se vergifnis';
+	@override String get details => 'Waar, wanneer, hoe lank?';
+	@override late final _Translations$sermons$method$study$af study = _Translations$sermons$method$study$af._(_root);
+	@override String get related => 'Verwante verse';
+	@override String get subject => 'Onderwerp';
+	@override String get subjectHint => 'Waaroor gaan hierdie gedeelte?';
+	@override String get complement => 'Aanvulling';
+	@override String get complementHint => 'Wat sê dit oor hierdie onderwerp?';
+	@override String get idea => 'Die teks se idee';
+	@override String get ideaHint => 'Onderwerp en aanvulling in een sin';
+	@override String get proposition => 'Stelling';
+	@override String get propositionHint => 'Die waarheid wat hierdie teks vir almal sê, ook vandag';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n,
+		one: '${n} woord uit ${max}',
+		other: '${n} woorde uit ${max}',
+	);
+	@override String get question => 'Vraagsin';
+	@override String get questionHint => 'Waarom? Hoe? Watter?';
+	@override String get keyword => 'Sleutelwoord';
+	@override String get keywordHint => 'Wat al jou punte is';
+	@override List<String> get keywords => [
+		'redes',
+		'stappe',
+		'waarhede',
+		'lesse',
+		'beloftes',
+		'voorwaardes',
+		'middele',
+		'bewyse',
+		'tekens',
+		'oorsake',
+		'vrugte',
+		'gevare',
+		'struikelblokke',
+		'pligte',
+		'voorbeelde',
+		'behoeftes',
+		'voorregte',
+		'antwoorde',
+	];
+	@override List<String> get vagueWords => [
+		'dinge',
+		'ding',
+		'goed',
+		'punte',
+	];
+	@override String unity({required Object word}) => 'Eenheidstoets: is al jou punte werklik “${word}”?';
+	@override String get transition => 'Oorgangsin';
+	@override String get transitionHint => 'Dit lei na die eerste punt, met die sleutelwoord';
+	@override String get pointHint => 'Een gedagte, in \'n kort sin';
+	@override String get subpoint => 'Subpunt';
+	@override String get support => 'Steunvers';
+	@override String get addPoint => 'Voeg \'n punt by';
+	@override String get up => 'Skuif op';
+	@override String get down => 'Skuif af';
+	@override String toPoint({required Object n}) => 'Oorgang na ${n}';
+	@override String get toConclusion => 'Oorgang na die slot';
+	@override String get toHint => '\'n Sin wat die sleutelwoord weer opneem';
+	@override String get noPoints => 'Skryf eers jou punte by die stap “Bou die raamwerk”.';
+	@override String get introduction => 'Inleiding';
+	@override String get conclusion => 'Slot';
+	@override late final _Translations$sermons$method$blocks$af blocks = _Translations$sermons$method$blocks$af._(_root);
+	@override late final _Translations$sermons$method$ready$af ready = _Translations$sermons$method$ready$af._(_root);
+	@override String get prayer => 'My gebed';
+	@override String get prayerHint => 'Here…';
+	@override String get review => 'Gaan my boodskap na';
+	@override String get reviewOk => 'Niks om te meld nie. Verkondig die Woord!';
+	@override late final _Translations$sermons$method$advices$af advices = _Translations$sermons$method$advices$af._(_root);
 }
 
 // Path: finances.envelopes
@@ -6057,6 +6132,129 @@ class _Translations$meditation$fire$fields$af extends Translations$meditation$fi
 	@override String get ask => 'Ek vra…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$af extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$af expository = _Translations$sermons$method$kinds$expository$af._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$af textual = _Translations$sermons$method$kinds$textual$af._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$af topical = _Translations$sermons$method$kinds$topical$af._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$af extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$af text = _Translations$sermons$method$steps$text$af._(_root);
+	@override late final _Translations$sermons$method$steps$study$af study = _Translations$sermons$method$steps$study$af._(_root);
+	@override late final _Translations$sermons$method$steps$truth$af truth = _Translations$sermons$method$steps$truth$af._(_root);
+	@override late final _Translations$sermons$method$steps$outline$af outline = _Translations$sermons$method$steps$outline$af._(_root);
+	@override late final _Translations$sermons$method$steps$develop$af develop = _Translations$sermons$method$steps$develop$af._(_root);
+	@override late final _Translations$sermons$method$steps$close$af close = _Translations$sermons$method$steps$close$af._(_root);
+	@override late final _Translations$sermons$method$steps$pray$af pray = _Translations$sermons$method$steps$pray$af._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$af extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Wie?';
+	@override String get whoHint => 'Wie praat, met wie, oor wie?';
+	@override String get what => 'Wat?';
+	@override String get whatHint => 'Wat gebeur, wat word gesê?';
+	@override String get when => 'Wanneer?';
+	@override String get whenHint => 'Na wat, voor wat?';
+	@override String get where => 'Waar?';
+	@override String get whereHint => 'Op watter plek, en watter verskil maak dit?';
+	@override String get why => 'Waarom?';
+	@override String get whyHint => 'Om watter rede, met watter doel?';
+	@override String get how => 'Hoe?';
+	@override String get howHint => 'Op watter manier, deur watter middel?';
+	@override String get words => 'Die woorde';
+	@override String get wordsHint => 'Dié wat saak maak, dié wat terugkom';
+	@override String get context => 'Die konteks';
+	@override String get contextHint => 'Voor, na, die geskiedenis, die gebruike';
+	@override String get bible => 'Wat die Bybel daaroor sê';
+	@override String get bibleHint => 'Die groot gedeeltes, wat elkeen bydra';
+	@override String get contrast => 'Vergelyk';
+	@override String get contrastHint => 'Waarna lyk hierdie onderwerp, waarteenoor staan dit?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$af extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Sin';
+	@override String get textHint => '\'n Kort sin, een gedagte';
+	@override String get explanation => 'Verduideliking';
+	@override String get explanationHint => 'Wat die teks wil sê';
+	@override String get argument => 'Argument';
+	@override String get argumentHint => 'Wat wys dat dit waar is';
+	@override String get quote => 'Aanhaling';
+	@override String get quoteHint => 'Iemand anders se woorde, met sy naam';
+	@override String get illustration => 'Illustrasie';
+	@override String get illustrationHint => '\'n Beeld, \'n feit, \'n kort verhaal';
+	@override String get application => 'Toepassing';
+	@override String get applicationHint => 'Wat dit in ons lewe verander';
+	@override String get recap => 'Samevatting';
+	@override String get recapHint => 'Jou punte, weer in \'n paar woorde';
+	@override String get motivation => 'Motivering';
+	@override String get motivationHint => 'Wat mense lus maak om God te antwoord';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$af extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Ek het gebid vir hierdie boodskap en vir dié wat dit gaan hoor.';
+	@override String get lived => 'Hierdie boodskap het met my gepraat, ek leef dit uit.';
+	@override String get people => 'Ek weet met wie ek gaan praat en wat hulle beleef.';
+	@override String get spirit => 'Ek reken op die Heilige Gees, nie op my eie krag nie.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$af extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => '\'n Tekspreek begin by \'n kort teks, hoogstens drie verse. Kies vir hierdie gedeelte eerder die verklarende preek.';
+	@override String get textShort => '\'n Verklarende preek vra \'n gedeelte van minstens vier verse.';
+	@override String propositionLong({required Object max}) => 'Jou stelling is lank: bring dit terug tot hoogstens ${max} woorde.';
+	@override String get propositionQuestion => 'Jou stelling vra \'n vraag: stel eerder \'n waarheid.';
+	@override String get propositionSeveral => 'Hou jou stelling by een sin, dus een gedagte.';
+	@override String get keywordVague => 'Hierdie sleutelwoord is vaag: kies een wat sê wat jou punte is.';
+	@override String get keywordMissing => 'Jou oorgangsin bevat nie die sleutelwoord nie.';
+	@override String get pointsFew => 'Daar is minstens twee punte nodig om die stelling te dra.';
+	@override String get pointsMany => 'Meer as sewe punte onthou mense nie: groepeer hulle.';
+	@override String subpointsMany({required Object points}) => 'Meer as vier subpunte: ${points}';
+	@override String supportMissing({required Object points}) => 'Sonder steunvers: ${points}';
+	@override String pointEmpty({required Object points}) => 'Nog nie uitgewerk nie: ${points}';
+	@override String noExplanation({required Object points}) => 'Sonder verduideliking: ${points}';
+	@override String noIllustration({required Object points}) => 'Sonder illustrasie: ${points}';
+	@override String noApplication({required Object points}) => 'Sonder toepassing: ${points}';
+	@override String unbalanced({required Object points}) => 'Baie langer as die ander: ${points}';
+	@override String get introductionLong => 'Jou inleiding is lank: kom gouer by die onderwerp.';
+	@override String get conclusionLong => 'Jou slot is lank: \'n paar sinne is genoeg.';
+	@override String get titleLong => 'Jou titel is lank: hoogstens tien woorde onthou mens beter.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$af extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$af._(TranslationsAf root) : this._root = root, super.internal(root);
@@ -6718,6 +6916,194 @@ class _Translations$tour$steps$notificationsInbox$af extends Translations$tour$s
 	// Translations
 	@override String get title => 'Aankondigings';
 	@override String get text => 'Nuus van jou leiers kom hier aan, met hul prente en PDF\'e.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$af extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Verklarende preek';
+	@override String get text => 'Jy verduidelik \'n gedeelte van vier verse of meer. Jou punte en hul besonderhede kom almal daaruit.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$af extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Tekspreek';
+	@override String get text => 'Jy begin by \'n kort teks, hoogstens drie verse. Die woorde daarvan gee jou punte, die res van die Bybel werp lig daarop.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$af extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Temapreek';
+	@override String get text => 'Jy begin by \'n Bybelse onderwerp. Elke punt steun op \'n vers, dikwels van elders.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$af extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kies die teks';
+	@override String get why => 'Vra God wat Hy wil sê vir dié wat na jou gaan luister.';
+	@override List<String> get tips => [
+		'Bid voordat jy kies: jy dra sy boodskap, nie joune nie.',
+		'Dink aan dié wat daar gaan wees: hul vreugdes, hul stryd, hul vrae, die geleentheid wat hulle bymekaarbring.',
+		'Neem \'n hele gedeelte wat sy gedagte klaarmaak.',
+		'Liewer een gedagte goed gesê as \'n paar net aangeraak.',
+	];
+	@override List<String> get example => [
+		'\'n Jaareinddiens, gesinne wat God aan die werk gesien het.',
+		'Teks: Lukas 17:11-19, die tien melaatses.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$af extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bestudeer die teks';
+	@override String get why => 'Soek wat die teks sê voordat jy soek hoe om dit te preek.';
+	@override List<String> get tips => [
+		'Lees die gedeelte \'n paar keer, met wat voor en na kom.',
+		'Vra die ses vrae: wie, wat, wanneer, waar, waarom, hoe.',
+		'Merk die woorde wat die betekenis dra en dié wat terugkom.',
+		'Laat die Bybel die Bybel verklaar: soek verse wat oor dieselfde ding praat.',
+		'Skryf alles neer. Later kies jy wat jou boodskap dien.',
+	];
+	@override List<String> get example => [
+		'Wie: tien melaatses, onder wie \'n Samaritaan, en Jesus.',
+		'Wat: hulle roep, hulle gehoorsaam, hulle word genees; net een kom terug.',
+		'Konteks: \'n melaatse het ver van sy gesin en van die erediens gewoon.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$af extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Vind die sentrale waarheid';
+	@override String get why => '\'n Boodskap dra een groot waarheid. Al die res kom daaruit.';
+	@override List<String> get tips => [
+		'Onderwerp: waaroor gaan die gedeelte? Aanvulling: wat sê dit daaroor?',
+		'Voeg die twee in een sin saam: dit is die teks se idee.',
+		'Haal jou stelling daaruit: die waarheid wat hierdie teks vir almal sê, in alle tye.',
+		'Skryf dit in die teenwoordige tyd, as een eenvoudige sin wat iets stel, sonder om te beveel of te vra.',
+		'Noem geen plekke of name nie, behalwe God s\'n, en kondig nog nie jou punte aan nie.',
+	];
+	@override List<String> get example => [
+		'Onderwerp: die pad van die man wat genees is. Aanvulling: dit loop van roep tot aanbidding.',
+		'Die teks se idee: tien melaatses roep na Jesus en word genees, net een kom terug om Hom te aanbid.',
+		'Stelling: die genade wat ons ontvang, lei ons om die Gewer te aanbid.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$af extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bou die raamwerk';
+	@override String get why => 'Vra jou stelling \'n vraag: jou punte is die antwoorde.';
+	@override List<String> get tips => [
+		'Kies \'n presiese sleutelwoord wat by al jou punte pas. Nooit “dinge” nie.',
+		'Sit dit in die sin wat van die stelling na die eerste punt lei.',
+		'Minstens twee punte, hoogstens sewe; drie tot vyf is amper altyd genoeg.',
+		'Elke punt dra een gedagte, anders as die ander, en laat die boodskap vorder.',
+		'Gee hulle dieselfde vorm: dan onthou mense hulle beter.',
+		'Haal die subpunte uit hul punt, hoogstens drie of vier.',
+	];
+	@override List<String> get example => [
+		'Vraag: hoe lei die genade ons tot aanbidding?',
+		'Sleutelwoord: stappe. Oorgang: hierdie verhaal neem ons deur drie stappe.',
+		'I. Roep ons ellende uit na Jesus. II. Gehoorsaam sy woord voordat ons sien. III. Kom terug om Hom die eer te gee.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$af extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Werk uit';
+	@override String get why => 'Gee elke punt wat nodig is om verstaan, geglo en geleef te word.';
+	@override List<String> get tips => [
+		'Verduidelik eers: die konteks, die woorde, die gebruike, die ander verse.',
+		'Bewys dit uit die Bybel, deur redenering, deur \'n betroubare getuienis.',
+		'Haal min aan, kort en presies, en sê wie dit gesê het.',
+		'Illustreer om lig te gee: \'n duidelike, ware, kort beeld, gewoonlik een per punt.',
+		'Pas dit toe op vandag se lewe, baie presies, en sê eerder “ons” as “julle”.',
+		'Haal uit wat goed is maar nie die stelling dien nie.',
+	];
+	@override List<String> get example => [
+		'Verduideliking: ver van almal het die melaatses net hul stem oorgehad.',
+		'Illustrasie: \'n kind wat in die nag roep, weet vir wie hy roep.',
+		'Toepassing: watter ellende steek ons nog vir Jesus weg?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$af extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Slot, inleiding, titel';
+	@override String get why => 'Jou boodskap is gebou: nou weet jy hoe om dit af te sluit, te open en te noem.';
+	@override List<String> get tips => [
+		'Eers die slot. Dit is die hoogtepunt: niks nuuts nie, \'n paar sinne wat saamvat, raak en tot \'n antwoord roep.',
+		'Kies jou laaste woorde met sorg, en hou op wanneer jy klaar is.',
+		'Dan die inleiding. Kort, dit wek belangstelling en lei na die stelling.',
+		'Skryf kort sinne, een gedagte per reël.',
+		'Die titel laaste: kort, getrou aan die teks, naby die lewe, die Woord waardig.',
+	];
+	@override List<String> get example => [
+		'Slot: tien het geroep, tien is genees, een het teruggekom. Sal ons terugkom?',
+		'Inleiding: \'n kind leer gou om “asseblief” te sê, en stadiger om “dankie” te sê.',
+		'Titel: Waar is die ander nege?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$af extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$af._(TranslationsAf root) : this._root = root, super.internal(root);
+
+	final TranslationsAf _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bid en maak gereed';
+	@override String get why => 'Jou raamwerk is klaar. Nou moet die een wat dit dra, voorberei word.';
+	@override List<String> get tips => [
+		'Laat hierdie boodskap eers met jou praat, en gehoorsaam dit.',
+		'Bid vir dié wat dit gaan hoor, by die naam as jy hulle ken.',
+		'Lees jou raamwerk tot jy daarvan kan opkyk.',
+		'Praat eenvoudig, in jou eie woorde.',
+	];
 }
 
 /// The flat map containing all translations for locale <af>.
@@ -9213,21 +9599,216 @@ extension on TranslationsAf {
 			'sermons.title' => 'My preke',
 			'sermons.add' => 'Nuwe preek',
 			'sermons.search' => 'Soek \'n preek…',
-			'sermons.empty' => 'Berei hier jou volgende boodskap voor: jou raamwerk, die verse, jou notas. Preek dit dan vanaf jou foon.',
+			'sermons.empty' => 'Berei hier jou volgende boodskap voor, stap vir stap: van die tekskeuse tot by die preekstoel.',
 			'sermons.none' => 'Geen preek pas nie.',
 			'sermons.untitled' => 'Sonder titel',
-			'sermons.starts.title' => 'Begin met',
-			'sermons.starts.message' => '\'n Boodskap in drie punte',
-			'sermons.starts.study' => '\'n Bybelstudie',
+			'sermons.starts.title' => 'Watter boodskap berei jy voor?',
+			'sermons.starts.advised' => 'Aanbeveel',
 			'sermons.starts.blank' => '\'n Leë bladsy',
-			'sermons.outline.intro' => 'Inleiding',
-			'sermons.outline.first' => 'Eerste punt',
-			'sermons.outline.second' => 'Tweede punt',
-			'sermons.outline.third' => 'Derde punt',
-			'sermons.outline.conclusion' => 'Slot en oproep',
-			'sermons.outline.says' => 'Wat die teks sê',
-			'sermons.outline.means' => 'Wat dit beteken',
-			'sermons.outline.changes' => 'Wat dit vir ons verander',
+			'sermons.starts.blankText' => 'Jy skryf vrylik, sonder stappe.',
+			'sermons.method.kinds.expository.name' => 'Verklarende preek',
+			'sermons.method.kinds.expository.text' => 'Jy verduidelik \'n gedeelte van vier verse of meer. Jou punte en hul besonderhede kom almal daaruit.',
+			'sermons.method.kinds.textual.name' => 'Tekspreek',
+			'sermons.method.kinds.textual.text' => 'Jy begin by \'n kort teks, hoogstens drie verse. Die woorde daarvan gee jou punte, die res van die Bybel werp lig daarop.',
+			'sermons.method.kinds.topical.name' => 'Temapreek',
+			'sermons.method.kinds.topical.text' => 'Jy begin by \'n Bybelse onderwerp. Elke punt steun op \'n vers, dikwels van elders.',
+			'sermons.method.prepare' => 'Berei voor',
+			'sermons.method.plan' => 'My raamwerk',
+			'sermons.method.planEmpty' => 'Jou raamwerk sal hier geskryf word, stap vir stap.',
+			'sermons.method.credit' => 'Volgens James Braga se metode, “How to Prepare Bible Messages”.',
+			'sermons.method.help' => 'Hoe om dit te doen',
+			'sermons.method.example' => 'Voorbeeld',
+			'sermons.method.advice' => 'Wenke',
+			'sermons.method.steps.text.title' => 'Kies die teks',
+			'sermons.method.steps.text.why' => 'Vra God wat Hy wil sê vir dié wat na jou gaan luister.',
+			'sermons.method.steps.text.tips.0' => 'Bid voordat jy kies: jy dra sy boodskap, nie joune nie.',
+			'sermons.method.steps.text.tips.1' => 'Dink aan dié wat daar gaan wees: hul vreugdes, hul stryd, hul vrae, die geleentheid wat hulle bymekaarbring.',
+			'sermons.method.steps.text.tips.2' => 'Neem \'n hele gedeelte wat sy gedagte klaarmaak.',
+			'sermons.method.steps.text.tips.3' => 'Liewer een gedagte goed gesê as \'n paar net aangeraak.',
+			'sermons.method.steps.text.example.0' => '\'n Jaareinddiens, gesinne wat God aan die werk gesien het.',
+			'sermons.method.steps.text.example.1' => 'Teks: Lukas 17:11-19, die tien melaatses.',
+			'sermons.method.steps.study.title' => 'Bestudeer die teks',
+			'sermons.method.steps.study.why' => 'Soek wat die teks sê voordat jy soek hoe om dit te preek.',
+			'sermons.method.steps.study.tips.0' => 'Lees die gedeelte \'n paar keer, met wat voor en na kom.',
+			'sermons.method.steps.study.tips.1' => 'Vra die ses vrae: wie, wat, wanneer, waar, waarom, hoe.',
+			'sermons.method.steps.study.tips.2' => 'Merk die woorde wat die betekenis dra en dié wat terugkom.',
+			'sermons.method.steps.study.tips.3' => 'Laat die Bybel die Bybel verklaar: soek verse wat oor dieselfde ding praat.',
+			'sermons.method.steps.study.tips.4' => 'Skryf alles neer. Later kies jy wat jou boodskap dien.',
+			'sermons.method.steps.study.example.0' => 'Wie: tien melaatses, onder wie \'n Samaritaan, en Jesus.',
+			'sermons.method.steps.study.example.1' => 'Wat: hulle roep, hulle gehoorsaam, hulle word genees; net een kom terug.',
+			'sermons.method.steps.study.example.2' => 'Konteks: \'n melaatse het ver van sy gesin en van die erediens gewoon.',
+			'sermons.method.steps.truth.title' => 'Vind die sentrale waarheid',
+			'sermons.method.steps.truth.why' => '\'n Boodskap dra een groot waarheid. Al die res kom daaruit.',
+			'sermons.method.steps.truth.tips.0' => 'Onderwerp: waaroor gaan die gedeelte? Aanvulling: wat sê dit daaroor?',
+			'sermons.method.steps.truth.tips.1' => 'Voeg die twee in een sin saam: dit is die teks se idee.',
+			'sermons.method.steps.truth.tips.2' => 'Haal jou stelling daaruit: die waarheid wat hierdie teks vir almal sê, in alle tye.',
+			'sermons.method.steps.truth.tips.3' => 'Skryf dit in die teenwoordige tyd, as een eenvoudige sin wat iets stel, sonder om te beveel of te vra.',
+			'sermons.method.steps.truth.tips.4' => 'Noem geen plekke of name nie, behalwe God s\'n, en kondig nog nie jou punte aan nie.',
+			'sermons.method.steps.truth.example.0' => 'Onderwerp: die pad van die man wat genees is. Aanvulling: dit loop van roep tot aanbidding.',
+			'sermons.method.steps.truth.example.1' => 'Die teks se idee: tien melaatses roep na Jesus en word genees, net een kom terug om Hom te aanbid.',
+			'sermons.method.steps.truth.example.2' => 'Stelling: die genade wat ons ontvang, lei ons om die Gewer te aanbid.',
+			'sermons.method.steps.outline.title' => 'Bou die raamwerk',
+			'sermons.method.steps.outline.why' => 'Vra jou stelling \'n vraag: jou punte is die antwoorde.',
+			'sermons.method.steps.outline.tips.0' => 'Kies \'n presiese sleutelwoord wat by al jou punte pas. Nooit “dinge” nie.',
+			'sermons.method.steps.outline.tips.1' => 'Sit dit in die sin wat van die stelling na die eerste punt lei.',
+			'sermons.method.steps.outline.tips.2' => 'Minstens twee punte, hoogstens sewe; drie tot vyf is amper altyd genoeg.',
+			'sermons.method.steps.outline.tips.3' => 'Elke punt dra een gedagte, anders as die ander, en laat die boodskap vorder.',
+			'sermons.method.steps.outline.tips.4' => 'Gee hulle dieselfde vorm: dan onthou mense hulle beter.',
+			'sermons.method.steps.outline.tips.5' => 'Haal die subpunte uit hul punt, hoogstens drie of vier.',
+			'sermons.method.steps.outline.example.0' => 'Vraag: hoe lei die genade ons tot aanbidding?',
+			'sermons.method.steps.outline.example.1' => 'Sleutelwoord: stappe. Oorgang: hierdie verhaal neem ons deur drie stappe.',
+			'sermons.method.steps.outline.example.2' => 'I. Roep ons ellende uit na Jesus. II. Gehoorsaam sy woord voordat ons sien. III. Kom terug om Hom die eer te gee.',
+			'sermons.method.steps.develop.title' => 'Werk uit',
+			'sermons.method.steps.develop.why' => 'Gee elke punt wat nodig is om verstaan, geglo en geleef te word.',
+			'sermons.method.steps.develop.tips.0' => 'Verduidelik eers: die konteks, die woorde, die gebruike, die ander verse.',
+			'sermons.method.steps.develop.tips.1' => 'Bewys dit uit die Bybel, deur redenering, deur \'n betroubare getuienis.',
+			'sermons.method.steps.develop.tips.2' => 'Haal min aan, kort en presies, en sê wie dit gesê het.',
+			'sermons.method.steps.develop.tips.3' => 'Illustreer om lig te gee: \'n duidelike, ware, kort beeld, gewoonlik een per punt.',
+			'sermons.method.steps.develop.tips.4' => 'Pas dit toe op vandag se lewe, baie presies, en sê eerder “ons” as “julle”.',
+			'sermons.method.steps.develop.tips.5' => 'Haal uit wat goed is maar nie die stelling dien nie.',
+			'sermons.method.steps.develop.example.0' => 'Verduideliking: ver van almal het die melaatses net hul stem oorgehad.',
+			'sermons.method.steps.develop.example.1' => 'Illustrasie: \'n kind wat in die nag roep, weet vir wie hy roep.',
+			'sermons.method.steps.develop.example.2' => 'Toepassing: watter ellende steek ons nog vir Jesus weg?',
+			'sermons.method.steps.close.title' => 'Slot, inleiding, titel',
+			'sermons.method.steps.close.why' => 'Jou boodskap is gebou: nou weet jy hoe om dit af te sluit, te open en te noem.',
+			'sermons.method.steps.close.tips.0' => 'Eers die slot. Dit is die hoogtepunt: niks nuuts nie, \'n paar sinne wat saamvat, raak en tot \'n antwoord roep.',
+			'sermons.method.steps.close.tips.1' => 'Kies jou laaste woorde met sorg, en hou op wanneer jy klaar is.',
+			'sermons.method.steps.close.tips.2' => 'Dan die inleiding. Kort, dit wek belangstelling en lei na die stelling.',
+			'sermons.method.steps.close.tips.3' => 'Skryf kort sinne, een gedagte per reël.',
+			'sermons.method.steps.close.tips.4' => 'Die titel laaste: kort, getrou aan die teks, naby die lewe, die Woord waardig.',
+			'sermons.method.steps.close.example.0' => 'Slot: tien het geroep, tien is genees, een het teruggekom. Sal ons terugkom?',
+			'sermons.method.steps.close.example.1' => 'Inleiding: \'n kind leer gou om “asseblief” te sê, en stadiger om “dankie” te sê.',
+			'sermons.method.steps.close.example.2' => 'Titel: Waar is die ander nege?',
+			'sermons.method.steps.pray.title' => 'Bid en maak gereed',
+			'sermons.method.steps.pray.why' => 'Jou raamwerk is klaar. Nou moet die een wat dit dra, voorberei word.',
+			'sermons.method.steps.pray.tips.0' => 'Laat hierdie boodskap eers met jou praat, en gehoorsaam dit.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Bid vir dié wat dit gaan hoor, by die naam as jy hulle ken.',
+			'sermons.method.steps.pray.tips.2' => 'Lees jou raamwerk tot jy daarvan kan opkyk.',
+			'sermons.method.steps.pray.tips.3' => 'Praat eenvoudig, in jou eie woorde.',
+			'sermons.method.kind' => 'Soort preek',
+			'sermons.method.audience' => 'Vir wie, by watter geleentheid?',
+			'sermons.method.audienceHint' => 'Wie daar gaan wees, wat hulle beleef',
+			'sermons.method.text' => 'Die teks',
+			'sermons.method.chooseText' => 'Kies die gedeelte',
+			'sermons.method.topic' => 'Die Bybelse onderwerp',
+			'sermons.method.topicHint' => 'Bv. God se vergifnis',
+			'sermons.method.details' => 'Waar, wanneer, hoe lank?',
+			'sermons.method.study.who' => 'Wie?',
+			'sermons.method.study.whoHint' => 'Wie praat, met wie, oor wie?',
+			'sermons.method.study.what' => 'Wat?',
+			'sermons.method.study.whatHint' => 'Wat gebeur, wat word gesê?',
+			'sermons.method.study.when' => 'Wanneer?',
+			'sermons.method.study.whenHint' => 'Na wat, voor wat?',
+			'sermons.method.study.where' => 'Waar?',
+			'sermons.method.study.whereHint' => 'Op watter plek, en watter verskil maak dit?',
+			'sermons.method.study.why' => 'Waarom?',
+			'sermons.method.study.whyHint' => 'Om watter rede, met watter doel?',
+			'sermons.method.study.how' => 'Hoe?',
+			'sermons.method.study.howHint' => 'Op watter manier, deur watter middel?',
+			'sermons.method.study.words' => 'Die woorde',
+			'sermons.method.study.wordsHint' => 'Dié wat saak maak, dié wat terugkom',
+			'sermons.method.study.context' => 'Die konteks',
+			'sermons.method.study.contextHint' => 'Voor, na, die geskiedenis, die gebruike',
+			'sermons.method.study.bible' => 'Wat die Bybel daaroor sê',
+			'sermons.method.study.bibleHint' => 'Die groot gedeeltes, wat elkeen bydra',
+			'sermons.method.study.contrast' => 'Vergelyk',
+			'sermons.method.study.contrastHint' => 'Waarna lyk hierdie onderwerp, waarteenoor staan dit?',
+			'sermons.method.related' => 'Verwante verse',
+			'sermons.method.subject' => 'Onderwerp',
+			'sermons.method.subjectHint' => 'Waaroor gaan hierdie gedeelte?',
+			'sermons.method.complement' => 'Aanvulling',
+			'sermons.method.complementHint' => 'Wat sê dit oor hierdie onderwerp?',
+			'sermons.method.idea' => 'Die teks se idee',
+			'sermons.method.ideaHint' => 'Onderwerp en aanvulling in een sin',
+			'sermons.method.proposition' => 'Stelling',
+			'sermons.method.propositionHint' => 'Die waarheid wat hierdie teks vir almal sê, ook vandag',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('af'))(n, one: '${n} woord uit ${max}', other: '${n} woorde uit ${max}', ), 
+			'sermons.method.question' => 'Vraagsin',
+			'sermons.method.questionHint' => 'Waarom? Hoe? Watter?',
+			'sermons.method.keyword' => 'Sleutelwoord',
+			'sermons.method.keywordHint' => 'Wat al jou punte is',
+			'sermons.method.keywords.0' => 'redes',
+			'sermons.method.keywords.1' => 'stappe',
+			'sermons.method.keywords.2' => 'waarhede',
+			'sermons.method.keywords.3' => 'lesse',
+			'sermons.method.keywords.4' => 'beloftes',
+			'sermons.method.keywords.5' => 'voorwaardes',
+			'sermons.method.keywords.6' => 'middele',
+			'sermons.method.keywords.7' => 'bewyse',
+			'sermons.method.keywords.8' => 'tekens',
+			'sermons.method.keywords.9' => 'oorsake',
+			'sermons.method.keywords.10' => 'vrugte',
+			'sermons.method.keywords.11' => 'gevare',
+			'sermons.method.keywords.12' => 'struikelblokke',
+			'sermons.method.keywords.13' => 'pligte',
+			'sermons.method.keywords.14' => 'voorbeelde',
+			'sermons.method.keywords.15' => 'behoeftes',
+			'sermons.method.keywords.16' => 'voorregte',
+			'sermons.method.keywords.17' => 'antwoorde',
+			'sermons.method.vagueWords.0' => 'dinge',
+			'sermons.method.vagueWords.1' => 'ding',
+			'sermons.method.vagueWords.2' => 'goed',
+			'sermons.method.vagueWords.3' => 'punte',
+			'sermons.method.unity' => ({required Object word}) => 'Eenheidstoets: is al jou punte werklik “${word}”?',
+			'sermons.method.transition' => 'Oorgangsin',
+			'sermons.method.transitionHint' => 'Dit lei na die eerste punt, met die sleutelwoord',
+			'sermons.method.pointHint' => 'Een gedagte, in \'n kort sin',
+			'sermons.method.subpoint' => 'Subpunt',
+			'sermons.method.support' => 'Steunvers',
+			'sermons.method.addPoint' => 'Voeg \'n punt by',
+			'sermons.method.up' => 'Skuif op',
+			'sermons.method.down' => 'Skuif af',
+			'sermons.method.toPoint' => ({required Object n}) => 'Oorgang na ${n}',
+			'sermons.method.toConclusion' => 'Oorgang na die slot',
+			'sermons.method.toHint' => '\'n Sin wat die sleutelwoord weer opneem',
+			'sermons.method.noPoints' => 'Skryf eers jou punte by die stap “Bou die raamwerk”.',
+			'sermons.method.introduction' => 'Inleiding',
+			'sermons.method.conclusion' => 'Slot',
+			'sermons.method.blocks.text' => 'Sin',
+			'sermons.method.blocks.textHint' => '\'n Kort sin, een gedagte',
+			'sermons.method.blocks.explanation' => 'Verduideliking',
+			'sermons.method.blocks.explanationHint' => 'Wat die teks wil sê',
+			'sermons.method.blocks.argument' => 'Argument',
+			'sermons.method.blocks.argumentHint' => 'Wat wys dat dit waar is',
+			'sermons.method.blocks.quote' => 'Aanhaling',
+			'sermons.method.blocks.quoteHint' => 'Iemand anders se woorde, met sy naam',
+			'sermons.method.blocks.illustration' => 'Illustrasie',
+			'sermons.method.blocks.illustrationHint' => '\'n Beeld, \'n feit, \'n kort verhaal',
+			'sermons.method.blocks.application' => 'Toepassing',
+			'sermons.method.blocks.applicationHint' => 'Wat dit in ons lewe verander',
+			'sermons.method.blocks.recap' => 'Samevatting',
+			'sermons.method.blocks.recapHint' => 'Jou punte, weer in \'n paar woorde',
+			'sermons.method.blocks.motivation' => 'Motivering',
+			'sermons.method.blocks.motivationHint' => 'Wat mense lus maak om God te antwoord',
+			'sermons.method.ready.prayed' => 'Ek het gebid vir hierdie boodskap en vir dié wat dit gaan hoor.',
+			'sermons.method.ready.lived' => 'Hierdie boodskap het met my gepraat, ek leef dit uit.',
+			'sermons.method.ready.people' => 'Ek weet met wie ek gaan praat en wat hulle beleef.',
+			'sermons.method.ready.spirit' => 'Ek reken op die Heilige Gees, nie op my eie krag nie.',
+			'sermons.method.prayer' => 'My gebed',
+			'sermons.method.prayerHint' => 'Here…',
+			'sermons.method.review' => 'Gaan my boodskap na',
+			'sermons.method.reviewOk' => 'Niks om te meld nie. Verkondig die Woord!',
+			'sermons.method.advices.textLong' => '\'n Tekspreek begin by \'n kort teks, hoogstens drie verse. Kies vir hierdie gedeelte eerder die verklarende preek.',
+			'sermons.method.advices.textShort' => '\'n Verklarende preek vra \'n gedeelte van minstens vier verse.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Jou stelling is lank: bring dit terug tot hoogstens ${max} woorde.',
+			'sermons.method.advices.propositionQuestion' => 'Jou stelling vra \'n vraag: stel eerder \'n waarheid.',
+			'sermons.method.advices.propositionSeveral' => 'Hou jou stelling by een sin, dus een gedagte.',
+			'sermons.method.advices.keywordVague' => 'Hierdie sleutelwoord is vaag: kies een wat sê wat jou punte is.',
+			'sermons.method.advices.keywordMissing' => 'Jou oorgangsin bevat nie die sleutelwoord nie.',
+			'sermons.method.advices.pointsFew' => 'Daar is minstens twee punte nodig om die stelling te dra.',
+			'sermons.method.advices.pointsMany' => 'Meer as sewe punte onthou mense nie: groepeer hulle.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Meer as vier subpunte: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Sonder steunvers: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Nog nie uitgewerk nie: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Sonder verduideliking: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Sonder illustrasie: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Sonder toepassing: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Baie langer as die ander: ${points}',
+			'sermons.method.advices.introductionLong' => 'Jou inleiding is lank: kom gouer by die onderwerp.',
+			'sermons.method.advices.conclusionLong' => 'Jou slot is lank: \'n paar sinne is genoeg.',
+			'sermons.method.advices.titleLong' => 'Jou titel is lank: hoogstens tien woorde onthou mens beter.',
 			'sermons.titleHint' => 'Titel van die boodskap',
 			'sermons.placeHint' => 'Waar? (opsioneel)',
 			'sermons.pointHint' => 'Titel van hierdie deel',
@@ -9296,8 +9877,6 @@ extension on TranslationsAf {
 			'finances.envelopes.utilities' => 'Rekeninge',
 			'finances.envelopes.leisure' => 'Uitstappies',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Inkomste',
 			'finances.titheAhead' => 'Tiende: vooruit',
 			'finances.left' => ({required Object amount}) => '${amount} oor',
@@ -9617,6 +10196,8 @@ extension on TranslationsAf {
 			'finances.categoryWords.education.6' => 'opleiding',
 			'finances.categoryWords.education.7' => 'studie',
 			'finances.categoryWords.family.0' => 'gesin',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.1' => 'familie',
 			'finances.categoryWords.family.2' => 'ouers',
 			'finances.categoryWords.family.3' => 'ondersteuning',
@@ -9810,8 +10391,6 @@ extension on TranslationsAf {
 			'journey.steps.lyricsShared.text' => 'Deel die woorde van \'n lied.',
 			'journey.steps.firstSoul.title' => 'Saaier',
 			'journey.steps.firstSoul.text' => 'Volg jou eerste siel op.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.tenSouls.title' => 'Tien siele opgevolg',
 			'journey.steps.tenSouls.text' => 'Volg 10 mense op in siele-opvolg.',
 			'journey.steps.soulBaptized.title' => '\'n Siel gedoop',
@@ -10131,6 +10710,8 @@ extension on TranslationsAf {
 			'donation.giveCard' => ({required Object amount}) => 'Gee ${amount} met kaart',
 			'donation.unavailable' => 'Betaling is nou nie beskikbaar nie. Probeer later weer.',
 			'donation.waitingSlow' => 'Wag nog. Jou gawe sal aangeteken word sodra die betaling aankom, selfs as jy hierdie bladsy toemaak.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.waitingCard' => 'Voer jou kaart in op die veilige betaalbladsy. Jou gawe word hier bevestig sodra die betaling ontvang is.',
 			'donation.thanksTitle' => 'Dankie vir jou gawe!',
 			'donation.thanksText' => ({required Object amount}) => 'Jou gawe van ${amount} is ontvang. Mag die Here jou honderdvoudig vergoed.',

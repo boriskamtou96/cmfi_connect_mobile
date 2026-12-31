@@ -1,66 +1,12 @@
 import 'dart:convert';
 
-import '../../../core/services/bible_passages.dart';
+import 'sermon_block.dart';
+import 'sermon_outline.dart';
+import 'sermon_plan.dart';
 
-/// What a block of a sermon holds.
-enum SermonBlockKind {
-  /// The title of a part (« Introduction », « Premier point »).
-  point,
-
-  /// The member's own words.
-  text,
-
-  /// A passage of the Bible, with its text.
-  passage,
-}
-
-/// A block of a sermon, in the order it is preached.
-class SermonBlock {
-  const SermonBlock({
-    required this.id,
-    required this.kind,
-    this.text = '',
-    this.passage,
-  });
-
-  factory SermonBlock.fromJson(Map<String, dynamic> json) => SermonBlock(
-    id: json['id'] as String,
-    // a kind of a later version reads as a text rather than being lost
-    kind:
-        SermonBlockKind.values.asNameMap()[json['kind']] ??
-        SermonBlockKind.text,
-    text: json['text'] as String? ?? '',
-    passage: switch (json['passage']) {
-      final Map<String, dynamic> passage => ChosenPassage.fromJson(passage),
-      _ => null,
-    },
-  );
-
-  final String id;
-  final SermonBlockKind kind;
-
-  /// The words of a point or a text.
-  final String text;
-
-  /// Kept with its text: it reads again without network.
-  final ChosenPassage? passage;
-
-  /// Nothing in it: skipped when preached or shared.
-  bool get isEmpty => passage == null && text.trim().isEmpty;
-
-  /// What is said aloud.
-  String get spoken => passage?.text ?? text;
-
-  SermonBlock withText(String text) =>
-      SermonBlock(id: id, kind: kind, text: text, passage: passage);
-
-  Map<String, dynamic> toJson() => {
-    'id': id,
-    'kind': kind.name,
-    if (text.isNotEmpty) 'text': text,
-    if (passage != null) 'passage': passage!.toJson(),
-  };
-}
+export 'sermon_block.dart';
+export 'sermon_outline.dart';
+export 'sermon_plan.dart';
 
 /// A time the sermon was given.
 class SermonPreached {
@@ -83,8 +29,8 @@ class SermonPreached {
   };
 }
 
-/// A message the member prepares: its blocks in order, when and where it is
-/// to be given, and the times it was.
+/// A message the member prepares: its plan, or its blocks in order on a blank
+/// page, when and where it is to be given, and the times it was.
 class Sermon {
   const Sermon({
     required this.id,
@@ -94,6 +40,7 @@ class Sermon {
     this.place = '',
     this.day,
     this.minutes,
+    this.plan,
     this.blocks = const [],
     this.preached = const [],
   });
@@ -104,10 +51,11 @@ class Sermon {
     place: json['place'] as String? ?? '',
     day: DateTime.tryParse(json['day'] as String? ?? ''),
     minutes: json['minutes'] as int?,
-    blocks: [
-      for (final block in json['blocks'] as List<dynamic>? ?? const [])
-        SermonBlock.fromJson(block as Map<String, dynamic>),
-    ],
+    plan: switch (json['plan']) {
+      final Map<String, dynamic> plan => SermonPlan.fromJson(plan),
+      _ => null,
+    },
+    blocks: SermonBlock.listFrom(json['blocks']),
     preached: [
       for (final time in json['preached'] as List<dynamic>? ?? const [])
         SermonPreached.fromJson(time as Map<String, dynamic>),
@@ -129,6 +77,11 @@ class Sermon {
 
   /// How long it should last; null when not decided.
   final int? minutes;
+
+  /// Prepared step by step; null on a blank page.
+  final SermonPlan? plan;
+
+  /// What is written on a blank page.
   final List<SermonBlock> blocks;
 
   /// The oldest first.
@@ -136,28 +89,57 @@ class Sermon {
   final DateTime created;
   final DateTime updated;
 
-  /// The blocks with something in them: what is preached and shared.
-  List<SermonBlock> get written => [
-    for (final block in blocks)
-      if (!block.isEmpty) block,
-  ];
+  /// What is preached, printed and shared, line by line.
+  List<OutlineLine> get outline => switch (plan) {
+    final plan? => outlineOfPlan(plan),
+    null => outlineOfBlocks(blocks),
+  };
+
+  /// The steps where what matters is written.
+  Set<SermonStep> get done {
+    final plan = this.plan;
+    if (plan == null) {
+      return const {};
+    }
+    bool filled(String text) => text.trim().isNotEmpty;
+    bool written(List<SermonBlock> blocks) =>
+        blocks.any((block) => !block.isEmpty);
+    final points = plan.written;
+    return {
+      if (plan.kind == SermonKind.topical
+          ? filled(plan.subject)
+          : plan.text != null)
+        SermonStep.text,
+      if (plan.study.values.any(filled)) SermonStep.study,
+      if (filled(plan.proposition)) SermonStep.truth,
+      if (points.where((point) => filled(point.text)).length >= 2)
+        SermonStep.outline,
+      if (points.isNotEmpty && points.every((point) => point.isDeveloped))
+        SermonStep.develop,
+      if (written(plan.conclusion) &&
+          written(plan.introduction) &&
+          filled(title))
+        SermonStep.close,
+      if (SermonReady.values.every((one) => plan.ready.contains(one.name)))
+        SermonStep.pray,
+    };
+  }
 
   bool get fits => utf8.encode(jsonEncode(toJson())).length <= maxBytes;
 
+  /// How many words are said.
+  double get words =>
+      outline.fold(0, (sum, line) => sum + spokenWords(line.spoken));
+
   /// About how long it takes to say, in minutes; 0 with nothing to say.
-  int get estimatedMinutes {
-    var words = 0.0;
-    for (final block in written) {
-      words += spokenWords(block.spoken);
-    }
-    return (words / wordsPerMinute).ceil();
-  }
+  int get estimatedMinutes => (words / wordsPerMinute).ceil();
 
   Sermon copyWith({
     String? title,
     String? place,
     DateTime? Function()? day,
     int? Function()? minutes,
+    SermonPlan? plan,
     List<SermonBlock>? blocks,
     List<SermonPreached>? preached,
     DateTime? updated,
@@ -167,6 +149,7 @@ class Sermon {
     place: place ?? this.place,
     day: day == null ? this.day : day(),
     minutes: minutes == null ? this.minutes : minutes(),
+    plan: plan ?? this.plan,
     blocks: blocks ?? this.blocks,
     preached: preached ?? this.preached,
     created: created,
@@ -181,19 +164,11 @@ class Sermon {
     );
   }
 
-  Sermon write(String blockId, String text) => copyWith(
-    blocks: [
-      for (final block in blocks)
-        block.id == blockId ? block.withText(text) : block,
-    ],
-  );
+  Sermon write(String blockId, String text) =>
+      copyWith(blocks: blocks.change(blockId, (block) => block.withText(text)));
 
-  Sermon removeBlock(String blockId) => copyWith(
-    blocks: [
-      for (final block in blocks)
-        if (block.id != blockId) block,
-    ],
-  );
+  Sermon removeBlock(String blockId) =>
+      copyWith(blocks: blocks.without(blockId));
 
   /// The block at [from] put at [to], counted once it is taken out.
   Sermon move(int from, int to) {
@@ -208,6 +183,7 @@ class Sermon {
     if (place.isNotEmpty) 'place': place,
     if (day != null) 'day': day!.toIso8601String(),
     if (minutes != null) 'minutes': minutes,
+    if (plan != null) 'plan': plan!.toJson(),
     'blocks': [for (final block in blocks) block.toJson()],
     if (preached.isNotEmpty)
       'preached': [for (final time in preached) time.toJson()],
@@ -226,6 +202,8 @@ final _ideograph = RegExp(
   unicode: true,
 );
 final _word = RegExp(r'[\p{L}\p{N}]+', unicode: true);
+
+bool hasIdeographs(String text) => _ideograph.hasMatch(text);
 
 double spokenWords(String text) =>
     _ideograph.allMatches(text).length * 2 / 3 +

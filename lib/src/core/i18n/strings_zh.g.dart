@@ -2082,11 +2082,11 @@ class Translations$sermons$zh extends Translations$sermons$fr {
 	@override String get title => '我的讲道';
 	@override String get add => '新的讲道';
 	@override String get search => '搜索讲道…';
-	@override String get empty => '在这里预备你的下一篇信息：大纲、经文和笔记，然后用手机宣讲。';
+	@override String get empty => '在这里一步一步预备你的下一篇信息：从选经文直到站上讲台。';
 	@override String get none => '没有匹配的讲道。';
 	@override String get untitled => '无标题';
 	@override late final Translations$sermons$starts$zh starts = Translations$sermons$starts$zh.internal(_root);
-	@override late final Translations$sermons$outline$zh outline = Translations$sermons$outline$zh.internal(_root);
+	@override late final Translations$sermons$method$zh method = Translations$sermons$method$zh.internal(_root);
 	@override String get titleHint => '信息标题';
 	@override String get placeHint => '在哪里？（可选）';
 	@override String get pointHint => '这一部分的标题';
@@ -4543,27 +4543,100 @@ class Translations$sermons$starts$zh extends Translations$sermons$starts$fr {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '从这里开始';
-	@override String get message => '三点式信息';
-	@override String get study => '查经';
+	@override String get title => '你在预备哪一种信息？';
+	@override String get advised => '推荐';
 	@override String get blank => '空白页';
+	@override String get blankText => '自由书写，不分步骤。';
 }
 
-// Path: sermons.outline
-class Translations$sermons$outline$zh extends Translations$sermons$outline$fr {
-	Translations$sermons$outline$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class Translations$sermons$method$zh extends Translations$sermons$method$fr {
+	Translations$sermons$method$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
 
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => '引言';
-	@override String get first => '第一点';
-	@override String get second => '第二点';
-	@override String get third => '第三点';
-	@override String get conclusion => '结论与呼召';
-	@override String get says => '经文说了什么';
-	@override String get means => '这是什么意思';
-	@override String get changes => '这如何改变我们';
+	@override late final Translations$sermons$method$kinds$zh kinds = Translations$sermons$method$kinds$zh.internal(_root);
+	@override String get prepare => '预备';
+	@override String get plan => '我的大纲';
+	@override String get planEmpty => '你的大纲会在这里一步步写成。';
+	@override String get credit => '依据 James Braga 的方法，《How to Prepare Bible Messages》。';
+	@override String get help => '怎么做';
+	@override String get example => '示例';
+	@override String get advice => '建议';
+	@override late final Translations$sermons$method$steps$zh steps = Translations$sermons$method$steps$zh.internal(_root);
+	@override String get kind => '信息类型';
+	@override String get audience => '对谁讲，什么场合？';
+	@override String get audienceHint => '到场的人，他们正经历什么';
+	@override String get text => '经文';
+	@override String get chooseText => '选择经文';
+	@override String get topic => '圣经主题';
+	@override String get topicHint => '例如：神的赦免';
+	@override String get details => '何地、何时、讲多久？';
+	@override late final Translations$sermons$method$study$zh study = Translations$sermons$method$study$zh.internal(_root);
+	@override String get related => '相关经节';
+	@override String get subject => '主题';
+	@override String get subjectHint => '这段经文讲什么？';
+	@override String get complement => '述语';
+	@override String get complementHint => '它对这主题说了什么？';
+	@override String get idea => '经文大意';
+	@override String get ideaHint => '用一句话合起主题和述语';
+	@override String get proposition => '命题';
+	@override String get propositionHint => '这段经文今天仍对众人说的真理';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} / ${max} 词',
+	);
+	@override String get question => '疑问句';
+	@override String get questionHint => '为何？怎样？哪些？';
+	@override String get keyword => '关键词';
+	@override String get keywordHint => '你所有要点是什么';
+	@override List<String> get keywords => [
+		'原因',
+		'步骤',
+		'真理',
+		'功课',
+		'应许',
+		'条件',
+		'途径',
+		'证据',
+		'记号',
+		'起因',
+		'果子',
+		'危险',
+		'拦阻',
+		'本分',
+		'榜样',
+		'需要',
+		'特权',
+		'回应',
+	];
+	@override List<String> get vagueWords => [
+		'东西',
+		'事情',
+		'要点',
+	];
+	@override String unity({required Object word}) => '统一性检验：“${word}”——你所有要点都是它吗？';
+	@override String get transition => '过渡句';
+	@override String get transitionHint => '用关键词引向第一点';
+	@override String get pointHint => '一个意思，一句短话';
+	@override String get subpoint => '分点';
+	@override String get support => '支持经文';
+	@override String get addPoint => '添加要点';
+	@override String get up => '上移';
+	@override String get down => '下移';
+	@override String toPoint({required Object n}) => '过渡到 ${n}';
+	@override String get toConclusion => '过渡到结论';
+	@override String get toHint => '一句重提关键词的话';
+	@override String get noPoints => '请先在“搭建大纲”步骤写下要点。';
+	@override String get introduction => '引言';
+	@override String get conclusion => '结论';
+	@override late final Translations$sermons$method$blocks$zh blocks = Translations$sermons$method$blocks$zh.internal(_root);
+	@override late final Translations$sermons$method$ready$zh ready = Translations$sermons$method$ready$zh.internal(_root);
+	@override String get prayer => '我的祷告';
+	@override String get prayerHint => '主啊……';
+	@override String get review => '重读我的信息';
+	@override String get reviewOk => '没有要改的。传讲神的道吧！';
+	@override late final Translations$sermons$method$advices$zh advices = Translations$sermons$method$advices$zh.internal(_root);
 }
 
 // Path: finances.envelopes
@@ -5895,6 +5968,129 @@ class Translations$meditation$fire$fields$zh extends Translations$meditation$fir
 	@override String get ask => '我祈求……';
 }
 
+// Path: sermons.method.kinds
+class Translations$sermons$method$kinds$zh extends Translations$sermons$method$kinds$fr {
+	Translations$sermons$method$kinds$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$sermons$method$kinds$expository$zh expository = Translations$sermons$method$kinds$expository$zh.internal(_root);
+	@override late final Translations$sermons$method$kinds$textual$zh textual = Translations$sermons$method$kinds$textual$zh.internal(_root);
+	@override late final Translations$sermons$method$kinds$topical$zh topical = Translations$sermons$method$kinds$topical$zh.internal(_root);
+}
+
+// Path: sermons.method.steps
+class Translations$sermons$method$steps$zh extends Translations$sermons$method$steps$fr {
+	Translations$sermons$method$steps$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override late final Translations$sermons$method$steps$text$zh text = Translations$sermons$method$steps$text$zh.internal(_root);
+	@override late final Translations$sermons$method$steps$study$zh study = Translations$sermons$method$steps$study$zh.internal(_root);
+	@override late final Translations$sermons$method$steps$truth$zh truth = Translations$sermons$method$steps$truth$zh.internal(_root);
+	@override late final Translations$sermons$method$steps$outline$zh outline = Translations$sermons$method$steps$outline$zh.internal(_root);
+	@override late final Translations$sermons$method$steps$develop$zh develop = Translations$sermons$method$steps$develop$zh.internal(_root);
+	@override late final Translations$sermons$method$steps$close$zh close = Translations$sermons$method$steps$close$zh.internal(_root);
+	@override late final Translations$sermons$method$steps$pray$zh pray = Translations$sermons$method$steps$pray$zh.internal(_root);
+}
+
+// Path: sermons.method.study
+class Translations$sermons$method$study$zh extends Translations$sermons$method$study$fr {
+	Translations$sermons$method$study$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => '谁？';
+	@override String get whoHint => '谁在说话，对谁，说到谁？';
+	@override String get what => '什么？';
+	@override String get whatHint => '发生了什么，说了什么？';
+	@override String get when => '何时？';
+	@override String get whenHint => '在什么之后、什么之前？';
+	@override String get where => '何地？';
+	@override String get whereHint => '在什么地方，这有什么影响？';
+	@override String get why => '为何？';
+	@override String get whyHint => '什么原因，什么目的？';
+	@override String get how => '怎样？';
+	@override String get howHint => '用什么方式，借什么途径？';
+	@override String get words => '字词';
+	@override String get wordsHint => '重要的词、反复出现的词';
+	@override String get context => '背景';
+	@override String get contextHint => '前文、后文、历史、习俗';
+	@override String get bible => '圣经怎么说';
+	@override String get bibleHint => '重要经段，各自带来什么';
+	@override String get contrast => '比较';
+	@override String get contrastHint => '这主题与什么相似，与什么相对？';
+}
+
+// Path: sermons.method.blocks
+class Translations$sermons$method$blocks$zh extends Translations$sermons$method$blocks$fr {
+	Translations$sermons$method$blocks$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => '语句';
+	@override String get textHint => '一句短话，一个意思';
+	@override String get explanation => '解释';
+	@override String get explanationHint => '经文的意思是什么';
+	@override String get argument => '论证';
+	@override String get argumentHint => '说明它为何属实';
+	@override String get quote => '引文';
+	@override String get quoteHint => '别人的话，并注明姓名';
+	@override String get illustration => '例证';
+	@override String get illustrationHint => '一个画面、事实或小故事';
+	@override String get application => '应用';
+	@override String get applicationHint => '这对我们生活有何改变';
+	@override String get recap => '总结重述';
+	@override String get recapHint => '用几句话再说一遍要点';
+	@override String get motivation => '激励';
+	@override String get motivationHint => '让人愿意回应神';
+}
+
+// Path: sermons.method.ready
+class Translations$sermons$method$ready$zh extends Translations$sermons$method$ready$fr {
+	Translations$sermons$method$ready$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => '我已为这篇信息和听众祷告。';
+	@override String get lived => '这信息对我说话了，我正在实行。';
+	@override String get people => '我知道要对谁讲，也知道他们的处境。';
+	@override String get spirit => '我倚靠圣灵，不靠自己的力量。';
+}
+
+// Path: sermons.method.advices
+class Translations$sermons$method$advices$zh extends Translations$sermons$method$advices$fr {
+	Translations$sermons$method$advices$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => '经文式讲道从简短经文出发，最多三节。这段经文更适合解经式。';
+	@override String get textShort => '解经式讲道至少需要四节经文。';
+	@override String propositionLong({required Object max}) => '命题太长了：缩到 ${max} 个词以内。';
+	@override String get propositionQuestion => '命题是个问句：改为肯定一个真理。';
+	@override String get propositionSeveral => '命题只留一句话，也就是一个意思。';
+	@override String get keywordVague => '这个关键词太笼统：换一个能说明要点是什么的词。';
+	@override String get keywordMissing => '过渡句里没有关键词。';
+	@override String get pointsFew => '至少要有两个要点来支撑命题。';
+	@override String get pointsMany => '超过七点就记不住了：合并一下。';
+	@override String subpointsMany({required Object points}) => '分点超过四个：${points}';
+	@override String supportMissing({required Object points}) => '缺支持经文：${points}';
+	@override String pointEmpty({required Object points}) => '尚未展开：${points}';
+	@override String noExplanation({required Object points}) => '缺解释：${points}';
+	@override String noIllustration({required Object points}) => '缺例证：${points}';
+	@override String noApplication({required Object points}) => '缺应用：${points}';
+	@override String unbalanced({required Object points}) => '比其他长很多：${points}';
+	@override String get introductionLong => '引言太长：快点进入主题。';
+	@override String get conclusionLong => '结论太长：几句话就够了。';
+	@override String get titleLong => '标题太长：十个字以内更容易记住。';
+}
+
 // Path: finances.wisdom.themes
 class Translations$finances$wisdom$themes$zh extends Translations$finances$wisdom$themes$fr {
 	Translations$finances$wisdom$themes$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -6556,6 +6752,194 @@ class Translations$tour$steps$notificationsInbox$zh extends Translations$tour$st
 	// Translations
 	@override String get title => '公告';
 	@override String get text => '负责人的消息会出现在这里，附带图片和 PDF。';
+}
+
+// Path: sermons.method.kinds.expository
+class Translations$sermons$method$kinds$expository$zh extends Translations$sermons$method$kinds$expository$fr {
+	Translations$sermons$method$kinds$expository$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '解经式讲道';
+	@override String get text => '解释四节或更多的一段经文。要点和细节都从这段经文而来。';
+}
+
+// Path: sermons.method.kinds.textual
+class Translations$sermons$method$kinds$textual$zh extends Translations$sermons$method$kinds$textual$fr {
+	Translations$sermons$method$kinds$textual$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '经文式讲道';
+	@override String get text => '从简短的经文出发，最多三节。经文的词语给出要点，圣经其他地方加以阐明。';
+}
+
+// Path: sermons.method.kinds.topical
+class Translations$sermons$method$kinds$topical$zh extends Translations$sermons$method$kinds$topical$fr {
+	Translations$sermons$method$kinds$topical$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '主题式讲道';
+	@override String get text => '从一个圣经主题出发。每个要点都有经文支持，常常取自别处。';
+}
+
+// Path: sermons.method.steps.text
+class Translations$sermons$method$steps$text$zh extends Translations$sermons$method$steps$text$fr {
+	Translations$sermons$method$steps$text$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '选定经文';
+	@override String get why => '问问神，祂想对听你讲道的人说什么。';
+	@override List<String> get tips => [
+		'选经之前先祷告：你传的是祂的信息，不是你的。',
+		'想想会到场的人：他们的喜乐、争战、疑问，以及聚会的场合。',
+		'选一段完整的经文，让它把意思说到底。',
+		'讲透一个意思，胜过蜻蜓点水讲好几个。',
+	];
+	@override List<String> get example => [
+		'年终崇拜，许多家庭经历了神的作为。',
+		'经文：路加福音 17:11-19，十个长大麻风的人。',
+	];
+}
+
+// Path: sermons.method.steps.study
+class Translations$sermons$method$steps$study$zh extends Translations$sermons$method$steps$study$fr {
+	Translations$sermons$method$steps$study$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '研读经文';
+	@override String get why => '先找经文说了什么，再想怎么讲。';
+	@override List<String> get tips => [
+		'把这段经文连同上下文读几遍。',
+		'向经文问六个问题：谁、什么、何时、何地、为何、怎样。',
+		'记下承载意思的词和反复出现的词。',
+		'让圣经解释圣经：找找谈同一件事的经节。',
+		'全部记下来，之后再挑对信息有用的。',
+	];
+	@override List<String> get example => [
+		'谁：十个长大麻风的人，其中一个是撒玛利亚人，还有耶稣。',
+		'什么：他们呼求、顺服、得洁净；只有一个回来。',
+		'背景：长大麻风的人要远离家人和敬拜。',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class Translations$sermons$method$steps$truth$zh extends Translations$sermons$method$steps$truth$fr {
+	Translations$sermons$method$steps$truth$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '找出中心真理';
+	@override String get why => '一篇信息只承载一个大真理，其余都由它而出。';
+	@override List<String> get tips => [
+		'主题：这段经文讲什么？述语：它对这主题说了什么？',
+		'把两者合成一句话：这就是经文大意。',
+		'由此得出命题：这段经文对历代众人所说的真理。',
+		'用现在时写成一句简单的肯定句，不下命令，也不提问。',
+		'不要写地名、人名（神的名字除外），也先别透露要点。',
+	];
+	@override List<String> get example => [
+		'主题：得洁净之人的路。述语：从呼求走向敬拜。',
+		'经文大意：十个长大麻风的人向耶稣呼求并得了洁净，只有一个回来敬拜祂。',
+		'命题：领受的恩典带领我们敬拜赐恩者。',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class Translations$sermons$method$steps$outline$zh extends Translations$sermons$method$steps$outline$fr {
+	Translations$sermons$method$steps$outline$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '搭建大纲';
+	@override String get why => '向命题提一个问题：你的要点就是答案。';
+	@override List<String> get tips => [
+		'选一个准确、适用于所有要点的关键词。绝不要用“事情”。',
+		'把它放进从命题引向第一点的句子里。',
+		'至少两点，最多七点；三到五点几乎总是够了。',
+		'每一点只讲一个意思，彼此不同，并推进信息。',
+		'让各点句式一致，更容易记住。',
+		'分点从所属要点引出，最多三四个。',
+	];
+	@override List<String> get example => [
+		'问题：恩典怎样带领我们走向敬拜？',
+		'关键词：步骤。过渡：这个记载带我们走三个步骤。',
+		'I. 在苦难中向耶稣呼求。II. 未见之先就顺服祂的话。III. 回来归荣耀给祂。',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class Translations$sermons$method$steps$develop$zh extends Translations$sermons$method$steps$develop$fr {
+	Translations$sermons$method$steps$develop$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '展开';
+	@override String get why => '让每一点能被明白、相信并活出来。';
+	@override List<String> get tips => [
+		'先解释：背景、字词、习俗、其他经节。',
+		'用圣经、推理和可靠的见证来证明。',
+		'引用要少、短、准确，并说明出处。',
+		'用例证照亮真理：清楚、真实、简短的画面，一般每点一个。',
+		'具体应用到今天的生活，多说“我们”，少说“你们”。',
+		'好却不能服务命题的内容，删掉。',
+	];
+	@override List<String> get example => [
+		'解释：远离众人，长大麻风的人只剩下声音。',
+		'例证：夜里哭喊的孩子知道自己在叫谁。',
+		'应用：我们还有什么苦情瞒着耶稣？',
+	];
+}
+
+// Path: sermons.method.steps.close
+class Translations$sermons$method$steps$close$zh extends Translations$sermons$method$steps$close$fr {
+	Translations$sermons$method$steps$close$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '结论、引言与标题';
+	@override String get why => '信息已经成形：现在你知道怎样结束、开头和命名了。';
+	@override List<String> get tips => [
+		'先写结论。这是高峰：不加新内容，几句话总结、触动人心、呼召回应。',
+		'用心挑选最后的话，说完就停。',
+		'再写引言。要简短，引起兴趣，带向命题。',
+		'写短句，一行一个意思。',
+		'标题最后定：简短、忠于经文、贴近生活、配得神的话。',
+	];
+	@override List<String> get example => [
+		'结论：十个呼求，十个得洁净，只有一个回来。我们会回来吗？',
+		'引言：孩子很快学会说“请”，学会说“谢谢”却慢得多。',
+		'标题：那九个在哪里呢？',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class Translations$sermons$method$steps$pray$zh extends Translations$sermons$method$steps$pray$fr {
+	Translations$sermons$method$steps$pray$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '祷告与预备自己';
+	@override String get why => '大纲已备好，接下来要预备传讲它的人。';
+	@override List<String> get tips => [
+		'让这信息先对你说话，并顺服它。',
+		'为听众祷告，认识的就提名代祷。',
+		'反复读大纲，直到能抬起眼睛看会众。',
+		'用你自己的话，朴实地讲。',
+	];
 }
 
 /// The flat map containing all translations for locale <zh>.
@@ -9051,21 +9435,215 @@ extension on TranslationsZh {
 			'sermons.title' => '我的讲道',
 			'sermons.add' => '新的讲道',
 			'sermons.search' => '搜索讲道…',
-			'sermons.empty' => '在这里预备你的下一篇信息：大纲、经文和笔记，然后用手机宣讲。',
+			'sermons.empty' => '在这里一步一步预备你的下一篇信息：从选经文直到站上讲台。',
 			'sermons.none' => '没有匹配的讲道。',
 			'sermons.untitled' => '无标题',
-			'sermons.starts.title' => '从这里开始',
-			'sermons.starts.message' => '三点式信息',
-			'sermons.starts.study' => '查经',
+			'sermons.starts.title' => '你在预备哪一种信息？',
+			'sermons.starts.advised' => '推荐',
 			'sermons.starts.blank' => '空白页',
-			'sermons.outline.intro' => '引言',
-			'sermons.outline.first' => '第一点',
-			'sermons.outline.second' => '第二点',
-			'sermons.outline.third' => '第三点',
-			'sermons.outline.conclusion' => '结论与呼召',
-			'sermons.outline.says' => '经文说了什么',
-			'sermons.outline.means' => '这是什么意思',
-			'sermons.outline.changes' => '这如何改变我们',
+			'sermons.starts.blankText' => '自由书写，不分步骤。',
+			'sermons.method.kinds.expository.name' => '解经式讲道',
+			'sermons.method.kinds.expository.text' => '解释四节或更多的一段经文。要点和细节都从这段经文而来。',
+			'sermons.method.kinds.textual.name' => '经文式讲道',
+			'sermons.method.kinds.textual.text' => '从简短的经文出发，最多三节。经文的词语给出要点，圣经其他地方加以阐明。',
+			'sermons.method.kinds.topical.name' => '主题式讲道',
+			'sermons.method.kinds.topical.text' => '从一个圣经主题出发。每个要点都有经文支持，常常取自别处。',
+			'sermons.method.prepare' => '预备',
+			'sermons.method.plan' => '我的大纲',
+			'sermons.method.planEmpty' => '你的大纲会在这里一步步写成。',
+			'sermons.method.credit' => '依据 James Braga 的方法，《How to Prepare Bible Messages》。',
+			'sermons.method.help' => '怎么做',
+			'sermons.method.example' => '示例',
+			'sermons.method.advice' => '建议',
+			'sermons.method.steps.text.title' => '选定经文',
+			'sermons.method.steps.text.why' => '问问神，祂想对听你讲道的人说什么。',
+			'sermons.method.steps.text.tips.0' => '选经之前先祷告：你传的是祂的信息，不是你的。',
+			'sermons.method.steps.text.tips.1' => '想想会到场的人：他们的喜乐、争战、疑问，以及聚会的场合。',
+			'sermons.method.steps.text.tips.2' => '选一段完整的经文，让它把意思说到底。',
+			'sermons.method.steps.text.tips.3' => '讲透一个意思，胜过蜻蜓点水讲好几个。',
+			'sermons.method.steps.text.example.0' => '年终崇拜，许多家庭经历了神的作为。',
+			'sermons.method.steps.text.example.1' => '经文：路加福音 17:11-19，十个长大麻风的人。',
+			'sermons.method.steps.study.title' => '研读经文',
+			'sermons.method.steps.study.why' => '先找经文说了什么，再想怎么讲。',
+			'sermons.method.steps.study.tips.0' => '把这段经文连同上下文读几遍。',
+			'sermons.method.steps.study.tips.1' => '向经文问六个问题：谁、什么、何时、何地、为何、怎样。',
+			'sermons.method.steps.study.tips.2' => '记下承载意思的词和反复出现的词。',
+			'sermons.method.steps.study.tips.3' => '让圣经解释圣经：找找谈同一件事的经节。',
+			'sermons.method.steps.study.tips.4' => '全部记下来，之后再挑对信息有用的。',
+			'sermons.method.steps.study.example.0' => '谁：十个长大麻风的人，其中一个是撒玛利亚人，还有耶稣。',
+			'sermons.method.steps.study.example.1' => '什么：他们呼求、顺服、得洁净；只有一个回来。',
+			'sermons.method.steps.study.example.2' => '背景：长大麻风的人要远离家人和敬拜。',
+			'sermons.method.steps.truth.title' => '找出中心真理',
+			'sermons.method.steps.truth.why' => '一篇信息只承载一个大真理，其余都由它而出。',
+			'sermons.method.steps.truth.tips.0' => '主题：这段经文讲什么？述语：它对这主题说了什么？',
+			'sermons.method.steps.truth.tips.1' => '把两者合成一句话：这就是经文大意。',
+			'sermons.method.steps.truth.tips.2' => '由此得出命题：这段经文对历代众人所说的真理。',
+			'sermons.method.steps.truth.tips.3' => '用现在时写成一句简单的肯定句，不下命令，也不提问。',
+			'sermons.method.steps.truth.tips.4' => '不要写地名、人名（神的名字除外），也先别透露要点。',
+			'sermons.method.steps.truth.example.0' => '主题：得洁净之人的路。述语：从呼求走向敬拜。',
+			'sermons.method.steps.truth.example.1' => '经文大意：十个长大麻风的人向耶稣呼求并得了洁净，只有一个回来敬拜祂。',
+			'sermons.method.steps.truth.example.2' => '命题：领受的恩典带领我们敬拜赐恩者。',
+			'sermons.method.steps.outline.title' => '搭建大纲',
+			'sermons.method.steps.outline.why' => '向命题提一个问题：你的要点就是答案。',
+			'sermons.method.steps.outline.tips.0' => '选一个准确、适用于所有要点的关键词。绝不要用“事情”。',
+			'sermons.method.steps.outline.tips.1' => '把它放进从命题引向第一点的句子里。',
+			'sermons.method.steps.outline.tips.2' => '至少两点，最多七点；三到五点几乎总是够了。',
+			'sermons.method.steps.outline.tips.3' => '每一点只讲一个意思，彼此不同，并推进信息。',
+			'sermons.method.steps.outline.tips.4' => '让各点句式一致，更容易记住。',
+			'sermons.method.steps.outline.tips.5' => '分点从所属要点引出，最多三四个。',
+			'sermons.method.steps.outline.example.0' => '问题：恩典怎样带领我们走向敬拜？',
+			'sermons.method.steps.outline.example.1' => '关键词：步骤。过渡：这个记载带我们走三个步骤。',
+			'sermons.method.steps.outline.example.2' => 'I. 在苦难中向耶稣呼求。II. 未见之先就顺服祂的话。III. 回来归荣耀给祂。',
+			'sermons.method.steps.develop.title' => '展开',
+			'sermons.method.steps.develop.why' => '让每一点能被明白、相信并活出来。',
+			'sermons.method.steps.develop.tips.0' => '先解释：背景、字词、习俗、其他经节。',
+			'sermons.method.steps.develop.tips.1' => '用圣经、推理和可靠的见证来证明。',
+			'sermons.method.steps.develop.tips.2' => '引用要少、短、准确，并说明出处。',
+			'sermons.method.steps.develop.tips.3' => '用例证照亮真理：清楚、真实、简短的画面，一般每点一个。',
+			'sermons.method.steps.develop.tips.4' => '具体应用到今天的生活，多说“我们”，少说“你们”。',
+			'sermons.method.steps.develop.tips.5' => '好却不能服务命题的内容，删掉。',
+			'sermons.method.steps.develop.example.0' => '解释：远离众人，长大麻风的人只剩下声音。',
+			'sermons.method.steps.develop.example.1' => '例证：夜里哭喊的孩子知道自己在叫谁。',
+			'sermons.method.steps.develop.example.2' => '应用：我们还有什么苦情瞒着耶稣？',
+			'sermons.method.steps.close.title' => '结论、引言与标题',
+			'sermons.method.steps.close.why' => '信息已经成形：现在你知道怎样结束、开头和命名了。',
+			'sermons.method.steps.close.tips.0' => '先写结论。这是高峰：不加新内容，几句话总结、触动人心、呼召回应。',
+			'sermons.method.steps.close.tips.1' => '用心挑选最后的话，说完就停。',
+			'sermons.method.steps.close.tips.2' => '再写引言。要简短，引起兴趣，带向命题。',
+			'sermons.method.steps.close.tips.3' => '写短句，一行一个意思。',
+			'sermons.method.steps.close.tips.4' => '标题最后定：简短、忠于经文、贴近生活、配得神的话。',
+			'sermons.method.steps.close.example.0' => '结论：十个呼求，十个得洁净，只有一个回来。我们会回来吗？',
+			'sermons.method.steps.close.example.1' => '引言：孩子很快学会说“请”，学会说“谢谢”却慢得多。',
+			'sermons.method.steps.close.example.2' => '标题：那九个在哪里呢？',
+			'sermons.method.steps.pray.title' => '祷告与预备自己',
+			'sermons.method.steps.pray.why' => '大纲已备好，接下来要预备传讲它的人。',
+			'sermons.method.steps.pray.tips.0' => '让这信息先对你说话，并顺服它。',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => '为听众祷告，认识的就提名代祷。',
+			'sermons.method.steps.pray.tips.2' => '反复读大纲，直到能抬起眼睛看会众。',
+			'sermons.method.steps.pray.tips.3' => '用你自己的话，朴实地讲。',
+			'sermons.method.kind' => '信息类型',
+			'sermons.method.audience' => '对谁讲，什么场合？',
+			'sermons.method.audienceHint' => '到场的人，他们正经历什么',
+			'sermons.method.text' => '经文',
+			'sermons.method.chooseText' => '选择经文',
+			'sermons.method.topic' => '圣经主题',
+			'sermons.method.topicHint' => '例如：神的赦免',
+			'sermons.method.details' => '何地、何时、讲多久？',
+			'sermons.method.study.who' => '谁？',
+			'sermons.method.study.whoHint' => '谁在说话，对谁，说到谁？',
+			'sermons.method.study.what' => '什么？',
+			'sermons.method.study.whatHint' => '发生了什么，说了什么？',
+			'sermons.method.study.when' => '何时？',
+			'sermons.method.study.whenHint' => '在什么之后、什么之前？',
+			'sermons.method.study.where' => '何地？',
+			'sermons.method.study.whereHint' => '在什么地方，这有什么影响？',
+			'sermons.method.study.why' => '为何？',
+			'sermons.method.study.whyHint' => '什么原因，什么目的？',
+			'sermons.method.study.how' => '怎样？',
+			'sermons.method.study.howHint' => '用什么方式，借什么途径？',
+			'sermons.method.study.words' => '字词',
+			'sermons.method.study.wordsHint' => '重要的词、反复出现的词',
+			'sermons.method.study.context' => '背景',
+			'sermons.method.study.contextHint' => '前文、后文、历史、习俗',
+			'sermons.method.study.bible' => '圣经怎么说',
+			'sermons.method.study.bibleHint' => '重要经段，各自带来什么',
+			'sermons.method.study.contrast' => '比较',
+			'sermons.method.study.contrastHint' => '这主题与什么相似，与什么相对？',
+			'sermons.method.related' => '相关经节',
+			'sermons.method.subject' => '主题',
+			'sermons.method.subjectHint' => '这段经文讲什么？',
+			'sermons.method.complement' => '述语',
+			'sermons.method.complementHint' => '它对这主题说了什么？',
+			'sermons.method.idea' => '经文大意',
+			'sermons.method.ideaHint' => '用一句话合起主题和述语',
+			'sermons.method.proposition' => '命题',
+			'sermons.method.propositionHint' => '这段经文今天仍对众人说的真理',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} / ${max} 词', ), 
+			'sermons.method.question' => '疑问句',
+			'sermons.method.questionHint' => '为何？怎样？哪些？',
+			'sermons.method.keyword' => '关键词',
+			'sermons.method.keywordHint' => '你所有要点是什么',
+			'sermons.method.keywords.0' => '原因',
+			'sermons.method.keywords.1' => '步骤',
+			'sermons.method.keywords.2' => '真理',
+			'sermons.method.keywords.3' => '功课',
+			'sermons.method.keywords.4' => '应许',
+			'sermons.method.keywords.5' => '条件',
+			'sermons.method.keywords.6' => '途径',
+			'sermons.method.keywords.7' => '证据',
+			'sermons.method.keywords.8' => '记号',
+			'sermons.method.keywords.9' => '起因',
+			'sermons.method.keywords.10' => '果子',
+			'sermons.method.keywords.11' => '危险',
+			'sermons.method.keywords.12' => '拦阻',
+			'sermons.method.keywords.13' => '本分',
+			'sermons.method.keywords.14' => '榜样',
+			'sermons.method.keywords.15' => '需要',
+			'sermons.method.keywords.16' => '特权',
+			'sermons.method.keywords.17' => '回应',
+			'sermons.method.vagueWords.0' => '东西',
+			'sermons.method.vagueWords.1' => '事情',
+			'sermons.method.vagueWords.2' => '要点',
+			'sermons.method.unity' => ({required Object word}) => '统一性检验：“${word}”——你所有要点都是它吗？',
+			'sermons.method.transition' => '过渡句',
+			'sermons.method.transitionHint' => '用关键词引向第一点',
+			'sermons.method.pointHint' => '一个意思，一句短话',
+			'sermons.method.subpoint' => '分点',
+			'sermons.method.support' => '支持经文',
+			'sermons.method.addPoint' => '添加要点',
+			'sermons.method.up' => '上移',
+			'sermons.method.down' => '下移',
+			'sermons.method.toPoint' => ({required Object n}) => '过渡到 ${n}',
+			'sermons.method.toConclusion' => '过渡到结论',
+			'sermons.method.toHint' => '一句重提关键词的话',
+			'sermons.method.noPoints' => '请先在“搭建大纲”步骤写下要点。',
+			'sermons.method.introduction' => '引言',
+			'sermons.method.conclusion' => '结论',
+			'sermons.method.blocks.text' => '语句',
+			'sermons.method.blocks.textHint' => '一句短话，一个意思',
+			'sermons.method.blocks.explanation' => '解释',
+			'sermons.method.blocks.explanationHint' => '经文的意思是什么',
+			'sermons.method.blocks.argument' => '论证',
+			'sermons.method.blocks.argumentHint' => '说明它为何属实',
+			'sermons.method.blocks.quote' => '引文',
+			'sermons.method.blocks.quoteHint' => '别人的话，并注明姓名',
+			'sermons.method.blocks.illustration' => '例证',
+			'sermons.method.blocks.illustrationHint' => '一个画面、事实或小故事',
+			'sermons.method.blocks.application' => '应用',
+			'sermons.method.blocks.applicationHint' => '这对我们生活有何改变',
+			'sermons.method.blocks.recap' => '总结重述',
+			'sermons.method.blocks.recapHint' => '用几句话再说一遍要点',
+			'sermons.method.blocks.motivation' => '激励',
+			'sermons.method.blocks.motivationHint' => '让人愿意回应神',
+			'sermons.method.ready.prayed' => '我已为这篇信息和听众祷告。',
+			'sermons.method.ready.lived' => '这信息对我说话了，我正在实行。',
+			'sermons.method.ready.people' => '我知道要对谁讲，也知道他们的处境。',
+			'sermons.method.ready.spirit' => '我倚靠圣灵，不靠自己的力量。',
+			'sermons.method.prayer' => '我的祷告',
+			'sermons.method.prayerHint' => '主啊……',
+			'sermons.method.review' => '重读我的信息',
+			'sermons.method.reviewOk' => '没有要改的。传讲神的道吧！',
+			'sermons.method.advices.textLong' => '经文式讲道从简短经文出发，最多三节。这段经文更适合解经式。',
+			'sermons.method.advices.textShort' => '解经式讲道至少需要四节经文。',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => '命题太长了：缩到 ${max} 个词以内。',
+			'sermons.method.advices.propositionQuestion' => '命题是个问句：改为肯定一个真理。',
+			'sermons.method.advices.propositionSeveral' => '命题只留一句话，也就是一个意思。',
+			'sermons.method.advices.keywordVague' => '这个关键词太笼统：换一个能说明要点是什么的词。',
+			'sermons.method.advices.keywordMissing' => '过渡句里没有关键词。',
+			'sermons.method.advices.pointsFew' => '至少要有两个要点来支撑命题。',
+			'sermons.method.advices.pointsMany' => '超过七点就记不住了：合并一下。',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => '分点超过四个：${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => '缺支持经文：${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => '尚未展开：${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => '缺解释：${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => '缺例证：${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => '缺应用：${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => '比其他长很多：${points}',
+			'sermons.method.advices.introductionLong' => '引言太长：快点进入主题。',
+			'sermons.method.advices.conclusionLong' => '结论太长：几句话就够了。',
+			'sermons.method.advices.titleLong' => '标题太长：十个字以内更容易记住。',
 			'sermons.titleHint' => '信息标题',
 			'sermons.placeHint' => '在哪里？（可选）',
 			'sermons.pointHint' => '这一部分的标题',
@@ -9134,8 +9712,6 @@ extension on TranslationsZh {
 			'finances.envelopes.utilities' => '账单',
 			'finances.envelopes.leisure' => '外出',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => '收入',
 			'finances.titheAhead' => '十一：已提前',
 			'finances.left' => ({required Object amount}) => '剩余 ${amount}',
@@ -9456,6 +10032,8 @@ extension on TranslationsZh {
 			'finances.categoryWords.family.2' => '亲人',
 			'finances.categoryWords.family.3' => '赡养',
 			'finances.categoryWords.clothing.0' => '衣服',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.clothing.1' => '服装',
 			'finances.categoryWords.clothing.2' => '鞋',
 			'finances.categoryWords.clothing.3' => '穿着',
@@ -9648,8 +10226,6 @@ extension on TranslationsZh {
 			'journey.steps.tenSouls.title' => '跟进十个灵魂',
 			'journey.steps.tenSouls.text' => '在灵魂跟进中跟进 10 个人。',
 			'journey.steps.soulBaptized.title' => '一个灵魂受洗',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.soulBaptized.text' => '你跟进的人受洗了。',
 			'journey.steps.firstSending.title' => '交账',
 			'journey.steps.firstSending.text' => '在应用中把报告发给属灵带领者。',
@@ -9970,6 +10546,8 @@ extension on TranslationsZh {
 			'donation.thanksTitle' => '感谢你的奉献！',
 			'donation.thanksText' => ({required Object amount}) => '已收到你 ${amount} 的奉献。愿主百倍地报答你。',
 			'donation.verse' => '“捐得乐意的人是神所喜爱的。”（哥林多后书 9:7）',
+			_ => null,
+		} ?? switch (path) {
 			'donation.done' => '完成',
 			'tour.skip' => '跳过',
 			'tour.next' => '下一步',

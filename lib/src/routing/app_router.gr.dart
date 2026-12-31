@@ -3555,6 +3555,63 @@ class SermonEditorRouteArgs {
 }
 
 /// generated route for
+/// [SermonStepScreen]
+class SermonStepRoute extends PageRouteInfo<SermonStepRouteArgs> {
+  SermonStepRoute({
+    String id = '',
+    String step = '',
+    Key? key,
+    List<PageRouteInfo>? children,
+  }) : super(
+         SermonStepRoute.name,
+         args: SermonStepRouteArgs(id: id, step: step, key: key),
+         rawQueryParams: {'id': id, 'step': step},
+         initialChildren: children,
+       );
+
+  static const String name = 'SermonStepRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final queryParams = data.queryParams;
+      final args = data.argsAs<SermonStepRouteArgs>(
+        orElse: () => SermonStepRouteArgs(
+          id: queryParams.getString('id', ''),
+          step: queryParams.getString('step', ''),
+        ),
+      );
+      return SermonStepScreen(id: args.id, step: args.step, key: args.key);
+    },
+  );
+}
+
+class SermonStepRouteArgs {
+  const SermonStepRouteArgs({this.id = '', this.step = '', this.key});
+
+  final String id;
+
+  final String step;
+
+  final Key? key;
+
+  @override
+  String toString() {
+    return 'SermonStepRouteArgs{id: $id, step: $step, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! SermonStepRouteArgs) return false;
+    return id == other.id && step == other.step && key == other.key;
+  }
+
+  @override
+  int get hashCode => id.hashCode ^ step.hashCode ^ key.hashCode;
+}
+
+/// generated route for
 /// [SermonsScreen]
 class SermonsRoute extends PageRouteInfo<void> {
   const SermonsRoute({List<PageRouteInfo>? children})

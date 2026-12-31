@@ -2163,11 +2163,11 @@ class _Translations$sermons$tr extends Translations$sermons$fr {
 	@override String get title => 'Vaazlarım';
 	@override String get add => 'Yeni vaaz';
 	@override String get search => 'Vaaz ara…';
-	@override String get empty => 'Bir sonraki mesajını burada hazırla: planın, ayetler, notların. Sonra telefonundan vaaz et.';
+	@override String get empty => 'Bir sonraki vaazını burada adım adım hazırla: metni seçmekten kürsüye kadar.';
 	@override String get none => 'Eşleşen vaaz yok.';
 	@override String get untitled => 'Başlıksız';
 	@override late final _Translations$sermons$starts$tr starts = _Translations$sermons$starts$tr._(_root);
-	@override late final _Translations$sermons$outline$tr outline = _Translations$sermons$outline$tr._(_root);
+	@override late final _Translations$sermons$method$tr method = _Translations$sermons$method$tr._(_root);
 	@override String get titleHint => 'Mesajın başlığı';
 	@override String get placeHint => 'Nerede? (isteğe bağlı)';
 	@override String get pointHint => 'Bu bölümün başlığı';
@@ -4672,27 +4672,102 @@ class _Translations$sermons$starts$tr extends Translations$sermons$starts$fr {
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Şununla başla';
-	@override String get message => 'Üç noktalı bir mesaj';
-	@override String get study => 'Kutsal Kitap çalışması';
+	@override String get title => 'Nasıl bir vaaz hazırlıyorsun?';
+	@override String get advised => 'Önerilen';
 	@override String get blank => 'Boş sayfa';
+	@override String get blankText => 'Adımlar olmadan, serbestçe yazarsın.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$tr extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$tr extends Translations$sermons$method$fr {
+	_Translations$sermons$method$tr._(TranslationsTr root) : this._root = root, super.internal(root);
 
 	final TranslationsTr _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Giriş';
-	@override String get first => 'Birinci nokta';
-	@override String get second => 'İkinci nokta';
-	@override String get third => 'Üçüncü nokta';
-	@override String get conclusion => 'Sonuç ve çağrı';
-	@override String get says => 'Metin ne diyor';
-	@override String get means => 'Ne anlama geliyor';
-	@override String get changes => 'Bizim için neyi değiştiriyor';
+	@override late final _Translations$sermons$method$kinds$tr kinds = _Translations$sermons$method$kinds$tr._(_root);
+	@override String get prepare => 'Hazırlık';
+	@override String get plan => 'Planım';
+	@override String get planEmpty => 'Planın adım adım burada oluşacak.';
+	@override String get credit => 'James Braga\'nın yöntemine göre, “How to Prepare Bible Messages”.';
+	@override String get help => 'Nasıl yapılır';
+	@override String get example => 'Örnek';
+	@override String get advice => 'Öneriler';
+	@override late final _Translations$sermons$method$steps$tr steps = _Translations$sermons$method$steps$tr._(_root);
+	@override String get kind => 'Vaaz türü';
+	@override String get audience => 'Kime, hangi vesileyle?';
+	@override String get audienceHint => 'Kimler gelecek, neler yaşıyorlar';
+	@override String get text => 'Metin';
+	@override String get chooseText => 'Bölümü seç';
+	@override String get topic => 'Kutsal Kitap konusu';
+	@override String get topicHint => 'Örn. Tanrı\'nın bağışlaması';
+	@override String get details => 'Nerede, ne zaman, ne kadar süre?';
+	@override late final _Translations$sermons$method$study$tr study = _Translations$sermons$method$study$tr._(_root);
+	@override String get related => 'İlgili ayetler';
+	@override String get subject => 'Konu';
+	@override String get subjectHint => 'Bu bölüm neden söz ediyor?';
+	@override String get complement => 'Tümleç';
+	@override String get complementHint => 'Bu konuda ne diyor?';
+	@override String get idea => 'Metnin fikri';
+	@override String get ideaHint => 'Konu ve tümleç tek cümlede';
+	@override String get proposition => 'Önerme';
+	@override String get propositionHint => 'Bu metnin bugün de herkese söylediği gerçek';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: '${n}/${max} sözcük',
+		other: '${n}/${max} sözcük',
+	);
+	@override String get question => 'Soru cümlesi';
+	@override String get questionHint => 'Neden? Nasıl? Hangileri?';
+	@override String get keyword => 'Anahtar sözcük';
+	@override String get keywordHint => 'Bütün noktalarının ne olduğu';
+	@override List<String> get keywords => [
+		'nedenler',
+		'adımlar',
+		'gerçekler',
+		'dersler',
+		'vaatler',
+		'koşullar',
+		'yollar',
+		'kanıtlar',
+		'belirtiler',
+		'sebepler',
+		'meyveler',
+		'tehlikeler',
+		'engeller',
+		'görevler',
+		'örnekler',
+		'ihtiyaçlar',
+		'ayrıcalıklar',
+		'yanıtlar',
+	];
+	@override List<String> get vagueWords => [
+		'şeyler',
+		'şey',
+		'zımbırtılar',
+		'noktalar',
+	];
+	@override String unity({required Object word}) => 'Birlik testi: “${word}”, bütün noktaların gerçekten bu mu?';
+	@override String get transition => 'Geçiş cümlesi';
+	@override String get transitionHint => 'Anahtar sözcükle ilk noktaya götürür';
+	@override String get pointHint => 'Kısa bir cümlede tek düşünce';
+	@override String get subpoint => 'Alt nokta';
+	@override String get support => 'Destek ayeti';
+	@override String get addPoint => 'Nokta ekle';
+	@override String get up => 'Yukarı';
+	@override String get down => 'Aşağı';
+	@override String toPoint({required Object n}) => '${n}. noktaya geçiş';
+	@override String get toConclusion => 'Sonuca geçiş';
+	@override String get toHint => 'Anahtar sözcüğü anan bir cümle';
+	@override String get noPoints => 'Önce “Planı kur” adımında noktalarını yaz.';
+	@override String get introduction => 'Giriş';
+	@override String get conclusion => 'Sonuç';
+	@override late final _Translations$sermons$method$blocks$tr blocks = _Translations$sermons$method$blocks$tr._(_root);
+	@override late final _Translations$sermons$method$ready$tr ready = _Translations$sermons$method$ready$tr._(_root);
+	@override String get prayer => 'Duam';
+	@override String get prayerHint => 'Rab…';
+	@override String get review => 'Mesajımı gözden geçir';
+	@override String get reviewOk => 'Uyarı yok. Tanrı sözünü vaaz et!';
+	@override late final _Translations$sermons$method$advices$tr advices = _Translations$sermons$method$advices$tr._(_root);
 }
 
 // Path: finances.envelopes
@@ -6058,6 +6133,129 @@ class _Translations$meditation$fire$fields$tr extends Translations$meditation$fi
 	@override String get ask => 'Şunu diliyorum…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$tr extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$tr expository = _Translations$sermons$method$kinds$expository$tr._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$tr textual = _Translations$sermons$method$kinds$textual$tr._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$tr topical = _Translations$sermons$method$kinds$topical$tr._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$tr extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$tr text = _Translations$sermons$method$steps$text$tr._(_root);
+	@override late final _Translations$sermons$method$steps$study$tr study = _Translations$sermons$method$steps$study$tr._(_root);
+	@override late final _Translations$sermons$method$steps$truth$tr truth = _Translations$sermons$method$steps$truth$tr._(_root);
+	@override late final _Translations$sermons$method$steps$outline$tr outline = _Translations$sermons$method$steps$outline$tr._(_root);
+	@override late final _Translations$sermons$method$steps$develop$tr develop = _Translations$sermons$method$steps$develop$tr._(_root);
+	@override late final _Translations$sermons$method$steps$close$tr close = _Translations$sermons$method$steps$close$tr._(_root);
+	@override late final _Translations$sermons$method$steps$pray$tr pray = _Translations$sermons$method$steps$pray$tr._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$tr extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Kim?';
+	@override String get whoHint => 'Kim konuşuyor, kime, kimden söz ediyor?';
+	@override String get what => 'Ne?';
+	@override String get whatHint => 'Ne oluyor, ne söyleniyor?';
+	@override String get when => 'Ne zaman?';
+	@override String get whenHint => 'Neyden sonra, neyden önce?';
+	@override String get where => 'Nerede?';
+	@override String get whereHint => 'Hangi yerde ve bu neyi değiştiriyor?';
+	@override String get why => 'Neden?';
+	@override String get whyHint => 'Hangi sebeple, hangi amaçla?';
+	@override String get how => 'Nasıl?';
+	@override String get howHint => 'Ne şekilde, hangi yolla?';
+	@override String get words => 'Sözcükler';
+	@override String get wordsHint => 'Önemli olanlar ve tekrarlananlar';
+	@override String get context => 'Bağlam';
+	@override String get contextHint => 'Öncesi, sonrası, tarih, gelenekler';
+	@override String get bible => 'Kutsal Kitap ne diyor';
+	@override String get bibleHint => 'Başlıca bölümler ve her birinin kattığı';
+	@override String get contrast => 'Karşılaştır';
+	@override String get contrastHint => 'Bu konu neye benziyor, neye karşı duruyor?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$tr extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Cümle';
+	@override String get textHint => 'Kısa bir cümle, tek düşünce';
+	@override String get explanation => 'Açıklama';
+	@override String get explanationHint => 'Metnin söylemek istediği';
+	@override String get argument => 'Kanıt';
+	@override String get argumentHint => 'Bunun doğru olduğunu gösteren';
+	@override String get quote => 'Alıntı';
+	@override String get quoteHint => 'Başkasının sözleri, adıyla';
+	@override String get illustration => 'Örnek olay';
+	@override String get illustrationHint => 'Bir tablo, bir olgu, kısa bir hikâye';
+	@override String get application => 'Uygulama';
+	@override String get applicationHint => 'Bunun hayatımızda değiştirdiği';
+	@override String get recap => 'Özet';
+	@override String get recapHint => 'Noktaların, birkaç sözcükle yeniden';
+	@override String get motivation => 'Teşvik';
+	@override String get motivationHint => 'Tanrı\'ya karşılık verme isteği uyandıran';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$tr extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Bu mesaj ve onu dinleyecekler için dua ediyorum.';
+	@override String get lived => 'Bu mesaj bana da konuşuyor, onu uyguluyorum.';
+	@override String get people => 'Kime konuşacağımı ve neler yaşadıklarını biliyorum.';
+	@override String get spirit => 'Kendi gücüme değil, Kutsal Ruh\'a güveniyorum.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$tr extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Metinsel vaaz en fazla üç ayetlik kısa bir metinden yola çıkar. Bu bölüm için açıklayıcı türü seç.';
+	@override String get textShort => 'Açıklayıcı vaaz en az dört ayetlik bir bölüm ister.';
+	@override String propositionLong({required Object max}) => 'Önermen uzun: onu en fazla ${max} sözcüğe indir.';
+	@override String get propositionQuestion => 'Önermen soru soruyor: bunun yerine bir gerçeği dile getir.';
+	@override String get propositionSeveral => 'Önermende tek cümle, yani tek düşünce bırak.';
+	@override String get keywordVague => 'Bu anahtar sözcük belirsiz: noktalarının ne olduğunu söyleyen birini seç.';
+	@override String get keywordMissing => 'Geçiş cümlende anahtar sözcük yok.';
+	@override String get pointsFew => 'Önermeyi desteklemek için en az iki nokta gerekir.';
+	@override String get pointsMany => 'Yediden fazla nokta akılda kalmaz: onları birleştir.';
+	@override String subpointsMany({required Object points}) => 'Dörtten fazla alt nokta: ${points}';
+	@override String supportMissing({required Object points}) => 'Destek ayeti yok: ${points}';
+	@override String pointEmpty({required Object points}) => 'Henüz geliştirilmedi: ${points}';
+	@override String noExplanation({required Object points}) => 'Açıklama yok: ${points}';
+	@override String noIllustration({required Object points}) => 'Örnek olay yok: ${points}';
+	@override String noApplication({required Object points}) => 'Uygulama yok: ${points}';
+	@override String unbalanced({required Object points}) => 'Diğerlerinden çok daha uzun: ${points}';
+	@override String get introductionLong => 'Girişin uzun: konuya daha çabuk gel.';
+	@override String get conclusionLong => 'Sonucun uzun: birkaç cümle yeter.';
+	@override String get titleLong => 'Başlığın uzun: en fazla on sözcük daha iyi akılda kalır.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$tr extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -6719,6 +6917,194 @@ class _Translations$tour$steps$notificationsInbox$tr extends Translations$tour$s
 	// Translations
 	@override String get title => 'Duyurular';
 	@override String get text => 'Önderlerinden haberler resimleri ve PDF\'leriyle buraya gelir.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$tr extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Açıklayıcı';
+	@override String get text => 'Dört veya daha fazla ayetlik bir bölümü açıklarsın. Noktaların ve ayrıntıları hep ondan gelir.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$tr extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Metinsel';
+	@override String get text => 'En fazla üç ayetlik kısa bir metinden yola çıkarsın. Sözcükleri noktalarını verir, Kutsal Kitap\'ın geri kalanı onları aydınlatır.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$tr extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Konulu';
+	@override String get text => 'Kutsal Kitap\'tan bir konuyla başlarsın. Her nokta bir ayete dayanır, çoğu kez başka bir yerden.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$tr extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Metni seç';
+	@override String get why => 'Seni dinleyeceklere ne söylemek istediğini Tanrı\'ya sor.';
+	@override List<String> get tips => [
+		'Seçmeden önce dua et: taşıdığın mesaj O\'nun, senin değil.',
+		'Orada olacakları düşün: sevinçlerini, mücadelelerini, sorularını, onları bir araya getiren vesileyi.',
+		'Düşüncesini sonuna kadar götüren bütün bir bölüm al.',
+		'İyi söylenmiş tek bir düşünce, şöyle bir değinilen birkaç düşünceden iyidir.',
+	];
+	@override List<String> get example => [
+		'Yıl sonu ibadeti, Tanrı\'nın işlerini görmüş aileler.',
+		'Metin: Luka 17:11-19, on cüzamlı.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$tr extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Metni incele';
+	@override String get why => 'Nasıl vaaz edeceğini aramadan önce metnin ne dediğini ara.';
+	@override List<String> get tips => [
+		'Bölümü, öncesi ve sonrasıyla birkaç kez oku.',
+		'Ona altı soru sor: kim, ne, ne zaman, nerede, neden, nasıl.',
+		'Anlamı taşıyan ve tekrarlanan sözcükleri not et.',
+		'Kutsal Kitap\'ı Kutsal Kitap açıklasın: aynı şeyden söz eden ayetleri ara.',
+		'Her şeyi yaz. Sonra mesajına hizmet edeni seçersin.',
+	];
+	@override List<String> get example => [
+		'Kim: biri Samiriyeli on cüzamlı ve İsa.',
+		'Ne: sesleniyorlar, söz dinliyorlar, iyileşiyorlar; yalnız biri geri dönüyor.',
+		'Bağlam: cüzamlı, ailesinden ve ibadetten uzakta yaşardı.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$tr extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Ana gerçeği bul';
+	@override String get why => 'Bir mesaj tek bir büyük gerçek taşır. Geri kalan her şey ondan çıkar.';
+	@override List<String> get tips => [
+		'Konu: bölüm neden söz ediyor? Tümleç: bunun hakkında ne diyor?',
+		'İkisini tek cümlede birleştir: bu, metnin fikridir.',
+		'Ondan ana önermeni çıkar: bu metnin herkese, her zaman söylediği gerçek.',
+		'Onu geniş zamanla, emir vermeyen ve soru sormayan yalın bir bildirme cümlesiyle yaz.',
+		'Tanrı\'nınkiler dışında yer ve ad koyma, noktalarını da henüz duyurma.',
+	];
+	@override List<String> get example => [
+		'Konu: iyileşen adamın yolu. Tümleç: feryattan tapınmaya uzanır.',
+		'Metnin fikri: on cüzamlı İsa\'ya seslenip iyileşir, yalnız biri O\'na tapınmak için geri döner.',
+		'Önerme: alınan lütuf bizi onu verene tapınmaya götürür.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$tr extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Planı kur';
+	@override String get why => 'Önermene bir soru sor: noktaların onun yanıtlarıdır.';
+	@override List<String> get tips => [
+		'Bütün noktalarına uyan kesin bir anahtar sözcük seç. Asla “şeyler” deme.',
+		'Onu, önermeden ilk noktaya götüren cümleye yerleştir.',
+		'En az iki, en çok yedi nokta; üç ile beş neredeyse her zaman yeter.',
+		'Her nokta, diğerlerinden farklı tek bir düşünce taşır ve mesajı ilerletir.',
+		'Onlara aynı biçimi ver: daha kolay akılda kalır.',
+		'Alt noktaları kendi noktasından çıkar, en çok üç dört tane.',
+	];
+	@override List<String> get example => [
+		'Soru: lütuf bizi tapınmaya nasıl götürür?',
+		'Anahtar sözcük: adımlar. Geçiş: bu anlatı bizi üç adımdan geçirir.',
+		'I. Sefaletimizle İsa\'ya seslenmek. II. Görmeden önce sözüne uymak. III. Geri dönüp O\'nu yüceltmek.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$tr extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Geliştir';
+	@override String get why => 'Her noktaya anlaşılması, inanılması ve yaşanması için gerekeni ver.';
+	@override List<String> get tips => [
+		'Önce açıkla: bağlam, sözcükler, gelenekler, diğer ayetler.',
+		'Kutsal Kitap\'la, akıl yürütmeyle, güvenilir bir tanıklıkla kanıtla.',
+		'Az, kısa ve doğru alıntı yap, kimden olduğunu söyle.',
+		'Aydınlatmak için örnekle: açık, gerçek, kısa bir tablo, genellikle her noktaya bir tane.',
+		'Bugünün hayatına somut biçimde uygula, “siz” yerine “biz” de.',
+		'İyi olup önermeye hizmet etmeyeni çıkar.',
+	];
+	@override List<String> get example => [
+		'Açıklama: herkesten uzakta cüzamlıların sesinden başka bir şeyi kalmamıştı.',
+		'Örnek olay: gecede bağıran çocuk kimi çağırdığını bilir.',
+		'Uygulama: hangi sefaletimizi hâlâ İsa\'dan saklıyoruz?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$tr extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Sonuç, giriş, başlık';
+	@override String get why => 'Mesajın kuruldu: artık onu nasıl bitireceğini, açacağını ve adlandıracağını biliyorsun.';
+	@override List<String> get tips => [
+		'Önce sonuç. Zirve burasıdır: yeni bir şey yok, özetleyen, dokunan ve karşılık vermeye çağıran birkaç cümle.',
+		'Son sözlerini özenle seç ve bitince dur.',
+		'Sonra giriş. Kısa olsun, ilgi uyandırsın ve önermeye götürsün.',
+		'Kısa cümleler yaz, her satırda bir düşünce.',
+		'Başlık en son: kısa, metne sadık, hayata yakın, Söz\'e yaraşır.',
+	];
+	@override List<String> get example => [
+		'Sonuç: on kişi seslendi, on kişi iyileşti, biri döndü. Biz dönecek miyiz?',
+		'Giriş: çocuk “lütfen” demeyi çabuk, “teşekkür ederim” demeyi daha geç öğrenir.',
+		'Başlık: “Öteki dokuzu nerede?”',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$tr extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Dua et ve hazırlan';
+	@override String get why => 'Planın hazır. Şimdi onu taşıyanı hazırlamak kaldı.';
+	@override List<String> get tips => [
+		'Bu mesaj önce sana konuşsun, sen de ona uy.',
+		'Onu dinleyecekler için, tanıyorsan adlarıyla dua et.',
+		'Gözlerini kaldırabilecek hale gelene kadar planını oku.',
+		'Sade konuş, kendi sözlerinle.',
+	];
 }
 
 /// The flat map containing all translations for locale <tr>.
@@ -9214,21 +9600,216 @@ extension on TranslationsTr {
 			'sermons.title' => 'Vaazlarım',
 			'sermons.add' => 'Yeni vaaz',
 			'sermons.search' => 'Vaaz ara…',
-			'sermons.empty' => 'Bir sonraki mesajını burada hazırla: planın, ayetler, notların. Sonra telefonundan vaaz et.',
+			'sermons.empty' => 'Bir sonraki vaazını burada adım adım hazırla: metni seçmekten kürsüye kadar.',
 			'sermons.none' => 'Eşleşen vaaz yok.',
 			'sermons.untitled' => 'Başlıksız',
-			'sermons.starts.title' => 'Şununla başla',
-			'sermons.starts.message' => 'Üç noktalı bir mesaj',
-			'sermons.starts.study' => 'Kutsal Kitap çalışması',
+			'sermons.starts.title' => 'Nasıl bir vaaz hazırlıyorsun?',
+			'sermons.starts.advised' => 'Önerilen',
 			'sermons.starts.blank' => 'Boş sayfa',
-			'sermons.outline.intro' => 'Giriş',
-			'sermons.outline.first' => 'Birinci nokta',
-			'sermons.outline.second' => 'İkinci nokta',
-			'sermons.outline.third' => 'Üçüncü nokta',
-			'sermons.outline.conclusion' => 'Sonuç ve çağrı',
-			'sermons.outline.says' => 'Metin ne diyor',
-			'sermons.outline.means' => 'Ne anlama geliyor',
-			'sermons.outline.changes' => 'Bizim için neyi değiştiriyor',
+			'sermons.starts.blankText' => 'Adımlar olmadan, serbestçe yazarsın.',
+			'sermons.method.kinds.expository.name' => 'Açıklayıcı',
+			'sermons.method.kinds.expository.text' => 'Dört veya daha fazla ayetlik bir bölümü açıklarsın. Noktaların ve ayrıntıları hep ondan gelir.',
+			'sermons.method.kinds.textual.name' => 'Metinsel',
+			'sermons.method.kinds.textual.text' => 'En fazla üç ayetlik kısa bir metinden yola çıkarsın. Sözcükleri noktalarını verir, Kutsal Kitap\'ın geri kalanı onları aydınlatır.',
+			'sermons.method.kinds.topical.name' => 'Konulu',
+			'sermons.method.kinds.topical.text' => 'Kutsal Kitap\'tan bir konuyla başlarsın. Her nokta bir ayete dayanır, çoğu kez başka bir yerden.',
+			'sermons.method.prepare' => 'Hazırlık',
+			'sermons.method.plan' => 'Planım',
+			'sermons.method.planEmpty' => 'Planın adım adım burada oluşacak.',
+			'sermons.method.credit' => 'James Braga\'nın yöntemine göre, “How to Prepare Bible Messages”.',
+			'sermons.method.help' => 'Nasıl yapılır',
+			'sermons.method.example' => 'Örnek',
+			'sermons.method.advice' => 'Öneriler',
+			'sermons.method.steps.text.title' => 'Metni seç',
+			'sermons.method.steps.text.why' => 'Seni dinleyeceklere ne söylemek istediğini Tanrı\'ya sor.',
+			'sermons.method.steps.text.tips.0' => 'Seçmeden önce dua et: taşıdığın mesaj O\'nun, senin değil.',
+			'sermons.method.steps.text.tips.1' => 'Orada olacakları düşün: sevinçlerini, mücadelelerini, sorularını, onları bir araya getiren vesileyi.',
+			'sermons.method.steps.text.tips.2' => 'Düşüncesini sonuna kadar götüren bütün bir bölüm al.',
+			'sermons.method.steps.text.tips.3' => 'İyi söylenmiş tek bir düşünce, şöyle bir değinilen birkaç düşünceden iyidir.',
+			'sermons.method.steps.text.example.0' => 'Yıl sonu ibadeti, Tanrı\'nın işlerini görmüş aileler.',
+			'sermons.method.steps.text.example.1' => 'Metin: Luka 17:11-19, on cüzamlı.',
+			'sermons.method.steps.study.title' => 'Metni incele',
+			'sermons.method.steps.study.why' => 'Nasıl vaaz edeceğini aramadan önce metnin ne dediğini ara.',
+			'sermons.method.steps.study.tips.0' => 'Bölümü, öncesi ve sonrasıyla birkaç kez oku.',
+			'sermons.method.steps.study.tips.1' => 'Ona altı soru sor: kim, ne, ne zaman, nerede, neden, nasıl.',
+			'sermons.method.steps.study.tips.2' => 'Anlamı taşıyan ve tekrarlanan sözcükleri not et.',
+			'sermons.method.steps.study.tips.3' => 'Kutsal Kitap\'ı Kutsal Kitap açıklasın: aynı şeyden söz eden ayetleri ara.',
+			'sermons.method.steps.study.tips.4' => 'Her şeyi yaz. Sonra mesajına hizmet edeni seçersin.',
+			'sermons.method.steps.study.example.0' => 'Kim: biri Samiriyeli on cüzamlı ve İsa.',
+			'sermons.method.steps.study.example.1' => 'Ne: sesleniyorlar, söz dinliyorlar, iyileşiyorlar; yalnız biri geri dönüyor.',
+			'sermons.method.steps.study.example.2' => 'Bağlam: cüzamlı, ailesinden ve ibadetten uzakta yaşardı.',
+			'sermons.method.steps.truth.title' => 'Ana gerçeği bul',
+			'sermons.method.steps.truth.why' => 'Bir mesaj tek bir büyük gerçek taşır. Geri kalan her şey ondan çıkar.',
+			'sermons.method.steps.truth.tips.0' => 'Konu: bölüm neden söz ediyor? Tümleç: bunun hakkında ne diyor?',
+			'sermons.method.steps.truth.tips.1' => 'İkisini tek cümlede birleştir: bu, metnin fikridir.',
+			'sermons.method.steps.truth.tips.2' => 'Ondan ana önermeni çıkar: bu metnin herkese, her zaman söylediği gerçek.',
+			'sermons.method.steps.truth.tips.3' => 'Onu geniş zamanla, emir vermeyen ve soru sormayan yalın bir bildirme cümlesiyle yaz.',
+			'sermons.method.steps.truth.tips.4' => 'Tanrı\'nınkiler dışında yer ve ad koyma, noktalarını da henüz duyurma.',
+			'sermons.method.steps.truth.example.0' => 'Konu: iyileşen adamın yolu. Tümleç: feryattan tapınmaya uzanır.',
+			'sermons.method.steps.truth.example.1' => 'Metnin fikri: on cüzamlı İsa\'ya seslenip iyileşir, yalnız biri O\'na tapınmak için geri döner.',
+			'sermons.method.steps.truth.example.2' => 'Önerme: alınan lütuf bizi onu verene tapınmaya götürür.',
+			'sermons.method.steps.outline.title' => 'Planı kur',
+			'sermons.method.steps.outline.why' => 'Önermene bir soru sor: noktaların onun yanıtlarıdır.',
+			'sermons.method.steps.outline.tips.0' => 'Bütün noktalarına uyan kesin bir anahtar sözcük seç. Asla “şeyler” deme.',
+			'sermons.method.steps.outline.tips.1' => 'Onu, önermeden ilk noktaya götüren cümleye yerleştir.',
+			'sermons.method.steps.outline.tips.2' => 'En az iki, en çok yedi nokta; üç ile beş neredeyse her zaman yeter.',
+			'sermons.method.steps.outline.tips.3' => 'Her nokta, diğerlerinden farklı tek bir düşünce taşır ve mesajı ilerletir.',
+			'sermons.method.steps.outline.tips.4' => 'Onlara aynı biçimi ver: daha kolay akılda kalır.',
+			'sermons.method.steps.outline.tips.5' => 'Alt noktaları kendi noktasından çıkar, en çok üç dört tane.',
+			'sermons.method.steps.outline.example.0' => 'Soru: lütuf bizi tapınmaya nasıl götürür?',
+			'sermons.method.steps.outline.example.1' => 'Anahtar sözcük: adımlar. Geçiş: bu anlatı bizi üç adımdan geçirir.',
+			'sermons.method.steps.outline.example.2' => 'I. Sefaletimizle İsa\'ya seslenmek. II. Görmeden önce sözüne uymak. III. Geri dönüp O\'nu yüceltmek.',
+			'sermons.method.steps.develop.title' => 'Geliştir',
+			'sermons.method.steps.develop.why' => 'Her noktaya anlaşılması, inanılması ve yaşanması için gerekeni ver.',
+			'sermons.method.steps.develop.tips.0' => 'Önce açıkla: bağlam, sözcükler, gelenekler, diğer ayetler.',
+			'sermons.method.steps.develop.tips.1' => 'Kutsal Kitap\'la, akıl yürütmeyle, güvenilir bir tanıklıkla kanıtla.',
+			'sermons.method.steps.develop.tips.2' => 'Az, kısa ve doğru alıntı yap, kimden olduğunu söyle.',
+			'sermons.method.steps.develop.tips.3' => 'Aydınlatmak için örnekle: açık, gerçek, kısa bir tablo, genellikle her noktaya bir tane.',
+			'sermons.method.steps.develop.tips.4' => 'Bugünün hayatına somut biçimde uygula, “siz” yerine “biz” de.',
+			'sermons.method.steps.develop.tips.5' => 'İyi olup önermeye hizmet etmeyeni çıkar.',
+			'sermons.method.steps.develop.example.0' => 'Açıklama: herkesten uzakta cüzamlıların sesinden başka bir şeyi kalmamıştı.',
+			'sermons.method.steps.develop.example.1' => 'Örnek olay: gecede bağıran çocuk kimi çağırdığını bilir.',
+			'sermons.method.steps.develop.example.2' => 'Uygulama: hangi sefaletimizi hâlâ İsa\'dan saklıyoruz?',
+			'sermons.method.steps.close.title' => 'Sonuç, giriş, başlık',
+			'sermons.method.steps.close.why' => 'Mesajın kuruldu: artık onu nasıl bitireceğini, açacağını ve adlandıracağını biliyorsun.',
+			'sermons.method.steps.close.tips.0' => 'Önce sonuç. Zirve burasıdır: yeni bir şey yok, özetleyen, dokunan ve karşılık vermeye çağıran birkaç cümle.',
+			'sermons.method.steps.close.tips.1' => 'Son sözlerini özenle seç ve bitince dur.',
+			'sermons.method.steps.close.tips.2' => 'Sonra giriş. Kısa olsun, ilgi uyandırsın ve önermeye götürsün.',
+			'sermons.method.steps.close.tips.3' => 'Kısa cümleler yaz, her satırda bir düşünce.',
+			'sermons.method.steps.close.tips.4' => 'Başlık en son: kısa, metne sadık, hayata yakın, Söz\'e yaraşır.',
+			'sermons.method.steps.close.example.0' => 'Sonuç: on kişi seslendi, on kişi iyileşti, biri döndü. Biz dönecek miyiz?',
+			'sermons.method.steps.close.example.1' => 'Giriş: çocuk “lütfen” demeyi çabuk, “teşekkür ederim” demeyi daha geç öğrenir.',
+			'sermons.method.steps.close.example.2' => 'Başlık: “Öteki dokuzu nerede?”',
+			'sermons.method.steps.pray.title' => 'Dua et ve hazırlan',
+			'sermons.method.steps.pray.why' => 'Planın hazır. Şimdi onu taşıyanı hazırlamak kaldı.',
+			'sermons.method.steps.pray.tips.0' => 'Bu mesaj önce sana konuşsun, sen de ona uy.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Onu dinleyecekler için, tanıyorsan adlarıyla dua et.',
+			'sermons.method.steps.pray.tips.2' => 'Gözlerini kaldırabilecek hale gelene kadar planını oku.',
+			'sermons.method.steps.pray.tips.3' => 'Sade konuş, kendi sözlerinle.',
+			'sermons.method.kind' => 'Vaaz türü',
+			'sermons.method.audience' => 'Kime, hangi vesileyle?',
+			'sermons.method.audienceHint' => 'Kimler gelecek, neler yaşıyorlar',
+			'sermons.method.text' => 'Metin',
+			'sermons.method.chooseText' => 'Bölümü seç',
+			'sermons.method.topic' => 'Kutsal Kitap konusu',
+			'sermons.method.topicHint' => 'Örn. Tanrı\'nın bağışlaması',
+			'sermons.method.details' => 'Nerede, ne zaman, ne kadar süre?',
+			'sermons.method.study.who' => 'Kim?',
+			'sermons.method.study.whoHint' => 'Kim konuşuyor, kime, kimden söz ediyor?',
+			'sermons.method.study.what' => 'Ne?',
+			'sermons.method.study.whatHint' => 'Ne oluyor, ne söyleniyor?',
+			'sermons.method.study.when' => 'Ne zaman?',
+			'sermons.method.study.whenHint' => 'Neyden sonra, neyden önce?',
+			'sermons.method.study.where' => 'Nerede?',
+			'sermons.method.study.whereHint' => 'Hangi yerde ve bu neyi değiştiriyor?',
+			'sermons.method.study.why' => 'Neden?',
+			'sermons.method.study.whyHint' => 'Hangi sebeple, hangi amaçla?',
+			'sermons.method.study.how' => 'Nasıl?',
+			'sermons.method.study.howHint' => 'Ne şekilde, hangi yolla?',
+			'sermons.method.study.words' => 'Sözcükler',
+			'sermons.method.study.wordsHint' => 'Önemli olanlar ve tekrarlananlar',
+			'sermons.method.study.context' => 'Bağlam',
+			'sermons.method.study.contextHint' => 'Öncesi, sonrası, tarih, gelenekler',
+			'sermons.method.study.bible' => 'Kutsal Kitap ne diyor',
+			'sermons.method.study.bibleHint' => 'Başlıca bölümler ve her birinin kattığı',
+			'sermons.method.study.contrast' => 'Karşılaştır',
+			'sermons.method.study.contrastHint' => 'Bu konu neye benziyor, neye karşı duruyor?',
+			'sermons.method.related' => 'İlgili ayetler',
+			'sermons.method.subject' => 'Konu',
+			'sermons.method.subjectHint' => 'Bu bölüm neden söz ediyor?',
+			'sermons.method.complement' => 'Tümleç',
+			'sermons.method.complementHint' => 'Bu konuda ne diyor?',
+			'sermons.method.idea' => 'Metnin fikri',
+			'sermons.method.ideaHint' => 'Konu ve tümleç tek cümlede',
+			'sermons.method.proposition' => 'Önerme',
+			'sermons.method.propositionHint' => 'Bu metnin bugün de herkese söylediği gerçek',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n}/${max} sözcük', other: '${n}/${max} sözcük', ), 
+			'sermons.method.question' => 'Soru cümlesi',
+			'sermons.method.questionHint' => 'Neden? Nasıl? Hangileri?',
+			'sermons.method.keyword' => 'Anahtar sözcük',
+			'sermons.method.keywordHint' => 'Bütün noktalarının ne olduğu',
+			'sermons.method.keywords.0' => 'nedenler',
+			'sermons.method.keywords.1' => 'adımlar',
+			'sermons.method.keywords.2' => 'gerçekler',
+			'sermons.method.keywords.3' => 'dersler',
+			'sermons.method.keywords.4' => 'vaatler',
+			'sermons.method.keywords.5' => 'koşullar',
+			'sermons.method.keywords.6' => 'yollar',
+			'sermons.method.keywords.7' => 'kanıtlar',
+			'sermons.method.keywords.8' => 'belirtiler',
+			'sermons.method.keywords.9' => 'sebepler',
+			'sermons.method.keywords.10' => 'meyveler',
+			'sermons.method.keywords.11' => 'tehlikeler',
+			'sermons.method.keywords.12' => 'engeller',
+			'sermons.method.keywords.13' => 'görevler',
+			'sermons.method.keywords.14' => 'örnekler',
+			'sermons.method.keywords.15' => 'ihtiyaçlar',
+			'sermons.method.keywords.16' => 'ayrıcalıklar',
+			'sermons.method.keywords.17' => 'yanıtlar',
+			'sermons.method.vagueWords.0' => 'şeyler',
+			'sermons.method.vagueWords.1' => 'şey',
+			'sermons.method.vagueWords.2' => 'zımbırtılar',
+			'sermons.method.vagueWords.3' => 'noktalar',
+			'sermons.method.unity' => ({required Object word}) => 'Birlik testi: “${word}”, bütün noktaların gerçekten bu mu?',
+			'sermons.method.transition' => 'Geçiş cümlesi',
+			'sermons.method.transitionHint' => 'Anahtar sözcükle ilk noktaya götürür',
+			'sermons.method.pointHint' => 'Kısa bir cümlede tek düşünce',
+			'sermons.method.subpoint' => 'Alt nokta',
+			'sermons.method.support' => 'Destek ayeti',
+			'sermons.method.addPoint' => 'Nokta ekle',
+			'sermons.method.up' => 'Yukarı',
+			'sermons.method.down' => 'Aşağı',
+			'sermons.method.toPoint' => ({required Object n}) => '${n}. noktaya geçiş',
+			'sermons.method.toConclusion' => 'Sonuca geçiş',
+			'sermons.method.toHint' => 'Anahtar sözcüğü anan bir cümle',
+			'sermons.method.noPoints' => 'Önce “Planı kur” adımında noktalarını yaz.',
+			'sermons.method.introduction' => 'Giriş',
+			'sermons.method.conclusion' => 'Sonuç',
+			'sermons.method.blocks.text' => 'Cümle',
+			'sermons.method.blocks.textHint' => 'Kısa bir cümle, tek düşünce',
+			'sermons.method.blocks.explanation' => 'Açıklama',
+			'sermons.method.blocks.explanationHint' => 'Metnin söylemek istediği',
+			'sermons.method.blocks.argument' => 'Kanıt',
+			'sermons.method.blocks.argumentHint' => 'Bunun doğru olduğunu gösteren',
+			'sermons.method.blocks.quote' => 'Alıntı',
+			'sermons.method.blocks.quoteHint' => 'Başkasının sözleri, adıyla',
+			'sermons.method.blocks.illustration' => 'Örnek olay',
+			'sermons.method.blocks.illustrationHint' => 'Bir tablo, bir olgu, kısa bir hikâye',
+			'sermons.method.blocks.application' => 'Uygulama',
+			'sermons.method.blocks.applicationHint' => 'Bunun hayatımızda değiştirdiği',
+			'sermons.method.blocks.recap' => 'Özet',
+			'sermons.method.blocks.recapHint' => 'Noktaların, birkaç sözcükle yeniden',
+			'sermons.method.blocks.motivation' => 'Teşvik',
+			'sermons.method.blocks.motivationHint' => 'Tanrı\'ya karşılık verme isteği uyandıran',
+			'sermons.method.ready.prayed' => 'Bu mesaj ve onu dinleyecekler için dua ediyorum.',
+			'sermons.method.ready.lived' => 'Bu mesaj bana da konuşuyor, onu uyguluyorum.',
+			'sermons.method.ready.people' => 'Kime konuşacağımı ve neler yaşadıklarını biliyorum.',
+			'sermons.method.ready.spirit' => 'Kendi gücüme değil, Kutsal Ruh\'a güveniyorum.',
+			'sermons.method.prayer' => 'Duam',
+			'sermons.method.prayerHint' => 'Rab…',
+			'sermons.method.review' => 'Mesajımı gözden geçir',
+			'sermons.method.reviewOk' => 'Uyarı yok. Tanrı sözünü vaaz et!',
+			'sermons.method.advices.textLong' => 'Metinsel vaaz en fazla üç ayetlik kısa bir metinden yola çıkar. Bu bölüm için açıklayıcı türü seç.',
+			'sermons.method.advices.textShort' => 'Açıklayıcı vaaz en az dört ayetlik bir bölüm ister.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Önermen uzun: onu en fazla ${max} sözcüğe indir.',
+			'sermons.method.advices.propositionQuestion' => 'Önermen soru soruyor: bunun yerine bir gerçeği dile getir.',
+			'sermons.method.advices.propositionSeveral' => 'Önermende tek cümle, yani tek düşünce bırak.',
+			'sermons.method.advices.keywordVague' => 'Bu anahtar sözcük belirsiz: noktalarının ne olduğunu söyleyen birini seç.',
+			'sermons.method.advices.keywordMissing' => 'Geçiş cümlende anahtar sözcük yok.',
+			'sermons.method.advices.pointsFew' => 'Önermeyi desteklemek için en az iki nokta gerekir.',
+			'sermons.method.advices.pointsMany' => 'Yediden fazla nokta akılda kalmaz: onları birleştir.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Dörtten fazla alt nokta: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Destek ayeti yok: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Henüz geliştirilmedi: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Açıklama yok: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Örnek olay yok: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Uygulama yok: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Diğerlerinden çok daha uzun: ${points}',
+			'sermons.method.advices.introductionLong' => 'Girişin uzun: konuya daha çabuk gel.',
+			'sermons.method.advices.conclusionLong' => 'Sonucun uzun: birkaç cümle yeter.',
+			'sermons.method.advices.titleLong' => 'Başlığın uzun: en fazla on sözcük daha iyi akılda kalır.',
 			'sermons.titleHint' => 'Mesajın başlığı',
 			'sermons.placeHint' => 'Nerede? (isteğe bağlı)',
 			'sermons.pointHint' => 'Bu bölümün başlığı',
@@ -9297,8 +9878,6 @@ extension on TranslationsTr {
 			'finances.envelopes.utilities' => 'Faturalar',
 			'finances.envelopes.leisure' => 'Gezmeler',
 			'finances.percent' => ({required Object n}) => '%${n}',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Gelir',
 			'finances.titheAhead' => 'Ondalık: öndesin',
 			'finances.left' => ({required Object amount}) => '${amount} kaldı',
@@ -9618,6 +10197,8 @@ extension on TranslationsTr {
 			'finances.categoryWords.education.6' => 'kurs',
 			'finances.categoryWords.education.7' => 'ders',
 			'finances.categoryWords.family.0' => 'aile',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.1' => 'anne',
 			'finances.categoryWords.family.2' => 'baba',
 			'finances.categoryWords.family.3' => 'akraba',
@@ -9811,8 +10392,6 @@ extension on TranslationsTr {
 			'journey.steps.lyricsShared.title' => 'Paylaşılan bir ilahi',
 			'journey.steps.lyricsShared.text' => 'Bir ilahinin sözlerini paylaş.',
 			'journey.steps.firstSoul.title' => 'Tohum eken',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'İlk canını takip et.',
 			'journey.steps.tenSouls.title' => 'On can takip edildi',
 			'journey.steps.tenSouls.text' => 'Can takibinde 10 kişiyi takip et.',
@@ -10132,6 +10711,8 @@ extension on TranslationsTr {
 			'donation.give' => ({required Object amount}) => '${amount} bağışla',
 			'donation.giveCard' => ({required Object amount}) => '${amount} kartla bağışla',
 			'donation.unavailable' => 'Ödeme şimdilik kullanılamıyor. Daha sonra tekrar dene.',
+			_ => null,
+		} ?? switch (path) {
 			'donation.waitingSlow' => 'Hâlâ bekleniyor. Bu sayfayı kapatsan bile ödeme gelir gelmez bağışın kaydedilecek.',
 			'donation.waitingCard' => 'Kart bilgilerini güvenli ödeme sayfasına gir. Ödeme alınır alınmaz bağışın burada onaylanır.',
 			'donation.thanksTitle' => 'Bağışın için teşekkürler!',

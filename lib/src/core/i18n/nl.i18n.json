@@ -3202,24 +3202,282 @@
     "title": "Mijn preken",
     "add": "Nieuwe preek",
     "search": "Zoek een preek…",
-    "empty": "Bereid hier je volgende boodschap voor: je opzet, de verzen, je notities. Preek hem daarna vanaf je telefoon.",
+    "empty": "Bereid hier je volgende boodschap voor, stap voor stap: van de tekstkeuze tot de preekstoel.",
     "none": "Geen preek gevonden.",
     "untitled": "Zonder titel",
     "starts": {
-      "title": "Beginnen met",
-      "message": "Een boodschap in drie punten",
-      "study": "Een Bijbelstudie",
-      "blank": "Een lege pagina"
+      "title": "Welke boodschap bereid je voor?",
+      "advised": "Aanbevolen",
+      "blank": "Een lege pagina",
+      "blankText": "Je schrijft vrij, zonder stappen."
     },
-    "outline": {
-      "intro": "Inleiding",
-      "first": "Eerste punt",
-      "second": "Tweede punt",
-      "third": "Derde punt",
-      "conclusion": "Slot en oproep",
-      "says": "Wat de tekst zegt",
-      "means": "Wat het betekent",
-      "changes": "Wat het voor ons verandert"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Uitleggende preek",
+          "text": "Je legt een gedeelte van vier verzen of meer uit. Je punten en hun details komen allemaal daaruit."
+        },
+        "textual": {
+          "name": "Tekstpreek",
+          "text": "Je gaat uit van een korte tekst, hoogstens drie verzen. De woorden ervan geven je punten, de rest van de Bijbel belicht ze."
+        },
+        "topical": {
+          "name": "Themapreek",
+          "text": "Je gaat uit van een Bijbels onderwerp. Elk punt steunt op een vers, vaak van elders."
+        }
+      },
+      "prepare": "Voorbereiden",
+      "plan": "Mijn opzet",
+      "planEmpty": "Hier ontstaat je opzet, stap voor stap.",
+      "credit": "Naar de methode van James Braga, “How to Prepare Bible Messages”.",
+      "help": "Hoe doe je het",
+      "example": "Voorbeeld",
+      "advice": "Tips",
+      "steps": {
+        "text": {
+          "title": "De tekst kiezen",
+          "why": "Vraag God wat Hij wil zeggen tegen wie naar je luisteren.",
+          "tips": [
+            "Bid voordat je kiest: je brengt zijn boodschap, niet de jouwe.",
+            "Denk aan wie er zullen zijn: hun vreugde, hun strijd, hun vragen, de gelegenheid die hen samenbrengt.",
+            "Neem een heel gedeelte, dat zijn gedachte afmaakt.",
+            "Beter één gedachte goed gezegd dan meerdere even aangeraakt."
+          ],
+          "example": [
+            "Een oudejaarsdienst, gezinnen die God aan het werk hebben gezien.",
+            "Tekst: Lucas 17:11-19, de tien melaatsen."
+          ]
+        },
+        "study": {
+          "title": "De tekst bestuderen",
+          "why": "Zoek wat de tekst zegt voordat je zoekt hoe je hem preekt.",
+          "tips": [
+            "Lees het gedeelte meerdere keren, met wat ervoor en erna komt.",
+            "Stel de zes vragen: wie, wat, wanneer, waar, waarom, hoe.",
+            "Noteer de woorden die de betekenis dragen en die terugkomen.",
+            "Laat de Bijbel de Bijbel uitleggen: zoek verzen die over hetzelfde gaan.",
+            "Schrijf alles op. Later kies je wat je boodschap dient."
+          ],
+          "example": [
+            "Wie: tien melaatsen, onder wie een Samaritaan, en Jezus.",
+            "Wat: ze roepen, ze gehoorzamen, ze worden genezen; maar één komt terug.",
+            "Context: een melaatse leefde ver van zijn familie en van de eredienst."
+          ]
+        },
+        "truth": {
+          "title": "De centrale waarheid vinden",
+          "why": "Een boodschap draagt één grote waarheid. Al het andere komt daaruit voort.",
+          "tips": [
+            "Onderwerp: waar gaat het gedeelte over? Aanvulling: wat zegt het erover?",
+            "Voeg de twee samen in één zin: dat is het idee van de tekst.",
+            "Haal er je stelling uit: de waarheid die deze tekst tegen iedereen zegt, in alle tijden.",
+            "Schrijf haar in de tegenwoordige tijd, als een eenvoudige zin die iets vaststelt, zonder bevel of vraag.",
+            "Noem geen plaatsen of namen, behalve die van God, en kondig je punten nog niet aan."
+          ],
+          "example": [
+            "Onderwerp: de weg van de genezen man. Aanvulling: die gaat van roepen naar aanbidding.",
+            "Idee van de tekst: tien melaatsen roepen tot Jezus en worden genezen, maar één komt terug om Hem te aanbidden.",
+            "Stelling: ontvangen genade brengt ons ertoe de Gever te aanbidden."
+          ]
+        },
+        "outline": {
+          "title": "De opzet bouwen",
+          "why": "Stel je stelling een vraag: je punten zijn de antwoorden.",
+          "tips": [
+            "Kies een precies sleutelwoord dat bij al je punten past. Nooit “dingen”.",
+            "Zet het in de zin die van de stelling naar het eerste punt leidt.",
+            "Minstens twee punten, hoogstens zeven; drie tot vijf is bijna altijd genoeg.",
+            "Elk punt draagt één gedachte, anders dan de andere, en brengt de boodschap verder.",
+            "Geef ze dezelfde vorm: dan blijven ze beter hangen.",
+            "Haal de subpunten uit hun punt, hoogstens drie of vier."
+          ],
+          "example": [
+            "Vraag: hoe brengt de genade ons tot aanbidding?",
+            "Sleutelwoord: stappen. Overgang: dit verhaal neemt ons mee in drie stappen.",
+            "I. Onze ellende tot Jezus uitroepen. II. Zijn woord gehoorzamen voordat we zien. III. Terugkomen om Hem de eer te geven."
+          ]
+        },
+        "develop": {
+          "title": "Uitwerken",
+          "why": "Geef elk punt wat nodig is om het te begrijpen, te geloven en te leven.",
+          "tips": [
+            "Leg eerst uit: de context, de woorden, de gebruiken, de andere verzen.",
+            "Toon het aan met de Bijbel, met redenering, met een betrouwbaar getuigenis.",
+            "Citeer weinig, kort en precies, en zeg van wie.",
+            "Illustreer om te verhelderen: een helder, waar, kort beeld, meestal één per punt.",
+            "Pas het toe op het leven van vandaag, heel precies, en zeg liever “wij” dan “jullie”.",
+            "Schrap wat goed is maar de stelling niet dient."
+          ],
+          "example": [
+            "Uitleg: ver van iedereen hadden de melaatsen alleen nog hun stem.",
+            "Illustratie: een kind dat 's nachts roept, weet wie het roept.",
+            "Toepassing: welke ellende verbergen we nog voor Jezus?"
+          ]
+        },
+        "close": {
+          "title": "Slot, inleiding, titel",
+          "why": "Je boodschap staat: nu weet je hoe je haar afsluit, opent en noemt.",
+          "tips": [
+            "Eerst het slot. Het is het hoogtepunt: niets nieuws, een paar zinnen die samenvatten, raken en oproepen tot antwoord.",
+            "Kies je laatste woorden met zorg, en stop als je klaar bent.",
+            "Dan de inleiding. Kort, ze wekt belangstelling en leidt naar de stelling.",
+            "Schrijf korte zinnen, één gedachte per regel.",
+            "De titel als laatste: kort, trouw aan de tekst, dicht bij het leven, het Woord waardig."
+          ],
+          "example": [
+            "Slot: tien hebben geroepen, tien zijn genezen, één is teruggekomen. Komen wij terug?",
+            "Inleiding: een kind leert snel “alstublieft” zeggen, en langzamer “dank u wel”.",
+            "Titel: Waar zijn de andere negen?"
+          ]
+        },
+        "pray": {
+          "title": "Bidden en je voorbereiden",
+          "why": "Je opzet is klaar. Nu nog degene voorbereiden die haar brengt.",
+          "tips": [
+            "Laat deze boodschap eerst tot jou spreken, en gehoorzaam haar.",
+            "Bid voor wie haar zullen horen, bij naam als je hen kent.",
+            "Lees je opzet tot je ervan kunt opkijken.",
+            "Spreek eenvoudig, in je eigen woorden."
+          ]
+        }
+      },
+      "kind": "Soort preek",
+      "audience": "Voor wie, bij welke gelegenheid?",
+      "audienceHint": "Wie er zullen zijn, wat ze meemaken",
+      "text": "De tekst",
+      "chooseText": "Kies het gedeelte",
+      "topic": "Het Bijbelse onderwerp",
+      "topicHint": "Bv.: Gods vergeving",
+      "details": "Waar, wanneer, hoe lang?",
+      "study": {
+        "who": "Wie?",
+        "whoHint": "Wie spreekt, tot wie, over wie?",
+        "what": "Wat?",
+        "whatHint": "Wat gebeurt er, wat wordt er gezegd?",
+        "when": "Wanneer?",
+        "whenHint": "Na wat, vóór wat?",
+        "where": "Waar?",
+        "whereHint": "Op welke plaats, en wat maakt dat uit?",
+        "why": "Waarom?",
+        "whyHint": "Om welke reden, met welk doel?",
+        "how": "Hoe?",
+        "howHint": "Op welke manier, met welk middel?",
+        "words": "De woorden",
+        "wordsHint": "Die ertoe doen, die terugkomen",
+        "context": "De context",
+        "contextHint": "Ervoor, erna, de geschiedenis, de gebruiken",
+        "bible": "Wat de Bijbel erover zegt",
+        "bibleHint": "De grote gedeelten, wat elk bijdraagt",
+        "contrast": "Vergelijken",
+        "contrastHint": "Waar lijkt dit onderwerp op, waar staat het tegenover?"
+      },
+      "related": "Verwante verzen",
+      "subject": "Onderwerp",
+      "subjectHint": "Waar gaat dit gedeelte over?",
+      "complement": "Aanvulling",
+      "complementHint": "Wat zegt het over dit onderwerp?",
+      "idea": "Idee van de tekst",
+      "ideaHint": "Onderwerp en aanvulling in één zin",
+      "proposition": "Stelling",
+      "propositionHint": "De waarheid die deze tekst tegen iedereen zegt, ook vandaag",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} woord van {max}",
+        "other": "{n} woorden van {max}"
+      },
+      "question": "Vraagzin",
+      "questionHint": "Waarom? Hoe? Welke?",
+      "keyword": "Sleutelwoord",
+      "keywordHint": "Wat al je punten zijn",
+      "keywords": [
+        "redenen",
+        "stappen",
+        "waarheden",
+        "lessen",
+        "beloften",
+        "voorwaarden",
+        "middelen",
+        "bewijzen",
+        "tekenen",
+        "oorzaken",
+        "vruchten",
+        "gevaren",
+        "hindernissen",
+        "plichten",
+        "voorbeelden",
+        "behoeften",
+        "voorrechten",
+        "antwoorden"
+      ],
+      "vagueWords": [
+        "dingen",
+        "ding",
+        "zaken",
+        "punten"
+      ],
+      "unity": "Eenheidstest: zijn al je punten echt “{word}”?",
+      "transition": "Overgangszin",
+      "transitionHint": "Hij leidt naar het eerste punt, met het sleutelwoord",
+      "pointHint": "Eén gedachte, in een korte zin",
+      "subpoint": "Subpunt",
+      "support": "Ondersteunend vers",
+      "addPoint": "Punt toevoegen",
+      "up": "Omhoog",
+      "down": "Omlaag",
+      "toPoint": "Overgang naar {n}",
+      "toConclusion": "Overgang naar het slot",
+      "toHint": "Een zin die het sleutelwoord herneemt",
+      "noPoints": "Schrijf eerst je punten bij de stap “De opzet bouwen”.",
+      "introduction": "Inleiding",
+      "conclusion": "Slot",
+      "blocks": {
+        "text": "Zin",
+        "textHint": "Een korte zin, één gedachte",
+        "explanation": "Uitleg",
+        "explanationHint": "Wat de tekst wil zeggen",
+        "argument": "Argument",
+        "argumentHint": "Wat laat zien dat het waar is",
+        "quote": "Citaat",
+        "quoteHint": "De woorden van een ander, met naam",
+        "illustration": "Illustratie",
+        "illustrationHint": "Een beeld, een feit, een kort verhaal",
+        "application": "Toepassing",
+        "applicationHint": "Wat het in ons leven verandert",
+        "recap": "Samenvatting",
+        "recapHint": "Je punten, in een paar woorden herhaald",
+        "motivation": "Motivatie",
+        "motivationHint": "Wat doet verlangen om God te antwoorden"
+      },
+      "ready": {
+        "prayed": "Ik heb gebeden voor deze boodschap en voor wie haar zullen horen.",
+        "lived": "Deze boodschap heeft tot mij gesproken, ik breng haar in praktijk.",
+        "people": "Ik weet tot wie ik ga spreken en wat ze meemaken.",
+        "spirit": "Ik reken op de Heilige Geest, niet op mijn eigen kracht."
+      },
+      "prayer": "Mijn gebed",
+      "prayerHint": "Heer…",
+      "review": "Mijn boodschap nalezen",
+      "reviewOk": "Niets op te merken. Preek het Woord!",
+      "advices": {
+        "textLong": "Een tekstpreek gaat uit van een korte tekst, hoogstens drie verzen. Kies voor dit gedeelte liever de uitleggende preek.",
+        "textShort": "Een uitleggende preek vraagt een gedeelte van minstens vier verzen.",
+        "propositionLong": "Je stelling is lang: breng haar terug tot hoogstens {max} woorden.",
+        "propositionQuestion": "Je stelling stelt een vraag: stel liever een waarheid vast.",
+        "propositionSeveral": "Houd je stelling bij één zin, dus één gedachte.",
+        "keywordVague": "Dit sleutelwoord is vaag: kies er een dat zegt wat je punten zijn.",
+        "keywordMissing": "Je overgangszin bevat het sleutelwoord niet.",
+        "pointsFew": "Er zijn minstens twee punten nodig om de stelling te dragen.",
+        "pointsMany": "Meer dan zeven punten onthoudt niemand: voeg ze samen.",
+        "subpointsMany": "Meer dan vier subpunten: {points}",
+        "supportMissing": "Zonder ondersteunend vers: {points}",
+        "pointEmpty": "Nog niet uitgewerkt: {points}",
+        "noExplanation": "Zonder uitleg: {points}",
+        "noIllustration": "Zonder illustratie: {points}",
+        "noApplication": "Zonder toepassing: {points}",
+        "unbalanced": "Veel langer dan de andere: {points}",
+        "introductionLong": "Je inleiding is lang: kom sneller ter zake.",
+        "conclusionLong": "Je slot is lang: een paar zinnen zijn genoeg.",
+        "titleLong": "Je titel is lang: hoogstens tien woorden blijven beter hangen."
+      }
     },
     "titleHint": "Titel van de boodschap",
     "placeHint": "Waar? (optioneel)",

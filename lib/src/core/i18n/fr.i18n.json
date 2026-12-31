@@ -3201,24 +3201,282 @@
     "title": "Mes prédications",
     "add": "Nouvelle prédication",
     "search": "Chercher une prédication…",
-    "empty": "Prépare ici ton prochain message : ton plan, les versets, tes notes. Puis prêche-le depuis ton téléphone.",
+    "empty": "Prépare ici ton prochain message, étape par étape : du choix du texte jusqu'à la chaire.",
     "none": "Aucune prédication ne correspond.",
     "untitled": "Sans titre",
     "starts": {
-      "title": "Commencer avec",
-      "message": "Un message en trois points",
-      "study": "Une étude biblique",
-      "blank": "Une page blanche"
+      "title": "Quel message prépares-tu ?",
+      "advised": "Conseillé",
+      "blank": "Une page blanche",
+      "blankText": "Tu écris librement, sans étapes."
     },
-    "outline": {
-      "intro": "Introduction",
-      "first": "Premier point",
-      "second": "Deuxième point",
-      "third": "Troisième point",
-      "conclusion": "Conclusion et appel",
-      "says": "Ce que dit le texte",
-      "means": "Ce que cela veut dire",
-      "changes": "Ce que cela change pour nous"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Sous forme d'exposé",
+          "text": "Tu expliques un passage de quatre versets ou plus. Tes points et leurs détails viennent tous de lui."
+        },
+        "textual": {
+          "name": "Textuel",
+          "text": "Tu pars d'un texte court, trois versets au plus. Ses mots donnent tes points, le reste de la Bible les éclaire."
+        },
+        "topical": {
+          "name": "Par sujet (topique)",
+          "text": "Tu pars d'un sujet de la Bible. Chaque point s'appuie sur un verset, souvent pris ailleurs."
+        }
+      },
+      "prepare": "Préparer",
+      "plan": "Mon plan",
+      "planEmpty": "Ton plan s'écrira ici, étape après étape.",
+      "credit": "D'après la méthode de James Braga, « Comment préparer un message biblique » (Éditions Vida).",
+      "help": "Comment faire",
+      "example": "Exemple",
+      "advice": "Conseils",
+      "steps": {
+        "text": {
+          "title": "Choisir le texte",
+          "why": "Demande à Dieu ce qu'il veut dire à ceux qui t'écouteront.",
+          "tips": [
+            "Prie avant de choisir : c'est son message que tu portes, pas le tien.",
+            "Pense à ceux qui seront là : leurs joies, leurs combats, leurs questions, l'occasion qui les réunit.",
+            "Prends un passage entier, qui va jusqu'au bout de son idée.",
+            "Mieux vaut une seule pensée bien dite que plusieurs effleurées."
+          ],
+          "example": [
+            "Un culte de fin d'année, des familles qui ont vu Dieu agir.",
+            "Texte : Luc 17.11-19, les dix lépreux."
+          ]
+        },
+        "study": {
+          "title": "Étudier le texte",
+          "why": "Cherche ce que dit le texte avant de chercher comment le prêcher.",
+          "tips": [
+            "Lis le passage plusieurs fois, avec ce qui vient avant et après.",
+            "Pose-lui les six questions : qui, quoi, quand, où, pourquoi, comment.",
+            "Relève les mots qui portent le sens et ceux qui reviennent.",
+            "Laisse la Bible expliquer la Bible : cherche les versets qui parlent de la même chose.",
+            "Note tout. Tu choisiras ensuite ce qui sert ton message."
+          ],
+          "example": [
+            "Qui : dix lépreux, dont un Samaritain, et Jésus.",
+            "Quoi : ils crient, ils obéissent, ils sont guéris ; un seul revient.",
+            "Contexte : un lépreux vivait loin de sa famille et du culte."
+          ]
+        },
+        "truth": {
+          "title": "Trouver la vérité centrale",
+          "why": "Un message porte une seule grande vérité. Tout le reste vient d'elle.",
+          "tips": [
+            "Sujet : de quoi parle le passage ? Complément : qu'en dit-il ?",
+            "Réunis les deux en une phrase : c'est l'idée du texte.",
+            "Tires-en ta proposition : la vérité que ce texte dit à tous, en tout temps.",
+            "Écris-la au présent, en une phrase simple qui affirme, sans donner d'ordre ni poser de question.",
+            "N'y mets ni lieu ni nom, sauf ceux de Dieu, et n'annonce pas encore tes points."
+          ],
+          "example": [
+            "Sujet : le chemin de l'homme guéri. Complément : il va du cri à l'adoration.",
+            "Idée du texte : dix lépreux crient vers Jésus et sont guéris, un seul revient l'adorer.",
+            "Proposition : la grâce reçue nous conduit à adorer celui qui la donne."
+          ]
+        },
+        "outline": {
+          "title": "Bâtir le plan",
+          "why": "Pose une question à ta proposition : tes points sont ses réponses.",
+          "tips": [
+            "Choisis un mot clef précis, qui convienne à tous tes points. Jamais « des choses ».",
+            "Place-le dans la phrase qui mène de la proposition au premier point.",
+            "Deux points au moins, sept au plus ; trois à cinq suffisent presque toujours.",
+            "Chaque point porte une seule idée, différente des autres, et fait avancer le message.",
+            "Donne-leur la même forme : ils se retiendront mieux.",
+            "Tire les sous-points de leur point, trois ou quatre au plus."
+          ],
+          "example": [
+            "Question : comment la grâce nous mène-t-elle à l'adoration ?",
+            "Mot clef : pas. Transition : ce récit nous fait suivre trois pas.",
+            "I. Crier à Jésus notre misère. II. Obéir à sa parole avant de voir. III. Revenir lui rendre gloire."
+          ]
+        },
+        "develop": {
+          "title": "Développer",
+          "why": "Donne à chaque point de quoi être compris, cru et vécu.",
+          "tips": [
+            "Explique d'abord : le contexte, les mots, les coutumes, les autres versets.",
+            "Prouve par la Bible, par le raisonnement, par un témoignage sûr.",
+            "Cite peu, court et exact, en disant de qui.",
+            "Illustre pour éclairer : une image claire, vraie, courte, une par point en général.",
+            "Applique à la vie d'aujourd'hui, avec précision, en disant « nous » plutôt que « vous ».",
+            "Retire ce qui est bon mais ne sert pas la proposition."
+          ],
+          "example": [
+            "Explication : loin de tous, les lépreux n'avaient plus que leur voix.",
+            "Illustration : l'enfant qui crie dans la nuit sait qui il appelle.",
+            "Application : quelle misère cachons-nous encore à Jésus ?"
+          ]
+        },
+        "close": {
+          "title": "Conclure, introduire, titrer",
+          "why": "Ton message est bâti : tu sais maintenant comment le finir, l'ouvrir et le nommer.",
+          "tips": [
+            "La conclusion d'abord. C'est le sommet : rien de nouveau, quelques phrases qui résument, touchent et appellent à répondre.",
+            "Choisis avec soin tes derniers mots, et arrête-toi quand c'est fini.",
+            "L'introduction ensuite. Courte, elle éveille l'intérêt et mène à la proposition.",
+            "Écris des phrases brèves, une idée par ligne.",
+            "Le titre en dernier : court, fidèle au texte, proche de la vie, digne de la Parole."
+          ],
+          "example": [
+            "Conclusion : dix ont crié, dix ont été guéris, un seul est revenu. Reviendrons-nous ?",
+            "Introduction : un enfant apprend vite à dire « s'il te plaît », plus lentement à dire « merci ».",
+            "Titre : Où sont les neuf autres ?"
+          ]
+        },
+        "pray": {
+          "title": "Prier et se préparer",
+          "why": "Ton plan est prêt. Reste à préparer celui qui le porte.",
+          "tips": [
+            "Laisse ce message te parler le premier, et obéis-lui.",
+            "Prie pour ceux qui l'entendront, par leur nom si tu les connais.",
+            "Relis ton plan jusqu'à pouvoir lever les yeux.",
+            "Parle simplement, avec tes mots."
+          ]
+        }
+      },
+      "kind": "Type de message",
+      "audience": "À qui, à quelle occasion ?",
+      "audienceHint": "Ceux qui seront là, ce qu'ils vivent",
+      "text": "Le texte",
+      "chooseText": "Choisir le passage",
+      "topic": "Le sujet biblique",
+      "topicHint": "Ex. : le pardon de Dieu",
+      "details": "Où, quand, combien de temps ?",
+      "study": {
+        "who": "Qui ?",
+        "whoHint": "Qui parle, à qui, de qui ?",
+        "what": "Quoi ?",
+        "whatHint": "Que se passe-t-il, que dit-on ?",
+        "when": "Quand ?",
+        "whenHint": "Après quoi, avant quoi ?",
+        "where": "Où ?",
+        "whereHint": "Dans quel lieu, et qu'est-ce que cela change ?",
+        "why": "Pourquoi ?",
+        "whyHint": "Pour quelle raison, dans quel but ?",
+        "how": "Comment ?",
+        "howHint": "De quelle manière, par quel moyen ?",
+        "words": "Les mots",
+        "wordsHint": "Ceux qui comptent, ceux qui reviennent",
+        "context": "Le contexte",
+        "contextHint": "Avant, après, l'histoire, les coutumes",
+        "bible": "Ce que la Bible en dit",
+        "bibleHint": "Les grands passages, ce que chacun apporte",
+        "contrast": "Comparer",
+        "contrastHint": "À quoi ressemble ce sujet, à quoi s'oppose-t-il ?"
+      },
+      "related": "Versets liés",
+      "subject": "Sujet",
+      "subjectHint": "De quoi parle ce passage ?",
+      "complement": "Complément",
+      "complementHint": "Que dit-il de ce sujet ?",
+      "idea": "Idée du texte",
+      "ideaHint": "Le sujet et le complément en une phrase",
+      "proposition": "Proposition",
+      "propositionHint": "La vérité que ce texte dit à tous, aujourd'hui encore",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} mot sur {max}",
+        "other": "{n} mots sur {max}"
+      },
+      "question": "Phrase interrogative",
+      "questionHint": "Pourquoi ? Comment ? Lesquels ?",
+      "keyword": "Mot clef",
+      "keywordHint": "Ce que sont tous tes points",
+      "keywords": [
+        "raisons",
+        "étapes",
+        "vérités",
+        "leçons",
+        "promesses",
+        "conditions",
+        "moyens",
+        "preuves",
+        "signes",
+        "causes",
+        "fruits",
+        "dangers",
+        "obstacles",
+        "devoirs",
+        "exemples",
+        "besoins",
+        "privilèges",
+        "réponses"
+      ],
+      "vagueWords": [
+        "choses",
+        "chose",
+        "trucs",
+        "points"
+      ],
+      "unity": "Test d'unité : « {word} », est-ce bien ce que sont tous tes points ?",
+      "transition": "Phrase de transition",
+      "transitionHint": "Elle mène au premier point, avec le mot clef",
+      "pointHint": "Une seule idée, en une phrase courte",
+      "subpoint": "Sous-point",
+      "support": "Verset d'appui",
+      "addPoint": "Ajouter un point",
+      "up": "Monter",
+      "down": "Descendre",
+      "toPoint": "Transition vers {n}",
+      "toConclusion": "Transition vers la conclusion",
+      "toHint": "Une phrase qui reprend le mot clef",
+      "noPoints": "Écris d'abord tes points à l'étape « Bâtir le plan ».",
+      "introduction": "Introduction",
+      "conclusion": "Conclusion",
+      "blocks": {
+        "text": "Phrase",
+        "textHint": "Une phrase courte, une idée",
+        "explanation": "Explication",
+        "explanationHint": "Ce que le texte veut dire",
+        "argument": "Argument",
+        "argumentHint": "Ce qui montre que c'est vrai",
+        "quote": "Citation",
+        "quoteHint": "Les mots d'un autre, avec son nom",
+        "illustration": "Illustration",
+        "illustrationHint": "Une image, un fait, une histoire courte",
+        "application": "Application",
+        "applicationHint": "Ce que cela change dans notre vie",
+        "recap": "Récapitulation",
+        "recapHint": "Tes points, redits en quelques mots",
+        "motivation": "Motivation",
+        "motivationHint": "Ce qui donne envie de répondre à Dieu"
+      },
+      "ready": {
+        "prayed": "J'ai prié pour ce message et pour ceux qui l'entendront.",
+        "lived": "Ce message m'a parlé, je le mets en pratique.",
+        "people": "Je sais à qui je vais parler et ce qu'ils vivent.",
+        "spirit": "Je compte sur le Saint-Esprit, pas sur mes forces."
+      },
+      "prayer": "Ma prière",
+      "prayerHint": "Seigneur…",
+      "review": "Relire mon message",
+      "reviewOk": "Rien à signaler. Prêche la Parole !",
+      "advices": {
+        "textLong": "Un message textuel part d'un texte court, trois versets au plus. Pour ce passage, choisis plutôt l'exposé.",
+        "textShort": "Un message sous forme d'exposé demande un passage de quatre versets au moins.",
+        "propositionLong": "Ta proposition est longue : ramène-la à {max} mots au plus.",
+        "propositionQuestion": "Ta proposition pose une question : affirme plutôt une vérité.",
+        "propositionSeveral": "Garde une seule phrase dans ta proposition, donc une seule idée.",
+        "keywordVague": "Ce mot clef est vague : prends-en un qui dise ce que sont tes points.",
+        "keywordMissing": "Ta phrase de transition ne contient pas le mot clef.",
+        "pointsFew": "Il faut au moins deux points pour soutenir la proposition.",
+        "pointsMany": "Au-delà de sept points, on ne retient plus : regroupe-les.",
+        "subpointsMany": "Plus de quatre sous-points : {points}",
+        "supportMissing": "Sans verset d'appui : {points}",
+        "pointEmpty": "Pas encore développé : {points}",
+        "noExplanation": "Sans explication : {points}",
+        "noIllustration": "Sans illustration : {points}",
+        "noApplication": "Sans application : {points}",
+        "unbalanced": "Beaucoup plus long que les autres : {points}",
+        "introductionLong": "Ton introduction est longue : va plus vite au sujet.",
+        "conclusionLong": "Ta conclusion est longue : quelques phrases suffisent.",
+        "titleLong": "Ton titre est long : dix mots au plus se retiennent mieux."
+      }
     },
     "titleHint": "Titre du message",
     "placeHint": "Où ? (facultatif)",

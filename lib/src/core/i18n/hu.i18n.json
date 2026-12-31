@@ -3202,24 +3202,282 @@
     "title": "Prédikációim",
     "add": "Új prédikáció",
     "search": "Prédikáció keresése…",
-    "empty": "Készítsd el itt a következő üzenetedet: a vázlatot, az igeverseket, a jegyzeteidet. Aztán hirdesd a telefonodról.",
+    "empty": "Készítsd el itt a következő prédikációdat lépésről lépésre: a szöveg kiválasztásától a szószékig.",
     "none": "Nincs megfelelő prédikáció.",
     "untitled": "Cím nélkül",
     "starts": {
-      "title": "Kezdés ezzel",
-      "message": "Hárompontos üzenet",
-      "study": "Bibliatanulmány",
-      "blank": "Üres oldal"
+      "title": "Milyen prédikációt készítesz?",
+      "advised": "Ajánlott",
+      "blank": "Üres oldal",
+      "blankText": "Szabadon írsz, lépések nélkül."
     },
-    "outline": {
-      "intro": "Bevezetés",
-      "first": "Első pont",
-      "second": "Második pont",
-      "third": "Harmadik pont",
-      "conclusion": "Befejezés és felhívás",
-      "says": "Mit mond a szöveg",
-      "means": "Mit jelent",
-      "changes": "Mit változtat meg bennünk"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Kifejtő",
+          "text": "Egy legalább négyverses szakaszt magyarázol. A pontok és részleteik mind ebből jönnek."
+        },
+        "textual": {
+          "name": "Textuális",
+          "text": "Rövid szövegből indulsz, legfeljebb három versből. A szavai adják a pontokat, a Biblia többi része megvilágítja őket."
+        },
+        "topical": {
+          "name": "Tematikus",
+          "text": "Egy bibliai témából indulsz. Minden pont egy igeversre támaszkodik, gyakran máshonnan."
+        }
+      },
+      "prepare": "Előkészítés",
+      "plan": "Vázlatom",
+      "planEmpty": "A vázlatod itt fog kialakulni, lépésről lépésre.",
+      "credit": "James Braga módszere alapján: „How to Prepare Bible Messages”.",
+      "help": "Így csináld",
+      "example": "Példa",
+      "advice": "Tanácsok",
+      "steps": {
+        "text": {
+          "title": "Válaszd ki a szöveget",
+          "why": "Kérdezd meg Istent, mit akar mondani azoknak, akik hallgatnak majd.",
+          "tips": [
+            "Imádkozz a választás előtt: az ő üzenetét viszed, nem a sajátodat.",
+            "Gondolj azokra, akik ott lesznek: örömeikre, harcaikra, kérdéseikre, az alkalomra, amely összehozza őket.",
+            "Egész szakaszt válassz, amely végigviszi a gondolatát.",
+            "Jobb egyetlen jól elmondott gondolat, mint több csak érintett."
+          ],
+          "example": [
+            "Év végi istentisztelet, családok, akik látták Isten munkáját.",
+            "Szöveg: Lk 17,11–19, a tíz leprás."
+          ]
+        },
+        "study": {
+          "title": "Tanulmányozd a szöveget",
+          "why": "Előbb azt keresd, mit mond a szöveg, és csak utána azt, hogyan prédikáld.",
+          "tips": [
+            "Olvasd el többször a szakaszt az előtte és utána állókkal együtt.",
+            "Tedd fel neki a hat kérdést: ki, mit, mikor, hol, miért, hogyan.",
+            "Jegyezd fel a jelentést hordozó és az ismétlődő szavakat.",
+            "Hagyd, hogy a Biblia magyarázza a Bibliát: keress igéket, amelyek ugyanerről szólnak.",
+            "Írj fel mindent. Utána kiválasztod, ami az üzenetedet szolgálja."
+          ],
+          "example": [
+            "Ki: tíz leprás, köztük egy samáriai, és Jézus.",
+            "Mit: kiáltanak, engedelmeskednek, meggyógyulnak; csak egy tér vissza.",
+            "Háttér: a leprás a családjától és az istentisztelettől távol élt."
+          ]
+        },
+        "truth": {
+          "title": "Találd meg a központi igazságot",
+          "why": "Az üzenet egyetlen nagy igazságot hordoz. Minden más ebből nő ki.",
+          "tips": [
+            "Tárgy: miről szól a szakasz? Kiegészítés: mit mond róla?",
+            "Kapcsold össze a kettőt egy mondatban: ez a szöveg gondolata.",
+            "Vezesd le belőle a tételt: az igazságot, amelyet ez a szöveg mindenkinek, minden időben mond.",
+            "Írd jelen időben, egyszerű kijelentő mondatban, parancs és kérdés nélkül.",
+            "Ne írj bele helyet vagy nevet Istenén kívül, és még ne jelentsd be a pontokat."
+          ],
+          "example": [
+            "Tárgy: a meggyógyult ember útja. Kiegészítés: a kiáltástól az imádásig vezet.",
+            "A szöveg gondolata: tíz leprás Jézushoz kiált és meggyógyul, de csak egy tér vissza imádni őt.",
+            "Tétel: a kapott kegyelem arra vezet, hogy imádjuk azt, aki adja."
+          ]
+        },
+        "outline": {
+          "title": "Építsd fel a vázlatot",
+          "why": "Tegyél fel kérdést a tételednek: a pontjaid a válaszok rá.",
+          "tips": [
+            "Válassz pontos kulcsszót, amely minden pontodra illik. Soha ne „dolgok”.",
+            "Tedd abba a mondatba, amely a tételtől az első ponthoz vezet.",
+            "Legalább két pont, legfeljebb hét; három-öt szinte mindig elég.",
+            "Minden pont egyetlen, a többitől eltérő gondolatot hordoz, és előreviszi az üzenetet.",
+            "Adj nekik azonos formát: így könnyebb megjegyezni őket.",
+            "Az alpontokat a pontjukból vezesd le, legfeljebb hármat-négyet."
+          ],
+          "example": [
+            "Kérdés: hogyan vezet el a kegyelem az imádásig?",
+            "Kulcsszó: lépés. Átvezetés: ez a történet három lépésen vezet végig minket.",
+            "I. Jézushoz kiáltani a nyomorúságunkban. II. Engedelmeskedni a szavának, mielőtt látnánk. III. Visszatérni és dicsőséget adni neki."
+          ]
+        },
+        "develop": {
+          "title": "Fejtsd ki",
+          "why": "Adj minden pontnak annyit, hogy megérthessék, elhihessék és megélhessék.",
+          "tips": [
+            "Először magyarázz: a szövegkörnyezetet, a szavakat, a szokásokat, a többi igét.",
+            "Bizonyíts a Bibliával, érveléssel, megbízható bizonyságtétellel.",
+            "Keveset idézz, röviden és pontosan, és mondd meg, kitől.",
+            "Szemléltess a világosságért: tiszta, igaz, rövid kép, általában pontonként egy.",
+            "Alkalmazd a mai életre, konkrétan, és inkább „mi”-t mondj, mint „ti”-t.",
+            "Hagyd ki, ami jó, de nem szolgálja a tételt."
+          ],
+          "example": [
+            "Magyarázat: mindenkitől távol a leprásoknak csak a hangjuk maradt.",
+            "Szemléltetés: az éjszakában kiáltó gyerek tudja, kit hív.",
+            "Alkalmazás: milyen nyomorúságot rejtegetünk még Jézus elől?"
+          ]
+        },
+        "close": {
+          "title": "Befejezés, bevezetés, cím",
+          "why": "Az üzenet felépült: most már tudod, hogyan zárd le, nyisd meg és nevezd el.",
+          "tips": [
+            "Előbb a befejezés. Ez a csúcs: semmi új, néhány mondat, amely összefoglal, megérint és válaszra hív.",
+            "Gondosan válaszd meg az utolsó szavaidat, és állj meg, amikor vége.",
+            "Aztán a bevezetés. Rövid, felkelti az érdeklődést, és a tételhez vezet.",
+            "Írj rövid mondatokat, soronként egy gondolatot.",
+            "A cím a végén: rövid, a szöveghez hű, életközeli, az Igéhez méltó."
+          ],
+          "example": [
+            "Befejezés: tízen kiáltottak, tízen meggyógyultak, egy tért vissza. Visszatérünk mi is?",
+            "Bevezetés: a gyerek gyorsan megtanulja, hogy „kérlek”, a „köszönöm” lassabban megy.",
+            "Cím: „Hol van a többi kilenc?”"
+          ]
+        },
+        "pray": {
+          "title": "Imádkozz és készülj fel",
+          "why": "A vázlatod kész. Most azt kell felkészíteni, aki elviszi.",
+          "tips": [
+            "Hagyd, hogy ez az üzenet először hozzád szóljon, és engedelmeskedj neki.",
+            "Imádkozz azokért, akik hallani fogják, név szerint, ha ismered őket.",
+            "Olvasd át a vázlatot, amíg fel tudsz nézni belőle.",
+            "Beszélj egyszerűen, a saját szavaiddal."
+          ]
+        }
+      },
+      "kind": "Az üzenet típusa",
+      "audience": "Kinek, milyen alkalomra?",
+      "audienceHint": "Kik lesznek ott, mit élnek át",
+      "text": "A szöveg",
+      "chooseText": "Szakasz választása",
+      "topic": "A bibliai téma",
+      "topicHint": "Pl. Isten megbocsátása",
+      "details": "Hol, mikor, mennyi ideig?",
+      "study": {
+        "who": "Ki?",
+        "whoHint": "Ki beszél, kihez, kiről?",
+        "what": "Mit?",
+        "whatHint": "Mi történik, mit mondanak?",
+        "when": "Mikor?",
+        "whenHint": "Mi után, mi előtt?",
+        "where": "Hol?",
+        "whereHint": "Milyen helyen, és mit változtat ez?",
+        "why": "Miért?",
+        "whyHint": "Mi okból, milyen céllal?",
+        "how": "Hogyan?",
+        "howHint": "Milyen módon, mi által?",
+        "words": "Szavak",
+        "wordsHint": "A fontosak és az ismétlődők",
+        "context": "Háttér",
+        "contextHint": "Előtte, utána, történelem, szokások",
+        "bible": "Mit mond erről a Biblia",
+        "bibleHint": "A fő szakaszok, és mit ad mindegyik",
+        "contrast": "Összevetés",
+        "contrastHint": "Mihez hasonlít ez a téma, és mivel áll szemben?"
+      },
+      "related": "Kapcsolódó igék",
+      "subject": "Tárgy",
+      "subjectHint": "Miről szól ez a szakasz?",
+      "complement": "Kiegészítés",
+      "complementHint": "Mit mond erről?",
+      "idea": "A szöveg gondolata",
+      "ideaHint": "A tárgy és a kiegészítés egy mondatban",
+      "proposition": "Tétel",
+      "propositionHint": "Igazság, amelyet ez a szöveg ma is mindenkinek mond",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} szó / {max}",
+        "other": "{n} szó / {max}"
+      },
+      "question": "Kérdő mondat",
+      "questionHint": "Miért? Hogyan? Melyek?",
+      "keyword": "Kulcsszó",
+      "keywordHint": "Aminek minden pontod nevezhető",
+      "keywords": [
+        "okok",
+        "lépések",
+        "igazságok",
+        "leckék",
+        "ígéretek",
+        "feltételek",
+        "eszközök",
+        "bizonyítékok",
+        "jelek",
+        "kiváltó okok",
+        "gyümölcsök",
+        "veszélyek",
+        "akadályok",
+        "kötelességek",
+        "példák",
+        "szükségek",
+        "kiváltságok",
+        "válaszok"
+      ],
+      "vagueWords": [
+        "dolgok",
+        "dolog",
+        "izé",
+        "pontok"
+      ],
+      "unity": "Egységpróba: „{word}” – valóban ez minden pontod?",
+      "transition": "Átvezető mondat",
+      "transitionHint": "Az első ponthoz vezet, a kulcsszóval",
+      "pointHint": "Egy gondolat egy rövid mondatban",
+      "subpoint": "Alpont",
+      "support": "Alátámasztó ige",
+      "addPoint": "Pont hozzáadása",
+      "up": "Fel",
+      "down": "Le",
+      "toPoint": "Átvezetés ide: {n}. pont",
+      "toConclusion": "Átvezetés a befejezéshez",
+      "toHint": "Mondat a kulcsszóval",
+      "noPoints": "Előbb írd meg a pontjaidat az „Építsd fel a vázlatot” lépésben.",
+      "introduction": "Bevezetés",
+      "conclusion": "Befejezés",
+      "blocks": {
+        "text": "Mondat",
+        "textHint": "Rövid mondat, egy gondolat",
+        "explanation": "Magyarázat",
+        "explanationHint": "Amit a szöveg mondani akar",
+        "argument": "Érv",
+        "argumentHint": "Ami megmutatja, hogy igaz",
+        "quote": "Idézet",
+        "quoteHint": "Más szavai, a nevével",
+        "illustration": "Szemléltetés",
+        "illustrationHint": "Egy kép, tény vagy rövid történet",
+        "application": "Alkalmazás",
+        "applicationHint": "Mit változtat ez az életünkön",
+        "recap": "Összefoglalás",
+        "recapHint": "A pontjaid újra, néhány szóban",
+        "motivation": "Ösztönzés",
+        "motivationHint": "Ami kedvet ad válaszolni Istennek"
+      },
+      "ready": {
+        "prayed": "Imádkozom ezért az üzenetért és azokért, akik hallani fogják.",
+        "lived": "Ez az üzenet hozzám is szól, és a gyakorlatba ültetem.",
+        "people": "Tudom, kikhez fogok szólni, és mit élnek át.",
+        "spirit": "A Szentlélekre számítok, nem a saját erőmre."
+      },
+      "prayer": "Imádságom",
+      "prayerHint": "Uram…",
+      "review": "Üzenetem átnézése",
+      "reviewOk": "Nincs észrevétel. Hirdesd az Igét!",
+      "advices": {
+        "textLong": "A textuális prédikáció rövid szövegből indul, legfeljebb három versből. Ehhez a szakaszhoz inkább a kifejtőt válaszd.",
+        "textShort": "A kifejtő prédikációhoz legalább négyverses szakasz kell.",
+        "propositionLong": "A tételed hosszú: rövidítsd legfeljebb {max} szóra.",
+        "propositionQuestion": "A tételed kérdést tesz fel: inkább állíts egy igazságot.",
+        "propositionSeveral": "Csak egy mondat maradjon a tételben, tehát egy gondolat.",
+        "keywordVague": "Ez a kulcsszó homályos: válassz olyat, amely megmondja, mik a pontjaid.",
+        "keywordMissing": "Az átvezető mondatodban nincs benne a kulcsszó.",
+        "pointsFew": "Legalább két pont kell a tétel alátámasztásához.",
+        "pointsMany": "Hét pontnál többet nem lehet megjegyezni: vond össze őket.",
+        "subpointsMany": "Négynél több alpont: {points}",
+        "supportMissing": "Nincs alátámasztó ige: {points}",
+        "pointEmpty": "Még nincs kifejtve: {points}",
+        "noExplanation": "Nincs magyarázat: {points}",
+        "noIllustration": "Nincs szemléltetés: {points}",
+        "noApplication": "Nincs alkalmazás: {points}",
+        "unbalanced": "Jóval hosszabb a többinél: {points}",
+        "introductionLong": "A bevezetésed hosszú: térj hamarabb a tárgyra.",
+        "conclusionLong": "A befejezésed hosszú: néhány mondat elég.",
+        "titleLong": "A címed hosszú: legfeljebb tíz szó jobban megmarad."
+      }
     },
     "titleHint": "Az üzenet címe",
     "placeHint": "Hol? (nem kötelező)",

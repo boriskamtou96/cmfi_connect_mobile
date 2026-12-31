@@ -2255,11 +2255,11 @@ class _Translations$sermons$he extends Translations$sermons$fr {
 	@override String get title => 'הדרשות שלי';
 	@override String get add => 'דרשה חדשה';
 	@override String get search => 'חיפוש דרשה…';
-	@override String get empty => 'כאן מכינים את המסר הבא: ראשי פרקים, פסוקים והערות. אחר כך אפשר לשאת אותו ישר מהטלפון.';
+	@override String get empty => 'כאן מכינים את המסר הבא, שלב אחר שלב: מבחירת הטקסט ועד הדוכן.';
 	@override String get none => 'אין דרשה מתאימה.';
 	@override String get untitled => 'ללא כותרת';
 	@override late final _Translations$sermons$starts$he starts = _Translations$sermons$starts$he._(_root);
-	@override late final _Translations$sermons$outline$he outline = _Translations$sermons$outline$he._(_root);
+	@override late final _Translations$sermons$method$he method = _Translations$sermons$method$he._(_root);
 	@override String get titleHint => 'כותרת המסר';
 	@override String get placeHint => 'איפה? (לא חובה)';
 	@override String get pointHint => 'כותרת החלק הזה';
@@ -4814,27 +4814,103 @@ class _Translations$sermons$starts$he extends Translations$sermons$starts$fr {
 	final TranslationsHe _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'להתחיל עם';
-	@override String get message => 'מסר בשלוש נקודות';
-	@override String get study => 'לימוד תנ״ך';
-	@override String get blank => 'דף ריק';
+	@override String get title => 'איזה מסר מכינים?';
+	@override String get advised => 'מומלץ';
+	@override String get blank => 'דף חלק';
+	@override String get blankText => 'כותבים בחופשיות, בלי שלבים.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$he extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$he._(TranslationsHe root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$he extends Translations$sermons$method$fr {
+	_Translations$sermons$method$he._(TranslationsHe root) : this._root = root, super.internal(root);
 
 	final TranslationsHe _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'מבוא';
-	@override String get first => 'נקודה ראשונה';
-	@override String get second => 'נקודה שנייה';
-	@override String get third => 'נקודה שלישית';
-	@override String get conclusion => 'סיכום וקריאה';
-	@override String get says => 'מה הטקסט אומר';
-	@override String get means => 'מה המשמעות';
-	@override String get changes => 'מה זה משנה עבורנו';
+	@override late final _Translations$sermons$method$kinds$he kinds = _Translations$sermons$method$kinds$he._(_root);
+	@override String get prepare => 'הכנה';
+	@override String get plan => 'ראשי הפרקים שלי';
+	@override String get planEmpty => 'ראשי הפרקים ייכתבו כאן, שלב אחר שלב.';
+	@override String get credit => 'לפי שיטתו של James Braga, „How to Prepare Bible Messages”.';
+	@override String get help => 'איך עושים';
+	@override String get example => 'דוגמה';
+	@override String get advice => 'עצות';
+	@override late final _Translations$sermons$method$steps$he steps = _Translations$sermons$method$steps$he._(_root);
+	@override String get kind => 'סוג המסר';
+	@override String get audience => 'למי, ובאיזה אירוע?';
+	@override String get audienceHint => 'מי יהיה שם ומה עובר עליהם';
+	@override String get text => 'הטקסט';
+	@override String get chooseText => 'בחירת הקטע';
+	@override String get topic => 'הנושא המקראי';
+	@override String get topicHint => 'למשל: סליחת אלוהים';
+	@override String get details => 'איפה, מתי, כמה זמן?';
+	@override late final _Translations$sermons$method$study$he study = _Translations$sermons$method$study$he._(_root);
+	@override String get related => 'פסוקים קשורים';
+	@override String get subject => 'נושא';
+	@override String get subjectHint => 'על מה הקטע הזה מדבר?';
+	@override String get complement => 'משלים';
+	@override String get complementHint => 'מה הוא אומר על הנושא?';
+	@override String get idea => 'רעיון הטקסט';
+	@override String get ideaHint => 'הנושא והמשלים במשפט אחד';
+	@override String get proposition => 'ההצעה';
+	@override String get propositionHint => 'האמת שהטקסט אומר לכולם, גם היום';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'מילה אחת מתוך ${max}',
+		two: 'שתי מילים מתוך ${max}',
+		other: '${n} מילים מתוך ${max}',
+	);
+	@override String get question => 'משפט שאלה';
+	@override String get questionHint => 'למה? איך? אילו?';
+	@override String get keyword => 'מילת מפתח';
+	@override String get keywordHint => 'מה כל הנקודות שלך';
+	@override List<String> get keywords => [
+		'סיבות',
+		'צעדים',
+		'אמיתות',
+		'לקחים',
+		'הבטחות',
+		'תנאים',
+		'אמצעים',
+		'הוכחות',
+		'אותות',
+		'גורמים',
+		'פירות',
+		'סכנות',
+		'מכשולים',
+		'חובות',
+		'דוגמאות',
+		'צרכים',
+		'זכויות',
+		'תשובות',
+	];
+	@override List<String> get vagueWords => [
+		'דברים',
+		'דבר',
+		'עניינים',
+		'נקודות',
+	];
+	@override String unity({required Object word}) => 'מבחן האחדות: „${word}” – האם זה באמת מה שכל הנקודות שלך?';
+	@override String get transition => 'משפט מעבר';
+	@override String get transitionHint => 'מוביל לנקודה הראשונה, עם מילת המפתח';
+	@override String get pointHint => 'רעיון אחד, במשפט קצר';
+	@override String get subpoint => 'תת־נקודה';
+	@override String get support => 'פסוק תומך';
+	@override String get addPoint => 'הוספת נקודה';
+	@override String get up => 'להעלות';
+	@override String get down => 'להוריד';
+	@override String toPoint({required Object n}) => 'מעבר אל ${n}';
+	@override String get toConclusion => 'מעבר אל הסיכום';
+	@override String get toHint => 'משפט שחוזר על מילת המפתח';
+	@override String get noPoints => 'כתוב קודם את הנקודות בשלב „לבנות את ראשי הפרקים”.';
+	@override String get introduction => 'מבוא';
+	@override String get conclusion => 'סיכום';
+	@override late final _Translations$sermons$method$blocks$he blocks = _Translations$sermons$method$blocks$he._(_root);
+	@override late final _Translations$sermons$method$ready$he ready = _Translations$sermons$method$ready$he._(_root);
+	@override String get prayer => 'התפילה שלי';
+	@override String get prayerHint => 'אדון…';
+	@override String get review => 'לקרוא שוב את המסר';
+	@override String get reviewOk => 'אין מה להעיר. הכרז את הדבר!';
+	@override late final _Translations$sermons$method$advices$he advices = _Translations$sermons$method$advices$he._(_root);
 }
 
 // Path: finances.envelopes
@@ -6231,6 +6307,129 @@ class _Translations$meditation$fire$fields$he extends Translations$meditation$fi
 	@override String get ask => 'אני מבקש…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$he extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$he expository = _Translations$sermons$method$kinds$expository$he._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$he textual = _Translations$sermons$method$kinds$textual$he._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$he topical = _Translations$sermons$method$kinds$topical$he._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$he extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$he text = _Translations$sermons$method$steps$text$he._(_root);
+	@override late final _Translations$sermons$method$steps$study$he study = _Translations$sermons$method$steps$study$he._(_root);
+	@override late final _Translations$sermons$method$steps$truth$he truth = _Translations$sermons$method$steps$truth$he._(_root);
+	@override late final _Translations$sermons$method$steps$outline$he outline = _Translations$sermons$method$steps$outline$he._(_root);
+	@override late final _Translations$sermons$method$steps$develop$he develop = _Translations$sermons$method$steps$develop$he._(_root);
+	@override late final _Translations$sermons$method$steps$close$he close = _Translations$sermons$method$steps$close$he._(_root);
+	@override late final _Translations$sermons$method$steps$pray$he pray = _Translations$sermons$method$steps$pray$he._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$he extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'מי?';
+	@override String get whoHint => 'מי מדבר, אל מי, על מי?';
+	@override String get what => 'מה?';
+	@override String get whatHint => 'מה קורה, מה נאמר?';
+	@override String get when => 'מתי?';
+	@override String get whenHint => 'אחרי מה, לפני מה?';
+	@override String get where => 'איפה?';
+	@override String get whereHint => 'באיזה מקום, ומה זה משנה?';
+	@override String get why => 'למה?';
+	@override String get whyHint => 'מאיזו סיבה, לאיזו מטרה?';
+	@override String get how => 'איך?';
+	@override String get howHint => 'באיזו דרך, באיזה אמצעי?';
+	@override String get words => 'המילים';
+	@override String get wordsHint => 'אלה שחשובות, אלה שחוזרות';
+	@override String get context => 'ההקשר';
+	@override String get contextHint => 'לפני, אחרי, ההיסטוריה, המנהגים';
+	@override String get bible => 'מה כתבי הקודש אומרים על זה';
+	@override String get bibleHint => 'הקטעים הגדולים, ומה כל אחד מוסיף';
+	@override String get contrast => 'להשוות';
+	@override String get contrastHint => 'למה הנושא הזה דומה, ולמה הוא מנוגד?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$he extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'משפט';
+	@override String get textHint => 'משפט קצר, רעיון אחד';
+	@override String get explanation => 'הסבר';
+	@override String get explanationHint => 'מה הטקסט מתכוון לומר';
+	@override String get argument => 'טיעון';
+	@override String get argumentHint => 'מה שמראה שזה נכון';
+	@override String get quote => 'ציטוט';
+	@override String get quoteHint => 'מילים של אדם אחר, עם שמו';
+	@override String get illustration => 'המחשה';
+	@override String get illustrationHint => 'תמונה, עובדה, סיפור קצר';
+	@override String get application => 'יישום';
+	@override String get applicationHint => 'מה זה משנה בחיינו';
+	@override String get recap => 'חזרה מסכמת';
+	@override String get recapHint => 'הנקודות שלך שוב, בכמה מילים';
+	@override String get motivation => 'מניע';
+	@override String get motivationHint => 'מה שמעורר רצון להיענות לאלוהים';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$he extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'התפללתי על המסר הזה ועל השומעים.';
+	@override String get lived => 'המסר הזה דיבר אליי, ואני מיישם אותו.';
+	@override String get people => 'אני יודע אל מי אדבר ומה עובר עליהם.';
+	@override String get spirit => 'אני סומך על רוח הקודש, לא על כוחי.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$he extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'דרשה טקסטואלית יוצאת מטקסט קצר, עד שלושה פסוקים. לקטע הזה עדיף לבחור דרשה הסברית.';
+	@override String get textShort => 'דרשה הסברית דורשת קטע של ארבעה פסוקים לפחות.';
+	@override String propositionLong({required Object max}) => 'ההצעה ארוכה: קצר אותה ל־${max} מילים לכל היותר.';
+	@override String get propositionQuestion => 'ההצעה שואלת שאלה: עדיף לקבוע אמת.';
+	@override String get propositionSeveral => 'השאר בהצעה משפט אחד בלבד, כלומר רעיון אחד.';
+	@override String get keywordVague => 'מילת המפתח מעורפלת: בחר מילה שאומרת מה הנקודות.';
+	@override String get keywordMissing => 'משפט המעבר אינו כולל את מילת המפתח.';
+	@override String get pointsFew => 'צריך לפחות שתי נקודות כדי לתמוך בהצעה.';
+	@override String get pointsMany => 'מעל שבע נקודות כבר לא זוכרים: אחד אותן.';
+	@override String subpointsMany({required Object points}) => 'יותר מארבע תתי־נקודות: ${points}';
+	@override String supportMissing({required Object points}) => 'בלי פסוק תומך: ${points}';
+	@override String pointEmpty({required Object points}) => 'עדיין לא פותחו: ${points}';
+	@override String noExplanation({required Object points}) => 'בלי הסבר: ${points}';
+	@override String noIllustration({required Object points}) => 'בלי המחשה: ${points}';
+	@override String noApplication({required Object points}) => 'בלי יישום: ${points}';
+	@override String unbalanced({required Object points}) => 'ארוכות בהרבה מהאחרות: ${points}';
+	@override String get introductionLong => 'המבוא ארוך: היכנס לנושא מהר יותר.';
+	@override String get conclusionLong => 'הסיכום ארוך: כמה משפטים מספיקים.';
+	@override String get titleLong => 'הכותרת ארוכה: עד עשר מילים זוכרים טוב יותר.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$he extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$he._(TranslationsHe root) : this._root = root, super.internal(root);
@@ -6892,6 +7091,194 @@ class _Translations$tour$steps$notificationsInbox$he extends Translations$tour$s
 	// Translations
 	@override String get title => 'הודעות';
 	@override String get text => 'חדשות מהמנהיגים שלך מגיעות לכאן, עם התמונות וקובצי ה-PDF שלהם.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$he extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'דרשה הסברית';
+	@override String get text => 'מסבירים קטע של ארבעה פסוקים או יותר. הנקודות ופרטיהן באים כולם ממנו.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$he extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'דרשה טקסטואלית';
+	@override String get text => 'יוצאים מטקסט קצר, עד שלושה פסוקים. מילותיו נותנות את הנקודות, ושאר כתבי הקודש מאירים אותן.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$he extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'דרשה נושאית';
+	@override String get text => 'יוצאים מנושא מקראי. כל נקודה נשענת על פסוק, לעיתים קרובות ממקום אחר.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$he extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'לבחור את הטקסט';
+	@override String get why => 'שאל את אלוהים מה הוא רוצה לומר לאלה שישמעו אותך.';
+	@override List<String> get tips => [
+		'התפלל לפני שתבחר: זה המסר שלו שאתה נושא, לא שלך.',
+		'חשוב על מי שיהיו שם: השמחות, המאבקים, השאלות והאירוע שמכנס אותם.',
+		'קח קטע שלם, שמגיע עד סוף הרעיון שלו.',
+		'עדיף רעיון אחד שנאמר היטב מכמה שרק נוגעים בהם.',
+	];
+	@override List<String> get example => [
+		'אסיפה של סוף שנה, משפחות שראו את אלוהים פועל.',
+		'הטקסט: לוקס 17:11–19, עשרת המצורעים.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$he extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'לחקור את הטקסט';
+	@override String get why => 'חפש מה הטקסט אומר לפני שתחפש איך לדרוש אותו.';
+	@override List<String> get tips => [
+		'קרא את הקטע כמה פעמים, עם מה שלפניו ואחריו.',
+		'שאל אותו את שש השאלות: מי, מה, מתי, איפה, למה, איך.',
+		'סמן את המילים הנושאות את המשמעות ואת אלה שחוזרות.',
+		'תן לכתובים לפרש את עצמם: חפש פסוקים שמדברים על אותו דבר.',
+		'רשום הכול. אחר כך תבחר מה משרת את המסר.',
+	];
+	@override List<String> get example => [
+		'מי: עשרה מצורעים, ביניהם שומרוני, וישוע.',
+		'מה: הם זועקים, מצייתים, נרפאים; רק אחד חוזר.',
+		'ההקשר: מצורע חי רחוק ממשפחתו ומעבודת אלוהים.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$he extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'למצוא את האמת המרכזית';
+	@override String get why => 'מסר נושא אמת גדולה אחת. כל השאר נובע ממנה.';
+	@override List<String> get tips => [
+		'נושא: על מה הקטע מדבר? משלים: מה הוא אומר עליו?',
+		'חבר את השניים למשפט אחד: זה רעיון הטקסט.',
+		'הפק ממנו את ההצעה: האמת שהטקסט הזה אומר לכולם, בכל זמן.',
+		'כתוב אותה בזמן הווה, במשפט פשוט שקובע, בלי ציווי ובלי שאלה.',
+		'אל תכניס בה מקום או שם, מלבד שמות אלוהים, ואל תכריז עדיין על הנקודות.',
+	];
+	@override List<String> get example => [
+		'נושא: דרכו של האיש שנרפא. משלים: היא מוליכה מזעקה להשתחוויה.',
+		'רעיון הטקסט: עשרה מצורעים זועקים אל ישוע ונרפאים, ורק אחד חוזר להשתחוות לו.',
+		'ההצעה: החסד שקיבלנו מוביל אותנו להשתחוות לנותנו.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$he extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'לבנות את ראשי הפרקים';
+	@override String get why => 'שאל שאלה את ההצעה שלך: הנקודות הן התשובות.';
+	@override List<String> get tips => [
+		'בחר מילת מפתח מדויקת שמתאימה לכל הנקודות. לעולם לא „דברים”.',
+		'שים אותה במשפט שמוביל מההצעה לנקודה הראשונה.',
+		'לפחות שתי נקודות, לכל היותר שבע; כמעט תמיד די בשלוש עד חמש.',
+		'כל נקודה נושאת רעיון אחד, שונה מהאחרות, ומקדמת את המסר.',
+		'תן להן אותה צורה: כך קל יותר לזכור.',
+		'הפק תתי־נקודות מהנקודה עצמה, שלוש או ארבע לכל היותר.',
+	];
+	@override List<String> get example => [
+		'שאלה: איך החסד מוביל אותנו להשתחוויה?',
+		'מילת מפתח: צעדים. מעבר: הסיפור הזה מוביל אותנו בשלושה צעדים.',
+		'I. לזעוק אל ישוע במצוקתנו. II. לציית לדברו לפני שרואים. III. לחזור ולתת לו כבוד.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$he extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'לפתח';
+	@override String get why => 'תן לכל נקודה מה שצריך כדי שתובן, תתקבל באמונה ותיושם בחיים.';
+	@override List<String> get tips => [
+		'קודם הסבר: ההקשר, המילים, המנהגים, פסוקים אחרים.',
+		'הוכח מתוך הכתובים, בהיגיון ובעדות אמינה.',
+		'צטט מעט, בקצרה ובדיוק, וציין ממי.',
+		'המחש כדי להאיר: תמונה ברורה, אמיתית, קצרה, בדרך כלל אחת לכל נקודה.',
+		'יישם לחיי היום, בדייקנות, ואמור „אנחנו” ולא „אתם”.',
+		'הסר את מה שטוב אך אינו משרת את ההצעה.',
+	];
+	@override List<String> get example => [
+		'הסבר: רחוקים מכולם, למצורעים נשאר רק הקול.',
+		'המחשה: ילד שזועק בלילה יודע למי הוא קורא.',
+		'יישום: איזו מצוקה אנחנו עדיין מסתירים מישוע?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$he extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'לסיים, לפתוח, לתת כותרת';
+	@override String get why => 'המסר בנוי: עכשיו אתה יודע איך לסיים אותו, לפתוח אותו ולקרוא לו בשם.';
+	@override List<String> get tips => [
+		'קודם הסיכום. זו הפסגה: שום דבר חדש, כמה משפטים שמסכמים, נוגעים וקוראים להגיב.',
+		'בחר בקפידה את המילים האחרונות, ועצור כשנגמר.',
+		'אחר כך המבוא. קצר, מעורר עניין ומוביל אל ההצעה.',
+		'כתוב משפטים קצרים, רעיון אחד בשורה.',
+		'הכותרת בסוף: קצרה, נאמנה לטקסט, קרובה לחיים, ראויה לדבר אלוהים.',
+	];
+	@override List<String> get example => [
+		'סיכום: עשרה זעקו, עשרה נרפאו, רק אחד חזר. האם נחזור אנחנו?',
+		'מבוא: ילד לומד מהר לומר „בבקשה”, ולאט יותר לומר „תודה”.',
+		'כותרת: היכן התשעה האחרים?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$he extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'להתפלל ולהתכונן';
+	@override String get why => 'ראשי הפרקים מוכנים. נשאר להכין את מי שנושא אותם.';
+	@override List<String> get tips => [
+		'תן למסר הזה לדבר קודם אליך, וציית לו.',
+		'התפלל בעד השומעים, בשמם אם אתה מכיר אותם.',
+		'קרא שוב את ראשי הפרקים עד שתוכל להרים את העיניים.',
+		'דבר בפשטות, במילים שלך.',
+	];
 }
 
 /// The flat map containing all translations for locale <he>.
@@ -9387,21 +9774,216 @@ extension on TranslationsHe {
 			'sermons.title' => 'הדרשות שלי',
 			'sermons.add' => 'דרשה חדשה',
 			'sermons.search' => 'חיפוש דרשה…',
-			'sermons.empty' => 'כאן מכינים את המסר הבא: ראשי פרקים, פסוקים והערות. אחר כך אפשר לשאת אותו ישר מהטלפון.',
+			'sermons.empty' => 'כאן מכינים את המסר הבא, שלב אחר שלב: מבחירת הטקסט ועד הדוכן.',
 			'sermons.none' => 'אין דרשה מתאימה.',
 			'sermons.untitled' => 'ללא כותרת',
-			'sermons.starts.title' => 'להתחיל עם',
-			'sermons.starts.message' => 'מסר בשלוש נקודות',
-			'sermons.starts.study' => 'לימוד תנ״ך',
-			'sermons.starts.blank' => 'דף ריק',
-			'sermons.outline.intro' => 'מבוא',
-			'sermons.outline.first' => 'נקודה ראשונה',
-			'sermons.outline.second' => 'נקודה שנייה',
-			'sermons.outline.third' => 'נקודה שלישית',
-			'sermons.outline.conclusion' => 'סיכום וקריאה',
-			'sermons.outline.says' => 'מה הטקסט אומר',
-			'sermons.outline.means' => 'מה המשמעות',
-			'sermons.outline.changes' => 'מה זה משנה עבורנו',
+			'sermons.starts.title' => 'איזה מסר מכינים?',
+			'sermons.starts.advised' => 'מומלץ',
+			'sermons.starts.blank' => 'דף חלק',
+			'sermons.starts.blankText' => 'כותבים בחופשיות, בלי שלבים.',
+			'sermons.method.kinds.expository.name' => 'דרשה הסברית',
+			'sermons.method.kinds.expository.text' => 'מסבירים קטע של ארבעה פסוקים או יותר. הנקודות ופרטיהן באים כולם ממנו.',
+			'sermons.method.kinds.textual.name' => 'דרשה טקסטואלית',
+			'sermons.method.kinds.textual.text' => 'יוצאים מטקסט קצר, עד שלושה פסוקים. מילותיו נותנות את הנקודות, ושאר כתבי הקודש מאירים אותן.',
+			'sermons.method.kinds.topical.name' => 'דרשה נושאית',
+			'sermons.method.kinds.topical.text' => 'יוצאים מנושא מקראי. כל נקודה נשענת על פסוק, לעיתים קרובות ממקום אחר.',
+			'sermons.method.prepare' => 'הכנה',
+			'sermons.method.plan' => 'ראשי הפרקים שלי',
+			'sermons.method.planEmpty' => 'ראשי הפרקים ייכתבו כאן, שלב אחר שלב.',
+			'sermons.method.credit' => 'לפי שיטתו של James Braga, „How to Prepare Bible Messages”.',
+			'sermons.method.help' => 'איך עושים',
+			'sermons.method.example' => 'דוגמה',
+			'sermons.method.advice' => 'עצות',
+			'sermons.method.steps.text.title' => 'לבחור את הטקסט',
+			'sermons.method.steps.text.why' => 'שאל את אלוהים מה הוא רוצה לומר לאלה שישמעו אותך.',
+			'sermons.method.steps.text.tips.0' => 'התפלל לפני שתבחר: זה המסר שלו שאתה נושא, לא שלך.',
+			'sermons.method.steps.text.tips.1' => 'חשוב על מי שיהיו שם: השמחות, המאבקים, השאלות והאירוע שמכנס אותם.',
+			'sermons.method.steps.text.tips.2' => 'קח קטע שלם, שמגיע עד סוף הרעיון שלו.',
+			'sermons.method.steps.text.tips.3' => 'עדיף רעיון אחד שנאמר היטב מכמה שרק נוגעים בהם.',
+			'sermons.method.steps.text.example.0' => 'אסיפה של סוף שנה, משפחות שראו את אלוהים פועל.',
+			'sermons.method.steps.text.example.1' => 'הטקסט: לוקס 17:11–19, עשרת המצורעים.',
+			'sermons.method.steps.study.title' => 'לחקור את הטקסט',
+			'sermons.method.steps.study.why' => 'חפש מה הטקסט אומר לפני שתחפש איך לדרוש אותו.',
+			'sermons.method.steps.study.tips.0' => 'קרא את הקטע כמה פעמים, עם מה שלפניו ואחריו.',
+			'sermons.method.steps.study.tips.1' => 'שאל אותו את שש השאלות: מי, מה, מתי, איפה, למה, איך.',
+			'sermons.method.steps.study.tips.2' => 'סמן את המילים הנושאות את המשמעות ואת אלה שחוזרות.',
+			'sermons.method.steps.study.tips.3' => 'תן לכתובים לפרש את עצמם: חפש פסוקים שמדברים על אותו דבר.',
+			'sermons.method.steps.study.tips.4' => 'רשום הכול. אחר כך תבחר מה משרת את המסר.',
+			'sermons.method.steps.study.example.0' => 'מי: עשרה מצורעים, ביניהם שומרוני, וישוע.',
+			'sermons.method.steps.study.example.1' => 'מה: הם זועקים, מצייתים, נרפאים; רק אחד חוזר.',
+			'sermons.method.steps.study.example.2' => 'ההקשר: מצורע חי רחוק ממשפחתו ומעבודת אלוהים.',
+			'sermons.method.steps.truth.title' => 'למצוא את האמת המרכזית',
+			'sermons.method.steps.truth.why' => 'מסר נושא אמת גדולה אחת. כל השאר נובע ממנה.',
+			'sermons.method.steps.truth.tips.0' => 'נושא: על מה הקטע מדבר? משלים: מה הוא אומר עליו?',
+			'sermons.method.steps.truth.tips.1' => 'חבר את השניים למשפט אחד: זה רעיון הטקסט.',
+			'sermons.method.steps.truth.tips.2' => 'הפק ממנו את ההצעה: האמת שהטקסט הזה אומר לכולם, בכל זמן.',
+			'sermons.method.steps.truth.tips.3' => 'כתוב אותה בזמן הווה, במשפט פשוט שקובע, בלי ציווי ובלי שאלה.',
+			'sermons.method.steps.truth.tips.4' => 'אל תכניס בה מקום או שם, מלבד שמות אלוהים, ואל תכריז עדיין על הנקודות.',
+			'sermons.method.steps.truth.example.0' => 'נושא: דרכו של האיש שנרפא. משלים: היא מוליכה מזעקה להשתחוויה.',
+			'sermons.method.steps.truth.example.1' => 'רעיון הטקסט: עשרה מצורעים זועקים אל ישוע ונרפאים, ורק אחד חוזר להשתחוות לו.',
+			'sermons.method.steps.truth.example.2' => 'ההצעה: החסד שקיבלנו מוביל אותנו להשתחוות לנותנו.',
+			'sermons.method.steps.outline.title' => 'לבנות את ראשי הפרקים',
+			'sermons.method.steps.outline.why' => 'שאל שאלה את ההצעה שלך: הנקודות הן התשובות.',
+			'sermons.method.steps.outline.tips.0' => 'בחר מילת מפתח מדויקת שמתאימה לכל הנקודות. לעולם לא „דברים”.',
+			'sermons.method.steps.outline.tips.1' => 'שים אותה במשפט שמוביל מההצעה לנקודה הראשונה.',
+			'sermons.method.steps.outline.tips.2' => 'לפחות שתי נקודות, לכל היותר שבע; כמעט תמיד די בשלוש עד חמש.',
+			'sermons.method.steps.outline.tips.3' => 'כל נקודה נושאת רעיון אחד, שונה מהאחרות, ומקדמת את המסר.',
+			'sermons.method.steps.outline.tips.4' => 'תן להן אותה צורה: כך קל יותר לזכור.',
+			'sermons.method.steps.outline.tips.5' => 'הפק תתי־נקודות מהנקודה עצמה, שלוש או ארבע לכל היותר.',
+			'sermons.method.steps.outline.example.0' => 'שאלה: איך החסד מוביל אותנו להשתחוויה?',
+			'sermons.method.steps.outline.example.1' => 'מילת מפתח: צעדים. מעבר: הסיפור הזה מוביל אותנו בשלושה צעדים.',
+			'sermons.method.steps.outline.example.2' => 'I. לזעוק אל ישוע במצוקתנו. II. לציית לדברו לפני שרואים. III. לחזור ולתת לו כבוד.',
+			'sermons.method.steps.develop.title' => 'לפתח',
+			'sermons.method.steps.develop.why' => 'תן לכל נקודה מה שצריך כדי שתובן, תתקבל באמונה ותיושם בחיים.',
+			'sermons.method.steps.develop.tips.0' => 'קודם הסבר: ההקשר, המילים, המנהגים, פסוקים אחרים.',
+			'sermons.method.steps.develop.tips.1' => 'הוכח מתוך הכתובים, בהיגיון ובעדות אמינה.',
+			'sermons.method.steps.develop.tips.2' => 'צטט מעט, בקצרה ובדיוק, וציין ממי.',
+			'sermons.method.steps.develop.tips.3' => 'המחש כדי להאיר: תמונה ברורה, אמיתית, קצרה, בדרך כלל אחת לכל נקודה.',
+			'sermons.method.steps.develop.tips.4' => 'יישם לחיי היום, בדייקנות, ואמור „אנחנו” ולא „אתם”.',
+			'sermons.method.steps.develop.tips.5' => 'הסר את מה שטוב אך אינו משרת את ההצעה.',
+			'sermons.method.steps.develop.example.0' => 'הסבר: רחוקים מכולם, למצורעים נשאר רק הקול.',
+			'sermons.method.steps.develop.example.1' => 'המחשה: ילד שזועק בלילה יודע למי הוא קורא.',
+			'sermons.method.steps.develop.example.2' => 'יישום: איזו מצוקה אנחנו עדיין מסתירים מישוע?',
+			'sermons.method.steps.close.title' => 'לסיים, לפתוח, לתת כותרת',
+			'sermons.method.steps.close.why' => 'המסר בנוי: עכשיו אתה יודע איך לסיים אותו, לפתוח אותו ולקרוא לו בשם.',
+			'sermons.method.steps.close.tips.0' => 'קודם הסיכום. זו הפסגה: שום דבר חדש, כמה משפטים שמסכמים, נוגעים וקוראים להגיב.',
+			'sermons.method.steps.close.tips.1' => 'בחר בקפידה את המילים האחרונות, ועצור כשנגמר.',
+			'sermons.method.steps.close.tips.2' => 'אחר כך המבוא. קצר, מעורר עניין ומוביל אל ההצעה.',
+			'sermons.method.steps.close.tips.3' => 'כתוב משפטים קצרים, רעיון אחד בשורה.',
+			'sermons.method.steps.close.tips.4' => 'הכותרת בסוף: קצרה, נאמנה לטקסט, קרובה לחיים, ראויה לדבר אלוהים.',
+			'sermons.method.steps.close.example.0' => 'סיכום: עשרה זעקו, עשרה נרפאו, רק אחד חזר. האם נחזור אנחנו?',
+			'sermons.method.steps.close.example.1' => 'מבוא: ילד לומד מהר לומר „בבקשה”, ולאט יותר לומר „תודה”.',
+			'sermons.method.steps.close.example.2' => 'כותרת: היכן התשעה האחרים?',
+			'sermons.method.steps.pray.title' => 'להתפלל ולהתכונן',
+			'sermons.method.steps.pray.why' => 'ראשי הפרקים מוכנים. נשאר להכין את מי שנושא אותם.',
+			'sermons.method.steps.pray.tips.0' => 'תן למסר הזה לדבר קודם אליך, וציית לו.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'התפלל בעד השומעים, בשמם אם אתה מכיר אותם.',
+			'sermons.method.steps.pray.tips.2' => 'קרא שוב את ראשי הפרקים עד שתוכל להרים את העיניים.',
+			'sermons.method.steps.pray.tips.3' => 'דבר בפשטות, במילים שלך.',
+			'sermons.method.kind' => 'סוג המסר',
+			'sermons.method.audience' => 'למי, ובאיזה אירוע?',
+			'sermons.method.audienceHint' => 'מי יהיה שם ומה עובר עליהם',
+			'sermons.method.text' => 'הטקסט',
+			'sermons.method.chooseText' => 'בחירת הקטע',
+			'sermons.method.topic' => 'הנושא המקראי',
+			'sermons.method.topicHint' => 'למשל: סליחת אלוהים',
+			'sermons.method.details' => 'איפה, מתי, כמה זמן?',
+			'sermons.method.study.who' => 'מי?',
+			'sermons.method.study.whoHint' => 'מי מדבר, אל מי, על מי?',
+			'sermons.method.study.what' => 'מה?',
+			'sermons.method.study.whatHint' => 'מה קורה, מה נאמר?',
+			'sermons.method.study.when' => 'מתי?',
+			'sermons.method.study.whenHint' => 'אחרי מה, לפני מה?',
+			'sermons.method.study.where' => 'איפה?',
+			'sermons.method.study.whereHint' => 'באיזה מקום, ומה זה משנה?',
+			'sermons.method.study.why' => 'למה?',
+			'sermons.method.study.whyHint' => 'מאיזו סיבה, לאיזו מטרה?',
+			'sermons.method.study.how' => 'איך?',
+			'sermons.method.study.howHint' => 'באיזו דרך, באיזה אמצעי?',
+			'sermons.method.study.words' => 'המילים',
+			'sermons.method.study.wordsHint' => 'אלה שחשובות, אלה שחוזרות',
+			'sermons.method.study.context' => 'ההקשר',
+			'sermons.method.study.contextHint' => 'לפני, אחרי, ההיסטוריה, המנהגים',
+			'sermons.method.study.bible' => 'מה כתבי הקודש אומרים על זה',
+			'sermons.method.study.bibleHint' => 'הקטעים הגדולים, ומה כל אחד מוסיף',
+			'sermons.method.study.contrast' => 'להשוות',
+			'sermons.method.study.contrastHint' => 'למה הנושא הזה דומה, ולמה הוא מנוגד?',
+			'sermons.method.related' => 'פסוקים קשורים',
+			'sermons.method.subject' => 'נושא',
+			'sermons.method.subjectHint' => 'על מה הקטע הזה מדבר?',
+			'sermons.method.complement' => 'משלים',
+			'sermons.method.complementHint' => 'מה הוא אומר על הנושא?',
+			'sermons.method.idea' => 'רעיון הטקסט',
+			'sermons.method.ideaHint' => 'הנושא והמשלים במשפט אחד',
+			'sermons.method.proposition' => 'ההצעה',
+			'sermons.method.propositionHint' => 'האמת שהטקסט אומר לכולם, גם היום',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'מילה אחת מתוך ${max}', two: 'שתי מילים מתוך ${max}', other: '${n} מילים מתוך ${max}', ), 
+			'sermons.method.question' => 'משפט שאלה',
+			'sermons.method.questionHint' => 'למה? איך? אילו?',
+			'sermons.method.keyword' => 'מילת מפתח',
+			'sermons.method.keywordHint' => 'מה כל הנקודות שלך',
+			'sermons.method.keywords.0' => 'סיבות',
+			'sermons.method.keywords.1' => 'צעדים',
+			'sermons.method.keywords.2' => 'אמיתות',
+			'sermons.method.keywords.3' => 'לקחים',
+			'sermons.method.keywords.4' => 'הבטחות',
+			'sermons.method.keywords.5' => 'תנאים',
+			'sermons.method.keywords.6' => 'אמצעים',
+			'sermons.method.keywords.7' => 'הוכחות',
+			'sermons.method.keywords.8' => 'אותות',
+			'sermons.method.keywords.9' => 'גורמים',
+			'sermons.method.keywords.10' => 'פירות',
+			'sermons.method.keywords.11' => 'סכנות',
+			'sermons.method.keywords.12' => 'מכשולים',
+			'sermons.method.keywords.13' => 'חובות',
+			'sermons.method.keywords.14' => 'דוגמאות',
+			'sermons.method.keywords.15' => 'צרכים',
+			'sermons.method.keywords.16' => 'זכויות',
+			'sermons.method.keywords.17' => 'תשובות',
+			'sermons.method.vagueWords.0' => 'דברים',
+			'sermons.method.vagueWords.1' => 'דבר',
+			'sermons.method.vagueWords.2' => 'עניינים',
+			'sermons.method.vagueWords.3' => 'נקודות',
+			'sermons.method.unity' => ({required Object word}) => 'מבחן האחדות: „${word}” – האם זה באמת מה שכל הנקודות שלך?',
+			'sermons.method.transition' => 'משפט מעבר',
+			'sermons.method.transitionHint' => 'מוביל לנקודה הראשונה, עם מילת המפתח',
+			'sermons.method.pointHint' => 'רעיון אחד, במשפט קצר',
+			'sermons.method.subpoint' => 'תת־נקודה',
+			'sermons.method.support' => 'פסוק תומך',
+			'sermons.method.addPoint' => 'הוספת נקודה',
+			'sermons.method.up' => 'להעלות',
+			'sermons.method.down' => 'להוריד',
+			'sermons.method.toPoint' => ({required Object n}) => 'מעבר אל ${n}',
+			'sermons.method.toConclusion' => 'מעבר אל הסיכום',
+			'sermons.method.toHint' => 'משפט שחוזר על מילת המפתח',
+			'sermons.method.noPoints' => 'כתוב קודם את הנקודות בשלב „לבנות את ראשי הפרקים”.',
+			'sermons.method.introduction' => 'מבוא',
+			'sermons.method.conclusion' => 'סיכום',
+			'sermons.method.blocks.text' => 'משפט',
+			'sermons.method.blocks.textHint' => 'משפט קצר, רעיון אחד',
+			'sermons.method.blocks.explanation' => 'הסבר',
+			'sermons.method.blocks.explanationHint' => 'מה הטקסט מתכוון לומר',
+			'sermons.method.blocks.argument' => 'טיעון',
+			'sermons.method.blocks.argumentHint' => 'מה שמראה שזה נכון',
+			'sermons.method.blocks.quote' => 'ציטוט',
+			'sermons.method.blocks.quoteHint' => 'מילים של אדם אחר, עם שמו',
+			'sermons.method.blocks.illustration' => 'המחשה',
+			'sermons.method.blocks.illustrationHint' => 'תמונה, עובדה, סיפור קצר',
+			'sermons.method.blocks.application' => 'יישום',
+			'sermons.method.blocks.applicationHint' => 'מה זה משנה בחיינו',
+			'sermons.method.blocks.recap' => 'חזרה מסכמת',
+			'sermons.method.blocks.recapHint' => 'הנקודות שלך שוב, בכמה מילים',
+			'sermons.method.blocks.motivation' => 'מניע',
+			'sermons.method.blocks.motivationHint' => 'מה שמעורר רצון להיענות לאלוהים',
+			'sermons.method.ready.prayed' => 'התפללתי על המסר הזה ועל השומעים.',
+			'sermons.method.ready.lived' => 'המסר הזה דיבר אליי, ואני מיישם אותו.',
+			'sermons.method.ready.people' => 'אני יודע אל מי אדבר ומה עובר עליהם.',
+			'sermons.method.ready.spirit' => 'אני סומך על רוח הקודש, לא על כוחי.',
+			'sermons.method.prayer' => 'התפילה שלי',
+			'sermons.method.prayerHint' => 'אדון…',
+			'sermons.method.review' => 'לקרוא שוב את המסר',
+			'sermons.method.reviewOk' => 'אין מה להעיר. הכרז את הדבר!',
+			'sermons.method.advices.textLong' => 'דרשה טקסטואלית יוצאת מטקסט קצר, עד שלושה פסוקים. לקטע הזה עדיף לבחור דרשה הסברית.',
+			'sermons.method.advices.textShort' => 'דרשה הסברית דורשת קטע של ארבעה פסוקים לפחות.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'ההצעה ארוכה: קצר אותה ל־${max} מילים לכל היותר.',
+			'sermons.method.advices.propositionQuestion' => 'ההצעה שואלת שאלה: עדיף לקבוע אמת.',
+			'sermons.method.advices.propositionSeveral' => 'השאר בהצעה משפט אחד בלבד, כלומר רעיון אחד.',
+			'sermons.method.advices.keywordVague' => 'מילת המפתח מעורפלת: בחר מילה שאומרת מה הנקודות.',
+			'sermons.method.advices.keywordMissing' => 'משפט המעבר אינו כולל את מילת המפתח.',
+			'sermons.method.advices.pointsFew' => 'צריך לפחות שתי נקודות כדי לתמוך בהצעה.',
+			'sermons.method.advices.pointsMany' => 'מעל שבע נקודות כבר לא זוכרים: אחד אותן.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'יותר מארבע תתי־נקודות: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'בלי פסוק תומך: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'עדיין לא פותחו: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'בלי הסבר: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'בלי המחשה: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'בלי יישום: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'ארוכות בהרבה מהאחרות: ${points}',
+			'sermons.method.advices.introductionLong' => 'המבוא ארוך: היכנס לנושא מהר יותר.',
+			'sermons.method.advices.conclusionLong' => 'הסיכום ארוך: כמה משפטים מספיקים.',
+			'sermons.method.advices.titleLong' => 'הכותרת ארוכה: עד עשר מילים זוכרים טוב יותר.',
 			'sermons.titleHint' => 'כותרת המסר',
 			'sermons.placeHint' => 'איפה? (לא חובה)',
 			'sermons.pointHint' => 'כותרת החלק הזה',
@@ -9470,8 +10052,6 @@ extension on TranslationsHe {
 			'finances.envelopes.utilities' => 'חשבונות',
 			'finances.envelopes.leisure' => 'בילויים',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'הכנסות',
 			'finances.titheAhead' => 'מעשר: מראש',
 			'finances.left' => ({required Object amount}) => 'נותרו ${amount}',
@@ -9791,6 +10371,8 @@ extension on TranslationsHe {
 			'finances.categoryWords.education.5' => 'ספרים',
 			'finances.categoryWords.education.6' => 'הכשרה',
 			'finances.categoryWords.education.7' => 'לימודים',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.education.8' => 'גן',
 			'finances.categoryWords.family.0' => 'משפחה',
 			'finances.categoryWords.family.1' => 'הורים',
@@ -9984,8 +10566,6 @@ extension on TranslationsHe {
 			'journey.steps.planDone.text' => 'סיים תוכנית קריאה במקרא.',
 			'journey.steps.lyricsShared.title' => 'שיר ששותף',
 			'journey.steps.lyricsShared.text' => 'שתף את המילים של שיר.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.title' => 'זורע',
 			'journey.steps.firstSoul.text' => 'עקוב אחרי הנפש הראשונה שלך.',
 			'journey.steps.tenSouls.title' => 'עשר נפשות במעקב',
@@ -10305,6 +10885,8 @@ extension on TranslationsHe {
 			'donation.bounds' => ({required Object min, required Object max}) => 'בין ${min} ל-${max}.',
 			'donation.give' => ({required Object amount}) => 'תרום ${amount}',
 			'donation.giveCard' => ({required Object amount}) => 'תרום ${amount} בכרטיס',
+			_ => null,
+		} ?? switch (path) {
 			'donation.unavailable' => 'התשלום אינו זמין כרגע. נסה שוב מאוחר יותר.',
 			'donation.waitingSlow' => 'עדיין ממתינים. התרומה שלך תירשם ברגע שהתשלום יגיע, גם אם תסגור את הדף הזה.',
 			'donation.waitingCard' => 'הזן את פרטי הכרטיס בדף התשלום המאובטח. התרומה שלך תאושר כאן ברגע שהתשלום יתקבל.',

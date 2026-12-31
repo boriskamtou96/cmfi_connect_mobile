@@ -361,6 +361,16 @@ abstract final class AppIcons {
   static const textSmaller = PhosphorIconsRegular.magnifyingGlassMinus;
   static const textLarger = PhosphorIconsRegular.magnifyingGlassPlus;
   static const chevronUp = PhosphorIconsRegular.caretUp;
+  static const sermonExplanation = PhosphorIconsRegular.magnifyingGlass;
+  static const sermonArgument = PhosphorIconsRegular.scales;
+  static const sermonIllustration = PhosphorIconsRegular.image;
+  static const sermonApplication = PhosphorIconsRegular.footprints;
+  static const sermonRecap = PhosphorIconsRegular.listNumbers;
+  static const sermonMotivation = PhosphorIconsRegular.heart;
+  static const sermonAdvice = PhosphorIconsRegular.lightbulb;
+  static const sermonHelp = PhosphorIconsRegular.compass;
+  static const moveUp = PhosphorIconsRegular.arrowUp;
+  static const moveDown = PhosphorIconsRegular.arrowDown;
 
   // Suivi des âmes
   // not the steps of « Mes étapes »: a person kept in view

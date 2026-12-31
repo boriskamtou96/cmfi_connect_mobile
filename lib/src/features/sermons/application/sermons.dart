@@ -52,22 +52,27 @@ class Sermons extends _$Sermons {
       '${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}'
       '${_random.nextInt(1 << 30).toRadixString(36)}';
 
-  /// A new sermon whose parts are named [points], each with a text to fill
-  /// in; a single empty text without them.
-  Sermon create({List<String> points = const []}) {
+  /// A new sermon: prepared step by step when it has a [kind], a blank page
+  /// without one.
+  Sermon create({SermonKind? kind}) {
     final now = DateTime.now();
-    SermonBlock text() => SermonBlock(id: newId(), kind: SermonBlockKind.text);
+    List<SermonBlock> text() => [
+      SermonBlock(id: newId(), kind: SermonBlockKind.text),
+    ];
     final sermon = Sermon(
       id: newId(),
       created: now,
       updated: now,
-      blocks: [
-        for (final point in points) ...[
-          SermonBlock(id: newId(), kind: SermonBlockKind.point, text: point),
-          text(),
-        ],
-        if (points.isEmpty) text(),
-      ],
+      plan: kind == null
+          ? null
+          : SermonPlan(
+              kind: kind,
+              // three to write in: those left empty are not counted
+              points: [for (var i = 0; i < 3; i++) SermonPoint(id: newId())],
+              introduction: text(),
+              conclusion: text(),
+            ),
+      blocks: kind == null ? text() : const [],
     );
     _untouched.add(sermon.id);
     state = {...state, sermon.id: sermon};
@@ -93,10 +98,7 @@ class Sermons extends _$Sermons {
   /// The editor of [id] closes: what waits is written, a sermon never
   /// touched is forgotten.
   Future<void> leave(String id) async {
-    if (!ref.mounted) {
-      return;
-    }
-    if (_untouched.remove(id)) {
+    if (ref.mounted && _untouched.remove(id)) {
       state = {...state}..remove(id);
     }
     await flush();
@@ -112,7 +114,7 @@ class Sermons extends _$Sermons {
 
   /// Writes what was typed and still waits.
   Future<void> flush() async {
-    if (_timer == null) {
+    if (!ref.mounted || _timer == null) {
       return;
     }
     _timer!.cancel();

@@ -2071,11 +2071,11 @@ class _Translations$sermons$ja extends Translations$sermons$fr {
 	@override String get title => 'わたしの説教';
 	@override String get add => '新しい説教';
 	@override String get search => '説教を検索…';
-	@override String get empty => '次のメッセージをここで準備しよう。構成、聖句、メモをまとめて、スマホを見ながら語れます。';
+	@override String get empty => '次のメッセージをここで一歩ずつ準備しよう。本文選びから講壇まで。';
 	@override String get none => '一致する説教はありません。';
 	@override String get untitled => '無題';
 	@override late final _Translations$sermons$starts$ja starts = _Translations$sermons$starts$ja._(_root);
-	@override late final _Translations$sermons$outline$ja outline = _Translations$sermons$outline$ja._(_root);
+	@override late final _Translations$sermons$method$ja method = _Translations$sermons$method$ja._(_root);
 	@override String get titleHint => 'メッセージの題';
 	@override String get placeHint => '場所(任意)';
 	@override String get pointHint => 'この部分の題';
@@ -4530,27 +4530,100 @@ class _Translations$sermons$starts$ja extends Translations$sermons$starts$fr {
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '始め方';
-	@override String get message => '三つのポイントのメッセージ';
-	@override String get study => '聖書の学び';
+	@override String get title => 'どんなメッセージを準備する？';
+	@override String get advised => 'おすすめ';
 	@override String get blank => '白紙のページ';
+	@override String get blankText => 'ステップなしで自由に書く。';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$ja extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$ja extends Translations$sermons$method$fr {
+	_Translations$sermons$method$ja._(TranslationsJa root) : this._root = root, super.internal(root);
 
 	final TranslationsJa _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => '導入';
-	@override String get first => '第一のポイント';
-	@override String get second => '第二のポイント';
-	@override String get third => '第三のポイント';
-	@override String get conclusion => '結論と招き';
-	@override String get says => '本文が語っていること';
-	@override String get means => 'その意味';
-	@override String get changes => 'わたしたちがどう変わるか';
+	@override late final _Translations$sermons$method$kinds$ja kinds = _Translations$sermons$method$kinds$ja._(_root);
+	@override String get prepare => '準備';
+	@override String get plan => 'わたしの構成';
+	@override String get planEmpty => '構成はここに一歩ずつできていきます。';
+	@override String get credit => 'James Bragaの方法による：『How to Prepare Bible Messages』。';
+	@override String get help => 'やり方';
+	@override String get example => '例';
+	@override String get advice => 'アドバイス';
+	@override late final _Translations$sermons$method$steps$ja steps = _Translations$sermons$method$steps$ja._(_root);
+	@override String get kind => 'メッセージの種類';
+	@override String get audience => '誰に、どんな機会に？';
+	@override String get audienceHint => '集う人と、その置かれた状況';
+	@override String get text => '本文';
+	@override String get chooseText => '箇所を選ぶ';
+	@override String get topic => '聖書の主題';
+	@override String get topicHint => '例：神の赦し';
+	@override String get details => '場所、日時、長さは？';
+	@override late final _Translations$sermons$method$study$ja study = _Translations$sermons$method$study$ja._(_root);
+	@override String get related => '関連する聖句';
+	@override String get subject => '主語';
+	@override String get subjectHint => 'この箇所は何について語る？';
+	@override String get complement => '補語';
+	@override String get complementHint => 'それについて何と言っている？';
+	@override String get idea => '本文の考え';
+	@override String get ideaHint => '主語と補語を一文で';
+	@override String get proposition => '命題';
+	@override String get propositionHint => 'この本文が今も皆に語る真理';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '${n}/${max}語',
+	);
+	@override String get question => '疑問文';
+	@override String get questionHint => 'なぜ？どのように？どれ？';
+	@override String get keyword => 'キーワード';
+	@override String get keywordHint => '全ポイントに共通するもの';
+	@override List<String> get keywords => [
+		'理由',
+		'段階',
+		'真理',
+		'教訓',
+		'約束',
+		'条件',
+		'手段',
+		'証拠',
+		'しるし',
+		'原因',
+		'実',
+		'危険',
+		'妨げ',
+		'務め',
+		'模範',
+		'必要',
+		'特権',
+		'答え',
+	];
+	@override List<String> get vagueWords => [
+		'こと',
+		'もの',
+		'ポイント',
+	];
+	@override String unity({required Object word}) => '統一性の確認：「${word}」は、本当にすべてのポイントに当てはまる？';
+	@override String get transition => '移行文';
+	@override String get transitionHint => 'キーワードを使って第一のポイントへ導く';
+	@override String get pointHint => '一つの考えを短い一文で';
+	@override String get subpoint => '小ポイント';
+	@override String get support => '裏づけの聖句';
+	@override String get addPoint => 'ポイントを追加';
+	@override String get up => '上へ';
+	@override String get down => '下へ';
+	@override String toPoint({required Object n}) => '${n}への移行';
+	@override String get toConclusion => '結論への移行';
+	@override String get toHint => 'キーワードを受ける一文';
+	@override String get noPoints => 'まず「構成を組み立てる」のステップでポイントを書こう。';
+	@override String get introduction => '導入';
+	@override String get conclusion => '結論';
+	@override late final _Translations$sermons$method$blocks$ja blocks = _Translations$sermons$method$blocks$ja._(_root);
+	@override late final _Translations$sermons$method$ready$ja ready = _Translations$sermons$method$ready$ja._(_root);
+	@override String get prayer => 'わたしの祈り';
+	@override String get prayerHint => '主よ…';
+	@override String get review => 'メッセージを読み返す';
+	@override String get reviewOk => '気になる点はありません。御言葉を宣べ伝えよう！';
+	@override late final _Translations$sermons$method$advices$ja advices = _Translations$sermons$method$advices$ja._(_root);
 }
 
 // Path: finances.envelopes
@@ -5890,6 +5963,129 @@ class _Translations$meditation$fire$fields$ja extends Translations$meditation$fi
 	@override String get ask => '願います…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$ja extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$ja expository = _Translations$sermons$method$kinds$expository$ja._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$ja textual = _Translations$sermons$method$kinds$textual$ja._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$ja topical = _Translations$sermons$method$kinds$topical$ja._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$ja extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$ja text = _Translations$sermons$method$steps$text$ja._(_root);
+	@override late final _Translations$sermons$method$steps$study$ja study = _Translations$sermons$method$steps$study$ja._(_root);
+	@override late final _Translations$sermons$method$steps$truth$ja truth = _Translations$sermons$method$steps$truth$ja._(_root);
+	@override late final _Translations$sermons$method$steps$outline$ja outline = _Translations$sermons$method$steps$outline$ja._(_root);
+	@override late final _Translations$sermons$method$steps$develop$ja develop = _Translations$sermons$method$steps$develop$ja._(_root);
+	@override late final _Translations$sermons$method$steps$close$ja close = _Translations$sermons$method$steps$close$ja._(_root);
+	@override late final _Translations$sermons$method$steps$pray$ja pray = _Translations$sermons$method$steps$pray$ja._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$ja extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => '誰が？';
+	@override String get whoHint => '誰が、誰に、誰について語る？';
+	@override String get what => '何が？';
+	@override String get whatHint => '何が起き、何が語られる？';
+	@override String get when => 'いつ？';
+	@override String get whenHint => '何の後で、何の前？';
+	@override String get where => 'どこで？';
+	@override String get whereHint => 'どんな場所で、それは何を変える？';
+	@override String get why => 'なぜ？';
+	@override String get whyHint => 'どんな理由で、何の目的で？';
+	@override String get how => 'どのように？';
+	@override String get howHint => 'どんな仕方で、何を通して？';
+	@override String get words => '言葉';
+	@override String get wordsHint => '大事な言葉、繰り返される言葉';
+	@override String get context => '背景';
+	@override String get contextHint => '前後、歴史、習慣';
+	@override String get bible => '聖書が語ること';
+	@override String get bibleHint => '主な箇所と、それぞれが加えるもの';
+	@override String get contrast => '比べる';
+	@override String get contrastHint => 'この主題は何に似て、何と対立する？';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$ja extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => '文';
+	@override String get textHint => '短い一文、一つの考え';
+	@override String get explanation => '説明';
+	@override String get explanationHint => '本文の意味';
+	@override String get argument => '論証';
+	@override String get argumentHint => 'それが真実だと示すもの';
+	@override String get quote => '引用';
+	@override String get quoteHint => '他の人の言葉を名前とともに';
+	@override String get illustration => '例話';
+	@override String get illustrationHint => '情景、事実、短い話';
+	@override String get application => '適用';
+	@override String get applicationHint => '私たちの生活で何が変わるか';
+	@override String get recap => 'まとめ';
+	@override String get recapHint => 'ポイントを短く言い直す';
+	@override String get motivation => '動機づけ';
+	@override String get motivationHint => '神に応えたくなるもの';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$ja extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'このメッセージと聞く人のために祈りました。';
+	@override String get lived => 'このメッセージは私に語りました。実践しています。';
+	@override String get people => '誰に語るのか、どんな状況かを知っています。';
+	@override String get spirit => '自分の力ではなく、聖霊に頼ります。';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$ja extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => '本文説教は3節までの短い本文から始めます。この箇所なら講解説教がおすすめです。';
+	@override String get textShort => '講解説教には4節以上の箇所が必要です。';
+	@override String propositionLong({required Object max}) => '命題が長いので、${max}語以内にしよう。';
+	@override String get propositionQuestion => '命題が問いになっています。真理を言い切ろう。';
+	@override String get propositionSeveral => '命題は一文だけ、つまり一つの考えに。';
+	@override String get keywordVague => 'キーワードがあいまいです。ポイントが何かを示す言葉にしよう。';
+	@override String get keywordMissing => '移行文にキーワードがありません。';
+	@override String get pointsFew => '命題を支えるには、ポイントが二つ以上必要です。';
+	@override String get pointsMany => '七つを超えると覚えられません。まとめよう。';
+	@override String subpointsMany({required Object points}) => '小ポイントが4つ超：${points}';
+	@override String supportMissing({required Object points}) => '裏づけの聖句なし：${points}';
+	@override String pointEmpty({required Object points}) => '未展開：${points}';
+	@override String noExplanation({required Object points}) => '説明なし：${points}';
+	@override String noIllustration({required Object points}) => '例話なし：${points}';
+	@override String noApplication({required Object points}) => '適用なし：${points}';
+	@override String unbalanced({required Object points}) => '他よりかなり長い：${points}';
+	@override String get introductionLong => '導入が長いです。早く本題へ。';
+	@override String get conclusionLong => '結論が長いです。数文で十分です。';
+	@override String get titleLong => '題が長いです。短いほど覚えやすくなります。';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$ja extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -6551,6 +6747,194 @@ class _Translations$tour$steps$notificationsInbox$ja extends Translations$tour$s
 	// Translations
 	@override String get title => 'お知らせ';
 	@override String get text => 'リーダーたちのお知らせが、画像やPDFとともにここに届きます。';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$ja extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '講解説教';
+	@override String get text => '4節以上の箇所を解き明かす。ポイントも細部もすべてその箇所から取る。';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$ja extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '本文説教';
+	@override String get text => '短い本文（3節まで）から始める。言葉がポイントになり、聖書の他の箇所が光を当てる。';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$ja extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '主題説教';
+	@override String get text => '聖書の主題から始める。各ポイントは聖句に支えられ、多くは別の箇所から取る。';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$ja extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '本文を選ぶ';
+	@override String get why => '聞く人たちに神が何を語りたいのか、尋ねよう。';
+	@override List<String> get tips => [
+		'選ぶ前に祈ろう。運ぶのは神のメッセージで、自分のものではありません。',
+		'集う人を思おう。喜び、戦い、疑問、そして集まりの機会を。',
+		'考えが最後まで語られる、まとまった箇所を取ろう。',
+		'多くに軽く触れるより、一つの考えをよく語るほうがよい。',
+	];
+	@override List<String> get example => [
+		'年末の礼拝。神の働きを見た家族たち。',
+		'本文：ルカの福音書17:11-19、十人のツァラアトに冒された人。',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$ja extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '本文を調べる';
+	@override String get why => 'どう語るかの前に、本文が何と言っているかを探ろう。';
+	@override List<String> get tips => [
+		'前後も含めて、箇所を何度も読もう。',
+		'六つの問いをかけよう。誰、何、いつ、どこ、なぜ、どのように。',
+		'意味を担う言葉と、繰り返される言葉を書き出そう。',
+		'聖書に聖書を解き明かさせよう。同じことを語る聖句を探そう。',
+		'何でもメモしよう。メッセージに役立つものは後で選ぶ。',
+	];
+	@override List<String> get example => [
+		'誰：十人のツァラアトに冒された人（うち一人はサマリア人）とイエス。',
+		'何：叫び、従い、きよめられる。戻るのは一人だけ。',
+		'背景：この病の人は家族や礼拝から遠く離れて暮らしていた。',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$ja extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '中心の真理を見つける';
+	@override String get why => 'メッセージが運ぶ大きな真理は一つ。他はすべてそこから出る。';
+	@override List<String> get tips => [
+		'主語：箇所は何について語る？ 補語：それについて何と言う？',
+		'二つを一文にまとめよう。これが本文の考えです。',
+		'そこから命題を引き出そう。この本文がいつの時代の誰にも語る真理です。',
+		'現在形で、断定する簡潔な一文に。命令や疑問にしない。',
+		'神の名以外の地名や人名は入れず、ポイントはまだ明かさない。',
+	];
+	@override List<String> get example => [
+		'主語：癒やされた人の道。補語：叫びから礼拝へ向かう。',
+		'本文の考え：十人がイエスに叫んできよめられ、礼拝しに戻ったのは一人だけ。',
+		'命題：受けた恵みは、与え主を礼拝することへと導く。',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$ja extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '構成を組み立てる';
+	@override String get why => '命題に問いを投げよう。ポイントはその答えです。';
+	@override List<String> get tips => [
+		'すべてのポイントに合う、的確なキーワードを選ぼう。「こと」は使わない。',
+		'命題から第一のポイントへ導く文に、その言葉を入れよう。',
+		'ポイントは二つ以上七つまで。たいてい三つから五つで十分。',
+		'各ポイントは他と違う一つの考えを担い、メッセージを前に進める。',
+		'形をそろえると、覚えやすくなる。',
+		'小ポイントは親のポイントから引き出し、多くて三つか四つ。',
+	];
+	@override List<String> get example => [
+		'問い：恵みはどのように私たちを礼拝へ導くのか？',
+		'キーワード：段階。移行：この出来事は、私たちを三つの段階へ導きます。',
+		'I. 悲惨の中からイエスに叫ぶ。II. 見る前に御言葉に従う。III. 戻って栄光を帰する。',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$ja extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '展開する';
+	@override String get why => '各ポイントが理解され、信じられ、生きられるようにしよう。';
+	@override List<String> get tips => [
+		'まず説明：背景、言葉、習慣、他の聖句。',
+		'聖書、道理、確かな証しによって裏づける。',
+		'引用は少なく、短く正確に、誰の言葉か示す。',
+		'光を当てる例話を：明快で真実な短い情景を、基本は各ポイントに一つ。',
+		'今の生活に具体的に適用し、「あなたがた」より「私たち」と言う。',
+		'良くても命題に役立たないものは削る。',
+	];
+	@override List<String> get example => [
+		'説明：皆から離れた彼らに残されたのは声だけだった。',
+		'例話：夜に泣き叫ぶ子は、誰を呼んでいるか知っている。',
+		'適用：私たちはまだ、どんな惨めさをイエスに隠しているだろう？',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$ja extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '結論・導入・題';
+	@override String get why => 'メッセージはできた。あとは締め方、始め方、題を決めよう。';
+	@override List<String> get tips => [
+		'まず結論。頂点です。新しいことは入れず、要約し、心に触れ、応答を招く短い言葉を。',
+		'最後の言葉は丁寧に選び、終わったら止める。',
+		'次に導入。短く、関心を呼び起こし、命題へ導く。',
+		'短い文で、一行に一つの考え。',
+		'題は最後に。短く、本文に忠実で、生活に近く、御言葉にふさわしく。',
+	];
+	@override List<String> get example => [
+		'結論：十人が叫び、十人がきよめられ、戻ったのは一人。私たちは戻るだろうか？',
+		'導入：子どもは「ください」はすぐ覚えるのに、「ありがとう」はなかなか覚えない。',
+		'題：九人はどこにいるのか？',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$ja extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '祈って備える';
+	@override String get why => '構成は整った。あとは語る人自身の備えです。';
+	@override List<String> get tips => [
+		'まず自分がこのメッセージに語られ、従おう。',
+		'聞く人のために祈ろう。知っていれば名前を挙げて。',
+		'顔を上げて語れるまで、構成を読み返そう。',
+		'自分の言葉で、素直に語ろう。',
+	];
 }
 
 /// The flat map containing all translations for locale <ja>.
@@ -9046,21 +9430,215 @@ extension on TranslationsJa {
 			'sermons.title' => 'わたしの説教',
 			'sermons.add' => '新しい説教',
 			'sermons.search' => '説教を検索…',
-			'sermons.empty' => '次のメッセージをここで準備しよう。構成、聖句、メモをまとめて、スマホを見ながら語れます。',
+			'sermons.empty' => '次のメッセージをここで一歩ずつ準備しよう。本文選びから講壇まで。',
 			'sermons.none' => '一致する説教はありません。',
 			'sermons.untitled' => '無題',
-			'sermons.starts.title' => '始め方',
-			'sermons.starts.message' => '三つのポイントのメッセージ',
-			'sermons.starts.study' => '聖書の学び',
+			'sermons.starts.title' => 'どんなメッセージを準備する？',
+			'sermons.starts.advised' => 'おすすめ',
 			'sermons.starts.blank' => '白紙のページ',
-			'sermons.outline.intro' => '導入',
-			'sermons.outline.first' => '第一のポイント',
-			'sermons.outline.second' => '第二のポイント',
-			'sermons.outline.third' => '第三のポイント',
-			'sermons.outline.conclusion' => '結論と招き',
-			'sermons.outline.says' => '本文が語っていること',
-			'sermons.outline.means' => 'その意味',
-			'sermons.outline.changes' => 'わたしたちがどう変わるか',
+			'sermons.starts.blankText' => 'ステップなしで自由に書く。',
+			'sermons.method.kinds.expository.name' => '講解説教',
+			'sermons.method.kinds.expository.text' => '4節以上の箇所を解き明かす。ポイントも細部もすべてその箇所から取る。',
+			'sermons.method.kinds.textual.name' => '本文説教',
+			'sermons.method.kinds.textual.text' => '短い本文（3節まで）から始める。言葉がポイントになり、聖書の他の箇所が光を当てる。',
+			'sermons.method.kinds.topical.name' => '主題説教',
+			'sermons.method.kinds.topical.text' => '聖書の主題から始める。各ポイントは聖句に支えられ、多くは別の箇所から取る。',
+			'sermons.method.prepare' => '準備',
+			'sermons.method.plan' => 'わたしの構成',
+			'sermons.method.planEmpty' => '構成はここに一歩ずつできていきます。',
+			'sermons.method.credit' => 'James Bragaの方法による：『How to Prepare Bible Messages』。',
+			'sermons.method.help' => 'やり方',
+			'sermons.method.example' => '例',
+			'sermons.method.advice' => 'アドバイス',
+			'sermons.method.steps.text.title' => '本文を選ぶ',
+			'sermons.method.steps.text.why' => '聞く人たちに神が何を語りたいのか、尋ねよう。',
+			'sermons.method.steps.text.tips.0' => '選ぶ前に祈ろう。運ぶのは神のメッセージで、自分のものではありません。',
+			'sermons.method.steps.text.tips.1' => '集う人を思おう。喜び、戦い、疑問、そして集まりの機会を。',
+			'sermons.method.steps.text.tips.2' => '考えが最後まで語られる、まとまった箇所を取ろう。',
+			'sermons.method.steps.text.tips.3' => '多くに軽く触れるより、一つの考えをよく語るほうがよい。',
+			'sermons.method.steps.text.example.0' => '年末の礼拝。神の働きを見た家族たち。',
+			'sermons.method.steps.text.example.1' => '本文：ルカの福音書17:11-19、十人のツァラアトに冒された人。',
+			'sermons.method.steps.study.title' => '本文を調べる',
+			'sermons.method.steps.study.why' => 'どう語るかの前に、本文が何と言っているかを探ろう。',
+			'sermons.method.steps.study.tips.0' => '前後も含めて、箇所を何度も読もう。',
+			'sermons.method.steps.study.tips.1' => '六つの問いをかけよう。誰、何、いつ、どこ、なぜ、どのように。',
+			'sermons.method.steps.study.tips.2' => '意味を担う言葉と、繰り返される言葉を書き出そう。',
+			'sermons.method.steps.study.tips.3' => '聖書に聖書を解き明かさせよう。同じことを語る聖句を探そう。',
+			'sermons.method.steps.study.tips.4' => '何でもメモしよう。メッセージに役立つものは後で選ぶ。',
+			'sermons.method.steps.study.example.0' => '誰：十人のツァラアトに冒された人（うち一人はサマリア人）とイエス。',
+			'sermons.method.steps.study.example.1' => '何：叫び、従い、きよめられる。戻るのは一人だけ。',
+			'sermons.method.steps.study.example.2' => '背景：この病の人は家族や礼拝から遠く離れて暮らしていた。',
+			'sermons.method.steps.truth.title' => '中心の真理を見つける',
+			'sermons.method.steps.truth.why' => 'メッセージが運ぶ大きな真理は一つ。他はすべてそこから出る。',
+			'sermons.method.steps.truth.tips.0' => '主語：箇所は何について語る？ 補語：それについて何と言う？',
+			'sermons.method.steps.truth.tips.1' => '二つを一文にまとめよう。これが本文の考えです。',
+			'sermons.method.steps.truth.tips.2' => 'そこから命題を引き出そう。この本文がいつの時代の誰にも語る真理です。',
+			'sermons.method.steps.truth.tips.3' => '現在形で、断定する簡潔な一文に。命令や疑問にしない。',
+			'sermons.method.steps.truth.tips.4' => '神の名以外の地名や人名は入れず、ポイントはまだ明かさない。',
+			'sermons.method.steps.truth.example.0' => '主語：癒やされた人の道。補語：叫びから礼拝へ向かう。',
+			'sermons.method.steps.truth.example.1' => '本文の考え：十人がイエスに叫んできよめられ、礼拝しに戻ったのは一人だけ。',
+			'sermons.method.steps.truth.example.2' => '命題：受けた恵みは、与え主を礼拝することへと導く。',
+			'sermons.method.steps.outline.title' => '構成を組み立てる',
+			'sermons.method.steps.outline.why' => '命題に問いを投げよう。ポイントはその答えです。',
+			'sermons.method.steps.outline.tips.0' => 'すべてのポイントに合う、的確なキーワードを選ぼう。「こと」は使わない。',
+			'sermons.method.steps.outline.tips.1' => '命題から第一のポイントへ導く文に、その言葉を入れよう。',
+			'sermons.method.steps.outline.tips.2' => 'ポイントは二つ以上七つまで。たいてい三つから五つで十分。',
+			'sermons.method.steps.outline.tips.3' => '各ポイントは他と違う一つの考えを担い、メッセージを前に進める。',
+			'sermons.method.steps.outline.tips.4' => '形をそろえると、覚えやすくなる。',
+			'sermons.method.steps.outline.tips.5' => '小ポイントは親のポイントから引き出し、多くて三つか四つ。',
+			'sermons.method.steps.outline.example.0' => '問い：恵みはどのように私たちを礼拝へ導くのか？',
+			'sermons.method.steps.outline.example.1' => 'キーワード：段階。移行：この出来事は、私たちを三つの段階へ導きます。',
+			'sermons.method.steps.outline.example.2' => 'I. 悲惨の中からイエスに叫ぶ。II. 見る前に御言葉に従う。III. 戻って栄光を帰する。',
+			'sermons.method.steps.develop.title' => '展開する',
+			'sermons.method.steps.develop.why' => '各ポイントが理解され、信じられ、生きられるようにしよう。',
+			'sermons.method.steps.develop.tips.0' => 'まず説明：背景、言葉、習慣、他の聖句。',
+			'sermons.method.steps.develop.tips.1' => '聖書、道理、確かな証しによって裏づける。',
+			'sermons.method.steps.develop.tips.2' => '引用は少なく、短く正確に、誰の言葉か示す。',
+			'sermons.method.steps.develop.tips.3' => '光を当てる例話を：明快で真実な短い情景を、基本は各ポイントに一つ。',
+			'sermons.method.steps.develop.tips.4' => '今の生活に具体的に適用し、「あなたがた」より「私たち」と言う。',
+			'sermons.method.steps.develop.tips.5' => '良くても命題に役立たないものは削る。',
+			'sermons.method.steps.develop.example.0' => '説明：皆から離れた彼らに残されたのは声だけだった。',
+			'sermons.method.steps.develop.example.1' => '例話：夜に泣き叫ぶ子は、誰を呼んでいるか知っている。',
+			'sermons.method.steps.develop.example.2' => '適用：私たちはまだ、どんな惨めさをイエスに隠しているだろう？',
+			'sermons.method.steps.close.title' => '結論・導入・題',
+			'sermons.method.steps.close.why' => 'メッセージはできた。あとは締め方、始め方、題を決めよう。',
+			'sermons.method.steps.close.tips.0' => 'まず結論。頂点です。新しいことは入れず、要約し、心に触れ、応答を招く短い言葉を。',
+			'sermons.method.steps.close.tips.1' => '最後の言葉は丁寧に選び、終わったら止める。',
+			'sermons.method.steps.close.tips.2' => '次に導入。短く、関心を呼び起こし、命題へ導く。',
+			'sermons.method.steps.close.tips.3' => '短い文で、一行に一つの考え。',
+			'sermons.method.steps.close.tips.4' => '題は最後に。短く、本文に忠実で、生活に近く、御言葉にふさわしく。',
+			'sermons.method.steps.close.example.0' => '結論：十人が叫び、十人がきよめられ、戻ったのは一人。私たちは戻るだろうか？',
+			'sermons.method.steps.close.example.1' => '導入：子どもは「ください」はすぐ覚えるのに、「ありがとう」はなかなか覚えない。',
+			'sermons.method.steps.close.example.2' => '題：九人はどこにいるのか？',
+			'sermons.method.steps.pray.title' => '祈って備える',
+			'sermons.method.steps.pray.why' => '構成は整った。あとは語る人自身の備えです。',
+			'sermons.method.steps.pray.tips.0' => 'まず自分がこのメッセージに語られ、従おう。',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => '聞く人のために祈ろう。知っていれば名前を挙げて。',
+			'sermons.method.steps.pray.tips.2' => '顔を上げて語れるまで、構成を読み返そう。',
+			'sermons.method.steps.pray.tips.3' => '自分の言葉で、素直に語ろう。',
+			'sermons.method.kind' => 'メッセージの種類',
+			'sermons.method.audience' => '誰に、どんな機会に？',
+			'sermons.method.audienceHint' => '集う人と、その置かれた状況',
+			'sermons.method.text' => '本文',
+			'sermons.method.chooseText' => '箇所を選ぶ',
+			'sermons.method.topic' => '聖書の主題',
+			'sermons.method.topicHint' => '例：神の赦し',
+			'sermons.method.details' => '場所、日時、長さは？',
+			'sermons.method.study.who' => '誰が？',
+			'sermons.method.study.whoHint' => '誰が、誰に、誰について語る？',
+			'sermons.method.study.what' => '何が？',
+			'sermons.method.study.whatHint' => '何が起き、何が語られる？',
+			'sermons.method.study.when' => 'いつ？',
+			'sermons.method.study.whenHint' => '何の後で、何の前？',
+			'sermons.method.study.where' => 'どこで？',
+			'sermons.method.study.whereHint' => 'どんな場所で、それは何を変える？',
+			'sermons.method.study.why' => 'なぜ？',
+			'sermons.method.study.whyHint' => 'どんな理由で、何の目的で？',
+			'sermons.method.study.how' => 'どのように？',
+			'sermons.method.study.howHint' => 'どんな仕方で、何を通して？',
+			'sermons.method.study.words' => '言葉',
+			'sermons.method.study.wordsHint' => '大事な言葉、繰り返される言葉',
+			'sermons.method.study.context' => '背景',
+			'sermons.method.study.contextHint' => '前後、歴史、習慣',
+			'sermons.method.study.bible' => '聖書が語ること',
+			'sermons.method.study.bibleHint' => '主な箇所と、それぞれが加えるもの',
+			'sermons.method.study.contrast' => '比べる',
+			'sermons.method.study.contrastHint' => 'この主題は何に似て、何と対立する？',
+			'sermons.method.related' => '関連する聖句',
+			'sermons.method.subject' => '主語',
+			'sermons.method.subjectHint' => 'この箇所は何について語る？',
+			'sermons.method.complement' => '補語',
+			'sermons.method.complementHint' => 'それについて何と言っている？',
+			'sermons.method.idea' => '本文の考え',
+			'sermons.method.ideaHint' => '主語と補語を一文で',
+			'sermons.method.proposition' => '命題',
+			'sermons.method.propositionHint' => 'この本文が今も皆に語る真理',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '${n}/${max}語', ), 
+			'sermons.method.question' => '疑問文',
+			'sermons.method.questionHint' => 'なぜ？どのように？どれ？',
+			'sermons.method.keyword' => 'キーワード',
+			'sermons.method.keywordHint' => '全ポイントに共通するもの',
+			'sermons.method.keywords.0' => '理由',
+			'sermons.method.keywords.1' => '段階',
+			'sermons.method.keywords.2' => '真理',
+			'sermons.method.keywords.3' => '教訓',
+			'sermons.method.keywords.4' => '約束',
+			'sermons.method.keywords.5' => '条件',
+			'sermons.method.keywords.6' => '手段',
+			'sermons.method.keywords.7' => '証拠',
+			'sermons.method.keywords.8' => 'しるし',
+			'sermons.method.keywords.9' => '原因',
+			'sermons.method.keywords.10' => '実',
+			'sermons.method.keywords.11' => '危険',
+			'sermons.method.keywords.12' => '妨げ',
+			'sermons.method.keywords.13' => '務め',
+			'sermons.method.keywords.14' => '模範',
+			'sermons.method.keywords.15' => '必要',
+			'sermons.method.keywords.16' => '特権',
+			'sermons.method.keywords.17' => '答え',
+			'sermons.method.vagueWords.0' => 'こと',
+			'sermons.method.vagueWords.1' => 'もの',
+			'sermons.method.vagueWords.2' => 'ポイント',
+			'sermons.method.unity' => ({required Object word}) => '統一性の確認：「${word}」は、本当にすべてのポイントに当てはまる？',
+			'sermons.method.transition' => '移行文',
+			'sermons.method.transitionHint' => 'キーワードを使って第一のポイントへ導く',
+			'sermons.method.pointHint' => '一つの考えを短い一文で',
+			'sermons.method.subpoint' => '小ポイント',
+			'sermons.method.support' => '裏づけの聖句',
+			'sermons.method.addPoint' => 'ポイントを追加',
+			'sermons.method.up' => '上へ',
+			'sermons.method.down' => '下へ',
+			'sermons.method.toPoint' => ({required Object n}) => '${n}への移行',
+			'sermons.method.toConclusion' => '結論への移行',
+			'sermons.method.toHint' => 'キーワードを受ける一文',
+			'sermons.method.noPoints' => 'まず「構成を組み立てる」のステップでポイントを書こう。',
+			'sermons.method.introduction' => '導入',
+			'sermons.method.conclusion' => '結論',
+			'sermons.method.blocks.text' => '文',
+			'sermons.method.blocks.textHint' => '短い一文、一つの考え',
+			'sermons.method.blocks.explanation' => '説明',
+			'sermons.method.blocks.explanationHint' => '本文の意味',
+			'sermons.method.blocks.argument' => '論証',
+			'sermons.method.blocks.argumentHint' => 'それが真実だと示すもの',
+			'sermons.method.blocks.quote' => '引用',
+			'sermons.method.blocks.quoteHint' => '他の人の言葉を名前とともに',
+			'sermons.method.blocks.illustration' => '例話',
+			'sermons.method.blocks.illustrationHint' => '情景、事実、短い話',
+			'sermons.method.blocks.application' => '適用',
+			'sermons.method.blocks.applicationHint' => '私たちの生活で何が変わるか',
+			'sermons.method.blocks.recap' => 'まとめ',
+			'sermons.method.blocks.recapHint' => 'ポイントを短く言い直す',
+			'sermons.method.blocks.motivation' => '動機づけ',
+			'sermons.method.blocks.motivationHint' => '神に応えたくなるもの',
+			'sermons.method.ready.prayed' => 'このメッセージと聞く人のために祈りました。',
+			'sermons.method.ready.lived' => 'このメッセージは私に語りました。実践しています。',
+			'sermons.method.ready.people' => '誰に語るのか、どんな状況かを知っています。',
+			'sermons.method.ready.spirit' => '自分の力ではなく、聖霊に頼ります。',
+			'sermons.method.prayer' => 'わたしの祈り',
+			'sermons.method.prayerHint' => '主よ…',
+			'sermons.method.review' => 'メッセージを読み返す',
+			'sermons.method.reviewOk' => '気になる点はありません。御言葉を宣べ伝えよう！',
+			'sermons.method.advices.textLong' => '本文説教は3節までの短い本文から始めます。この箇所なら講解説教がおすすめです。',
+			'sermons.method.advices.textShort' => '講解説教には4節以上の箇所が必要です。',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => '命題が長いので、${max}語以内にしよう。',
+			'sermons.method.advices.propositionQuestion' => '命題が問いになっています。真理を言い切ろう。',
+			'sermons.method.advices.propositionSeveral' => '命題は一文だけ、つまり一つの考えに。',
+			'sermons.method.advices.keywordVague' => 'キーワードがあいまいです。ポイントが何かを示す言葉にしよう。',
+			'sermons.method.advices.keywordMissing' => '移行文にキーワードがありません。',
+			'sermons.method.advices.pointsFew' => '命題を支えるには、ポイントが二つ以上必要です。',
+			'sermons.method.advices.pointsMany' => '七つを超えると覚えられません。まとめよう。',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => '小ポイントが4つ超：${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => '裏づけの聖句なし：${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => '未展開：${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => '説明なし：${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => '例話なし：${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => '適用なし：${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => '他よりかなり長い：${points}',
+			'sermons.method.advices.introductionLong' => '導入が長いです。早く本題へ。',
+			'sermons.method.advices.conclusionLong' => '結論が長いです。数文で十分です。',
+			'sermons.method.advices.titleLong' => '題が長いです。短いほど覚えやすくなります。',
 			'sermons.titleHint' => 'メッセージの題',
 			'sermons.placeHint' => '場所(任意)',
 			'sermons.pointHint' => 'この部分の題',
@@ -9129,8 +9707,6 @@ extension on TranslationsJa {
 			'finances.envelopes.utilities' => '公共料金',
 			'finances.envelopes.leisure' => 'お出かけ',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => '収入',
 			'finances.titheAhead' => '十分の一献金: 先払い済み',
 			'finances.left' => ({required Object amount}) => '残り ${amount}',
@@ -9451,6 +10027,8 @@ extension on TranslationsJa {
 			'finances.categoryWords.education.3' => '子ども',
 			'finances.categoryWords.education.4' => '子供',
 			'finances.categoryWords.education.5' => '本',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.education.6' => '研修',
 			'finances.categoryWords.education.7' => '勉強',
 			'finances.categoryWords.family.0' => '家族',
@@ -9643,8 +10221,6 @@ extension on TranslationsJa {
 			'journey.steps.fourRetreats.title' => '祈りの一日',
 			'journey.steps.fourRetreats.text' => '同じ日に4回のリトリートを行う。',
 			'journey.steps.planDone.title' => 'プラン完了',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.planDone.text' => '聖書通読プランを終える。',
 			'journey.steps.lyricsShared.title' => '分かち合った歌',
 			'journey.steps.lyricsShared.text' => '賛美歌の歌詞を共有する。',
@@ -9965,6 +10541,8 @@ extension on TranslationsJa {
 			'donation.amount' => '金額',
 			'donation.other' => '別の金額',
 			'donation.bounds' => ({required Object min, required Object max}) => '${min}から${max}まで。',
+			_ => null,
+		} ?? switch (path) {
 			'donation.give' => ({required Object amount}) => '${amount}を献金する',
 			'donation.giveCard' => ({required Object amount}) => 'カードで${amount}を献金する',
 			'donation.unavailable' => 'いま支払いはご利用いただけません。あとでもう一度試してね。',

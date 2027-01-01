@@ -431,32 +431,36 @@ class AuthorityFormScreen extends HookConsumerWidget {
                 AppSpacing.xs,
               ),
               decoration: cardDecoration,
-              child: MergeSemantics(
-                child: SwitchListTile.adaptive(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    t.authorities.form.isDiscipleMaker,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
+              // the ripple is painted on the nearest Material: over the card
+              child: Material(
+                type: MaterialType.transparency,
+                child: MergeSemantics(
+                  child: SwitchListTile.adaptive(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      t.authorities.form.isDiscipleMaker,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  subtitle: Text(
-                    currentMaker != null
-                        ? t.authorities.form.discipleMakerTaken(
-                            name: currentMaker.fullName,
-                          )
-                        : t.authorities.form.isDiscipleMakerHelp,
-                    style: TextStyle(
-                      fontSize: 13,
-                      height: 1.4,
-                      color: scheme.onSurfaceVariant,
+                    subtitle: Text(
+                      currentMaker != null
+                          ? t.authorities.form.discipleMakerTaken(
+                              name: currentMaker.fullName,
+                            )
+                          : t.authorities.form.isDiscipleMakerHelp,
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.4,
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
+                    value: currentMaker == null && isDiscipleMaker.value,
+                    onChanged: currentMaker == null
+                        ? (value) => isDiscipleMaker.value = value
+                        : null,
                   ),
-                  value: currentMaker == null && isDiscipleMaker.value,
-                  onChanged: currentMaker == null
-                      ? (value) => isDiscipleMaker.value = value
-                      : null,
                 ),
               ),
             ),

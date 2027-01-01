@@ -60,7 +60,7 @@ abstract class _$PendingReports extends $Notifier<PendingDays> {
   PendingDays build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<PendingDays, PendingDays>;
     final element =
         ref.element
@@ -70,6 +70,6 @@ abstract class _$PendingReports extends $Notifier<PendingDays> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

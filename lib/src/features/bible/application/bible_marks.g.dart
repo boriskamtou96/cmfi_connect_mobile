@@ -79,7 +79,7 @@ abstract class _$BibleMarks extends $Notifier<Map<String, BibleMark>> {
   Map<String, BibleMark> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<Map<String, BibleMark>, Map<String, BibleMark>>;
     final element =
@@ -90,6 +90,6 @@ abstract class _$BibleMarks extends $Notifier<Map<String, BibleMark>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

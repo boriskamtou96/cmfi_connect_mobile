@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'activity_type.dart';
@@ -9,6 +9,7 @@ part of 'activity_type.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -29,16 +30,21 @@ $ActivityTypeCopyWith<ActivityType> get copyWith => _$ActivityTypeCopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActivityType&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.tracksQuantity, tracksQuantity) || other.tracksQuantity == tracksQuantity)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.tracksDuration, tracksDuration) || other.tracksDuration == tracksDuration)&&(identical(other.position, position) || other.position == position)&&(identical(other.isStandard, isStandard) || other.isStandard == isStandard)&&(identical(other.goal, goal) || other.goal == goal));
+  final _this = this as ActivityType;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ActivityType&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.tracksQuantity, _this.tracksQuantity) || other.tracksQuantity == _this.tracksQuantity)&&(identical(other.quantityUnit, _this.quantityUnit) || other.quantityUnit == _this.quantityUnit)&&(identical(other.tracksDuration, _this.tracksDuration) || other.tracksDuration == _this.tracksDuration)&&(identical(other.position, _this.position) || other.position == _this.position)&&(identical(other.isStandard, _this.isStandard) || other.isStandard == _this.isStandard)&&(identical(other.goal, _this.goal) || other.goal == _this.goal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,code,label,tracksQuantity,quantityUnit,tracksDuration,position,isStandard,goal);
+int get hashCode {
+  final _this = this as ActivityType;
+  return Object.hash(runtimeType,_this.id,_this.code,_this.label,_this.tracksQuantity,_this.quantityUnit,_this.tracksDuration,_this.position,_this.isStandard,_this.goal);
+}
 
 @override
 String toString() {
-  return 'ActivityType(id: $id, code: $code, label: $label, tracksQuantity: $tracksQuantity, quantityUnit: $quantityUnit, tracksDuration: $tracksDuration, position: $position, isStandard: $isStandard, goal: $goal)';
+  final _this = this as ActivityType;
+  return 'ActivityType(id: ${_this.id}, code: ${_this.code}, label: ${_this.label}, tracksQuantity: ${_this.tracksQuantity}, quantityUnit: ${_this.quantityUnit}, tracksDuration: ${_this.tracksDuration}, position: ${_this.position}, isStandard: ${_this.isStandard}, goal: ${_this.goal})';
 }
 
 
@@ -67,7 +73,7 @@ class _$ActivityTypeCopyWithImpl<$Res>
 /// Create a copy of ActivityType
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? code = null,Object? label = null,Object? tracksQuantity = null,Object? quantityUnit = freezed,Object? tracksDuration = null,Object? position = null,Object? isStandard = null,Object? goal = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ActivityType(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
@@ -257,16 +263,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActivityType&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.tracksQuantity, tracksQuantity) || other.tracksQuantity == tracksQuantity)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.tracksDuration, tracksDuration) || other.tracksDuration == tracksDuration)&&(identical(other.position, position) || other.position == position)&&(identical(other.isStandard, isStandard) || other.isStandard == isStandard)&&(identical(other.goal, goal) || other.goal == goal));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ActivityType&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.tracksQuantity, tracksQuantity) || other.tracksQuantity == tracksQuantity)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.tracksDuration, tracksDuration) || other.tracksDuration == tracksDuration)&&(identical(other.position, position) || other.position == position)&&(identical(other.isStandard, isStandard) || other.isStandard == isStandard)&&(identical(other.goal, goal) || other.goal == goal));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,code,label,tracksQuantity,quantityUnit,tracksDuration,position,isStandard,goal);
+int get hashCode {
+    return Object.hash(runtimeType,id,code,label,tracksQuantity,quantityUnit,tracksDuration,position,isStandard,goal);
+}
 
 @override
 String toString() {
-  return 'ActivityType(id: $id, code: $code, label: $label, tracksQuantity: $tracksQuantity, quantityUnit: $quantityUnit, tracksDuration: $tracksDuration, position: $position, isStandard: $isStandard, goal: $goal)';
+    return 'ActivityType(id: $id, code: $code, label: $label, tracksQuantity: $tracksQuantity, quantityUnit: $quantityUnit, tracksDuration: $tracksDuration, position: $position, isStandard: $isStandard, goal: $goal)';
 }
 
 

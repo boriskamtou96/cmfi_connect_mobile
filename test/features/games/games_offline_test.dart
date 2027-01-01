@@ -61,6 +61,15 @@ final _lessons = [
     ),
 ];
 
+/// Opens the lesson to play, the second of the path: under the pictures of
+/// the games, it may be behind the tab bar at first.
+Future<void> _openLesson(WidgetTester tester) async {
+  await tester.drag(find.byType(ListView).last, const Offset(0, -200));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byType(PathNode).at(1));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUpAll(initializeDateFormatting);
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
@@ -108,8 +117,7 @@ void main() {
     );
 
     // the lesson open is played from the copy
-    await tester.tap(find.byType(PathNode).at(1));
-    await tester.pumpAndSettle();
+    await _openLesson(tester);
     expect(find.byType(LessonScreen), findsOneWidget);
     for (var q = 0; q < 2; q++) {
       await tester.tap(find.text('La bonne'));

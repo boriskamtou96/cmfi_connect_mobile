@@ -189,10 +189,8 @@ class _ArrangeSheet extends ConsumerWidget {
             buildDefaultDragHandles: false,
             padding: const EdgeInsets.only(bottom: AppSpacing.lg),
             itemCount: blocks.length,
-            onReorder: (from, to) => onChanged(
-              // the list counts the place before the block is taken out
-              (page) => page.move(from, to > from ? to - 1 : to),
-            ),
+            onReorderItem: (from, to) =>
+                onChanged((page) => page.move(from, to)),
             itemBuilder: (context, index) {
               final block = blocks[index];
               final text =

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'catalog_book.dart';
@@ -9,6 +9,7 @@ part of 'catalog_book.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -20,8 +21,7 @@ mixin _$CatalogBook {
  String get language; String get languageName; String get coverUrl;/// "Dieu, le Sexe et Toi", and its id for the list of its books.
  String get series; String get seriesId; int get pages;/// Given by ZTF Books. The price of the others is never sent to the app.
  bool get free;/// Its page on ZTF Books.
- String get url;// only on the book's own page, and for the one put forward
- String get description; List<BookGroup> get topics;
+ String get url; String get description; List<BookGroup> get topics;
 /// Create a copy of CatalogBook
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -34,16 +34,21 @@ $CatalogBookCopyWith<CatalogBook> get copyWith => _$CatalogBookCopyWithImpl<Cata
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogBook&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.language, language) || other.language == language)&&(identical(other.languageName, languageName) || other.languageName == languageName)&&(identical(other.coverUrl, coverUrl) || other.coverUrl == coverUrl)&&(identical(other.series, series) || other.series == series)&&(identical(other.seriesId, seriesId) || other.seriesId == seriesId)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.free, free) || other.free == free)&&(identical(other.url, url) || other.url == url)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.topics, topics));
+  final _this = this as CatalogBook;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogBook&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.author, _this.author) || other.author == _this.author)&&(identical(other.authorId, _this.authorId) || other.authorId == _this.authorId)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.languageName, _this.languageName) || other.languageName == _this.languageName)&&(identical(other.coverUrl, _this.coverUrl) || other.coverUrl == _this.coverUrl)&&(identical(other.series, _this.series) || other.series == _this.series)&&(identical(other.seriesId, _this.seriesId) || other.seriesId == _this.seriesId)&&(identical(other.pages, _this.pages) || other.pages == _this.pages)&&(identical(other.free, _this.free) || other.free == _this.free)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.topics, _this.topics));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,author,authorId,language,languageName,coverUrl,series,seriesId,pages,free,url,description,const DeepCollectionEquality().hash(topics));
+int get hashCode {
+  final _this = this as CatalogBook;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.author,_this.authorId,_this.language,_this.languageName,_this.coverUrl,_this.series,_this.seriesId,_this.pages,_this.free,_this.url,_this.description,const DeepCollectionEquality().hash(_this.topics));
+}
 
 @override
 String toString() {
-  return 'CatalogBook(id: $id, title: $title, author: $author, authorId: $authorId, language: $language, languageName: $languageName, coverUrl: $coverUrl, series: $series, seriesId: $seriesId, pages: $pages, free: $free, url: $url, description: $description, topics: $topics)';
+  final _this = this as CatalogBook;
+  return 'CatalogBook(id: ${_this.id}, title: ${_this.title}, author: ${_this.author}, authorId: ${_this.authorId}, language: ${_this.language}, languageName: ${_this.languageName}, coverUrl: ${_this.coverUrl}, series: ${_this.series}, seriesId: ${_this.seriesId}, pages: ${_this.pages}, free: ${_this.free}, url: ${_this.url}, description: ${_this.description}, topics: ${_this.topics})';
 }
 
 
@@ -72,7 +77,7 @@ class _$CatalogBookCopyWithImpl<$Res>
 /// Create a copy of CatalogBook
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? author = null,Object? authorId = null,Object? language = null,Object? languageName = null,Object? coverUrl = null,Object? series = null,Object? seriesId = null,Object? pages = null,Object? free = null,Object? url = null,Object? description = null,Object? topics = null,}) {
-  return _then(_self.copyWith(
+  return _then(CatalogBook(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,author: null == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
@@ -228,7 +233,7 @@ return $default(_that.id,_that.title,_that.author,_that.authorId,_that.language,
 @JsonSerializable()
 
 class _CatalogBook implements CatalogBook {
-  const _CatalogBook({required this.id, required this.title, this.author = '', this.authorId = '', this.language = '', this.languageName = '', this.coverUrl = '', this.series = '', this.seriesId = '', this.pages = 0, this.free = false, this.url = '', this.description = '', final  List<BookGroup> topics = const <BookGroup>[]}): _topics = topics;
+  const _CatalogBook({required this.id, required this.title, this.author = '', this.authorId = '', this.language = '', this.languageName = '', this.coverUrl = '', this.series = '', this.seriesId = '', this.pages = 0, this.free = false, this.url = '', this.description = '',  List<BookGroup> topics = const <BookGroup>[]}): _topics = topics;
   factory _CatalogBook.fromJson(Map<String, dynamic> json) => _$CatalogBookFromJson(json);
 
 /// Its name in the addresses ("un-foyer-chretien-modele").
@@ -248,7 +253,6 @@ class _CatalogBook implements CatalogBook {
 @override@JsonKey() final  bool free;
 /// Its page on ZTF Books.
 @override@JsonKey() final  String url;
-// only on the book's own page, and for the one put forward
 @override@JsonKey() final  String description;
  final  List<BookGroup> _topics;
 @override@JsonKey() List<BookGroup> get topics {
@@ -271,16 +275,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CatalogBook&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.language, language) || other.language == language)&&(identical(other.languageName, languageName) || other.languageName == languageName)&&(identical(other.coverUrl, coverUrl) || other.coverUrl == coverUrl)&&(identical(other.series, series) || other.series == series)&&(identical(other.seriesId, seriesId) || other.seriesId == seriesId)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.free, free) || other.free == free)&&(identical(other.url, url) || other.url == url)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._topics, _topics));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CatalogBook&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.authorId, authorId) || other.authorId == authorId)&&(identical(other.language, language) || other.language == language)&&(identical(other.languageName, languageName) || other.languageName == languageName)&&(identical(other.coverUrl, coverUrl) || other.coverUrl == coverUrl)&&(identical(other.series, series) || other.series == series)&&(identical(other.seriesId, seriesId) || other.seriesId == seriesId)&&(identical(other.pages, pages) || other.pages == pages)&&(identical(other.free, free) || other.free == free)&&(identical(other.url, url) || other.url == url)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.topics, _topics));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,author,authorId,language,languageName,coverUrl,series,seriesId,pages,free,url,description,const DeepCollectionEquality().hash(_topics));
+int get hashCode {
+    return Object.hash(runtimeType,id,title,author,authorId,language,languageName,coverUrl,series,seriesId,pages,free,url,description,const DeepCollectionEquality().hash(_topics));
+}
 
 @override
 String toString() {
-  return 'CatalogBook(id: $id, title: $title, author: $author, authorId: $authorId, language: $language, languageName: $languageName, coverUrl: $coverUrl, series: $series, seriesId: $seriesId, pages: $pages, free: $free, url: $url, description: $description, topics: $topics)';
+    return 'CatalogBook(id: $id, title: $title, author: $author, authorId: $authorId, language: $language, languageName: $languageName, coverUrl: $coverUrl, series: $series, seriesId: $seriesId, pages: $pages, free: $free, url: $url, description: $description, topics: $topics)';
 }
 
 
@@ -349,16 +355,21 @@ $BookGroupCopyWith<BookGroup> get copyWith => _$BookGroupCopyWithImpl<BookGroup>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookGroup&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other.covers, covers)&&(identical(other.description, description) || other.description == description));
+  final _this = this as BookGroup;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookGroup&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.count, _this.count) || other.count == _this.count)&&const DeepCollectionEquality().equals(other.covers, _this.covers)&&(identical(other.description, _this.description) || other.description == _this.description));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,count,const DeepCollectionEquality().hash(covers),description);
+int get hashCode {
+  final _this = this as BookGroup;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.count,const DeepCollectionEquality().hash(_this.covers),_this.description);
+}
 
 @override
 String toString() {
-  return 'BookGroup(id: $id, name: $name, count: $count, covers: $covers, description: $description)';
+  final _this = this as BookGroup;
+  return 'BookGroup(id: ${_this.id}, name: ${_this.name}, count: ${_this.count}, covers: ${_this.covers}, description: ${_this.description})';
 }
 
 
@@ -387,7 +398,7 @@ class _$BookGroupCopyWithImpl<$Res>
 /// Create a copy of BookGroup
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? count = null,Object? covers = null,Object? description = null,}) {
-  return _then(_self.copyWith(
+  return _then(BookGroup(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
@@ -534,7 +545,7 @@ return $default(_that.id,_that.name,_that.count,_that.covers,_that.description);
 @JsonSerializable()
 
 class _BookGroup implements BookGroup {
-  const _BookGroup({required this.id, required this.name, this.count = 0, final  List<String> covers = const <String>[], this.description = ''}): _covers = covers;
+  const _BookGroup({required this.id, required this.name, this.count = 0,  List<String> covers = const <String>[], this.description = ''}): _covers = covers;
   factory _BookGroup.fromJson(Map<String, dynamic> json) => _$BookGroupFromJson(json);
 
 @override final  String id;
@@ -563,16 +574,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookGroup&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other._covers, _covers)&&(identical(other.description, description) || other.description == description));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookGroup&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other.covers, _covers)&&(identical(other.description, description) || other.description == description));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,count,const DeepCollectionEquality().hash(_covers),description);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,count,const DeepCollectionEquality().hash(_covers),description);
+}
 
 @override
 String toString() {
-  return 'BookGroup(id: $id, name: $name, count: $count, covers: $covers, description: $description)';
+    return 'BookGroup(id: $id, name: $name, count: $count, covers: $covers, description: $description)';
 }
 
 
@@ -618,8 +631,7 @@ as String,
 /// @nodoc
 mixin _$BookAuthor {
 
- String get id; String get name; String get photoUrl; int get count;// only on their own page
- String get bio;/// Their page on ZTF Books.
+ String get id; String get name; String get photoUrl; int get count; String get bio;/// Their page on ZTF Books.
  String get url;
 /// Create a copy of BookAuthor
 /// with the given fields replaced by the non-null parameter values.
@@ -633,16 +645,21 @@ $BookAuthorCopyWith<BookAuthor> get copyWith => _$BookAuthorCopyWithImpl<BookAut
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookAuthor&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl)&&(identical(other.count, count) || other.count == count)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.url, url) || other.url == url));
+  final _this = this as BookAuthor;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookAuthor&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl)&&(identical(other.count, _this.count) || other.count == _this.count)&&(identical(other.bio, _this.bio) || other.bio == _this.bio)&&(identical(other.url, _this.url) || other.url == _this.url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,photoUrl,count,bio,url);
+int get hashCode {
+  final _this = this as BookAuthor;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.photoUrl,_this.count,_this.bio,_this.url);
+}
 
 @override
 String toString() {
-  return 'BookAuthor(id: $id, name: $name, photoUrl: $photoUrl, count: $count, bio: $bio, url: $url)';
+  final _this = this as BookAuthor;
+  return 'BookAuthor(id: ${_this.id}, name: ${_this.name}, photoUrl: ${_this.photoUrl}, count: ${_this.count}, bio: ${_this.bio}, url: ${_this.url})';
 }
 
 
@@ -671,7 +688,7 @@ class _$BookAuthorCopyWithImpl<$Res>
 /// Create a copy of BookAuthor
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? photoUrl = null,Object? count = null,Object? bio = null,Object? url = null,}) {
-  return _then(_self.copyWith(
+  return _then(BookAuthor(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,photoUrl: null == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
@@ -826,7 +843,6 @@ class _BookAuthor extends BookAuthor {
 @override final  String name;
 @override@JsonKey() final  String photoUrl;
 @override@JsonKey() final  int count;
-// only on their own page
 @override@JsonKey() final  String bio;
 /// Their page on ZTF Books.
 @override@JsonKey() final  String url;
@@ -844,16 +860,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookAuthor&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl)&&(identical(other.count, count) || other.count == count)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.url, url) || other.url == url));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookAuthor&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl)&&(identical(other.count, count) || other.count == count)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.url, url) || other.url == url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,photoUrl,count,bio,url);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,photoUrl,count,bio,url);
+}
 
 @override
 String toString() {
-  return 'BookAuthor(id: $id, name: $name, photoUrl: $photoUrl, count: $count, bio: $bio, url: $url)';
+    return 'BookAuthor(id: $id, name: $name, photoUrl: $photoUrl, count: $count, bio: $bio, url: $url)';
 }
 
 
@@ -914,16 +932,21 @@ $DailyWordCopyWith<DailyWord> get copyWith => _$DailyWordCopyWithImpl<DailyWord>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyWord&&(identical(other.text, text) || other.text == text)&&(identical(other.attribution, attribution) || other.attribution == attribution)&&(identical(other.url, url) || other.url == url)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.bookId, bookId) || other.bookId == bookId));
+  final _this = this as DailyWord;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyWord&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.attribution, _this.attribution) || other.attribution == _this.attribution)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.theme, _this.theme) || other.theme == _this.theme)&&(identical(other.bookId, _this.bookId) || other.bookId == _this.bookId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,text,attribution,url,theme,bookId);
+int get hashCode {
+  final _this = this as DailyWord;
+  return Object.hash(runtimeType,_this.text,_this.attribution,_this.url,_this.theme,_this.bookId);
+}
 
 @override
 String toString() {
-  return 'DailyWord(text: $text, attribution: $attribution, url: $url, theme: $theme, bookId: $bookId)';
+  final _this = this as DailyWord;
+  return 'DailyWord(text: ${_this.text}, attribution: ${_this.attribution}, url: ${_this.url}, theme: ${_this.theme}, bookId: ${_this.bookId})';
 }
 
 
@@ -952,7 +975,7 @@ class _$DailyWordCopyWithImpl<$Res>
 /// Create a copy of DailyWord
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? text = null,Object? attribution = null,Object? url = null,Object? theme = null,Object? bookId = null,}) {
-  return _then(_self.copyWith(
+  return _then(DailyWord(
 text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,attribution: null == attribution ? _self.attribution : attribution // ignore: cast_nullable_to_non_nullable
 as String,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
@@ -1122,16 +1145,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyWord&&(identical(other.text, text) || other.text == text)&&(identical(other.attribution, attribution) || other.attribution == attribution)&&(identical(other.url, url) || other.url == url)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.bookId, bookId) || other.bookId == bookId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyWord&&(identical(other.text, text) || other.text == text)&&(identical(other.attribution, attribution) || other.attribution == attribution)&&(identical(other.url, url) || other.url == url)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.bookId, bookId) || other.bookId == bookId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,text,attribution,url,theme,bookId);
+int get hashCode {
+    return Object.hash(runtimeType,text,attribution,url,theme,bookId);
+}
 
 @override
 String toString() {
-  return 'DailyWord(text: $text, attribution: $attribution, url: $url, theme: $theme, bookId: $bookId)';
+    return 'DailyWord(text: $text, attribution: $attribution, url: $url, theme: $theme, bookId: $bookId)';
 }
 
 
@@ -1190,16 +1215,21 @@ $TopicCategoryCopyWith<TopicCategory> get copyWith => _$TopicCategoryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TopicCategory&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.topics, topics));
+  final _this = this as TopicCategory;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TopicCategory&&(identical(other.name, _this.name) || other.name == _this.name)&&const DeepCollectionEquality().equals(other.topics, _this.topics));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,const DeepCollectionEquality().hash(topics));
+int get hashCode {
+  final _this = this as TopicCategory;
+  return Object.hash(runtimeType,_this.name,const DeepCollectionEquality().hash(_this.topics));
+}
 
 @override
 String toString() {
-  return 'TopicCategory(name: $name, topics: $topics)';
+  final _this = this as TopicCategory;
+  return 'TopicCategory(name: ${_this.name}, topics: ${_this.topics})';
 }
 
 
@@ -1228,7 +1258,7 @@ class _$TopicCategoryCopyWithImpl<$Res>
 /// Create a copy of TopicCategory
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? topics = null,}) {
-  return _then(_self.copyWith(
+  return _then(TopicCategory(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,topics: null == topics ? _self.topics : topics // ignore: cast_nullable_to_non_nullable
 as List<BookGroup>,
@@ -1372,7 +1402,7 @@ return $default(_that.name,_that.topics);case _:
 @JsonSerializable()
 
 class _TopicCategory implements TopicCategory {
-  const _TopicCategory({this.name = '', final  List<BookGroup> topics = const <BookGroup>[]}): _topics = topics;
+  const _TopicCategory({this.name = '',  List<BookGroup> topics = const <BookGroup>[]}): _topics = topics;
   factory _TopicCategory.fromJson(Map<String, dynamic> json) => _$TopicCategoryFromJson(json);
 
 @override@JsonKey() final  String name;
@@ -1397,16 +1427,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TopicCategory&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other._topics, _topics));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TopicCategory&&(identical(other.name, name) || other.name == name)&&const DeepCollectionEquality().equals(other.topics, _topics));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,const DeepCollectionEquality().hash(_topics));
+int get hashCode {
+    return Object.hash(runtimeType,name,const DeepCollectionEquality().hash(_topics));
+}
 
 @override
 String toString() {
-  return 'TopicCategory(name: $name, topics: $topics)';
+    return 'TopicCategory(name: $name, topics: $topics)';
 }
 
 
@@ -1462,16 +1494,21 @@ $BookLanguageCopyWith<BookLanguage> get copyWith => _$BookLanguageCopyWithImpl<B
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookLanguage&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.count, count) || other.count == count));
+  final _this = this as BookLanguage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookLanguage&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,name,count);
+int get hashCode {
+  final _this = this as BookLanguage;
+  return Object.hash(runtimeType,_this.code,_this.name,_this.count);
+}
 
 @override
 String toString() {
-  return 'BookLanguage(code: $code, name: $name, count: $count)';
+  final _this = this as BookLanguage;
+  return 'BookLanguage(code: ${_this.code}, name: ${_this.name}, count: ${_this.count})';
 }
 
 
@@ -1500,7 +1537,7 @@ class _$BookLanguageCopyWithImpl<$Res>
 /// Create a copy of BookLanguage
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? name = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(BookLanguage(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
@@ -1665,16 +1702,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookLanguage&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookLanguage&&(identical(other.code, code) || other.code == code)&&(identical(other.name, name) || other.name == name)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,name,count);
+int get hashCode {
+    return Object.hash(runtimeType,code,name,count);
+}
 
 @override
 String toString() {
-  return 'BookLanguage(code: $code, name: $name, count: $count)';
+    return 'BookLanguage(code: $code, name: $name, count: $count)';
 }
 
 
@@ -1733,16 +1772,21 @@ $BooksHomeCopyWith<BooksHome> get copyWith => _$BooksHomeCopyWithImpl<BooksHome>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BooksHome&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other.languages, languages)&&(identical(other.featured, featured) || other.featured == featured)&&(identical(other.dailyWord, dailyWord) || other.dailyWord == dailyWord)&&const DeepCollectionEquality().equals(other.free, free)&&const DeepCollectionEquality().equals(other.newest, newest)&&const DeepCollectionEquality().equals(other.series, series)&&const DeepCollectionEquality().equals(other.topics, topics)&&const DeepCollectionEquality().equals(other.authors, authors));
+  final _this = this as BooksHome;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BooksHome&&(identical(other.language, _this.language) || other.language == _this.language)&&const DeepCollectionEquality().equals(other.languages, _this.languages)&&(identical(other.featured, _this.featured) || other.featured == _this.featured)&&(identical(other.dailyWord, _this.dailyWord) || other.dailyWord == _this.dailyWord)&&const DeepCollectionEquality().equals(other.free, _this.free)&&const DeepCollectionEquality().equals(other.newest, _this.newest)&&const DeepCollectionEquality().equals(other.series, _this.series)&&const DeepCollectionEquality().equals(other.topics, _this.topics)&&const DeepCollectionEquality().equals(other.authors, _this.authors));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,language,const DeepCollectionEquality().hash(languages),featured,dailyWord,const DeepCollectionEquality().hash(free),const DeepCollectionEquality().hash(newest),const DeepCollectionEquality().hash(series),const DeepCollectionEquality().hash(topics),const DeepCollectionEquality().hash(authors));
+int get hashCode {
+  final _this = this as BooksHome;
+  return Object.hash(runtimeType,_this.language,const DeepCollectionEquality().hash(_this.languages),_this.featured,_this.dailyWord,const DeepCollectionEquality().hash(_this.free),const DeepCollectionEquality().hash(_this.newest),const DeepCollectionEquality().hash(_this.series),const DeepCollectionEquality().hash(_this.topics),const DeepCollectionEquality().hash(_this.authors));
+}
 
 @override
 String toString() {
-  return 'BooksHome(language: $language, languages: $languages, featured: $featured, dailyWord: $dailyWord, free: $free, newest: $newest, series: $series, topics: $topics, authors: $authors)';
+  final _this = this as BooksHome;
+  return 'BooksHome(language: ${_this.language}, languages: ${_this.languages}, featured: ${_this.featured}, dailyWord: ${_this.dailyWord}, free: ${_this.free}, newest: ${_this.newest}, series: ${_this.series}, topics: ${_this.topics}, authors: ${_this.authors})';
 }
 
 
@@ -1771,7 +1815,7 @@ class _$BooksHomeCopyWithImpl<$Res>
 /// Create a copy of BooksHome
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? language = null,Object? languages = null,Object? featured = freezed,Object? dailyWord = freezed,Object? free = null,Object? newest = null,Object? series = null,Object? topics = null,Object? authors = null,}) {
-  return _then(_self.copyWith(
+  return _then(BooksHome(
 language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
 as String,languages: null == languages ? _self.languages : languages // ignore: cast_nullable_to_non_nullable
 as List<BookLanguage>,featured: freezed == featured ? _self.featured : featured // ignore: cast_nullable_to_non_nullable
@@ -1946,7 +1990,7 @@ return $default(_that.language,_that.languages,_that.featured,_that.dailyWord,_t
 @JsonSerializable()
 
 class _BooksHome extends BooksHome {
-  const _BooksHome({this.language = '', final  List<BookLanguage> languages = const <BookLanguage>[], this.featured, this.dailyWord, final  List<CatalogBook> free = const <CatalogBook>[], final  List<CatalogBook> newest = const <CatalogBook>[], final  List<BookGroup> series = const <BookGroup>[], final  List<BookGroup> topics = const <BookGroup>[], final  List<BookAuthor> authors = const <BookAuthor>[]}): _languages = languages,_free = free,_newest = newest,_series = series,_topics = topics,_authors = authors,super._();
+  const _BooksHome({this.language = '',  List<BookLanguage> languages = const <BookLanguage>[], this.featured, this.dailyWord,  List<CatalogBook> free = const <CatalogBook>[],  List<CatalogBook> newest = const <CatalogBook>[],  List<BookGroup> series = const <BookGroup>[],  List<BookGroup> topics = const <BookGroup>[],  List<BookAuthor> authors = const <BookAuthor>[]}): _languages = languages,_free = free,_newest = newest,_series = series,_topics = topics,_authors = authors,super._();
   factory _BooksHome.fromJson(Map<String, dynamic> json) => _$BooksHomeFromJson(json);
 
 /// The language of these books: the one asked, or English when the
@@ -2010,16 +2054,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BooksHome&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other._languages, _languages)&&(identical(other.featured, featured) || other.featured == featured)&&(identical(other.dailyWord, dailyWord) || other.dailyWord == dailyWord)&&const DeepCollectionEquality().equals(other._free, _free)&&const DeepCollectionEquality().equals(other._newest, _newest)&&const DeepCollectionEquality().equals(other._series, _series)&&const DeepCollectionEquality().equals(other._topics, _topics)&&const DeepCollectionEquality().equals(other._authors, _authors));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BooksHome&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other.languages, _languages)&&(identical(other.featured, featured) || other.featured == featured)&&(identical(other.dailyWord, dailyWord) || other.dailyWord == dailyWord)&&const DeepCollectionEquality().equals(other.free, _free)&&const DeepCollectionEquality().equals(other.newest, _newest)&&const DeepCollectionEquality().equals(other.series, _series)&&const DeepCollectionEquality().equals(other.topics, _topics)&&const DeepCollectionEquality().equals(other.authors, _authors));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,language,const DeepCollectionEquality().hash(_languages),featured,dailyWord,const DeepCollectionEquality().hash(_free),const DeepCollectionEquality().hash(_newest),const DeepCollectionEquality().hash(_series),const DeepCollectionEquality().hash(_topics),const DeepCollectionEquality().hash(_authors));
+int get hashCode {
+    return Object.hash(runtimeType,language,const DeepCollectionEquality().hash(_languages),featured,dailyWord,const DeepCollectionEquality().hash(_free),const DeepCollectionEquality().hash(_newest),const DeepCollectionEquality().hash(_series),const DeepCollectionEquality().hash(_topics),const DeepCollectionEquality().hash(_authors));
+}
 
 @override
 String toString() {
-  return 'BooksHome(language: $language, languages: $languages, featured: $featured, dailyWord: $dailyWord, free: $free, newest: $newest, series: $series, topics: $topics, authors: $authors)';
+    return 'BooksHome(language: $language, languages: $languages, featured: $featured, dailyWord: $dailyWord, free: $free, newest: $newest, series: $series, topics: $topics, authors: $authors)';
 }
 
 
@@ -2106,16 +2152,21 @@ $BookEditionCopyWith<BookEdition> get copyWith => _$BookEditionCopyWithImpl<Book
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookEdition&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.language, language) || other.language == language)&&(identical(other.languageName, languageName) || other.languageName == languageName));
+  final _this = this as BookEdition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookEdition&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.languageName, _this.languageName) || other.languageName == _this.languageName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,language,languageName);
+int get hashCode {
+  final _this = this as BookEdition;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.language,_this.languageName);
+}
 
 @override
 String toString() {
-  return 'BookEdition(id: $id, title: $title, language: $language, languageName: $languageName)';
+  final _this = this as BookEdition;
+  return 'BookEdition(id: ${_this.id}, title: ${_this.title}, language: ${_this.language}, languageName: ${_this.languageName})';
 }
 
 
@@ -2144,7 +2195,7 @@ class _$BookEditionCopyWithImpl<$Res>
 /// Create a copy of BookEdition
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? language = null,Object? languageName = null,}) {
-  return _then(_self.copyWith(
+  return _then(BookEdition(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
@@ -2311,16 +2362,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookEdition&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.language, language) || other.language == language)&&(identical(other.languageName, languageName) || other.languageName == languageName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookEdition&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.language, language) || other.language == language)&&(identical(other.languageName, languageName) || other.languageName == languageName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,language,languageName);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,language,languageName);
+}
 
 @override
 String toString() {
-  return 'BookEdition(id: $id, title: $title, language: $language, languageName: $languageName)';
+    return 'BookEdition(id: $id, title: $title, language: $language, languageName: $languageName)';
 }
 
 
@@ -2378,16 +2431,21 @@ $BookDetailsCopyWith<BookDetails> get copyWith => _$BookDetailsCopyWithImpl<Book
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookDetails&&(identical(other.book, book) || other.book == book)&&const DeepCollectionEquality().equals(other.sameSeries, sameSeries)&&const DeepCollectionEquality().equals(other.editions, editions));
+  final _this = this as BookDetails;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookDetails&&(identical(other.book, _this.book) || other.book == _this.book)&&const DeepCollectionEquality().equals(other.sameSeries, _this.sameSeries)&&const DeepCollectionEquality().equals(other.editions, _this.editions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,book,const DeepCollectionEquality().hash(sameSeries),const DeepCollectionEquality().hash(editions));
+int get hashCode {
+  final _this = this as BookDetails;
+  return Object.hash(runtimeType,_this.book,const DeepCollectionEquality().hash(_this.sameSeries),const DeepCollectionEquality().hash(_this.editions));
+}
 
 @override
 String toString() {
-  return 'BookDetails(book: $book, sameSeries: $sameSeries, editions: $editions)';
+  final _this = this as BookDetails;
+  return 'BookDetails(book: ${_this.book}, sameSeries: ${_this.sameSeries}, editions: ${_this.editions})';
 }
 
 
@@ -2416,7 +2474,7 @@ class _$BookDetailsCopyWithImpl<$Res>
 /// Create a copy of BookDetails
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? book = null,Object? sameSeries = null,Object? editions = null,}) {
-  return _then(_self.copyWith(
+  return _then(BookDetails(
 book: null == book ? _self.book : book // ignore: cast_nullable_to_non_nullable
 as CatalogBook,sameSeries: null == sameSeries ? _self.sameSeries : sameSeries // ignore: cast_nullable_to_non_nullable
 as List<CatalogBook>,editions: null == editions ? _self.editions : editions // ignore: cast_nullable_to_non_nullable
@@ -2570,7 +2628,7 @@ return $default(_that.book,_that.sameSeries,_that.editions);case _:
 @JsonSerializable()
 
 class _BookDetails implements BookDetails {
-  const _BookDetails({required this.book, final  List<CatalogBook> sameSeries = const <CatalogBook>[], final  List<BookEdition> editions = const <BookEdition>[]}): _sameSeries = sameSeries,_editions = editions;
+  const _BookDetails({required this.book,  List<CatalogBook> sameSeries = const <CatalogBook>[],  List<BookEdition> editions = const <BookEdition>[]}): _sameSeries = sameSeries,_editions = editions;
   factory _BookDetails.fromJson(Map<String, dynamic> json) => _$BookDetailsFromJson(json);
 
 @override final  CatalogBook book;
@@ -2602,16 +2660,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookDetails&&(identical(other.book, book) || other.book == book)&&const DeepCollectionEquality().equals(other._sameSeries, _sameSeries)&&const DeepCollectionEquality().equals(other._editions, _editions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookDetails&&(identical(other.book, book) || other.book == book)&&const DeepCollectionEquality().equals(other.sameSeries, _sameSeries)&&const DeepCollectionEquality().equals(other.editions, _editions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,book,const DeepCollectionEquality().hash(_sameSeries),const DeepCollectionEquality().hash(_editions));
+int get hashCode {
+    return Object.hash(runtimeType,book,const DeepCollectionEquality().hash(_sameSeries),const DeepCollectionEquality().hash(_editions));
+}
 
 @override
 String toString() {
-  return 'BookDetails(book: $book, sameSeries: $sameSeries, editions: $editions)';
+    return 'BookDetails(book: $book, sameSeries: $sameSeries, editions: $editions)';
 }
 
 

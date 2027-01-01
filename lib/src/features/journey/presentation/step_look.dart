@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../core/i18n/strings.g.dart';
+import '../../../core/theme/phosphor_icons.dart';
 import '../domain/journey_step.dart';
 
 /// The two colors of a step's medal, by what it rewards.

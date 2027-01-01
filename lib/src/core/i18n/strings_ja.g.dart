@@ -2611,6 +2611,8 @@ class _Translations$games$ja extends Translations$games$fr {
 	@override String get flightNext => '別の御言葉';
 	@override String get flightDone => '完了';
 	@override late final _Translations$games$journey$ja journey = _Translations$games$journey$ja._(_root);
+	@override late final _Translations$games$crossing$ja crossing = _Translations$games$crossing$ja._(_root);
+	@override late final _Translations$games$battles$ja battles = _Translations$games$battles$ja._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
 		other: 'ハート${n}個',
 	);
@@ -5327,6 +5329,96 @@ class _Translations$games$journey$ja extends Translations$games$journey$fr {
 	@override String kept({required Object total, required Object n}) => '${total}中${n}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$ja extends Translations$games$crossing$fr {
+	_Translations$games$crossing$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '海を渡る';
+	@override String get how => '左右にスワイプしてレーンを変え、上にスワイプしてジャンプ。御言葉を順番に集めよう。';
+	@override String get start => '海を渡る';
+	@override String get opening => '海が開いています…';
+	@override String get wrong => '続きの言葉ではありません';
+	@override String get missed => 'この言葉は先でまた出てきます';
+	@override String get arrived => '向こう岸';
+	@override String get again => 'もう一度渡る';
+	@override String get fallen => 'ここまでです';
+	@override String found({required Object total, required Object n}) => '見つけた部分：${total}中${n}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$ja extends Translations$games$battles$fr {
+	_Translations$games$battles$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'イスラエルの戦い';
+	@override String get card => '聖書の戦いを3Dで体験しよう';
+	@override String get subtitle => '主がご自分の民のために戦われる10の戦い';
+	@override Map<String, String> get names => {
+		'redSea': '紅海',
+		'amalek': 'モーセの上げた手',
+		'jericho': 'エリコの城壁',
+		'gibeon': '止まった太陽',
+		'kishon': 'シセラの戦車',
+		'gideon': 'ギデオンの300人',
+		'jonathan': 'ヨナタンと道具持ち',
+		'goliath': 'ダビデとゴリヤテ',
+		'jehoshaphat': 'ヨシャファテの賛美隊',
+		'nehemiah': 'ネヘミヤの城壁',
+	};
+	@override Map<String, String> get places => {
+		'redSea': '海のほとり',
+		'amalek': 'レフィディム',
+		'jericho': 'エリコ',
+		'gibeon': 'ギブオン',
+		'kishon': 'キション川',
+		'gideon': 'モレの丘のふもと',
+		'jonathan': 'ミクマス',
+		'goliath': 'エラの谷',
+		'jehoshaphat': 'テコアの荒野',
+		'nehemiah': 'エルサレム',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'ファラオがすべての戦車を率いて迫り、行く手は海にふさがれている。モーセが手を伸ばすと、主は水の間に道を開かれる。',
+		'amalek': '荒野でアマレクが攻めてくる。ヨシュアは平地で戦い、丘の上ではアロンとフルがモーセの手を支える。',
+		'jericho': '町の門は閉ざされ、城壁は高い。民は7日間そのまわりを回り、それから大声で叫ぶ。',
+		'gibeon': '5人の王がギブオンに攻め上る。ヨシュアは夜通し進み、勝利のときまで太陽は動かない。',
+		'kishon': 'シセラには鉄の戦車が900台。デボラがバラクを呼び、キション川が戦車を押し流す。',
+		'gideon': '3万2千人いた兵のうち、主が残されたのは300人だけ。手にあるのは角笛と壺とたいまつ。',
+		'jonathan': 'たった二人で岩をよじ登り、ペリシテ人の陣地へ向かう。人数が多くても少なくても、主の救いを妨げるものはない。',
+		'goliath': '40日の間、巨人がイスラエルの軍に挑み続け、だれも出て行こうとしない。若い羊飼いが石投げを手に進み出る。',
+		'jehoshaphat': '三つの軍勢がユダに攻めてくる。王は賛美する者たちを兵士の前に立たせ、彼らは主をほめたたえる。',
+		'nehemiah': '敵は工事をやめさせようとする。だれもが片手で働き、もう片方の手に武器を握る。',
+	};
+	@override String get fight => '戦う';
+	@override String get again => 'もう一度戦う';
+	@override String get next => '次の戦い';
+	@override String get map => '地図を見る';
+	@override String get soon => '近日公開';
+	@override String count({required Object total, required Object n}) => '${total}中${n}';
+	@override String lockedText({required Object name}) => '先に「${name}」で勝とう。';
+	@override String get soonText => 'この戦いは近日公開です。';
+	@override String openLabel({required Object name}) => '${name}、挑戦できる戦い';
+	@override String wonLabel({required Object name}) => '${name}、勝利した戦い';
+	@override String lockedLabel({required Object name}) => '${name}、ロック中の戦い';
+	@override String soonLabel({required Object name}) => '${name}、近日公開';
+	@override late final _Translations$games$battles$amalek$ja amalek = _Translations$games$battles$amalek$ja._(_root);
+	@override late final _Translations$games$battles$jericho$ja jericho = _Translations$games$battles$jericho$ja._(_root);
+	@override late final _Translations$games$battles$goliath$ja goliath = _Translations$games$battles$goliath$ja._(_root);
+	@override String get pause => '一時停止';
+	@override String get mute => '音を消す';
+	@override String get unmute => '音を出す';
+	@override String get paused => '一時停止中';
+	@override String get resume => '再開';
+	@override String get unsupported => 'このゲームはこのスマートフォンでは動きません';
+	@override String unsupportedText({required Object game}) => 'グラフィックチップがこの場面を3Dで描けません。「${game}」はどのスマートフォンでも遊べます。';
+	@override String openOther({required Object game}) => '「${game}」を開く';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$ja extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$ja._(TranslationsJa root) : this._root = root, super.internal(root);
@@ -6075,6 +6167,88 @@ class _Translations$journey$steps$firstEncouragement$ja extends Translations$jou
 	// Translations
 	@override String get title => '励ます人';
 	@override String get text => '弟子に励ましの言葉を送る。';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$ja extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'モーセが丘に登る…';
+	@override String get how => '左右に指を1本ずつ置いて、モーセの手を上げよう。手が上がるとイスラエルが進み、手が下がるとアマレクが進む。腕が落ちる前に休ませよう。';
+	@override String get start => '丘に登る';
+	@override String get hold => '左右に指を1本ずつ置いておこう';
+	@override String get rest => '腕が弱っている。少し放そう';
+	@override String get spent => 'この腕はもう限界';
+	@override String get chargeLeft => '左からアマレクが攻めてくる';
+	@override String get chargeRight => '右からアマレクが攻めてくる';
+	@override String get last => '最後の攻撃。両手を上げよう！';
+	@override String get broken => '列がくずれ、ヨシュアが立て直す';
+	@override String get upheld => 'アロンとフルが手を支えている';
+	@override String get day => '日が傾いている。沈むまで耐えよう';
+	@override String get leftHand => 'モーセの左手';
+	@override String get rightHand => 'モーセの右手';
+	@override String get won => 'アマレクは敗れた';
+	@override String get lost => 'もう一度、手を上げよう';
+	@override String get lostText => 'モーセの手は重くなり、イスラエルは退いた。片方の腕で支える間に、もう片方を休ませよう。';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$ja extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'エリコに夜が明ける…';
+	@override String get how => '金色の音符が輪に入ったら画面にタッチ。七つの角笛がそろって鳴り響く。長い音符では指を離さずに。沈黙の間は何もさわらないで。';
+	@override String get start => '行進を始める';
+	@override String get touch => '音符が輪に入ったらタッチ';
+	@override String get hold => '終わりまで指を離さないで';
+	@override String get silence => '沈黙。ひと言も話さないで';
+	@override String round({required Object total, required Object n}) => '${total}周のうち${n}周目';
+	@override String get seventh => '七周目';
+	@override String get spoke => 'しーっ！ひと言も話さないで';
+	@override String get tooSoon => 'ヨシュアの命令を待とう';
+	@override String get wait => '物音ひとつない…ヨシュアを待とう';
+	@override String get shout => '叫べ！指を離さないで';
+	@override String get broken => '角笛がそろわなくなった';
+	@override String get unison => '角笛のそろい具合';
+	@override String get sound => '角笛を吹く';
+	@override String get won => '城壁が崩れた';
+	@override String get lost => 'もう一度、歩調を合わせよう';
+	@override String get lostText => '角笛がそろわなくなった。民の足音を聞いて、それに合わせて吹こう。';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$ja extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$ja._(TranslationsJa root) : this._root = root, super.internal(root);
+
+	final TranslationsJa _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => '両軍が向かい合っています…';
+	@override String get how => 'なめらかな石を5つ選ぼう。次に、指を置いたまま石投げを回し、巨人の額をねらって指を離そう。';
+	@override String get start => '川へ下りる';
+	@override String get choose => 'なめらかな石を5つ選ぼう';
+	@override String get rough => 'この石はざらざら。まっすぐ飛びません';
+	@override String get hold => '指を置いたまま石投げを回そう';
+	@override String get aim => '額をねらって、指を離そう';
+	@override String get dodge => '横にスワイプして投げ槍をよけよう';
+	@override String get shield => '盾だ! すきができるまで待とう';
+	@override String get armour => 'よろいだ! 額をねらおう';
+	@override String get missed => 'はずれ';
+	@override String get hit => '命中! 相手が投げるときは場所を変えよう';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n,
+		other: '石はあと${n}個',
+	);
+	@override String get won => 'ゴリヤテは倒れた';
+	@override String get lost => '立ち上がれ、ダビデ';
+	@override String get lostStones => '石がなくなりました';
+	@override String get lostText => '主の救いは、剣や槍によるものではありません。もう一度、石投げを手に取ろう。';
+	@override String get again => 'ゴリヤテに挑む';
 }
 
 // Path: tour.steps.homeDay
@@ -9919,6 +10093,122 @@ extension on TranslationsJa {
 			'games.journey.open' => ({required Object place}) => '${place}、遊べるステージ',
 			'games.journey.done' => ({required Object place}) => '${place}、クリア済みのステージ',
 			'games.journey.kept' => ({required Object total, required Object n}) => '${total}中${n}',
+			'games.crossing.title' => '海を渡る',
+			'games.crossing.how' => '左右にスワイプしてレーンを変え、上にスワイプしてジャンプ。御言葉を順番に集めよう。',
+			'games.crossing.start' => '海を渡る',
+			'games.crossing.opening' => '海が開いています…',
+			'games.crossing.wrong' => '続きの言葉ではありません',
+			'games.crossing.missed' => 'この言葉は先でまた出てきます',
+			'games.crossing.arrived' => '向こう岸',
+			'games.crossing.again' => 'もう一度渡る',
+			'games.crossing.fallen' => 'ここまでです',
+			'games.crossing.found' => ({required Object total, required Object n}) => '見つけた部分：${total}中${n}',
+			'games.battles.title' => 'イスラエルの戦い',
+			'games.battles.card' => '聖書の戦いを3Dで体験しよう',
+			'games.battles.subtitle' => '主がご自分の民のために戦われる10の戦い',
+			'games.battles.names.redSea' => '紅海',
+			'games.battles.names.amalek' => 'モーセの上げた手',
+			'games.battles.names.jericho' => 'エリコの城壁',
+			'games.battles.names.gibeon' => '止まった太陽',
+			'games.battles.names.kishon' => 'シセラの戦車',
+			'games.battles.names.gideon' => 'ギデオンの300人',
+			'games.battles.names.jonathan' => 'ヨナタンと道具持ち',
+			'games.battles.names.goliath' => 'ダビデとゴリヤテ',
+			'games.battles.names.jehoshaphat' => 'ヨシャファテの賛美隊',
+			'games.battles.names.nehemiah' => 'ネヘミヤの城壁',
+			'games.battles.places.redSea' => '海のほとり',
+			'games.battles.places.amalek' => 'レフィディム',
+			'games.battles.places.jericho' => 'エリコ',
+			'games.battles.places.gibeon' => 'ギブオン',
+			'games.battles.places.kishon' => 'キション川',
+			'games.battles.places.gideon' => 'モレの丘のふもと',
+			'games.battles.places.jonathan' => 'ミクマス',
+			'games.battles.places.goliath' => 'エラの谷',
+			'games.battles.places.jehoshaphat' => 'テコアの荒野',
+			'games.battles.places.nehemiah' => 'エルサレム',
+			'games.battles.stories.redSea' => 'ファラオがすべての戦車を率いて迫り、行く手は海にふさがれている。モーセが手を伸ばすと、主は水の間に道を開かれる。',
+			'games.battles.stories.amalek' => '荒野でアマレクが攻めてくる。ヨシュアは平地で戦い、丘の上ではアロンとフルがモーセの手を支える。',
+			'games.battles.stories.jericho' => '町の門は閉ざされ、城壁は高い。民は7日間そのまわりを回り、それから大声で叫ぶ。',
+			'games.battles.stories.gibeon' => '5人の王がギブオンに攻め上る。ヨシュアは夜通し進み、勝利のときまで太陽は動かない。',
+			'games.battles.stories.kishon' => 'シセラには鉄の戦車が900台。デボラがバラクを呼び、キション川が戦車を押し流す。',
+			'games.battles.stories.gideon' => '3万2千人いた兵のうち、主が残されたのは300人だけ。手にあるのは角笛と壺とたいまつ。',
+			'games.battles.stories.jonathan' => 'たった二人で岩をよじ登り、ペリシテ人の陣地へ向かう。人数が多くても少なくても、主の救いを妨げるものはない。',
+			'games.battles.stories.goliath' => '40日の間、巨人がイスラエルの軍に挑み続け、だれも出て行こうとしない。若い羊飼いが石投げを手に進み出る。',
+			'games.battles.stories.jehoshaphat' => '三つの軍勢がユダに攻めてくる。王は賛美する者たちを兵士の前に立たせ、彼らは主をほめたたえる。',
+			'games.battles.stories.nehemiah' => '敵は工事をやめさせようとする。だれもが片手で働き、もう片方の手に武器を握る。',
+			'games.battles.fight' => '戦う',
+			'games.battles.again' => 'もう一度戦う',
+			'games.battles.next' => '次の戦い',
+			'games.battles.map' => '地図を見る',
+			'games.battles.soon' => '近日公開',
+			'games.battles.count' => ({required Object total, required Object n}) => '${total}中${n}',
+			'games.battles.lockedText' => ({required Object name}) => '先に「${name}」で勝とう。',
+			'games.battles.soonText' => 'この戦いは近日公開です。',
+			'games.battles.openLabel' => ({required Object name}) => '${name}、挑戦できる戦い',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}、勝利した戦い',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}、ロック中の戦い',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}、近日公開',
+			'games.battles.amalek.opening' => 'モーセが丘に登る…',
+			'games.battles.amalek.how' => '左右に指を1本ずつ置いて、モーセの手を上げよう。手が上がるとイスラエルが進み、手が下がるとアマレクが進む。腕が落ちる前に休ませよう。',
+			'games.battles.amalek.start' => '丘に登る',
+			'games.battles.amalek.hold' => '左右に指を1本ずつ置いておこう',
+			'games.battles.amalek.rest' => '腕が弱っている。少し放そう',
+			'games.battles.amalek.spent' => 'この腕はもう限界',
+			'games.battles.amalek.chargeLeft' => '左からアマレクが攻めてくる',
+			'games.battles.amalek.chargeRight' => '右からアマレクが攻めてくる',
+			'games.battles.amalek.last' => '最後の攻撃。両手を上げよう！',
+			'games.battles.amalek.broken' => '列がくずれ、ヨシュアが立て直す',
+			'games.battles.amalek.upheld' => 'アロンとフルが手を支えている',
+			'games.battles.amalek.day' => '日が傾いている。沈むまで耐えよう',
+			'games.battles.amalek.leftHand' => 'モーセの左手',
+			'games.battles.amalek.rightHand' => 'モーセの右手',
+			'games.battles.amalek.won' => 'アマレクは敗れた',
+			'games.battles.amalek.lost' => 'もう一度、手を上げよう',
+			'games.battles.amalek.lostText' => 'モーセの手は重くなり、イスラエルは退いた。片方の腕で支える間に、もう片方を休ませよう。',
+			'games.battles.jericho.opening' => 'エリコに夜が明ける…',
+			'games.battles.jericho.how' => '金色の音符が輪に入ったら画面にタッチ。七つの角笛がそろって鳴り響く。長い音符では指を離さずに。沈黙の間は何もさわらないで。',
+			'games.battles.jericho.start' => '行進を始める',
+			'games.battles.jericho.touch' => '音符が輪に入ったらタッチ',
+			'games.battles.jericho.hold' => '終わりまで指を離さないで',
+			'games.battles.jericho.silence' => '沈黙。ひと言も話さないで',
+			'games.battles.jericho.round' => ({required Object total, required Object n}) => '${total}周のうち${n}周目',
+			'games.battles.jericho.seventh' => '七周目',
+			'games.battles.jericho.spoke' => 'しーっ！ひと言も話さないで',
+			'games.battles.jericho.tooSoon' => 'ヨシュアの命令を待とう',
+			'games.battles.jericho.wait' => '物音ひとつない…ヨシュアを待とう',
+			'games.battles.jericho.shout' => '叫べ！指を離さないで',
+			'games.battles.jericho.broken' => '角笛がそろわなくなった',
+			'games.battles.jericho.unison' => '角笛のそろい具合',
+			'games.battles.jericho.sound' => '角笛を吹く',
+			'games.battles.jericho.won' => '城壁が崩れた',
+			'games.battles.jericho.lost' => 'もう一度、歩調を合わせよう',
+			'games.battles.jericho.lostText' => '角笛がそろわなくなった。民の足音を聞いて、それに合わせて吹こう。',
+			'games.battles.goliath.opening' => '両軍が向かい合っています…',
+			'games.battles.goliath.how' => 'なめらかな石を5つ選ぼう。次に、指を置いたまま石投げを回し、巨人の額をねらって指を離そう。',
+			'games.battles.goliath.start' => '川へ下りる',
+			'games.battles.goliath.choose' => 'なめらかな石を5つ選ぼう',
+			'games.battles.goliath.rough' => 'この石はざらざら。まっすぐ飛びません',
+			'games.battles.goliath.hold' => '指を置いたまま石投げを回そう',
+			'games.battles.goliath.aim' => '額をねらって、指を離そう',
+			'games.battles.goliath.dodge' => '横にスワイプして投げ槍をよけよう',
+			'games.battles.goliath.shield' => '盾だ! すきができるまで待とう',
+			'games.battles.goliath.armour' => 'よろいだ! 額をねらおう',
+			'games.battles.goliath.missed' => 'はずれ',
+			'games.battles.goliath.hit' => '命中! 相手が投げるときは場所を変えよう',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: '石はあと${n}個', ), 
+			'games.battles.goliath.won' => 'ゴリヤテは倒れた',
+			'games.battles.goliath.lost' => '立ち上がれ、ダビデ',
+			'games.battles.goliath.lostStones' => '石がなくなりました',
+			'games.battles.goliath.lostText' => '主の救いは、剣や槍によるものではありません。もう一度、石投げを手に取ろう。',
+			'games.battles.goliath.again' => 'ゴリヤテに挑む',
+			'games.battles.pause' => '一時停止',
+			'games.battles.mute' => '音を消す',
+			'games.battles.unmute' => '音を出す',
+			'games.battles.paused' => '一時停止中',
+			'games.battles.resume' => '再開',
+			'games.battles.unsupported' => 'このゲームはこのスマートフォンでは動きません',
+			'games.battles.unsupportedText' => ({required Object game}) => 'グラフィックチップがこの場面を3Dで描けません。「${game}」はどのスマートフォンでも遊べます。',
+			'games.battles.openOther' => ({required Object game}) => '「${game}」を開く',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ja'))(n, other: 'ハート${n}個', ), 
 			'sheetImport.title' => 'Excelから取り込む',
 			'sheetImport.intro' => '過去の日をまとめて記入しよう。Excelファイルで、1日1行。すでに報告がある日は、上書きされません。',
@@ -10027,6 +10317,8 @@ extension on TranslationsJa {
 			'tour.steps.prayerRoutine.text' => '15分のリトリートを1日4回、項目ごとに導かれて祈ります。それぞれの時間が報告に加わります。',
 			'tour.steps.prayerTogether.title' => 'いっしょに祈る',
 			'tour.steps.prayerTogether.text' => 'しつような祈りの課題を作り、兄弟姉妹を招いていっしょに担おう。',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsBook.title' => '賛美歌集',
 			'tour.steps.hymnsBook.text' => '表紙をスワイプするか、名前をタップして歌集を変えられます。すべてオフラインで使えます。',
 			'tour.steps.hymnsNumber.title' => '番号で開く',

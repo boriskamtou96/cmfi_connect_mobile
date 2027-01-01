@@ -2714,6 +2714,8 @@ class _Translations$games$hi extends Translations$games$fr {
 	@override String get flightNext => 'दूसरा वचन';
 	@override String get flightDone => 'पूरा';
 	@override late final _Translations$games$journey$hi journey = _Translations$games$journey$hi._(_root);
+	@override late final _Translations$games$crossing$hi crossing = _Translations$games$crossing$hi._(_root);
+	@override late final _Translations$games$battles$hi battles = _Translations$games$battles$hi._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
 		one: '${n} दिल',
 		other: '${n} दिल',
@@ -5474,6 +5476,96 @@ class _Translations$games$journey$hi extends Translations$games$journey$fr {
 	@override String kept({required Object total, required Object n}) => '${total} में से ${n}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$hi extends Translations$games$crossing$fr {
+	_Translations$games$crossing$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'समुद्र पार';
+	@override String get how => 'रास्ता बदलने के लिए बाएँ या दाएँ, कूदने के लिए ऊपर स्वाइप करो। वचन के शब्द क्रम से उठाओ।';
+	@override String get start => 'समुद्र पार करो';
+	@override String get opening => 'समुद्र खुल रहा है…';
+	@override String get wrong => 'यह अगला भाग नहीं है';
+	@override String get missed => 'यह शब्द आगे फिर आएगा';
+	@override String get arrived => 'उस पार';
+	@override String get again => 'फिर से पार करो';
+	@override String get fallen => 'दौड़ यहीं रुकती है';
+	@override String found({required Object total, required Object n}) => 'वचन के मिले हुए भाग: ${total} में से ${n}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$hi extends Translations$games$battles$fr {
+	_Translations$games$battles$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'इस्राएल की लड़ाइयाँ';
+	@override String get card => 'बाइबल की लड़ाइयाँ 3D में खेलो';
+	@override String get subtitle => 'दस लड़ाइयाँ, जिनमें यहोवा अपनी प्रजा के लिए लड़ता है';
+	@override Map<String, String> get names => {
+		'redSea': 'लाल समुद्र',
+		'amalek': 'उठे हुए हाथ',
+		'jericho': 'यरीहो की शहरपनाह',
+		'gibeon': 'थमा हुआ सूरज',
+		'kishon': 'सीसरा के रथ',
+		'gideon': 'गिदोन के तीन सौ',
+		'jonathan': 'योनातान और हथियार ढोनेवाला',
+		'goliath': 'दाऊद और गोलियत',
+		'jehoshaphat': 'यहोशापात के गायक',
+		'nehemiah': 'नहेम्याह की शहरपनाह',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'समुद्र के किनारे',
+		'amalek': 'रपीदीम',
+		'jericho': 'यरीहो',
+		'gibeon': 'गिबोन',
+		'kishon': 'कीशोन नदी',
+		'gideon': 'मोरे की तराई',
+		'jonathan': 'मिकमाश',
+		'goliath': 'एला की तराई',
+		'jehoshaphat': 'तकोआ का जंगल',
+		'nehemiah': 'यरूशलेम',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'फ़िरौन अपने सब रथ लेकर आ रहा है, और सामने समुद्र रास्ता रोके है। मूसा हाथ बढ़ाता है: यहोवा पानी के बीच रास्ता खोल देता है।',
+		'amalek': 'अमालेक मरुभूमि में आक्रमण करता है। यहोशू मैदान में लड़ता है; पहाड़ी पर हारून और हूर मूसा के हाथों को सम्भाले रहते हैं।',
+		'jericho': 'नगर बंद है, उसकी शहरपनाह ऊँची है। सात दिन तक लोग उसके चारों ओर घूमते हैं, फिर जयजयकार करते हैं।',
+		'gibeon': 'पाँच राजा गिबोन पर चढ़ाई करते हैं। यहोशू रात भर चलता है, और जीत मिलने तक सूरज थमा रहता है।',
+		'kishon': 'सीसरा के पास लोहे के नौ सौ रथ हैं। दबोरा बाराक को बुलाती है, और कीशोन नदी रथों को बहा ले जाती है।',
+		'gideon': 'वे बत्तीस हज़ार थे; यहोवा ने केवल तीन सौ को रखा, और उनके हाथों में नरसिंगे, घड़े और मशालें थीं।',
+		'jonathan': 'केवल दो जन चट्टान पर चढ़कर पलिश्तियों की चौकी की ओर जाते हैं। यहोवा को कोई रुकावट नहीं: वह थोड़ों के द्वारा भी छुटकारा देता है और बहुतों के द्वारा भी।',
+		'goliath': 'चालीस दिन से एक विशाल योद्धा इस्राएल की सेना को ललकार रहा है, और कोई निकलने का साहस नहीं करता। एक जवान चरवाहा अपना गोफन लिए आगे बढ़ता है।',
+		'jehoshaphat': 'तीन सेनाएँ यहूदा पर चढ़ आती हैं। राजा गायकों को सैनिकों के आगे खड़ा करता है, और वे यहोवा की स्तुति करते हैं।',
+		'nehemiah': 'शत्रु काम रुकवाना चाहते हैं। हर कोई एक हाथ से काम करता है और दूसरे में हथियार थामे रहता है।',
+	};
+	@override String get fight => 'लड़ो';
+	@override String get again => 'फिर से लड़ो';
+	@override String get next => 'अगली लड़ाई';
+	@override String get map => 'नक्शा देखो';
+	@override String get soon => 'जल्द ही';
+	@override String count({required Object total, required Object n}) => '${total} में से ${n}';
+	@override String lockedText({required Object name}) => 'पहले “${name}” जीतो।';
+	@override String get soonText => 'यह लड़ाई जल्द ही आ रही है।';
+	@override String openLabel({required Object name}) => '${name}, लड़ाई खुली है';
+	@override String wonLabel({required Object name}) => '${name}, लड़ाई जीत ली';
+	@override String lockedLabel({required Object name}) => '${name}, लड़ाई बंद है';
+	@override String soonLabel({required Object name}) => '${name}, जल्द ही';
+	@override late final _Translations$games$battles$amalek$hi amalek = _Translations$games$battles$amalek$hi._(_root);
+	@override late final _Translations$games$battles$jericho$hi jericho = _Translations$games$battles$jericho$hi._(_root);
+	@override late final _Translations$games$battles$goliath$hi goliath = _Translations$games$battles$goliath$hi._(_root);
+	@override String get pause => 'रोको';
+	@override String get mute => 'आवाज़ बंद करो';
+	@override String get unmute => 'आवाज़ चालू करो';
+	@override String get paused => 'रुका हुआ';
+	@override String get resume => 'जारी रखो';
+	@override String get unsupported => 'यह खेल इस फ़ोन पर नहीं चलता';
+	@override String unsupportedText({required Object game}) => 'इसका ग्राफ़िक्स चिप इस दृश्य को 3D में नहीं बना सकता। “${game}” हर फ़ोन पर चलता है।';
+	@override String openOther({required Object game}) => '“${game}” खोलो';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$hi extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -6228,6 +6320,89 @@ class _Translations$journey$steps$firstEncouragement$hi extends Translations$jou
 	// Translations
 	@override String get title => 'प्रोत्साहक';
 	@override String get text => 'किसी चेले को प्रोत्साहन का संदेश भेजो।';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$hi extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'मूसा पहाड़ी पर चढ़ता है…';
+	@override String get how => 'मूसा के हाथ उठाने के लिए दोनों ओर एक-एक उँगली रखो। उठा हुआ हाथ इस्राएल को आगे बढ़ाता है; नीचे गिरा हाथ अमालेक को आगे आने देता है। बाँह गिरने से पहले उसे आराम दो।';
+	@override String get start => 'पहाड़ी पर चढ़ो';
+	@override String get hold => 'दोनों ओर एक-एक उँगली रखे रहो';
+	@override String get rest => 'बाँह कमज़ोर पड़ रही है: थोड़ी देर छोड़ दो';
+	@override String get spent => 'यह बाँह अब और नहीं सह सकती';
+	@override String get chargeLeft => 'अमालेक बाईं ओर से धावा करता है';
+	@override String get chargeRight => 'अमालेक दाईं ओर से धावा करता है';
+	@override String get last => 'अंतिम धावा: दोनों हाथ उठाओ!';
+	@override String get broken => 'पंक्ति टूटती है, यहोशू उसे सँभालता है';
+	@override String get upheld => 'हारून और हूर उसके हाथ सम्भाले हैं';
+	@override String get day => 'सूरज ढल रहा है, उसके डूबने तक डटे रहो';
+	@override String get leftHand => 'मूसा का बायाँ हाथ';
+	@override String get rightHand => 'मूसा का दाहिना हाथ';
+	@override String get won => 'अमालेक हार गया';
+	@override String get lost => 'हाथ फिर उठाओ';
+	@override String get lostText => 'उसके हाथ भारी हो गए और इस्राएल पीछे हट गया। एक बाँह को आराम दो जब दूसरी थामे रहे।';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$hi extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'यरीहो पर सुबह हो रही है…';
+	@override String get how => 'जब सुनहरा सुर घेरे में पहुँचे, तब स्क्रीन छुओ: सातों नरसिंगे एक साथ बजते हैं। लंबे सुर पर उँगली रखे रहो। चुप्पी के समय कुछ मत छुओ।';
+	@override String get start => 'चलना शुरू करो';
+	@override String get touch => 'सुर घेरे में पहुँचे तब छुओ';
+	@override String get hold => 'अंत तक उँगली रखे रहो';
+	@override String get silence => 'चुप्पी: एक शब्द भी नहीं';
+	@override String round({required Object n, required Object total}) => 'चक्कर ${n}, कुल ${total}';
+	@override String get seventh => 'सातवाँ चक्कर';
+	@override String get spoke => 'चुप! एक शब्द भी नहीं';
+	@override String get tooSoon => 'यहोशू की आज्ञा की राह देखो';
+	@override String get wait => 'कोई आवाज़ नहीं… यहोशू की राह देखो';
+	@override String get shout => 'जयजयकार करो! उँगली रखे रहो';
+	@override String get broken => 'नरसिंगे अब एक साथ नहीं';
+	@override String get unison => 'नरसिंगों का मेल';
+	@override String get sound => 'नरसिंगा फूँको';
+	@override String get won => 'शहरपनाह गिर गई';
+	@override String get lost => 'फिर से कदम मिलाओ';
+	@override String get lostText => 'नरसिंगे एक साथ नहीं बज रहे थे। लोगों के कदम सुनो और उनके साथ फूँको।';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$hi extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'दोनों सेनाएँ आमने-सामने खड़ी हैं…';
+	@override String get how => 'पाँच चिकने पत्थर चुनो। फिर उँगली दबाए रखकर गोफन घुमाओ, गोलियत के माथे पर निशाना साधो और छोड़ दो।';
+	@override String get start => 'नदी पर जाओ';
+	@override String get choose => 'पाँच चिकने पत्थर चुनो';
+	@override String get rough => 'यह खुरदरा है: टेढ़ा उड़ेगा';
+	@override String get hold => 'गोफन घुमाने के लिए उँगली दबाए रखो';
+	@override String get aim => 'माथे पर निशाना साधो, फिर छोड़ो';
+	@override String get dodge => 'भाले से बचने के लिए एक ओर स्वाइप करो';
+	@override String get shield => 'ढाल! उसके हटने तक रुको';
+	@override String get armour => 'कवच! माथे पर निशाना साधो';
+	@override String get missed => 'चूक गया';
+	@override String get hit => 'लग गया! जब वह भाला फेंके, जगह बदलो';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${n} पत्थर बचा है',
+		other: '${n} पत्थर बचे हैं',
+	);
+	@override String get won => 'गोलियत गिर गया';
+	@override String get lost => 'उठो, दाऊद';
+	@override String get lostStones => 'पत्थर ख़त्म हो गए';
+	@override String get lostText => 'यहोवा तलवार या भाले के द्वारा छुटकारा नहीं देता। अपना गोफन फिर उठाओ।';
+	@override String get again => 'गोलियत का सामना करो';
 }
 
 // Path: tour.steps.homeDay
@@ -10057,6 +10232,122 @@ extension on TranslationsHi {
 			'games.journey.open' => ({required Object place}) => '${place}, खेलने के लिए पड़ाव',
 			'games.journey.done' => ({required Object place}) => '${place}, पड़ाव पार',
 			'games.journey.kept' => ({required Object total, required Object n}) => '${total} में से ${n}',
+			'games.crossing.title' => 'समुद्र पार',
+			'games.crossing.how' => 'रास्ता बदलने के लिए बाएँ या दाएँ, कूदने के लिए ऊपर स्वाइप करो। वचन के शब्द क्रम से उठाओ।',
+			'games.crossing.start' => 'समुद्र पार करो',
+			'games.crossing.opening' => 'समुद्र खुल रहा है…',
+			'games.crossing.wrong' => 'यह अगला भाग नहीं है',
+			'games.crossing.missed' => 'यह शब्द आगे फिर आएगा',
+			'games.crossing.arrived' => 'उस पार',
+			'games.crossing.again' => 'फिर से पार करो',
+			'games.crossing.fallen' => 'दौड़ यहीं रुकती है',
+			'games.crossing.found' => ({required Object total, required Object n}) => 'वचन के मिले हुए भाग: ${total} में से ${n}',
+			'games.battles.title' => 'इस्राएल की लड़ाइयाँ',
+			'games.battles.card' => 'बाइबल की लड़ाइयाँ 3D में खेलो',
+			'games.battles.subtitle' => 'दस लड़ाइयाँ, जिनमें यहोवा अपनी प्रजा के लिए लड़ता है',
+			'games.battles.names.redSea' => 'लाल समुद्र',
+			'games.battles.names.amalek' => 'उठे हुए हाथ',
+			'games.battles.names.jericho' => 'यरीहो की शहरपनाह',
+			'games.battles.names.gibeon' => 'थमा हुआ सूरज',
+			'games.battles.names.kishon' => 'सीसरा के रथ',
+			'games.battles.names.gideon' => 'गिदोन के तीन सौ',
+			'games.battles.names.jonathan' => 'योनातान और हथियार ढोनेवाला',
+			'games.battles.names.goliath' => 'दाऊद और गोलियत',
+			'games.battles.names.jehoshaphat' => 'यहोशापात के गायक',
+			'games.battles.names.nehemiah' => 'नहेम्याह की शहरपनाह',
+			'games.battles.places.redSea' => 'समुद्र के किनारे',
+			'games.battles.places.amalek' => 'रपीदीम',
+			'games.battles.places.jericho' => 'यरीहो',
+			'games.battles.places.gibeon' => 'गिबोन',
+			'games.battles.places.kishon' => 'कीशोन नदी',
+			'games.battles.places.gideon' => 'मोरे की तराई',
+			'games.battles.places.jonathan' => 'मिकमाश',
+			'games.battles.places.goliath' => 'एला की तराई',
+			'games.battles.places.jehoshaphat' => 'तकोआ का जंगल',
+			'games.battles.places.nehemiah' => 'यरूशलेम',
+			'games.battles.stories.redSea' => 'फ़िरौन अपने सब रथ लेकर आ रहा है, और सामने समुद्र रास्ता रोके है। मूसा हाथ बढ़ाता है: यहोवा पानी के बीच रास्ता खोल देता है।',
+			'games.battles.stories.amalek' => 'अमालेक मरुभूमि में आक्रमण करता है। यहोशू मैदान में लड़ता है; पहाड़ी पर हारून और हूर मूसा के हाथों को सम्भाले रहते हैं।',
+			'games.battles.stories.jericho' => 'नगर बंद है, उसकी शहरपनाह ऊँची है। सात दिन तक लोग उसके चारों ओर घूमते हैं, फिर जयजयकार करते हैं।',
+			'games.battles.stories.gibeon' => 'पाँच राजा गिबोन पर चढ़ाई करते हैं। यहोशू रात भर चलता है, और जीत मिलने तक सूरज थमा रहता है।',
+			'games.battles.stories.kishon' => 'सीसरा के पास लोहे के नौ सौ रथ हैं। दबोरा बाराक को बुलाती है, और कीशोन नदी रथों को बहा ले जाती है।',
+			'games.battles.stories.gideon' => 'वे बत्तीस हज़ार थे; यहोवा ने केवल तीन सौ को रखा, और उनके हाथों में नरसिंगे, घड़े और मशालें थीं।',
+			'games.battles.stories.jonathan' => 'केवल दो जन चट्टान पर चढ़कर पलिश्तियों की चौकी की ओर जाते हैं। यहोवा को कोई रुकावट नहीं: वह थोड़ों के द्वारा भी छुटकारा देता है और बहुतों के द्वारा भी।',
+			'games.battles.stories.goliath' => 'चालीस दिन से एक विशाल योद्धा इस्राएल की सेना को ललकार रहा है, और कोई निकलने का साहस नहीं करता। एक जवान चरवाहा अपना गोफन लिए आगे बढ़ता है।',
+			'games.battles.stories.jehoshaphat' => 'तीन सेनाएँ यहूदा पर चढ़ आती हैं। राजा गायकों को सैनिकों के आगे खड़ा करता है, और वे यहोवा की स्तुति करते हैं।',
+			'games.battles.stories.nehemiah' => 'शत्रु काम रुकवाना चाहते हैं। हर कोई एक हाथ से काम करता है और दूसरे में हथियार थामे रहता है।',
+			'games.battles.fight' => 'लड़ो',
+			'games.battles.again' => 'फिर से लड़ो',
+			'games.battles.next' => 'अगली लड़ाई',
+			'games.battles.map' => 'नक्शा देखो',
+			'games.battles.soon' => 'जल्द ही',
+			'games.battles.count' => ({required Object total, required Object n}) => '${total} में से ${n}',
+			'games.battles.lockedText' => ({required Object name}) => 'पहले “${name}” जीतो।',
+			'games.battles.soonText' => 'यह लड़ाई जल्द ही आ रही है।',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, लड़ाई खुली है',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, लड़ाई जीत ली',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, लड़ाई बंद है',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, जल्द ही',
+			'games.battles.amalek.opening' => 'मूसा पहाड़ी पर चढ़ता है…',
+			'games.battles.amalek.how' => 'मूसा के हाथ उठाने के लिए दोनों ओर एक-एक उँगली रखो। उठा हुआ हाथ इस्राएल को आगे बढ़ाता है; नीचे गिरा हाथ अमालेक को आगे आने देता है। बाँह गिरने से पहले उसे आराम दो।',
+			'games.battles.amalek.start' => 'पहाड़ी पर चढ़ो',
+			'games.battles.amalek.hold' => 'दोनों ओर एक-एक उँगली रखे रहो',
+			'games.battles.amalek.rest' => 'बाँह कमज़ोर पड़ रही है: थोड़ी देर छोड़ दो',
+			'games.battles.amalek.spent' => 'यह बाँह अब और नहीं सह सकती',
+			'games.battles.amalek.chargeLeft' => 'अमालेक बाईं ओर से धावा करता है',
+			'games.battles.amalek.chargeRight' => 'अमालेक दाईं ओर से धावा करता है',
+			'games.battles.amalek.last' => 'अंतिम धावा: दोनों हाथ उठाओ!',
+			'games.battles.amalek.broken' => 'पंक्ति टूटती है, यहोशू उसे सँभालता है',
+			'games.battles.amalek.upheld' => 'हारून और हूर उसके हाथ सम्भाले हैं',
+			'games.battles.amalek.day' => 'सूरज ढल रहा है, उसके डूबने तक डटे रहो',
+			'games.battles.amalek.leftHand' => 'मूसा का बायाँ हाथ',
+			'games.battles.amalek.rightHand' => 'मूसा का दाहिना हाथ',
+			'games.battles.amalek.won' => 'अमालेक हार गया',
+			'games.battles.amalek.lost' => 'हाथ फिर उठाओ',
+			'games.battles.amalek.lostText' => 'उसके हाथ भारी हो गए और इस्राएल पीछे हट गया। एक बाँह को आराम दो जब दूसरी थामे रहे।',
+			'games.battles.jericho.opening' => 'यरीहो पर सुबह हो रही है…',
+			'games.battles.jericho.how' => 'जब सुनहरा सुर घेरे में पहुँचे, तब स्क्रीन छुओ: सातों नरसिंगे एक साथ बजते हैं। लंबे सुर पर उँगली रखे रहो। चुप्पी के समय कुछ मत छुओ।',
+			'games.battles.jericho.start' => 'चलना शुरू करो',
+			'games.battles.jericho.touch' => 'सुर घेरे में पहुँचे तब छुओ',
+			'games.battles.jericho.hold' => 'अंत तक उँगली रखे रहो',
+			'games.battles.jericho.silence' => 'चुप्पी: एक शब्द भी नहीं',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'चक्कर ${n}, कुल ${total}',
+			'games.battles.jericho.seventh' => 'सातवाँ चक्कर',
+			'games.battles.jericho.spoke' => 'चुप! एक शब्द भी नहीं',
+			'games.battles.jericho.tooSoon' => 'यहोशू की आज्ञा की राह देखो',
+			'games.battles.jericho.wait' => 'कोई आवाज़ नहीं… यहोशू की राह देखो',
+			'games.battles.jericho.shout' => 'जयजयकार करो! उँगली रखे रहो',
+			'games.battles.jericho.broken' => 'नरसिंगे अब एक साथ नहीं',
+			'games.battles.jericho.unison' => 'नरसिंगों का मेल',
+			'games.battles.jericho.sound' => 'नरसिंगा फूँको',
+			'games.battles.jericho.won' => 'शहरपनाह गिर गई',
+			'games.battles.jericho.lost' => 'फिर से कदम मिलाओ',
+			'games.battles.jericho.lostText' => 'नरसिंगे एक साथ नहीं बज रहे थे। लोगों के कदम सुनो और उनके साथ फूँको।',
+			'games.battles.goliath.opening' => 'दोनों सेनाएँ आमने-सामने खड़ी हैं…',
+			'games.battles.goliath.how' => 'पाँच चिकने पत्थर चुनो। फिर उँगली दबाए रखकर गोफन घुमाओ, गोलियत के माथे पर निशाना साधो और छोड़ दो।',
+			'games.battles.goliath.start' => 'नदी पर जाओ',
+			'games.battles.goliath.choose' => 'पाँच चिकने पत्थर चुनो',
+			'games.battles.goliath.rough' => 'यह खुरदरा है: टेढ़ा उड़ेगा',
+			'games.battles.goliath.hold' => 'गोफन घुमाने के लिए उँगली दबाए रखो',
+			'games.battles.goliath.aim' => 'माथे पर निशाना साधो, फिर छोड़ो',
+			'games.battles.goliath.dodge' => 'भाले से बचने के लिए एक ओर स्वाइप करो',
+			'games.battles.goliath.shield' => 'ढाल! उसके हटने तक रुको',
+			'games.battles.goliath.armour' => 'कवच! माथे पर निशाना साधो',
+			'games.battles.goliath.missed' => 'चूक गया',
+			'games.battles.goliath.hit' => 'लग गया! जब वह भाला फेंके, जगह बदलो',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पत्थर बचा है', other: '${n} पत्थर बचे हैं', ), 
+			'games.battles.goliath.won' => 'गोलियत गिर गया',
+			'games.battles.goliath.lost' => 'उठो, दाऊद',
+			'games.battles.goliath.lostStones' => 'पत्थर ख़त्म हो गए',
+			'games.battles.goliath.lostText' => 'यहोवा तलवार या भाले के द्वारा छुटकारा नहीं देता। अपना गोफन फिर उठाओ।',
+			'games.battles.goliath.again' => 'गोलियत का सामना करो',
+			'games.battles.pause' => 'रोको',
+			'games.battles.mute' => 'आवाज़ बंद करो',
+			'games.battles.unmute' => 'आवाज़ चालू करो',
+			'games.battles.paused' => 'रुका हुआ',
+			'games.battles.resume' => 'जारी रखो',
+			'games.battles.unsupported' => 'यह खेल इस फ़ोन पर नहीं चलता',
+			'games.battles.unsupportedText' => ({required Object game}) => 'इसका ग्राफ़िक्स चिप इस दृश्य को 3D में नहीं बना सकता। “${game}” हर फ़ोन पर चलता है।',
+			'games.battles.openOther' => ({required Object game}) => '“${game}” खोलो',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} दिल', other: '${n} दिल', ), 
 			'sheetImport.title' => 'Excel से आयात करो',
 			'sheetImport.intro' => 'पिछले दिन एक साथ भरो: एक Excel फ़ाइल, हर दिन की एक पंक्ति। जिस दिन की रिपोर्ट पहले से है, वह कभी नहीं बदली जाती।',
@@ -10180,6 +10471,8 @@ extension on TranslationsHi {
 			'tour.steps.teachingsCategories.title' => 'विषय',
 			'tour.steps.teachingsCategories.text' => 'एक विषय से दूसरे पर जाओ; “डाउनलोड किए गए” तुम्हारे संदेशों को बिना नेटवर्क के सुनने के लिए रखता है।',
 			'tour.steps.ministryNations.title' => 'राष्ट्र',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.ministryNations.text' => 'उन राष्ट्रों का ग्लोब घुमाओ जहाँ यह कार्य मौजूद है, और हर एक के लिए प्रार्थना करो।',
 			'tour.steps.ministryLives.title' => 'हमारे संस्थापक और अगुवा',
 			'tour.steps.ministryLives.text' => 'उनका जीवन, उनकी मुख्य तिथियाँ और परमेश्वर ने उनके द्वारा क्या किया।',

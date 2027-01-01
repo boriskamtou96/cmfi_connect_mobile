@@ -2611,6 +2611,8 @@ class _Translations$games$ko extends Translations$games$fr {
 	@override String get flightNext => '다른 말씀';
 	@override String get flightDone => '완료';
 	@override late final _Translations$games$journey$ko journey = _Translations$games$journey$ko._(_root);
+	@override late final _Translations$games$crossing$ko crossing = _Translations$games$crossing$ko._(_root);
+	@override late final _Translations$games$battles$ko battles = _Translations$games$battles$ko._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '하트 ${n}개',
 	);
@@ -5326,6 +5328,96 @@ class _Translations$games$journey$ko extends Translations$games$journey$fr {
 	@override String kept({required Object total, required Object n}) => '${total}개 중 ${n}개';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$ko extends Translations$games$crossing$fr {
+	_Translations$games$crossing$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '홍해를 건너다';
+	@override String get how => '왼쪽이나 오른쪽으로 밀어 길을 바꾸고, 위로 밀어 뛰어오르세요. 말씀의 단어를 순서대로 모으세요.';
+	@override String get start => '바다 건너기';
+	@override String get opening => '바다가 갈라지고 있어요…';
+	@override String get wrong => '이어지는 말이 아니에요';
+	@override String get missed => '그 단어는 앞에서 다시 나와요';
+	@override String get arrived => '건너편';
+	@override String get again => '다시 건너기';
+	@override String get fallen => '달리기가 여기서 끝났어요';
+	@override String found({required Object total, required Object n}) => '찾은 말씀 조각: ${total}개 중 ${n}개';
+}
+
+// Path: games.battles
+class _Translations$games$battles$ko extends Translations$games$battles$fr {
+	_Translations$games$battles$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '이스라엘의 전투';
+	@override String get card => '성경 속 전투를 3D로 만나 보세요';
+	@override String get subtitle => '여호와께서 자기 백성을 위해 싸우시는 열 번의 전투';
+	@override Map<String, String> get names => {
+		'redSea': '홍해',
+		'amalek': '들어 올린 손',
+		'jericho': '여리고 성벽',
+		'gibeon': '멈춰 선 태양',
+		'kishon': '시스라의 병거',
+		'gideon': '기드온의 삼백 용사',
+		'jonathan': '요나단과 무기 든 소년',
+		'goliath': '다윗과 골리앗',
+		'jehoshaphat': '여호사밧의 찬양대',
+		'nehemiah': '느헤미야의 성벽',
+	};
+	@override Map<String, String> get places => {
+		'redSea': '바닷가',
+		'amalek': '르비딤',
+		'jericho': '여리고',
+		'gibeon': '기브온',
+		'kishon': '기손 강',
+		'gideon': '모레 산 골짜기',
+		'jonathan': '믹마스',
+		'goliath': '엘라 골짜기',
+		'jehoshaphat': '드고아 들',
+		'nehemiah': '예루살렘',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': '바로가 모든 병거를 이끌고 쫓아왔고, 앞은 바다로 막혀 있었어요. 모세가 손을 내밀자 여호와께서 물 가운데로 길을 내셨어요.',
+		'amalek': '광야에서 아말렉이 공격해 왔어요. 여호수아는 들에서 싸우고, 산꼭대기에서는 아론과 훌이 모세의 손을 붙들어 주었어요.',
+		'jericho': '성문은 굳게 닫혔고 성벽은 높았어요. 백성은 이레 동안 성을 돈 뒤 크게 외쳤어요.',
+		'gibeon': '다섯 왕이 기브온을 치러 올라왔어요. 여호수아는 밤새 행군했고, 이길 때까지 태양이 멈춰 섰어요.',
+		'kishon': '시스라에게는 철 병거 구백 대가 있었어요. 드보라가 바락을 불렀고, 기손 강이 병거들을 휩쓸어 갔어요.',
+		'gideon': '삼만 이천 명 가운데 여호와께서는 삼백 명만 남기셨어요. 손에는 나팔과 항아리와 횃불뿐이었어요.',
+		'jonathan': '단 두 사람이 바위를 기어올라 블레셋 부대로 향했어요. 여호와의 구원은 사람이 많고 적음에 달려 있지 않아요.',
+		'goliath': '사십 일 동안 거인이 이스라엘 군대를 모욕했지만 아무도 나서지 못했어요. 그때 어린 목동이 물매를 들고 나아갔어요.',
+		'jehoshaphat': '세 군대가 유다로 쳐들어왔어요. 왕은 노래하는 사람들을 군사들 앞에 세웠고, 그들은 여호와를 찬양했어요.',
+		'nehemiah': '원수들은 공사를 막으려 했어요. 사람들은 한 손으로 일하고 다른 손에는 무기를 잡았어요.',
+	};
+	@override String get fight => '싸우기';
+	@override String get again => '다시 싸우기';
+	@override String get next => '다음 전투';
+	@override String get map => '지도 보기';
+	@override String get soon => '곧 나와요';
+	@override String count({required Object total, required Object n}) => '${total}개 중 ${n}개';
+	@override String lockedText({required Object name}) => '먼저 ‘${name}’ 전투에서 이기세요.';
+	@override String get soonText => '이 전투는 곧 나와요.';
+	@override String openLabel({required Object name}) => '${name}, 할 수 있는 전투';
+	@override String wonLabel({required Object name}) => '${name}, 이긴 전투';
+	@override String lockedLabel({required Object name}) => '${name}, 잠긴 전투';
+	@override String soonLabel({required Object name}) => '${name}, 곧 나와요';
+	@override late final _Translations$games$battles$amalek$ko amalek = _Translations$games$battles$amalek$ko._(_root);
+	@override late final _Translations$games$battles$jericho$ko jericho = _Translations$games$battles$jericho$ko._(_root);
+	@override late final _Translations$games$battles$goliath$ko goliath = _Translations$games$battles$goliath$ko._(_root);
+	@override String get pause => '일시정지';
+	@override String get mute => '소리 끄기';
+	@override String get unmute => '소리 켜기';
+	@override String get paused => '일시정지됨';
+	@override String get resume => '계속하기';
+	@override String get unsupported => '이 게임은 이 휴대폰에서 실행되지 않아요';
+	@override String unsupportedText({required Object game}) => '그래픽 칩이 이 장면을 3D로 그릴 수 없어요. ‘${game}’은 어디서나 할 수 있어요.';
+	@override String openOther({required Object game}) => '‘${game}’ 열기';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$ko extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -6074,6 +6166,88 @@ class _Translations$journey$steps$firstEncouragement$ko extends Translations$jou
 	// Translations
 	@override String get title => '격려자';
 	@override String get text => '제자에게 격려의 말을 보내세요.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$ko extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => '모세가 산꼭대기로 올라가요…';
+	@override String get how => '양쪽에 손가락을 하나씩 대고 모세의 손을 들어 올리세요. 손이 올라가면 이스라엘이 나아가고, 내려오면 아말렉이 나아와요. 팔이 떨어지기 전에 쉬게 해 주세요.';
+	@override String get start => '산꼭대기로 올라가기';
+	@override String get hold => '양쪽에 손가락을 하나씩 대고 있으세요';
+	@override String get rest => '팔에 힘이 빠져요. 잠시 놓아 주세요';
+	@override String get spent => '이 팔은 더 버틸 수 없어요';
+	@override String get chargeLeft => '왼쪽에서 아말렉이 달려들어요';
+	@override String get chargeRight => '오른쪽에서 아말렉이 달려들어요';
+	@override String get last => '마지막 공격이에요. 두 손을 드세요!';
+	@override String get broken => '대열이 밀리고 여호수아가 다시 모아요';
+	@override String get upheld => '아론과 훌이 그의 손을 붙들어요';
+	@override String get day => '해가 지고 있어요. 해 질 때까지 버티세요';
+	@override String get leftHand => '모세의 왼손';
+	@override String get rightHand => '모세의 오른손';
+	@override String get won => '아말렉이 패했어요';
+	@override String get lost => '다시 손을 드세요';
+	@override String get lostText => '모세의 손이 무거워져 이스라엘이 물러났어요. 한 팔이 버티는 동안 다른 팔을 쉬게 하세요.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$ko extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => '여리고에 날이 밝아요…';
+	@override String get how => '금빛 음표가 원에 닿으면 화면을 누르세요. 일곱 나팔이 함께 울려요. 긴 음표에서는 손가락을 떼지 마세요. 침묵할 때는 아무것도 건드리지 마세요.';
+	@override String get start => '행진하기';
+	@override String get touch => '음표가 원에 닿으면 누르세요';
+	@override String get hold => '끝까지 손가락을 떼지 마세요';
+	@override String get silence => '침묵: 한마디도 하지 마세요';
+	@override String round({required Object total, required Object n}) => '${total}바퀴 중 ${n}바퀴';
+	@override String get seventh => '일곱째 바퀴';
+	@override String get spoke => '쉿! 한마디도 하지 마세요';
+	@override String get tooSoon => '여호수아의 명령을 기다리세요';
+	@override String get wait => '아무 소리도 없어요… 여호수아를 기다리세요';
+	@override String get shout => '외치세요! 손가락을 떼지 마세요';
+	@override String get broken => '나팔 소리가 흩어졌어요';
+	@override String get unison => '나팔 소리의 어울림';
+	@override String get sound => '나팔 불기';
+	@override String get won => '성벽이 무너졌어요';
+	@override String get lost => '다시 발을 맞추세요';
+	@override String get lostText => '나팔 소리가 더는 함께 울리지 않았어요. 백성의 발걸음을 듣고 함께 부세요.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$ko extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => '두 군대가 마주 서 있어요…';
+	@override String get how => '매끄러운 돌 다섯 개를 고르세요. 그다음 손가락을 누른 채 물매를 돌리고, 거인의 이마를 겨냥해 손을 떼세요.';
+	@override String get start => '시내로 내려가기';
+	@override String get choose => '매끄러운 돌 다섯 개를 고르세요';
+	@override String get rough => '이 돌은 거칠어서 똑바로 날아가지 않아요';
+	@override String get hold => '손가락을 누른 채 물매를 돌리세요';
+	@override String get aim => '이마를 겨냥하고 손을 떼세요';
+	@override String get dodge => '옆으로 밀어 창을 피하세요';
+	@override String get shield => '방패예요! 비켜날 때까지 기다리세요';
+	@override String get armour => '갑옷이에요! 이마를 겨냥하세요';
+	@override String get missed => '빗나갔어요';
+	@override String get hit => '맞혔어요! 창을 던질 때 자리를 옮기세요';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '돌이 ${n}개 남았어요',
+	);
+	@override String get won => '골리앗이 쓰러졌어요';
+	@override String get lost => '일어나요, 다윗';
+	@override String get lostStones => '돌이 다 떨어졌어요';
+	@override String get lostText => '여호와의 구원은 칼과 창에 있지 않아요. 다시 물매를 잡으세요.';
+	@override String get again => '골리앗과 맞서기';
 }
 
 // Path: tour.steps.homeDay
@@ -9917,6 +10091,122 @@ extension on TranslationsKo {
 			'games.journey.open' => ({required Object place}) => '${place}, 할 수 있는 단계',
 			'games.journey.done' => ({required Object place}) => '${place}, 통과한 단계',
 			'games.journey.kept' => ({required Object total, required Object n}) => '${total}개 중 ${n}개',
+			'games.crossing.title' => '홍해를 건너다',
+			'games.crossing.how' => '왼쪽이나 오른쪽으로 밀어 길을 바꾸고, 위로 밀어 뛰어오르세요. 말씀의 단어를 순서대로 모으세요.',
+			'games.crossing.start' => '바다 건너기',
+			'games.crossing.opening' => '바다가 갈라지고 있어요…',
+			'games.crossing.wrong' => '이어지는 말이 아니에요',
+			'games.crossing.missed' => '그 단어는 앞에서 다시 나와요',
+			'games.crossing.arrived' => '건너편',
+			'games.crossing.again' => '다시 건너기',
+			'games.crossing.fallen' => '달리기가 여기서 끝났어요',
+			'games.crossing.found' => ({required Object total, required Object n}) => '찾은 말씀 조각: ${total}개 중 ${n}개',
+			'games.battles.title' => '이스라엘의 전투',
+			'games.battles.card' => '성경 속 전투를 3D로 만나 보세요',
+			'games.battles.subtitle' => '여호와께서 자기 백성을 위해 싸우시는 열 번의 전투',
+			'games.battles.names.redSea' => '홍해',
+			'games.battles.names.amalek' => '들어 올린 손',
+			'games.battles.names.jericho' => '여리고 성벽',
+			'games.battles.names.gibeon' => '멈춰 선 태양',
+			'games.battles.names.kishon' => '시스라의 병거',
+			'games.battles.names.gideon' => '기드온의 삼백 용사',
+			'games.battles.names.jonathan' => '요나단과 무기 든 소년',
+			'games.battles.names.goliath' => '다윗과 골리앗',
+			'games.battles.names.jehoshaphat' => '여호사밧의 찬양대',
+			'games.battles.names.nehemiah' => '느헤미야의 성벽',
+			'games.battles.places.redSea' => '바닷가',
+			'games.battles.places.amalek' => '르비딤',
+			'games.battles.places.jericho' => '여리고',
+			'games.battles.places.gibeon' => '기브온',
+			'games.battles.places.kishon' => '기손 강',
+			'games.battles.places.gideon' => '모레 산 골짜기',
+			'games.battles.places.jonathan' => '믹마스',
+			'games.battles.places.goliath' => '엘라 골짜기',
+			'games.battles.places.jehoshaphat' => '드고아 들',
+			'games.battles.places.nehemiah' => '예루살렘',
+			'games.battles.stories.redSea' => '바로가 모든 병거를 이끌고 쫓아왔고, 앞은 바다로 막혀 있었어요. 모세가 손을 내밀자 여호와께서 물 가운데로 길을 내셨어요.',
+			'games.battles.stories.amalek' => '광야에서 아말렉이 공격해 왔어요. 여호수아는 들에서 싸우고, 산꼭대기에서는 아론과 훌이 모세의 손을 붙들어 주었어요.',
+			'games.battles.stories.jericho' => '성문은 굳게 닫혔고 성벽은 높았어요. 백성은 이레 동안 성을 돈 뒤 크게 외쳤어요.',
+			'games.battles.stories.gibeon' => '다섯 왕이 기브온을 치러 올라왔어요. 여호수아는 밤새 행군했고, 이길 때까지 태양이 멈춰 섰어요.',
+			'games.battles.stories.kishon' => '시스라에게는 철 병거 구백 대가 있었어요. 드보라가 바락을 불렀고, 기손 강이 병거들을 휩쓸어 갔어요.',
+			'games.battles.stories.gideon' => '삼만 이천 명 가운데 여호와께서는 삼백 명만 남기셨어요. 손에는 나팔과 항아리와 횃불뿐이었어요.',
+			'games.battles.stories.jonathan' => '단 두 사람이 바위를 기어올라 블레셋 부대로 향했어요. 여호와의 구원은 사람이 많고 적음에 달려 있지 않아요.',
+			'games.battles.stories.goliath' => '사십 일 동안 거인이 이스라엘 군대를 모욕했지만 아무도 나서지 못했어요. 그때 어린 목동이 물매를 들고 나아갔어요.',
+			'games.battles.stories.jehoshaphat' => '세 군대가 유다로 쳐들어왔어요. 왕은 노래하는 사람들을 군사들 앞에 세웠고, 그들은 여호와를 찬양했어요.',
+			'games.battles.stories.nehemiah' => '원수들은 공사를 막으려 했어요. 사람들은 한 손으로 일하고 다른 손에는 무기를 잡았어요.',
+			'games.battles.fight' => '싸우기',
+			'games.battles.again' => '다시 싸우기',
+			'games.battles.next' => '다음 전투',
+			'games.battles.map' => '지도 보기',
+			'games.battles.soon' => '곧 나와요',
+			'games.battles.count' => ({required Object total, required Object n}) => '${total}개 중 ${n}개',
+			'games.battles.lockedText' => ({required Object name}) => '먼저 ‘${name}’ 전투에서 이기세요.',
+			'games.battles.soonText' => '이 전투는 곧 나와요.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, 할 수 있는 전투',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, 이긴 전투',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, 잠긴 전투',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, 곧 나와요',
+			'games.battles.amalek.opening' => '모세가 산꼭대기로 올라가요…',
+			'games.battles.amalek.how' => '양쪽에 손가락을 하나씩 대고 모세의 손을 들어 올리세요. 손이 올라가면 이스라엘이 나아가고, 내려오면 아말렉이 나아와요. 팔이 떨어지기 전에 쉬게 해 주세요.',
+			'games.battles.amalek.start' => '산꼭대기로 올라가기',
+			'games.battles.amalek.hold' => '양쪽에 손가락을 하나씩 대고 있으세요',
+			'games.battles.amalek.rest' => '팔에 힘이 빠져요. 잠시 놓아 주세요',
+			'games.battles.amalek.spent' => '이 팔은 더 버틸 수 없어요',
+			'games.battles.amalek.chargeLeft' => '왼쪽에서 아말렉이 달려들어요',
+			'games.battles.amalek.chargeRight' => '오른쪽에서 아말렉이 달려들어요',
+			'games.battles.amalek.last' => '마지막 공격이에요. 두 손을 드세요!',
+			'games.battles.amalek.broken' => '대열이 밀리고 여호수아가 다시 모아요',
+			'games.battles.amalek.upheld' => '아론과 훌이 그의 손을 붙들어요',
+			'games.battles.amalek.day' => '해가 지고 있어요. 해 질 때까지 버티세요',
+			'games.battles.amalek.leftHand' => '모세의 왼손',
+			'games.battles.amalek.rightHand' => '모세의 오른손',
+			'games.battles.amalek.won' => '아말렉이 패했어요',
+			'games.battles.amalek.lost' => '다시 손을 드세요',
+			'games.battles.amalek.lostText' => '모세의 손이 무거워져 이스라엘이 물러났어요. 한 팔이 버티는 동안 다른 팔을 쉬게 하세요.',
+			'games.battles.jericho.opening' => '여리고에 날이 밝아요…',
+			'games.battles.jericho.how' => '금빛 음표가 원에 닿으면 화면을 누르세요. 일곱 나팔이 함께 울려요. 긴 음표에서는 손가락을 떼지 마세요. 침묵할 때는 아무것도 건드리지 마세요.',
+			'games.battles.jericho.start' => '행진하기',
+			'games.battles.jericho.touch' => '음표가 원에 닿으면 누르세요',
+			'games.battles.jericho.hold' => '끝까지 손가락을 떼지 마세요',
+			'games.battles.jericho.silence' => '침묵: 한마디도 하지 마세요',
+			'games.battles.jericho.round' => ({required Object total, required Object n}) => '${total}바퀴 중 ${n}바퀴',
+			'games.battles.jericho.seventh' => '일곱째 바퀴',
+			'games.battles.jericho.spoke' => '쉿! 한마디도 하지 마세요',
+			'games.battles.jericho.tooSoon' => '여호수아의 명령을 기다리세요',
+			'games.battles.jericho.wait' => '아무 소리도 없어요… 여호수아를 기다리세요',
+			'games.battles.jericho.shout' => '외치세요! 손가락을 떼지 마세요',
+			'games.battles.jericho.broken' => '나팔 소리가 흩어졌어요',
+			'games.battles.jericho.unison' => '나팔 소리의 어울림',
+			'games.battles.jericho.sound' => '나팔 불기',
+			'games.battles.jericho.won' => '성벽이 무너졌어요',
+			'games.battles.jericho.lost' => '다시 발을 맞추세요',
+			'games.battles.jericho.lostText' => '나팔 소리가 더는 함께 울리지 않았어요. 백성의 발걸음을 듣고 함께 부세요.',
+			'games.battles.goliath.opening' => '두 군대가 마주 서 있어요…',
+			'games.battles.goliath.how' => '매끄러운 돌 다섯 개를 고르세요. 그다음 손가락을 누른 채 물매를 돌리고, 거인의 이마를 겨냥해 손을 떼세요.',
+			'games.battles.goliath.start' => '시내로 내려가기',
+			'games.battles.goliath.choose' => '매끄러운 돌 다섯 개를 고르세요',
+			'games.battles.goliath.rough' => '이 돌은 거칠어서 똑바로 날아가지 않아요',
+			'games.battles.goliath.hold' => '손가락을 누른 채 물매를 돌리세요',
+			'games.battles.goliath.aim' => '이마를 겨냥하고 손을 떼세요',
+			'games.battles.goliath.dodge' => '옆으로 밀어 창을 피하세요',
+			'games.battles.goliath.shield' => '방패예요! 비켜날 때까지 기다리세요',
+			'games.battles.goliath.armour' => '갑옷이에요! 이마를 겨냥하세요',
+			'games.battles.goliath.missed' => '빗나갔어요',
+			'games.battles.goliath.hit' => '맞혔어요! 창을 던질 때 자리를 옮기세요',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '돌이 ${n}개 남았어요', ), 
+			'games.battles.goliath.won' => '골리앗이 쓰러졌어요',
+			'games.battles.goliath.lost' => '일어나요, 다윗',
+			'games.battles.goliath.lostStones' => '돌이 다 떨어졌어요',
+			'games.battles.goliath.lostText' => '여호와의 구원은 칼과 창에 있지 않아요. 다시 물매를 잡으세요.',
+			'games.battles.goliath.again' => '골리앗과 맞서기',
+			'games.battles.pause' => '일시정지',
+			'games.battles.mute' => '소리 끄기',
+			'games.battles.unmute' => '소리 켜기',
+			'games.battles.paused' => '일시정지됨',
+			'games.battles.resume' => '계속하기',
+			'games.battles.unsupported' => '이 게임은 이 휴대폰에서 실행되지 않아요',
+			'games.battles.unsupportedText' => ({required Object game}) => '그래픽 칩이 이 장면을 3D로 그릴 수 없어요. ‘${game}’은 어디서나 할 수 있어요.',
+			'games.battles.openOther' => ({required Object game}) => '‘${game}’ 열기',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '하트 ${n}개', ), 
 			'sheetImport.title' => 'Excel에서 가져오기',
 			'sheetImport.intro' => '지난 날들을 한꺼번에 채워요. Excel 파일에 하루를 한 줄씩 적어 주세요. 이미 보고서가 있는 날은 절대 덮어쓰지 않아요.',
@@ -10026,6 +10316,8 @@ extension on TranslationsKo {
 			'tour.steps.prayerTogether.title' => '함께 기도해요',
 			'tour.steps.prayerTogether.text' => '끈질긴 기도 주제를 만들고 형제자매를 초대해 함께 품어 보세요.',
 			'tour.steps.hymnsBook.title' => '찬송가집',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsBook.text' => '표지를 밀거나 이름을 눌러 찬송가집을 바꾸세요. 모두 오프라인에서 작동해요.',
 			'tour.steps.hymnsNumber.title' => '번호로 이동',
 			'tour.steps.hymnsNumber.text' => '예배에서 알려 준 번호를 입력하면 찬송가가 열려요.',

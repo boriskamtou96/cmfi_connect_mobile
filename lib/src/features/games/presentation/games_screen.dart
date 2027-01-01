@@ -19,11 +19,13 @@ import '../../../core/widgets/error_view.dart';
 import '../../../core/widgets/tab_page.dart';
 import '../../../core/widgets/tour/space_tour.dart';
 import '../../../routing/app_router.dart';
+import '../application/battles.dart';
 import '../application/flight_journey.dart';
 import '../application/game_downloads.dart';
 import '../application/game_path.dart';
 import '../domain/flight_journey.dart';
 import '../domain/game.dart';
+import 'widgets/battles_card.dart';
 import 'widgets/game_chip.dart';
 import 'widgets/game_widgets.dart';
 
@@ -295,31 +297,40 @@ class _Path extends ConsumerWidget {
                   children: [
                     TourTarget(
                       step: TourStep.gamesExtras,
-                      child: _Extras(
-                        player: player,
-                        onDaily: () {
-                          if (player.dailyDone) {
-                            ref
-                                .read(toasterProvider)
-                                .of(context)
-                                .info(t.games.dailyDone);
-                            return;
-                          }
-                          context.router.push(
-                            LessonRoute(lessonId: dailyLessonId),
-                          );
-                        },
-                        onBoard: () =>
-                            context.router.push(const LeaderboardRoute()),
-                        onFlight: () =>
-                            context.router.push(const FlightJourneyRoute()),
-                        journey: ref.watch(flightJourneyProvider),
-                        offline: (
-                          kept: kept,
-                          loading: loading,
-                          lessons: lessonCount,
-                          onTap: offline,
-                        ),
+                      child: Column(
+                        children: [
+                          BattlesCard(
+                            progress: ref.watch(battlesProvider),
+                            onTap: () =>
+                                context.router.push(const BattlesRoute()),
+                          ),
+                          _Extras(
+                            player: player,
+                            onDaily: () {
+                              if (player.dailyDone) {
+                                ref
+                                    .read(toasterProvider)
+                                    .of(context)
+                                    .info(t.games.dailyDone);
+                                return;
+                              }
+                              context.router.push(
+                                LessonRoute(lessonId: dailyLessonId),
+                              );
+                            },
+                            onBoard: () =>
+                                context.router.push(const LeaderboardRoute()),
+                            onFlight: () =>
+                                context.router.push(const FlightJourneyRoute()),
+                            journey: ref.watch(flightJourneyProvider),
+                            offline: (
+                              kept: kept,
+                              loading: loading,
+                              lessons: lessonCount,
+                              onTap: offline,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     for (final (l, level) in path.levels.indexed) ...[

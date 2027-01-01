@@ -67,7 +67,7 @@ abstract class _$Souls extends $AsyncNotifier<List<Soul>> {
   FutureOr<List<Soul>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<List<Soul>>, List<Soul>>;
     final element =
         ref.element
@@ -77,7 +77,7 @@ abstract class _$Souls extends $AsyncNotifier<List<Soul>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -128,7 +128,7 @@ abstract class _$SoulsLock extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -138,6 +138,6 @@ abstract class _$SoulsLock extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

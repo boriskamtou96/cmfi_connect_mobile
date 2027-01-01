@@ -25,7 +25,7 @@ Sur un vrai téléphone, l'API locale se joint par l'adresse IP du Mac :
 flutter run --flavor dev --dart-define-from-file=.env --dart-define=API_BASE_URL=http://192.168.1.20:8080/v1
 ```
 
-Les deux flavors peuvent être installés côte à côte sur le même téléphone. Ils ont été générés par `flutter_flavorizr` (configuration dans `pubspec.yaml`).
+Les deux flavors peuvent être installés côte à côte sur le même téléphone. Ils ont été générés par `flutter_flavorizr` (configuration dans `pubspec.yaml` ; le paquet n'est plus dans l'app depuis Flutter 3.50 : l'ajouter le temps de les refaire).
 
 Firebase (notifications) : projets `cmfi-connect-dev` et `cmfi-connect`, apps déjà enregistrées (`lib/src/core/config/firebase_options.dart`).
 

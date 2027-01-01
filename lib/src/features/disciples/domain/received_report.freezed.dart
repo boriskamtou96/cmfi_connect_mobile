@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'received_report.dart';
@@ -9,6 +9,7 @@ part of 'received_report.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -30,16 +31,21 @@ $ReceivedReportCopyWith<ReceivedReport> get copyWith => _$ReceivedReportCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReceivedReport&&(identical(other.id, id) || other.id == id)&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.periodFrom, periodFrom) || other.periodFrom == periodFrom)&&(identical(other.periodTo, periodTo) || other.periodTo == periodTo)&&(identical(other.sentAt, sentAt) || other.sentAt == sentAt)&&(identical(other.readAt, readAt) || other.readAt == readAt)&&(identical(other.reply, reply) || other.reply == reply)&&(identical(other.repliedAt, repliedAt) || other.repliedAt == repliedAt));
+  final _this = this as ReceivedReport;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReceivedReport&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.authorityId, _this.authorityId) || other.authorityId == _this.authorityId)&&(identical(other.member, _this.member) || other.member == _this.member)&&(identical(other.periodFrom, _this.periodFrom) || other.periodFrom == _this.periodFrom)&&(identical(other.periodTo, _this.periodTo) || other.periodTo == _this.periodTo)&&(identical(other.sentAt, _this.sentAt) || other.sentAt == _this.sentAt)&&(identical(other.readAt, _this.readAt) || other.readAt == _this.readAt)&&(identical(other.reply, _this.reply) || other.reply == _this.reply)&&(identical(other.repliedAt, _this.repliedAt) || other.repliedAt == _this.repliedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,authorityId,member,periodFrom,periodTo,sentAt,readAt,reply,repliedAt);
+int get hashCode {
+  final _this = this as ReceivedReport;
+  return Object.hash(runtimeType,_this.id,_this.authorityId,_this.member,_this.periodFrom,_this.periodTo,_this.sentAt,_this.readAt,_this.reply,_this.repliedAt);
+}
 
 @override
 String toString() {
-  return 'ReceivedReport(id: $id, authorityId: $authorityId, member: $member, periodFrom: $periodFrom, periodTo: $periodTo, sentAt: $sentAt, readAt: $readAt, reply: $reply, repliedAt: $repliedAt)';
+  final _this = this as ReceivedReport;
+  return 'ReceivedReport(id: ${_this.id}, authorityId: ${_this.authorityId}, member: ${_this.member}, periodFrom: ${_this.periodFrom}, periodTo: ${_this.periodTo}, sentAt: ${_this.sentAt}, readAt: ${_this.readAt}, reply: ${_this.reply}, repliedAt: ${_this.repliedAt})';
 }
 
 
@@ -68,7 +74,7 @@ class _$ReceivedReportCopyWithImpl<$Res>
 /// Create a copy of ReceivedReport
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? authorityId = null,Object? member = null,Object? periodFrom = null,Object? periodTo = null,Object? sentAt = null,Object? readAt = freezed,Object? reply = null,Object? repliedAt = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ReceivedReport(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,authorityId: null == authorityId ? _self.authorityId : authorityId // ignore: cast_nullable_to_non_nullable
 as int,member: null == member ? _self.member : member // ignore: cast_nullable_to_non_nullable
@@ -256,16 +262,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReceivedReport&&(identical(other.id, id) || other.id == id)&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.periodFrom, periodFrom) || other.periodFrom == periodFrom)&&(identical(other.periodTo, periodTo) || other.periodTo == periodTo)&&(identical(other.sentAt, sentAt) || other.sentAt == sentAt)&&(identical(other.readAt, readAt) || other.readAt == readAt)&&(identical(other.reply, reply) || other.reply == reply)&&(identical(other.repliedAt, repliedAt) || other.repliedAt == repliedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReceivedReport&&(identical(other.id, id) || other.id == id)&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.periodFrom, periodFrom) || other.periodFrom == periodFrom)&&(identical(other.periodTo, periodTo) || other.periodTo == periodTo)&&(identical(other.sentAt, sentAt) || other.sentAt == sentAt)&&(identical(other.readAt, readAt) || other.readAt == readAt)&&(identical(other.reply, reply) || other.reply == reply)&&(identical(other.repliedAt, repliedAt) || other.repliedAt == repliedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,authorityId,member,periodFrom,periodTo,sentAt,readAt,reply,repliedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,authorityId,member,periodFrom,periodTo,sentAt,readAt,reply,repliedAt);
+}
 
 @override
 String toString() {
-  return 'ReceivedReport(id: $id, authorityId: $authorityId, member: $member, periodFrom: $periodFrom, periodTo: $periodTo, sentAt: $sentAt, readAt: $readAt, reply: $reply, repliedAt: $repliedAt)';
+    return 'ReceivedReport(id: $id, authorityId: $authorityId, member: $member, periodFrom: $periodFrom, periodTo: $periodTo, sentAt: $sentAt, readAt: $readAt, reply: $reply, repliedAt: $repliedAt)';
 }
 
 

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'event_draft.dart';
@@ -9,6 +9,7 @@ part of 'event_draft.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -29,16 +30,21 @@ $EventDraftCopyWith<EventDraft> get copyWith => _$EventDraftCopyWithImpl<EventDr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDraft&&(identical(other.title, title) || other.title == title)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.themeVerse, themeVerse) || other.themeVerse == themeVerse)&&(identical(other.description, description) || other.description == description)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.timeZone, timeZone) || other.timeZone == timeZone)&&(identical(other.venue, venue) || other.venue == venue)&&(identical(other.address, address) || other.address == address)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country)&&(identical(other.mapsUrl, mapsUrl) || other.mapsUrl == mapsUrl)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.posterId, posterId) || other.posterId == posterId)&&(identical(other.registrationOpen, registrationOpen) || other.registrationOpen == registrationOpen)&&(identical(other.registrationDeadline, registrationDeadline) || other.registrationDeadline == registrationDeadline)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.asksLodging, asksLodging) || other.asksLodging == asksLodging)&&(identical(other.asksDepartureCity, asksDepartureCity) || other.asksDepartureCity == asksDepartureCity)&&(identical(other.feeNote, feeNote) || other.feeNote == feeNote)&&(identical(other.priceAmount, priceAmount) || other.priceAmount == priceAmount)&&(identical(other.priceCurrency, priceCurrency) || other.priceCurrency == priceCurrency)&&(identical(other.status, status) || other.status == status));
+  final _this = this as EventDraft;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDraft&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.theme, _this.theme) || other.theme == _this.theme)&&(identical(other.themeVerse, _this.themeVerse) || other.themeVerse == _this.themeVerse)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.startsAt, _this.startsAt) || other.startsAt == _this.startsAt)&&(identical(other.endsAt, _this.endsAt) || other.endsAt == _this.endsAt)&&(identical(other.timeZone, _this.timeZone) || other.timeZone == _this.timeZone)&&(identical(other.venue, _this.venue) || other.venue == _this.venue)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.city, _this.city) || other.city == _this.city)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.mapsUrl, _this.mapsUrl) || other.mapsUrl == _this.mapsUrl)&&(identical(other.contactName, _this.contactName) || other.contactName == _this.contactName)&&(identical(other.contactPhone, _this.contactPhone) || other.contactPhone == _this.contactPhone)&&(identical(other.posterId, _this.posterId) || other.posterId == _this.posterId)&&(identical(other.registrationOpen, _this.registrationOpen) || other.registrationOpen == _this.registrationOpen)&&(identical(other.registrationDeadline, _this.registrationDeadline) || other.registrationDeadline == _this.registrationDeadline)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.asksLodging, _this.asksLodging) || other.asksLodging == _this.asksLodging)&&(identical(other.asksDepartureCity, _this.asksDepartureCity) || other.asksDepartureCity == _this.asksDepartureCity)&&(identical(other.feeNote, _this.feeNote) || other.feeNote == _this.feeNote)&&(identical(other.priceAmount, _this.priceAmount) || other.priceAmount == _this.priceAmount)&&(identical(other.priceCurrency, _this.priceCurrency) || other.priceCurrency == _this.priceCurrency)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,title,theme,themeVerse,description,startsAt,endsAt,timeZone,venue,address,city,country,mapsUrl,contactName,contactPhone,posterId,registrationOpen,registrationDeadline,capacity,asksLodging,asksDepartureCity,feeNote,priceAmount,priceCurrency,status]);
+int get hashCode {
+  final _this = this as EventDraft;
+  return Object.hashAll([runtimeType,_this.title,_this.theme,_this.themeVerse,_this.description,_this.startsAt,_this.endsAt,_this.timeZone,_this.venue,_this.address,_this.city,_this.country,_this.mapsUrl,_this.contactName,_this.contactPhone,_this.posterId,_this.registrationOpen,_this.registrationDeadline,_this.capacity,_this.asksLodging,_this.asksDepartureCity,_this.feeNote,_this.priceAmount,_this.priceCurrency,_this.status]);
+}
 
 @override
 String toString() {
-  return 'EventDraft(title: $title, theme: $theme, themeVerse: $themeVerse, description: $description, startsAt: $startsAt, endsAt: $endsAt, timeZone: $timeZone, venue: $venue, address: $address, city: $city, country: $country, mapsUrl: $mapsUrl, contactName: $contactName, contactPhone: $contactPhone, posterId: $posterId, registrationOpen: $registrationOpen, registrationDeadline: $registrationDeadline, capacity: $capacity, asksLodging: $asksLodging, asksDepartureCity: $asksDepartureCity, feeNote: $feeNote, priceAmount: $priceAmount, priceCurrency: $priceCurrency, status: $status)';
+  final _this = this as EventDraft;
+  return 'EventDraft(title: ${_this.title}, theme: ${_this.theme}, themeVerse: ${_this.themeVerse}, description: ${_this.description}, startsAt: ${_this.startsAt}, endsAt: ${_this.endsAt}, timeZone: ${_this.timeZone}, venue: ${_this.venue}, address: ${_this.address}, city: ${_this.city}, country: ${_this.country}, mapsUrl: ${_this.mapsUrl}, contactName: ${_this.contactName}, contactPhone: ${_this.contactPhone}, posterId: ${_this.posterId}, registrationOpen: ${_this.registrationOpen}, registrationDeadline: ${_this.registrationDeadline}, capacity: ${_this.capacity}, asksLodging: ${_this.asksLodging}, asksDepartureCity: ${_this.asksDepartureCity}, feeNote: ${_this.feeNote}, priceAmount: ${_this.priceAmount}, priceCurrency: ${_this.priceCurrency}, status: ${_this.status})';
 }
 
 
@@ -67,7 +73,7 @@ class _$EventDraftCopyWithImpl<$Res>
 /// Create a copy of EventDraft
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? title = null,Object? theme = null,Object? themeVerse = null,Object? description = null,Object? startsAt = null,Object? endsAt = null,Object? timeZone = null,Object? venue = null,Object? address = null,Object? city = null,Object? country = null,Object? mapsUrl = null,Object? contactName = null,Object? contactPhone = null,Object? posterId = freezed,Object? registrationOpen = null,Object? registrationDeadline = freezed,Object? capacity = freezed,Object? asksLodging = null,Object? asksDepartureCity = null,Object? feeNote = null,Object? priceAmount = freezed,Object? priceCurrency = null,Object? status = null,}) {
-  return _then(_self.copyWith(
+  return _then(EventDraft(
 title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
 as String,themeVerse: null == themeVerse ? _self.themeVerse : themeVerse // ignore: cast_nullable_to_non_nullable
@@ -275,16 +281,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDraft&&(identical(other.title, title) || other.title == title)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.themeVerse, themeVerse) || other.themeVerse == themeVerse)&&(identical(other.description, description) || other.description == description)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.timeZone, timeZone) || other.timeZone == timeZone)&&(identical(other.venue, venue) || other.venue == venue)&&(identical(other.address, address) || other.address == address)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country)&&(identical(other.mapsUrl, mapsUrl) || other.mapsUrl == mapsUrl)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.posterId, posterId) || other.posterId == posterId)&&(identical(other.registrationOpen, registrationOpen) || other.registrationOpen == registrationOpen)&&(identical(other.registrationDeadline, registrationDeadline) || other.registrationDeadline == registrationDeadline)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.asksLodging, asksLodging) || other.asksLodging == asksLodging)&&(identical(other.asksDepartureCity, asksDepartureCity) || other.asksDepartureCity == asksDepartureCity)&&(identical(other.feeNote, feeNote) || other.feeNote == feeNote)&&(identical(other.priceAmount, priceAmount) || other.priceAmount == priceAmount)&&(identical(other.priceCurrency, priceCurrency) || other.priceCurrency == priceCurrency)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDraft&&(identical(other.title, title) || other.title == title)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.themeVerse, themeVerse) || other.themeVerse == themeVerse)&&(identical(other.description, description) || other.description == description)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.timeZone, timeZone) || other.timeZone == timeZone)&&(identical(other.venue, venue) || other.venue == venue)&&(identical(other.address, address) || other.address == address)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country)&&(identical(other.mapsUrl, mapsUrl) || other.mapsUrl == mapsUrl)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.posterId, posterId) || other.posterId == posterId)&&(identical(other.registrationOpen, registrationOpen) || other.registrationOpen == registrationOpen)&&(identical(other.registrationDeadline, registrationDeadline) || other.registrationDeadline == registrationDeadline)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.asksLodging, asksLodging) || other.asksLodging == asksLodging)&&(identical(other.asksDepartureCity, asksDepartureCity) || other.asksDepartureCity == asksDepartureCity)&&(identical(other.feeNote, feeNote) || other.feeNote == feeNote)&&(identical(other.priceAmount, priceAmount) || other.priceAmount == priceAmount)&&(identical(other.priceCurrency, priceCurrency) || other.priceCurrency == priceCurrency)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,title,theme,themeVerse,description,startsAt,endsAt,timeZone,venue,address,city,country,mapsUrl,contactName,contactPhone,posterId,registrationOpen,registrationDeadline,capacity,asksLodging,asksDepartureCity,feeNote,priceAmount,priceCurrency,status]);
+int get hashCode {
+    return Object.hashAll([runtimeType,title,theme,themeVerse,description,startsAt,endsAt,timeZone,venue,address,city,country,mapsUrl,contactName,contactPhone,posterId,registrationOpen,registrationDeadline,capacity,asksLodging,asksDepartureCity,feeNote,priceAmount,priceCurrency,status]);
+}
 
 @override
 String toString() {
-  return 'EventDraft(title: $title, theme: $theme, themeVerse: $themeVerse, description: $description, startsAt: $startsAt, endsAt: $endsAt, timeZone: $timeZone, venue: $venue, address: $address, city: $city, country: $country, mapsUrl: $mapsUrl, contactName: $contactName, contactPhone: $contactPhone, posterId: $posterId, registrationOpen: $registrationOpen, registrationDeadline: $registrationDeadline, capacity: $capacity, asksLodging: $asksLodging, asksDepartureCity: $asksDepartureCity, feeNote: $feeNote, priceAmount: $priceAmount, priceCurrency: $priceCurrency, status: $status)';
+    return 'EventDraft(title: $title, theme: $theme, themeVerse: $themeVerse, description: $description, startsAt: $startsAt, endsAt: $endsAt, timeZone: $timeZone, venue: $venue, address: $address, city: $city, country: $country, mapsUrl: $mapsUrl, contactName: $contactName, contactPhone: $contactPhone, posterId: $posterId, registrationOpen: $registrationOpen, registrationDeadline: $registrationDeadline, capacity: $capacity, asksLodging: $asksLodging, asksDepartureCity: $asksDepartureCity, feeNote: $feeNote, priceAmount: $priceAmount, priceCurrency: $priceCurrency, status: $status)';
 }
 
 
@@ -362,16 +370,21 @@ $SessionDraftCopyWith<SessionDraft> get copyWith => _$SessionDraftCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionDraft&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.place, place) || other.place == place)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.hymns, hymns));
+  final _this = this as SessionDraft;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionDraft&&(identical(other.startsAt, _this.startsAt) || other.startsAt == _this.startsAt)&&(identical(other.endsAt, _this.endsAt) || other.endsAt == _this.endsAt)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.speaker, _this.speaker) || other.speaker == _this.speaker)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.hymns, _this.hymns));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,startsAt,endsAt,title,speaker,place,description,const DeepCollectionEquality().hash(hymns));
+int get hashCode {
+  final _this = this as SessionDraft;
+  return Object.hash(runtimeType,_this.startsAt,_this.endsAt,_this.title,_this.speaker,_this.place,_this.description,const DeepCollectionEquality().hash(_this.hymns));
+}
 
 @override
 String toString() {
-  return 'SessionDraft(startsAt: $startsAt, endsAt: $endsAt, title: $title, speaker: $speaker, place: $place, description: $description, hymns: $hymns)';
+  final _this = this as SessionDraft;
+  return 'SessionDraft(startsAt: ${_this.startsAt}, endsAt: ${_this.endsAt}, title: ${_this.title}, speaker: ${_this.speaker}, place: ${_this.place}, description: ${_this.description}, hymns: ${_this.hymns})';
 }
 
 
@@ -400,7 +413,7 @@ class _$SessionDraftCopyWithImpl<$Res>
 /// Create a copy of SessionDraft
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? startsAt = null,Object? endsAt = freezed,Object? title = null,Object? speaker = null,Object? place = null,Object? description = null,Object? hymns = null,}) {
-  return _then(_self.copyWith(
+  return _then(SessionDraft(
 startsAt: null == startsAt ? _self.startsAt : startsAt // ignore: cast_nullable_to_non_nullable
 as DateTime,endsAt: freezed == endsAt ? _self.endsAt : endsAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -549,7 +562,7 @@ return $default(_that.startsAt,_that.endsAt,_that.title,_that.speaker,_that.plac
 @JsonSerializable()
 
 class _SessionDraft implements SessionDraft {
-  const _SessionDraft({@UtcInstantConverter() required this.startsAt, @UtcInstantConverter() this.endsAt, required this.title, this.speaker = '', this.place = '', this.description = '', final  List<SessionHymn> hymns = const <SessionHymn>[]}): _hymns = hymns;
+  const _SessionDraft({@UtcInstantConverter() required this.startsAt, @UtcInstantConverter() this.endsAt, required this.title, this.speaker = '', this.place = '', this.description = '',  List<SessionHymn> hymns = const <SessionHymn>[]}): _hymns = hymns;
   factory _SessionDraft.fromJson(Map<String, dynamic> json) => _$SessionDraftFromJson(json);
 
 @override@UtcInstantConverter() final  DateTime startsAt;
@@ -579,16 +592,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionDraft&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.place, place) || other.place == place)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._hymns, _hymns));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionDraft&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.place, place) || other.place == place)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.hymns, _hymns));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,startsAt,endsAt,title,speaker,place,description,const DeepCollectionEquality().hash(_hymns));
+int get hashCode {
+    return Object.hash(runtimeType,startsAt,endsAt,title,speaker,place,description,const DeepCollectionEquality().hash(_hymns));
+}
 
 @override
 String toString() {
-  return 'SessionDraft(startsAt: $startsAt, endsAt: $endsAt, title: $title, speaker: $speaker, place: $place, description: $description, hymns: $hymns)';
+    return 'SessionDraft(startsAt: $startsAt, endsAt: $endsAt, title: $title, speaker: $speaker, place: $place, description: $description, hymns: $hymns)';
 }
 
 

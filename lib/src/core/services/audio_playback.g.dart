@@ -102,7 +102,7 @@ abstract class _$PlayerNow extends $Notifier<PlayerSnapshot> {
   PlayerSnapshot build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<PlayerSnapshot, PlayerSnapshot>;
     final element =
         ref.element
@@ -112,6 +112,6 @@ abstract class _$PlayerNow extends $Notifier<PlayerSnapshot> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

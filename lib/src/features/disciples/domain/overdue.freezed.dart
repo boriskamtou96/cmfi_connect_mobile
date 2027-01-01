@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'overdue.dart';
@@ -9,6 +9,7 @@ part of 'overdue.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -31,16 +32,21 @@ $OverdueCopyWith<Overdue> get copyWith => _$OverdueCopyWithImpl<Overdue>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Overdue&&(identical(other.days, days) || other.days == days)&&(identical(other.sharing, sharing) || other.sharing == sharing)&&(identical(other.notSharing, notSharing) || other.notSharing == notSharing)&&const DeepCollectionEquality().equals(other.overdue, overdue));
+  final _this = this as Overdue;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Overdue&&(identical(other.days, _this.days) || other.days == _this.days)&&(identical(other.sharing, _this.sharing) || other.sharing == _this.sharing)&&(identical(other.notSharing, _this.notSharing) || other.notSharing == _this.notSharing)&&const DeepCollectionEquality().equals(other.overdue, _this.overdue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,days,sharing,notSharing,const DeepCollectionEquality().hash(overdue));
+int get hashCode {
+  final _this = this as Overdue;
+  return Object.hash(runtimeType,_this.days,_this.sharing,_this.notSharing,const DeepCollectionEquality().hash(_this.overdue));
+}
 
 @override
 String toString() {
-  return 'Overdue(days: $days, sharing: $sharing, notSharing: $notSharing, overdue: $overdue)';
+  final _this = this as Overdue;
+  return 'Overdue(days: ${_this.days}, sharing: ${_this.sharing}, notSharing: ${_this.notSharing}, overdue: ${_this.overdue})';
 }
 
 
@@ -69,7 +75,7 @@ class _$OverdueCopyWithImpl<$Res>
 /// Create a copy of Overdue
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? days = null,Object? sharing = null,Object? notSharing = null,Object? overdue = null,}) {
-  return _then(_self.copyWith(
+  return _then(Overdue(
 days: null == days ? _self.days : days // ignore: cast_nullable_to_non_nullable
 as int,sharing: null == sharing ? _self.sharing : sharing // ignore: cast_nullable_to_non_nullable
 as int,notSharing: null == notSharing ? _self.notSharing : notSharing // ignore: cast_nullable_to_non_nullable
@@ -215,7 +221,7 @@ return $default(_that.days,_that.sharing,_that.notSharing,_that.overdue);case _:
 @JsonSerializable()
 
 class _Overdue implements Overdue {
-  const _Overdue({this.days = 3, this.sharing = 0, this.notSharing = 0, final  List<OverdueDisciple> overdue = const <OverdueDisciple>[]}): _overdue = overdue;
+  const _Overdue({this.days = 3, this.sharing = 0, this.notSharing = 0,  List<OverdueDisciple> overdue = const <OverdueDisciple>[]}): _overdue = overdue;
   factory _Overdue.fromJson(Map<String, dynamic> json) => _$OverdueFromJson(json);
 
 /// The threshold asked: no report for this many days.
@@ -245,16 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Overdue&&(identical(other.days, days) || other.days == days)&&(identical(other.sharing, sharing) || other.sharing == sharing)&&(identical(other.notSharing, notSharing) || other.notSharing == notSharing)&&const DeepCollectionEquality().equals(other._overdue, _overdue));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Overdue&&(identical(other.days, days) || other.days == days)&&(identical(other.sharing, sharing) || other.sharing == sharing)&&(identical(other.notSharing, notSharing) || other.notSharing == notSharing)&&const DeepCollectionEquality().equals(other.overdue, _overdue));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,days,sharing,notSharing,const DeepCollectionEquality().hash(_overdue));
+int get hashCode {
+    return Object.hash(runtimeType,days,sharing,notSharing,const DeepCollectionEquality().hash(_overdue));
+}
 
 @override
 String toString() {
-  return 'Overdue(days: $days, sharing: $sharing, notSharing: $notSharing, overdue: $overdue)';
+    return 'Overdue(days: $days, sharing: $sharing, notSharing: $notSharing, overdue: $overdue)';
 }
 
 
@@ -315,16 +323,21 @@ $OverdueDiscipleCopyWith<OverdueDisciple> get copyWith => _$OverdueDiscipleCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverdueDisciple&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.lastDay, lastDay) || other.lastDay == lastDay)&&(identical(other.daysSince, daysSince) || other.daysSince == daysSince)&&(identical(other.canNudge, canNudge) || other.canNudge == canNudge));
+  final _this = this as OverdueDisciple;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OverdueDisciple&&(identical(other.authorityId, _this.authorityId) || other.authorityId == _this.authorityId)&&(identical(other.member, _this.member) || other.member == _this.member)&&(identical(other.isDiscipleMaker, _this.isDiscipleMaker) || other.isDiscipleMaker == _this.isDiscipleMaker)&&(identical(other.lastDay, _this.lastDay) || other.lastDay == _this.lastDay)&&(identical(other.daysSince, _this.daysSince) || other.daysSince == _this.daysSince)&&(identical(other.canNudge, _this.canNudge) || other.canNudge == _this.canNudge));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,authorityId,member,isDiscipleMaker,lastDay,daysSince,canNudge);
+int get hashCode {
+  final _this = this as OverdueDisciple;
+  return Object.hash(runtimeType,_this.authorityId,_this.member,_this.isDiscipleMaker,_this.lastDay,_this.daysSince,_this.canNudge);
+}
 
 @override
 String toString() {
-  return 'OverdueDisciple(authorityId: $authorityId, member: $member, isDiscipleMaker: $isDiscipleMaker, lastDay: $lastDay, daysSince: $daysSince, canNudge: $canNudge)';
+  final _this = this as OverdueDisciple;
+  return 'OverdueDisciple(authorityId: ${_this.authorityId}, member: ${_this.member}, isDiscipleMaker: ${_this.isDiscipleMaker}, lastDay: ${_this.lastDay}, daysSince: ${_this.daysSince}, canNudge: ${_this.canNudge})';
 }
 
 
@@ -353,7 +366,7 @@ class _$OverdueDiscipleCopyWithImpl<$Res>
 /// Create a copy of OverdueDisciple
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? authorityId = null,Object? member = null,Object? isDiscipleMaker = null,Object? lastDay = freezed,Object? daysSince = freezed,Object? canNudge = null,}) {
-  return _then(_self.copyWith(
+  return _then(OverdueDisciple(
 authorityId: null == authorityId ? _self.authorityId : authorityId // ignore: cast_nullable_to_non_nullable
 as int,member: null == member ? _self.member : member // ignore: cast_nullable_to_non_nullable
 as MemberCard,isDiscipleMaker: null == isDiscipleMaker ? _self.isDiscipleMaker : isDiscipleMaker // ignore: cast_nullable_to_non_nullable
@@ -536,16 +549,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverdueDisciple&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.lastDay, lastDay) || other.lastDay == lastDay)&&(identical(other.daysSince, daysSince) || other.daysSince == daysSince)&&(identical(other.canNudge, canNudge) || other.canNudge == canNudge));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OverdueDisciple&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.lastDay, lastDay) || other.lastDay == lastDay)&&(identical(other.daysSince, daysSince) || other.daysSince == daysSince)&&(identical(other.canNudge, canNudge) || other.canNudge == canNudge));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,authorityId,member,isDiscipleMaker,lastDay,daysSince,canNudge);
+int get hashCode {
+    return Object.hash(runtimeType,authorityId,member,isDiscipleMaker,lastDay,daysSince,canNudge);
+}
 
 @override
 String toString() {
-  return 'OverdueDisciple(authorityId: $authorityId, member: $member, isDiscipleMaker: $isDiscipleMaker, lastDay: $lastDay, daysSince: $daysSince, canNudge: $canNudge)';
+    return 'OverdueDisciple(authorityId: $authorityId, member: $member, isDiscipleMaker: $isDiscipleMaker, lastDay: $lastDay, daysSince: $daysSince, canNudge: $canNudge)';
 }
 
 

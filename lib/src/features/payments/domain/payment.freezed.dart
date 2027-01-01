@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'payment.dart';
@@ -9,6 +9,7 @@ part of 'payment.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -31,16 +32,21 @@ $PaymentCopyWith<Payment> get copyWith => _$PaymentCopyWithImpl<Payment>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Payment&&(identical(other.id, id) || other.id == id)&&(identical(other.purpose, purpose) || other.purpose == purpose)&&(identical(other.status, status) || other.status == status)&&(identical(other.failureCode, failureCode) || other.failureCode == failureCode)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.people, people) || other.people == people)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.gatewayUrl, gatewayUrl) || other.gatewayUrl == gatewayUrl));
+  final _this = this as Payment;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Payment&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.purpose, _this.purpose) || other.purpose == _this.purpose)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.failureCode, _this.failureCode) || other.failureCode == _this.failureCode)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&(identical(other.provider, _this.provider) || other.provider == _this.provider)&&(identical(other.eventId, _this.eventId) || other.eventId == _this.eventId)&&(identical(other.people, _this.people) || other.people == _this.people)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.gatewayUrl, _this.gatewayUrl) || other.gatewayUrl == _this.gatewayUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,purpose,status,failureCode,amount,currency,provider,eventId,people,createdAt,gatewayUrl);
+int get hashCode {
+  final _this = this as Payment;
+  return Object.hash(runtimeType,_this.id,_this.purpose,_this.status,_this.failureCode,_this.amount,_this.currency,_this.provider,_this.eventId,_this.people,_this.createdAt,_this.gatewayUrl);
+}
 
 @override
 String toString() {
-  return 'Payment(id: $id, purpose: $purpose, status: $status, failureCode: $failureCode, amount: $amount, currency: $currency, provider: $provider, eventId: $eventId, people: $people, createdAt: $createdAt, gatewayUrl: $gatewayUrl)';
+  final _this = this as Payment;
+  return 'Payment(id: ${_this.id}, purpose: ${_this.purpose}, status: ${_this.status}, failureCode: ${_this.failureCode}, amount: ${_this.amount}, currency: ${_this.currency}, provider: ${_this.provider}, eventId: ${_this.eventId}, people: ${_this.people}, createdAt: ${_this.createdAt}, gatewayUrl: ${_this.gatewayUrl})';
 }
 
 
@@ -69,7 +75,7 @@ class _$PaymentCopyWithImpl<$Res>
 /// Create a copy of Payment
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? purpose = null,Object? status = null,Object? failureCode = null,Object? amount = null,Object? currency = null,Object? provider = null,Object? eventId = freezed,Object? people = null,Object? createdAt = freezed,Object? gatewayUrl = null,}) {
-  return _then(_self.copyWith(
+  return _then(Payment(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,purpose: null == purpose ? _self.purpose : purpose // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -253,16 +259,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Payment&&(identical(other.id, id) || other.id == id)&&(identical(other.purpose, purpose) || other.purpose == purpose)&&(identical(other.status, status) || other.status == status)&&(identical(other.failureCode, failureCode) || other.failureCode == failureCode)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.people, people) || other.people == people)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.gatewayUrl, gatewayUrl) || other.gatewayUrl == gatewayUrl));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Payment&&(identical(other.id, id) || other.id == id)&&(identical(other.purpose, purpose) || other.purpose == purpose)&&(identical(other.status, status) || other.status == status)&&(identical(other.failureCode, failureCode) || other.failureCode == failureCode)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.people, people) || other.people == people)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.gatewayUrl, gatewayUrl) || other.gatewayUrl == gatewayUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,purpose,status,failureCode,amount,currency,provider,eventId,people,createdAt,gatewayUrl);
+int get hashCode {
+    return Object.hash(runtimeType,id,purpose,status,failureCode,amount,currency,provider,eventId,people,createdAt,gatewayUrl);
+}
 
 @override
 String toString() {
-  return 'Payment(id: $id, purpose: $purpose, status: $status, failureCode: $failureCode, amount: $amount, currency: $currency, provider: $provider, eventId: $eventId, people: $people, createdAt: $createdAt, gatewayUrl: $gatewayUrl)';
+    return 'Payment(id: $id, purpose: $purpose, status: $status, failureCode: $failureCode, amount: $amount, currency: $currency, provider: $provider, eventId: $eventId, people: $people, createdAt: $createdAt, gatewayUrl: $gatewayUrl)';
 }
 
 
@@ -330,16 +338,21 @@ $PaymentOptionsCopyWith<PaymentOptions> get copyWith => _$PaymentOptionsCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PaymentOptions&&const DeepCollectionEquality().equals(other.countries, countries)&&(identical(other.cards, cards) || other.cards == cards)&&(identical(other.cardCurrency, cardCurrency) || other.cardCurrency == cardCurrency)&&(identical(other.cardMin, cardMin) || other.cardMin == cardMin)&&(identical(other.preferred, preferred) || other.preferred == preferred)&&const DeepCollectionEquality().equals(other.donations, donations));
+  final _this = this as PaymentOptions;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PaymentOptions&&const DeepCollectionEquality().equals(other.countries, _this.countries)&&(identical(other.cards, _this.cards) || other.cards == _this.cards)&&(identical(other.cardCurrency, _this.cardCurrency) || other.cardCurrency == _this.cardCurrency)&&(identical(other.cardMin, _this.cardMin) || other.cardMin == _this.cardMin)&&(identical(other.preferred, _this.preferred) || other.preferred == _this.preferred)&&const DeepCollectionEquality().equals(other.donations, _this.donations));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(countries),cards,cardCurrency,cardMin,preferred,const DeepCollectionEquality().hash(donations));
+int get hashCode {
+  final _this = this as PaymentOptions;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.countries),_this.cards,_this.cardCurrency,_this.cardMin,_this.preferred,const DeepCollectionEquality().hash(_this.donations));
+}
 
 @override
 String toString() {
-  return 'PaymentOptions(countries: $countries, cards: $cards, cardCurrency: $cardCurrency, cardMin: $cardMin, preferred: $preferred, donations: $donations)';
+  final _this = this as PaymentOptions;
+  return 'PaymentOptions(countries: ${_this.countries}, cards: ${_this.cards}, cardCurrency: ${_this.cardCurrency}, cardMin: ${_this.cardMin}, preferred: ${_this.preferred}, donations: ${_this.donations})';
 }
 
 
@@ -368,7 +381,7 @@ class _$PaymentOptionsCopyWithImpl<$Res>
 /// Create a copy of PaymentOptions
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? countries = null,Object? cards = null,Object? cardCurrency = null,Object? cardMin = null,Object? preferred = null,Object? donations = null,}) {
-  return _then(_self.copyWith(
+  return _then(PaymentOptions(
 countries: null == countries ? _self.countries : countries // ignore: cast_nullable_to_non_nullable
 as List<MobileMoneyCountry>,cards: null == cards ? _self.cards : cards // ignore: cast_nullable_to_non_nullable
 as bool,cardCurrency: null == cardCurrency ? _self.cardCurrency : cardCurrency // ignore: cast_nullable_to_non_nullable
@@ -516,7 +529,7 @@ return $default(_that.countries,_that.cards,_that.cardCurrency,_that.cardMin,_th
 @JsonSerializable()
 
 class _PaymentOptions extends PaymentOptions {
-  const _PaymentOptions({final  List<MobileMoneyCountry> countries = const <MobileMoneyCountry>[], this.cards = false, this.cardCurrency = 'XAF', this.cardMin = 0, this.preferred = 'mobile_money', final  List<DonationRule> donations = const <DonationRule>[]}): _countries = countries,_donations = donations,super._();
+  const _PaymentOptions({ List<MobileMoneyCountry> countries = const <MobileMoneyCountry>[], this.cards = false, this.cardCurrency = 'XAF', this.cardMin = 0, this.preferred = 'mobile_money',  List<DonationRule> donations = const <DonationRule>[]}): _countries = countries,_donations = donations,super._();
   factory _PaymentOptions.fromJson(Map<String, dynamic> json) => _$PaymentOptionsFromJson(json);
 
  final  List<MobileMoneyCountry> _countries;
@@ -554,16 +567,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PaymentOptions&&const DeepCollectionEquality().equals(other._countries, _countries)&&(identical(other.cards, cards) || other.cards == cards)&&(identical(other.cardCurrency, cardCurrency) || other.cardCurrency == cardCurrency)&&(identical(other.cardMin, cardMin) || other.cardMin == cardMin)&&(identical(other.preferred, preferred) || other.preferred == preferred)&&const DeepCollectionEquality().equals(other._donations, _donations));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PaymentOptions&&const DeepCollectionEquality().equals(other.countries, _countries)&&(identical(other.cards, cards) || other.cards == cards)&&(identical(other.cardCurrency, cardCurrency) || other.cardCurrency == cardCurrency)&&(identical(other.cardMin, cardMin) || other.cardMin == cardMin)&&(identical(other.preferred, preferred) || other.preferred == preferred)&&const DeepCollectionEquality().equals(other.donations, _donations));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_countries),cards,cardCurrency,cardMin,preferred,const DeepCollectionEquality().hash(_donations));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_countries),cards,cardCurrency,cardMin,preferred,const DeepCollectionEquality().hash(_donations));
+}
 
 @override
 String toString() {
-  return 'PaymentOptions(countries: $countries, cards: $cards, cardCurrency: $cardCurrency, cardMin: $cardMin, preferred: $preferred, donations: $donations)';
+    return 'PaymentOptions(countries: $countries, cards: $cards, cardCurrency: $cardCurrency, cardMin: $cardMin, preferred: $preferred, donations: $donations)';
 }
 
 
@@ -623,16 +638,21 @@ $DonationRuleCopyWith<DonationRule> get copyWith => _$DonationRuleCopyWithImpl<D
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DonationRule&&(identical(other.currency, currency) || other.currency == currency)&&const DeepCollectionEquality().equals(other.amounts, amounts)&&(identical(other.min, min) || other.min == min)&&(identical(other.cardMin, cardMin) || other.cardMin == cardMin)&&(identical(other.max, max) || other.max == max));
+  final _this = this as DonationRule;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DonationRule&&(identical(other.currency, _this.currency) || other.currency == _this.currency)&&const DeepCollectionEquality().equals(other.amounts, _this.amounts)&&(identical(other.min, _this.min) || other.min == _this.min)&&(identical(other.cardMin, _this.cardMin) || other.cardMin == _this.cardMin)&&(identical(other.max, _this.max) || other.max == _this.max));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,currency,const DeepCollectionEquality().hash(amounts),min,cardMin,max);
+int get hashCode {
+  final _this = this as DonationRule;
+  return Object.hash(runtimeType,_this.currency,const DeepCollectionEquality().hash(_this.amounts),_this.min,_this.cardMin,_this.max);
+}
 
 @override
 String toString() {
-  return 'DonationRule(currency: $currency, amounts: $amounts, min: $min, cardMin: $cardMin, max: $max)';
+  final _this = this as DonationRule;
+  return 'DonationRule(currency: ${_this.currency}, amounts: ${_this.amounts}, min: ${_this.min}, cardMin: ${_this.cardMin}, max: ${_this.max})';
 }
 
 
@@ -661,7 +681,7 @@ class _$DonationRuleCopyWithImpl<$Res>
 /// Create a copy of DonationRule
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? currency = null,Object? amounts = null,Object? min = null,Object? cardMin = null,Object? max = null,}) {
-  return _then(_self.copyWith(
+  return _then(DonationRule(
 currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,amounts: null == amounts ? _self.amounts : amounts // ignore: cast_nullable_to_non_nullable
 as List<int>,min: null == min ? _self.min : min // ignore: cast_nullable_to_non_nullable
@@ -808,7 +828,7 @@ return $default(_that.currency,_that.amounts,_that.min,_that.cardMin,_that.max);
 @JsonSerializable()
 
 class _DonationRule implements DonationRule {
-  const _DonationRule({required this.currency, required final  List<int> amounts, required this.min, required this.cardMin, required this.max}): _amounts = amounts;
+  const _DonationRule({required this.currency, required  List<int> amounts, required this.min, required this.cardMin, required this.max}): _amounts = amounts;
   factory _DonationRule.fromJson(Map<String, dynamic> json) => _$DonationRuleFromJson(json);
 
 @override final  String currency;
@@ -836,16 +856,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DonationRule&&(identical(other.currency, currency) || other.currency == currency)&&const DeepCollectionEquality().equals(other._amounts, _amounts)&&(identical(other.min, min) || other.min == min)&&(identical(other.cardMin, cardMin) || other.cardMin == cardMin)&&(identical(other.max, max) || other.max == max));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DonationRule&&(identical(other.currency, currency) || other.currency == currency)&&const DeepCollectionEquality().equals(other.amounts, _amounts)&&(identical(other.min, min) || other.min == min)&&(identical(other.cardMin, cardMin) || other.cardMin == cardMin)&&(identical(other.max, max) || other.max == max));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,currency,const DeepCollectionEquality().hash(_amounts),min,cardMin,max);
+int get hashCode {
+    return Object.hash(runtimeType,currency,const DeepCollectionEquality().hash(_amounts),min,cardMin,max);
+}
 
 @override
 String toString() {
-  return 'DonationRule(currency: $currency, amounts: $amounts, min: $min, cardMin: $cardMin, max: $max)';
+    return 'DonationRule(currency: $currency, amounts: $amounts, min: $min, cardMin: $cardMin, max: $max)';
 }
 
 
@@ -906,16 +928,21 @@ $MobileMoneyOperatorCopyWith<MobileMoneyOperator> get copyWith => _$MobileMoneyO
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MobileMoneyOperator&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.name, name) || other.name == name)&&(identical(other.logo, logo) || other.logo == logo)&&(identical(other.minAmount, minAmount) || other.minAmount == minAmount)&&(identical(other.maxAmount, maxAmount) || other.maxAmount == maxAmount)&&(identical(other.status, status) || other.status == status));
+  final _this = this as MobileMoneyOperator;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MobileMoneyOperator&&(identical(other.provider, _this.provider) || other.provider == _this.provider)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.logo, _this.logo) || other.logo == _this.logo)&&(identical(other.minAmount, _this.minAmount) || other.minAmount == _this.minAmount)&&(identical(other.maxAmount, _this.maxAmount) || other.maxAmount == _this.maxAmount)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,provider,name,logo,minAmount,maxAmount,status);
+int get hashCode {
+  final _this = this as MobileMoneyOperator;
+  return Object.hash(runtimeType,_this.provider,_this.name,_this.logo,_this.minAmount,_this.maxAmount,_this.status);
+}
 
 @override
 String toString() {
-  return 'MobileMoneyOperator(provider: $provider, name: $name, logo: $logo, minAmount: $minAmount, maxAmount: $maxAmount, status: $status)';
+  final _this = this as MobileMoneyOperator;
+  return 'MobileMoneyOperator(provider: ${_this.provider}, name: ${_this.name}, logo: ${_this.logo}, minAmount: ${_this.minAmount}, maxAmount: ${_this.maxAmount}, status: ${_this.status})';
 }
 
 
@@ -944,7 +971,7 @@ class _$MobileMoneyOperatorCopyWithImpl<$Res>
 /// Create a copy of MobileMoneyOperator
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? provider = null,Object? name = null,Object? logo = null,Object? minAmount = null,Object? maxAmount = null,Object? status = null,}) {
-  return _then(_self.copyWith(
+  return _then(MobileMoneyOperator(
 provider: null == provider ? _self.provider : provider // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,logo: null == logo ? _self.logo : logo // ignore: cast_nullable_to_non_nullable
@@ -1117,16 +1144,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MobileMoneyOperator&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.name, name) || other.name == name)&&(identical(other.logo, logo) || other.logo == logo)&&(identical(other.minAmount, minAmount) || other.minAmount == minAmount)&&(identical(other.maxAmount, maxAmount) || other.maxAmount == maxAmount)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MobileMoneyOperator&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.name, name) || other.name == name)&&(identical(other.logo, logo) || other.logo == logo)&&(identical(other.minAmount, minAmount) || other.minAmount == minAmount)&&(identical(other.maxAmount, maxAmount) || other.maxAmount == maxAmount)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,provider,name,logo,minAmount,maxAmount,status);
+int get hashCode {
+    return Object.hash(runtimeType,provider,name,logo,minAmount,maxAmount,status);
+}
 
 @override
 String toString() {
-  return 'MobileMoneyOperator(provider: $provider, name: $name, logo: $logo, minAmount: $minAmount, maxAmount: $maxAmount, status: $status)';
+    return 'MobileMoneyOperator(provider: $provider, name: $name, logo: $logo, minAmount: $minAmount, maxAmount: $maxAmount, status: $status)';
 }
 
 
@@ -1188,16 +1217,21 @@ $MobileMoneyCountryCopyWith<MobileMoneyCountry> get copyWith => _$MobileMoneyCou
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MobileMoneyCountry&&(identical(other.country, country) || other.country == country)&&const DeepCollectionEquality().equals(other.names, names)&&(identical(other.prefix, prefix) || other.prefix == prefix)&&const DeepCollectionEquality().equals(other.operators, operators));
+  final _this = this as MobileMoneyCountry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MobileMoneyCountry&&(identical(other.country, _this.country) || other.country == _this.country)&&const DeepCollectionEquality().equals(other.names, _this.names)&&(identical(other.prefix, _this.prefix) || other.prefix == _this.prefix)&&const DeepCollectionEquality().equals(other.operators, _this.operators));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,country,const DeepCollectionEquality().hash(names),prefix,const DeepCollectionEquality().hash(operators));
+int get hashCode {
+  final _this = this as MobileMoneyCountry;
+  return Object.hash(runtimeType,_this.country,const DeepCollectionEquality().hash(_this.names),_this.prefix,const DeepCollectionEquality().hash(_this.operators));
+}
 
 @override
 String toString() {
-  return 'MobileMoneyCountry(country: $country, names: $names, prefix: $prefix, operators: $operators)';
+  final _this = this as MobileMoneyCountry;
+  return 'MobileMoneyCountry(country: ${_this.country}, names: ${_this.names}, prefix: ${_this.prefix}, operators: ${_this.operators})';
 }
 
 
@@ -1226,7 +1260,7 @@ class _$MobileMoneyCountryCopyWithImpl<$Res>
 /// Create a copy of MobileMoneyCountry
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? country = null,Object? names = null,Object? prefix = null,Object? operators = null,}) {
-  return _then(_self.copyWith(
+  return _then(MobileMoneyCountry(
 country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as String,names: null == names ? _self.names : names // ignore: cast_nullable_to_non_nullable
 as Map<String, String>,prefix: null == prefix ? _self.prefix : prefix // ignore: cast_nullable_to_non_nullable
@@ -1372,7 +1406,7 @@ return $default(_that.country,_that.names,_that.prefix,_that.operators);case _:
 @JsonSerializable()
 
 class _MobileMoneyCountry extends MobileMoneyCountry {
-  const _MobileMoneyCountry({required this.country, final  Map<String, String> names = const <String, String>{}, this.prefix = '', @JsonKey(name: 'providers') final  List<MobileMoneyOperator> operators = const <MobileMoneyOperator>[]}): _names = names,_operators = operators,super._();
+  const _MobileMoneyCountry({required this.country,  Map<String, String> names = const <String, String>{}, this.prefix = '', @JsonKey(name: 'providers')  List<MobileMoneyOperator> operators = const <MobileMoneyOperator>[]}): _names = names,_operators = operators,super._();
   factory _MobileMoneyCountry.fromJson(Map<String, dynamic> json) => _$MobileMoneyCountryFromJson(json);
 
 /// CMR
@@ -1407,16 +1441,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MobileMoneyCountry&&(identical(other.country, country) || other.country == country)&&const DeepCollectionEquality().equals(other._names, _names)&&(identical(other.prefix, prefix) || other.prefix == prefix)&&const DeepCollectionEquality().equals(other._operators, _operators));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MobileMoneyCountry&&(identical(other.country, country) || other.country == country)&&const DeepCollectionEquality().equals(other.names, _names)&&(identical(other.prefix, prefix) || other.prefix == prefix)&&const DeepCollectionEquality().equals(other.operators, _operators));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,country,const DeepCollectionEquality().hash(_names),prefix,const DeepCollectionEquality().hash(_operators));
+int get hashCode {
+    return Object.hash(runtimeType,country,const DeepCollectionEquality().hash(_names),prefix,const DeepCollectionEquality().hash(_operators));
+}
 
 @override
 String toString() {
-  return 'MobileMoneyCountry(country: $country, names: $names, prefix: $prefix, operators: $operators)';
+    return 'MobileMoneyCountry(country: $country, names: $names, prefix: $prefix, operators: $operators)';
 }
 
 
@@ -1474,16 +1510,21 @@ $OperatorGuessCopyWith<OperatorGuess> get copyWith => _$OperatorGuessCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is OperatorGuess&&(identical(other.country, country) || other.country == country)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber));
+  final _this = this as OperatorGuess;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is OperatorGuess&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.provider, _this.provider) || other.provider == _this.provider)&&(identical(other.phoneNumber, _this.phoneNumber) || other.phoneNumber == _this.phoneNumber));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,country,provider,phoneNumber);
+int get hashCode {
+  final _this = this as OperatorGuess;
+  return Object.hash(runtimeType,_this.country,_this.provider,_this.phoneNumber);
+}
 
 @override
 String toString() {
-  return 'OperatorGuess(country: $country, provider: $provider, phoneNumber: $phoneNumber)';
+  final _this = this as OperatorGuess;
+  return 'OperatorGuess(country: ${_this.country}, provider: ${_this.provider}, phoneNumber: ${_this.phoneNumber})';
 }
 
 
@@ -1512,7 +1553,7 @@ class _$OperatorGuessCopyWithImpl<$Res>
 /// Create a copy of OperatorGuess
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? country = null,Object? provider = null,Object? phoneNumber = null,}) {
-  return _then(_self.copyWith(
+  return _then(OperatorGuess(
 country: null == country ? _self.country : country // ignore: cast_nullable_to_non_nullable
 as String,provider: null == provider ? _self.provider : provider // ignore: cast_nullable_to_non_nullable
 as String,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
@@ -1677,16 +1718,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OperatorGuess&&(identical(other.country, country) || other.country == country)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _OperatorGuess&&(identical(other.country, country) || other.country == country)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,country,provider,phoneNumber);
+int get hashCode {
+    return Object.hash(runtimeType,country,provider,phoneNumber);
+}
 
 @override
 String toString() {
-  return 'OperatorGuess(country: $country, provider: $provider, phoneNumber: $phoneNumber)';
+    return 'OperatorGuess(country: $country, provider: $provider, phoneNumber: $phoneNumber)';
 }
 
 

@@ -1,7 +1,22 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'game_sounds.g.dart';
+
+/// How the sounds of the games live with the phone: silent when it is on
+/// silent, mixed with the music of other apps.
+///
+/// On iOS the « ambient » category does both by itself. Asking for
+/// [AudioContextConfigFocus.mixWithOthers] as well is refused by audioplayers
+/// (an assertion): no sound came at all in a debug build.
+AudioContext gameAudioContext() => AudioContext(
+  android: AudioContextConfig(
+    focus: AudioContextConfigFocus.mixWithOthers,
+    respectSilence: true,
+  ).buildAndroid(),
+  iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient),
+);
 
 /// The short sounds of the games: a lesson done, a level done. Bell-like
 /// notes made for the app (assets/sounds/games, synthesized, no sample).
@@ -18,16 +33,11 @@ class GameSounds {
   Future<void> lessonDone({bool level = false}) async {
     try {
       final player = _player ??= AudioPlayer(playerId: 'games');
-      await player.setAudioContext(
-        AudioContextConfig(
-          focus: AudioContextConfigFocus.mixWithOthers,
-          // the « ambient » category on iOS: nothing on silent
-          respectSilence: true,
-        ).build(),
-      );
+      await player.setAudioContext(gameAudioContext());
       await player.play(AssetSource(level ? _level : _lesson), volume: 0.8);
-    } on Object {
+    } on Object catch (error) {
       // no sound is not a problem: the end of the lesson still shows
+      debugPrint('Game sounds: $error');
     }
   }
 }

@@ -479,29 +479,27 @@ void main() {
     expect(find.byTooltip('Mettre en pause'), findsOneWidget);
   });
 
-  testWidgets(
-    'iPhone: it floats over the page, which keeps room for it',
-    (tester) async {
-      final app = await pumpApp(tester, token: 't');
-      app.player.emit(heard());
-      await tester.pumpAndSettle();
+  testWidgets('iPhone: it floats over the page, which keeps room for it', (
+    tester,
+  ) async {
+    final app = await pumpApp(tester, token: 't');
+    app.player.emit(heard());
+    await tester.pumpAndSettle();
 
-      final home = tester.getRect(find.byType(HomeScreen));
-      expect(home.bottom, screenHeight);
-      final list = tester.widget<ListView>(
-        find
-            .descendant(
-              of: find.byType(HomeScreen),
-              matching: find.byType(ListView),
-            )
-            .first,
-      );
-      final room = (list.padding! as EdgeInsets).bottom;
-      final barTop = tester.getTopLeft(find.byType(ListeningBar)).dy;
-      expect(room, greaterThanOrEqualTo(screenHeight - barTop));
-    },
-    variant: TargetPlatformVariant.only(TargetPlatform.iOS),
-  );
+    final home = tester.getRect(find.byType(HomeScreen));
+    expect(home.bottom, screenHeight);
+    final list = tester.widget<ListView>(
+      find
+          .descendant(
+            of: find.byType(HomeScreen),
+            matching: find.byType(ListView),
+          )
+          .first,
+    );
+    final room = (list.padding! as EdgeInsets).bottom;
+    final barTop = tester.getTopLeft(find.byType(ListeningBar)).dy;
+    expect(room, greaterThanOrEqualTo(screenHeight - barTop));
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
   for (final (language, scale, brightness) in [
     (AppLocale.fr, 2.0, Brightness.light),

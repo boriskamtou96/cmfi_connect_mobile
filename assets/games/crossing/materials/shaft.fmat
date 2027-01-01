@@ -1,0 +1,25 @@
+// The shaft of light under a word.
+material {
+  name: "LightShaft",
+  shading_model: unlit,
+  blending: additive,
+  culling: none,
+  depth_write: false,
+  parameters: [
+    { name: "t", type: float, default: 0.0 },
+    { name: "tint", type: vec4, default: [1.0, 0.72, 0.30, 1.0] },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    vec2 u = GetUV0();
+    float x = abs(u.x * 2.0 - 1.0);
+    float n = texture(foam, vec2(u.x * 0.2, u.y * 0.12 - 0.12 * material_params.t)).g;
+    float a = exp(-x * x * 9.0) * (0.35 + 0.9 * n) * smoothstep(1.0, 0.1, u.y) * smoothstep(1.0, 0.8, x);
+    // it fades at its foot and when we pass close by
+    a *= smoothstep(0.0, 0.10, u.y) * smoothstep(3.5, 11.0, length(v_viewvector));
+    material.base_color = vec4(material_params.tint.rgb * material_params.tint.a * a, 1.0);
+  }
+}

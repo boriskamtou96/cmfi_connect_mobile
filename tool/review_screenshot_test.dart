@@ -14,13 +14,13 @@ import 'dart:ui' as ui;
 
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/premium_store.dart';
+import 'package:cmfi_connect/src/core/theme/phosphor_icons.dart';
 import 'package:cmfi_connect/src/routing/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../test/helpers/fakes.dart';
 import '../test/helpers/pump_app.dart';

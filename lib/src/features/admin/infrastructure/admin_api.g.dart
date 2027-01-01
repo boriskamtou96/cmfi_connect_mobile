@@ -119,7 +119,7 @@ abstract class _$Staff extends $AsyncNotifier<List<StaffMember>> {
   FutureOr<List<StaffMember>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<StaffMember>>, List<StaffMember>>;
     final element =
@@ -130,6 +130,6 @@ abstract class _$Staff extends $AsyncNotifier<List<StaffMember>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

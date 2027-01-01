@@ -2718,6 +2718,8 @@ class _Translations$games$hu extends Translations$games$fr {
 	@override String get flightNext => 'Másik vers';
 	@override String get flightDone => 'Kész';
 	@override late final _Translations$games$journey$hu journey = _Translations$games$journey$hu._(_root);
+	@override late final _Translations$games$crossing$hu crossing = _Translations$games$crossing$hu._(_root);
+	@override late final _Translations$games$battles$hu battles = _Translations$games$battles$hu._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
 		one: '${n} szív',
 		other: '${n} szív',
@@ -5490,6 +5492,96 @@ class _Translations$games$journey$hu extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} / ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$hu extends Translations$games$crossing$fr {
+	_Translations$games$crossing$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Az átkelés';
+	@override String get how => 'Húzd balra vagy jobbra a sávváltáshoz, felfelé az ugráshoz. Szedd össze a vers szavait sorrendben.';
+	@override String get start => 'Átkelés a tengeren';
+	@override String get opening => 'A tenger megnyílik…';
+	@override String get wrong => 'Nem ez következik';
+	@override String get missed => 'A szó később visszatér';
+	@override String get arrived => 'A túlsó part';
+	@override String get again => 'Átkelés újra';
+	@override String get fallen => 'A futás itt véget ér';
+	@override String found({required Object n, required Object total}) => 'A vers megtalált részei: ${n} / ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$hu extends Translations$games$battles$fr {
+	_Translations$games$battles$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Izráel csatái';
+	@override String get card => 'Éld át a Biblia csatáit 3D-ben';
+	@override String get subtitle => 'Tíz csata, amelyben az ÚR harcol a népéért';
+	@override Map<String, String> get names => {
+		'redSea': 'A Vörös-tenger',
+		'amalek': 'A felemelt kezek',
+		'jericho': 'Jerikó falai',
+		'gibeon': 'Megáll a nap',
+		'kishon': 'Sisera harci kocsijai',
+		'gideon': 'Gedeon háromszáz embere',
+		'jonathan': 'Jónátán és fegyvernöke',
+		'goliath': 'Dávid és Góliát',
+		'jehoshaphat': 'Jósáfát énekesei',
+		'nehemiah': 'Nehémiás várfala',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'A tenger partján',
+		'amalek': 'Refidim',
+		'jericho': 'Jerikó',
+		'gibeon': 'Gibeón',
+		'kishon': 'A Kísón-patak',
+		'gideon': 'A Móre-halomnál',
+		'jonathan': 'Mikmász',
+		'goliath': 'Az Élá-völgy',
+		'jehoshaphat': 'Tekóa pusztája',
+		'nehemiah': 'Jeruzsálem',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Jön a fáraó minden harci kocsijával, és a tenger elzárja az utat. Mózes kinyújtja a kezét, és az ÚR utat nyit a vizek között.',
+		'amalek': 'Amálek a pusztában támad. Józsué a völgyben harcol, a dombon pedig Áron és Húr tartja Mózes kezét.',
+		'jericho': 'A város zárva van, falai magasak. A nép hét napon át járja körül, azután hangosan felkiált.',
+		'gibeon': 'Öt király vonul Gibeón ellen. Józsué egész éjjel menetel, és a nap megáll, míg meg nem születik a győzelem.',
+		'kishon': 'Siserának kilencszáz vas harci kocsija van. Debóra hívja Bárákot, és a Kísón-patak elsodorja a kocsikat.',
+		'gideon': 'Harminckétezren voltak, de az ÚR csak háromszázat tart meg, kürtökkel, korsókkal és fáklyákkal.',
+		'jonathan': 'Két ember egyedül mászik fel a sziklán a filiszteusok előőrséhez. Az ÚR kevesek által éppúgy meg tud szabadítani, mint sokak által.',
+		'goliath': 'Negyven napja egy óriás gyalázza Izráel seregét, és senki sem mer kiállni ellene. Egy ifjú pásztor lép elő a parittyájával.',
+		'jehoshaphat': 'Három sereg vonul Júda ellen. A király a katonák elé állítja az énekeseket, és ők az URat dicsérik.',
+		'nehemiah': 'Az ellenség le akarja állítani a munkát. Mindenki egyik kezével épít, a másikban a fegyverét tartja.',
+	};
+	@override String get fight => 'Harcolj';
+	@override String get again => 'Harcolj újra';
+	@override String get next => 'Következő csata';
+	@override String get map => 'Térkép';
+	@override String get soon => 'Hamarosan';
+	@override String count({required Object n, required Object total}) => '${n} / ${total}';
+	@override String lockedText({required Object name}) => 'Előbb nyerd meg ezt: „${name}”.';
+	@override String get soonText => 'Ez a csata hamarosan érkezik.';
+	@override String openLabel({required Object name}) => '${name}, megvívható csata';
+	@override String wonLabel({required Object name}) => '${name}, megnyert csata';
+	@override String lockedLabel({required Object name}) => '${name}, zárolt csata';
+	@override String soonLabel({required Object name}) => '${name}, hamarosan';
+	@override late final _Translations$games$battles$amalek$hu amalek = _Translations$games$battles$amalek$hu._(_root);
+	@override late final _Translations$games$battles$jericho$hu jericho = _Translations$games$battles$jericho$hu._(_root);
+	@override late final _Translations$games$battles$goliath$hu goliath = _Translations$games$battles$goliath$hu._(_root);
+	@override String get pause => 'Szünet';
+	@override String get mute => 'Hang kikapcsolása';
+	@override String get unmute => 'Hang bekapcsolása';
+	@override String get paused => 'Szünetel';
+	@override String get resume => 'Folytatás';
+	@override String get unsupported => 'Ez a játék nem fut ezen a telefonon';
+	@override String unsupportedText({required Object game}) => 'A grafikus chipje nem tudja 3D-ben megrajzolni ezt a jelenetet. A(z) „${game}” mindenhol fut.';
+	@override String openOther({required Object game}) => '„${game}” megnyitása';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$hu extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -6244,6 +6336,89 @@ class _Translations$journey$steps$firstEncouragement$hu extends Translations$jou
 	// Translations
 	@override String get title => 'Buzdító';
 	@override String get text => 'Küldj egy buzdító szót egy tanítványnak.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$hu extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Mózes felmegy a dombra…';
+	@override String get how => 'Tedd egy-egy ujjad mindkét oldalra, hogy felemeld Mózes kezét. A felemelt kéz előreviszi Izráelt, a leeresztett kéz Amáleket engedi előre. Pihentesd a karját, mielőtt lehanyatlik.';
+	@override String get start => 'Fel a dombra';
+	@override String get hold => 'Tarts egy-egy ujjat mindkét oldalon';
+	@override String get rest => 'Gyengül a kar: engedd el egy pillanatra';
+	@override String get spent => 'Ez a kar nem bírja tovább';
+	@override String get chargeLeft => 'Amálek balról rohamoz';
+	@override String get chargeRight => 'Amálek jobbról rohamoz';
+	@override String get last => 'Utolsó roham: emeld fel mindkét kezét!';
+	@override String get broken => 'A sor hátrál, Józsué összegyűjti';
+	@override String get upheld => 'Áron és Húr tartja a kezét';
+	@override String get day => 'Megy le a nap, tarts ki napnyugtáig';
+	@override String get leftHand => 'Mózes bal keze';
+	@override String get rightHand => 'Mózes jobb keze';
+	@override String get won => 'Amálek vereséget szenvedett';
+	@override String get lost => 'Emeld fel újra a kezét';
+	@override String get lostText => 'Elnehezült a keze, és Izráel hátrált. Pihentesd az egyik karját, amíg a másik kitart.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$hu extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Hajnalodik Jerikó felett…';
+	@override String get how => 'Érintsd meg a képernyőt, amikor egy arany hang a körbe ér: a hét kürt együtt szól. Hosszú hangnál tartsd ott az ujjad. A csend alatt ne érints semmit.';
+	@override String get start => 'Indulás';
+	@override String get touch => 'Érintsd meg, amikor a hang a körbe ér';
+	@override String get hold => 'Tartsd ott az ujjad a végéig';
+	@override String get silence => 'Csend: egy szót se';
+	@override String round({required Object n, required Object total}) => '${n}. kör a ${total}-ből';
+	@override String get seventh => 'Hetedik kör';
+	@override String get spoke => 'Csitt! Egy szót se';
+	@override String get tooSoon => 'Várd meg Józsué parancsát';
+	@override String get wait => 'Semmi zaj… várj Józsuéra';
+	@override String get shout => 'Kiálts! Tartsd ott az ujjad';
+	@override String get broken => 'A kürtök már nem szólnak együtt';
+	@override String get unison => 'A kürtök összhangja';
+	@override String get sound => 'Fújd meg a kürtöt';
+	@override String get won => 'Leomlott a fal';
+	@override String get lost => 'Találd meg újra a lépést';
+	@override String get lostText => 'A kürtök már nem szóltak együtt. Figyeld a nép lépteit, és fújd velük.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$hu extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'A két sereg farkasszemet néz…';
+	@override String get how => 'Válassz öt sima követ. Aztán tartsd lent az ujjad, hogy pörögjön a parittya, célozz az óriás homlokára, és engedd el.';
+	@override String get start => 'Le a patakhoz';
+	@override String get choose => 'Válassz öt sima követ';
+	@override String get rough => 'Ez érdes: ferdén repülne';
+	@override String get hold => 'Tartsd lent az ujjad, hogy pörögjön a parittya';
+	@override String get aim => 'Célozz a homlokára, és engedd el';
+	@override String get dodge => 'Húzd oldalra az ujjad, hogy kikerüld a dárdát';
+	@override String get shield => 'A pajzs! Várd meg, míg elmozdul';
+	@override String get armour => 'A páncél! Célozz a homlokára';
+	@override String get missed => 'Mellé';
+	@override String get hit => 'Talált! Válts helyet, amikor dob';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: 'Egy köved maradt',
+		other: '${n} köved maradt',
+	);
+	@override String get won => 'Góliát elesett';
+	@override String get lost => 'Kelj fel, Dávid';
+	@override String get lostStones => 'Elfogytak a kövek';
+	@override String get lostText => 'Az ÚR nem karddal és nem lándzsával szabadít meg. Vedd fel újra a parittyádat.';
+	@override String get again => 'Küzdj meg Góliáttal';
 }
 
 // Path: tour.steps.homeDay
@@ -10085,6 +10260,122 @@ extension on TranslationsHu {
 			'games.journey.open' => ({required Object place}) => '${place}, játszható szakasz',
 			'games.journey.done' => ({required Object place}) => '${place}, teljesített szakasz',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} / ${total}',
+			'games.crossing.title' => 'Az átkelés',
+			'games.crossing.how' => 'Húzd balra vagy jobbra a sávváltáshoz, felfelé az ugráshoz. Szedd össze a vers szavait sorrendben.',
+			'games.crossing.start' => 'Átkelés a tengeren',
+			'games.crossing.opening' => 'A tenger megnyílik…',
+			'games.crossing.wrong' => 'Nem ez következik',
+			'games.crossing.missed' => 'A szó később visszatér',
+			'games.crossing.arrived' => 'A túlsó part',
+			'games.crossing.again' => 'Átkelés újra',
+			'games.crossing.fallen' => 'A futás itt véget ér',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'A vers megtalált részei: ${n} / ${total}',
+			'games.battles.title' => 'Izráel csatái',
+			'games.battles.card' => 'Éld át a Biblia csatáit 3D-ben',
+			'games.battles.subtitle' => 'Tíz csata, amelyben az ÚR harcol a népéért',
+			'games.battles.names.redSea' => 'A Vörös-tenger',
+			'games.battles.names.amalek' => 'A felemelt kezek',
+			'games.battles.names.jericho' => 'Jerikó falai',
+			'games.battles.names.gibeon' => 'Megáll a nap',
+			'games.battles.names.kishon' => 'Sisera harci kocsijai',
+			'games.battles.names.gideon' => 'Gedeon háromszáz embere',
+			'games.battles.names.jonathan' => 'Jónátán és fegyvernöke',
+			'games.battles.names.goliath' => 'Dávid és Góliát',
+			'games.battles.names.jehoshaphat' => 'Jósáfát énekesei',
+			'games.battles.names.nehemiah' => 'Nehémiás várfala',
+			'games.battles.places.redSea' => 'A tenger partján',
+			'games.battles.places.amalek' => 'Refidim',
+			'games.battles.places.jericho' => 'Jerikó',
+			'games.battles.places.gibeon' => 'Gibeón',
+			'games.battles.places.kishon' => 'A Kísón-patak',
+			'games.battles.places.gideon' => 'A Móre-halomnál',
+			'games.battles.places.jonathan' => 'Mikmász',
+			'games.battles.places.goliath' => 'Az Élá-völgy',
+			'games.battles.places.jehoshaphat' => 'Tekóa pusztája',
+			'games.battles.places.nehemiah' => 'Jeruzsálem',
+			'games.battles.stories.redSea' => 'Jön a fáraó minden harci kocsijával, és a tenger elzárja az utat. Mózes kinyújtja a kezét, és az ÚR utat nyit a vizek között.',
+			'games.battles.stories.amalek' => 'Amálek a pusztában támad. Józsué a völgyben harcol, a dombon pedig Áron és Húr tartja Mózes kezét.',
+			'games.battles.stories.jericho' => 'A város zárva van, falai magasak. A nép hét napon át járja körül, azután hangosan felkiált.',
+			'games.battles.stories.gibeon' => 'Öt király vonul Gibeón ellen. Józsué egész éjjel menetel, és a nap megáll, míg meg nem születik a győzelem.',
+			'games.battles.stories.kishon' => 'Siserának kilencszáz vas harci kocsija van. Debóra hívja Bárákot, és a Kísón-patak elsodorja a kocsikat.',
+			'games.battles.stories.gideon' => 'Harminckétezren voltak, de az ÚR csak háromszázat tart meg, kürtökkel, korsókkal és fáklyákkal.',
+			'games.battles.stories.jonathan' => 'Két ember egyedül mászik fel a sziklán a filiszteusok előőrséhez. Az ÚR kevesek által éppúgy meg tud szabadítani, mint sokak által.',
+			'games.battles.stories.goliath' => 'Negyven napja egy óriás gyalázza Izráel seregét, és senki sem mer kiállni ellene. Egy ifjú pásztor lép elő a parittyájával.',
+			'games.battles.stories.jehoshaphat' => 'Három sereg vonul Júda ellen. A király a katonák elé állítja az énekeseket, és ők az URat dicsérik.',
+			'games.battles.stories.nehemiah' => 'Az ellenség le akarja állítani a munkát. Mindenki egyik kezével épít, a másikban a fegyverét tartja.',
+			'games.battles.fight' => 'Harcolj',
+			'games.battles.again' => 'Harcolj újra',
+			'games.battles.next' => 'Következő csata',
+			'games.battles.map' => 'Térkép',
+			'games.battles.soon' => 'Hamarosan',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} / ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Előbb nyerd meg ezt: „${name}”.',
+			'games.battles.soonText' => 'Ez a csata hamarosan érkezik.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, megvívható csata',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, megnyert csata',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, zárolt csata',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, hamarosan',
+			'games.battles.amalek.opening' => 'Mózes felmegy a dombra…',
+			'games.battles.amalek.how' => 'Tedd egy-egy ujjad mindkét oldalra, hogy felemeld Mózes kezét. A felemelt kéz előreviszi Izráelt, a leeresztett kéz Amáleket engedi előre. Pihentesd a karját, mielőtt lehanyatlik.',
+			'games.battles.amalek.start' => 'Fel a dombra',
+			'games.battles.amalek.hold' => 'Tarts egy-egy ujjat mindkét oldalon',
+			'games.battles.amalek.rest' => 'Gyengül a kar: engedd el egy pillanatra',
+			'games.battles.amalek.spent' => 'Ez a kar nem bírja tovább',
+			'games.battles.amalek.chargeLeft' => 'Amálek balról rohamoz',
+			'games.battles.amalek.chargeRight' => 'Amálek jobbról rohamoz',
+			'games.battles.amalek.last' => 'Utolsó roham: emeld fel mindkét kezét!',
+			'games.battles.amalek.broken' => 'A sor hátrál, Józsué összegyűjti',
+			'games.battles.amalek.upheld' => 'Áron és Húr tartja a kezét',
+			'games.battles.amalek.day' => 'Megy le a nap, tarts ki napnyugtáig',
+			'games.battles.amalek.leftHand' => 'Mózes bal keze',
+			'games.battles.amalek.rightHand' => 'Mózes jobb keze',
+			'games.battles.amalek.won' => 'Amálek vereséget szenvedett',
+			'games.battles.amalek.lost' => 'Emeld fel újra a kezét',
+			'games.battles.amalek.lostText' => 'Elnehezült a keze, és Izráel hátrált. Pihentesd az egyik karját, amíg a másik kitart.',
+			'games.battles.jericho.opening' => 'Hajnalodik Jerikó felett…',
+			'games.battles.jericho.how' => 'Érintsd meg a képernyőt, amikor egy arany hang a körbe ér: a hét kürt együtt szól. Hosszú hangnál tartsd ott az ujjad. A csend alatt ne érints semmit.',
+			'games.battles.jericho.start' => 'Indulás',
+			'games.battles.jericho.touch' => 'Érintsd meg, amikor a hang a körbe ér',
+			'games.battles.jericho.hold' => 'Tartsd ott az ujjad a végéig',
+			'games.battles.jericho.silence' => 'Csend: egy szót se',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => '${n}. kör a ${total}-ből',
+			'games.battles.jericho.seventh' => 'Hetedik kör',
+			'games.battles.jericho.spoke' => 'Csitt! Egy szót se',
+			'games.battles.jericho.tooSoon' => 'Várd meg Józsué parancsát',
+			'games.battles.jericho.wait' => 'Semmi zaj… várj Józsuéra',
+			'games.battles.jericho.shout' => 'Kiálts! Tartsd ott az ujjad',
+			'games.battles.jericho.broken' => 'A kürtök már nem szólnak együtt',
+			'games.battles.jericho.unison' => 'A kürtök összhangja',
+			'games.battles.jericho.sound' => 'Fújd meg a kürtöt',
+			'games.battles.jericho.won' => 'Leomlott a fal',
+			'games.battles.jericho.lost' => 'Találd meg újra a lépést',
+			'games.battles.jericho.lostText' => 'A kürtök már nem szóltak együtt. Figyeld a nép lépteit, és fújd velük.',
+			'games.battles.goliath.opening' => 'A két sereg farkasszemet néz…',
+			'games.battles.goliath.how' => 'Válassz öt sima követ. Aztán tartsd lent az ujjad, hogy pörögjön a parittya, célozz az óriás homlokára, és engedd el.',
+			'games.battles.goliath.start' => 'Le a patakhoz',
+			'games.battles.goliath.choose' => 'Válassz öt sima követ',
+			'games.battles.goliath.rough' => 'Ez érdes: ferdén repülne',
+			'games.battles.goliath.hold' => 'Tartsd lent az ujjad, hogy pörögjön a parittya',
+			'games.battles.goliath.aim' => 'Célozz a homlokára, és engedd el',
+			'games.battles.goliath.dodge' => 'Húzd oldalra az ujjad, hogy kikerüld a dárdát',
+			'games.battles.goliath.shield' => 'A pajzs! Várd meg, míg elmozdul',
+			'games.battles.goliath.armour' => 'A páncél! Célozz a homlokára',
+			'games.battles.goliath.missed' => 'Mellé',
+			'games.battles.goliath.hit' => 'Talált! Válts helyet, amikor dob',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: 'Egy köved maradt', other: '${n} köved maradt', ), 
+			'games.battles.goliath.won' => 'Góliát elesett',
+			'games.battles.goliath.lost' => 'Kelj fel, Dávid',
+			'games.battles.goliath.lostStones' => 'Elfogytak a kövek',
+			'games.battles.goliath.lostText' => 'Az ÚR nem karddal és nem lándzsával szabadít meg. Vedd fel újra a parittyádat.',
+			'games.battles.goliath.again' => 'Küzdj meg Góliáttal',
+			'games.battles.pause' => 'Szünet',
+			'games.battles.mute' => 'Hang kikapcsolása',
+			'games.battles.unmute' => 'Hang bekapcsolása',
+			'games.battles.paused' => 'Szünetel',
+			'games.battles.resume' => 'Folytatás',
+			'games.battles.unsupported' => 'Ez a játék nem fut ezen a telefonon',
+			'games.battles.unsupportedText' => ({required Object game}) => 'A grafikus chipje nem tudja 3D-ben megrajzolni ezt a jelenetet. A(z) „${game}” mindenhol fut.',
+			'games.battles.openOther' => ({required Object game}) => '„${game}” megnyitása',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} szív', other: '${n} szív', ), 
 			'sheetImport.title' => 'Importálás Excelből',
 			'sheetImport.intro' => 'Töltsd ki egyszerre a korábbi napjaidat: egy Excel-fájlból, naponta egy sor. A már jelentéssel rendelkező napot sosem írja felül.',
@@ -10196,6 +10487,8 @@ extension on TranslationsHu {
 			'tour.steps.hymnsBook.title' => 'Az énekeskönyv',
 			'tour.steps.hymnsBook.text' => 'Húzd el a borítót, vagy koppints a nevére az énekeskönyv váltásához. Minden offline működik.',
 			'tour.steps.hymnsNumber.title' => 'Ugrás számra',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsNumber.text' => 'Írd be az istentiszteleten bemondott számot, és megnyílik az ének.',
 			'tour.steps.hymnsSearch.title' => 'Keresés',
 			'tour.steps.hymnsSearch.text' => 'Találj meg egy éneket a címe vagy a szövegének néhány szava alapján.',

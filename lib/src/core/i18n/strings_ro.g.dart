@@ -2825,6 +2825,8 @@ class _Translations$games$ro extends Translations$games$fr {
 	@override String get flightNext => 'Alt verset';
 	@override String get flightDone => 'Gata';
 	@override late final _Translations$games$journey$ro journey = _Translations$games$journey$ro._(_root);
+	@override late final _Translations$games$crossing$ro crossing = _Translations$games$crossing$ro._(_root);
+	@override late final _Translations$games$battles$ro battles = _Translations$games$battles$ro._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
 		one: '${n} inimă',
 		few: '${n} inimi',
@@ -5656,6 +5658,96 @@ class _Translations$games$journey$ro extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} din ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$ro extends Translations$games$crossing$fr {
+	_Translations$games$crossing$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Traversarea';
+	@override String get how => 'Glisează la stânga sau la dreapta ca să schimbi culoarul, în sus ca să sari. Adună cuvintele versetului în ordine.';
+	@override String get start => 'Traversează marea';
+	@override String get opening => 'Marea se deschide…';
+	@override String get wrong => 'Nu aceasta e continuarea';
+	@override String get missed => 'Cuvântul revine mai departe';
+	@override String get arrived => 'Celălalt mal';
+	@override String get again => 'Traversează din nou';
+	@override String get fallen => 'Cursa se oprește aici';
+	@override String found({required Object n, required Object total}) => 'Părți din verset găsite: ${n} din ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$ro extends Translations$games$battles$fr {
+	_Translations$games$battles$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bătăliile lui Israel';
+	@override String get card => 'Trăiește bătăliile Bibliei în 3D';
+	@override String get subtitle => 'Zece bătălii în care DOMNUL luptă pentru poporul Său';
+	@override Map<String, String> get names => {
+		'redSea': 'Marea Roșie',
+		'amalek': 'Mâinile ridicate',
+		'jericho': 'Zidurile Ierihonului',
+		'gibeon': 'Soarele oprit',
+		'kishon': 'Carele lui Sisera',
+		'gideon': 'Cei trei sute ai lui Ghedeon',
+		'jonathan': 'Ionatan și scutierul său',
+		'goliath': 'David și Goliat',
+		'jehoshaphat': 'Cântăreții lui Iosafat',
+		'nehemiah': 'Zidul lui Neemia',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'La malul mării',
+		'amalek': 'Refidim',
+		'jericho': 'Ierihon',
+		'gibeon': 'Gabaon',
+		'kishon': 'Pârâul Chison',
+		'gideon': 'Valea More',
+		'jonathan': 'Micmaș',
+		'goliath': 'Valea terebinților',
+		'jehoshaphat': 'Pustiul Tecoa',
+		'nehemiah': 'Ierusalim',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Faraon vine cu toate carele lui, iar marea închide drumul. Moise întinde mâna: DOMNUL deschide o cale printre ape.',
+		'amalek': 'Amalec atacă în pustiu. Iosua luptă în câmpie; pe deal, Aaron și Hur sprijină mâinile lui Moise.',
+		'jericho': 'Cetatea este închisă, zidurile ei sunt înalte. Șapte zile poporul merge în jurul ei, apoi strigă.',
+		'gibeon': 'Cinci regi pornesc împotriva Gabaonului. Iosua merge toată noaptea, iar soarele se oprește până la biruință.',
+		'kishon': 'Sisera are nouă sute de care de fier. Debora îl cheamă pe Barac, iar pârâul Chison mătură carele.',
+		'gideon': 'Erau treizeci și două de mii; DOMNUL păstrează doar trei sute, cu trâmbițe, ulcioare și făclii.',
+		'jonathan': 'Doi oameni singuri se cațără pe stâncă spre straja filistenilor. Nimic nu-L împiedică pe DOMNUL să izbăvească, cu mulți sau cu puțini.',
+		'goliath': 'De patruzeci de zile, un uriaș sfidează oastea lui Israel și nimeni nu îndrăznește să iasă. Un păstor tânăr înaintează cu praștia lui.',
+		'jehoshaphat': 'Trei oști pornesc împotriva lui Iuda. Regele îi așază pe cântăreți înaintea ostașilor, iar ei Îl laudă pe DOMNUL.',
+		'nehemiah': 'Dușmanii vor să oprească lucrarea. Fiecare zidește cu o mână, iar cu cealaltă își ține arma.',
+	};
+	@override String get fight => 'Luptă';
+	@override String get again => 'Luptă din nou';
+	@override String get next => 'Bătălia următoare';
+	@override String get map => 'Vezi harta';
+	@override String get soon => 'În curând';
+	@override String count({required Object n, required Object total}) => '${n} din ${total}';
+	@override String lockedText({required Object name}) => 'Câștigă mai întâi „${name}”.';
+	@override String get soonText => 'Bătălia aceasta vine în curând.';
+	@override String openLabel({required Object name}) => '${name}, bătălie de purtat';
+	@override String wonLabel({required Object name}) => '${name}, bătălie câștigată';
+	@override String lockedLabel({required Object name}) => '${name}, bătălie închisă';
+	@override String soonLabel({required Object name}) => '${name}, în curând';
+	@override late final _Translations$games$battles$amalek$ro amalek = _Translations$games$battles$amalek$ro._(_root);
+	@override late final _Translations$games$battles$jericho$ro jericho = _Translations$games$battles$jericho$ro._(_root);
+	@override late final _Translations$games$battles$goliath$ro goliath = _Translations$games$battles$goliath$ro._(_root);
+	@override String get pause => 'Pauză';
+	@override String get mute => 'Oprește sunetul';
+	@override String get unmute => 'Pornește sunetul';
+	@override String get paused => 'În pauză';
+	@override String get resume => 'Continuă';
+	@override String get unsupported => 'Acest joc nu merge pe acest telefon';
+	@override String unsupportedText({required Object game}) => 'Cipul lui grafic nu poate desena acest decor în 3D. „${game}” merge peste tot.';
+	@override String openOther({required Object game}) => 'Deschide „${game}”';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$ro extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$ro._(TranslationsRo root) : this._root = root, super.internal(root);
@@ -6416,6 +6508,90 @@ class _Translations$journey$steps$firstEncouragement$ro extends Translations$jou
 	// Translations
 	@override String get title => 'Încurajator';
 	@override String get text => 'Trimite un cuvânt de încurajare unui ucenic.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$ro extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Moise urcă pe deal…';
+	@override String get how => 'Pune câte un deget de fiecare parte ca să ridici mâinile lui Moise. O mână ridicată îl face pe Israel să înainteze; o mână lăsată îl lasă pe Amalec să înainteze. Odihnește un braț înainte să cadă.';
+	@override String get start => 'Urcă pe deal';
+	@override String get hold => 'Ține câte un deget de fiecare parte';
+	@override String get rest => 'Brațul slăbește: lasă-l o clipă';
+	@override String get spent => 'Brațul acesta nu mai poate';
+	@override String get chargeLeft => 'Amalec atacă din stânga';
+	@override String get chargeRight => 'Amalec atacă din dreapta';
+	@override String get last => 'Ultimul asalt: ridică ambele mâini!';
+	@override String get broken => 'Linia cedează, Iosua o adună';
+	@override String get upheld => 'Aaron și Hur îi sprijină mâinile';
+	@override String get day => 'Soarele coboară, rezistă până apune';
+	@override String get leftHand => 'Mâna stângă a lui Moise';
+	@override String get rightHand => 'Mâna dreaptă a lui Moise';
+	@override String get won => 'Amalec este învins';
+	@override String get lost => 'Ridică din nou mâinile';
+	@override String get lostText => 'Mâinile îi erau grele, iar Israel a dat înapoi. Odihnește un braț cât timp celălalt ține.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$ro extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Se crapă de ziuă peste Ierihon…';
+	@override String get how => 'Atinge ecranul când o notă aurie ajunge în cerc: cele șapte trâmbițe sună împreună. Ține degetul pe o notă lungă. În timpul tăcerii, nu atinge nimic.';
+	@override String get start => 'Pornește la drum';
+	@override String get touch => 'Atinge când nota ajunge în cerc';
+	@override String get hold => 'Ține degetul până la capăt';
+	@override String get silence => 'Tăcere: niciun cuvânt';
+	@override String round({required Object n, required Object total}) => 'Ocolul ${n} din ${total}';
+	@override String get seventh => 'Al șaptelea ocol';
+	@override String get spoke => 'Sst! Niciun cuvânt';
+	@override String get tooSoon => 'Așteaptă porunca lui Iosua';
+	@override String get wait => 'Niciun zgomot… așteaptă-l pe Iosua';
+	@override String get shout => 'Strigă! Ține degetul';
+	@override String get broken => 'Trâmbițele nu mai sunt împreună';
+	@override String get unison => 'Armonia trâmbițelor';
+	@override String get sound => 'Sună din trâmbiță';
+	@override String get won => 'Zidul a căzut';
+	@override String get lost => 'Regăsește pasul';
+	@override String get lostText => 'Trâmbițele nu mai sunau împreună. Ascultă pasul poporului și sună odată cu el.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$ro extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Cele două oști stau față în față…';
+	@override String get how => 'Alege cinci pietre netede. Apoi ține degetul apăsat ca să învârți praștia, țintește fruntea uriașului și dă-i drumul.';
+	@override String get start => 'Coboară la pârâu';
+	@override String get choose => 'Alege cinci pietre netede';
+	@override String get rough => 'Aceasta e aspră: ar zbura strâmb';
+	@override String get hold => 'Ține degetul apăsat ca să învârți praștia';
+	@override String get aim => 'Țintește fruntea, apoi dă-i drumul';
+	@override String get dodge => 'Glisează într-o parte ca să te ferești de suliță';
+	@override String get shield => 'Scutul! Așteaptă să se dea la o parte';
+	@override String get armour => 'Armura! Țintește fruntea';
+	@override String get missed => 'Pe lângă';
+	@override String get hit => 'Lovit! Schimbă locul când aruncă';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: 'Ți-a mai rămas o piatră',
+		few: 'Ți-au mai rămas ${n} pietre',
+		other: 'Ți-au mai rămas ${n} de pietre',
+	);
+	@override String get won => 'Goliat a căzut';
+	@override String get lost => 'Ridică-te, David';
+	@override String get lostStones => 'Nu mai ai pietre';
+	@override String get lostText => 'DOMNUL nu mântuiește nici prin sabie, nici prin suliță. Ia-ți din nou praștia.';
+	@override String get again => 'Înfruntă-l pe Goliat';
 }
 
 // Path: tour.steps.homeDay
@@ -10257,6 +10433,122 @@ extension on TranslationsRo {
 			'games.journey.open' => ({required Object place}) => '${place}, etapă de jucat',
 			'games.journey.done' => ({required Object place}) => '${place}, etapă încheiată',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} din ${total}',
+			'games.crossing.title' => 'Traversarea',
+			'games.crossing.how' => 'Glisează la stânga sau la dreapta ca să schimbi culoarul, în sus ca să sari. Adună cuvintele versetului în ordine.',
+			'games.crossing.start' => 'Traversează marea',
+			'games.crossing.opening' => 'Marea se deschide…',
+			'games.crossing.wrong' => 'Nu aceasta e continuarea',
+			'games.crossing.missed' => 'Cuvântul revine mai departe',
+			'games.crossing.arrived' => 'Celălalt mal',
+			'games.crossing.again' => 'Traversează din nou',
+			'games.crossing.fallen' => 'Cursa se oprește aici',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Părți din verset găsite: ${n} din ${total}',
+			'games.battles.title' => 'Bătăliile lui Israel',
+			'games.battles.card' => 'Trăiește bătăliile Bibliei în 3D',
+			'games.battles.subtitle' => 'Zece bătălii în care DOMNUL luptă pentru poporul Său',
+			'games.battles.names.redSea' => 'Marea Roșie',
+			'games.battles.names.amalek' => 'Mâinile ridicate',
+			'games.battles.names.jericho' => 'Zidurile Ierihonului',
+			'games.battles.names.gibeon' => 'Soarele oprit',
+			'games.battles.names.kishon' => 'Carele lui Sisera',
+			'games.battles.names.gideon' => 'Cei trei sute ai lui Ghedeon',
+			'games.battles.names.jonathan' => 'Ionatan și scutierul său',
+			'games.battles.names.goliath' => 'David și Goliat',
+			'games.battles.names.jehoshaphat' => 'Cântăreții lui Iosafat',
+			'games.battles.names.nehemiah' => 'Zidul lui Neemia',
+			'games.battles.places.redSea' => 'La malul mării',
+			'games.battles.places.amalek' => 'Refidim',
+			'games.battles.places.jericho' => 'Ierihon',
+			'games.battles.places.gibeon' => 'Gabaon',
+			'games.battles.places.kishon' => 'Pârâul Chison',
+			'games.battles.places.gideon' => 'Valea More',
+			'games.battles.places.jonathan' => 'Micmaș',
+			'games.battles.places.goliath' => 'Valea terebinților',
+			'games.battles.places.jehoshaphat' => 'Pustiul Tecoa',
+			'games.battles.places.nehemiah' => 'Ierusalim',
+			'games.battles.stories.redSea' => 'Faraon vine cu toate carele lui, iar marea închide drumul. Moise întinde mâna: DOMNUL deschide o cale printre ape.',
+			'games.battles.stories.amalek' => 'Amalec atacă în pustiu. Iosua luptă în câmpie; pe deal, Aaron și Hur sprijină mâinile lui Moise.',
+			'games.battles.stories.jericho' => 'Cetatea este închisă, zidurile ei sunt înalte. Șapte zile poporul merge în jurul ei, apoi strigă.',
+			'games.battles.stories.gibeon' => 'Cinci regi pornesc împotriva Gabaonului. Iosua merge toată noaptea, iar soarele se oprește până la biruință.',
+			'games.battles.stories.kishon' => 'Sisera are nouă sute de care de fier. Debora îl cheamă pe Barac, iar pârâul Chison mătură carele.',
+			'games.battles.stories.gideon' => 'Erau treizeci și două de mii; DOMNUL păstrează doar trei sute, cu trâmbițe, ulcioare și făclii.',
+			'games.battles.stories.jonathan' => 'Doi oameni singuri se cațără pe stâncă spre straja filistenilor. Nimic nu-L împiedică pe DOMNUL să izbăvească, cu mulți sau cu puțini.',
+			'games.battles.stories.goliath' => 'De patruzeci de zile, un uriaș sfidează oastea lui Israel și nimeni nu îndrăznește să iasă. Un păstor tânăr înaintează cu praștia lui.',
+			'games.battles.stories.jehoshaphat' => 'Trei oști pornesc împotriva lui Iuda. Regele îi așază pe cântăreți înaintea ostașilor, iar ei Îl laudă pe DOMNUL.',
+			'games.battles.stories.nehemiah' => 'Dușmanii vor să oprească lucrarea. Fiecare zidește cu o mână, iar cu cealaltă își ține arma.',
+			'games.battles.fight' => 'Luptă',
+			'games.battles.again' => 'Luptă din nou',
+			'games.battles.next' => 'Bătălia următoare',
+			'games.battles.map' => 'Vezi harta',
+			'games.battles.soon' => 'În curând',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} din ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Câștigă mai întâi „${name}”.',
+			'games.battles.soonText' => 'Bătălia aceasta vine în curând.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, bătălie de purtat',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, bătălie câștigată',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, bătălie închisă',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, în curând',
+			'games.battles.amalek.opening' => 'Moise urcă pe deal…',
+			'games.battles.amalek.how' => 'Pune câte un deget de fiecare parte ca să ridici mâinile lui Moise. O mână ridicată îl face pe Israel să înainteze; o mână lăsată îl lasă pe Amalec să înainteze. Odihnește un braț înainte să cadă.',
+			'games.battles.amalek.start' => 'Urcă pe deal',
+			'games.battles.amalek.hold' => 'Ține câte un deget de fiecare parte',
+			'games.battles.amalek.rest' => 'Brațul slăbește: lasă-l o clipă',
+			'games.battles.amalek.spent' => 'Brațul acesta nu mai poate',
+			'games.battles.amalek.chargeLeft' => 'Amalec atacă din stânga',
+			'games.battles.amalek.chargeRight' => 'Amalec atacă din dreapta',
+			'games.battles.amalek.last' => 'Ultimul asalt: ridică ambele mâini!',
+			'games.battles.amalek.broken' => 'Linia cedează, Iosua o adună',
+			'games.battles.amalek.upheld' => 'Aaron și Hur îi sprijină mâinile',
+			'games.battles.amalek.day' => 'Soarele coboară, rezistă până apune',
+			'games.battles.amalek.leftHand' => 'Mâna stângă a lui Moise',
+			'games.battles.amalek.rightHand' => 'Mâna dreaptă a lui Moise',
+			'games.battles.amalek.won' => 'Amalec este învins',
+			'games.battles.amalek.lost' => 'Ridică din nou mâinile',
+			'games.battles.amalek.lostText' => 'Mâinile îi erau grele, iar Israel a dat înapoi. Odihnește un braț cât timp celălalt ține.',
+			'games.battles.jericho.opening' => 'Se crapă de ziuă peste Ierihon…',
+			'games.battles.jericho.how' => 'Atinge ecranul când o notă aurie ajunge în cerc: cele șapte trâmbițe sună împreună. Ține degetul pe o notă lungă. În timpul tăcerii, nu atinge nimic.',
+			'games.battles.jericho.start' => 'Pornește la drum',
+			'games.battles.jericho.touch' => 'Atinge când nota ajunge în cerc',
+			'games.battles.jericho.hold' => 'Ține degetul până la capăt',
+			'games.battles.jericho.silence' => 'Tăcere: niciun cuvânt',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Ocolul ${n} din ${total}',
+			'games.battles.jericho.seventh' => 'Al șaptelea ocol',
+			'games.battles.jericho.spoke' => 'Sst! Niciun cuvânt',
+			'games.battles.jericho.tooSoon' => 'Așteaptă porunca lui Iosua',
+			'games.battles.jericho.wait' => 'Niciun zgomot… așteaptă-l pe Iosua',
+			'games.battles.jericho.shout' => 'Strigă! Ține degetul',
+			'games.battles.jericho.broken' => 'Trâmbițele nu mai sunt împreună',
+			'games.battles.jericho.unison' => 'Armonia trâmbițelor',
+			'games.battles.jericho.sound' => 'Sună din trâmbiță',
+			'games.battles.jericho.won' => 'Zidul a căzut',
+			'games.battles.jericho.lost' => 'Regăsește pasul',
+			'games.battles.jericho.lostText' => 'Trâmbițele nu mai sunau împreună. Ascultă pasul poporului și sună odată cu el.',
+			'games.battles.goliath.opening' => 'Cele două oști stau față în față…',
+			'games.battles.goliath.how' => 'Alege cinci pietre netede. Apoi ține degetul apăsat ca să învârți praștia, țintește fruntea uriașului și dă-i drumul.',
+			'games.battles.goliath.start' => 'Coboară la pârâu',
+			'games.battles.goliath.choose' => 'Alege cinci pietre netede',
+			'games.battles.goliath.rough' => 'Aceasta e aspră: ar zbura strâmb',
+			'games.battles.goliath.hold' => 'Ține degetul apăsat ca să învârți praștia',
+			'games.battles.goliath.aim' => 'Țintește fruntea, apoi dă-i drumul',
+			'games.battles.goliath.dodge' => 'Glisează într-o parte ca să te ferești de suliță',
+			'games.battles.goliath.shield' => 'Scutul! Așteaptă să se dea la o parte',
+			'games.battles.goliath.armour' => 'Armura! Țintește fruntea',
+			'games.battles.goliath.missed' => 'Pe lângă',
+			'games.battles.goliath.hit' => 'Lovit! Schimbă locul când aruncă',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: 'Ți-a mai rămas o piatră', few: 'Ți-au mai rămas ${n} pietre', other: 'Ți-au mai rămas ${n} de pietre', ), 
+			'games.battles.goliath.won' => 'Goliat a căzut',
+			'games.battles.goliath.lost' => 'Ridică-te, David',
+			'games.battles.goliath.lostStones' => 'Nu mai ai pietre',
+			'games.battles.goliath.lostText' => 'DOMNUL nu mântuiește nici prin sabie, nici prin suliță. Ia-ți din nou praștia.',
+			'games.battles.goliath.again' => 'Înfruntă-l pe Goliat',
+			'games.battles.pause' => 'Pauză',
+			'games.battles.mute' => 'Oprește sunetul',
+			'games.battles.unmute' => 'Pornește sunetul',
+			'games.battles.paused' => 'În pauză',
+			'games.battles.resume' => 'Continuă',
+			'games.battles.unsupported' => 'Acest joc nu merge pe acest telefon',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Cipul lui grafic nu poate desena acest decor în 3D. „${game}” merge peste tot.',
+			'games.battles.openOther' => ({required Object game}) => 'Deschide „${game}”',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} inimă', few: '${n} inimi', other: '${n} de inimi', ), 
 			'sheetImport.title' => 'Importă din Excel',
 			'sheetImport.intro' => 'Completează dintr-odată zilele tale trecute: un fișier Excel, un rând pe zi. O zi care are deja un raport nu este niciodată înlocuită.',
@@ -10368,6 +10660,8 @@ extension on TranslationsRo {
 			'tour.steps.hymnsBook.title' => 'Cărticica de cântări',
 			'tour.steps.hymnsBook.text' => 'Glisează coperta sau atinge numele ei ca să schimbi cărticica de cântări. Totul funcționează offline.',
 			'tour.steps.hymnsNumber.title' => 'Mergi la numărul',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsNumber.text' => 'Scrie numărul anunțat la serviciu și cântarea se deschide.',
 			'tour.steps.hymnsSearch.title' => 'Căutare',
 			'tour.steps.hymnsSearch.text' => 'Găsește o cântare după titlu sau după câteva cuvinte din versuri.',

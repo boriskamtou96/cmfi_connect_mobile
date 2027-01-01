@@ -1,0 +1,67 @@
+// The land of a battle: sand where it is flat, stone where it is steep: the
+// red granite of Sinai, or the pale one of [cliff] and [cliff2].
+material {
+  name: "Desert",
+  shading_model: lit,
+  blending: opaque,
+  parameters: [
+    { name: "stone", type: float, default: 0.0 },
+    { name: "tint", type: vec4, default: [1.0, 1.0, 1.0, 1.0] },
+    { name: "cliff", type: vec4, default: [0.60, 0.315, 0.205, 1.0] },
+    { name: "cliff2", type: vec4, default: [0.50, 0.365, 0.27, 1.0] },
+    { name: "sand", type: sampler2D, hint: default_white },
+    { name: "sand_normal", type: sampler2D, hint: default_normal },
+    { name: "rock", type: sampler2D, hint: default_white },
+    { name: "rock_normal", type: sampler2D, hint: default_normal },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    highp vec3 P = GetWorldPosition();
+    vec3 N = GetWorldNormal();
+    float far = length(v_viewvector);
+    float m1 = texture(foam, P.xz * 0.012 + 0.2).b;
+    float m2 = texture(foam, P.xz * 0.067 + 0.6).b;
+    float m3 = texture(foam, P.xz * 0.41).b;
+
+    // rock, seen from its three sides
+    vec3 k = pow(abs(N), vec3(4.0));
+    k /= k.x + k.y + k.z;
+    highp vec3 q = P * mix(0.34, 0.55, material_params.stone);
+    vec3 r = texture(rock, q.zy).rgb * k.x + texture(rock, q.xz).rgb * k.y + texture(rock, q.xy).rgb * k.z;
+    highp vec3 q2 = P * 0.047;
+    vec3 wide = texture(rock, q2.zy).rgb * k.x + texture(rock, q2.xz).rgb * k.y + texture(rock, q2.xy).rgb * k.z;
+    float grey = dot(SRGBToLinear(mix(r, wide, smoothstep(14.0, 60.0, far) * 0.8)), vec3(0.5));
+    vec3 granite = mix(material_params.cliff.rgb, material_params.cliff2.rgb, smoothstep(0.35, 0.7, m2)) * (0.30 + 2.1 * grey);
+    // beds of darker stone
+    float bed = texture(foam, vec2(P.y * 0.11 + 0.05 * m2, 0.37)).b;
+    granite *= mix(1.0, 0.62 + 0.7 * bed, (1.0 - material_params.stone) * smoothstep(0.9, 0.5, N.y));
+
+    vec3 a1 = texture(sand, P.xz * 0.37).rgb;
+    vec3 a2 = texture(sand, vec2(-P.z, P.x) * 0.093 + 0.3).rgb;
+    float grain = dot(SRGBToLinear(mix(a1, a2, 0.45)), vec3(0.5));
+    vec3 dune = mix(vec3(0.66, 0.43, 0.255), vec3(0.72, 0.52, 0.34), m1) * (0.40 + 1.5 * grain);
+    // the bed of a dry torrent, paler, and the ground trodden by the battle
+    dune = mix(dune, vec3(0.62, 0.50, 0.37) * (0.55 + 0.9 * grain), smoothstep(0.55, 0.75, m1 + 0.3 * m2 - 0.1) * 0.6);
+    // gravel
+    float pebble = smoothstep(0.66, 0.74, m3) * smoothstep(0.35, 0.6, m2) * smoothstep(45.0, 12.0, far);
+    dune = mix(dune, granite * 0.85, pebble * 0.7);
+
+    float flat_ = smoothstep(0.80, 0.93, N.y + 0.16 * (m2 - 0.5) + 0.05 * (m3 - 0.5));
+    flat_ *= mix(1.0, 0.45 + 0.4 * m2, smoothstep(-2.0, -0.4, P.y) * smoothstep(3.0, 0.4, P.y));
+    float sandy = flat_ * (1.0 - material_params.stone * 0.82);
+    vec3 c = mix(granite, dune, sandy) * material_params.tint.rgb;
+
+    vec2 s = (texture(sand_normal, P.xz * 0.37).xy - 0.5) * 1.2 + (texture(sand_normal, vec2(-P.z, P.x) * 0.093 + 0.3).yx - 0.5) * 0.9;
+    vec2 nx = texture(rock_normal, q.zy).xy - 0.5, ny = texture(rock_normal, q.xz).xy - 0.5, nz = texture(rock_normal, q.xy).xy - 0.5;
+    vec3 rough = (vec3(0.0, nx.y, nx.x) * k.x + vec3(ny.x, 0.0, ny.y) * k.y + vec3(nz.x, nz.y, 0.0) * k.z) * 1.5;
+    vec3 bump = mix(rough, vec3(s.x, 0.0, s.y), sandy) * smoothstep(75.0, 14.0, far);
+    material.base_color = vec4(c * GetVertexColor().rgb, 1.0);
+    material.normal = normalize(N + bump);
+    material.roughness = mix(0.82, 0.95, sandy);
+    material.specular = 0.3;
+    material.occlusion = GetVertexColor().g;
+  }
+}

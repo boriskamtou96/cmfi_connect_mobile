@@ -2718,6 +2718,8 @@ class _Translations$games$tr extends Translations$games$fr {
 	@override String get flightNext => 'Başka bir ayet';
 	@override String get flightDone => 'Tamam';
 	@override late final _Translations$games$journey$tr journey = _Translations$games$journey$tr._(_root);
+	@override late final _Translations$games$crossing$tr crossing = _Translations$games$crossing$tr._(_root);
+	@override late final _Translations$games$battles$tr battles = _Translations$games$battles$tr._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
 		one: '${n} kalp',
 		other: '${n} kalp',
@@ -5489,6 +5491,96 @@ class _Translations$games$journey$tr extends Translations$games$journey$fr {
 	@override String kept({required Object total, required Object n}) => '${total} içinden ${n}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$tr extends Translations$games$crossing$fr {
+	_Translations$games$crossing$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Denizden geçiş';
+	@override String get how => 'Şerit değiştirmek için sola veya sağa, zıplamak için yukarı kaydır. Ayetin sözcüklerini sırayla topla.';
+	@override String get start => 'Denizi geç';
+	@override String get opening => 'Deniz açılıyor…';
+	@override String get wrong => 'Devamı bu değil';
+	@override String get missed => 'Sözcük ileride yine gelecek';
+	@override String get arrived => 'Karşı kıyı';
+	@override String get again => 'Yeniden geç';
+	@override String get fallen => 'Koşu burada bitiyor';
+	@override String found({required Object total, required Object n}) => 'Bulunan ayet parçaları: ${total} içinden ${n}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$tr extends Translations$games$battles$fr {
+	_Translations$games$battles$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'İsrail’in savaşları';
+	@override String get card => 'Kutsal Kitap’ın savaşlarını 3D yaşa';
+	@override String get subtitle => 'RAB’bin kendi halkı için savaştığı on savaş';
+	@override Map<String, String> get names => {
+		'redSea': 'Kızıldeniz',
+		'amalek': 'Havada tutulan eller',
+		'jericho': 'Eriha surları',
+		'gibeon': 'Yerinde duran güneş',
+		'kishon': 'Sisera’nın savaş arabaları',
+		'gideon': 'Gidyon’un üç yüz adamı',
+		'jonathan': 'Yonatan ve silahtarı',
+		'goliath': 'Davut ve Golyat',
+		'jehoshaphat': 'Yehoşafat’ın ezgicileri',
+		'nehemiah': 'Nehemya’nın surları',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'Deniz kıyısı',
+		'amalek': 'Refidim',
+		'jericho': 'Eriha',
+		'gibeon': 'Givon',
+		'kishon': 'Kişon Vadisi',
+		'gideon': 'More Vadisi',
+		'jonathan': 'Mikmas',
+		'goliath': 'Ela Vadisi',
+		'jehoshaphat': 'Tekoa kırları',
+		'nehemiah': 'Yeruşalim',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Firavun bütün savaş arabalarıyla gelir, deniz de yolu keser. Musa elini uzatır: RAB suların ortasından bir yol açar.',
+		'amalek': 'Amalek çölde saldırır. Yeşu ovada savaşır; tepede Harun ile Hur, Musa’nın ellerini yukarıda tutar.',
+		'jericho': 'Kent kapalı, surları yüksektir. Halk yedi gün boyunca kentin çevresinde yürür, sonra yüksek sesle bağırır.',
+		'gibeon': 'Beş kral Givon’a saldırır. Yeşu bütün gece yürür ve güneş zafere kadar yerinde durur.',
+		'kishon': 'Sisera’nın dokuz yüz demir savaş arabası vardır. Debora Barak’ı çağırır, Kişon’un suları da hepsini sürükler.',
+		'gideon': 'Otuz iki bin kişiydiler; RAB yalnız üç yüzünü bıraktı. Ellerinde borular, testiler ve meşaleler vardı.',
+		'jonathan': 'Yalnızca iki kişi, Filistlilerin karakoluna doğru kayalığa tırmanır. İster çok ister az kişiyle olsun, RAB’bin kurtarmasına engel yoktur.',
+		'goliath': 'Kırk gündür bir dev İsrail ordusuna meydan okuyor ve kimse öne çıkmaya cesaret edemiyor. Genç bir çoban sapanıyla ilerliyor.',
+		'jehoshaphat': 'Üç ordu Yahuda’nın üzerine yürür. Kral ezgicileri askerlerin önüne yerleştirir ve onlar RAB’be övgüler sunar.',
+		'nehemiah': 'Düşmanlar işi durdurmak ister. Herkes bir eliyle çalışır, öbür eliyle silahını tutar.',
+	};
+	@override String get fight => 'Savaş';
+	@override String get again => 'Yeniden savaş';
+	@override String get next => 'Sonraki savaş';
+	@override String get map => 'Haritayı gör';
+	@override String get soon => 'Yakında';
+	@override String count({required Object total, required Object n}) => '${total} içinden ${n}';
+	@override String lockedText({required Object name}) => 'Önce “${name}” savaşını kazan.';
+	@override String get soonText => 'Bu savaş yakında geliyor.';
+	@override String openLabel({required Object name}) => '${name}, oynanacak savaş';
+	@override String wonLabel({required Object name}) => '${name}, savaş kazanıldı';
+	@override String lockedLabel({required Object name}) => '${name}, savaş kapalı';
+	@override String soonLabel({required Object name}) => '${name}, yakında';
+	@override late final _Translations$games$battles$amalek$tr amalek = _Translations$games$battles$amalek$tr._(_root);
+	@override late final _Translations$games$battles$jericho$tr jericho = _Translations$games$battles$jericho$tr._(_root);
+	@override late final _Translations$games$battles$goliath$tr goliath = _Translations$games$battles$goliath$tr._(_root);
+	@override String get pause => 'Duraklat';
+	@override String get mute => 'Sesi kapat';
+	@override String get unmute => 'Sesi aç';
+	@override String get paused => 'Duraklatıldı';
+	@override String get resume => 'Devam et';
+	@override String get unsupported => 'Bu oyun bu telefonda çalışmıyor';
+	@override String unsupportedText({required Object game}) => 'Grafik yongası bu sahneyi 3D çizemiyor. “${game}” her yerde çalışır.';
+	@override String openOther({required Object game}) => '“${game}” oyununu aç';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$tr extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$tr._(TranslationsTr root) : this._root = root, super.internal(root);
@@ -6243,6 +6335,89 @@ class _Translations$journey$steps$firstEncouragement$tr extends Translations$jou
 	// Translations
 	@override String get title => 'Cesaretlendiren';
 	@override String get text => 'Bir müride cesaretlendirme sözü gönder.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$tr extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Musa tepeye çıkıyor…';
+	@override String get how => 'Musa’nın ellerini kaldırmak için iki yana birer parmak koy. Kalkan el İsrail’i ilerletir; inen el Amalek’in ilerlemesine yol açar. Kol düşmeden onu dinlendir.';
+	@override String get start => 'Tepeye çık';
+	@override String get hold => 'İki yanda birer parmak tut';
+	@override String get rest => 'Kol zayıflıyor: bir an bırak';
+	@override String get spent => 'Bu kol artık dayanamıyor';
+	@override String get chargeLeft => 'Amalek soldan saldırıyor';
+	@override String get chargeRight => 'Amalek sağdan saldırıyor';
+	@override String get last => 'Son saldırı: iki elini de kaldır!';
+	@override String get broken => 'Saf geriliyor, Yeşu onu topluyor';
+	@override String get upheld => 'Harun ile Hur ellerini yukarıda tutuyor';
+	@override String get day => 'Güneş alçalıyor, batana dek dayan';
+	@override String get leftHand => 'Musa’nın sol eli';
+	@override String get rightHand => 'Musa’nın sağ eli';
+	@override String get won => 'Amalek yenildi';
+	@override String get lost => 'Elleri yeniden kaldır';
+	@override String get lostText => 'Elleri ağırlaştı ve İsrail geriledi. Bir kol dayanırken ötekini dinlendir.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$tr extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Eriha’da gün ağarıyor…';
+	@override String get how => 'Altın nota daireye gelince ekrana dokun: yedi boru birlikte çalar. Uzun notada parmağını kaldırma. Sessizlikte hiçbir şeye dokunma.';
+	@override String get start => 'Yürüyüşe başla';
+	@override String get touch => 'Nota daireye gelince dokun';
+	@override String get hold => 'Parmağını sonuna kadar kaldırma';
+	@override String get silence => 'Sessizlik: tek söz yok';
+	@override String round({required Object n, required Object total}) => 'Tur ${n}/${total}';
+	@override String get seventh => 'Yedinci tur';
+	@override String get spoke => 'Şşt! Tek söz yok';
+	@override String get tooSoon => 'Yeşu’nun buyruğunu bekle';
+	@override String get wait => 'Çıt yok… Yeşu’yu bekle';
+	@override String get shout => 'Bağır! Parmağını kaldırma';
+	@override String get broken => 'Borular artık birlikte değil';
+	@override String get unison => 'Boruların uyumu';
+	@override String get sound => 'Boruyu çal';
+	@override String get won => 'Sur yıkıldı';
+	@override String get lost => 'Adımı yeniden yakala';
+	@override String get lostText => 'Borular artık birlikte çalmıyordu. Halkın adımlarını dinle ve onlarla birlikte çal.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$tr extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$tr._(TranslationsTr root) : this._root = root, super.internal(root);
+
+	final TranslationsTr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'İki ordu karşı karşıya…';
+	@override String get how => 'Beş pürüzsüz taş seç. Sonra sapanı döndürmek için parmağını basılı tut, devin alnına nişan al ve bırak.';
+	@override String get start => 'Dereye in';
+	@override String get choose => 'Beş pürüzsüz taş seç';
+	@override String get rough => 'Bu taş pürüzlü: yamuk uçar';
+	@override String get hold => 'Sapanı döndürmek için parmağını basılı tut';
+	@override String get aim => 'Alnına nişan al, sonra bırak';
+	@override String get dodge => 'Mızraktan kaçmak için yana kaydır';
+	@override String get shield => 'Kalkan! Çekilmesini bekle';
+	@override String get armour => 'Zırh! Alnına nişan al';
+	@override String get missed => 'Iskaladın';
+	@override String get hit => 'İsabet! O fırlatırken yer değiştir';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n,
+		one: 'Bir taşın kaldı',
+		other: '${n} taşın kaldı',
+	);
+	@override String get won => 'Golyat devrildi';
+	@override String get lost => 'Ayağa kalk, Davut';
+	@override String get lostStones => 'Taş kalmadı';
+	@override String get lostText => 'RAB kılıçla ya da mızrakla kurtarmaz. Sapanını yeniden eline al.';
+	@override String get again => 'Golyat’la savaş';
 }
 
 // Path: tour.steps.homeDay
@@ -10083,6 +10258,122 @@ extension on TranslationsTr {
 			'games.journey.open' => ({required Object place}) => '${place}, oynanacak aşama',
 			'games.journey.done' => ({required Object place}) => '${place}, aşama geçildi',
 			'games.journey.kept' => ({required Object total, required Object n}) => '${total} içinden ${n}',
+			'games.crossing.title' => 'Denizden geçiş',
+			'games.crossing.how' => 'Şerit değiştirmek için sola veya sağa, zıplamak için yukarı kaydır. Ayetin sözcüklerini sırayla topla.',
+			'games.crossing.start' => 'Denizi geç',
+			'games.crossing.opening' => 'Deniz açılıyor…',
+			'games.crossing.wrong' => 'Devamı bu değil',
+			'games.crossing.missed' => 'Sözcük ileride yine gelecek',
+			'games.crossing.arrived' => 'Karşı kıyı',
+			'games.crossing.again' => 'Yeniden geç',
+			'games.crossing.fallen' => 'Koşu burada bitiyor',
+			'games.crossing.found' => ({required Object total, required Object n}) => 'Bulunan ayet parçaları: ${total} içinden ${n}',
+			'games.battles.title' => 'İsrail’in savaşları',
+			'games.battles.card' => 'Kutsal Kitap’ın savaşlarını 3D yaşa',
+			'games.battles.subtitle' => 'RAB’bin kendi halkı için savaştığı on savaş',
+			'games.battles.names.redSea' => 'Kızıldeniz',
+			'games.battles.names.amalek' => 'Havada tutulan eller',
+			'games.battles.names.jericho' => 'Eriha surları',
+			'games.battles.names.gibeon' => 'Yerinde duran güneş',
+			'games.battles.names.kishon' => 'Sisera’nın savaş arabaları',
+			'games.battles.names.gideon' => 'Gidyon’un üç yüz adamı',
+			'games.battles.names.jonathan' => 'Yonatan ve silahtarı',
+			'games.battles.names.goliath' => 'Davut ve Golyat',
+			'games.battles.names.jehoshaphat' => 'Yehoşafat’ın ezgicileri',
+			'games.battles.names.nehemiah' => 'Nehemya’nın surları',
+			'games.battles.places.redSea' => 'Deniz kıyısı',
+			'games.battles.places.amalek' => 'Refidim',
+			'games.battles.places.jericho' => 'Eriha',
+			'games.battles.places.gibeon' => 'Givon',
+			'games.battles.places.kishon' => 'Kişon Vadisi',
+			'games.battles.places.gideon' => 'More Vadisi',
+			'games.battles.places.jonathan' => 'Mikmas',
+			'games.battles.places.goliath' => 'Ela Vadisi',
+			'games.battles.places.jehoshaphat' => 'Tekoa kırları',
+			'games.battles.places.nehemiah' => 'Yeruşalim',
+			'games.battles.stories.redSea' => 'Firavun bütün savaş arabalarıyla gelir, deniz de yolu keser. Musa elini uzatır: RAB suların ortasından bir yol açar.',
+			'games.battles.stories.amalek' => 'Amalek çölde saldırır. Yeşu ovada savaşır; tepede Harun ile Hur, Musa’nın ellerini yukarıda tutar.',
+			'games.battles.stories.jericho' => 'Kent kapalı, surları yüksektir. Halk yedi gün boyunca kentin çevresinde yürür, sonra yüksek sesle bağırır.',
+			'games.battles.stories.gibeon' => 'Beş kral Givon’a saldırır. Yeşu bütün gece yürür ve güneş zafere kadar yerinde durur.',
+			'games.battles.stories.kishon' => 'Sisera’nın dokuz yüz demir savaş arabası vardır. Debora Barak’ı çağırır, Kişon’un suları da hepsini sürükler.',
+			'games.battles.stories.gideon' => 'Otuz iki bin kişiydiler; RAB yalnız üç yüzünü bıraktı. Ellerinde borular, testiler ve meşaleler vardı.',
+			'games.battles.stories.jonathan' => 'Yalnızca iki kişi, Filistlilerin karakoluna doğru kayalığa tırmanır. İster çok ister az kişiyle olsun, RAB’bin kurtarmasına engel yoktur.',
+			'games.battles.stories.goliath' => 'Kırk gündür bir dev İsrail ordusuna meydan okuyor ve kimse öne çıkmaya cesaret edemiyor. Genç bir çoban sapanıyla ilerliyor.',
+			'games.battles.stories.jehoshaphat' => 'Üç ordu Yahuda’nın üzerine yürür. Kral ezgicileri askerlerin önüne yerleştirir ve onlar RAB’be övgüler sunar.',
+			'games.battles.stories.nehemiah' => 'Düşmanlar işi durdurmak ister. Herkes bir eliyle çalışır, öbür eliyle silahını tutar.',
+			'games.battles.fight' => 'Savaş',
+			'games.battles.again' => 'Yeniden savaş',
+			'games.battles.next' => 'Sonraki savaş',
+			'games.battles.map' => 'Haritayı gör',
+			'games.battles.soon' => 'Yakında',
+			'games.battles.count' => ({required Object total, required Object n}) => '${total} içinden ${n}',
+			'games.battles.lockedText' => ({required Object name}) => 'Önce “${name}” savaşını kazan.',
+			'games.battles.soonText' => 'Bu savaş yakında geliyor.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, oynanacak savaş',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, savaş kazanıldı',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, savaş kapalı',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, yakında',
+			'games.battles.amalek.opening' => 'Musa tepeye çıkıyor…',
+			'games.battles.amalek.how' => 'Musa’nın ellerini kaldırmak için iki yana birer parmak koy. Kalkan el İsrail’i ilerletir; inen el Amalek’in ilerlemesine yol açar. Kol düşmeden onu dinlendir.',
+			'games.battles.amalek.start' => 'Tepeye çık',
+			'games.battles.amalek.hold' => 'İki yanda birer parmak tut',
+			'games.battles.amalek.rest' => 'Kol zayıflıyor: bir an bırak',
+			'games.battles.amalek.spent' => 'Bu kol artık dayanamıyor',
+			'games.battles.amalek.chargeLeft' => 'Amalek soldan saldırıyor',
+			'games.battles.amalek.chargeRight' => 'Amalek sağdan saldırıyor',
+			'games.battles.amalek.last' => 'Son saldırı: iki elini de kaldır!',
+			'games.battles.amalek.broken' => 'Saf geriliyor, Yeşu onu topluyor',
+			'games.battles.amalek.upheld' => 'Harun ile Hur ellerini yukarıda tutuyor',
+			'games.battles.amalek.day' => 'Güneş alçalıyor, batana dek dayan',
+			'games.battles.amalek.leftHand' => 'Musa’nın sol eli',
+			'games.battles.amalek.rightHand' => 'Musa’nın sağ eli',
+			'games.battles.amalek.won' => 'Amalek yenildi',
+			'games.battles.amalek.lost' => 'Elleri yeniden kaldır',
+			'games.battles.amalek.lostText' => 'Elleri ağırlaştı ve İsrail geriledi. Bir kol dayanırken ötekini dinlendir.',
+			'games.battles.jericho.opening' => 'Eriha’da gün ağarıyor…',
+			'games.battles.jericho.how' => 'Altın nota daireye gelince ekrana dokun: yedi boru birlikte çalar. Uzun notada parmağını kaldırma. Sessizlikte hiçbir şeye dokunma.',
+			'games.battles.jericho.start' => 'Yürüyüşe başla',
+			'games.battles.jericho.touch' => 'Nota daireye gelince dokun',
+			'games.battles.jericho.hold' => 'Parmağını sonuna kadar kaldırma',
+			'games.battles.jericho.silence' => 'Sessizlik: tek söz yok',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Tur ${n}/${total}',
+			'games.battles.jericho.seventh' => 'Yedinci tur',
+			'games.battles.jericho.spoke' => 'Şşt! Tek söz yok',
+			'games.battles.jericho.tooSoon' => 'Yeşu’nun buyruğunu bekle',
+			'games.battles.jericho.wait' => 'Çıt yok… Yeşu’yu bekle',
+			'games.battles.jericho.shout' => 'Bağır! Parmağını kaldırma',
+			'games.battles.jericho.broken' => 'Borular artık birlikte değil',
+			'games.battles.jericho.unison' => 'Boruların uyumu',
+			'games.battles.jericho.sound' => 'Boruyu çal',
+			'games.battles.jericho.won' => 'Sur yıkıldı',
+			'games.battles.jericho.lost' => 'Adımı yeniden yakala',
+			'games.battles.jericho.lostText' => 'Borular artık birlikte çalmıyordu. Halkın adımlarını dinle ve onlarla birlikte çal.',
+			'games.battles.goliath.opening' => 'İki ordu karşı karşıya…',
+			'games.battles.goliath.how' => 'Beş pürüzsüz taş seç. Sonra sapanı döndürmek için parmağını basılı tut, devin alnına nişan al ve bırak.',
+			'games.battles.goliath.start' => 'Dereye in',
+			'games.battles.goliath.choose' => 'Beş pürüzsüz taş seç',
+			'games.battles.goliath.rough' => 'Bu taş pürüzlü: yamuk uçar',
+			'games.battles.goliath.hold' => 'Sapanı döndürmek için parmağını basılı tut',
+			'games.battles.goliath.aim' => 'Alnına nişan al, sonra bırak',
+			'games.battles.goliath.dodge' => 'Mızraktan kaçmak için yana kaydır',
+			'games.battles.goliath.shield' => 'Kalkan! Çekilmesini bekle',
+			'games.battles.goliath.armour' => 'Zırh! Alnına nişan al',
+			'games.battles.goliath.missed' => 'Iskaladın',
+			'games.battles.goliath.hit' => 'İsabet! O fırlatırken yer değiştir',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: 'Bir taşın kaldı', other: '${n} taşın kaldı', ), 
+			'games.battles.goliath.won' => 'Golyat devrildi',
+			'games.battles.goliath.lost' => 'Ayağa kalk, Davut',
+			'games.battles.goliath.lostStones' => 'Taş kalmadı',
+			'games.battles.goliath.lostText' => 'RAB kılıçla ya da mızrakla kurtarmaz. Sapanını yeniden eline al.',
+			'games.battles.goliath.again' => 'Golyat’la savaş',
+			'games.battles.pause' => 'Duraklat',
+			'games.battles.mute' => 'Sesi kapat',
+			'games.battles.unmute' => 'Sesi aç',
+			'games.battles.paused' => 'Duraklatıldı',
+			'games.battles.resume' => 'Devam et',
+			'games.battles.unsupported' => 'Bu oyun bu telefonda çalışmıyor',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Grafik yongası bu sahneyi 3D çizemiyor. “${game}” her yerde çalışır.',
+			'games.battles.openOther' => ({required Object game}) => '“${game}” oyununu aç',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('tr'))(n, one: '${n} kalp', other: '${n} kalp', ), 
 			'sheetImport.title' => 'Excel\'den içe aktar',
 			'sheetImport.intro' => 'Geçmiş günlerini bir seferde doldur: bir Excel dosyası, her gün için bir satır. Raporu zaten olan bir günün üzerine asla yazılmaz.',
@@ -10195,6 +10486,8 @@ extension on TranslationsTr {
 			'tour.steps.hymnsBook.text' => 'İlahi kitabını değiştirmek için kapağı kaydır ya da adına dokun. Her şey çevrimdışı çalışır.',
 			'tour.steps.hymnsNumber.title' => 'Numaraya git',
 			'tour.steps.hymnsNumber.text' => 'Ayinde duyurulan numarayı yaz, ilahi açılır.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsSearch.title' => 'Ara',
 			'tour.steps.hymnsSearch.text' => 'Bir ilahiyi başlığından ya da sözlerinden birkaç sözcükle bul.',
 			'tour.steps.hymnsViews.title' => 'Favoriler ve son açılanlar',

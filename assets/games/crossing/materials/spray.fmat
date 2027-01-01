@@ -1,0 +1,107 @@
+// The spray torn from the crest, and the mist at the foot of the walls.
+material {
+  name: "Spray",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  depth_write: false,
+  vertex_displaces_position: true,
+  parameters: [
+    { name: "t", type: float, default: 0.0 },
+    { name: "end", type: float, default: -100000.0 },
+    { name: "fire", type: vec4, default: [0.0, 0.0, -60.0, 1.0] },
+    { name: "eye", type: vec4, default: [0.0, 3.0, 0.0, 0.0] },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+vertex {
+  // the shape of the wall: its height, a foot that spreads, a crest that leans
+  // [p]: 1 near us, 0 far away, where the wall has too few points for small waves
+  highp float WallHeight(highp float z, highp float t, highp float p) {
+    highp float open = smoothstep(material_params.end - 6.0, material_params.end + 46.0, z);
+    return 0.15 + open * (12.6 + 1.5 * sin(z * 0.11 + t * 0.21) + 0.8 * sin(z * 0.29 - t * 0.37) + 0.35 * p * sin(z * 0.83 + t * 0.9));
+  }
+  highp vec3 Wall(highp float z0, highp float v, highp float side, highp float t, highp float p) {
+    highp float z = z0 + side * 137.0;
+    highp float y = v * WallHeight(z0 + side * 21.0, t, p);
+    highp float b = 1.0 - v;
+    highp float inward = 1.1 * b * b * b * b + 2.5 * v * v * v * v * v + 0.35 * sin(v * 5.0 + z * 0.2);
+    highp float m = smoothstep(0.0, 0.25, v);
+    highp float wave = 0.62 * sin(z * 0.21 + t * 0.45 + 0.8 * sin(y * 0.31 + t * 0.2)) + 0.36 * (0.4 + 0.6 * p) * sin(z * 0.53 - t * 0.62 + y * 0.42) + 0.17 * p * sin(z * 1.21 + y * 0.93 + t * 1.2) + 0.09 * p * p * sin(z * 2.3 - y * 1.7 + t * 1.9);
+    return vec3(side * (5.9 - inward + wave * (0.35 + 0.65 * m)), y - 0.12, z0);
+  }
+
+  // color.r: the side; color.g: 1 for the crest, 0 for the foot
+  void Vertex(inout VertexInputs vertex) {
+    highp float t = material_params.t;
+    highp float z = vertex.world_position.z;
+    highp float c = vertex.color.r * 2.0 - 1.0;
+    highp float p = smoothstep(-62.0, -14.0, vertex.position.z);
+    highp vec3 a = Wall(z, 0.985, c, t, p);
+    highp vec3 b = Wall(z, 0.03, c, t, p);
+    highp float v = vertex.uv.y;
+    // along the crest, a band that always faces us: seen from its edge, a sheet
+    // of spray would only be a line. It starts on the wall and ends in the air.
+    highp vec3 look = normalize(material_params.eye.xyz - a);
+    highp vec3 air = normalize(vec3(-c * abs(look.y), abs(look.x) + 0.05, 0.0));
+    highp vec3 crest = a + look * 0.5 + air * (-0.8 + 2.5 * v);
+    highp vec3 foot = b + vec3(-c * 1.9 * (1.0 - v), v * 2.3, 0.0);
+    vertex.world_position = mix(foot, crest, vertex.color.g);
+  }
+}
+
+fragment {
+  // --- the same in every material of the scene ---
+  const vec3 kFire = vec3(1.0, 0.43, 0.12);
+  vec3 SkyColor(vec3 d) {
+    float h = clamp(d.y, 0.0, 1.0);
+    vec3 c = mix(vec3(0.13, 0.10, 0.16), vec3(0.018, 0.040, 0.115), smoothstep(0.0, 0.6, h));
+    float f = max(-d.z, 0.0);
+    return c + vec3(0.55, 0.22, 0.08) * pow(f, 5.0) * exp(-h * 4.5);
+  }
+  // the pillar of fire reflected in a more or less smooth surface
+  float PillarGlow(highp vec3 p, vec3 r, highp vec3 fire, float spread) {
+    highp vec2 to = fire.xz - p.xz;
+    float l = max(length(r.xz), 1e-3);
+    vec2 u = r.xz / l;
+    float a = dot(to, u);
+    float lat = to.x * u.y - to.y * u.x;
+    float y = p.y + r.y / l * a;
+    float w = 2.6 + spread * abs(a);
+    return step(0.0, a) * exp(-lat * lat / (w * w)) * smoothstep(-6.0 - w, 4.0, y) * smoothstep(75.0, 25.0, y);
+  }
+  vec3 Haze(vec3 c, vec3 v, float d, highp vec3 toFire, float strength) {
+    float f = 1.0 - exp(-max(d - 8.0, 0.0) * 0.0105 * strength);
+    float g = max(dot(-v, toFire), 0.0);
+    vec3 b = vec3(0.030, 0.050, 0.092) + kFire * (0.075 * pow(g, 5.0) + 0.34 * pow(g, 36.0));
+    return mix(c, b, f);
+  }
+  void Surface(inout MaterialInputs material) {
+    highp vec3 P = GetWorldPosition();
+    vec3 V = GetViewDirection();
+    float t = material_params.t;
+    // at the edge, the interpolation goes a little past 0 and 1
+    vec2 u = vec2(GetUV0().x, clamp(GetUV0().y, 0.0, 1.0));
+    float high = GetVertexColor().g;
+    float dist = length(v_viewvector);
+    float n1 = texture(foam, vec2(P.z * 0.034 + 0.02 * t + sign(P.x) * 0.23, u.y * 0.34 - 0.10 * t)).b;
+    float n2 = texture(foam, vec2(P.z * 0.095 - 0.02 * t, u.y * 0.80 - 0.24 * t)).b;
+    float n3 = texture(foam, vec2(P.z * 0.210 + 0.03 * t, u.y * 1.70 - 0.40 * t)).b;
+    float n = n1 * 0.50 + n2 * 0.30 + n3 * 0.20;
+    n = mix(0.5, n, smoothstep(110.0, 25.0, dist));
+    // at the crest (u.y = 0.33), thick enough to hide the edge of the wall:
+    // the wave ends in foam that melts into the air, not in a clean cut
+    float crest = smoothstep(0.0, 0.30, u.y) * (1.0 - smoothstep(0.30, 0.95, u.y + (0.5 - n) * 1.2)) * smoothstep(1.0, 0.70, u.y);
+    float foot = smoothstep(0.0, 0.30, u.y) * pow(1.0 - u.y, 1.3) * smoothstep(0.30, 0.86, n + 0.40 * (1.0 - u.y)) * 0.40;
+    float a = mix(foot, crest * smoothstep(0.28, 0.60, n) * 0.80, high);
+    a *= smoothstep(2.0, 7.0, dist) * smoothstep(material_params.end + 8.0, material_params.end + 44.0, P.z);
+    vec3 L = normalize(material_params.fire.xyz + vec3(0.0, 13.0, 0.0) - P);
+    float fireDist = length(material_params.fire.xz - P.xz);
+    float att = material_params.fire.w / (1.0 + fireDist * fireDist * 0.0011);
+    float through = pow(max(dot(-V, L), 0.0), 3.0);
+    vec3 c = vec3(0.150, 0.235, 0.305) + vec3(1.0, 0.64, 0.38) * att * (0.06 + 0.40 * through);
+    vec3 toFire = normalize(material_params.fire.xyz + vec3(0.0, 9.0, 0.0) - (P + v_viewvector));
+    material.base_color = vec4(Haze(c, V, dist, toFire, 0.6), a);
+  }
+}

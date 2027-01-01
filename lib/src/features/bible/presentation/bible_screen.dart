@@ -723,7 +723,7 @@ class _Reader extends HookConsumerWidget {
                         switchOutCurve: AppMotion.standard,
                         transitionBuilder: (child, animation) => SizeTransition(
                           sizeFactor: animation,
-                          axisAlignment: -1,
+                          alignment: AlignmentDirectional.topStart,
                           child: SlideTransition(
                             position: animation.drive(
                               Tween(

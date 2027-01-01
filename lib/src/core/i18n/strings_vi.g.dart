@@ -2611,6 +2611,8 @@ class _Translations$games$vi extends Translations$games$fr {
 	@override String get flightNext => 'Một câu khác';
 	@override String get flightDone => 'Xong';
 	@override late final _Translations$games$journey$vi journey = _Translations$games$journey$vi._(_root);
+	@override late final _Translations$games$crossing$vi crossing = _Translations$games$crossing$vi._(_root);
+	@override late final _Translations$games$battles$vi battles = _Translations$games$battles$vi._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} tim',
 	);
@@ -5323,6 +5325,96 @@ class _Translations$games$journey$vi extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n}/${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$vi extends Translations$games$crossing$fr {
+	_Translations$games$crossing$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Vượt biển';
+	@override String get how => 'Vuốt sang trái hoặc phải để đổi làn, vuốt lên để nhảy. Nhặt các từ của câu Kinh Thánh theo thứ tự.';
+	@override String get start => 'Băng qua biển';
+	@override String get opening => 'Biển đang rẽ ra…';
+	@override String get wrong => 'Đó không phải là phần tiếp theo';
+	@override String get missed => 'Từ này sẽ trở lại ở phía trước';
+	@override String get arrived => 'Bờ bên kia';
+	@override String get again => 'Vượt biển lần nữa';
+	@override String get fallen => 'Cuộc chạy dừng ở đây';
+	@override String found({required Object n, required Object total}) => 'Các phần của câu đã tìm được: ${n}/${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$vi extends Translations$games$battles$fr {
+	_Translations$games$battles$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Trận chiến của Y-sơ-ra-ên';
+	@override String get card => 'Trải nghiệm các trận chiến Kinh Thánh 3D';
+	@override String get subtitle => 'Mười trận Đức Giê-hô-va chiến đấu cho dân Ngài';
+	@override Map<String, String> get names => {
+		'redSea': 'Biển Đỏ',
+		'amalek': 'Đôi tay giơ cao',
+		'jericho': 'Tường thành Giê-ri-cô',
+		'gibeon': 'Mặt trời dừng lại',
+		'kishon': 'Chiến xa của Si-sê-ra',
+		'gideon': 'Ba trăm người của Ghê-đê-ôn',
+		'jonathan': 'Giô-na-than và người hầu',
+		'goliath': 'Đa-vít và Gô-li-át',
+		'jehoshaphat': 'Ban hát của Giô-sa-phát',
+		'nehemiah': 'Tường thành của Nê-hê-mi',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'Bên bờ biển',
+		'amalek': 'Rê-phi-đim',
+		'jericho': 'Giê-ri-cô',
+		'gibeon': 'Ga-ba-ôn',
+		'kishon': 'Khe Ki-sôn',
+		'gideon': 'Trũng Mô-rê',
+		'jonathan': 'Mích-ma',
+		'goliath': 'Trũng Ê-la',
+		'jehoshaphat': 'Đồng vắng Thê-cô-a',
+		'nehemiah': 'Giê-ru-sa-lem',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Pha-ra-ôn kéo đến với mọi chiến xa, còn biển chắn trước mặt. Môi-se giơ tay ra: Đức Giê-hô-va mở một con đường giữa dòng nước.',
+		'amalek': 'A-ma-léc tấn công trong đồng vắng. Giô-suê chiến đấu dưới đồng bằng; trên đồi, A-rôn và Hu-rơ đỡ tay Môi-se.',
+		'jericho': 'Thành đóng kín, tường thành cao. Suốt bảy ngày, dân chúng đi vòng quanh, rồi cất tiếng reo lớn.',
+		'gibeon': 'Năm vua kéo lên đánh Ga-ba-ôn. Giô-suê hành quân suốt đêm, và mặt trời dừng lại cho đến khi thắng trận.',
+		'kishon': 'Si-sê-ra có chín trăm chiến xa bằng sắt. Đê-bô-ra gọi Ba-rác, và khe Ki-sôn cuốn trôi các chiến xa.',
+		'gideon': 'Họ có ba mươi hai ngàn người; Đức Giê-hô-va chỉ giữ lại ba trăm, với kèn, bình và đuốc.',
+		'jonathan': 'Chỉ hai người leo lên vách đá, đến đồn quân Phi-li-tin. Không gì ngăn được Đức Giê-hô-va giải cứu, dù ít người hay nhiều người.',
+		'goliath': 'Suốt bốn mươi ngày, một người khổng lồ thách thức quân Y-sơ-ra-ên, và không ai dám ra. Một chàng chăn chiên trẻ cầm trành ném đá bước tới.',
+		'jehoshaphat': 'Ba đạo quân tiến đánh Giu-đa. Vua cho những người ca hát đi trước quân lính, và họ ngợi khen Đức Giê-hô-va.',
+		'nehemiah': 'Kẻ thù muốn ngăn công việc. Ai nấy một tay xây dựng, một tay cầm khí giới.',
+	};
+	@override String get fight => 'Chiến đấu';
+	@override String get again => 'Chiến đấu lại';
+	@override String get next => 'Trận kế tiếp';
+	@override String get map => 'Xem bản đồ';
+	@override String get soon => 'Sắp có';
+	@override String count({required Object n, required Object total}) => '${n}/${total}';
+	@override String lockedText({required Object name}) => 'Hãy thắng trận “${name}” trước.';
+	@override String get soonText => 'Trận này sắp ra mắt.';
+	@override String openLabel({required Object name}) => '${name}, trận có thể đánh';
+	@override String wonLabel({required Object name}) => '${name}, trận đã thắng';
+	@override String lockedLabel({required Object name}) => '${name}, trận đang khóa';
+	@override String soonLabel({required Object name}) => '${name}, sắp có';
+	@override late final _Translations$games$battles$amalek$vi amalek = _Translations$games$battles$amalek$vi._(_root);
+	@override late final _Translations$games$battles$jericho$vi jericho = _Translations$games$battles$jericho$vi._(_root);
+	@override late final _Translations$games$battles$goliath$vi goliath = _Translations$games$battles$goliath$vi._(_root);
+	@override String get pause => 'Tạm dừng';
+	@override String get mute => 'Tắt âm thanh';
+	@override String get unmute => 'Bật âm thanh';
+	@override String get paused => 'Đang tạm dừng';
+	@override String get resume => 'Tiếp tục';
+	@override String get unsupported => 'Trò chơi này không chạy trên điện thoại này';
+	@override String unsupportedText({required Object game}) => 'Chip đồ họa của máy không vẽ được khung cảnh 3D này. “${game}” chạy trên mọi máy.';
+	@override String openOther({required Object game}) => 'Mở “${game}”';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$vi extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$vi._(TranslationsVi root) : this._root = root, super.internal(root);
@@ -6071,6 +6163,88 @@ class _Translations$journey$steps$firstEncouragement$vi extends Translations$jou
 	// Translations
 	@override String get title => 'Người khích lệ';
 	@override String get text => 'Gửi một lời khích lệ cho một môn đồ.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$vi extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Môi-se lên đỉnh đồi…';
+	@override String get how => 'Đặt mỗi bên một ngón tay để giơ tay Môi-se lên. Tay giơ lên thì Y-sơ-ra-ên tiến tới; tay hạ xuống thì A-ma-léc tiến tới. Hãy cho cánh tay nghỉ trước khi nó rơi xuống.';
+	@override String get start => 'Lên đỉnh đồi';
+	@override String get hold => 'Giữ mỗi bên một ngón tay';
+	@override String get rest => 'Cánh tay yếu dần: thả ra một lát';
+	@override String get spent => 'Cánh tay này không chịu nổi nữa';
+	@override String get chargeLeft => 'A-ma-léc xông tới bên trái';
+	@override String get chargeRight => 'A-ma-léc xông tới bên phải';
+	@override String get last => 'Đợt tấn công cuối: giơ cả hai tay!';
+	@override String get broken => 'Hàng quân lùi lại, Giô-suê tập hợp họ';
+	@override String get upheld => 'A-rôn và Hu-rơ đỡ tay ông';
+	@override String get day => 'Mặt trời đang xuống, hãy giữ vững đến khi lặn';
+	@override String get leftHand => 'Tay trái của Môi-se';
+	@override String get rightHand => 'Tay phải của Môi-se';
+	@override String get won => 'A-ma-léc đã bại trận';
+	@override String get lost => 'Hãy giơ tay lên lần nữa';
+	@override String get lostText => 'Tay ông nặng trĩu và Y-sơ-ra-ên lùi lại. Cho một tay nghỉ trong khi tay kia giữ.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$vi extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Trời rạng sáng trên Giê-ri-cô…';
+	@override String get how => 'Chạm màn hình khi nốt vàng tới vòng tròn: bảy chiếc kèn cùng vang lên. Giữ ngón tay ở nốt dài. Trong lúc im lặng, đừng chạm gì cả.';
+	@override String get start => 'Bắt đầu đi';
+	@override String get touch => 'Chạm khi nốt tới vòng tròn';
+	@override String get hold => 'Giữ ngón tay đến hết';
+	@override String get silence => 'Im lặng: không một lời';
+	@override String round({required Object n, required Object total}) => 'Vòng ${n} trên ${total}';
+	@override String get seventh => 'Vòng thứ bảy';
+	@override String get spoke => 'Suỵt! Không một lời';
+	@override String get tooSoon => 'Hãy đợi lệnh của Giô-suê';
+	@override String get wait => 'Không một tiếng động… hãy đợi Giô-suê';
+	@override String get shout => 'Hãy la lên! Giữ ngón tay';
+	@override String get broken => 'Tiếng kèn không còn đều nhau';
+	@override String get unison => 'Sự hòa hợp của tiếng kèn';
+	@override String get sound => 'Thổi kèn';
+	@override String get won => 'Tường thành đã sụp đổ';
+	@override String get lost => 'Bắt lại nhịp bước';
+	@override String get lostText => 'Tiếng kèn không còn vang lên cùng nhau. Hãy nghe bước chân của dân và thổi theo.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$vi extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Hai đạo quân đối mặt nhau…';
+	@override String get how => 'Chọn năm viên đá nhẵn. Rồi giữ ngón tay trên màn hình để quay trành ném đá, nhắm vào trán người khổng lồ và thả tay.';
+	@override String get start => 'Xuống khe suối';
+	@override String get choose => 'Chọn năm viên đá nhẵn';
+	@override String get rough => 'Viên này sần sùi: nó sẽ bay lệch';
+	@override String get hold => 'Giữ ngón tay để quay trành ném đá';
+	@override String get aim => 'Nhắm vào trán rồi thả tay';
+	@override String get dodge => 'Vuốt sang một bên để tránh ngọn lao';
+	@override String get shield => 'Trúng khiên! Chờ khiên dịch ra';
+	@override String get armour => 'Trúng áo giáp! Nhắm vào trán';
+	@override String get missed => 'Trượt rồi';
+	@override String get hit => 'Trúng rồi! Đổi chỗ khi hắn phóng lao';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: 'Bạn còn ${n} viên đá',
+	);
+	@override String get won => 'Gô-li-át đã gục ngã';
+	@override String get lost => 'Đứng dậy đi, Đa-vít';
+	@override String get lostStones => 'Hết đá rồi';
+	@override String get lostText => 'Đức Giê-hô-va không giải cứu bằng gươm hay giáo. Hãy cầm lại trành ném đá.';
+	@override String get again => 'Đối đầu Gô-li-át';
 }
 
 // Path: tour.steps.homeDay
@@ -9911,6 +10085,122 @@ extension on TranslationsVi {
 			'games.journey.open' => ({required Object place}) => '${place}, chặng có thể chơi',
 			'games.journey.done' => ({required Object place}) => '${place}, chặng đã vượt qua',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n}/${total}',
+			'games.crossing.title' => 'Vượt biển',
+			'games.crossing.how' => 'Vuốt sang trái hoặc phải để đổi làn, vuốt lên để nhảy. Nhặt các từ của câu Kinh Thánh theo thứ tự.',
+			'games.crossing.start' => 'Băng qua biển',
+			'games.crossing.opening' => 'Biển đang rẽ ra…',
+			'games.crossing.wrong' => 'Đó không phải là phần tiếp theo',
+			'games.crossing.missed' => 'Từ này sẽ trở lại ở phía trước',
+			'games.crossing.arrived' => 'Bờ bên kia',
+			'games.crossing.again' => 'Vượt biển lần nữa',
+			'games.crossing.fallen' => 'Cuộc chạy dừng ở đây',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Các phần của câu đã tìm được: ${n}/${total}',
+			'games.battles.title' => 'Trận chiến của Y-sơ-ra-ên',
+			'games.battles.card' => 'Trải nghiệm các trận chiến Kinh Thánh 3D',
+			'games.battles.subtitle' => 'Mười trận Đức Giê-hô-va chiến đấu cho dân Ngài',
+			'games.battles.names.redSea' => 'Biển Đỏ',
+			'games.battles.names.amalek' => 'Đôi tay giơ cao',
+			'games.battles.names.jericho' => 'Tường thành Giê-ri-cô',
+			'games.battles.names.gibeon' => 'Mặt trời dừng lại',
+			'games.battles.names.kishon' => 'Chiến xa của Si-sê-ra',
+			'games.battles.names.gideon' => 'Ba trăm người của Ghê-đê-ôn',
+			'games.battles.names.jonathan' => 'Giô-na-than và người hầu',
+			'games.battles.names.goliath' => 'Đa-vít và Gô-li-át',
+			'games.battles.names.jehoshaphat' => 'Ban hát của Giô-sa-phát',
+			'games.battles.names.nehemiah' => 'Tường thành của Nê-hê-mi',
+			'games.battles.places.redSea' => 'Bên bờ biển',
+			'games.battles.places.amalek' => 'Rê-phi-đim',
+			'games.battles.places.jericho' => 'Giê-ri-cô',
+			'games.battles.places.gibeon' => 'Ga-ba-ôn',
+			'games.battles.places.kishon' => 'Khe Ki-sôn',
+			'games.battles.places.gideon' => 'Trũng Mô-rê',
+			'games.battles.places.jonathan' => 'Mích-ma',
+			'games.battles.places.goliath' => 'Trũng Ê-la',
+			'games.battles.places.jehoshaphat' => 'Đồng vắng Thê-cô-a',
+			'games.battles.places.nehemiah' => 'Giê-ru-sa-lem',
+			'games.battles.stories.redSea' => 'Pha-ra-ôn kéo đến với mọi chiến xa, còn biển chắn trước mặt. Môi-se giơ tay ra: Đức Giê-hô-va mở một con đường giữa dòng nước.',
+			'games.battles.stories.amalek' => 'A-ma-léc tấn công trong đồng vắng. Giô-suê chiến đấu dưới đồng bằng; trên đồi, A-rôn và Hu-rơ đỡ tay Môi-se.',
+			'games.battles.stories.jericho' => 'Thành đóng kín, tường thành cao. Suốt bảy ngày, dân chúng đi vòng quanh, rồi cất tiếng reo lớn.',
+			'games.battles.stories.gibeon' => 'Năm vua kéo lên đánh Ga-ba-ôn. Giô-suê hành quân suốt đêm, và mặt trời dừng lại cho đến khi thắng trận.',
+			'games.battles.stories.kishon' => 'Si-sê-ra có chín trăm chiến xa bằng sắt. Đê-bô-ra gọi Ba-rác, và khe Ki-sôn cuốn trôi các chiến xa.',
+			'games.battles.stories.gideon' => 'Họ có ba mươi hai ngàn người; Đức Giê-hô-va chỉ giữ lại ba trăm, với kèn, bình và đuốc.',
+			'games.battles.stories.jonathan' => 'Chỉ hai người leo lên vách đá, đến đồn quân Phi-li-tin. Không gì ngăn được Đức Giê-hô-va giải cứu, dù ít người hay nhiều người.',
+			'games.battles.stories.goliath' => 'Suốt bốn mươi ngày, một người khổng lồ thách thức quân Y-sơ-ra-ên, và không ai dám ra. Một chàng chăn chiên trẻ cầm trành ném đá bước tới.',
+			'games.battles.stories.jehoshaphat' => 'Ba đạo quân tiến đánh Giu-đa. Vua cho những người ca hát đi trước quân lính, và họ ngợi khen Đức Giê-hô-va.',
+			'games.battles.stories.nehemiah' => 'Kẻ thù muốn ngăn công việc. Ai nấy một tay xây dựng, một tay cầm khí giới.',
+			'games.battles.fight' => 'Chiến đấu',
+			'games.battles.again' => 'Chiến đấu lại',
+			'games.battles.next' => 'Trận kế tiếp',
+			'games.battles.map' => 'Xem bản đồ',
+			'games.battles.soon' => 'Sắp có',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n}/${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Hãy thắng trận “${name}” trước.',
+			'games.battles.soonText' => 'Trận này sắp ra mắt.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, trận có thể đánh',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, trận đã thắng',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, trận đang khóa',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, sắp có',
+			'games.battles.amalek.opening' => 'Môi-se lên đỉnh đồi…',
+			'games.battles.amalek.how' => 'Đặt mỗi bên một ngón tay để giơ tay Môi-se lên. Tay giơ lên thì Y-sơ-ra-ên tiến tới; tay hạ xuống thì A-ma-léc tiến tới. Hãy cho cánh tay nghỉ trước khi nó rơi xuống.',
+			'games.battles.amalek.start' => 'Lên đỉnh đồi',
+			'games.battles.amalek.hold' => 'Giữ mỗi bên một ngón tay',
+			'games.battles.amalek.rest' => 'Cánh tay yếu dần: thả ra một lát',
+			'games.battles.amalek.spent' => 'Cánh tay này không chịu nổi nữa',
+			'games.battles.amalek.chargeLeft' => 'A-ma-léc xông tới bên trái',
+			'games.battles.amalek.chargeRight' => 'A-ma-léc xông tới bên phải',
+			'games.battles.amalek.last' => 'Đợt tấn công cuối: giơ cả hai tay!',
+			'games.battles.amalek.broken' => 'Hàng quân lùi lại, Giô-suê tập hợp họ',
+			'games.battles.amalek.upheld' => 'A-rôn và Hu-rơ đỡ tay ông',
+			'games.battles.amalek.day' => 'Mặt trời đang xuống, hãy giữ vững đến khi lặn',
+			'games.battles.amalek.leftHand' => 'Tay trái của Môi-se',
+			'games.battles.amalek.rightHand' => 'Tay phải của Môi-se',
+			'games.battles.amalek.won' => 'A-ma-léc đã bại trận',
+			'games.battles.amalek.lost' => 'Hãy giơ tay lên lần nữa',
+			'games.battles.amalek.lostText' => 'Tay ông nặng trĩu và Y-sơ-ra-ên lùi lại. Cho một tay nghỉ trong khi tay kia giữ.',
+			'games.battles.jericho.opening' => 'Trời rạng sáng trên Giê-ri-cô…',
+			'games.battles.jericho.how' => 'Chạm màn hình khi nốt vàng tới vòng tròn: bảy chiếc kèn cùng vang lên. Giữ ngón tay ở nốt dài. Trong lúc im lặng, đừng chạm gì cả.',
+			'games.battles.jericho.start' => 'Bắt đầu đi',
+			'games.battles.jericho.touch' => 'Chạm khi nốt tới vòng tròn',
+			'games.battles.jericho.hold' => 'Giữ ngón tay đến hết',
+			'games.battles.jericho.silence' => 'Im lặng: không một lời',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Vòng ${n} trên ${total}',
+			'games.battles.jericho.seventh' => 'Vòng thứ bảy',
+			'games.battles.jericho.spoke' => 'Suỵt! Không một lời',
+			'games.battles.jericho.tooSoon' => 'Hãy đợi lệnh của Giô-suê',
+			'games.battles.jericho.wait' => 'Không một tiếng động… hãy đợi Giô-suê',
+			'games.battles.jericho.shout' => 'Hãy la lên! Giữ ngón tay',
+			'games.battles.jericho.broken' => 'Tiếng kèn không còn đều nhau',
+			'games.battles.jericho.unison' => 'Sự hòa hợp của tiếng kèn',
+			'games.battles.jericho.sound' => 'Thổi kèn',
+			'games.battles.jericho.won' => 'Tường thành đã sụp đổ',
+			'games.battles.jericho.lost' => 'Bắt lại nhịp bước',
+			'games.battles.jericho.lostText' => 'Tiếng kèn không còn vang lên cùng nhau. Hãy nghe bước chân của dân và thổi theo.',
+			'games.battles.goliath.opening' => 'Hai đạo quân đối mặt nhau…',
+			'games.battles.goliath.how' => 'Chọn năm viên đá nhẵn. Rồi giữ ngón tay trên màn hình để quay trành ném đá, nhắm vào trán người khổng lồ và thả tay.',
+			'games.battles.goliath.start' => 'Xuống khe suối',
+			'games.battles.goliath.choose' => 'Chọn năm viên đá nhẵn',
+			'games.battles.goliath.rough' => 'Viên này sần sùi: nó sẽ bay lệch',
+			'games.battles.goliath.hold' => 'Giữ ngón tay để quay trành ném đá',
+			'games.battles.goliath.aim' => 'Nhắm vào trán rồi thả tay',
+			'games.battles.goliath.dodge' => 'Vuốt sang một bên để tránh ngọn lao',
+			'games.battles.goliath.shield' => 'Trúng khiên! Chờ khiên dịch ra',
+			'games.battles.goliath.armour' => 'Trúng áo giáp! Nhắm vào trán',
+			'games.battles.goliath.missed' => 'Trượt rồi',
+			'games.battles.goliath.hit' => 'Trúng rồi! Đổi chỗ khi hắn phóng lao',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: 'Bạn còn ${n} viên đá', ), 
+			'games.battles.goliath.won' => 'Gô-li-át đã gục ngã',
+			'games.battles.goliath.lost' => 'Đứng dậy đi, Đa-vít',
+			'games.battles.goliath.lostStones' => 'Hết đá rồi',
+			'games.battles.goliath.lostText' => 'Đức Giê-hô-va không giải cứu bằng gươm hay giáo. Hãy cầm lại trành ném đá.',
+			'games.battles.goliath.again' => 'Đối đầu Gô-li-át',
+			'games.battles.pause' => 'Tạm dừng',
+			'games.battles.mute' => 'Tắt âm thanh',
+			'games.battles.unmute' => 'Bật âm thanh',
+			'games.battles.paused' => 'Đang tạm dừng',
+			'games.battles.resume' => 'Tiếp tục',
+			'games.battles.unsupported' => 'Trò chơi này không chạy trên điện thoại này',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Chip đồ họa của máy không vẽ được khung cảnh 3D này. “${game}” chạy trên mọi máy.',
+			'games.battles.openOther' => ({required Object game}) => 'Mở “${game}”',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} tim', ), 
 			'sheetImport.title' => 'Nhập từ Excel',
 			'sheetImport.intro' => 'Điền các ngày đã qua cùng một lúc: một tệp Excel, mỗi ngày một dòng. Ngày nào đã có báo cáo thì không bao giờ bị thay thế.',
@@ -10023,6 +10313,8 @@ extension on TranslationsVi {
 			'tour.steps.hymnsBook.text' => 'Vuốt bìa sách hoặc chạm vào tên sách để đổi sách thánh ca. Mọi thứ đều dùng được khi ngoại tuyến.',
 			'tour.steps.hymnsNumber.title' => 'Đến một số',
 			'tour.steps.hymnsNumber.text' => 'Gõ số được thông báo trong buổi nhóm họp, và bài thánh ca sẽ mở ra.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsSearch.title' => 'Tìm kiếm',
 			'tour.steps.hymnsSearch.text' => 'Tìm một bài thánh ca theo tựa đề hoặc vài từ trong lời bài hát.',
 			'tour.steps.hymnsViews.title' => 'Yêu thích và gần đây',

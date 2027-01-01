@@ -607,7 +607,7 @@ class NotePageScreen extends HookConsumerWidget {
               child: ListView(
                 controller: scroll,
                 // a block added after a long one is there to be written in
-                cacheExtent: 5000,
+                scrollCacheExtent: const ScrollCacheExtent.pixels(5000),
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
                 children: [
                   PageField(

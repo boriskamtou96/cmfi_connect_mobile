@@ -363,7 +363,7 @@ class _Fresh extends HookWidget {
 
     return SizeTransition(
       sizeFactor: open,
-      axisAlignment: -1,
+      alignment: AlignmentDirectional.topStart,
       child: FadeTransition(
         opacity: open,
         child: AnimatedBuilder(

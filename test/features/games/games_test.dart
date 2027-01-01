@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import '../../helpers/app_fonts.dart';
 import '../../helpers/fakes.dart';
 import '../../helpers/pump_app.dart';
 
@@ -84,6 +85,15 @@ Future<void> _openGames(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// Opens the lesson to play, the second of the path: under the pictures of
+/// the games, it may be behind the tab bar at first.
+Future<void> _openLesson(WidgetTester tester) async {
+  await tester.drag(find.byType(ListView).last, const Offset(0, -200));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byType(PathNode).at(1));
+  await tester.pumpAndSettle();
+}
+
 /// Answers the question on the screen ([right] or not) and goes on.
 Future<void> _answer(WidgetTester tester, {required bool right}) async {
   await tester.tap(find.text(right ? 'La bonne' : 'Une autre'));
@@ -96,7 +106,11 @@ Future<void> _answer(WidgetTester tester, {required bool right}) async {
 }
 
 void main() {
-  setUpAll(initializeDateFormatting);
+  setUpAll(() async {
+    await initializeDateFormatting();
+    // what is in view on the path depends on how wide the words are
+    await loadAppFonts();
+  });
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
 
   testWidgets('no course published yet: the games are coming', (tester) async {
@@ -186,8 +200,7 @@ void main() {
     final api = FakeGamesApi(gamePath: _path, lessons: [_lesson]);
     final app = await pumpApp(tester, token: 't', gamesApi: api);
     await _openGames(tester);
-    await tester.tap(find.byType(PathNode).at(1));
-    await tester.pumpAndSettle();
+    await _openLesson(tester);
 
     expect(find.byType(LessonScreen), findsOneWidget);
     expect(find.text('NOTRE FONDATEUR'), findsOneWidget);
@@ -248,8 +261,7 @@ void main() {
       ..offline = true;
     await pumpApp(tester, token: 't', gamesApi: api);
     await _openGames(tester);
-    await tester.tap(find.byType(PathNode).at(1));
-    await tester.pumpAndSettle();
+    await _openLesson(tester);
     for (var i = 0; i < 3; i++) {
       await _answer(tester, right: true);
     }
@@ -273,8 +285,7 @@ void main() {
     final api = FakeGamesApi(gamePath: _path, lessons: [_lesson]);
     await pumpApp(tester, token: 't', gamesApi: api);
     await _openGames(tester);
-    await tester.tap(find.byType(PathNode).at(1));
-    await tester.pumpAndSettle();
+    await _openLesson(tester);
     await _answer(tester, right: true);
 
     await tester.tap(find.byTooltip('Quitter la leçon'));
@@ -307,8 +318,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
 
-    await tester.tap(find.byType(PathNode).at(1));
-    await tester.pumpAndSettle();
+    await _openLesson(tester);
     await tester.tap(find.text('La bonne'));
     await tester.pump();
     await tester.tap(find.text(ar.games.check.toUpperCase()));

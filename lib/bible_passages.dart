@@ -54,7 +54,7 @@ class _AppBiblePassages implements BiblePassages {
   Future<List<BibleBook>?> _books() {
     final books = bibleBooksProvider(_ref.read(bibleVersionProvider).id);
     // it stays alive: a failure of before is tried again
-    if (_ref.exists(books) && _ref.read(books).hasError) {
+    if (_ref.read(books.exists) && _ref.read(books).hasError) {
       _ref.invalidate(books);
     }
     return _read(books);

@@ -52,7 +52,7 @@ abstract class _$Activities extends $AsyncNotifier<List<ActivityType>> {
   FutureOr<List<ActivityType>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<ActivityType>>, List<ActivityType>>;
     final element =
@@ -63,7 +63,7 @@ abstract class _$Activities extends $AsyncNotifier<List<ActivityType>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -222,7 +222,7 @@ abstract class _$ReportHistory extends $AsyncNotifier<List<DailyReport>> {
   });
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<DailyReport>>, List<DailyReport>>;
     final element =
@@ -233,7 +233,10 @@ abstract class _$ReportHistory extends $AsyncNotifier<List<DailyReport>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(from: _$args.from, to: _$args.to));
+    return element.handleCreate(
+      ref,
+      () => build(from: _$args.from, to: _$args.to),
+    );
   }
 }
 
@@ -528,7 +531,7 @@ abstract class _$SelectedReportsView extends $Notifier<ReportsView> {
   ReportsView build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<ReportsView, ReportsView>;
     final element =
         ref.element
@@ -538,7 +541,7 @@ abstract class _$SelectedReportsView extends $Notifier<ReportsView> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -590,7 +593,7 @@ abstract class _$SelectedReportDay extends $Notifier<DateTime?> {
   DateTime? build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<DateTime?, DateTime?>;
     final element =
         ref.element
@@ -600,6 +603,6 @@ abstract class _$SelectedReportDay extends $Notifier<DateTime?> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

@@ -34,9 +34,6 @@ class AudioServicePlayer implements AudioPlayback {
   }
 
   Future<_Handler> _init() => _ready ??= () async {
-    // a voice: other sounds pause, and it goes on in the background
-    final session = await AudioSession.instance;
-    await session.configure(const AudioSessionConfiguration.speech());
     final handler = await AudioService.init(
       builder: () => _Handler(_player, _skips),
       config: const AudioServiceConfig(
@@ -98,6 +95,7 @@ class AudioServicePlayer implements AudioPlayback {
     Duration skipBy = const Duration(seconds: 15),
   }) async {
     final handler = await _init();
+    await _asVoice();
     _skips.by = skipBy;
     _emit(
       PlayerSnapshot(
@@ -142,6 +140,7 @@ class AudioServicePlayer implements AudioPlayback {
     if (_player.processingState == ProcessingState.completed) {
       await _player.seek(Duration.zero);
     }
+    await _asVoice();
     unawaited(_player.play());
   }
 
@@ -197,6 +196,15 @@ class _Skips {
   Duration by = const Duration(seconds: 15);
 }
 
+/// A voice: other sounds pause, it is heard on silent and goes on in the
+/// background. Said each time it plays: on iOS the session is the app's, and
+/// a sound of the games leaves it « ambient » (nothing on silent, nothing
+/// with the screen locked).
+Future<void> _asVoice() async {
+  final session = await AudioSession.instance;
+  await session.configure(const AudioSessionConfiguration.speech());
+}
+
 /// What the system sees: the state of the player for the lock screen and
 /// the notification, and its buttons (play, pause, back and forward by the
 /// item's `skipBy`, the bar, the one before and the next one when there is
@@ -250,7 +258,10 @@ class _Handler extends BaseAudioHandler with SeekHandler {
   );
 
   @override
-  Future<void> play() => _player.play();
+  Future<void> play() async {
+    await _asVoice();
+    await _player.play();
+  }
 
   @override
   Future<void> pause() => _player.pause();

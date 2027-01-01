@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'report_goal.dart';
@@ -9,6 +9,7 @@ part of 'report_goal.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ReportGoalCopyWith<ReportGoal> get copyWith => _$ReportGoalCopyWithImpl<ReportG
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportGoal&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.minutes, minutes) || other.minutes == minutes));
+  final _this = this as ReportGoal;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportGoal&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.minutes, _this.minutes) || other.minutes == _this.minutes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,quantity,minutes);
+int get hashCode {
+  final _this = this as ReportGoal;
+  return Object.hash(runtimeType,_this.quantity,_this.minutes);
+}
 
 @override
 String toString() {
-  return 'ReportGoal(quantity: $quantity, minutes: $minutes)';
+  final _this = this as ReportGoal;
+  return 'ReportGoal(quantity: ${_this.quantity}, minutes: ${_this.minutes})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ReportGoalCopyWithImpl<$Res>
 /// Create a copy of ReportGoal
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? quantity = freezed,Object? minutes = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ReportGoal(
 quantity: freezed == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
 as int?,minutes: freezed == minutes ? _self.minutes : minutes // ignore: cast_nullable_to_non_nullable
 as int?,
@@ -229,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportGoal&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.minutes, minutes) || other.minutes == minutes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportGoal&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.minutes, minutes) || other.minutes == minutes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,quantity,minutes);
+int get hashCode {
+    return Object.hash(runtimeType,quantity,minutes);
+}
 
 @override
 String toString() {
-  return 'ReportGoal(quantity: $quantity, minutes: $minutes)';
+    return 'ReportGoal(quantity: $quantity, minutes: $minutes)';
 }
 
 

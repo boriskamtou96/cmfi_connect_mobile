@@ -64,7 +64,7 @@ abstract class _$BibleBookmark extends $Notifier<BibleRef?> {
   BibleRef? build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<BibleRef?, BibleRef?>;
     final element =
         ref.element
@@ -74,6 +74,6 @@ abstract class _$BibleBookmark extends $Notifier<BibleRef?> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

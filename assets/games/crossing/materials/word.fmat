@@ -1,0 +1,44 @@
+// A word of the verse, written in gold in the air, on a shaft of light
+// and a mist that sets it off.
+material {
+  name: "VerseWord",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  depth_write: false,
+  render_order: 5,
+  vertex_displaces_position: true,
+  parameters: [
+    { name: "t", type: float, default: 0.0 },
+    { name: "alpha", type: float, default: 1.0 },
+    { name: "plate", type: float, default: 0.6 },
+    { name: "tint", type: vec4, default: [1.0, 0.86, 0.55, 1.0] },
+    { name: "eye", type: vec4, default: [0.0, 0.0, 0.0, 0.0] },
+    { name: "glyphs", type: sampler2D, hint: default_black },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+vertex {
+  // far away the two words are wider than the passage and end inside the walls:
+  // drawn nearer to the eye (by the share eye.w of the way), they look exactly
+  // the same, and no wall hides their first or last letters
+  void Vertex(inout VertexInputs vertex) {
+    vertex.world_position = mix(vertex.world_position, material_params.eye.xyz, material_params.eye.w);
+  }
+}
+
+fragment {
+  // R: the letters; G: their blurred halo; B: a wide mist around them
+  void Surface(inout MaterialInputs material) {
+    vec2 u = GetUV0();
+    vec3 m = texture(glyphs, u).rgb;
+    float t = material_params.t;
+    float br = 0.85 + 0.3 * texture(foam, vec2(u.x * 0.4 - 0.15 * t, u.y * 0.3 + 0.1 * t)).b;
+    // a soft dark mist behind the letters, so they are read over the fire
+    float plate = smoothstep(0.0, 0.85, m.b) * material_params.plate;
+    vec3 c = mix(vec3(0.010, 0.014, 0.034), material_params.tint.rgb * (1.7 + 0.5 * (1.0 - u.y)) * br, m.r);
+    float a = max(m.r, 1.0 - (1.0 - m.g * 0.80) * (1.0 - plate));
+    material.base_color = vec4(c, a * material_params.alpha);
+  }
+}

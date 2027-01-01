@@ -105,7 +105,7 @@ abstract class _$DisciplesList extends $AsyncNotifier<DisciplesPage> {
   FutureOr<DisciplesPage> build({String search = ''});
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<DisciplesPage>, DisciplesPage>;
     final element =
         ref.element
@@ -115,7 +115,7 @@ abstract class _$DisciplesList extends $AsyncNotifier<DisciplesPage> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(search: _$args));
+    return element.handleCreate(ref, () => build(search: _$args));
   }
 }
 

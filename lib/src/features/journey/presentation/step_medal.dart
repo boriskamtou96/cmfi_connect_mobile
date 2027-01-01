@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
+import '../../../core/theme/phosphor_icons.dart';
 import '../domain/journey_step.dart';
 import 'step_look.dart';
 

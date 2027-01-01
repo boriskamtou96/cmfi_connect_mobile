@@ -54,7 +54,7 @@ abstract class _$FinanceProfileController
   FutureOr<FinanceProfile?> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<FinanceProfile?>, FinanceProfile?>;
     final element =
         ref.element
@@ -64,7 +64,7 @@ abstract class _$FinanceProfileController
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -173,7 +173,7 @@ abstract class _$FinanceMonthController extends $AsyncNotifier<FinanceMonth> {
   FutureOr<FinanceMonth> build(DateTime month);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<FinanceMonth>, FinanceMonth>;
     final element =
         ref.element
@@ -183,7 +183,7 @@ abstract class _$FinanceMonthController extends $AsyncNotifier<FinanceMonth> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
 
@@ -227,7 +227,7 @@ abstract class _$FinanceDebts extends $AsyncNotifier<List<Debt>> {
   FutureOr<List<Debt>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<List<Debt>>, List<Debt>>;
     final element =
         ref.element
@@ -237,7 +237,7 @@ abstract class _$FinanceDebts extends $AsyncNotifier<List<Debt>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -438,7 +438,7 @@ abstract class _$FinanceAmountsHidden extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -448,7 +448,7 @@ abstract class _$FinanceAmountsHidden extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -505,7 +505,7 @@ abstract class _$FinanceAdviceOffered extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -515,7 +515,7 @@ abstract class _$FinanceAdviceOffered extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -566,7 +566,7 @@ abstract class _$FinancesLock extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -576,7 +576,7 @@ abstract class _$FinancesLock extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -640,7 +640,7 @@ abstract class _$FinancesUnlocked extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -650,7 +650,7 @@ abstract class _$FinancesUnlocked extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -706,7 +706,7 @@ abstract class _$FinanceReminder extends $Notifier<bool> {
   bool build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<bool, bool>;
     final element =
         ref.element
@@ -716,6 +716,6 @@ abstract class _$FinanceReminder extends $Notifier<bool> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

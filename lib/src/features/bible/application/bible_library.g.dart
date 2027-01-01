@@ -369,7 +369,7 @@ abstract class _$BibleDownload extends $AsyncNotifier<BibleDownloadState> {
   FutureOr<BibleDownloadState> build(String version);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<BibleDownloadState>, BibleDownloadState>;
     final element =
@@ -380,7 +380,7 @@ abstract class _$BibleDownload extends $AsyncNotifier<BibleDownloadState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
 

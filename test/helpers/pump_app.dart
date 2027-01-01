@@ -2,6 +2,7 @@ import 'package:cmfi_connect/app.dart';
 import 'package:cmfi_connect/bible_passages.dart';
 import 'package:cmfi_connect/src/core/config/flavor.dart';
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
+import 'package:cmfi_connect/src/core/services/amalek_sounds.dart';
 import 'package:cmfi_connect/src/core/services/ambient_player.dart';
 import 'package:cmfi_connect/src/core/services/analytics.dart';
 import 'package:cmfi_connect/src/core/services/app_shield.dart';
@@ -13,12 +14,15 @@ import 'package:cmfi_connect/src/core/services/bible_passages.dart';
 import 'package:cmfi_connect/src/core/services/biometrics.dart';
 import 'package:cmfi_connect/src/core/services/calendar_service.dart';
 import 'package:cmfi_connect/src/core/services/crash_reporting.dart';
+import 'package:cmfi_connect/src/core/services/crossing_sounds.dart';
 import 'package:cmfi_connect/src/core/services/deep_links.dart';
 import 'package:cmfi_connect/src/core/services/document_picking.dart';
 import 'package:cmfi_connect/src/core/services/game_sounds.dart';
+import 'package:cmfi_connect/src/core/services/goliath_sounds.dart';
 import 'package:cmfi_connect/src/core/services/home_widgets.dart';
 import 'package:cmfi_connect/src/core/services/image_picking.dart';
 import 'package:cmfi_connect/src/core/services/install_referrer.dart';
+import 'package:cmfi_connect/src/core/services/jericho_sounds.dart';
 import 'package:cmfi_connect/src/core/services/link_launcher.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
 import 'package:cmfi_connect/src/core/services/lock_screen_timer.dart';
@@ -136,6 +140,10 @@ class TestApp {
     required this.readingApi,
     required this.gamesApi,
     required this.gameSounds,
+    required this.crossingSounds,
+    required this.goliathSounds,
+    required this.amalekSounds,
+    required this.jerichoSounds,
     required this.music,
     required this.push,
     required this.notificationsApi,
@@ -205,6 +213,10 @@ class TestApp {
 
   /// The sounds of the games played.
   final FakeGameSounds gameSounds;
+  final FakeCrossingSounds crossingSounds;
+  final FakeGoliathSounds goliathSounds;
+  final FakeAmalekSounds amalekSounds;
+  final FakeJerichoSounds jerichoSounds;
   final FakePushMessaging push;
   final FakeNotificationsApi notificationsApi;
   final FakePremiumStore premium;
@@ -377,6 +389,10 @@ Future<TestApp> pumpApp(
   final gameStore = gameStorage ?? FakeGameStorage();
   final music = FakeBackgroundMusic();
   final gameSounds = FakeGameSounds();
+  final crossingSounds = FakeCrossingSounds();
+  final goliathSounds = FakeGoliathSounds();
+  final amalekSounds = FakeAmalekSounds();
+  final jerichoSounds = FakeJerichoSounds();
   final pushMessaging = push ?? FakePushMessaging();
   final notificationsApi0 = notificationsApi ?? FakeNotificationsApi();
   final premiumStore = premium ?? FakePremiumStore();
@@ -448,6 +464,10 @@ Future<TestApp> pumpApp(
       gameStorageProvider.overrideWithValue(gameStore),
       backgroundMusicProvider.overrideWithValue(music),
       gameSoundsProvider.overrideWithValue(gameSounds),
+      crossingSoundsProvider.overrideWithValue(crossingSounds),
+      goliathSoundsProvider.overrideWithValue(goliathSounds),
+      amalekSoundsProvider.overrideWithValue(amalekSounds),
+      jerichoSoundsProvider.overrideWithValue(jerichoSounds),
       pushMessagingProvider.overrideWithValue(pushMessaging),
       notificationsApiProvider.overrideWithValue(notificationsApi0),
       premiumStoreProvider.overrideWithValue(premiumStore),
@@ -556,6 +576,10 @@ Future<TestApp> pumpApp(
     readingApi: reading,
     gamesApi: games,
     gameSounds: gameSounds,
+    crossingSounds: crossingSounds,
+    goliathSounds: goliathSounds,
+    amalekSounds: amalekSounds,
+    jerichoSounds: jerichoSounds,
     music: music,
     push: pushMessaging,
     notificationsApi: notificationsApi0,

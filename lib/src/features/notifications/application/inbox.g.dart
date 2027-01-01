@@ -55,7 +55,7 @@ abstract class _$Inbox extends $AsyncNotifier<InboxState> {
   FutureOr<InboxState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<InboxState>, InboxState>;
     final element =
         ref.element
@@ -65,7 +65,7 @@ abstract class _$Inbox extends $AsyncNotifier<InboxState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 

@@ -40,11 +40,9 @@ class DocumentAdmin {
     if (document.bytes.length > maxBytes) {
       throw const DocumentTooLarge();
     }
-    return _kept(
-      () => _ref
-          .read(documentsApiProvider)
-          .upload(document.bytes, filename: document.name),
-    );
+    return _ref
+        .read(documentsApiProvider)
+        .upload(document.bytes, filename: document.name);
   }
 
   Future<LibraryDocument> create(DocumentDraft draft) =>
@@ -56,7 +54,7 @@ class DocumentAdmin {
   Future<void> delete(int id) =>
       _changing(() => _ref.read(documentsApiProvider).delete(id));
 
-  Future<T> _changing<T>(Future<T> Function() request) => _kept(() async {
+  Future<T> _changing<T>(Future<T> Function() request) async {
     final result = await request();
     _ref
       ..invalidate(documentsProvider)
@@ -64,18 +62,10 @@ class DocumentAdmin {
       ..invalidate(adminDocumentsProvider)
       ..invalidate(adminDocumentCategoriesProvider);
     return result;
-  });
-
-  /// The answer is used even if the admin left the page meanwhile.
-  Future<T> _kept<T>(Future<T> Function() action) async {
-    final link = _ref.keepAlive();
-    try {
-      return await action();
-    } finally {
-      link.close();
-    }
   }
 }
 
-@riverpod
+/// Kept alive: the screens hold it while the admin writes or confirms, and
+/// the answer of the server is used even if they left the page meanwhile.
+@Riverpod(keepAlive: true)
 DocumentAdmin documentAdmin(Ref ref) => DocumentAdmin(ref);

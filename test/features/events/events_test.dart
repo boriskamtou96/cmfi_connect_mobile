@@ -331,7 +331,10 @@ void main() {
         find.byType(TextField).first,
         'Le car part à 6 h.',
       );
-      await tester.pump();
+      // the admin reads it again before sending: time passes
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
       await tester.tap(find.widgetWithText(FilledButton, 'Publier'));
       await tester.pumpAndSettle();
 

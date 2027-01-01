@@ -112,7 +112,7 @@ abstract class _$DayReportController extends $AsyncNotifier<DayDraft> {
   FutureOr<DayDraft> build(DateTime date);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<DayDraft>, DayDraft>;
     final element =
         ref.element
@@ -122,6 +122,6 @@ abstract class _$DayReportController extends $AsyncNotifier<DayDraft> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

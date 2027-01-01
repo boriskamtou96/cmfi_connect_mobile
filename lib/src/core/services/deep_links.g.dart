@@ -102,7 +102,7 @@ abstract class _$PendingDeepLink extends $Notifier<AppLink?> {
   AppLink? build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AppLink?, AppLink?>;
     final element =
         ref.element
@@ -112,6 +112,6 @@ abstract class _$PendingDeepLink extends $Notifier<AppLink?> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

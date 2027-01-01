@@ -3055,6 +3055,8 @@ class _Translations$games$ar extends Translations$games$fr {
 	@override String get flightNext => 'آية أخرى';
 	@override String get flightDone => 'إنهاء';
 	@override late final _Translations$games$journey$ar journey = _Translations$games$journey$ar._(_root);
+	@override late final _Translations$games$crossing$ar crossing = _Translations$games$crossing$ar._(_root);
+	@override late final _Translations$games$battles$ar battles = _Translations$games$battles$ar._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
 		zero: 'لا قلوب',
 		one: 'قلب واحد',
@@ -6051,6 +6053,96 @@ class _Translations$games$journey$ar extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} من ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$ar extends Translations$games$crossing$fr {
+	_Translations$games$crossing$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'العبور';
+	@override String get how => 'اسحب يمينًا أو يسارًا لتغيير المسار، وإلى أعلى للقفز. اجمع كلمات الآية بالترتيب.';
+	@override String get start => 'اعبر البحر';
+	@override String get opening => 'البحر ينشقّ…';
+	@override String get wrong => 'ليست هذه هي التتمة';
+	@override String get missed => 'ستعود الكلمة بعد قليل';
+	@override String get arrived => 'الضفة الأخرى';
+	@override String get again => 'اعبر من جديد';
+	@override String get fallen => 'ينتهي الركض هنا';
+	@override String found({required Object n, required Object total}) => 'أجزاء الآية التي وجدتها: ${n} من ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$ar extends Translations$games$battles$fr {
+	_Translations$games$battles$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'معارك بني إسرائيل';
+	@override String get card => 'عِش معارك الكتاب المقدس بأبعاد ثلاثية';
+	@override String get subtitle => 'عشر معارك يقاتل فيها الرب عن شعبه';
+	@override Map<String, String> get names => {
+		'redSea': 'البحر الأحمر',
+		'amalek': 'اليدان المرفوعتان',
+		'jericho': 'أسوار أريحا',
+		'gibeon': 'يوم وقفت الشمس',
+		'kishon': 'مركبات سيسرا',
+		'gideon': 'رجال جدعون الثلاثمئة',
+		'jonathan': 'يوناثان وحامل سلاحه',
+		'goliath': 'داود وجليات',
+		'jehoshaphat': 'مغنّو يهوشافاط',
+		'nehemiah': 'سور نحميا',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'على شاطئ البحر',
+		'amalek': 'رفيديم',
+		'jericho': 'أريحا',
+		'gibeon': 'جبعون',
+		'kishon': 'نهر قيشون',
+		'gideon': 'وادي مورة',
+		'jonathan': 'مخماس',
+		'goliath': 'وادي البطم',
+		'jehoshaphat': 'برية تقوع',
+		'nehemiah': 'أورشليم',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'يأتي فرعون بكل مركباته، والبحر يسدّ الطريق. يمدّ موسى يده، فيفتح الرب طريقًا وسط المياه.',
+		'amalek': 'يهاجم عماليق في البرية. يشوع يحارب في السهل، وعلى التلة يدعم هارون وحور يدي موسى.',
+		'jericho': 'المدينة مغلقة وأسوارها عالية. سبعة أيام يدور الشعب حولها، ثم يهتف.',
+		'gibeon': 'يصعد خمسة ملوك على جبعون. يسير يشوع الليل كله، وتقف الشمس حتى النصر.',
+		'kishon': 'لسيسرا تسعمئة مركبة من حديد. تدعو دبورة باراق، فيجرف نهر قيشون المركبات.',
+		'gideon': 'كانوا اثنين وثلاثين ألفًا، فلم يُبقِ الرب إلا ثلاثمئة، معهم أبواق وجرار ومشاعل.',
+		'jonathan': 'رجلان وحدهما يتسلّقان الصخر نحو حرس العدو. ليس للرب مانع أن يخلّص بالكثير أو بالقليل.',
+		'goliath': 'منذ أربعين يومًا وعملاق يعيّر صفوف إسرائيل، ولا أحد يجرؤ على الخروج إليه. فيتقدّم راعٍ شاب ومعه مقلاعه.',
+		'jehoshaphat': 'ثلاثة جيوش تزحف على يهوذا. يضع الملك المغنّين أمام الجنود، فيسبّحون الرب.',
+		'nehemiah': 'يريد الأعداء إيقاف العمل. كل واحد يبني بيد ويمسك سلاحه بالأخرى.',
+	};
+	@override String get fight => 'إلى المعركة';
+	@override String get again => 'أعد المعركة';
+	@override String get next => 'المعركة التالية';
+	@override String get map => 'عرض الخريطة';
+	@override String get soon => 'قريبًا';
+	@override String count({required Object n, required Object total}) => '${n} من ${total}';
+	@override String lockedText({required Object name}) => 'اربح أولًا معركة «${name}».';
+	@override String get soonText => 'هذه المعركة قادمة قريبًا.';
+	@override String openLabel({required Object name}) => '${name}، معركة بانتظارك';
+	@override String wonLabel({required Object name}) => '${name}، معركة انتصرتَ فيها';
+	@override String lockedLabel({required Object name}) => '${name}، معركة مغلقة';
+	@override String soonLabel({required Object name}) => '${name}، قريبًا';
+	@override late final _Translations$games$battles$amalek$ar amalek = _Translations$games$battles$amalek$ar._(_root);
+	@override late final _Translations$games$battles$jericho$ar jericho = _Translations$games$battles$jericho$ar._(_root);
+	@override late final _Translations$games$battles$goliath$ar goliath = _Translations$games$battles$goliath$ar._(_root);
+	@override String get pause => 'إيقاف مؤقت';
+	@override String get mute => 'كتم الصوت';
+	@override String get unmute => 'تشغيل الصوت';
+	@override String get paused => 'متوقف مؤقتًا';
+	@override String get resume => 'متابعة';
+	@override String get unsupported => 'هذه اللعبة لا تعمل على هذا الهاتف';
+	@override String unsupportedText({required Object game}) => 'معالج الرسوم فيه لا يستطيع رسم هذا المشهد بأبعاد ثلاثية. لعبة «${game}» تعمل على كل الهواتف.';
+	@override String openOther({required Object game}) => 'افتح «${game}»';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$ar extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$ar._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -6824,6 +6916,93 @@ class _Translations$journey$steps$firstEncouragement$ar extends Translations$jou
 	// Translations
 	@override String get title => 'المشجِّع';
 	@override String get text => 'أرسل كلمة تشجيع إلى تلميذ.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$ar extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'موسى يصعد إلى التلة…';
+	@override String get how => 'ضع إصبعًا على كل جانب لترفع يدي موسى. اليد المرفوعة تجعل إسرائيل يتقدّم، واليد المنخفضة تترك عماليق يتقدّم. أرِح ذراعًا قبل أن تسقط.';
+	@override String get start => 'الصعود إلى التلة';
+	@override String get hold => 'أبقِ إصبعًا على كل جانب';
+	@override String get rest => 'الذراع تضعف: اتركها لحظة';
+	@override String get spent => 'هذه الذراع لم تعد تقدر';
+	@override String get chargeLeft => 'عماليق يهجم من اليسار';
+	@override String get chargeRight => 'عماليق يهجم من اليمين';
+	@override String get last => 'الهجوم الأخير: ارفع اليدين معًا!';
+	@override String get broken => 'الصف يتراجع، ويشوع يجمعه';
+	@override String get upheld => 'هارون وحور يدعمان يديه';
+	@override String get day => 'الشمس تنزل، اثبت حتى تغرب';
+	@override String get leftHand => 'يد موسى اليسرى';
+	@override String get rightHand => 'يد موسى اليمنى';
+	@override String get won => 'انهزم عماليق';
+	@override String get lost => 'ارفع اليدين من جديد';
+	@override String get lostText => 'كانت يداه ثقيلتين، فتراجع إسرائيل. أرِح ذراعًا بينما تثبت الأخرى.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$ar extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'يطلع النهار على أريحا…';
+	@override String get how => 'المس الشاشة حين تصل النغمة الذهبية إلى الدائرة: الأبواق السبعة تصوّت معًا. أبقِ إصبعك على النغمة الطويلة. وفي أثناء الصمت لا تلمس شيئًا.';
+	@override String get start => 'ابدأ المسير';
+	@override String get touch => 'المس حين تصل النغمة إلى الدائرة';
+	@override String get hold => 'أبقِ إصبعك حتى النهاية';
+	@override String get silence => 'صمت: ولا كلمة';
+	@override String round({required Object n, required Object total}) => 'الدورة ${n} من ${total}';
+	@override String get seventh => 'الدورة السابعة';
+	@override String get spoke => 'صه! ولا كلمة';
+	@override String get tooSoon => 'انتظر أمر يشوع';
+	@override String get wait => 'لا صوت… انتظر يشوع';
+	@override String get shout => 'اهتف! أبقِ إصبعك';
+	@override String get broken => 'الأبواق لم تعد معًا';
+	@override String get unison => 'انسجام الأبواق';
+	@override String get sound => 'انفخ في البوق';
+	@override String get won => 'سقط السور';
+	@override String get lost => 'عُد إلى الخطوة';
+	@override String get lostText => 'لم تعد الأبواق تصوّت معًا. أصغِ إلى خطوات الشعب وانفخ معها.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$ar extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$ar._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'الجيشان وجهًا لوجه…';
+	@override String get how => 'اختر خمسة حجارة ملساء. ثم أبقِ إصبعك على الشاشة ليدور المقلاع، وصوّب نحو جبهة العملاق وأفلت.';
+	@override String get start => 'انزل إلى الوادي';
+	@override String get choose => 'اختر خمسة حجارة ملساء';
+	@override String get rough => 'هذا الحجر خشن: سينحرف في طيرانه';
+	@override String get hold => 'أبقِ إصبعك على الشاشة ليدور المقلاع';
+	@override String get aim => 'صوّب نحو الجبهة ثم أفلت';
+	@override String get dodge => 'اسحب جانبًا لتتفادى الرمح';
+	@override String get shield => 'الترس! انتظر حتى يبتعد';
+	@override String get armour => 'الدرع! صوّب نحو الجبهة';
+	@override String get missed => 'أخطأت الهدف';
+	@override String get hit => 'أصبته! غيّر مكانك حين يرمي';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n,
+		zero: 'لم يبقَ لديك أي حجر',
+		one: 'بقي لديك حجر واحد',
+		two: 'بقي لديك حجران',
+		few: 'بقي لديك ${n} حجارة',
+		many: 'بقي لديك ${n} حجرًا',
+		other: 'بقي لديك ${n} حجر',
+	);
+	@override String get won => 'سقط جليات';
+	@override String get lost => 'انهض يا داود';
+	@override String get lostStones => 'نفدت الحجارة';
+	@override String get lostText => 'ليس بسيف ولا برمح يخلّص الرب. خذ مقلاعك من جديد.';
+	@override String get again => 'واجه جليات';
 }
 
 // Path: tour.steps.homeDay
@@ -10659,6 +10838,122 @@ extension on TranslationsAr {
 			'games.journey.open' => ({required Object place}) => '${place}، مرحلة للعب',
 			'games.journey.done' => ({required Object place}) => '${place}، مرحلة مُجتازة',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} من ${total}',
+			'games.crossing.title' => 'العبور',
+			'games.crossing.how' => 'اسحب يمينًا أو يسارًا لتغيير المسار، وإلى أعلى للقفز. اجمع كلمات الآية بالترتيب.',
+			'games.crossing.start' => 'اعبر البحر',
+			'games.crossing.opening' => 'البحر ينشقّ…',
+			'games.crossing.wrong' => 'ليست هذه هي التتمة',
+			'games.crossing.missed' => 'ستعود الكلمة بعد قليل',
+			'games.crossing.arrived' => 'الضفة الأخرى',
+			'games.crossing.again' => 'اعبر من جديد',
+			'games.crossing.fallen' => 'ينتهي الركض هنا',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'أجزاء الآية التي وجدتها: ${n} من ${total}',
+			'games.battles.title' => 'معارك بني إسرائيل',
+			'games.battles.card' => 'عِش معارك الكتاب المقدس بأبعاد ثلاثية',
+			'games.battles.subtitle' => 'عشر معارك يقاتل فيها الرب عن شعبه',
+			'games.battles.names.redSea' => 'البحر الأحمر',
+			'games.battles.names.amalek' => 'اليدان المرفوعتان',
+			'games.battles.names.jericho' => 'أسوار أريحا',
+			'games.battles.names.gibeon' => 'يوم وقفت الشمس',
+			'games.battles.names.kishon' => 'مركبات سيسرا',
+			'games.battles.names.gideon' => 'رجال جدعون الثلاثمئة',
+			'games.battles.names.jonathan' => 'يوناثان وحامل سلاحه',
+			'games.battles.names.goliath' => 'داود وجليات',
+			'games.battles.names.jehoshaphat' => 'مغنّو يهوشافاط',
+			'games.battles.names.nehemiah' => 'سور نحميا',
+			'games.battles.places.redSea' => 'على شاطئ البحر',
+			'games.battles.places.amalek' => 'رفيديم',
+			'games.battles.places.jericho' => 'أريحا',
+			'games.battles.places.gibeon' => 'جبعون',
+			'games.battles.places.kishon' => 'نهر قيشون',
+			'games.battles.places.gideon' => 'وادي مورة',
+			'games.battles.places.jonathan' => 'مخماس',
+			'games.battles.places.goliath' => 'وادي البطم',
+			'games.battles.places.jehoshaphat' => 'برية تقوع',
+			'games.battles.places.nehemiah' => 'أورشليم',
+			'games.battles.stories.redSea' => 'يأتي فرعون بكل مركباته، والبحر يسدّ الطريق. يمدّ موسى يده، فيفتح الرب طريقًا وسط المياه.',
+			'games.battles.stories.amalek' => 'يهاجم عماليق في البرية. يشوع يحارب في السهل، وعلى التلة يدعم هارون وحور يدي موسى.',
+			'games.battles.stories.jericho' => 'المدينة مغلقة وأسوارها عالية. سبعة أيام يدور الشعب حولها، ثم يهتف.',
+			'games.battles.stories.gibeon' => 'يصعد خمسة ملوك على جبعون. يسير يشوع الليل كله، وتقف الشمس حتى النصر.',
+			'games.battles.stories.kishon' => 'لسيسرا تسعمئة مركبة من حديد. تدعو دبورة باراق، فيجرف نهر قيشون المركبات.',
+			'games.battles.stories.gideon' => 'كانوا اثنين وثلاثين ألفًا، فلم يُبقِ الرب إلا ثلاثمئة، معهم أبواق وجرار ومشاعل.',
+			'games.battles.stories.jonathan' => 'رجلان وحدهما يتسلّقان الصخر نحو حرس العدو. ليس للرب مانع أن يخلّص بالكثير أو بالقليل.',
+			'games.battles.stories.goliath' => 'منذ أربعين يومًا وعملاق يعيّر صفوف إسرائيل، ولا أحد يجرؤ على الخروج إليه. فيتقدّم راعٍ شاب ومعه مقلاعه.',
+			'games.battles.stories.jehoshaphat' => 'ثلاثة جيوش تزحف على يهوذا. يضع الملك المغنّين أمام الجنود، فيسبّحون الرب.',
+			'games.battles.stories.nehemiah' => 'يريد الأعداء إيقاف العمل. كل واحد يبني بيد ويمسك سلاحه بالأخرى.',
+			'games.battles.fight' => 'إلى المعركة',
+			'games.battles.again' => 'أعد المعركة',
+			'games.battles.next' => 'المعركة التالية',
+			'games.battles.map' => 'عرض الخريطة',
+			'games.battles.soon' => 'قريبًا',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} من ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'اربح أولًا معركة «${name}».',
+			'games.battles.soonText' => 'هذه المعركة قادمة قريبًا.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}، معركة بانتظارك',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}، معركة انتصرتَ فيها',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}، معركة مغلقة',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}، قريبًا',
+			'games.battles.amalek.opening' => 'موسى يصعد إلى التلة…',
+			'games.battles.amalek.how' => 'ضع إصبعًا على كل جانب لترفع يدي موسى. اليد المرفوعة تجعل إسرائيل يتقدّم، واليد المنخفضة تترك عماليق يتقدّم. أرِح ذراعًا قبل أن تسقط.',
+			'games.battles.amalek.start' => 'الصعود إلى التلة',
+			'games.battles.amalek.hold' => 'أبقِ إصبعًا على كل جانب',
+			'games.battles.amalek.rest' => 'الذراع تضعف: اتركها لحظة',
+			'games.battles.amalek.spent' => 'هذه الذراع لم تعد تقدر',
+			'games.battles.amalek.chargeLeft' => 'عماليق يهجم من اليسار',
+			'games.battles.amalek.chargeRight' => 'عماليق يهجم من اليمين',
+			'games.battles.amalek.last' => 'الهجوم الأخير: ارفع اليدين معًا!',
+			'games.battles.amalek.broken' => 'الصف يتراجع، ويشوع يجمعه',
+			'games.battles.amalek.upheld' => 'هارون وحور يدعمان يديه',
+			'games.battles.amalek.day' => 'الشمس تنزل، اثبت حتى تغرب',
+			'games.battles.amalek.leftHand' => 'يد موسى اليسرى',
+			'games.battles.amalek.rightHand' => 'يد موسى اليمنى',
+			'games.battles.amalek.won' => 'انهزم عماليق',
+			'games.battles.amalek.lost' => 'ارفع اليدين من جديد',
+			'games.battles.amalek.lostText' => 'كانت يداه ثقيلتين، فتراجع إسرائيل. أرِح ذراعًا بينما تثبت الأخرى.',
+			'games.battles.jericho.opening' => 'يطلع النهار على أريحا…',
+			'games.battles.jericho.how' => 'المس الشاشة حين تصل النغمة الذهبية إلى الدائرة: الأبواق السبعة تصوّت معًا. أبقِ إصبعك على النغمة الطويلة. وفي أثناء الصمت لا تلمس شيئًا.',
+			'games.battles.jericho.start' => 'ابدأ المسير',
+			'games.battles.jericho.touch' => 'المس حين تصل النغمة إلى الدائرة',
+			'games.battles.jericho.hold' => 'أبقِ إصبعك حتى النهاية',
+			'games.battles.jericho.silence' => 'صمت: ولا كلمة',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'الدورة ${n} من ${total}',
+			'games.battles.jericho.seventh' => 'الدورة السابعة',
+			'games.battles.jericho.spoke' => 'صه! ولا كلمة',
+			'games.battles.jericho.tooSoon' => 'انتظر أمر يشوع',
+			'games.battles.jericho.wait' => 'لا صوت… انتظر يشوع',
+			'games.battles.jericho.shout' => 'اهتف! أبقِ إصبعك',
+			'games.battles.jericho.broken' => 'الأبواق لم تعد معًا',
+			'games.battles.jericho.unison' => 'انسجام الأبواق',
+			'games.battles.jericho.sound' => 'انفخ في البوق',
+			'games.battles.jericho.won' => 'سقط السور',
+			'games.battles.jericho.lost' => 'عُد إلى الخطوة',
+			'games.battles.jericho.lostText' => 'لم تعد الأبواق تصوّت معًا. أصغِ إلى خطوات الشعب وانفخ معها.',
+			'games.battles.goliath.opening' => 'الجيشان وجهًا لوجه…',
+			'games.battles.goliath.how' => 'اختر خمسة حجارة ملساء. ثم أبقِ إصبعك على الشاشة ليدور المقلاع، وصوّب نحو جبهة العملاق وأفلت.',
+			'games.battles.goliath.start' => 'انزل إلى الوادي',
+			'games.battles.goliath.choose' => 'اختر خمسة حجارة ملساء',
+			'games.battles.goliath.rough' => 'هذا الحجر خشن: سينحرف في طيرانه',
+			'games.battles.goliath.hold' => 'أبقِ إصبعك على الشاشة ليدور المقلاع',
+			'games.battles.goliath.aim' => 'صوّب نحو الجبهة ثم أفلت',
+			'games.battles.goliath.dodge' => 'اسحب جانبًا لتتفادى الرمح',
+			'games.battles.goliath.shield' => 'الترس! انتظر حتى يبتعد',
+			'games.battles.goliath.armour' => 'الدرع! صوّب نحو الجبهة',
+			'games.battles.goliath.missed' => 'أخطأت الهدف',
+			'games.battles.goliath.hit' => 'أصبته! غيّر مكانك حين يرمي',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لم يبقَ لديك أي حجر', one: 'بقي لديك حجر واحد', two: 'بقي لديك حجران', few: 'بقي لديك ${n} حجارة', many: 'بقي لديك ${n} حجرًا', other: 'بقي لديك ${n} حجر', ), 
+			'games.battles.goliath.won' => 'سقط جليات',
+			'games.battles.goliath.lost' => 'انهض يا داود',
+			'games.battles.goliath.lostStones' => 'نفدت الحجارة',
+			'games.battles.goliath.lostText' => 'ليس بسيف ولا برمح يخلّص الرب. خذ مقلاعك من جديد.',
+			'games.battles.goliath.again' => 'واجه جليات',
+			'games.battles.pause' => 'إيقاف مؤقت',
+			'games.battles.mute' => 'كتم الصوت',
+			'games.battles.unmute' => 'تشغيل الصوت',
+			'games.battles.paused' => 'متوقف مؤقتًا',
+			'games.battles.resume' => 'متابعة',
+			'games.battles.unsupported' => 'هذه اللعبة لا تعمل على هذا الهاتف',
+			'games.battles.unsupportedText' => ({required Object game}) => 'معالج الرسوم فيه لا يستطيع رسم هذا المشهد بأبعاد ثلاثية. لعبة «${game}» تعمل على كل الهواتف.',
+			'games.battles.openOther' => ({required Object game}) => 'افتح «${game}»',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ar'))(n, zero: 'لا قلوب', one: 'قلب واحد', two: 'قلبان', few: '${n} قلوب', many: '${n} قلبًا', other: '${n} قلب', ), 
 			'sheetImport.title' => 'استيراد من Excel',
 			'sheetImport.intro' => 'املأ أيامك الماضية دفعة واحدة: ملف Excel، سطر لكل يوم. اليوم الذي له تقرير لا يُستبدل أبدًا.',
@@ -10776,6 +11071,8 @@ extension on TranslationsAr {
 			'tour.steps.hymnsViews.title' => 'المفضلة والأخيرة',
 			'tour.steps.hymnsViews.text' => 'المس نجمة الترنيمة لتحتفظ بها، وتنتظرك هنا آخر ما رنّمت.',
 			'tour.steps.teachingsSearch.title' => 'ابحث عن رسالة',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.teachingsSearch.text' => 'بعنوانها أو باسم المتكلم أو بكلمة من وصفها.',
 			'tour.steps.teachingsFilters.title' => 'التصفية',
 			'tour.steps.teachingsFilters.text' => 'اختر متكلمًا أو سنة أو دورة.',

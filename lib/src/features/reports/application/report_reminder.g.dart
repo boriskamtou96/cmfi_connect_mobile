@@ -60,7 +60,7 @@ abstract class _$ReportReminder extends $Notifier<ReminderSettings> {
   ReminderSettings build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<ReminderSettings, ReminderSettings>;
     final element =
         ref.element
@@ -70,6 +70,6 @@ abstract class _$ReportReminder extends $Notifier<ReminderSettings> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

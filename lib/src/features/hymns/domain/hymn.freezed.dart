@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'hymn.dart';
@@ -9,6 +9,7 @@ part of 'hymn.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $HymnPartCopyWith<HymnPart> get copyWith => _$HymnPartCopyWithImpl<HymnPart>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnPart&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.label, label) || other.label == label)&&(identical(other.repeat, repeat) || other.repeat == repeat)&&const DeepCollectionEquality().equals(other.lines, lines));
+  final _this = this as HymnPart;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnPart&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.repeat, _this.repeat) || other.repeat == _this.repeat)&&const DeepCollectionEquality().equals(other.lines, _this.lines));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,kind,label,repeat,const DeepCollectionEquality().hash(lines));
+int get hashCode {
+  final _this = this as HymnPart;
+  return Object.hash(runtimeType,_this.kind,_this.label,_this.repeat,const DeepCollectionEquality().hash(_this.lines));
+}
 
 @override
 String toString() {
-  return 'HymnPart(kind: $kind, label: $label, repeat: $repeat, lines: $lines)';
+  final _this = this as HymnPart;
+  return 'HymnPart(kind: ${_this.kind}, label: ${_this.label}, repeat: ${_this.repeat}, lines: ${_this.lines})';
 }
 
 
@@ -66,7 +72,7 @@ class _$HymnPartCopyWithImpl<$Res>
 /// Create a copy of HymnPart
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? kind = null,Object? label = freezed,Object? repeat = null,Object? lines = null,}) {
-  return _then(_self.copyWith(
+  return _then(HymnPart(
 kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as HymnPartKind,label: freezed == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
 as String?,repeat: null == repeat ? _self.repeat : repeat // ignore: cast_nullable_to_non_nullable
@@ -212,7 +218,7 @@ return $default(_that.kind,_that.label,_that.repeat,_that.lines);case _:
 @JsonSerializable()
 
 class _HymnPart implements HymnPart {
-  const _HymnPart({@JsonKey(unknownEnumValue: HymnPartKind.verse) required this.kind, this.label, this.repeat = 0, required final  List<String> lines}): _lines = lines;
+  const _HymnPart({@JsonKey(unknownEnumValue: HymnPartKind.verse) required this.kind, this.label, this.repeat = 0, required  List<String> lines}): _lines = lines;
   factory _HymnPart.fromJson(Map<String, dynamic> json) => _$HymnPartFromJson(json);
 
 @override@JsonKey(unknownEnumValue: HymnPartKind.verse) final  HymnPartKind kind;
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnPart&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.label, label) || other.label == label)&&(identical(other.repeat, repeat) || other.repeat == repeat)&&const DeepCollectionEquality().equals(other._lines, _lines));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnPart&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.label, label) || other.label == label)&&(identical(other.repeat, repeat) || other.repeat == repeat)&&const DeepCollectionEquality().equals(other.lines, _lines));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,kind,label,repeat,const DeepCollectionEquality().hash(_lines));
+int get hashCode {
+    return Object.hash(runtimeType,kind,label,repeat,const DeepCollectionEquality().hash(_lines));
+}
 
 @override
 String toString() {
-  return 'HymnPart(kind: $kind, label: $label, repeat: $repeat, lines: $lines)';
+    return 'HymnPart(kind: $kind, label: $label, repeat: $repeat, lines: $lines)';
 }
 
 
@@ -308,16 +316,21 @@ $HymnCopyWith<Hymn> get copyWith => _$HymnCopyWithImpl<Hymn>(this as Hymn, _$ide
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Hymn&&(identical(other.number, number) || other.number == number)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.firstLine, firstLine) || other.firstLine == firstLine)&&const DeepCollectionEquality().equals(other.parts, parts)&&(identical(other.audio, audio) || other.audio == audio));
+  final _this = this as Hymn;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Hymn&&(identical(other.number, _this.number) || other.number == _this.number)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.author, _this.author) || other.author == _this.author)&&(identical(other.firstLine, _this.firstLine) || other.firstLine == _this.firstLine)&&const DeepCollectionEquality().equals(other.parts, _this.parts)&&(identical(other.audio, _this.audio) || other.audio == _this.audio));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,number,title,author,firstLine,const DeepCollectionEquality().hash(parts),audio);
+int get hashCode {
+  final _this = this as Hymn;
+  return Object.hash(runtimeType,_this.number,_this.title,_this.author,_this.firstLine,const DeepCollectionEquality().hash(_this.parts),_this.audio);
+}
 
 @override
 String toString() {
-  return 'Hymn(number: $number, title: $title, author: $author, firstLine: $firstLine, parts: $parts, audio: $audio)';
+  final _this = this as Hymn;
+  return 'Hymn(number: ${_this.number}, title: ${_this.title}, author: ${_this.author}, firstLine: ${_this.firstLine}, parts: ${_this.parts}, audio: ${_this.audio})';
 }
 
 
@@ -346,7 +359,7 @@ class _$HymnCopyWithImpl<$Res>
 /// Create a copy of Hymn
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? number = null,Object? title = null,Object? author = freezed,Object? firstLine = null,Object? parts = null,Object? audio = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Hymn(
 number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,author: freezed == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
@@ -506,7 +519,7 @@ return $default(_that.number,_that.title,_that.author,_that.firstLine,_that.part
 @JsonSerializable()
 
 class _Hymn implements Hymn {
-  const _Hymn({required this.number, required this.title, this.author, this.firstLine = '', required final  List<HymnPart> parts, this.audio}): _parts = parts;
+  const _Hymn({required this.number, required this.title, this.author, this.firstLine = '', required  List<HymnPart> parts, this.audio}): _parts = parts;
   factory _Hymn.fromJson(Map<String, dynamic> json) => _$HymnFromJson(json);
 
 @override final  int number;
@@ -537,16 +550,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Hymn&&(identical(other.number, number) || other.number == number)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.firstLine, firstLine) || other.firstLine == firstLine)&&const DeepCollectionEquality().equals(other._parts, _parts)&&(identical(other.audio, audio) || other.audio == audio));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Hymn&&(identical(other.number, number) || other.number == number)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.firstLine, firstLine) || other.firstLine == firstLine)&&const DeepCollectionEquality().equals(other.parts, _parts)&&(identical(other.audio, audio) || other.audio == audio));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,number,title,author,firstLine,const DeepCollectionEquality().hash(_parts),audio);
+int get hashCode {
+    return Object.hash(runtimeType,number,title,author,firstLine,const DeepCollectionEquality().hash(_parts),audio);
+}
 
 @override
 String toString() {
-  return 'Hymn(number: $number, title: $title, author: $author, firstLine: $firstLine, parts: $parts, audio: $audio)';
+    return 'Hymn(number: $number, title: $title, author: $author, firstLine: $firstLine, parts: $parts, audio: $audio)';
 }
 
 
@@ -621,16 +636,21 @@ $HymnAudioCopyWith<HymnAudio> get copyWith => _$HymnAudioCopyWithImpl<HymnAudio>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnAudio&&(identical(other.url, url) || other.url == url)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.creditUrl, creditUrl) || other.creditUrl == creditUrl));
+  final _this = this as HymnAudio;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnAudio&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.durationSeconds, _this.durationSeconds) || other.durationSeconds == _this.durationSeconds)&&(identical(other.sizeBytes, _this.sizeBytes) || other.sizeBytes == _this.sizeBytes)&&(identical(other.credit, _this.credit) || other.credit == _this.credit)&&(identical(other.creditUrl, _this.creditUrl) || other.creditUrl == _this.creditUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,url,durationSeconds,sizeBytes,credit,creditUrl);
+int get hashCode {
+  final _this = this as HymnAudio;
+  return Object.hash(runtimeType,_this.url,_this.durationSeconds,_this.sizeBytes,_this.credit,_this.creditUrl);
+}
 
 @override
 String toString() {
-  return 'HymnAudio(url: $url, durationSeconds: $durationSeconds, sizeBytes: $sizeBytes, credit: $credit, creditUrl: $creditUrl)';
+  final _this = this as HymnAudio;
+  return 'HymnAudio(url: ${_this.url}, durationSeconds: ${_this.durationSeconds}, sizeBytes: ${_this.sizeBytes}, credit: ${_this.credit}, creditUrl: ${_this.creditUrl})';
 }
 
 
@@ -659,7 +679,7 @@ class _$HymnAudioCopyWithImpl<$Res>
 /// Create a copy of HymnAudio
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? url = null,Object? durationSeconds = null,Object? sizeBytes = null,Object? credit = null,Object? creditUrl = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(HymnAudio(
 url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String,durationSeconds: null == durationSeconds ? _self.durationSeconds : durationSeconds // ignore: cast_nullable_to_non_nullable
 as int,sizeBytes: null == sizeBytes ? _self.sizeBytes : sizeBytes // ignore: cast_nullable_to_non_nullable
@@ -831,16 +851,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnAudio&&(identical(other.url, url) || other.url == url)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.creditUrl, creditUrl) || other.creditUrl == creditUrl));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnAudio&&(identical(other.url, url) || other.url == url)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.credit, credit) || other.credit == credit)&&(identical(other.creditUrl, creditUrl) || other.creditUrl == creditUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,url,durationSeconds,sizeBytes,credit,creditUrl);
+int get hashCode {
+    return Object.hash(runtimeType,url,durationSeconds,sizeBytes,credit,creditUrl);
+}
 
 @override
 String toString() {
-  return 'HymnAudio(url: $url, durationSeconds: $durationSeconds, sizeBytes: $sizeBytes, credit: $credit, creditUrl: $creditUrl)';
+    return 'HymnAudio(url: $url, durationSeconds: $durationSeconds, sizeBytes: $sizeBytes, credit: $credit, creditUrl: $creditUrl)';
 }
 
 
@@ -900,16 +922,21 @@ $HymnBookCopyWith<HymnBook> get copyWith => _$HymnBookCopyWithImpl<HymnBook>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnBook&&(identical(other.code, code) || other.code == code)&&(identical(other.title, title) || other.title == title)&&(identical(other.language, language) || other.language == language)&&(identical(other.hymnCount, hymnCount) || other.hymnCount == hymnCount)&&(identical(other.version, version) || other.version == version)&&const DeepCollectionEquality().equals(other.hymns, hymns));
+  final _this = this as HymnBook;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnBook&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.hymnCount, _this.hymnCount) || other.hymnCount == _this.hymnCount)&&(identical(other.version, _this.version) || other.version == _this.version)&&const DeepCollectionEquality().equals(other.hymns, _this.hymns));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,title,language,hymnCount,version,const DeepCollectionEquality().hash(hymns));
+int get hashCode {
+  final _this = this as HymnBook;
+  return Object.hash(runtimeType,_this.code,_this.title,_this.language,_this.hymnCount,_this.version,const DeepCollectionEquality().hash(_this.hymns));
+}
 
 @override
 String toString() {
-  return 'HymnBook(code: $code, title: $title, language: $language, hymnCount: $hymnCount, version: $version, hymns: $hymns)';
+  final _this = this as HymnBook;
+  return 'HymnBook(code: ${_this.code}, title: ${_this.title}, language: ${_this.language}, hymnCount: ${_this.hymnCount}, version: ${_this.version}, hymns: ${_this.hymns})';
 }
 
 
@@ -938,7 +965,7 @@ class _$HymnBookCopyWithImpl<$Res>
 /// Create a copy of HymnBook
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? title = null,Object? language = null,Object? hymnCount = null,Object? version = null,Object? hymns = null,}) {
-  return _then(_self.copyWith(
+  return _then(HymnBook(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
@@ -1086,7 +1113,7 @@ return $default(_that.code,_that.title,_that.language,_that.hymnCount,_that.vers
 @JsonSerializable()
 
 class _HymnBook extends HymnBook {
-  const _HymnBook({required this.code, required this.title, this.language = 'fr', this.hymnCount = 0, required this.version, final  List<Hymn> hymns = const <Hymn>[]}): _hymns = hymns,super._();
+  const _HymnBook({required this.code, required this.title, this.language = 'fr', this.hymnCount = 0, required this.version,  List<Hymn> hymns = const <Hymn>[]}): _hymns = hymns,super._();
   factory _HymnBook.fromJson(Map<String, dynamic> json) => _$HymnBookFromJson(json);
 
 @override final  String code;
@@ -1116,16 +1143,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnBook&&(identical(other.code, code) || other.code == code)&&(identical(other.title, title) || other.title == title)&&(identical(other.language, language) || other.language == language)&&(identical(other.hymnCount, hymnCount) || other.hymnCount == hymnCount)&&(identical(other.version, version) || other.version == version)&&const DeepCollectionEquality().equals(other._hymns, _hymns));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnBook&&(identical(other.code, code) || other.code == code)&&(identical(other.title, title) || other.title == title)&&(identical(other.language, language) || other.language == language)&&(identical(other.hymnCount, hymnCount) || other.hymnCount == hymnCount)&&(identical(other.version, version) || other.version == version)&&const DeepCollectionEquality().equals(other.hymns, _hymns));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,title,language,hymnCount,version,const DeepCollectionEquality().hash(_hymns));
+int get hashCode {
+    return Object.hash(runtimeType,code,title,language,hymnCount,version,const DeepCollectionEquality().hash(_hymns));
+}
 
 @override
 String toString() {
-  return 'HymnBook(code: $code, title: $title, language: $language, hymnCount: $hymnCount, version: $version, hymns: $hymns)';
+    return 'HymnBook(code: $code, title: $title, language: $language, hymnCount: $hymnCount, version: $version, hymns: $hymns)';
 }
 
 
@@ -1185,16 +1214,21 @@ $HymnBookSummaryCopyWith<HymnBookSummary> get copyWith => _$HymnBookSummaryCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnBookSummary&&(identical(other.code, code) || other.code == code)&&(identical(other.title, title) || other.title == title)&&(identical(other.language, language) || other.language == language)&&(identical(other.hymnCount, hymnCount) || other.hymnCount == hymnCount)&&(identical(other.version, version) || other.version == version));
+  final _this = this as HymnBookSummary;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnBookSummary&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.hymnCount, _this.hymnCount) || other.hymnCount == _this.hymnCount)&&(identical(other.version, _this.version) || other.version == _this.version));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,title,language,hymnCount,version);
+int get hashCode {
+  final _this = this as HymnBookSummary;
+  return Object.hash(runtimeType,_this.code,_this.title,_this.language,_this.hymnCount,_this.version);
+}
 
 @override
 String toString() {
-  return 'HymnBookSummary(code: $code, title: $title, language: $language, hymnCount: $hymnCount, version: $version)';
+  final _this = this as HymnBookSummary;
+  return 'HymnBookSummary(code: ${_this.code}, title: ${_this.title}, language: ${_this.language}, hymnCount: ${_this.hymnCount}, version: ${_this.version})';
 }
 
 
@@ -1223,7 +1257,7 @@ class _$HymnBookSummaryCopyWithImpl<$Res>
 /// Create a copy of HymnBookSummary
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? title = null,Object? language = null,Object? hymnCount = null,Object? version = null,}) {
-  return _then(_self.copyWith(
+  return _then(HymnBookSummary(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
@@ -1392,16 +1426,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnBookSummary&&(identical(other.code, code) || other.code == code)&&(identical(other.title, title) || other.title == title)&&(identical(other.language, language) || other.language == language)&&(identical(other.hymnCount, hymnCount) || other.hymnCount == hymnCount)&&(identical(other.version, version) || other.version == version));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnBookSummary&&(identical(other.code, code) || other.code == code)&&(identical(other.title, title) || other.title == title)&&(identical(other.language, language) || other.language == language)&&(identical(other.hymnCount, hymnCount) || other.hymnCount == hymnCount)&&(identical(other.version, version) || other.version == version));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,title,language,hymnCount,version);
+int get hashCode {
+    return Object.hash(runtimeType,code,title,language,hymnCount,version);
+}
 
 @override
 String toString() {
-  return 'HymnBookSummary(code: $code, title: $title, language: $language, hymnCount: $hymnCount, version: $version)';
+    return 'HymnBookSummary(code: $code, title: $title, language: $language, hymnCount: $hymnCount, version: $version)';
 }
 
 
@@ -1457,16 +1493,21 @@ $HymnRefCopyWith<HymnRef> get copyWith => _$HymnRefCopyWithImpl<HymnRef>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnRef&&(identical(other.bookCode, bookCode) || other.bookCode == bookCode)&&(identical(other.number, number) || other.number == number));
+  final _this = this as HymnRef;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnRef&&(identical(other.bookCode, _this.bookCode) || other.bookCode == _this.bookCode)&&(identical(other.number, _this.number) || other.number == _this.number));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,bookCode,number);
+int get hashCode {
+  final _this = this as HymnRef;
+  return Object.hash(runtimeType,_this.bookCode,_this.number);
+}
 
 @override
 String toString() {
-  return 'HymnRef(bookCode: $bookCode, number: $number)';
+  final _this = this as HymnRef;
+  return 'HymnRef(bookCode: ${_this.bookCode}, number: ${_this.number})';
 }
 
 
@@ -1495,7 +1536,7 @@ class _$HymnRefCopyWithImpl<$Res>
 /// Create a copy of HymnRef
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? bookCode = null,Object? number = null,}) {
-  return _then(_self.copyWith(
+  return _then(HymnRef(
 bookCode: null == bookCode ? _self.bookCode : bookCode // ignore: cast_nullable_to_non_nullable
 as String,number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int,
@@ -1655,16 +1696,18 @@ _$HymnRefCopyWith<_HymnRef> get copyWith => __$HymnRefCopyWithImpl<_HymnRef>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnRef&&(identical(other.bookCode, bookCode) || other.bookCode == bookCode)&&(identical(other.number, number) || other.number == number));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnRef&&(identical(other.bookCode, bookCode) || other.bookCode == bookCode)&&(identical(other.number, number) || other.number == number));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,bookCode,number);
+int get hashCode {
+    return Object.hash(runtimeType,bookCode,number);
+}
 
 @override
 String toString() {
-  return 'HymnRef(bookCode: $bookCode, number: $number)';
+    return 'HymnRef(bookCode: $bookCode, number: $number)';
 }
 
 

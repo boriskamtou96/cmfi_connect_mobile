@@ -48,7 +48,7 @@ abstract class _$ReadingBooks extends $AsyncNotifier<List<ReadingBook>> {
   FutureOr<List<ReadingBook>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<ReadingBook>>, List<ReadingBook>>;
     final element =
@@ -59,7 +59,7 @@ abstract class _$ReadingBooks extends $AsyncNotifier<List<ReadingBook>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 

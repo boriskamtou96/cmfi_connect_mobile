@@ -60,7 +60,7 @@ abstract class _$WeeklyCaps extends $Notifier<Map<DateTime, WeeklyCap>> {
   Map<DateTime, WeeklyCap> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<Map<DateTime, WeeklyCap>, Map<DateTime, WeeklyCap>>;
     final element =
@@ -71,7 +71,7 @@ abstract class _$WeeklyCaps extends $Notifier<Map<DateTime, WeeklyCap>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -123,7 +123,7 @@ abstract class _$WeeklyCapSkips extends $Notifier<Set<DateTime>> {
   Set<DateTime> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Set<DateTime>, Set<DateTime>>;
     final element =
         ref.element
@@ -133,7 +133,7 @@ abstract class _$WeeklyCapSkips extends $Notifier<Set<DateTime>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 

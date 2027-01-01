@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'ministry_person.dart';
@@ -9,6 +9,7 @@ part of 'ministry_person.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -33,16 +34,21 @@ $MinistryPersonCopyWith<MinistryPerson> get copyWith => _$MinistryPersonCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MinistryPerson&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.name, name) || other.name == name)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.countryCode, countryCode) || other.countryCode == countryCode)&&(identical(other.role, role) || other.role == role)&&(identical(other.sinceYear, sinceYear) || other.sinceYear == sinceYear)&&(identical(other.years, years) || other.years == years)&&(identical(other.story, story) || other.story == story)&&(identical(other.position, position) || other.position == position));
+  final _this = this as MinistryPerson;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MinistryPerson&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.photo, _this.photo) || other.photo == _this.photo)&&(identical(other.countryCode, _this.countryCode) || other.countryCode == _this.countryCode)&&(identical(other.role, _this.role) || other.role == _this.role)&&(identical(other.sinceYear, _this.sinceYear) || other.sinceYear == _this.sinceYear)&&(identical(other.years, _this.years) || other.years == _this.years)&&(identical(other.story, _this.story) || other.story == _this.story)&&(identical(other.position, _this.position) || other.position == _this.position));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,kind,name,photo,countryCode,role,sinceYear,years,story,position);
+int get hashCode {
+  final _this = this as MinistryPerson;
+  return Object.hash(runtimeType,_this.id,_this.kind,_this.name,_this.photo,_this.countryCode,_this.role,_this.sinceYear,_this.years,_this.story,_this.position);
+}
 
 @override
 String toString() {
-  return 'MinistryPerson(id: $id, kind: $kind, name: $name, photo: $photo, countryCode: $countryCode, role: $role, sinceYear: $sinceYear, years: $years, story: $story, position: $position)';
+  final _this = this as MinistryPerson;
+  return 'MinistryPerson(id: ${_this.id}, kind: ${_this.kind}, name: ${_this.name}, photo: ${_this.photo}, countryCode: ${_this.countryCode}, role: ${_this.role}, sinceYear: ${_this.sinceYear}, years: ${_this.years}, story: ${_this.story}, position: ${_this.position})';
 }
 
 
@@ -71,7 +77,7 @@ class _$MinistryPersonCopyWithImpl<$Res>
 /// Create a copy of MinistryPerson
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? name = null,Object? photo = freezed,Object? countryCode = null,Object? role = null,Object? sinceYear = freezed,Object? years = null,Object? story = null,Object? position = null,}) {
-  return _then(_self.copyWith(
+  return _then(MinistryPerson(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as MinistryPersonKind,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -267,16 +273,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MinistryPerson&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.name, name) || other.name == name)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.countryCode, countryCode) || other.countryCode == countryCode)&&(identical(other.role, role) || other.role == role)&&(identical(other.sinceYear, sinceYear) || other.sinceYear == sinceYear)&&(identical(other.years, years) || other.years == years)&&(identical(other.story, story) || other.story == story)&&(identical(other.position, position) || other.position == position));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MinistryPerson&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.name, name) || other.name == name)&&(identical(other.photo, photo) || other.photo == photo)&&(identical(other.countryCode, countryCode) || other.countryCode == countryCode)&&(identical(other.role, role) || other.role == role)&&(identical(other.sinceYear, sinceYear) || other.sinceYear == sinceYear)&&(identical(other.years, years) || other.years == years)&&(identical(other.story, story) || other.story == story)&&(identical(other.position, position) || other.position == position));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,kind,name,photo,countryCode,role,sinceYear,years,story,position);
+int get hashCode {
+    return Object.hash(runtimeType,id,kind,name,photo,countryCode,role,sinceYear,years,story,position);
+}
 
 @override
 String toString() {
-  return 'MinistryPerson(id: $id, kind: $kind, name: $name, photo: $photo, countryCode: $countryCode, role: $role, sinceYear: $sinceYear, years: $years, story: $story, position: $position)';
+    return 'MinistryPerson(id: $id, kind: $kind, name: $name, photo: $photo, countryCode: $countryCode, role: $role, sinceYear: $sinceYear, years: $years, story: $story, position: $position)';
 }
 
 

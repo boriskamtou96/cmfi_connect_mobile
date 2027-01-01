@@ -59,7 +59,7 @@ abstract class _$BibleTab extends $Notifier<BibleTabPage> {
   BibleTabPage build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<BibleTabPage, BibleTabPage>;
     final element =
         ref.element
@@ -69,7 +69,7 @@ abstract class _$BibleTab extends $Notifier<BibleTabPage> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -117,7 +117,7 @@ abstract class _$BibleHomeHidden extends $Notifier<Set<BibleHomeSection>> {
   Set<BibleHomeSection> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Set<BibleHomeSection>, Set<BibleHomeSection>>;
     final element =
         ref.element
@@ -127,6 +127,6 @@ abstract class _$BibleHomeHidden extends $Notifier<Set<BibleHomeSection>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

@@ -129,7 +129,7 @@ class ReportsScreen extends ConsumerWidget {
           switchOutCurve: Curves.easeInCubic,
           transitionBuilder: (child, animation) => SizeTransition(
             sizeFactor: animation,
-            axisAlignment: 1,
+            alignment: AlignmentDirectional.bottomStart,
             child: child,
           ),
           child: view == ReportsView.today

@@ -118,7 +118,7 @@ Future<BibleChapter> _chapter(
   final provider = bibleChapterProvider(versionId, book, chapter);
   // while retrying, the provider is loading and still holds its failure
   StackTrace? stale;
-  if (ref.exists(provider) && ref.read(provider).hasError) {
+  if (ref.read(provider.exists) && ref.read(provider).hasError) {
     stale = ref.read(provider).stackTrace;
     ref.invalidate(provider);
   }

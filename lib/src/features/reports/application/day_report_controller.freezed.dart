@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'day_report_controller.dart';
@@ -9,6 +9,7 @@ part of 'day_report_controller.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -29,16 +30,21 @@ $DayDraftCopyWith<DayDraft> get copyWith => _$DayDraftCopyWithImpl<DayDraft>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DayDraft&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other.entries, entries)&&const DeepCollectionEquality().equals(other.standardIds, standardIds)&&(identical(other.note, note) || other.note == note)&&(identical(other.submitted, submitted) || other.submitted == submitted)&&(identical(other.dirty, dirty) || other.dirty == dirty)&&(identical(other.pending, pending) || other.pending == pending));
+  final _this = this as DayDraft;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DayDraft&&(identical(other.date, _this.date) || other.date == _this.date)&&const DeepCollectionEquality().equals(other.entries, _this.entries)&&const DeepCollectionEquality().equals(other.standardIds, _this.standardIds)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.submitted, _this.submitted) || other.submitted == _this.submitted)&&(identical(other.dirty, _this.dirty) || other.dirty == _this.dirty)&&(identical(other.pending, _this.pending) || other.pending == _this.pending));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,date,const DeepCollectionEquality().hash(entries),const DeepCollectionEquality().hash(standardIds),note,submitted,dirty,pending);
+int get hashCode {
+  final _this = this as DayDraft;
+  return Object.hash(runtimeType,_this.date,const DeepCollectionEquality().hash(_this.entries),const DeepCollectionEquality().hash(_this.standardIds),_this.note,_this.submitted,_this.dirty,_this.pending);
+}
 
 @override
 String toString() {
-  return 'DayDraft(date: $date, entries: $entries, standardIds: $standardIds, note: $note, submitted: $submitted, dirty: $dirty, pending: $pending)';
+  final _this = this as DayDraft;
+  return 'DayDraft(date: ${_this.date}, entries: ${_this.entries}, standardIds: ${_this.standardIds}, note: ${_this.note}, submitted: ${_this.submitted}, dirty: ${_this.dirty}, pending: ${_this.pending})';
 }
 
 
@@ -67,7 +73,7 @@ class _$DayDraftCopyWithImpl<$Res>
 /// Create a copy of DayDraft
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? entries = null,Object? standardIds = null,Object? note = null,Object? submitted = null,Object? dirty = null,Object? pending = null,}) {
-  return _then(_self.copyWith(
+  return _then(DayDraft(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,entries: null == entries ? _self.entries : entries // ignore: cast_nullable_to_non_nullable
 as List<ReportEntry>,standardIds: null == standardIds ? _self.standardIds : standardIds // ignore: cast_nullable_to_non_nullable
@@ -216,7 +222,7 @@ return $default(_that.date,_that.entries,_that.standardIds,_that.note,_that.subm
 
 
 class _DayDraft extends DayDraft {
-  const _DayDraft({required this.date, required final  List<ReportEntry> entries, required final  Set<int> standardIds, this.note = '', this.submitted = false, this.dirty = false, this.pending = false}): _entries = entries,_standardIds = standardIds,super._();
+  const _DayDraft({required this.date, required  List<ReportEntry> entries, required  Set<int> standardIds, this.note = '', this.submitted = false, this.dirty = false, this.pending = false}): _entries = entries,_standardIds = standardIds,super._();
   
 
 @override final  DateTime date;
@@ -254,16 +260,18 @@ _$DayDraftCopyWith<_DayDraft> get copyWith => __$DayDraftCopyWithImpl<_DayDraft>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DayDraft&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other._entries, _entries)&&const DeepCollectionEquality().equals(other._standardIds, _standardIds)&&(identical(other.note, note) || other.note == note)&&(identical(other.submitted, submitted) || other.submitted == submitted)&&(identical(other.dirty, dirty) || other.dirty == dirty)&&(identical(other.pending, pending) || other.pending == pending));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DayDraft&&(identical(other.date, date) || other.date == date)&&const DeepCollectionEquality().equals(other.entries, _entries)&&const DeepCollectionEquality().equals(other.standardIds, _standardIds)&&(identical(other.note, note) || other.note == note)&&(identical(other.submitted, submitted) || other.submitted == submitted)&&(identical(other.dirty, dirty) || other.dirty == dirty)&&(identical(other.pending, pending) || other.pending == pending));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,date,const DeepCollectionEquality().hash(_entries),const DeepCollectionEquality().hash(_standardIds),note,submitted,dirty,pending);
+int get hashCode {
+    return Object.hash(runtimeType,date,const DeepCollectionEquality().hash(_entries),const DeepCollectionEquality().hash(_standardIds),note,submitted,dirty,pending);
+}
 
 @override
 String toString() {
-  return 'DayDraft(date: $date, entries: $entries, standardIds: $standardIds, note: $note, submitted: $submitted, dirty: $dirty, pending: $pending)';
+    return 'DayDraft(date: $date, entries: $entries, standardIds: $standardIds, note: $note, submitted: $submitted, dirty: $dirty, pending: $pending)';
 }
 
 

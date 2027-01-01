@@ -2718,6 +2718,8 @@ class _Translations$games$el extends Translations$games$fr {
 	@override String get flightNext => 'Άλλος στίχος';
 	@override String get flightDone => 'Τέλος';
 	@override late final _Translations$games$journey$el journey = _Translations$games$journey$el._(_root);
+	@override late final _Translations$games$crossing$el crossing = _Translations$games$crossing$el._(_root);
+	@override late final _Translations$games$battles$el battles = _Translations$games$battles$el._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
 		one: '${n} καρδιά',
 		other: '${n} καρδιές',
@@ -5488,6 +5490,96 @@ class _Translations$games$journey$el extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} από ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$el extends Translations$games$crossing$fr {
+	_Translations$games$crossing$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Το πέρασμα';
+	@override String get how => 'Σύρε αριστερά ή δεξιά για να αλλάξεις λωρίδα, προς τα πάνω για να πηδήξεις. Μάζεψε τις λέξεις του στίχου με τη σειρά.';
+	@override String get start => 'Πέρασε τη θάλασσα';
+	@override String get opening => 'Η θάλασσα ανοίγει…';
+	@override String get wrong => 'Δεν είναι αυτή η συνέχεια';
+	@override String get missed => 'Η λέξη ξανάρχεται πιο κάτω';
+	@override String get arrived => 'Η άλλη όχθη';
+	@override String get again => 'Πέρασε ξανά';
+	@override String get fallen => 'Ο δρόμος τελειώνει εδώ';
+	@override String found({required Object n, required Object total}) => 'Μέρη του στίχου που βρέθηκαν: ${n} από ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$el extends Translations$games$battles$fr {
+	_Translations$games$battles$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Οι μάχες του Ισραήλ';
+	@override String get card => 'Ζήσε τις μάχες της Βίβλου σε 3D';
+	@override String get subtitle => 'Δέκα μάχες όπου ο Κύριος πολεμά για τον λαό Του';
+	@override Map<String, String> get names => {
+		'redSea': 'Η Ερυθρά Θάλασσα',
+		'amalek': 'Τα υψωμένα χέρια',
+		'jericho': 'Τα τείχη της Ιεριχώ',
+		'gibeon': 'Ο ήλιος που στάθηκε',
+		'kishon': 'Τα άρματα του Σίσερα',
+		'gideon': 'Οι τριακόσιοι του Γεδεών',
+		'jonathan': 'Ιωνάθαν και ο οπλοφόρος του',
+		'goliath': 'Δαβίδ και Γολιάθ',
+		'jehoshaphat': 'Οι ψάλτες του Ιωσαφάτ',
+		'nehemiah': 'Το τείχος του Νεεμία',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'Δίπλα στη θάλασσα',
+		'amalek': 'Ραφιδίμ',
+		'jericho': 'Ιεριχώ',
+		'gibeon': 'Γαβαών',
+		'kishon': 'Ο χείμαρρος Κισών',
+		'gideon': 'Η κοιλάδα του Μορέχ',
+		'jonathan': 'Μιχμάς',
+		'goliath': 'Η κοιλάδα των τερεβίνθων',
+		'jehoshaphat': 'Η έρημος Τεκωά',
+		'nehemiah': 'Ιερουσαλήμ',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Ο Φαραώ έρχεται με όλα τα άρματά του, και η θάλασσα κλείνει τον δρόμο. Ο Μωυσής απλώνει το χέρι: ο Κύριος ανοίγει πέρασμα μέσα στα νερά.',
+		'amalek': 'Ο Αμαλήκ επιτίθεται στην έρημο. Ο Ιησούς του Ναυή πολεμά στην πεδιάδα· στον λόφο, ο Ααρών και ο Χουρ στηρίζουν τα χέρια του Μωυσή.',
+		'jericho': 'Η πόλη είναι κλειστή, τα τείχη της ψηλά. Επτά ημέρες ο λαός βαδίζει γύρω της, και ύστερα φωνάζει δυνατά.',
+		'gibeon': 'Πέντε βασιλιάδες ανεβαίνουν εναντίον της Γαβαών. Ο Ιησούς του Ναυή βαδίζει όλη τη νύχτα, και ο ήλιος στέκεται ως τη νίκη.',
+		'kishon': 'Ο Σίσερα έχει εννιακόσια σιδερένια άρματα. Η Δεβόρα καλεί τον Βαράκ, και ο χείμαρρος Κισών παρασύρει τα άρματα.',
+		'gideon': 'Ήταν τριάντα δύο χιλιάδες· ο Κύριος κράτησε μόνο τριακόσιους, με σάλπιγγες, στάμνες και πυρσούς.',
+		'jonathan': 'Δύο μόνο άντρες σκαρφαλώνουν στον βράχο προς τη φρουρά των Φιλισταίων. Τίποτα δεν εμποδίζει τον Κύριο να σώσει, με πολλούς ή με λίγους.',
+		'goliath': 'Σαράντα ημέρες τώρα, ένας γίγαντας προκαλεί τον στρατό του Ισραήλ, και κανείς δεν τολμά να βγει. Ένας νεαρός βοσκός προχωρά με τη σφεντόνα του.',
+		'jehoshaphat': 'Τρεις στρατοί βαδίζουν κατά του Ιούδα. Ο βασιλιάς βάζει τους ψάλτες μπροστά από τους στρατιώτες, και υμνούν τον Κύριο.',
+		'nehemiah': 'Οι εχθροί θέλουν να σταματήσουν το έργο. Ο καθένας χτίζει με το ένα χέρι και με το άλλο κρατά το όπλο του.',
+	};
+	@override String get fight => 'Πολέμησε';
+	@override String get again => 'Πολέμησε ξανά';
+	@override String get next => 'Επόμενη μάχη';
+	@override String get map => 'Δες τον χάρτη';
+	@override String get soon => 'Σύντομα';
+	@override String count({required Object n, required Object total}) => '${n} από ${total}';
+	@override String lockedText({required Object name}) => 'Κέρδισε πρώτα τη μάχη «${name}».';
+	@override String get soonText => 'Αυτή η μάχη έρχεται σύντομα.';
+	@override String openLabel({required Object name}) => '${name}, μάχη ανοιχτή';
+	@override String wonLabel({required Object name}) => '${name}, μάχη κερδισμένη';
+	@override String lockedLabel({required Object name}) => '${name}, μάχη κλειστή';
+	@override String soonLabel({required Object name}) => '${name}, σύντομα';
+	@override late final _Translations$games$battles$amalek$el amalek = _Translations$games$battles$amalek$el._(_root);
+	@override late final _Translations$games$battles$jericho$el jericho = _Translations$games$battles$jericho$el._(_root);
+	@override late final _Translations$games$battles$goliath$el goliath = _Translations$games$battles$goliath$el._(_root);
+	@override String get pause => 'Παύση';
+	@override String get mute => 'Κλείσε τον ήχο';
+	@override String get unmute => 'Άνοιξε τον ήχο';
+	@override String get paused => 'Σε παύση';
+	@override String get resume => 'Συνέχεια';
+	@override String get unsupported => 'Αυτό το παιχνίδι δεν λειτουργεί σε αυτό το τηλέφωνο';
+	@override String unsupportedText({required Object game}) => 'Το τσιπ γραφικών του δεν μπορεί να σχεδιάσει αυτό το σκηνικό σε 3D. Το «${game}» λειτουργεί παντού.';
+	@override String openOther({required Object game}) => 'Άνοιγμα «${game}»';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$el extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$el._(TranslationsEl root) : this._root = root, super.internal(root);
@@ -6242,6 +6334,89 @@ class _Translations$journey$steps$firstEncouragement$el extends Translations$jou
 	// Translations
 	@override String get title => 'Ενθαρρυντής';
 	@override String get text => 'Στείλε έναν λόγο ενθάρρυνσης σε έναν μαθητή.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$el extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Ο Μωυσής ανεβαίνει στον λόφο…';
+	@override String get how => 'Βάλε ένα δάχτυλο σε κάθε πλευρά για να υψώσεις τα χέρια του Μωυσή. Ένα υψωμένο χέρι κάνει τον Ισραήλ να προχωρά· ένα χαμηλωμένο αφήνει τον Αμαλήκ να προχωρά. Ξεκούρασε το χέρι πριν πέσει.';
+	@override String get start => 'Ανέβα στον λόφο';
+	@override String get hold => 'Κράτα ένα δάχτυλο σε κάθε πλευρά';
+	@override String get rest => 'Το χέρι εξασθενεί: άφησέ το μια στιγμή';
+	@override String get spent => 'Αυτό το χέρι δεν αντέχει άλλο';
+	@override String get chargeLeft => 'Ο Αμαλήκ ορμά από αριστερά';
+	@override String get chargeRight => 'Ο Αμαλήκ ορμά από δεξιά';
+	@override String get last => 'Τελευταία έφοδος: ύψωσε και τα δύο χέρια!';
+	@override String get broken => 'Η γραμμή υποχωρεί, ο Ιησούς του Ναυή τη συγκεντρώνει';
+	@override String get upheld => 'Ο Ααρών και ο Χουρ στηρίζουν τα χέρια του';
+	@override String get day => 'Ο ήλιος κατεβαίνει, κράτα μέχρι να δύσει';
+	@override String get leftHand => 'Αριστερό χέρι του Μωυσή';
+	@override String get rightHand => 'Δεξί χέρι του Μωυσή';
+	@override String get won => 'Ο Αμαλήκ νικήθηκε';
+	@override String get lost => 'Ύψωσε ξανά τα χέρια';
+	@override String get lostText => 'Τα χέρια του βάρυναν και ο Ισραήλ υποχώρησε. Ξεκούρασε το ένα χέρι όσο κρατά το άλλο.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$el extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Ξημερώνει πάνω από την Ιεριχώ…';
+	@override String get how => 'Άγγιξε την οθόνη όταν μια χρυσή νότα φτάσει στον κύκλο: οι επτά σάλπιγγες ηχούν μαζί. Κράτα το δάχτυλο σε μια μακριά νότα. Στη σιωπή μην αγγίζεις τίποτα.';
+	@override String get start => 'Ξεκίνα την πορεία';
+	@override String get touch => 'Άγγιξε όταν η νότα φτάσει στον κύκλο';
+	@override String get hold => 'Κράτα το δάχτυλο ως το τέλος';
+	@override String get silence => 'Σιωπή: ούτε λέξη';
+	@override String round({required Object n, required Object total}) => 'Γύρος ${n} από ${total}';
+	@override String get seventh => 'Έβδομος γύρος';
+	@override String get spoke => 'Σσσ! Ούτε λέξη';
+	@override String get tooSoon => 'Περίμενε την εντολή του Ιησού του Ναυή';
+	@override String get wait => 'Ούτε ήχος… περίμενε την εντολή';
+	@override String get shout => 'Φώναξε! Κράτα το δάχτυλο';
+	@override String get broken => 'Οι σάλπιγγες δεν είναι πια μαζί';
+	@override String get unison => 'Η αρμονία των σαλπίγγων';
+	@override String get sound => 'Σάλπισε';
+	@override String get won => 'Το τείχος έπεσε';
+	@override String get lost => 'Ξαναβρές το βήμα';
+	@override String get lostText => 'Οι σάλπιγγες δεν ηχούσαν πια μαζί. Άκου το βήμα του λαού και σάλπισε μαζί του.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$el extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$el._(TranslationsEl root) : this._root = root, super.internal(root);
+
+	final TranslationsEl _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Οι δύο στρατοί είναι αντιμέτωποι…';
+	@override String get how => 'Διάλεξε πέντε λείες πέτρες. Μετά κράτα το δάχτυλο πατημένο για να γυρίζει η σφεντόνα, σημάδεψε το μέτωπο του γίγαντα και άφησε.';
+	@override String get start => 'Κατέβα στον χείμαρρο';
+	@override String get choose => 'Διάλεξε πέντε λείες πέτρες';
+	@override String get rough => 'Αυτή είναι τραχιά: θα πετούσε στραβά';
+	@override String get hold => 'Κράτα το δάχτυλο πατημένο για να γυρίζει η σφεντόνα';
+	@override String get aim => 'Σημάδεψε το μέτωπο και άφησε';
+	@override String get dodge => 'Σύρε στο πλάι για να αποφύγεις το ακόντιο';
+	@override String get shield => 'Η ασπίδα! Περίμενε να παραμερίσει';
+	@override String get armour => 'Η πανοπλία! Σημάδεψε το μέτωπο';
+	@override String get missed => 'Αστόχησες';
+	@override String get hit => 'Τον πέτυχες! Άλλαζε θέση όταν ρίχνει';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n,
+		one: 'Σου μένει μία πέτρα',
+		other: 'Σου μένουν ${n} πέτρες',
+	);
+	@override String get won => 'Ο Γολιάθ έπεσε';
+	@override String get lost => 'Σήκω, Δαβίδ';
+	@override String get lostStones => 'Τέλος οι πέτρες';
+	@override String get lostText => 'Ο Κύριος δεν σώζει ούτε με σπαθί ούτε με δόρυ. Πάρε ξανά τη σφεντόνα σου.';
+	@override String get again => 'Μάχη με τον Γολιάθ';
 }
 
 // Path: tour.steps.homeDay
@@ -10081,6 +10256,122 @@ extension on TranslationsEl {
 			'games.journey.open' => ({required Object place}) => '${place}, στάδιο για παιχνίδι',
 			'games.journey.done' => ({required Object place}) => '${place}, στάδιο ολοκληρωμένο',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} από ${total}',
+			'games.crossing.title' => 'Το πέρασμα',
+			'games.crossing.how' => 'Σύρε αριστερά ή δεξιά για να αλλάξεις λωρίδα, προς τα πάνω για να πηδήξεις. Μάζεψε τις λέξεις του στίχου με τη σειρά.',
+			'games.crossing.start' => 'Πέρασε τη θάλασσα',
+			'games.crossing.opening' => 'Η θάλασσα ανοίγει…',
+			'games.crossing.wrong' => 'Δεν είναι αυτή η συνέχεια',
+			'games.crossing.missed' => 'Η λέξη ξανάρχεται πιο κάτω',
+			'games.crossing.arrived' => 'Η άλλη όχθη',
+			'games.crossing.again' => 'Πέρασε ξανά',
+			'games.crossing.fallen' => 'Ο δρόμος τελειώνει εδώ',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Μέρη του στίχου που βρέθηκαν: ${n} από ${total}',
+			'games.battles.title' => 'Οι μάχες του Ισραήλ',
+			'games.battles.card' => 'Ζήσε τις μάχες της Βίβλου σε 3D',
+			'games.battles.subtitle' => 'Δέκα μάχες όπου ο Κύριος πολεμά για τον λαό Του',
+			'games.battles.names.redSea' => 'Η Ερυθρά Θάλασσα',
+			'games.battles.names.amalek' => 'Τα υψωμένα χέρια',
+			'games.battles.names.jericho' => 'Τα τείχη της Ιεριχώ',
+			'games.battles.names.gibeon' => 'Ο ήλιος που στάθηκε',
+			'games.battles.names.kishon' => 'Τα άρματα του Σίσερα',
+			'games.battles.names.gideon' => 'Οι τριακόσιοι του Γεδεών',
+			'games.battles.names.jonathan' => 'Ιωνάθαν και ο οπλοφόρος του',
+			'games.battles.names.goliath' => 'Δαβίδ και Γολιάθ',
+			'games.battles.names.jehoshaphat' => 'Οι ψάλτες του Ιωσαφάτ',
+			'games.battles.names.nehemiah' => 'Το τείχος του Νεεμία',
+			'games.battles.places.redSea' => 'Δίπλα στη θάλασσα',
+			'games.battles.places.amalek' => 'Ραφιδίμ',
+			'games.battles.places.jericho' => 'Ιεριχώ',
+			'games.battles.places.gibeon' => 'Γαβαών',
+			'games.battles.places.kishon' => 'Ο χείμαρρος Κισών',
+			'games.battles.places.gideon' => 'Η κοιλάδα του Μορέχ',
+			'games.battles.places.jonathan' => 'Μιχμάς',
+			'games.battles.places.goliath' => 'Η κοιλάδα των τερεβίνθων',
+			'games.battles.places.jehoshaphat' => 'Η έρημος Τεκωά',
+			'games.battles.places.nehemiah' => 'Ιερουσαλήμ',
+			'games.battles.stories.redSea' => 'Ο Φαραώ έρχεται με όλα τα άρματά του, και η θάλασσα κλείνει τον δρόμο. Ο Μωυσής απλώνει το χέρι: ο Κύριος ανοίγει πέρασμα μέσα στα νερά.',
+			'games.battles.stories.amalek' => 'Ο Αμαλήκ επιτίθεται στην έρημο. Ο Ιησούς του Ναυή πολεμά στην πεδιάδα· στον λόφο, ο Ααρών και ο Χουρ στηρίζουν τα χέρια του Μωυσή.',
+			'games.battles.stories.jericho' => 'Η πόλη είναι κλειστή, τα τείχη της ψηλά. Επτά ημέρες ο λαός βαδίζει γύρω της, και ύστερα φωνάζει δυνατά.',
+			'games.battles.stories.gibeon' => 'Πέντε βασιλιάδες ανεβαίνουν εναντίον της Γαβαών. Ο Ιησούς του Ναυή βαδίζει όλη τη νύχτα, και ο ήλιος στέκεται ως τη νίκη.',
+			'games.battles.stories.kishon' => 'Ο Σίσερα έχει εννιακόσια σιδερένια άρματα. Η Δεβόρα καλεί τον Βαράκ, και ο χείμαρρος Κισών παρασύρει τα άρματα.',
+			'games.battles.stories.gideon' => 'Ήταν τριάντα δύο χιλιάδες· ο Κύριος κράτησε μόνο τριακόσιους, με σάλπιγγες, στάμνες και πυρσούς.',
+			'games.battles.stories.jonathan' => 'Δύο μόνο άντρες σκαρφαλώνουν στον βράχο προς τη φρουρά των Φιλισταίων. Τίποτα δεν εμποδίζει τον Κύριο να σώσει, με πολλούς ή με λίγους.',
+			'games.battles.stories.goliath' => 'Σαράντα ημέρες τώρα, ένας γίγαντας προκαλεί τον στρατό του Ισραήλ, και κανείς δεν τολμά να βγει. Ένας νεαρός βοσκός προχωρά με τη σφεντόνα του.',
+			'games.battles.stories.jehoshaphat' => 'Τρεις στρατοί βαδίζουν κατά του Ιούδα. Ο βασιλιάς βάζει τους ψάλτες μπροστά από τους στρατιώτες, και υμνούν τον Κύριο.',
+			'games.battles.stories.nehemiah' => 'Οι εχθροί θέλουν να σταματήσουν το έργο. Ο καθένας χτίζει με το ένα χέρι και με το άλλο κρατά το όπλο του.',
+			'games.battles.fight' => 'Πολέμησε',
+			'games.battles.again' => 'Πολέμησε ξανά',
+			'games.battles.next' => 'Επόμενη μάχη',
+			'games.battles.map' => 'Δες τον χάρτη',
+			'games.battles.soon' => 'Σύντομα',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} από ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Κέρδισε πρώτα τη μάχη «${name}».',
+			'games.battles.soonText' => 'Αυτή η μάχη έρχεται σύντομα.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, μάχη ανοιχτή',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, μάχη κερδισμένη',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, μάχη κλειστή',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, σύντομα',
+			'games.battles.amalek.opening' => 'Ο Μωυσής ανεβαίνει στον λόφο…',
+			'games.battles.amalek.how' => 'Βάλε ένα δάχτυλο σε κάθε πλευρά για να υψώσεις τα χέρια του Μωυσή. Ένα υψωμένο χέρι κάνει τον Ισραήλ να προχωρά· ένα χαμηλωμένο αφήνει τον Αμαλήκ να προχωρά. Ξεκούρασε το χέρι πριν πέσει.',
+			'games.battles.amalek.start' => 'Ανέβα στον λόφο',
+			'games.battles.amalek.hold' => 'Κράτα ένα δάχτυλο σε κάθε πλευρά',
+			'games.battles.amalek.rest' => 'Το χέρι εξασθενεί: άφησέ το μια στιγμή',
+			'games.battles.amalek.spent' => 'Αυτό το χέρι δεν αντέχει άλλο',
+			'games.battles.amalek.chargeLeft' => 'Ο Αμαλήκ ορμά από αριστερά',
+			'games.battles.amalek.chargeRight' => 'Ο Αμαλήκ ορμά από δεξιά',
+			'games.battles.amalek.last' => 'Τελευταία έφοδος: ύψωσε και τα δύο χέρια!',
+			'games.battles.amalek.broken' => 'Η γραμμή υποχωρεί, ο Ιησούς του Ναυή τη συγκεντρώνει',
+			'games.battles.amalek.upheld' => 'Ο Ααρών και ο Χουρ στηρίζουν τα χέρια του',
+			'games.battles.amalek.day' => 'Ο ήλιος κατεβαίνει, κράτα μέχρι να δύσει',
+			'games.battles.amalek.leftHand' => 'Αριστερό χέρι του Μωυσή',
+			'games.battles.amalek.rightHand' => 'Δεξί χέρι του Μωυσή',
+			'games.battles.amalek.won' => 'Ο Αμαλήκ νικήθηκε',
+			'games.battles.amalek.lost' => 'Ύψωσε ξανά τα χέρια',
+			'games.battles.amalek.lostText' => 'Τα χέρια του βάρυναν και ο Ισραήλ υποχώρησε. Ξεκούρασε το ένα χέρι όσο κρατά το άλλο.',
+			'games.battles.jericho.opening' => 'Ξημερώνει πάνω από την Ιεριχώ…',
+			'games.battles.jericho.how' => 'Άγγιξε την οθόνη όταν μια χρυσή νότα φτάσει στον κύκλο: οι επτά σάλπιγγες ηχούν μαζί. Κράτα το δάχτυλο σε μια μακριά νότα. Στη σιωπή μην αγγίζεις τίποτα.',
+			'games.battles.jericho.start' => 'Ξεκίνα την πορεία',
+			'games.battles.jericho.touch' => 'Άγγιξε όταν η νότα φτάσει στον κύκλο',
+			'games.battles.jericho.hold' => 'Κράτα το δάχτυλο ως το τέλος',
+			'games.battles.jericho.silence' => 'Σιωπή: ούτε λέξη',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Γύρος ${n} από ${total}',
+			'games.battles.jericho.seventh' => 'Έβδομος γύρος',
+			'games.battles.jericho.spoke' => 'Σσσ! Ούτε λέξη',
+			'games.battles.jericho.tooSoon' => 'Περίμενε την εντολή του Ιησού του Ναυή',
+			'games.battles.jericho.wait' => 'Ούτε ήχος… περίμενε την εντολή',
+			'games.battles.jericho.shout' => 'Φώναξε! Κράτα το δάχτυλο',
+			'games.battles.jericho.broken' => 'Οι σάλπιγγες δεν είναι πια μαζί',
+			'games.battles.jericho.unison' => 'Η αρμονία των σαλπίγγων',
+			'games.battles.jericho.sound' => 'Σάλπισε',
+			'games.battles.jericho.won' => 'Το τείχος έπεσε',
+			'games.battles.jericho.lost' => 'Ξαναβρές το βήμα',
+			'games.battles.jericho.lostText' => 'Οι σάλπιγγες δεν ηχούσαν πια μαζί. Άκου το βήμα του λαού και σάλπισε μαζί του.',
+			'games.battles.goliath.opening' => 'Οι δύο στρατοί είναι αντιμέτωποι…',
+			'games.battles.goliath.how' => 'Διάλεξε πέντε λείες πέτρες. Μετά κράτα το δάχτυλο πατημένο για να γυρίζει η σφεντόνα, σημάδεψε το μέτωπο του γίγαντα και άφησε.',
+			'games.battles.goliath.start' => 'Κατέβα στον χείμαρρο',
+			'games.battles.goliath.choose' => 'Διάλεξε πέντε λείες πέτρες',
+			'games.battles.goliath.rough' => 'Αυτή είναι τραχιά: θα πετούσε στραβά',
+			'games.battles.goliath.hold' => 'Κράτα το δάχτυλο πατημένο για να γυρίζει η σφεντόνα',
+			'games.battles.goliath.aim' => 'Σημάδεψε το μέτωπο και άφησε',
+			'games.battles.goliath.dodge' => 'Σύρε στο πλάι για να αποφύγεις το ακόντιο',
+			'games.battles.goliath.shield' => 'Η ασπίδα! Περίμενε να παραμερίσει',
+			'games.battles.goliath.armour' => 'Η πανοπλία! Σημάδεψε το μέτωπο',
+			'games.battles.goliath.missed' => 'Αστόχησες',
+			'games.battles.goliath.hit' => 'Τον πέτυχες! Άλλαζε θέση όταν ρίχνει',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: 'Σου μένει μία πέτρα', other: 'Σου μένουν ${n} πέτρες', ), 
+			'games.battles.goliath.won' => 'Ο Γολιάθ έπεσε',
+			'games.battles.goliath.lost' => 'Σήκω, Δαβίδ',
+			'games.battles.goliath.lostStones' => 'Τέλος οι πέτρες',
+			'games.battles.goliath.lostText' => 'Ο Κύριος δεν σώζει ούτε με σπαθί ούτε με δόρυ. Πάρε ξανά τη σφεντόνα σου.',
+			'games.battles.goliath.again' => 'Μάχη με τον Γολιάθ',
+			'games.battles.pause' => 'Παύση',
+			'games.battles.mute' => 'Κλείσε τον ήχο',
+			'games.battles.unmute' => 'Άνοιξε τον ήχο',
+			'games.battles.paused' => 'Σε παύση',
+			'games.battles.resume' => 'Συνέχεια',
+			'games.battles.unsupported' => 'Αυτό το παιχνίδι δεν λειτουργεί σε αυτό το τηλέφωνο',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Το τσιπ γραφικών του δεν μπορεί να σχεδιάσει αυτό το σκηνικό σε 3D. Το «${game}» λειτουργεί παντού.',
+			'games.battles.openOther' => ({required Object game}) => 'Άνοιγμα «${game}»',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('el'))(n, one: '${n} καρδιά', other: '${n} καρδιές', ), 
 			'sheetImport.title' => 'Εισαγωγή από Excel',
 			'sheetImport.intro' => 'Συμπλήρωσε μονομιάς τις περασμένες ημέρες σου: ένα αρχείο Excel, μία γραμμή ανά ημέρα. Μια ημέρα που έχει ήδη αναφορά δεν αντικαθίσταται ποτέ.',
@@ -10194,6 +10485,8 @@ extension on TranslationsEl {
 			'tour.steps.hymnsNumber.title' => 'Μετάβαση σε αριθμό',
 			'tour.steps.hymnsNumber.text' => 'Γράψε τον αριθμό που ανακοινώθηκε στη λατρεία και ο ύμνος ανοίγει.',
 			'tour.steps.hymnsSearch.title' => 'Αναζήτηση',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsSearch.text' => 'Βρες έναν ύμνο από τον τίτλο του ή από λίγες λέξεις των στίχων του.',
 			'tour.steps.hymnsViews.title' => 'Αγαπημένοι και πρόσφατοι',
 			'tour.steps.hymnsViews.text' => 'Πάτησε το αστέρι ενός ύμνου για να τον κρατήσεις· οι τελευταίοι που έψαλες σε περιμένουν εδώ.',

@@ -45,7 +45,7 @@ abstract class _$AuthoritiesController extends $AsyncNotifier<List<Authority>> {
   FutureOr<List<Authority>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<List<Authority>>, List<Authority>>;
     final element =
         ref.element
@@ -55,7 +55,7 @@ abstract class _$AuthoritiesController extends $AsyncNotifier<List<Authority>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -96,7 +96,7 @@ abstract class _$AuthorityRequests
   FutureOr<List<AuthorityRequest>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<AsyncValue<List<AuthorityRequest>>, List<AuthorityRequest>>;
@@ -111,6 +111,6 @@ abstract class _$AuthorityRequests
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

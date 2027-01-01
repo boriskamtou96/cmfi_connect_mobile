@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'bible_note.dart';
@@ -9,6 +9,7 @@ part of 'bible_note.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -29,16 +30,21 @@ $BibleNoteCopyWith<BibleNote> get copyWith => _$BibleNoteCopyWithImpl<BibleNote>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BibleNote&&(identical(other.book, book) || other.book == book)&&(identical(other.chapter, chapter) || other.chapter == chapter)&&(identical(other.first, first) || other.first == first)&&(identical(other.last, last) || other.last == last)&&(identical(other.text, text) || other.text == text)&&(identical(other.quote, quote) || other.quote == quote)&&(identical(other.version, version) || other.version == version)&&(identical(other.created, created) || other.created == created)&&(identical(other.updated, updated) || other.updated == updated));
+  final _this = this as BibleNote;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BibleNote&&(identical(other.book, _this.book) || other.book == _this.book)&&(identical(other.chapter, _this.chapter) || other.chapter == _this.chapter)&&(identical(other.first, _this.first) || other.first == _this.first)&&(identical(other.last, _this.last) || other.last == _this.last)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.quote, _this.quote) || other.quote == _this.quote)&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.created, _this.created) || other.created == _this.created)&&(identical(other.updated, _this.updated) || other.updated == _this.updated));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,book,chapter,first,last,text,quote,version,created,updated);
+int get hashCode {
+  final _this = this as BibleNote;
+  return Object.hash(runtimeType,_this.book,_this.chapter,_this.first,_this.last,_this.text,_this.quote,_this.version,_this.created,_this.updated);
+}
 
 @override
 String toString() {
-  return 'BibleNote(book: $book, chapter: $chapter, first: $first, last: $last, text: $text, quote: $quote, version: $version, created: $created, updated: $updated)';
+  final _this = this as BibleNote;
+  return 'BibleNote(book: ${_this.book}, chapter: ${_this.chapter}, first: ${_this.first}, last: ${_this.last}, text: ${_this.text}, quote: ${_this.quote}, version: ${_this.version}, created: ${_this.created}, updated: ${_this.updated})';
 }
 
 
@@ -67,7 +73,7 @@ class _$BibleNoteCopyWithImpl<$Res>
 /// Create a copy of BibleNote
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? book = null,Object? chapter = null,Object? first = null,Object? last = null,Object? text = null,Object? quote = null,Object? version = null,Object? created = null,Object? updated = null,}) {
-  return _then(_self.copyWith(
+  return _then(BibleNote(
 book: null == book ? _self.book : book // ignore: cast_nullable_to_non_nullable
 as String,chapter: null == chapter ? _self.chapter : chapter // ignore: cast_nullable_to_non_nullable
 as int,first: null == first ? _self.first : first // ignore: cast_nullable_to_non_nullable
@@ -245,16 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BibleNote&&(identical(other.book, book) || other.book == book)&&(identical(other.chapter, chapter) || other.chapter == chapter)&&(identical(other.first, first) || other.first == first)&&(identical(other.last, last) || other.last == last)&&(identical(other.text, text) || other.text == text)&&(identical(other.quote, quote) || other.quote == quote)&&(identical(other.version, version) || other.version == version)&&(identical(other.created, created) || other.created == created)&&(identical(other.updated, updated) || other.updated == updated));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BibleNote&&(identical(other.book, book) || other.book == book)&&(identical(other.chapter, chapter) || other.chapter == chapter)&&(identical(other.first, first) || other.first == first)&&(identical(other.last, last) || other.last == last)&&(identical(other.text, text) || other.text == text)&&(identical(other.quote, quote) || other.quote == quote)&&(identical(other.version, version) || other.version == version)&&(identical(other.created, created) || other.created == created)&&(identical(other.updated, updated) || other.updated == updated));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,book,chapter,first,last,text,quote,version,created,updated);
+int get hashCode {
+    return Object.hash(runtimeType,book,chapter,first,last,text,quote,version,created,updated);
+}
 
 @override
 String toString() {
-  return 'BibleNote(book: $book, chapter: $chapter, first: $first, last: $last, text: $text, quote: $quote, version: $version, created: $created, updated: $updated)';
+    return 'BibleNote(book: $book, chapter: $chapter, first: $first, last: $last, text: $text, quote: $quote, version: $version, created: $created, updated: $updated)';
 }
 
 

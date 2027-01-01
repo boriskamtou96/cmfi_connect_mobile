@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'hymn_reader_settings.dart';
@@ -9,6 +9,7 @@ part of 'hymn_reader_settings.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -32,16 +33,21 @@ $HymnReaderSettingsCopyWith<HymnReaderSettings> get copyWith => _$HymnReaderSett
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnReaderSettings&&(identical(other.textScale, textScale) || other.textScale == textScale)&&(identical(other.typeface, typeface) || other.typeface == typeface)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.repeatChorus, repeatChorus) || other.repeatChorus == repeatChorus)&&(identical(other.keepScreenOn, keepScreenOn) || other.keepScreenOn == keepScreenOn));
+  final _this = this as HymnReaderSettings;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HymnReaderSettings&&(identical(other.textScale, _this.textScale) || other.textScale == _this.textScale)&&(identical(other.typeface, _this.typeface) || other.typeface == _this.typeface)&&(identical(other.theme, _this.theme) || other.theme == _this.theme)&&(identical(other.repeatChorus, _this.repeatChorus) || other.repeatChorus == _this.repeatChorus)&&(identical(other.keepScreenOn, _this.keepScreenOn) || other.keepScreenOn == _this.keepScreenOn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,textScale,typeface,theme,repeatChorus,keepScreenOn);
+int get hashCode {
+  final _this = this as HymnReaderSettings;
+  return Object.hash(runtimeType,_this.textScale,_this.typeface,_this.theme,_this.repeatChorus,_this.keepScreenOn);
+}
 
 @override
 String toString() {
-  return 'HymnReaderSettings(textScale: $textScale, typeface: $typeface, theme: $theme, repeatChorus: $repeatChorus, keepScreenOn: $keepScreenOn)';
+  final _this = this as HymnReaderSettings;
+  return 'HymnReaderSettings(textScale: ${_this.textScale}, typeface: ${_this.typeface}, theme: ${_this.theme}, repeatChorus: ${_this.repeatChorus}, keepScreenOn: ${_this.keepScreenOn})';
 }
 
 
@@ -70,7 +76,7 @@ class _$HymnReaderSettingsCopyWithImpl<$Res>
 /// Create a copy of HymnReaderSettings
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? textScale = null,Object? typeface = null,Object? theme = null,Object? repeatChorus = null,Object? keepScreenOn = null,}) {
-  return _then(_self.copyWith(
+  return _then(HymnReaderSettings(
 textScale: null == textScale ? _self.textScale : textScale // ignore: cast_nullable_to_non_nullable
 as double,typeface: null == typeface ? _self.typeface : typeface // ignore: cast_nullable_to_non_nullable
 as HymnTypeface,theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
@@ -243,16 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnReaderSettings&&(identical(other.textScale, textScale) || other.textScale == textScale)&&(identical(other.typeface, typeface) || other.typeface == typeface)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.repeatChorus, repeatChorus) || other.repeatChorus == repeatChorus)&&(identical(other.keepScreenOn, keepScreenOn) || other.keepScreenOn == keepScreenOn));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HymnReaderSettings&&(identical(other.textScale, textScale) || other.textScale == textScale)&&(identical(other.typeface, typeface) || other.typeface == typeface)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.repeatChorus, repeatChorus) || other.repeatChorus == repeatChorus)&&(identical(other.keepScreenOn, keepScreenOn) || other.keepScreenOn == keepScreenOn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,textScale,typeface,theme,repeatChorus,keepScreenOn);
+int get hashCode {
+    return Object.hash(runtimeType,textScale,typeface,theme,repeatChorus,keepScreenOn);
+}
 
 @override
 String toString() {
-  return 'HymnReaderSettings(textScale: $textScale, typeface: $typeface, theme: $theme, repeatChorus: $repeatChorus, keepScreenOn: $keepScreenOn)';
+    return 'HymnReaderSettings(textScale: $textScale, typeface: $typeface, theme: $theme, repeatChorus: $repeatChorus, keepScreenOn: $keepScreenOn)';
 }
 
 

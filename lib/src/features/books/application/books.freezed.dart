@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'books.dart';
@@ -9,6 +9,7 @@ part of 'books.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -26,16 +27,21 @@ $BooksStateCopyWith<BooksState> get copyWith => _$BooksStateCopyWithImpl<BooksSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BooksState&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.total, total) || other.total == total)&&(identical(other.page, page) || other.page == page)&&(identical(other.loadingMore, loadingMore) || other.loadingMore == loadingMore)&&(identical(other.stopped, stopped) || other.stopped == stopped));
+  final _this = this as BooksState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BooksState&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.page, _this.page) || other.page == _this.page)&&(identical(other.loadingMore, _this.loadingMore) || other.loadingMore == _this.loadingMore)&&(identical(other.stopped, _this.stopped) || other.stopped == _this.stopped));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(items),total,page,loadingMore,stopped);
+int get hashCode {
+  final _this = this as BooksState;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.total,_this.page,_this.loadingMore,_this.stopped);
+}
 
 @override
 String toString() {
-  return 'BooksState(items: $items, total: $total, page: $page, loadingMore: $loadingMore, stopped: $stopped)';
+  final _this = this as BooksState;
+  return 'BooksState(items: ${_this.items}, total: ${_this.total}, page: ${_this.page}, loadingMore: ${_this.loadingMore}, stopped: ${_this.stopped})';
 }
 
 
@@ -64,7 +70,7 @@ class _$BooksStateCopyWithImpl<$Res>
 /// Create a copy of BooksState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? total = null,Object? page = null,Object? loadingMore = null,Object? stopped = null,}) {
-  return _then(_self.copyWith(
+  return _then(BooksState(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<CatalogBook>,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
 as int,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
@@ -211,7 +217,7 @@ return $default(_that.items,_that.total,_that.page,_that.loadingMore,_that.stopp
 
 
 class _BooksState extends BooksState {
-  const _BooksState({required final  List<CatalogBook> items, required this.total, this.page = 1, this.loadingMore = false, this.stopped = false}): _items = items,super._();
+  const _BooksState({required  List<CatalogBook> items, required this.total, this.page = 1, this.loadingMore = false, this.stopped = false}): _items = items,super._();
   
 
  final  List<CatalogBook> _items;
@@ -237,16 +243,18 @@ _$BooksStateCopyWith<_BooksState> get copyWith => __$BooksStateCopyWithImpl<_Boo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BooksState&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.total, total) || other.total == total)&&(identical(other.page, page) || other.page == page)&&(identical(other.loadingMore, loadingMore) || other.loadingMore == loadingMore)&&(identical(other.stopped, stopped) || other.stopped == stopped));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BooksState&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.total, total) || other.total == total)&&(identical(other.page, page) || other.page == page)&&(identical(other.loadingMore, loadingMore) || other.loadingMore == loadingMore)&&(identical(other.stopped, stopped) || other.stopped == stopped));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),total,page,loadingMore,stopped);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),total,page,loadingMore,stopped);
+}
 
 @override
 String toString() {
-  return 'BooksState(items: $items, total: $total, page: $page, loadingMore: $loadingMore, stopped: $stopped)';
+    return 'BooksState(items: $items, total: $total, page: $page, loadingMore: $loadingMore, stopped: $stopped)';
 }
 
 

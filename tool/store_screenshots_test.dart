@@ -19,6 +19,7 @@ import 'dart:ui' as ui;
 import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/theme/app_colors.dart';
 import 'package:cmfi_connect/src/core/theme/app_icons.dart';
+import 'package:cmfi_connect/src/core/theme/phosphor_icons.dart';
 import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
 import 'package:cmfi_connect/src/core/widgets/cmfi_logo.dart';
 import 'package:cmfi_connect/src/core/widgets/dove_mascot.dart';
@@ -29,7 +30,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../test/helpers/pump_app.dart';
 import 'demo/demo_app.dart';

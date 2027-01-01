@@ -57,8 +57,13 @@ import '../features/finances/presentation/finance_export_screen.dart';
 import '../features/finances/presentation/finance_report_screen.dart';
 import '../features/finances/presentation/finance_wisdom_screen.dart';
 import '../features/finances/presentation/finances_screen.dart';
+import '../features/games/presentation/amalek_screen.dart';
+import '../features/games/presentation/battles_screen.dart';
+import '../features/games/presentation/crossing_screen.dart';
 import '../features/games/presentation/flight_journey_screen.dart';
 import '../features/games/presentation/games_screen.dart';
+import '../features/games/presentation/goliath_screen.dart';
+import '../features/games/presentation/jericho_screen.dart';
 import '../features/games/presentation/leaderboard_screen.dart';
 import '../features/games/presentation/lesson_screen.dart';
 import '../features/games/presentation/verse_flight_screen.dart';
@@ -223,6 +228,37 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/games/verse-flight',
       page: VerseFlightRoute.page,
+      guards: [authGuard],
+      fullscreenDialog: true,
+    ),
+    // « Les batailles d'Israël »: the map of the adventure, then its battles in
+    // 3D, the Red Sea first
+    AutoRoute(
+      path: '/games/battles',
+      page: BattlesRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/games/battles/amalek',
+      page: AmalekRoute.page,
+      guards: [authGuard],
+      fullscreenDialog: true,
+    ),
+    AutoRoute(
+      path: '/games/battles/jericho',
+      page: JerichoRoute.page,
+      guards: [authGuard],
+      fullscreenDialog: true,
+    ),
+    AutoRoute(
+      path: '/games/battles/goliath',
+      page: GoliathRoute.page,
+      guards: [authGuard],
+      fullscreenDialog: true,
+    ),
+    AutoRoute(
+      path: '/games/crossing',
+      page: CrossingRoute.page,
       guards: [authGuard],
       fullscreenDialog: true,
     ),

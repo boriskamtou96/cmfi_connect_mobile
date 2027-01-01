@@ -2825,6 +2825,8 @@ class _Translations$games$cs extends Translations$games$fr {
 	@override String get flightNext => 'Další verš';
 	@override String get flightDone => 'Hotovo';
 	@override late final _Translations$games$journey$cs journey = _Translations$games$journey$cs._(_root);
+	@override late final _Translations$games$crossing$cs crossing = _Translations$games$crossing$cs._(_root);
+	@override late final _Translations$games$battles$cs battles = _Translations$games$battles$cs._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
 		one: '${n} srdce',
 		few: '${n} srdce',
@@ -5654,6 +5656,96 @@ class _Translations$games$journey$cs extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} z ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$cs extends Translations$games$crossing$fr {
+	_Translations$games$crossing$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Přechod mořem';
+	@override String get how => 'Přejeď doleva nebo doprava pro změnu dráhy, nahoru pro skok. Sbírej slova verše ve správném pořadí.';
+	@override String get start => 'Přejít moře';
+	@override String get opening => 'Moře se otevírá…';
+	@override String get wrong => 'Tohle nenásleduje';
+	@override String get missed => 'Slovo se objeví o kus dál';
+	@override String get arrived => 'Druhý břeh';
+	@override String get again => 'Přejít znovu';
+	@override String get fallen => 'Běh končí tady';
+	@override String found({required Object n, required Object total}) => 'Nalezené části verše: ${n} z ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$cs extends Translations$games$battles$fr {
+	_Translations$games$battles$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bitvy Izraele';
+	@override String get card => 'Prožij bitvy z Bible ve 3D';
+	@override String get subtitle => 'Deset bitev, v nichž Hospodin bojuje za svůj lid';
+	@override Map<String, String> get names => {
+		'redSea': 'Rudé moře',
+		'amalek': 'Pozvednuté ruce',
+		'jericho': 'Hradby Jericha',
+		'gibeon': 'Slunce se zastavilo',
+		'kishon': 'Síserovy vozy',
+		'gideon': 'Tři sta Gedeónových mužů',
+		'jonathan': 'Jónatan a jeho zbrojnoš',
+		'goliath': 'David a Goliáš',
+		'jehoshaphat': 'Jóšafatovi zpěváci',
+		'nehemiah': 'Nehemjášovy hradby',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'Na břehu moře',
+		'amalek': 'Refidim',
+		'jericho': 'Jericho',
+		'gibeon': 'Gibeón',
+		'kishon': 'Potok Kíšon',
+		'gideon': 'U pahorku Móre',
+		'jonathan': 'Mikmás',
+		'goliath': 'Údolí Ela',
+		'jehoshaphat': 'Poušť Tekoa',
+		'nehemiah': 'Jeruzalém',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Farao se blíží se všemi svými vozy a cestu zahrazuje moře. Mojžíš vztáhne ruku a Hospodin otevře průchod mezi vodami.',
+		'amalek': 'Amalek útočí na poušti. Jozue bojuje v údolí a na pahorku Áron a Chúr podpírají Mojžíšovy ruce.',
+		'jericho': 'Město je zavřené a jeho hradby jsou vysoké. Sedm dní lid chodí kolem a pak spustí pokřik.',
+		'gibeon': 'Proti Gibeónu táhne pět králů. Jozue pochoduje celou noc a slunce zůstane stát až do vítězství.',
+		'kishon': 'Sísera má devět set železných vozů. Debóra povolá Báraka a potok Kíšon jeho vozy smete.',
+		'gideon': 'Bylo jich třicet dva tisíc, ale Hospodin si nechá jen tři sta, s polnicemi, džbány a pochodněmi.',
+		'jonathan': 'Jen dva muži šplhají po skále k hlídce Pelištejců. Nic nebrání Hospodinu zachránit skrze málo lidí stejně jako skrze mnoho.',
+		'goliath': 'Už čtyřicet dní vyzývá obr izraelské vojsko a nikdo se neodváží vyjít. Vpřed vykročí mladý pastýř s prakem.',
+		'jehoshaphat': 'Na Judsko táhnou tři vojska. Král postaví zpěváky před vojáky a oni chválí Hospodina.',
+		'nehemiah': 'Nepřátelé chtějí zastavit práci. Každý jednou rukou staví a ve druhé drží zbraň.',
+	};
+	@override String get fight => 'Bojovat';
+	@override String get again => 'Bojovat znovu';
+	@override String get next => 'Další bitva';
+	@override String get map => 'Zobrazit mapu';
+	@override String get soon => 'Již brzy';
+	@override String count({required Object n, required Object total}) => '${n} z ${total}';
+	@override String lockedText({required Object name}) => 'Nejdřív vyhraj bitvu „${name}“.';
+	@override String get soonText => 'Tato bitva se brzy objeví.';
+	@override String openLabel({required Object name}) => '${name}, bitva k vybojování';
+	@override String wonLabel({required Object name}) => '${name}, bitva vyhraná';
+	@override String lockedLabel({required Object name}) => '${name}, bitva zamčená';
+	@override String soonLabel({required Object name}) => '${name}, již brzy';
+	@override late final _Translations$games$battles$amalek$cs amalek = _Translations$games$battles$amalek$cs._(_root);
+	@override late final _Translations$games$battles$jericho$cs jericho = _Translations$games$battles$jericho$cs._(_root);
+	@override late final _Translations$games$battles$goliath$cs goliath = _Translations$games$battles$goliath$cs._(_root);
+	@override String get pause => 'Pozastavit';
+	@override String get mute => 'Vypnout zvuk';
+	@override String get unmute => 'Zapnout zvuk';
+	@override String get paused => 'Pozastaveno';
+	@override String get resume => 'Pokračovat';
+	@override String get unsupported => 'Tato hra na tomto telefonu nefunguje';
+	@override String unsupportedText({required Object game}) => 'Jeho grafický čip neumí vykreslit tuto scénu ve 3D. „${game}“ funguje všude.';
+	@override String openOther({required Object game}) => 'Otevřít „${game}“';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$cs extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$cs._(TranslationsCs root) : this._root = root, super.internal(root);
@@ -6414,6 +6506,90 @@ class _Translations$journey$steps$firstEncouragement$cs extends Translations$jou
 	// Translations
 	@override String get title => 'Povzbuzovatel';
 	@override String get text => 'Pošli povzbuzující slovo učedníkovi.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$cs extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Mojžíš vystupuje na pahorek…';
+	@override String get how => 'Polož prst na každou stranu a zvedni Mojžíšovy ruce. Zvednutá ruka vede Izrael vpřed; spuštěná ruka nechá postupovat Amaleka. Nech paži odpočinout, než klesne.';
+	@override String get start => 'Vystoupit na pahorek';
+	@override String get hold => 'Drž prst na každé straně';
+	@override String get rest => 'Paže slábne: na chvíli ji pusť';
+	@override String get spent => 'Tato paže už nemůže';
+	@override String get chargeLeft => 'Amalek útočí zleva';
+	@override String get chargeRight => 'Amalek útočí zprava';
+	@override String get last => 'Poslední útok: zvedni obě ruce!';
+	@override String get broken => 'Řada ustupuje, Jozue ji shromažďuje';
+	@override String get upheld => 'Áron a Chúr podpírají jeho ruce';
+	@override String get day => 'Slunce klesá, vydrž, dokud nezapadne';
+	@override String get leftHand => 'Mojžíšova levá ruka';
+	@override String get rightHand => 'Mojžíšova pravá ruka';
+	@override String get won => 'Amalek je poražen';
+	@override String get lost => 'Znovu zvedni ruce';
+	@override String get lostText => 'Ruce mu ztěžkly a Izrael ustoupil. Nech jednu paži odpočinout, zatímco druhá drží.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$cs extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Nad Jerichem svítá…';
+	@override String get how => 'Klepni na obrazovku, když zlatá nota dorazí do kruhu: sedm trub zazní společně. Na dlouhé notě drž prst. Během ticha se ničeho nedotýkej.';
+	@override String get start => 'Vydat se na pochod';
+	@override String get touch => 'Klepni, když je nota v kruhu';
+	@override String get hold => 'Drž prst až do konce';
+	@override String get silence => 'Ticho: ani slovo';
+	@override String round({required Object n, required Object total}) => 'Kolo ${n} z ${total}';
+	@override String get seventh => 'Sedmé kolo';
+	@override String get spoke => 'Pst! Ani slovo';
+	@override String get tooSoon => 'Počkej na Jozuův rozkaz';
+	@override String get wait => 'Ani hlásek… čekej na Jozua';
+	@override String get shout => 'Křič! Drž prst';
+	@override String get broken => 'Trouby už nejsou spolu';
+	@override String get unison => 'Souzvuk trub';
+	@override String get sound => 'Zatroubit';
+	@override String get won => 'Hradba padla';
+	@override String get lost => 'Najdi znovu krok';
+	@override String get lostText => 'Trouby už nezněly společně. Poslouchej krok lidu a trub s ním.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$cs extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$cs._(TranslationsCs root) : this._root = root, super.internal(root);
+
+	final TranslationsCs _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Dvě vojska stojí proti sobě…';
+	@override String get how => 'Vyber pět hladkých kamenů. Pak drž prst na displeji, ať se prak točí, zamiř obrovi na čelo a pusť.';
+	@override String get start => 'Sejít k potoku';
+	@override String get choose => 'Vyber pět hladkých kamenů';
+	@override String get rough => 'Tenhle je drsný: letěl by křivě';
+	@override String get hold => 'Drž prst na displeji, ať se prak točí';
+	@override String get aim => 'Zamiř na čelo a pusť';
+	@override String get dodge => 'Přejeď do strany a vyhni se oštěpu';
+	@override String get shield => 'Štít! Počkej, až se odsune';
+	@override String get armour => 'Brnění! Miř na čelo';
+	@override String get missed => 'Vedle';
+	@override String get hit => 'Zásah! Změň místo, když hází';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n,
+		one: 'Zbývá ti jeden kámen',
+		few: 'Zbývají ti ${n} kameny',
+		other: 'Zbývá ti ${n} kamenů',
+	);
+	@override String get won => 'Goliáš padl';
+	@override String get lost => 'Vstaň, Davide';
+	@override String get lostStones => 'Došly kameny';
+	@override String get lostText => 'Hospodin nezachraňuje mečem ani kopím. Chop se znovu praku.';
+	@override String get again => 'Bojovat s Goliášem';
 }
 
 // Path: tour.steps.homeDay
@@ -10253,6 +10429,122 @@ extension on TranslationsCs {
 			'games.journey.open' => ({required Object place}) => '${place}, etapa k odehrání',
 			'games.journey.done' => ({required Object place}) => '${place}, etapa zdolána',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} z ${total}',
+			'games.crossing.title' => 'Přechod mořem',
+			'games.crossing.how' => 'Přejeď doleva nebo doprava pro změnu dráhy, nahoru pro skok. Sbírej slova verše ve správném pořadí.',
+			'games.crossing.start' => 'Přejít moře',
+			'games.crossing.opening' => 'Moře se otevírá…',
+			'games.crossing.wrong' => 'Tohle nenásleduje',
+			'games.crossing.missed' => 'Slovo se objeví o kus dál',
+			'games.crossing.arrived' => 'Druhý břeh',
+			'games.crossing.again' => 'Přejít znovu',
+			'games.crossing.fallen' => 'Běh končí tady',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Nalezené části verše: ${n} z ${total}',
+			'games.battles.title' => 'Bitvy Izraele',
+			'games.battles.card' => 'Prožij bitvy z Bible ve 3D',
+			'games.battles.subtitle' => 'Deset bitev, v nichž Hospodin bojuje za svůj lid',
+			'games.battles.names.redSea' => 'Rudé moře',
+			'games.battles.names.amalek' => 'Pozvednuté ruce',
+			'games.battles.names.jericho' => 'Hradby Jericha',
+			'games.battles.names.gibeon' => 'Slunce se zastavilo',
+			'games.battles.names.kishon' => 'Síserovy vozy',
+			'games.battles.names.gideon' => 'Tři sta Gedeónových mužů',
+			'games.battles.names.jonathan' => 'Jónatan a jeho zbrojnoš',
+			'games.battles.names.goliath' => 'David a Goliáš',
+			'games.battles.names.jehoshaphat' => 'Jóšafatovi zpěváci',
+			'games.battles.names.nehemiah' => 'Nehemjášovy hradby',
+			'games.battles.places.redSea' => 'Na břehu moře',
+			'games.battles.places.amalek' => 'Refidim',
+			'games.battles.places.jericho' => 'Jericho',
+			'games.battles.places.gibeon' => 'Gibeón',
+			'games.battles.places.kishon' => 'Potok Kíšon',
+			'games.battles.places.gideon' => 'U pahorku Móre',
+			'games.battles.places.jonathan' => 'Mikmás',
+			'games.battles.places.goliath' => 'Údolí Ela',
+			'games.battles.places.jehoshaphat' => 'Poušť Tekoa',
+			'games.battles.places.nehemiah' => 'Jeruzalém',
+			'games.battles.stories.redSea' => 'Farao se blíží se všemi svými vozy a cestu zahrazuje moře. Mojžíš vztáhne ruku a Hospodin otevře průchod mezi vodami.',
+			'games.battles.stories.amalek' => 'Amalek útočí na poušti. Jozue bojuje v údolí a na pahorku Áron a Chúr podpírají Mojžíšovy ruce.',
+			'games.battles.stories.jericho' => 'Město je zavřené a jeho hradby jsou vysoké. Sedm dní lid chodí kolem a pak spustí pokřik.',
+			'games.battles.stories.gibeon' => 'Proti Gibeónu táhne pět králů. Jozue pochoduje celou noc a slunce zůstane stát až do vítězství.',
+			'games.battles.stories.kishon' => 'Sísera má devět set železných vozů. Debóra povolá Báraka a potok Kíšon jeho vozy smete.',
+			'games.battles.stories.gideon' => 'Bylo jich třicet dva tisíc, ale Hospodin si nechá jen tři sta, s polnicemi, džbány a pochodněmi.',
+			'games.battles.stories.jonathan' => 'Jen dva muži šplhají po skále k hlídce Pelištejců. Nic nebrání Hospodinu zachránit skrze málo lidí stejně jako skrze mnoho.',
+			'games.battles.stories.goliath' => 'Už čtyřicet dní vyzývá obr izraelské vojsko a nikdo se neodváží vyjít. Vpřed vykročí mladý pastýř s prakem.',
+			'games.battles.stories.jehoshaphat' => 'Na Judsko táhnou tři vojska. Král postaví zpěváky před vojáky a oni chválí Hospodina.',
+			'games.battles.stories.nehemiah' => 'Nepřátelé chtějí zastavit práci. Každý jednou rukou staví a ve druhé drží zbraň.',
+			'games.battles.fight' => 'Bojovat',
+			'games.battles.again' => 'Bojovat znovu',
+			'games.battles.next' => 'Další bitva',
+			'games.battles.map' => 'Zobrazit mapu',
+			'games.battles.soon' => 'Již brzy',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} z ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Nejdřív vyhraj bitvu „${name}“.',
+			'games.battles.soonText' => 'Tato bitva se brzy objeví.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, bitva k vybojování',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, bitva vyhraná',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, bitva zamčená',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, již brzy',
+			'games.battles.amalek.opening' => 'Mojžíš vystupuje na pahorek…',
+			'games.battles.amalek.how' => 'Polož prst na každou stranu a zvedni Mojžíšovy ruce. Zvednutá ruka vede Izrael vpřed; spuštěná ruka nechá postupovat Amaleka. Nech paži odpočinout, než klesne.',
+			'games.battles.amalek.start' => 'Vystoupit na pahorek',
+			'games.battles.amalek.hold' => 'Drž prst na každé straně',
+			'games.battles.amalek.rest' => 'Paže slábne: na chvíli ji pusť',
+			'games.battles.amalek.spent' => 'Tato paže už nemůže',
+			'games.battles.amalek.chargeLeft' => 'Amalek útočí zleva',
+			'games.battles.amalek.chargeRight' => 'Amalek útočí zprava',
+			'games.battles.amalek.last' => 'Poslední útok: zvedni obě ruce!',
+			'games.battles.amalek.broken' => 'Řada ustupuje, Jozue ji shromažďuje',
+			'games.battles.amalek.upheld' => 'Áron a Chúr podpírají jeho ruce',
+			'games.battles.amalek.day' => 'Slunce klesá, vydrž, dokud nezapadne',
+			'games.battles.amalek.leftHand' => 'Mojžíšova levá ruka',
+			'games.battles.amalek.rightHand' => 'Mojžíšova pravá ruka',
+			'games.battles.amalek.won' => 'Amalek je poražen',
+			'games.battles.amalek.lost' => 'Znovu zvedni ruce',
+			'games.battles.amalek.lostText' => 'Ruce mu ztěžkly a Izrael ustoupil. Nech jednu paži odpočinout, zatímco druhá drží.',
+			'games.battles.jericho.opening' => 'Nad Jerichem svítá…',
+			'games.battles.jericho.how' => 'Klepni na obrazovku, když zlatá nota dorazí do kruhu: sedm trub zazní společně. Na dlouhé notě drž prst. Během ticha se ničeho nedotýkej.',
+			'games.battles.jericho.start' => 'Vydat se na pochod',
+			'games.battles.jericho.touch' => 'Klepni, když je nota v kruhu',
+			'games.battles.jericho.hold' => 'Drž prst až do konce',
+			'games.battles.jericho.silence' => 'Ticho: ani slovo',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Kolo ${n} z ${total}',
+			'games.battles.jericho.seventh' => 'Sedmé kolo',
+			'games.battles.jericho.spoke' => 'Pst! Ani slovo',
+			'games.battles.jericho.tooSoon' => 'Počkej na Jozuův rozkaz',
+			'games.battles.jericho.wait' => 'Ani hlásek… čekej na Jozua',
+			'games.battles.jericho.shout' => 'Křič! Drž prst',
+			'games.battles.jericho.broken' => 'Trouby už nejsou spolu',
+			'games.battles.jericho.unison' => 'Souzvuk trub',
+			'games.battles.jericho.sound' => 'Zatroubit',
+			'games.battles.jericho.won' => 'Hradba padla',
+			'games.battles.jericho.lost' => 'Najdi znovu krok',
+			'games.battles.jericho.lostText' => 'Trouby už nezněly společně. Poslouchej krok lidu a trub s ním.',
+			'games.battles.goliath.opening' => 'Dvě vojska stojí proti sobě…',
+			'games.battles.goliath.how' => 'Vyber pět hladkých kamenů. Pak drž prst na displeji, ať se prak točí, zamiř obrovi na čelo a pusť.',
+			'games.battles.goliath.start' => 'Sejít k potoku',
+			'games.battles.goliath.choose' => 'Vyber pět hladkých kamenů',
+			'games.battles.goliath.rough' => 'Tenhle je drsný: letěl by křivě',
+			'games.battles.goliath.hold' => 'Drž prst na displeji, ať se prak točí',
+			'games.battles.goliath.aim' => 'Zamiř na čelo a pusť',
+			'games.battles.goliath.dodge' => 'Přejeď do strany a vyhni se oštěpu',
+			'games.battles.goliath.shield' => 'Štít! Počkej, až se odsune',
+			'games.battles.goliath.armour' => 'Brnění! Miř na čelo',
+			'games.battles.goliath.missed' => 'Vedle',
+			'games.battles.goliath.hit' => 'Zásah! Změň místo, když hází',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: 'Zbývá ti jeden kámen', few: 'Zbývají ti ${n} kameny', other: 'Zbývá ti ${n} kamenů', ), 
+			'games.battles.goliath.won' => 'Goliáš padl',
+			'games.battles.goliath.lost' => 'Vstaň, Davide',
+			'games.battles.goliath.lostStones' => 'Došly kameny',
+			'games.battles.goliath.lostText' => 'Hospodin nezachraňuje mečem ani kopím. Chop se znovu praku.',
+			'games.battles.goliath.again' => 'Bojovat s Goliášem',
+			'games.battles.pause' => 'Pozastavit',
+			'games.battles.mute' => 'Vypnout zvuk',
+			'games.battles.unmute' => 'Zapnout zvuk',
+			'games.battles.paused' => 'Pozastaveno',
+			'games.battles.resume' => 'Pokračovat',
+			'games.battles.unsupported' => 'Tato hra na tomto telefonu nefunguje',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Jeho grafický čip neumí vykreslit tuto scénu ve 3D. „${game}“ funguje všude.',
+			'games.battles.openOther' => ({required Object game}) => 'Otevřít „${game}“',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('cs'))(n, one: '${n} srdce', few: '${n} srdce', other: '${n} srdcí', ), 
 			'sheetImport.title' => 'Import z Excelu',
 			'sheetImport.intro' => 'Vyplň své minulé dny najednou: soubor Excel, jeden řádek na den. Den, který už má hlášení, se nikdy nepřepíše.',
@@ -10366,6 +10658,8 @@ extension on TranslationsCs {
 			'tour.steps.hymnsNumber.title' => 'Přejít na číslo',
 			'tour.steps.hymnsNumber.text' => 'Zadej číslo oznámené na shromáždění a píseň se otevře.',
 			'tour.steps.hymnsSearch.title' => 'Hledání',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsSearch.text' => 'Najdi píseň podle názvu nebo několika slov z textu.',
 			'tour.steps.hymnsViews.title' => 'Oblíbené a nedávné',
 			'tour.steps.hymnsViews.text' => 'Klepnutím na hvězdičku písně si ji uchováš; poslední zpívané na tebe čekají tady.',

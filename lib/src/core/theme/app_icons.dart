@@ -1,7 +1,7 @@
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'phosphor_icons.dart';
 
 // Two-tone icons (the `…Tile` ones) are drawn with PhosphorIcon
-export 'package:phosphor_flutter/phosphor_flutter.dart' show PhosphorIcon;
+export 'phosphor_icon.dart' show PhosphorIcon;
 
 /// Every icon of the app (Phosphor): screens use these names, never `Icons.*`,
 /// so changing the pack only touches this file.
@@ -253,6 +253,10 @@ abstract final class AppIcons {
   static const next = PhosphorIconsFill.skipForward;
   static const musicOn = PhosphorIconsFill.musicNotesSimple;
   static const musicOff = PhosphorIconsRegular.musicNotesSimple;
+  static const soundOn = PhosphorIconsRegular.speakerHigh;
+  static const soundOff = PhosphorIconsRegular.speakerSlash;
+  // the hands of Moses, in « Les mains levées »
+  static const raisedHand = PhosphorIconsFill.handPalm;
   static const done = PhosphorIconsFill.checkFat;
   static const private = PhosphorIconsRegular.lockSimple;
   static const premiumLock = PhosphorIconsFill.lockSimple;

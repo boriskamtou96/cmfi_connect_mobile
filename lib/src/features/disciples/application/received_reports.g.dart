@@ -48,7 +48,7 @@ abstract class _$ReceivedReports extends $AsyncNotifier<ReceivedReportsState> {
   FutureOr<ReceivedReportsState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<AsyncValue<ReceivedReportsState>, ReceivedReportsState>;
@@ -63,7 +63,7 @@ abstract class _$ReceivedReports extends $AsyncNotifier<ReceivedReportsState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 

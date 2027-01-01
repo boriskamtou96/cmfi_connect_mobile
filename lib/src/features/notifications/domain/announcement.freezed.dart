@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'announcement.dart';
@@ -9,6 +9,7 @@ part of 'announcement.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -32,16 +33,21 @@ $AnnouncementFileCopyWith<AnnouncementFile> get copyWith => _$AnnouncementFileCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AnnouncementFile&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.url, url) || other.url == url)&&(identical(other.name, name) || other.name == name)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.color, color) || other.color == color)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+  final _this = this as AnnouncementFile;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AnnouncementFile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.width, _this.width) || other.width == _this.width)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.sizeBytes, _this.sizeBytes) || other.sizeBytes == _this.sizeBytes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,kind,url,name,width,height,color,sizeBytes);
+int get hashCode {
+  final _this = this as AnnouncementFile;
+  return Object.hash(runtimeType,_this.id,_this.kind,_this.url,_this.name,_this.width,_this.height,_this.color,_this.sizeBytes);
+}
 
 @override
 String toString() {
-  return 'AnnouncementFile(id: $id, kind: $kind, url: $url, name: $name, width: $width, height: $height, color: $color, sizeBytes: $sizeBytes)';
+  final _this = this as AnnouncementFile;
+  return 'AnnouncementFile(id: ${_this.id}, kind: ${_this.kind}, url: ${_this.url}, name: ${_this.name}, width: ${_this.width}, height: ${_this.height}, color: ${_this.color}, sizeBytes: ${_this.sizeBytes})';
 }
 
 
@@ -70,7 +76,7 @@ class _$AnnouncementFileCopyWithImpl<$Res>
 /// Create a copy of AnnouncementFile
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? url = null,Object? name = null,Object? width = null,Object? height = null,Object? color = null,Object? sizeBytes = null,}) {
-  return _then(_self.copyWith(
+  return _then(AnnouncementFile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as String,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
@@ -249,16 +255,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnnouncementFile&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.url, url) || other.url == url)&&(identical(other.name, name) || other.name == name)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.color, color) || other.color == color)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnnouncementFile&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.url, url) || other.url == url)&&(identical(other.name, name) || other.name == name)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.color, color) || other.color == color)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,kind,url,name,width,height,color,sizeBytes);
+int get hashCode {
+    return Object.hash(runtimeType,id,kind,url,name,width,height,color,sizeBytes);
+}
 
 @override
 String toString() {
-  return 'AnnouncementFile(id: $id, kind: $kind, url: $url, name: $name, width: $width, height: $height, color: $color, sizeBytes: $sizeBytes)';
+    return 'AnnouncementFile(id: $id, kind: $kind, url: $url, name: $name, width: $width, height: $height, color: $color, sizeBytes: $sizeBytes)';
 }
 
 
@@ -321,16 +329,21 @@ $AnnouncementCopyWith<Announcement> get copyWith => _$AnnouncementCopyWithImpl<A
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Announcement&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other.attachments, attachments)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.readAt, readAt) || other.readAt == readAt));
+  final _this = this as Announcement;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Announcement&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.body, _this.body) || other.body == _this.body)&&const DeepCollectionEquality().equals(other.attachments, _this.attachments)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.readAt, _this.readAt) || other.readAt == _this.readAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,body,const DeepCollectionEquality().hash(attachments),createdAt,readAt);
+int get hashCode {
+  final _this = this as Announcement;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.body,const DeepCollectionEquality().hash(_this.attachments),_this.createdAt,_this.readAt);
+}
 
 @override
 String toString() {
-  return 'Announcement(id: $id, title: $title, body: $body, attachments: $attachments, createdAt: $createdAt, readAt: $readAt)';
+  final _this = this as Announcement;
+  return 'Announcement(id: ${_this.id}, title: ${_this.title}, body: ${_this.body}, attachments: ${_this.attachments}, createdAt: ${_this.createdAt}, readAt: ${_this.readAt})';
 }
 
 
@@ -359,7 +372,7 @@ class _$AnnouncementCopyWithImpl<$Res>
 /// Create a copy of Announcement
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? body = null,Object? attachments = null,Object? createdAt = null,Object? readAt = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Announcement(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
@@ -507,7 +520,7 @@ return $default(_that.id,_that.title,_that.body,_that.attachments,_that.createdA
 @JsonSerializable()
 
 class _Announcement extends Announcement {
-  const _Announcement({required this.id, required this.title, required this.body, final  List<AnnouncementFile> attachments = const <AnnouncementFile>[], required this.createdAt, this.readAt}): _attachments = attachments,super._();
+  const _Announcement({required this.id, required this.title, required this.body,  List<AnnouncementFile> attachments = const <AnnouncementFile>[], required this.createdAt, this.readAt}): _attachments = attachments,super._();
   factory _Announcement.fromJson(Map<String, dynamic> json) => _$AnnouncementFromJson(json);
 
 @override final  int id;
@@ -537,16 +550,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Announcement&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other._attachments, _attachments)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.readAt, readAt) || other.readAt == readAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Announcement&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.body, body) || other.body == body)&&const DeepCollectionEquality().equals(other.attachments, _attachments)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.readAt, readAt) || other.readAt == readAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,body,const DeepCollectionEquality().hash(_attachments),createdAt,readAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,body,const DeepCollectionEquality().hash(_attachments),createdAt,readAt);
+}
 
 @override
 String toString() {
-  return 'Announcement(id: $id, title: $title, body: $body, attachments: $attachments, createdAt: $createdAt, readAt: $readAt)';
+    return 'Announcement(id: $id, title: $title, body: $body, attachments: $attachments, createdAt: $createdAt, readAt: $readAt)';
 }
 
 

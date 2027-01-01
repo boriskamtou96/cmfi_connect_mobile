@@ -101,19 +101,27 @@ final class AdminDocumentCategoriesProvider
 String _$adminDocumentCategoriesHash() =>
     r'8ed697933bb025c495b5c2f27851585bf992f0d9';
 
+/// Kept alive: the screens hold it while the admin writes or confirms, and
+/// the answer of the server is used even if they left the page meanwhile.
+
 @ProviderFor(documentAdmin)
 final documentAdminProvider = DocumentAdminProvider._();
+
+/// Kept alive: the screens hold it while the admin writes or confirms, and
+/// the answer of the server is used even if they left the page meanwhile.
 
 final class DocumentAdminProvider
     extends $FunctionalProvider<DocumentAdmin, DocumentAdmin, DocumentAdmin>
     with $Provider<DocumentAdmin> {
+  /// Kept alive: the screens hold it while the admin writes or confirms, and
+  /// the answer of the server is used even if they left the page meanwhile.
   DocumentAdminProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'documentAdminProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -140,4 +148,4 @@ final class DocumentAdminProvider
   }
 }
 
-String _$documentAdminHash() => r'd94045d78270db7796b847406264ccc61cc56012';
+String _$documentAdminHash() => r'47fd138c2470abb3ccadd6460c8fa0944dee0524';

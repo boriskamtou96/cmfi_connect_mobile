@@ -64,7 +64,7 @@ abstract class _$MemoryVerses extends $Notifier<List<MemoryVerse>> {
   List<MemoryVerse> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<List<MemoryVerse>, List<MemoryVerse>>;
     final element =
         ref.element
@@ -74,6 +74,6 @@ abstract class _$MemoryVerses extends $Notifier<List<MemoryVerse>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

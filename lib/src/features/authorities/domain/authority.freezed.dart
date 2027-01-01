@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'authority.dart';
@@ -9,6 +9,7 @@ part of 'authority.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -35,16 +36,21 @@ $AuthorityCopyWith<Authority> get copyWith => _$AuthorityCopyWithImpl<Authority>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Authority&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.username, username) || other.username == username)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.status, status) || other.status == status)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.sharesRegularity, sharesRegularity) || other.sharesRegularity == sharesRegularity)&&(identical(other.sharesFinances, sharesFinances) || other.sharesFinances == sharesFinances));
+  final _this = this as Authority;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Authority&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.phoneNumber, _this.phoneNumber) || other.phoneNumber == _this.phoneNumber)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.isDiscipleMaker, _this.isDiscipleMaker) || other.isDiscipleMaker == _this.isDiscipleMaker)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.church, _this.church) || other.church == _this.church)&&(identical(other.assembly, _this.assembly) || other.assembly == _this.assembly)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.sharesRegularity, _this.sharesRegularity) || other.sharesRegularity == _this.sharesRegularity)&&(identical(other.sharesFinances, _this.sharesFinances) || other.sharesFinances == _this.sharesFinances));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,phoneNumber,email,isDiscipleMaker,username,church,assembly,status,avatar,sharesRegularity,sharesFinances);
+int get hashCode {
+  final _this = this as Authority;
+  return Object.hash(runtimeType,_this.id,_this.firstName,_this.lastName,_this.phoneNumber,_this.email,_this.isDiscipleMaker,_this.username,_this.church,_this.assembly,_this.status,_this.avatar,_this.sharesRegularity,_this.sharesFinances);
+}
 
 @override
 String toString() {
-  return 'Authority(id: $id, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, isDiscipleMaker: $isDiscipleMaker, username: $username, church: $church, assembly: $assembly, status: $status, avatar: $avatar, sharesRegularity: $sharesRegularity, sharesFinances: $sharesFinances)';
+  final _this = this as Authority;
+  return 'Authority(id: ${_this.id}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, phoneNumber: ${_this.phoneNumber}, email: ${_this.email}, isDiscipleMaker: ${_this.isDiscipleMaker}, username: ${_this.username}, church: ${_this.church}, assembly: ${_this.assembly}, status: ${_this.status}, avatar: ${_this.avatar}, sharesRegularity: ${_this.sharesRegularity}, sharesFinances: ${_this.sharesFinances})';
 }
 
 
@@ -73,7 +79,7 @@ class _$AuthorityCopyWithImpl<$Res>
 /// Create a copy of Authority
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? firstName = null,Object? lastName = freezed,Object? phoneNumber = freezed,Object? email = freezed,Object? isDiscipleMaker = null,Object? username = freezed,Object? church = freezed,Object? assembly = freezed,Object? status = null,Object? avatar = freezed,Object? sharesRegularity = null,Object? sharesFinances = null,}) {
-  return _then(_self.copyWith(
+  return _then(Authority(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: freezed == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
@@ -277,16 +283,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Authority&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.username, username) || other.username == username)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.status, status) || other.status == status)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.sharesRegularity, sharesRegularity) || other.sharesRegularity == sharesRegularity)&&(identical(other.sharesFinances, sharesFinances) || other.sharesFinances == sharesFinances));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Authority&&(identical(other.id, id) || other.id == id)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.username, username) || other.username == username)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.status, status) || other.status == status)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.sharesRegularity, sharesRegularity) || other.sharesRegularity == sharesRegularity)&&(identical(other.sharesFinances, sharesFinances) || other.sharesFinances == sharesFinances));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,firstName,lastName,phoneNumber,email,isDiscipleMaker,username,church,assembly,status,avatar,sharesRegularity,sharesFinances);
+int get hashCode {
+    return Object.hash(runtimeType,id,firstName,lastName,phoneNumber,email,isDiscipleMaker,username,church,assembly,status,avatar,sharesRegularity,sharesFinances);
+}
 
 @override
 String toString() {
-  return 'Authority(id: $id, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, isDiscipleMaker: $isDiscipleMaker, username: $username, church: $church, assembly: $assembly, status: $status, avatar: $avatar, sharesRegularity: $sharesRegularity, sharesFinances: $sharesFinances)';
+    return 'Authority(id: $id, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, isDiscipleMaker: $isDiscipleMaker, username: $username, church: $church, assembly: $assembly, status: $status, avatar: $avatar, sharesRegularity: $sharesRegularity, sharesFinances: $sharesFinances)';
 }
 
 
@@ -365,16 +373,21 @@ $AuthorityRequestCopyWith<AuthorityRequest> get copyWith => _$AuthorityRequestCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorityRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.from, from) || other.from == from)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker));
+  final _this = this as AuthorityRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthorityRequest&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.from, _this.from) || other.from == _this.from)&&(identical(other.isDiscipleMaker, _this.isDiscipleMaker) || other.isDiscipleMaker == _this.isDiscipleMaker));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,from,isDiscipleMaker);
+int get hashCode {
+  final _this = this as AuthorityRequest;
+  return Object.hash(runtimeType,_this.id,_this.from,_this.isDiscipleMaker);
+}
 
 @override
 String toString() {
-  return 'AuthorityRequest(id: $id, from: $from, isDiscipleMaker: $isDiscipleMaker)';
+  final _this = this as AuthorityRequest;
+  return 'AuthorityRequest(id: ${_this.id}, from: ${_this.from}, isDiscipleMaker: ${_this.isDiscipleMaker})';
 }
 
 
@@ -403,7 +416,7 @@ class _$AuthorityRequestCopyWithImpl<$Res>
 /// Create a copy of AuthorityRequest
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? from = null,Object? isDiscipleMaker = null,}) {
-  return _then(_self.copyWith(
+  return _then(AuthorityRequest(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,from: null == from ? _self.from : from // ignore: cast_nullable_to_non_nullable
 as MemberCard,isDiscipleMaker: null == isDiscipleMaker ? _self.isDiscipleMaker : isDiscipleMaker // ignore: cast_nullable_to_non_nullable
@@ -577,16 +590,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorityRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.from, from) || other.from == from)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthorityRequest&&(identical(other.id, id) || other.id == id)&&(identical(other.from, from) || other.from == from)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,from,isDiscipleMaker);
+int get hashCode {
+    return Object.hash(runtimeType,id,from,isDiscipleMaker);
+}
 
 @override
 String toString() {
-  return 'AuthorityRequest(id: $id, from: $from, isDiscipleMaker: $isDiscipleMaker)';
+    return 'AuthorityRequest(id: $id, from: $from, isDiscipleMaker: $isDiscipleMaker)';
 }
 
 

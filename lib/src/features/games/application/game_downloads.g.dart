@@ -48,7 +48,7 @@ abstract class _$GameDownloads extends $AsyncNotifier<GameDownloadsState> {
   FutureOr<GameDownloadsState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<GameDownloadsState>, GameDownloadsState>;
     final element =
@@ -59,6 +59,6 @@ abstract class _$GameDownloads extends $AsyncNotifier<GameDownloadsState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

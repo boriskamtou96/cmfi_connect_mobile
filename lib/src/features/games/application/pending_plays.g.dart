@@ -64,7 +64,7 @@ abstract class _$PendingGamePlays extends $Notifier<List<PendingPlay>> {
   List<PendingPlay> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<List<PendingPlay>, List<PendingPlay>>;
     final element =
         ref.element
@@ -74,6 +74,6 @@ abstract class _$PendingGamePlays extends $Notifier<List<PendingPlay>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

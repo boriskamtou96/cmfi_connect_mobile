@@ -2718,6 +2718,8 @@ class _Translations$games$da extends Translations$games$fr {
 	@override String get flightNext => 'Et andet vers';
 	@override String get flightDone => 'Færdig';
 	@override late final _Translations$games$journey$da journey = _Translations$games$journey$da._(_root);
+	@override late final _Translations$games$crossing$da crossing = _Translations$games$crossing$da._(_root);
+	@override late final _Translations$games$battles$da battles = _Translations$games$battles$da._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
 		one: '${n} hjerte',
 		other: '${n} hjerter',
@@ -5488,6 +5490,96 @@ class _Translations$games$journey$da extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} af ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$da extends Translations$games$crossing$fr {
+	_Translations$games$crossing$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Overgangen';
+	@override String get how => 'Stryg til venstre eller højre for at skifte bane, op for at hoppe. Saml versets ord op i rækkefølge.';
+	@override String get start => 'Gå gennem havet';
+	@override String get opening => 'Havet åbner sig …';
+	@override String get wrong => 'Det er ikke det næste';
+	@override String get missed => 'Ordet kommer igen længere fremme';
+	@override String get arrived => 'Den anden bred';
+	@override String get again => 'Gå over igen';
+	@override String get fallen => 'Løbet slutter her';
+	@override String found({required Object n, required Object total}) => 'Fundne dele af verset: ${n} af ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$da extends Translations$games$battles$fr {
+	_Translations$games$battles$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Israels kampe';
+	@override String get card => 'Oplev Bibelens kampe i 3D';
+	@override String get subtitle => 'Ti kampe, hvor HERREN kæmper for sit folk';
+	@override Map<String, String> get names => {
+		'redSea': 'Det Røde Hav',
+		'amalek': 'De løftede hænder',
+		'jericho': 'Jerikos mure',
+		'gibeon': 'Solen stod stille',
+		'kishon': 'Siseras vogne',
+		'gideon': 'Gideons tre hundrede',
+		'jonathan': 'Jonatan og våbendrageren',
+		'goliath': 'David og Goliat',
+		'jehoshaphat': 'Josafats sangere',
+		'nehemiah': 'Nehemias\' mur',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'Ved havets bred',
+		'amalek': 'Refidim',
+		'jericho': 'Jeriko',
+		'gibeon': 'Gibeon',
+		'kishon': 'Kishonbækken',
+		'gideon': 'Ved More-højen',
+		'jonathan': 'Mikmas',
+		'goliath': 'Terebintedalen',
+		'jehoshaphat': 'Tekoas ørken',
+		'nehemiah': 'Jerusalem',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Farao kommer med alle sine vogne, og havet spærrer vejen. Moses rækker hånden ud, og HERREN åbner en vej gennem vandet.',
+		'amalek': 'Amalek angriber i ørkenen. Josua kæmper på sletten, og oppe på højen støtter Aron og Hur Moses\' hænder.',
+		'jericho': 'Byen er lukket, og murene er høje. I syv dage går folket rundt om den, og så råber de højt.',
+		'gibeon': 'Fem konger drager op mod Gibeon. Josua går hele natten, og solen står stille, til sejren er vundet.',
+		'kishon': 'Sisera har ni hundrede jernvogne. Debora kalder på Barak, og Kishonbækken river vognene med sig.',
+		'gideon': 'De var toogtredive tusind, men HERREN beholder kun tre hundrede, med horn, krukker og fakler.',
+		'jonathan': 'To mænd klatrer alene op ad klippen mod filistrenes forpost. Intet hindrer HERREN i at frelse, hvad enten de er få eller mange.',
+		'goliath': 'I fyrre dage har en kæmpe hånet Israels hær, og ingen tør gå ud. En ung hyrde træder frem med sin slynge.',
+		'jehoshaphat': 'Tre hære rykker frem mod Juda. Kongen stiller sangerne foran soldaterne, og de lovpriser HERREN.',
+		'nehemiah': 'Fjenderne vil standse arbejdet. Alle bygger med den ene hånd og holder deres våben i den anden.',
+	};
+	@override String get fight => 'Kæmp';
+	@override String get again => 'Kæmp igen';
+	@override String get next => 'Næste kamp';
+	@override String get map => 'Se kortet';
+	@override String get soon => 'Snart';
+	@override String count({required Object n, required Object total}) => '${n} af ${total}';
+	@override String lockedText({required Object name}) => 'Vind først “${name}”.';
+	@override String get soonText => 'Denne kamp kommer snart.';
+	@override String openLabel({required Object name}) => '${name}, klar til kamp';
+	@override String wonLabel({required Object name}) => '${name}, kamp vundet';
+	@override String lockedLabel({required Object name}) => '${name}, kamp låst';
+	@override String soonLabel({required Object name}) => '${name}, snart';
+	@override late final _Translations$games$battles$amalek$da amalek = _Translations$games$battles$amalek$da._(_root);
+	@override late final _Translations$games$battles$jericho$da jericho = _Translations$games$battles$jericho$da._(_root);
+	@override late final _Translations$games$battles$goliath$da goliath = _Translations$games$battles$goliath$da._(_root);
+	@override String get pause => 'Sæt på pause';
+	@override String get mute => 'Slå lyden fra';
+	@override String get unmute => 'Slå lyden til';
+	@override String get paused => 'På pause';
+	@override String get resume => 'Fortsæt';
+	@override String get unsupported => 'Spillet virker ikke på denne telefon';
+	@override String unsupportedText({required Object game}) => 'Dens grafikchip kan ikke tegne denne scene i 3D. “${game}” virker overalt.';
+	@override String openOther({required Object game}) => 'Åbn “${game}”';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$da extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$da._(TranslationsDa root) : this._root = root, super.internal(root);
@@ -6242,6 +6334,89 @@ class _Translations$journey$steps$firstEncouragement$da extends Translations$jou
 	// Translations
 	@override String get title => 'Opmuntrer';
 	@override String get text => 'Send et opmuntrende ord til en discipel.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$da extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Moses går op på højen…';
+	@override String get how => 'Sæt en finger på hver side for at løfte Moses\' hænder. En løftet hånd får Israel til at rykke frem; en sænket hånd lader Amalek rykke frem. Lad en arm hvile, før den falder.';
+	@override String get start => 'Gå op på højen';
+	@override String get hold => 'Hold en finger nede på hver side';
+	@override String get rest => 'Armen bliver svag: slip den et øjeblik';
+	@override String get spent => 'Denne arm kan ikke mere';
+	@override String get chargeLeft => 'Amalek stormer frem til venstre';
+	@override String get chargeRight => 'Amalek stormer frem til højre';
+	@override String get last => 'Sidste angreb: løft begge hænder!';
+	@override String get broken => 'Linjen viger, Josua samler den';
+	@override String get upheld => 'Aron og Hur støtter hans hænder';
+	@override String get day => 'Solen synker, hold ud, til den går ned';
+	@override String get leftHand => 'Moses\' venstre hånd';
+	@override String get rightHand => 'Moses\' højre hånd';
+	@override String get won => 'Amalek er besejret';
+	@override String get lost => 'Løft hænderne igen';
+	@override String get lostText => 'Hans hænder var tunge, og Israel veg tilbage. Lad den ene arm hvile, mens den anden holder.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$da extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Dagen gryr over Jeriko…';
+	@override String get how => 'Tryk på skærmen, når en gylden tone når cirklen: de syv horn lyder sammen. Hold fingeren nede på en lang tone. Rør ingenting under stilheden.';
+	@override String get start => 'Begynd at gå';
+	@override String get touch => 'Tryk, når tonen når cirklen';
+	@override String get hold => 'Hold fingeren nede til slutningen';
+	@override String get silence => 'Stilhed: ikke et ord';
+	@override String round({required Object n, required Object total}) => 'Runde ${n} af ${total}';
+	@override String get seventh => 'Syvende runde';
+	@override String get spoke => 'Shh! Ikke et ord';
+	@override String get tooSoon => 'Vent på Josvas ordre';
+	@override String get wait => 'Ikke en lyd… vent på Josva';
+	@override String get shout => 'Råb! Hold fingeren nede';
+	@override String get broken => 'Hornene er ikke længere sammen';
+	@override String get unison => 'Hornenes samklang';
+	@override String get sound => 'Stød i hornet';
+	@override String get won => 'Muren er faldet';
+	@override String get lost => 'Find takten igen';
+	@override String get lostText => 'Hornene lød ikke længere sammen. Lyt til folkets skridt, og blæs i takt med dem.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$da extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$da._(TranslationsDa root) : this._root = root, super.internal(root);
+
+	final TranslationsDa _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'To hære står over for hinanden …';
+	@override String get how => 'Vælg fem glatte sten. Hold så fingeren nede for at svinge slyngen, sigt på kæmpens pande, og slip.';
+	@override String get start => 'Gå ned til bækken';
+	@override String get choose => 'Vælg fem glatte sten';
+	@override String get rough => 'Den her er ru: den ville flyve skævt';
+	@override String get hold => 'Hold fingeren nede for at svinge slyngen';
+	@override String get aim => 'Sigt på panden, og slip';
+	@override String get dodge => 'Stryg til siden for at undgå kastespyddet';
+	@override String get shield => 'Skjoldet! Vent, til det flytter sig';
+	@override String get armour => 'Rustningen! Sigt på panden';
+	@override String get missed => 'Forbi';
+	@override String get hit => 'Ramt! Skift plads, når han kaster';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n,
+		one: 'Du har én sten tilbage',
+		other: 'Du har ${n} sten tilbage',
+	);
+	@override String get won => 'Goliat er faldet';
+	@override String get lost => 'Rejs dig, David';
+	@override String get lostStones => 'Ikke flere sten';
+	@override String get lostText => 'HERREN frelser ikke ved sværd eller spyd. Tag din slynge igen.';
+	@override String get again => 'Kæmp mod Goliat';
 }
 
 // Path: tour.steps.homeDay
@@ -10081,6 +10256,122 @@ extension on TranslationsDa {
 			'games.journey.open' => ({required Object place}) => '${place}, etape at spille',
 			'games.journey.done' => ({required Object place}) => '${place}, etape klaret',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} af ${total}',
+			'games.crossing.title' => 'Overgangen',
+			'games.crossing.how' => 'Stryg til venstre eller højre for at skifte bane, op for at hoppe. Saml versets ord op i rækkefølge.',
+			'games.crossing.start' => 'Gå gennem havet',
+			'games.crossing.opening' => 'Havet åbner sig …',
+			'games.crossing.wrong' => 'Det er ikke det næste',
+			'games.crossing.missed' => 'Ordet kommer igen længere fremme',
+			'games.crossing.arrived' => 'Den anden bred',
+			'games.crossing.again' => 'Gå over igen',
+			'games.crossing.fallen' => 'Løbet slutter her',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Fundne dele af verset: ${n} af ${total}',
+			'games.battles.title' => 'Israels kampe',
+			'games.battles.card' => 'Oplev Bibelens kampe i 3D',
+			'games.battles.subtitle' => 'Ti kampe, hvor HERREN kæmper for sit folk',
+			'games.battles.names.redSea' => 'Det Røde Hav',
+			'games.battles.names.amalek' => 'De løftede hænder',
+			'games.battles.names.jericho' => 'Jerikos mure',
+			'games.battles.names.gibeon' => 'Solen stod stille',
+			'games.battles.names.kishon' => 'Siseras vogne',
+			'games.battles.names.gideon' => 'Gideons tre hundrede',
+			'games.battles.names.jonathan' => 'Jonatan og våbendrageren',
+			'games.battles.names.goliath' => 'David og Goliat',
+			'games.battles.names.jehoshaphat' => 'Josafats sangere',
+			'games.battles.names.nehemiah' => 'Nehemias\' mur',
+			'games.battles.places.redSea' => 'Ved havets bred',
+			'games.battles.places.amalek' => 'Refidim',
+			'games.battles.places.jericho' => 'Jeriko',
+			'games.battles.places.gibeon' => 'Gibeon',
+			'games.battles.places.kishon' => 'Kishonbækken',
+			'games.battles.places.gideon' => 'Ved More-højen',
+			'games.battles.places.jonathan' => 'Mikmas',
+			'games.battles.places.goliath' => 'Terebintedalen',
+			'games.battles.places.jehoshaphat' => 'Tekoas ørken',
+			'games.battles.places.nehemiah' => 'Jerusalem',
+			'games.battles.stories.redSea' => 'Farao kommer med alle sine vogne, og havet spærrer vejen. Moses rækker hånden ud, og HERREN åbner en vej gennem vandet.',
+			'games.battles.stories.amalek' => 'Amalek angriber i ørkenen. Josua kæmper på sletten, og oppe på højen støtter Aron og Hur Moses\' hænder.',
+			'games.battles.stories.jericho' => 'Byen er lukket, og murene er høje. I syv dage går folket rundt om den, og så råber de højt.',
+			'games.battles.stories.gibeon' => 'Fem konger drager op mod Gibeon. Josua går hele natten, og solen står stille, til sejren er vundet.',
+			'games.battles.stories.kishon' => 'Sisera har ni hundrede jernvogne. Debora kalder på Barak, og Kishonbækken river vognene med sig.',
+			'games.battles.stories.gideon' => 'De var toogtredive tusind, men HERREN beholder kun tre hundrede, med horn, krukker og fakler.',
+			'games.battles.stories.jonathan' => 'To mænd klatrer alene op ad klippen mod filistrenes forpost. Intet hindrer HERREN i at frelse, hvad enten de er få eller mange.',
+			'games.battles.stories.goliath' => 'I fyrre dage har en kæmpe hånet Israels hær, og ingen tør gå ud. En ung hyrde træder frem med sin slynge.',
+			'games.battles.stories.jehoshaphat' => 'Tre hære rykker frem mod Juda. Kongen stiller sangerne foran soldaterne, og de lovpriser HERREN.',
+			'games.battles.stories.nehemiah' => 'Fjenderne vil standse arbejdet. Alle bygger med den ene hånd og holder deres våben i den anden.',
+			'games.battles.fight' => 'Kæmp',
+			'games.battles.again' => 'Kæmp igen',
+			'games.battles.next' => 'Næste kamp',
+			'games.battles.map' => 'Se kortet',
+			'games.battles.soon' => 'Snart',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} af ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Vind først “${name}”.',
+			'games.battles.soonText' => 'Denne kamp kommer snart.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, klar til kamp',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, kamp vundet',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, kamp låst',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, snart',
+			'games.battles.amalek.opening' => 'Moses går op på højen…',
+			'games.battles.amalek.how' => 'Sæt en finger på hver side for at løfte Moses\' hænder. En løftet hånd får Israel til at rykke frem; en sænket hånd lader Amalek rykke frem. Lad en arm hvile, før den falder.',
+			'games.battles.amalek.start' => 'Gå op på højen',
+			'games.battles.amalek.hold' => 'Hold en finger nede på hver side',
+			'games.battles.amalek.rest' => 'Armen bliver svag: slip den et øjeblik',
+			'games.battles.amalek.spent' => 'Denne arm kan ikke mere',
+			'games.battles.amalek.chargeLeft' => 'Amalek stormer frem til venstre',
+			'games.battles.amalek.chargeRight' => 'Amalek stormer frem til højre',
+			'games.battles.amalek.last' => 'Sidste angreb: løft begge hænder!',
+			'games.battles.amalek.broken' => 'Linjen viger, Josua samler den',
+			'games.battles.amalek.upheld' => 'Aron og Hur støtter hans hænder',
+			'games.battles.amalek.day' => 'Solen synker, hold ud, til den går ned',
+			'games.battles.amalek.leftHand' => 'Moses\' venstre hånd',
+			'games.battles.amalek.rightHand' => 'Moses\' højre hånd',
+			'games.battles.amalek.won' => 'Amalek er besejret',
+			'games.battles.amalek.lost' => 'Løft hænderne igen',
+			'games.battles.amalek.lostText' => 'Hans hænder var tunge, og Israel veg tilbage. Lad den ene arm hvile, mens den anden holder.',
+			'games.battles.jericho.opening' => 'Dagen gryr over Jeriko…',
+			'games.battles.jericho.how' => 'Tryk på skærmen, når en gylden tone når cirklen: de syv horn lyder sammen. Hold fingeren nede på en lang tone. Rør ingenting under stilheden.',
+			'games.battles.jericho.start' => 'Begynd at gå',
+			'games.battles.jericho.touch' => 'Tryk, når tonen når cirklen',
+			'games.battles.jericho.hold' => 'Hold fingeren nede til slutningen',
+			'games.battles.jericho.silence' => 'Stilhed: ikke et ord',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Runde ${n} af ${total}',
+			'games.battles.jericho.seventh' => 'Syvende runde',
+			'games.battles.jericho.spoke' => 'Shh! Ikke et ord',
+			'games.battles.jericho.tooSoon' => 'Vent på Josvas ordre',
+			'games.battles.jericho.wait' => 'Ikke en lyd… vent på Josva',
+			'games.battles.jericho.shout' => 'Råb! Hold fingeren nede',
+			'games.battles.jericho.broken' => 'Hornene er ikke længere sammen',
+			'games.battles.jericho.unison' => 'Hornenes samklang',
+			'games.battles.jericho.sound' => 'Stød i hornet',
+			'games.battles.jericho.won' => 'Muren er faldet',
+			'games.battles.jericho.lost' => 'Find takten igen',
+			'games.battles.jericho.lostText' => 'Hornene lød ikke længere sammen. Lyt til folkets skridt, og blæs i takt med dem.',
+			'games.battles.goliath.opening' => 'To hære står over for hinanden …',
+			'games.battles.goliath.how' => 'Vælg fem glatte sten. Hold så fingeren nede for at svinge slyngen, sigt på kæmpens pande, og slip.',
+			'games.battles.goliath.start' => 'Gå ned til bækken',
+			'games.battles.goliath.choose' => 'Vælg fem glatte sten',
+			'games.battles.goliath.rough' => 'Den her er ru: den ville flyve skævt',
+			'games.battles.goliath.hold' => 'Hold fingeren nede for at svinge slyngen',
+			'games.battles.goliath.aim' => 'Sigt på panden, og slip',
+			'games.battles.goliath.dodge' => 'Stryg til siden for at undgå kastespyddet',
+			'games.battles.goliath.shield' => 'Skjoldet! Vent, til det flytter sig',
+			'games.battles.goliath.armour' => 'Rustningen! Sigt på panden',
+			'games.battles.goliath.missed' => 'Forbi',
+			'games.battles.goliath.hit' => 'Ramt! Skift plads, når han kaster',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: 'Du har én sten tilbage', other: 'Du har ${n} sten tilbage', ), 
+			'games.battles.goliath.won' => 'Goliat er faldet',
+			'games.battles.goliath.lost' => 'Rejs dig, David',
+			'games.battles.goliath.lostStones' => 'Ikke flere sten',
+			'games.battles.goliath.lostText' => 'HERREN frelser ikke ved sværd eller spyd. Tag din slynge igen.',
+			'games.battles.goliath.again' => 'Kæmp mod Goliat',
+			'games.battles.pause' => 'Sæt på pause',
+			'games.battles.mute' => 'Slå lyden fra',
+			'games.battles.unmute' => 'Slå lyden til',
+			'games.battles.paused' => 'På pause',
+			'games.battles.resume' => 'Fortsæt',
+			'games.battles.unsupported' => 'Spillet virker ikke på denne telefon',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Dens grafikchip kan ikke tegne denne scene i 3D. “${game}” virker overalt.',
+			'games.battles.openOther' => ({required Object game}) => 'Åbn “${game}”',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('da'))(n, one: '${n} hjerte', other: '${n} hjerter', ), 
 			'sheetImport.title' => 'Importér fra Excel',
 			'sheetImport.intro' => 'Udfyld dine tidligere dage på én gang: en Excel-fil, én række pr. dag. En dag, der allerede har en rapport, erstattes aldrig.',
@@ -10194,6 +10485,8 @@ extension on TranslationsDa {
 			'tour.steps.hymnsNumber.title' => 'Gå til nummer',
 			'tour.steps.hymnsNumber.text' => 'Skriv det nummer, der blev annonceret i gudstjenesten, og salmen åbnes.',
 			'tour.steps.hymnsSearch.title' => 'Søg',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsSearch.text' => 'Find en salme via dens titel eller nogle få ord fra teksten.',
 			'tour.steps.hymnsViews.title' => 'Favoritter og seneste',
 			'tour.steps.hymnsViews.text' => 'Tryk på en salmes stjerne for at gemme den; de sidste, du sang, venter på dig her.',

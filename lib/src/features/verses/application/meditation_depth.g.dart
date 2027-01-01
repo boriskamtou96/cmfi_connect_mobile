@@ -52,7 +52,7 @@ abstract class _$MeditationDepth extends $Notifier<MeditationMode> {
   MeditationMode build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<MeditationMode, MeditationMode>;
     final element =
         ref.element
@@ -62,6 +62,6 @@ abstract class _$MeditationDepth extends $Notifier<MeditationMode> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

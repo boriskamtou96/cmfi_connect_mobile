@@ -144,6 +144,22 @@ class AdminRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [AmalekScreen]
+class AmalekRoute extends PageRouteInfo<void> {
+  const AmalekRoute({List<PageRouteInfo>? children})
+    : super(AmalekRoute.name, initialChildren: children);
+
+  static const String name = 'AmalekRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const AmalekScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [AppShellScreen]
 class AppShellRoute extends PageRouteInfo<void> {
   const AppShellRoute({List<PageRouteInfo>? children})
@@ -187,6 +203,22 @@ class AuthorityFormRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const AuthorityFormScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [BattlesScreen]
+class BattlesRoute extends PageRouteInfo<void> {
+  const BattlesRoute({List<PageRouteInfo>? children})
+    : super(BattlesRoute.name, initialChildren: children);
+
+  static const String name = 'BattlesRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const BattlesScreen();
     },
   );
 }
@@ -1007,6 +1039,22 @@ class ConcordanceRouteArgs {
 }
 
 /// generated route for
+/// [CrossingScreen]
+class CrossingRoute extends PageRouteInfo<void> {
+  const CrossingRoute({List<PageRouteInfo>? children})
+    : super(CrossingRoute.name, initialChildren: children);
+
+  static const String name = 'CrossingRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const CrossingScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [DebtFormScreen]
 class DebtFormRoute extends PageRouteInfo<DebtFormRouteArgs> {
   DebtFormRoute({Debt? debt, Key? key, List<PageRouteInfo>? children})
@@ -1811,6 +1859,22 @@ class GamesRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [GoliathScreen]
+class GoliathRoute extends PageRouteInfo<void> {
+  const GoliathRoute({List<PageRouteInfo>? children})
+    : super(GoliathRoute.name, initialChildren: children);
+
+  static const String name = 'GoliathRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const GoliathScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [HomeScreen]
 class HomeRoute extends PageRouteInfo<void> {
   const HomeRoute({List<PageRouteInfo>? children})
@@ -2166,6 +2230,22 @@ class ItemsRoute extends PageRouteInfo<void> {
     name,
     builder: (data) {
       return const ItemsScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [JerichoScreen]
+class JerichoRoute extends PageRouteInfo<void> {
+  const JerichoRoute({List<PageRouteInfo>? children})
+    : super(JerichoRoute.name, initialChildren: children);
+
+  static const String name = 'JerichoRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const JerichoScreen();
     },
   );
 }

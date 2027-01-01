@@ -56,7 +56,7 @@ abstract class _$SentInApp extends $AsyncNotifier<List<InAppSending>> {
   FutureOr<List<InAppSending>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<InAppSending>>, List<InAppSending>>;
     final element =
@@ -67,6 +67,6 @@ abstract class _$SentInApp extends $AsyncNotifier<List<InAppSending>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

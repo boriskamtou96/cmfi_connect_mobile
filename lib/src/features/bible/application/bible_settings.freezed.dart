@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'bible_settings.dart';
@@ -9,6 +9,7 @@ part of 'bible_settings.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -33,16 +34,21 @@ $BibleSettingsCopyWith<BibleSettings> get copyWith => _$BibleSettingsCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BibleSettings&&(identical(other.version, version) || other.version == version)&&(identical(other.textScale, textScale) || other.textScale == textScale)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.serif, serif) || other.serif == serif)&&(identical(other.jesusInRed, jesusInRed) || other.jesusInRed == jesusInRed)&&(identical(other.keepScreenOn, keepScreenOn) || other.keepScreenOn == keepScreenOn));
+  final _this = this as BibleSettings;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BibleSettings&&(identical(other.version, _this.version) || other.version == _this.version)&&(identical(other.textScale, _this.textScale) || other.textScale == _this.textScale)&&(identical(other.theme, _this.theme) || other.theme == _this.theme)&&(identical(other.serif, _this.serif) || other.serif == _this.serif)&&(identical(other.jesusInRed, _this.jesusInRed) || other.jesusInRed == _this.jesusInRed)&&(identical(other.keepScreenOn, _this.keepScreenOn) || other.keepScreenOn == _this.keepScreenOn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,version,textScale,theme,serif,jesusInRed,keepScreenOn);
+int get hashCode {
+  final _this = this as BibleSettings;
+  return Object.hash(runtimeType,_this.version,_this.textScale,_this.theme,_this.serif,_this.jesusInRed,_this.keepScreenOn);
+}
 
 @override
 String toString() {
-  return 'BibleSettings(version: $version, textScale: $textScale, theme: $theme, serif: $serif, jesusInRed: $jesusInRed, keepScreenOn: $keepScreenOn)';
+  final _this = this as BibleSettings;
+  return 'BibleSettings(version: ${_this.version}, textScale: ${_this.textScale}, theme: ${_this.theme}, serif: ${_this.serif}, jesusInRed: ${_this.jesusInRed}, keepScreenOn: ${_this.keepScreenOn})';
 }
 
 
@@ -71,7 +77,7 @@ class _$BibleSettingsCopyWithImpl<$Res>
 /// Create a copy of BibleSettings
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? version = freezed,Object? textScale = null,Object? theme = null,Object? serif = null,Object? jesusInRed = null,Object? keepScreenOn = null,}) {
-  return _then(_self.copyWith(
+  return _then(BibleSettings(
 version: freezed == version ? _self.version : version // ignore: cast_nullable_to_non_nullable
 as String?,textScale: null == textScale ? _self.textScale : textScale // ignore: cast_nullable_to_non_nullable
 as double,theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
@@ -247,16 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BibleSettings&&(identical(other.version, version) || other.version == version)&&(identical(other.textScale, textScale) || other.textScale == textScale)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.serif, serif) || other.serif == serif)&&(identical(other.jesusInRed, jesusInRed) || other.jesusInRed == jesusInRed)&&(identical(other.keepScreenOn, keepScreenOn) || other.keepScreenOn == keepScreenOn));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BibleSettings&&(identical(other.version, version) || other.version == version)&&(identical(other.textScale, textScale) || other.textScale == textScale)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.serif, serif) || other.serif == serif)&&(identical(other.jesusInRed, jesusInRed) || other.jesusInRed == jesusInRed)&&(identical(other.keepScreenOn, keepScreenOn) || other.keepScreenOn == keepScreenOn));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,version,textScale,theme,serif,jesusInRed,keepScreenOn);
+int get hashCode {
+    return Object.hash(runtimeType,version,textScale,theme,serif,jesusInRed,keepScreenOn);
+}
 
 @override
 String toString() {
-  return 'BibleSettings(version: $version, textScale: $textScale, theme: $theme, serif: $serif, jesusInRed: $jesusInRed, keepScreenOn: $keepScreenOn)';
+    return 'BibleSettings(version: $version, textScale: $textScale, theme: $theme, serif: $serif, jesusInRed: $jesusInRed, keepScreenOn: $keepScreenOn)';
 }
 
 

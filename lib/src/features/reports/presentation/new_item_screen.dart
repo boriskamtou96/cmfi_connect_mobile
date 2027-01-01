@@ -103,22 +103,30 @@ class NewItemScreen extends HookConsumerWidget {
       required String title,
       required String subtitle,
       required ValueNotifier<bool> value,
-    }) => MergeSemantics(
-      child: SwitchListTile.adaptive(
-        contentPadding: EdgeInsets.zero,
-        title: Text(
-          title,
-          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-        ),
-        subtitle: Text(
-          subtitle,
-          style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
-        ),
-        value: value.value,
-        // the days already filled in keep what it measures
-        onChanged: editing ? null : (enabled) => value.value = enabled,
-      ),
-    );
+    }) =>
+        // the ripple is painted on the nearest Material: over the card
+        Material(
+          type: MaterialType.transparency,
+          child: MergeSemantics(
+            child: SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              subtitle: Text(
+                subtitle,
+                style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
+              ),
+              value: value.value,
+              // the days already filled in keep what it measures
+              onChanged: editing ? null : (enabled) => value.value = enabled,
+            ),
+          ),
+        );
 
     return SubPage(
       title: editing ? t.newItem.editTitle : t.newItem.title,

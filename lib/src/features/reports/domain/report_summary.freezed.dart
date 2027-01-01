@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'report_summary.dart';
@@ -9,6 +9,7 @@ part of 'report_summary.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ReportSummaryCopyWith<ReportSummary> get copyWith => _$ReportSummaryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportSummary&&(identical(other.from, from) || other.from == from)&&(identical(other.to, to) || other.to == to)&&(identical(other.daysInRange, daysInRange) || other.daysInRange == daysInRange)&&(identical(other.daysReported, daysReported) || other.daysReported == daysReported)&&const DeepCollectionEquality().equals(other.items, items));
+  final _this = this as ReportSummary;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportSummary&&(identical(other.from, _this.from) || other.from == _this.from)&&(identical(other.to, _this.to) || other.to == _this.to)&&(identical(other.daysInRange, _this.daysInRange) || other.daysInRange == _this.daysInRange)&&(identical(other.daysReported, _this.daysReported) || other.daysReported == _this.daysReported)&&const DeepCollectionEquality().equals(other.items, _this.items));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,from,to,daysInRange,daysReported,const DeepCollectionEquality().hash(items));
+int get hashCode {
+  final _this = this as ReportSummary;
+  return Object.hash(runtimeType,_this.from,_this.to,_this.daysInRange,_this.daysReported,const DeepCollectionEquality().hash(_this.items));
+}
 
 @override
 String toString() {
-  return 'ReportSummary(from: $from, to: $to, daysInRange: $daysInRange, daysReported: $daysReported, items: $items)';
+  final _this = this as ReportSummary;
+  return 'ReportSummary(from: ${_this.from}, to: ${_this.to}, daysInRange: ${_this.daysInRange}, daysReported: ${_this.daysReported}, items: ${_this.items})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ReportSummaryCopyWithImpl<$Res>
 /// Create a copy of ReportSummary
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? from = null,Object? to = null,Object? daysInRange = null,Object? daysReported = null,Object? items = null,}) {
-  return _then(_self.copyWith(
+  return _then(ReportSummary(
 from: null == from ? _self.from : from // ignore: cast_nullable_to_non_nullable
 as DateTime,to: null == to ? _self.to : to // ignore: cast_nullable_to_non_nullable
 as DateTime,daysInRange: null == daysInRange ? _self.daysInRange : daysInRange // ignore: cast_nullable_to_non_nullable
@@ -213,7 +219,7 @@ return $default(_that.from,_that.to,_that.daysInRange,_that.daysReported,_that.i
 @JsonSerializable()
 
 class _ReportSummary implements ReportSummary {
-  const _ReportSummary({@ApiDateConverter() required this.from, @ApiDateConverter() required this.to, required this.daysInRange, required this.daysReported, final  List<SummaryItem> items = const <SummaryItem>[]}): _items = items;
+  const _ReportSummary({@ApiDateConverter() required this.from, @ApiDateConverter() required this.to, required this.daysInRange, required this.daysReported,  List<SummaryItem> items = const <SummaryItem>[]}): _items = items;
   factory _ReportSummary.fromJson(Map<String, dynamic> json) => _$ReportSummaryFromJson(json);
 
 @override@ApiDateConverter() final  DateTime from;
@@ -241,16 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportSummary&&(identical(other.from, from) || other.from == from)&&(identical(other.to, to) || other.to == to)&&(identical(other.daysInRange, daysInRange) || other.daysInRange == daysInRange)&&(identical(other.daysReported, daysReported) || other.daysReported == daysReported)&&const DeepCollectionEquality().equals(other._items, _items));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportSummary&&(identical(other.from, from) || other.from == from)&&(identical(other.to, to) || other.to == to)&&(identical(other.daysInRange, daysInRange) || other.daysInRange == daysInRange)&&(identical(other.daysReported, daysReported) || other.daysReported == daysReported)&&const DeepCollectionEquality().equals(other.items, _items));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,from,to,daysInRange,daysReported,const DeepCollectionEquality().hash(_items));
+int get hashCode {
+    return Object.hash(runtimeType,from,to,daysInRange,daysReported,const DeepCollectionEquality().hash(_items));
+}
 
 @override
 String toString() {
-  return 'ReportSummary(from: $from, to: $to, daysInRange: $daysInRange, daysReported: $daysReported, items: $items)';
+    return 'ReportSummary(from: $from, to: $to, daysInRange: $daysInRange, daysReported: $daysReported, items: $items)';
 }
 
 
@@ -310,16 +318,21 @@ $SummaryItemCopyWith<SummaryItem> get copyWith => _$SummaryItemCopyWithImpl<Summ
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SummaryItem&&(identical(other.activityTypeId, activityTypeId) || other.activityTypeId == activityTypeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.tracksQuantity, tracksQuantity) || other.tracksQuantity == tracksQuantity)&&(identical(other.tracksDuration, tracksDuration) || other.tracksDuration == tracksDuration)&&(identical(other.daysCount, daysCount) || other.daysCount == daysCount)&&(identical(other.totalQuantity, totalQuantity) || other.totalQuantity == totalQuantity)&&(identical(other.totalMinutes, totalMinutes) || other.totalMinutes == totalMinutes));
+  final _this = this as SummaryItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SummaryItem&&(identical(other.activityTypeId, _this.activityTypeId) || other.activityTypeId == _this.activityTypeId)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.quantityUnit, _this.quantityUnit) || other.quantityUnit == _this.quantityUnit)&&(identical(other.tracksQuantity, _this.tracksQuantity) || other.tracksQuantity == _this.tracksQuantity)&&(identical(other.tracksDuration, _this.tracksDuration) || other.tracksDuration == _this.tracksDuration)&&(identical(other.daysCount, _this.daysCount) || other.daysCount == _this.daysCount)&&(identical(other.totalQuantity, _this.totalQuantity) || other.totalQuantity == _this.totalQuantity)&&(identical(other.totalMinutes, _this.totalMinutes) || other.totalMinutes == _this.totalMinutes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,activityTypeId,code,label,quantityUnit,tracksQuantity,tracksDuration,daysCount,totalQuantity,totalMinutes);
+int get hashCode {
+  final _this = this as SummaryItem;
+  return Object.hash(runtimeType,_this.activityTypeId,_this.code,_this.label,_this.quantityUnit,_this.tracksQuantity,_this.tracksDuration,_this.daysCount,_this.totalQuantity,_this.totalMinutes);
+}
 
 @override
 String toString() {
-  return 'SummaryItem(activityTypeId: $activityTypeId, code: $code, label: $label, quantityUnit: $quantityUnit, tracksQuantity: $tracksQuantity, tracksDuration: $tracksDuration, daysCount: $daysCount, totalQuantity: $totalQuantity, totalMinutes: $totalMinutes)';
+  final _this = this as SummaryItem;
+  return 'SummaryItem(activityTypeId: ${_this.activityTypeId}, code: ${_this.code}, label: ${_this.label}, quantityUnit: ${_this.quantityUnit}, tracksQuantity: ${_this.tracksQuantity}, tracksDuration: ${_this.tracksDuration}, daysCount: ${_this.daysCount}, totalQuantity: ${_this.totalQuantity}, totalMinutes: ${_this.totalMinutes})';
 }
 
 
@@ -348,7 +361,7 @@ class _$SummaryItemCopyWithImpl<$Res>
 /// Create a copy of SummaryItem
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? activityTypeId = null,Object? code = null,Object? label = null,Object? quantityUnit = freezed,Object? tracksQuantity = null,Object? tracksDuration = null,Object? daysCount = null,Object? totalQuantity = null,Object? totalMinutes = null,}) {
-  return _then(_self.copyWith(
+  return _then(SummaryItem(
 activityTypeId: null == activityTypeId ? _self.activityTypeId : activityTypeId // ignore: cast_nullable_to_non_nullable
 as int,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
@@ -526,16 +539,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SummaryItem&&(identical(other.activityTypeId, activityTypeId) || other.activityTypeId == activityTypeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.tracksQuantity, tracksQuantity) || other.tracksQuantity == tracksQuantity)&&(identical(other.tracksDuration, tracksDuration) || other.tracksDuration == tracksDuration)&&(identical(other.daysCount, daysCount) || other.daysCount == daysCount)&&(identical(other.totalQuantity, totalQuantity) || other.totalQuantity == totalQuantity)&&(identical(other.totalMinutes, totalMinutes) || other.totalMinutes == totalMinutes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SummaryItem&&(identical(other.activityTypeId, activityTypeId) || other.activityTypeId == activityTypeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.tracksQuantity, tracksQuantity) || other.tracksQuantity == tracksQuantity)&&(identical(other.tracksDuration, tracksDuration) || other.tracksDuration == tracksDuration)&&(identical(other.daysCount, daysCount) || other.daysCount == daysCount)&&(identical(other.totalQuantity, totalQuantity) || other.totalQuantity == totalQuantity)&&(identical(other.totalMinutes, totalMinutes) || other.totalMinutes == totalMinutes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,activityTypeId,code,label,quantityUnit,tracksQuantity,tracksDuration,daysCount,totalQuantity,totalMinutes);
+int get hashCode {
+    return Object.hash(runtimeType,activityTypeId,code,label,quantityUnit,tracksQuantity,tracksDuration,daysCount,totalQuantity,totalMinutes);
+}
 
 @override
 String toString() {
-  return 'SummaryItem(activityTypeId: $activityTypeId, code: $code, label: $label, quantityUnit: $quantityUnit, tracksQuantity: $tracksQuantity, tracksDuration: $tracksDuration, daysCount: $daysCount, totalQuantity: $totalQuantity, totalMinutes: $totalMinutes)';
+    return 'SummaryItem(activityTypeId: $activityTypeId, code: $code, label: $label, quantityUnit: $quantityUnit, tracksQuantity: $tracksQuantity, tracksDuration: $tracksDuration, daysCount: $daysCount, totalQuantity: $totalQuantity, totalMinutes: $totalMinutes)';
 }
 
 

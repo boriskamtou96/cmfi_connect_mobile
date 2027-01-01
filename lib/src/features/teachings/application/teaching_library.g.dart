@@ -60,7 +60,7 @@ abstract class _$TeachingProgress extends $Notifier<Map<int, Listened>> {
   Map<int, Listened> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<int, Listened>, Map<int, Listened>>;
     final element =
         ref.element
@@ -70,7 +70,7 @@ abstract class _$TeachingProgress extends $Notifier<Map<int, Listened>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -104,7 +104,7 @@ abstract class _$TeachingDownloads extends $AsyncNotifier<DownloadsState> {
   FutureOr<DownloadsState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<DownloadsState>, DownloadsState>;
     final element =
         ref.element
@@ -114,6 +114,6 @@ abstract class _$TeachingDownloads extends $AsyncNotifier<DownloadsState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

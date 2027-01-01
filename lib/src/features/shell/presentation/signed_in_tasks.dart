@@ -446,7 +446,7 @@ class SignedInTasks extends HookConsumerWidget {
             .read(prayerTopicsProvider.future)
             .then<List<PrayerTopic>>(
               (topics) => topics,
-              onError: (Object _) => const [],
+              onError: (Object _) => const <PrayerTopic>[],
             );
         final topic = topics.where((topic) => topic.id == id).firstOrNull;
         if (topic?.document case final document?) {

@@ -2717,6 +2717,8 @@ class _Translations$games$de extends Translations$games$fr {
 	@override String get flightNext => 'Ein anderer Vers';
 	@override String get flightDone => 'Fertig';
 	@override late final _Translations$games$journey$de journey = _Translations$games$journey$de._(_root);
+	@override late final _Translations$games$crossing$de crossing = _Translations$games$crossing$de._(_root);
+	@override late final _Translations$games$battles$de battles = _Translations$games$battles$de._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
 		one: '${n} Herz',
 		other: '${n} Herzen',
@@ -5479,6 +5481,96 @@ class _Translations$games$journey$de extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} von ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$de extends Translations$games$crossing$fr {
+	_Translations$games$crossing$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Der Durchzug';
+	@override String get how => 'Wische nach links oder rechts, um die Bahn zu wechseln, nach oben, um zu springen. Sammle die Wörter des Verses der Reihe nach ein.';
+	@override String get start => 'Das Meer durchqueren';
+	@override String get opening => 'Das Meer teilt sich …';
+	@override String get wrong => 'So geht es nicht weiter';
+	@override String get missed => 'Das Wort kommt später wieder';
+	@override String get arrived => 'Das andere Ufer';
+	@override String get again => 'Noch einmal durchqueren';
+	@override String get fallen => 'Der Lauf endet hier';
+	@override String found({required Object n, required Object total}) => 'Gefundene Teile des Verses: ${n} von ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$de extends Translations$games$battles$fr {
+	_Translations$games$battles$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Die Schlachten Israels';
+	@override String get card => 'Erlebe die Schlachten der Bibel in 3D';
+	@override String get subtitle => 'Zehn Schlachten, in denen der HERR für sein Volk kämpft';
+	@override Map<String, String> get names => {
+		'redSea': 'Das Rote Meer',
+		'amalek': 'Die erhobenen Hände',
+		'jericho': 'Die Mauern von Jericho',
+		'gibeon': 'Die Sonne steht still',
+		'kishon': 'Siseras Wagen',
+		'gideon': 'Gideons Dreihundert',
+		'jonathan': 'Jonathan und sein Waffenträger',
+		'goliath': 'David und Goliath',
+		'jehoshaphat': 'Josaphats Sänger',
+		'nehemiah': 'Nehemias Mauer',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'Am Meer',
+		'amalek': 'Raphidim',
+		'jericho': 'Jericho',
+		'gibeon': 'Gibeon',
+		'kishon': 'Der Bach Kison',
+		'gideon': 'Das Tal am Hügel More',
+		'jonathan': 'Michmas',
+		'goliath': 'Der Eichgrund',
+		'jehoshaphat': 'Die Wüste Thekoa',
+		'nehemiah': 'Jerusalem',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Der Pharao kommt mit all seinen Wagen, und das Meer versperrt den Weg. Mose streckt die Hand aus: Der HERR öffnet einen Weg durch das Wasser.',
+		'amalek': 'Amalek greift in der Wüste an. Josua kämpft in der Ebene; auf dem Hügel stützen Aaron und Hur Mose die Hände.',
+		'jericho': 'Die Stadt ist verschlossen, ihre Mauern sind hoch. Sieben Tage zieht das Volk um sie herum, dann schreit es laut.',
+		'gibeon': 'Fünf Könige ziehen gegen Gibeon. Josua marschiert die ganze Nacht, und die Sonne steht still bis zum Sieg.',
+		'kishon': 'Sisera hat neunhundert eiserne Wagen. Debora ruft Barak, und der Bach Kison reißt die Wagen fort.',
+		'gideon': 'Sie waren zweiunddreißigtausend; der HERR behält nur dreihundert, mit Posaunen, Krügen und Fackeln.',
+		'jonathan': 'Zwei Männer klettern allein den Felsen hinauf zum Posten der Philister. Dem HERRN ist es nicht schwer, durch viel oder wenig zu helfen.',
+		'goliath': 'Seit vierzig Tagen verhöhnt ein Riese das Heer Israels, und niemand wagt sich hinaus. Ein junger Hirte tritt mit seiner Schleuder vor.',
+		'jehoshaphat': 'Drei Heere ziehen gegen Juda. Der König stellt die Sänger vor die Soldaten, und sie loben den HERRN.',
+		'nehemiah': 'Die Feinde wollen den Bau aufhalten. Jeder baut mit der einen Hand und hält in der anderen seine Waffe.',
+	};
+	@override String get fight => 'Kämpfen';
+	@override String get again => 'Noch einmal kämpfen';
+	@override String get next => 'Nächste Schlacht';
+	@override String get map => 'Zur Karte';
+	@override String get soon => 'Bald';
+	@override String count({required Object n, required Object total}) => '${n} von ${total}';
+	@override String lockedText({required Object name}) => 'Gewinne zuerst „${name}“.';
+	@override String get soonText => 'Diese Schlacht kommt bald.';
+	@override String openLabel({required Object name}) => '${name}, Schlacht zu schlagen';
+	@override String wonLabel({required Object name}) => '${name}, Schlacht gewonnen';
+	@override String lockedLabel({required Object name}) => '${name}, Schlacht geschlossen';
+	@override String soonLabel({required Object name}) => '${name}, bald';
+	@override late final _Translations$games$battles$amalek$de amalek = _Translations$games$battles$amalek$de._(_root);
+	@override late final _Translations$games$battles$jericho$de jericho = _Translations$games$battles$jericho$de._(_root);
+	@override late final _Translations$games$battles$goliath$de goliath = _Translations$games$battles$goliath$de._(_root);
+	@override String get pause => 'Pause machen';
+	@override String get mute => 'Ton ausschalten';
+	@override String get unmute => 'Ton einschalten';
+	@override String get paused => 'Pause';
+	@override String get resume => 'Weiter';
+	@override String get unsupported => 'Dieses Spiel läuft auf diesem Handy nicht';
+	@override String unsupportedText({required Object game}) => 'Sein Grafikchip kann diese Szene nicht in 3D zeichnen. „${game}“ läuft überall.';
+	@override String openOther({required Object game}) => '„${game}“ öffnen';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$de extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$de._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -6233,6 +6325,89 @@ class _Translations$journey$steps$firstEncouragement$de extends Translations$jou
 	// Translations
 	@override String get title => 'Ermutiger';
 	@override String get text => 'Einem Jünger ein ermutigendes Wort senden.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$de extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Mose steigt auf den Hügel…';
+	@override String get how => 'Lege auf jede Seite einen Finger, um Moses Hände zu heben. Eine erhobene Hand lässt Israel vorrücken; eine gesenkte Hand lässt Amalek vorankommen. Lass einen Arm ruhen, bevor er sinkt.';
+	@override String get start => 'Auf den Hügel steigen';
+	@override String get hold => 'Halte auf jeder Seite einen Finger gedrückt';
+	@override String get rest => 'Der Arm wird schwach: Lass ihn kurz los';
+	@override String get spent => 'Dieser Arm kann nicht mehr';
+	@override String get chargeLeft => 'Amalek stürmt links';
+	@override String get chargeRight => 'Amalek stürmt rechts';
+	@override String get last => 'Letzter Ansturm: Heb beide Hände!';
+	@override String get broken => 'Die Reihe weicht, Josua sammelt sie';
+	@override String get upheld => 'Aaron und Hur stützen seine Hände';
+	@override String get day => 'Die Sonne sinkt, halte durch, bis sie untergeht';
+	@override String get leftHand => 'Moses linke Hand';
+	@override String get rightHand => 'Moses rechte Hand';
+	@override String get won => 'Amalek ist besiegt';
+	@override String get lost => 'Heb die Hände wieder';
+	@override String get lostText => 'Seine Hände waren schwer, und Israel wich zurück. Lass einen Arm ruhen, während der andere hält.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$de extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Über Jericho wird es Tag…';
+	@override String get how => 'Tippe, wenn eine goldene Note den Kreis erreicht: Die sieben Posaunen erklingen zusammen. Halte den Finger auf einer langen Note gedrückt. Während der Stille berühre nichts.';
+	@override String get start => 'Losziehen';
+	@override String get touch => 'Tippe, wenn die Note im Kreis ist';
+	@override String get hold => 'Halte den Finger bis zum Ende gedrückt';
+	@override String get silence => 'Stille: kein Wort';
+	@override String round({required Object n, required Object total}) => 'Runde ${n} von ${total}';
+	@override String get seventh => 'Siebte Runde';
+	@override String get spoke => 'Pst! Kein Wort';
+	@override String get tooSoon => 'Warte auf Josuas Befehl';
+	@override String get wait => 'Kein Laut… warte auf Josua';
+	@override String get shout => 'Rufe! Halte den Finger gedrückt';
+	@override String get broken => 'Die Posaunen sind nicht mehr zusammen';
+	@override String get unison => 'Der Einklang der Posaunen';
+	@override String get sound => 'Die Posaune blasen';
+	@override String get won => 'Die Mauer ist gefallen';
+	@override String get lost => 'Finde den Schritt wieder';
+	@override String get lostText => 'Die Posaunen klangen nicht mehr zusammen. Höre auf den Schritt des Volkes und blase mit ihm.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$de extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Die beiden Heere stehen sich gegenüber …';
+	@override String get how => 'Wähle fünf glatte Steine. Halte dann den Finger gedrückt, um die Schleuder zu drehen, ziele auf die Stirn des Riesen und lass los.';
+	@override String get start => 'Hinab zum Bach';
+	@override String get choose => 'Wähle fünf glatte Steine';
+	@override String get rough => 'Der hier ist rau: Er würde schief fliegen';
+	@override String get hold => 'Halte den Finger gedrückt, um die Schleuder zu drehen';
+	@override String get aim => 'Ziele auf die Stirn und lass los';
+	@override String get dodge => 'Wische zur Seite, um dem Speer auszuweichen';
+	@override String get shield => 'Der Schild! Warte, bis er zur Seite geht';
+	@override String get armour => 'Die Rüstung! Ziele auf die Stirn';
+	@override String get missed => 'Daneben';
+	@override String get hit => 'Getroffen! Wechsle den Platz, wenn er wirft';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: 'Du hast noch einen Stein',
+		other: 'Du hast noch ${n} Steine',
+	);
+	@override String get won => 'Goliath ist gefallen';
+	@override String get lost => 'Steh auf, David';
+	@override String get lostStones => 'Keine Steine mehr';
+	@override String get lostText => 'Der HERR hilft nicht durch Schwert oder Spieß. Nimm wieder deine Schleuder.';
+	@override String get again => 'Goliath entgegentreten';
 }
 
 // Path: tour.steps.homeDay
@@ -10064,6 +10239,122 @@ extension on TranslationsDe {
 			'games.journey.open' => ({required Object place}) => '${place}, Etappe zu spielen',
 			'games.journey.done' => ({required Object place}) => '${place}, Etappe geschafft',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} von ${total}',
+			'games.crossing.title' => 'Der Durchzug',
+			'games.crossing.how' => 'Wische nach links oder rechts, um die Bahn zu wechseln, nach oben, um zu springen. Sammle die Wörter des Verses der Reihe nach ein.',
+			'games.crossing.start' => 'Das Meer durchqueren',
+			'games.crossing.opening' => 'Das Meer teilt sich …',
+			'games.crossing.wrong' => 'So geht es nicht weiter',
+			'games.crossing.missed' => 'Das Wort kommt später wieder',
+			'games.crossing.arrived' => 'Das andere Ufer',
+			'games.crossing.again' => 'Noch einmal durchqueren',
+			'games.crossing.fallen' => 'Der Lauf endet hier',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Gefundene Teile des Verses: ${n} von ${total}',
+			'games.battles.title' => 'Die Schlachten Israels',
+			'games.battles.card' => 'Erlebe die Schlachten der Bibel in 3D',
+			'games.battles.subtitle' => 'Zehn Schlachten, in denen der HERR für sein Volk kämpft',
+			'games.battles.names.redSea' => 'Das Rote Meer',
+			'games.battles.names.amalek' => 'Die erhobenen Hände',
+			'games.battles.names.jericho' => 'Die Mauern von Jericho',
+			'games.battles.names.gibeon' => 'Die Sonne steht still',
+			'games.battles.names.kishon' => 'Siseras Wagen',
+			'games.battles.names.gideon' => 'Gideons Dreihundert',
+			'games.battles.names.jonathan' => 'Jonathan und sein Waffenträger',
+			'games.battles.names.goliath' => 'David und Goliath',
+			'games.battles.names.jehoshaphat' => 'Josaphats Sänger',
+			'games.battles.names.nehemiah' => 'Nehemias Mauer',
+			'games.battles.places.redSea' => 'Am Meer',
+			'games.battles.places.amalek' => 'Raphidim',
+			'games.battles.places.jericho' => 'Jericho',
+			'games.battles.places.gibeon' => 'Gibeon',
+			'games.battles.places.kishon' => 'Der Bach Kison',
+			'games.battles.places.gideon' => 'Das Tal am Hügel More',
+			'games.battles.places.jonathan' => 'Michmas',
+			'games.battles.places.goliath' => 'Der Eichgrund',
+			'games.battles.places.jehoshaphat' => 'Die Wüste Thekoa',
+			'games.battles.places.nehemiah' => 'Jerusalem',
+			'games.battles.stories.redSea' => 'Der Pharao kommt mit all seinen Wagen, und das Meer versperrt den Weg. Mose streckt die Hand aus: Der HERR öffnet einen Weg durch das Wasser.',
+			'games.battles.stories.amalek' => 'Amalek greift in der Wüste an. Josua kämpft in der Ebene; auf dem Hügel stützen Aaron und Hur Mose die Hände.',
+			'games.battles.stories.jericho' => 'Die Stadt ist verschlossen, ihre Mauern sind hoch. Sieben Tage zieht das Volk um sie herum, dann schreit es laut.',
+			'games.battles.stories.gibeon' => 'Fünf Könige ziehen gegen Gibeon. Josua marschiert die ganze Nacht, und die Sonne steht still bis zum Sieg.',
+			'games.battles.stories.kishon' => 'Sisera hat neunhundert eiserne Wagen. Debora ruft Barak, und der Bach Kison reißt die Wagen fort.',
+			'games.battles.stories.gideon' => 'Sie waren zweiunddreißigtausend; der HERR behält nur dreihundert, mit Posaunen, Krügen und Fackeln.',
+			'games.battles.stories.jonathan' => 'Zwei Männer klettern allein den Felsen hinauf zum Posten der Philister. Dem HERRN ist es nicht schwer, durch viel oder wenig zu helfen.',
+			'games.battles.stories.goliath' => 'Seit vierzig Tagen verhöhnt ein Riese das Heer Israels, und niemand wagt sich hinaus. Ein junger Hirte tritt mit seiner Schleuder vor.',
+			'games.battles.stories.jehoshaphat' => 'Drei Heere ziehen gegen Juda. Der König stellt die Sänger vor die Soldaten, und sie loben den HERRN.',
+			'games.battles.stories.nehemiah' => 'Die Feinde wollen den Bau aufhalten. Jeder baut mit der einen Hand und hält in der anderen seine Waffe.',
+			'games.battles.fight' => 'Kämpfen',
+			'games.battles.again' => 'Noch einmal kämpfen',
+			'games.battles.next' => 'Nächste Schlacht',
+			'games.battles.map' => 'Zur Karte',
+			'games.battles.soon' => 'Bald',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} von ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Gewinne zuerst „${name}“.',
+			'games.battles.soonText' => 'Diese Schlacht kommt bald.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, Schlacht zu schlagen',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, Schlacht gewonnen',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, Schlacht geschlossen',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, bald',
+			'games.battles.amalek.opening' => 'Mose steigt auf den Hügel…',
+			'games.battles.amalek.how' => 'Lege auf jede Seite einen Finger, um Moses Hände zu heben. Eine erhobene Hand lässt Israel vorrücken; eine gesenkte Hand lässt Amalek vorankommen. Lass einen Arm ruhen, bevor er sinkt.',
+			'games.battles.amalek.start' => 'Auf den Hügel steigen',
+			'games.battles.amalek.hold' => 'Halte auf jeder Seite einen Finger gedrückt',
+			'games.battles.amalek.rest' => 'Der Arm wird schwach: Lass ihn kurz los',
+			'games.battles.amalek.spent' => 'Dieser Arm kann nicht mehr',
+			'games.battles.amalek.chargeLeft' => 'Amalek stürmt links',
+			'games.battles.amalek.chargeRight' => 'Amalek stürmt rechts',
+			'games.battles.amalek.last' => 'Letzter Ansturm: Heb beide Hände!',
+			'games.battles.amalek.broken' => 'Die Reihe weicht, Josua sammelt sie',
+			'games.battles.amalek.upheld' => 'Aaron und Hur stützen seine Hände',
+			'games.battles.amalek.day' => 'Die Sonne sinkt, halte durch, bis sie untergeht',
+			'games.battles.amalek.leftHand' => 'Moses linke Hand',
+			'games.battles.amalek.rightHand' => 'Moses rechte Hand',
+			'games.battles.amalek.won' => 'Amalek ist besiegt',
+			'games.battles.amalek.lost' => 'Heb die Hände wieder',
+			'games.battles.amalek.lostText' => 'Seine Hände waren schwer, und Israel wich zurück. Lass einen Arm ruhen, während der andere hält.',
+			'games.battles.jericho.opening' => 'Über Jericho wird es Tag…',
+			'games.battles.jericho.how' => 'Tippe, wenn eine goldene Note den Kreis erreicht: Die sieben Posaunen erklingen zusammen. Halte den Finger auf einer langen Note gedrückt. Während der Stille berühre nichts.',
+			'games.battles.jericho.start' => 'Losziehen',
+			'games.battles.jericho.touch' => 'Tippe, wenn die Note im Kreis ist',
+			'games.battles.jericho.hold' => 'Halte den Finger bis zum Ende gedrückt',
+			'games.battles.jericho.silence' => 'Stille: kein Wort',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Runde ${n} von ${total}',
+			'games.battles.jericho.seventh' => 'Siebte Runde',
+			'games.battles.jericho.spoke' => 'Pst! Kein Wort',
+			'games.battles.jericho.tooSoon' => 'Warte auf Josuas Befehl',
+			'games.battles.jericho.wait' => 'Kein Laut… warte auf Josua',
+			'games.battles.jericho.shout' => 'Rufe! Halte den Finger gedrückt',
+			'games.battles.jericho.broken' => 'Die Posaunen sind nicht mehr zusammen',
+			'games.battles.jericho.unison' => 'Der Einklang der Posaunen',
+			'games.battles.jericho.sound' => 'Die Posaune blasen',
+			'games.battles.jericho.won' => 'Die Mauer ist gefallen',
+			'games.battles.jericho.lost' => 'Finde den Schritt wieder',
+			'games.battles.jericho.lostText' => 'Die Posaunen klangen nicht mehr zusammen. Höre auf den Schritt des Volkes und blase mit ihm.',
+			'games.battles.goliath.opening' => 'Die beiden Heere stehen sich gegenüber …',
+			'games.battles.goliath.how' => 'Wähle fünf glatte Steine. Halte dann den Finger gedrückt, um die Schleuder zu drehen, ziele auf die Stirn des Riesen und lass los.',
+			'games.battles.goliath.start' => 'Hinab zum Bach',
+			'games.battles.goliath.choose' => 'Wähle fünf glatte Steine',
+			'games.battles.goliath.rough' => 'Der hier ist rau: Er würde schief fliegen',
+			'games.battles.goliath.hold' => 'Halte den Finger gedrückt, um die Schleuder zu drehen',
+			'games.battles.goliath.aim' => 'Ziele auf die Stirn und lass los',
+			'games.battles.goliath.dodge' => 'Wische zur Seite, um dem Speer auszuweichen',
+			'games.battles.goliath.shield' => 'Der Schild! Warte, bis er zur Seite geht',
+			'games.battles.goliath.armour' => 'Die Rüstung! Ziele auf die Stirn',
+			'games.battles.goliath.missed' => 'Daneben',
+			'games.battles.goliath.hit' => 'Getroffen! Wechsle den Platz, wenn er wirft',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: 'Du hast noch einen Stein', other: 'Du hast noch ${n} Steine', ), 
+			'games.battles.goliath.won' => 'Goliath ist gefallen',
+			'games.battles.goliath.lost' => 'Steh auf, David',
+			'games.battles.goliath.lostStones' => 'Keine Steine mehr',
+			'games.battles.goliath.lostText' => 'Der HERR hilft nicht durch Schwert oder Spieß. Nimm wieder deine Schleuder.',
+			'games.battles.goliath.again' => 'Goliath entgegentreten',
+			'games.battles.pause' => 'Pause machen',
+			'games.battles.mute' => 'Ton ausschalten',
+			'games.battles.unmute' => 'Ton einschalten',
+			'games.battles.paused' => 'Pause',
+			'games.battles.resume' => 'Weiter',
+			'games.battles.unsupported' => 'Dieses Spiel läuft auf diesem Handy nicht',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Sein Grafikchip kann diese Szene nicht in 3D zeichnen. „${game}“ läuft überall.',
+			'games.battles.openOther' => ({required Object game}) => '„${game}“ öffnen',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Herz', other: '${n} Herzen', ), 
 			'sheetImport.title' => 'Aus Excel importieren',
 			'sheetImport.intro' => 'Fülle vergangene Tage auf einmal aus: eine Excel-Datei, eine Zeile pro Tag. Ein Tag, der schon einen Bericht hat, wird nie ersetzt.',
@@ -10185,6 +10476,8 @@ extension on TranslationsDe {
 			'tour.steps.teachingsFilters.title' => 'Filtern',
 			'tour.steps.teachingsFilters.text' => 'Wähle einen Sprecher, ein Jahr oder eine Ausgabe.',
 			'tour.steps.teachingsCategories.title' => 'Die Themen',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.teachingsCategories.text' => 'Wechsle von Thema zu Thema; „Heruntergeladen“ bewahrt deine Botschaften zum Hören ohne Netz.',
 			'tour.steps.ministryNations.title' => 'Die Nationen',
 			'tour.steps.ministryNations.text' => 'Dreh den Globus der Nationen, in denen das Werk vertreten ist, und bete für jede.',

@@ -61,7 +61,7 @@ abstract class _$VerseShareStyleChoice extends $Notifier<VerseShareStyle> {
   VerseShareStyle build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<VerseShareStyle, VerseShareStyle>;
     final element =
         ref.element
@@ -71,6 +71,6 @@ abstract class _$VerseShareStyleChoice extends $Notifier<VerseShareStyle> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

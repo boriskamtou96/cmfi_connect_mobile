@@ -111,7 +111,7 @@ abstract class _$JourneySteps
   FutureOr<Map<JourneyStep, DateTime>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<
@@ -129,6 +129,6 @@ abstract class _$JourneySteps
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

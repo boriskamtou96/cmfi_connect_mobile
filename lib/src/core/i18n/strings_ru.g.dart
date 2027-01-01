@@ -2932,6 +2932,8 @@ class _Translations$games$ru extends Translations$games$fr {
 	@override String get flightNext => 'Другой стих';
 	@override String get flightDone => 'Готово';
 	@override late final _Translations$games$journey$ru journey = _Translations$games$journey$ru._(_root);
+	@override late final _Translations$games$crossing$ru crossing = _Translations$games$crossing$ru._(_root);
+	@override late final _Translations$games$battles$ru battles = _Translations$games$battles$ru._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
 		one: '${n} сердечко',
 		few: '${n} сердечка',
@@ -5821,6 +5823,96 @@ class _Translations$games$journey$ru extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} из ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$ru extends Translations$games$crossing$fr {
+	_Translations$games$crossing$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Переход через море';
+	@override String get how => 'Проводи влево или вправо, чтобы сменить дорожку, вверх, чтобы прыгнуть. Собирай слова стиха по порядку.';
+	@override String get start => 'Перейти море';
+	@override String get opening => 'Море расступается…';
+	@override String get wrong => 'Это не продолжение';
+	@override String get missed => 'Слово появится дальше';
+	@override String get arrived => 'Другой берег';
+	@override String get again => 'Перейти ещё раз';
+	@override String get fallen => 'Бег окончен';
+	@override String found({required Object n, required Object total}) => 'Найдено частей стиха: ${n} из ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$ru extends Translations$games$battles$fr {
+	_Translations$games$battles$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Битвы Израиля';
+	@override String get card => 'Переживи битвы Библии в 3D';
+	@override String get subtitle => 'Десять битв, где Господь сражается за Свой народ';
+	@override Map<String, String> get names => {
+		'redSea': 'Красное море',
+		'amalek': 'Поднятые руки',
+		'jericho': 'Стены Иерихона',
+		'gibeon': 'Солнце остановилось',
+		'kishon': 'Колесницы Сисары',
+		'gideon': 'Триста воинов Гедеона',
+		'jonathan': 'Ионафан и оруженосец',
+		'goliath': 'Давид и Голиаф',
+		'jehoshaphat': 'Певцы Иосафата',
+		'nehemiah': 'Стена Неемии',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'На берегу моря',
+		'amalek': 'Рефидим',
+		'jericho': 'Иерихон',
+		'gibeon': 'Гаваон',
+		'kishon': 'Поток Киссон',
+		'gideon': 'Долина у холма Море',
+		'jonathan': 'Михмас',
+		'goliath': 'Долина дуба',
+		'jehoshaphat': 'Фекойская пустыня',
+		'nehemiah': 'Иерусалим',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Фараон идёт со всеми колесницами, а путь преграждает море. Моисей простирает руку — и Господь открывает дорогу среди вод.',
+		'amalek': 'Амалик нападает в пустыне. Иисус Навин сражается в долине, а на холме Аарон и Ор поддерживают руки Моисея.',
+		'jericho': 'Город заперт, стены его высоки. Семь дней народ ходит вокруг, а потом громко кричит.',
+		'gibeon': 'Пять царей выступают против Гаваона. Иисус Навин идёт всю ночь, и солнце стоит на месте до самой победы.',
+		'kishon': 'У Сисары девятьсот железных колесниц. Девора призывает Варака, и поток Киссон уносит колесницы.',
+		'gideon': 'Их было тридцать две тысячи, но Господь оставляет только триста — с трубами, кувшинами и факелами.',
+		'jonathan': 'Всего двое взбираются на скалу к отряду филистимлян. Ничто не мешает Господу спасти и через немногих, и через многих.',
+		'goliath': 'Сорок дней великан бросает вызов войску Израиля, и никто не смеет выйти. Вперёд выступает юный пастух с пращой.',
+		'jehoshaphat': 'Три войска идут на Иудею. Царь ставит певцов перед воинами, и они славят Господа.',
+		'nehemiah': 'Враги хотят остановить работу. Каждый одной рукой строит, а в другой держит оружие.',
+	};
+	@override String get fight => 'Сразиться';
+	@override String get again => 'Сразиться снова';
+	@override String get next => 'Следующая битва';
+	@override String get map => 'Открыть карту';
+	@override String get soon => 'Скоро';
+	@override String count({required Object n, required Object total}) => '${n} из ${total}';
+	@override String lockedText({required Object name}) => 'Сначала выиграй битву «${name}».';
+	@override String get soonText => 'Эта битва скоро появится.';
+	@override String openLabel({required Object name}) => '${name}, битва открыта';
+	@override String wonLabel({required Object name}) => '${name}, битва выиграна';
+	@override String lockedLabel({required Object name}) => '${name}, битва закрыта';
+	@override String soonLabel({required Object name}) => '${name}, скоро';
+	@override late final _Translations$games$battles$amalek$ru amalek = _Translations$games$battles$amalek$ru._(_root);
+	@override late final _Translations$games$battles$jericho$ru jericho = _Translations$games$battles$jericho$ru._(_root);
+	@override late final _Translations$games$battles$goliath$ru goliath = _Translations$games$battles$goliath$ru._(_root);
+	@override String get pause => 'Пауза';
+	@override String get mute => 'Выключить звук';
+	@override String get unmute => 'Включить звук';
+	@override String get paused => 'Пауза';
+	@override String get resume => 'Продолжить';
+	@override String get unsupported => 'Эта игра не работает на этом телефоне';
+	@override String unsupportedText({required Object game}) => 'Его графический чип не может нарисовать эту сцену в 3D. «${game}» работает везде.';
+	@override String openOther({required Object game}) => 'Открыть «${game}»';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$ru extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -6587,6 +6679,91 @@ class _Translations$journey$steps$firstEncouragement$ru extends Translations$jou
 	// Translations
 	@override String get title => 'Ободряющий';
 	@override String get text => 'Отправить ученику слово ободрения.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$ru extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Моисей поднимается на холм…';
+	@override String get how => 'Поставь по пальцу с каждой стороны, чтобы поднять руки Моисея. Поднятая рука ведёт Израиль вперёд, опущенная даёт наступать Амалику. Дай руке отдохнуть, пока она не упала.';
+	@override String get start => 'Подняться на холм';
+	@override String get hold => 'Держи по пальцу с каждой стороны';
+	@override String get rest => 'Рука слабеет: отпусти её на миг';
+	@override String get spent => 'Эта рука больше не может';
+	@override String get chargeLeft => 'Амалик наступает слева';
+	@override String get chargeRight => 'Амалик наступает справа';
+	@override String get last => 'Последний натиск: подними обе руки!';
+	@override String get broken => 'Строй отступает, Иисус Навин собирает его';
+	@override String get upheld => 'Аарон и Ор поддерживают его руки';
+	@override String get day => 'Солнце садится, держись до заката';
+	@override String get leftHand => 'Левая рука Моисея';
+	@override String get rightHand => 'Правая рука Моисея';
+	@override String get won => 'Амалик побеждён';
+	@override String get lost => 'Подними руки снова';
+	@override String get lostText => 'Его руки отяжелели, и Израиль отступил. Дай одной руке отдохнуть, пока держит другая.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$ru extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Над Иерихоном светает…';
+	@override String get how => 'Коснись экрана, когда золотая нота дойдёт до круга: семь труб звучат вместе. На длинной ноте держи палец. Во время тишины ничего не касайся.';
+	@override String get start => 'Отправиться в путь';
+	@override String get touch => 'Коснись, когда нота дойдёт до круга';
+	@override String get hold => 'Держи палец до конца';
+	@override String get silence => 'Тишина: ни слова';
+	@override String round({required Object n, required Object total}) => 'Круг ${n} из ${total}';
+	@override String get seventh => 'Седьмой круг';
+	@override String get spoke => 'Тсс! Ни слова';
+	@override String get tooSoon => 'Жди приказа Иисуса Навина';
+	@override String get wait => 'Ни звука… жди Иисуса Навина';
+	@override String get shout => 'Кричи! Держи палец';
+	@override String get broken => 'Трубы звучат вразнобой';
+	@override String get unison => 'Согласие труб';
+	@override String get sound => 'Вострубить';
+	@override String get won => 'Стена рухнула';
+	@override String get lost => 'Вернись в шаг';
+	@override String get lostText => 'Трубы больше не звучали вместе. Слушай шаг народа и труби вместе с ним.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$ru extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$ru._(TranslationsRu root) : this._root = root, super.internal(root);
+
+	final TranslationsRu _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Два войска стоят лицом к лицу…';
+	@override String get how => 'Выбери пять гладких камней. Потом держи палец на экране, чтобы раскрутить пращу, целься великану в лоб и отпускай.';
+	@override String get start => 'Спуститься к ручью';
+	@override String get choose => 'Выбери пять гладких камней';
+	@override String get rough => 'Этот шершавый: он полетит криво';
+	@override String get hold => 'Держи палец на экране, чтобы крутить пращу';
+	@override String get aim => 'Целься в лоб и отпускай';
+	@override String get dodge => 'Проведи вбок, чтобы увернуться от копья';
+	@override String get shield => 'Щит! Подожди, пока он отодвинется';
+	@override String get armour => 'Доспехи! Целься в лоб';
+	@override String get missed => 'Мимо';
+	@override String get hit => 'Попадание! Меняй место, когда он бросает';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n,
+		one: 'У тебя остался один камень',
+		few: 'У тебя осталось ${n} камня',
+		many: 'У тебя осталось ${n} камней',
+		other: 'У тебя осталось ${n} камня',
+	);
+	@override String get won => 'Голиаф пал';
+	@override String get lost => 'Вставай, Давид';
+	@override String get lostStones => 'Камни кончились';
+	@override String get lostText => 'Господь спасает не мечом и не копьём. Снова возьми пращу.';
+	@override String get again => 'Сразиться с Голиафом';
 }
 
 // Path: tour.steps.homeDay
@@ -10427,6 +10604,122 @@ extension on TranslationsRu {
 			'games.journey.open' => ({required Object place}) => '${place}, этап открыт',
 			'games.journey.done' => ({required Object place}) => '${place}, этап пройден',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} из ${total}',
+			'games.crossing.title' => 'Переход через море',
+			'games.crossing.how' => 'Проводи влево или вправо, чтобы сменить дорожку, вверх, чтобы прыгнуть. Собирай слова стиха по порядку.',
+			'games.crossing.start' => 'Перейти море',
+			'games.crossing.opening' => 'Море расступается…',
+			'games.crossing.wrong' => 'Это не продолжение',
+			'games.crossing.missed' => 'Слово появится дальше',
+			'games.crossing.arrived' => 'Другой берег',
+			'games.crossing.again' => 'Перейти ещё раз',
+			'games.crossing.fallen' => 'Бег окончен',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Найдено частей стиха: ${n} из ${total}',
+			'games.battles.title' => 'Битвы Израиля',
+			'games.battles.card' => 'Переживи битвы Библии в 3D',
+			'games.battles.subtitle' => 'Десять битв, где Господь сражается за Свой народ',
+			'games.battles.names.redSea' => 'Красное море',
+			'games.battles.names.amalek' => 'Поднятые руки',
+			'games.battles.names.jericho' => 'Стены Иерихона',
+			'games.battles.names.gibeon' => 'Солнце остановилось',
+			'games.battles.names.kishon' => 'Колесницы Сисары',
+			'games.battles.names.gideon' => 'Триста воинов Гедеона',
+			'games.battles.names.jonathan' => 'Ионафан и оруженосец',
+			'games.battles.names.goliath' => 'Давид и Голиаф',
+			'games.battles.names.jehoshaphat' => 'Певцы Иосафата',
+			'games.battles.names.nehemiah' => 'Стена Неемии',
+			'games.battles.places.redSea' => 'На берегу моря',
+			'games.battles.places.amalek' => 'Рефидим',
+			'games.battles.places.jericho' => 'Иерихон',
+			'games.battles.places.gibeon' => 'Гаваон',
+			'games.battles.places.kishon' => 'Поток Киссон',
+			'games.battles.places.gideon' => 'Долина у холма Море',
+			'games.battles.places.jonathan' => 'Михмас',
+			'games.battles.places.goliath' => 'Долина дуба',
+			'games.battles.places.jehoshaphat' => 'Фекойская пустыня',
+			'games.battles.places.nehemiah' => 'Иерусалим',
+			'games.battles.stories.redSea' => 'Фараон идёт со всеми колесницами, а путь преграждает море. Моисей простирает руку — и Господь открывает дорогу среди вод.',
+			'games.battles.stories.amalek' => 'Амалик нападает в пустыне. Иисус Навин сражается в долине, а на холме Аарон и Ор поддерживают руки Моисея.',
+			'games.battles.stories.jericho' => 'Город заперт, стены его высоки. Семь дней народ ходит вокруг, а потом громко кричит.',
+			'games.battles.stories.gibeon' => 'Пять царей выступают против Гаваона. Иисус Навин идёт всю ночь, и солнце стоит на месте до самой победы.',
+			'games.battles.stories.kishon' => 'У Сисары девятьсот железных колесниц. Девора призывает Варака, и поток Киссон уносит колесницы.',
+			'games.battles.stories.gideon' => 'Их было тридцать две тысячи, но Господь оставляет только триста — с трубами, кувшинами и факелами.',
+			'games.battles.stories.jonathan' => 'Всего двое взбираются на скалу к отряду филистимлян. Ничто не мешает Господу спасти и через немногих, и через многих.',
+			'games.battles.stories.goliath' => 'Сорок дней великан бросает вызов войску Израиля, и никто не смеет выйти. Вперёд выступает юный пастух с пращой.',
+			'games.battles.stories.jehoshaphat' => 'Три войска идут на Иудею. Царь ставит певцов перед воинами, и они славят Господа.',
+			'games.battles.stories.nehemiah' => 'Враги хотят остановить работу. Каждый одной рукой строит, а в другой держит оружие.',
+			'games.battles.fight' => 'Сразиться',
+			'games.battles.again' => 'Сразиться снова',
+			'games.battles.next' => 'Следующая битва',
+			'games.battles.map' => 'Открыть карту',
+			'games.battles.soon' => 'Скоро',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} из ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Сначала выиграй битву «${name}».',
+			'games.battles.soonText' => 'Эта битва скоро появится.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, битва открыта',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, битва выиграна',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, битва закрыта',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, скоро',
+			'games.battles.amalek.opening' => 'Моисей поднимается на холм…',
+			'games.battles.amalek.how' => 'Поставь по пальцу с каждой стороны, чтобы поднять руки Моисея. Поднятая рука ведёт Израиль вперёд, опущенная даёт наступать Амалику. Дай руке отдохнуть, пока она не упала.',
+			'games.battles.amalek.start' => 'Подняться на холм',
+			'games.battles.amalek.hold' => 'Держи по пальцу с каждой стороны',
+			'games.battles.amalek.rest' => 'Рука слабеет: отпусти её на миг',
+			'games.battles.amalek.spent' => 'Эта рука больше не может',
+			'games.battles.amalek.chargeLeft' => 'Амалик наступает слева',
+			'games.battles.amalek.chargeRight' => 'Амалик наступает справа',
+			'games.battles.amalek.last' => 'Последний натиск: подними обе руки!',
+			'games.battles.amalek.broken' => 'Строй отступает, Иисус Навин собирает его',
+			'games.battles.amalek.upheld' => 'Аарон и Ор поддерживают его руки',
+			'games.battles.amalek.day' => 'Солнце садится, держись до заката',
+			'games.battles.amalek.leftHand' => 'Левая рука Моисея',
+			'games.battles.amalek.rightHand' => 'Правая рука Моисея',
+			'games.battles.amalek.won' => 'Амалик побеждён',
+			'games.battles.amalek.lost' => 'Подними руки снова',
+			'games.battles.amalek.lostText' => 'Его руки отяжелели, и Израиль отступил. Дай одной руке отдохнуть, пока держит другая.',
+			'games.battles.jericho.opening' => 'Над Иерихоном светает…',
+			'games.battles.jericho.how' => 'Коснись экрана, когда золотая нота дойдёт до круга: семь труб звучат вместе. На длинной ноте держи палец. Во время тишины ничего не касайся.',
+			'games.battles.jericho.start' => 'Отправиться в путь',
+			'games.battles.jericho.touch' => 'Коснись, когда нота дойдёт до круга',
+			'games.battles.jericho.hold' => 'Держи палец до конца',
+			'games.battles.jericho.silence' => 'Тишина: ни слова',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Круг ${n} из ${total}',
+			'games.battles.jericho.seventh' => 'Седьмой круг',
+			'games.battles.jericho.spoke' => 'Тсс! Ни слова',
+			'games.battles.jericho.tooSoon' => 'Жди приказа Иисуса Навина',
+			'games.battles.jericho.wait' => 'Ни звука… жди Иисуса Навина',
+			'games.battles.jericho.shout' => 'Кричи! Держи палец',
+			'games.battles.jericho.broken' => 'Трубы звучат вразнобой',
+			'games.battles.jericho.unison' => 'Согласие труб',
+			'games.battles.jericho.sound' => 'Вострубить',
+			'games.battles.jericho.won' => 'Стена рухнула',
+			'games.battles.jericho.lost' => 'Вернись в шаг',
+			'games.battles.jericho.lostText' => 'Трубы больше не звучали вместе. Слушай шаг народа и труби вместе с ним.',
+			'games.battles.goliath.opening' => 'Два войска стоят лицом к лицу…',
+			'games.battles.goliath.how' => 'Выбери пять гладких камней. Потом держи палец на экране, чтобы раскрутить пращу, целься великану в лоб и отпускай.',
+			'games.battles.goliath.start' => 'Спуститься к ручью',
+			'games.battles.goliath.choose' => 'Выбери пять гладких камней',
+			'games.battles.goliath.rough' => 'Этот шершавый: он полетит криво',
+			'games.battles.goliath.hold' => 'Держи палец на экране, чтобы крутить пращу',
+			'games.battles.goliath.aim' => 'Целься в лоб и отпускай',
+			'games.battles.goliath.dodge' => 'Проведи вбок, чтобы увернуться от копья',
+			'games.battles.goliath.shield' => 'Щит! Подожди, пока он отодвинется',
+			'games.battles.goliath.armour' => 'Доспехи! Целься в лоб',
+			'games.battles.goliath.missed' => 'Мимо',
+			'games.battles.goliath.hit' => 'Попадание! Меняй место, когда он бросает',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: 'У тебя остался один камень', few: 'У тебя осталось ${n} камня', many: 'У тебя осталось ${n} камней', other: 'У тебя осталось ${n} камня', ), 
+			'games.battles.goliath.won' => 'Голиаф пал',
+			'games.battles.goliath.lost' => 'Вставай, Давид',
+			'games.battles.goliath.lostStones' => 'Камни кончились',
+			'games.battles.goliath.lostText' => 'Господь спасает не мечом и не копьём. Снова возьми пращу.',
+			'games.battles.goliath.again' => 'Сразиться с Голиафом',
+			'games.battles.pause' => 'Пауза',
+			'games.battles.mute' => 'Выключить звук',
+			'games.battles.unmute' => 'Включить звук',
+			'games.battles.paused' => 'Пауза',
+			'games.battles.resume' => 'Продолжить',
+			'games.battles.unsupported' => 'Эта игра не работает на этом телефоне',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Его графический чип не может нарисовать эту сцену в 3D. «${game}» работает везде.',
+			'games.battles.openOther' => ({required Object game}) => 'Открыть «${game}»',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} сердечко', few: '${n} сердечка', many: '${n} сердечек', other: '${n} сердечка', ), 
 			'sheetImport.title' => 'Импорт из Excel',
 			'sheetImport.intro' => 'Заполни прошедшие дни разом: файл Excel, одна строка на день. День, у которого уже есть отчёт, никогда не заменяется.',
@@ -10539,6 +10832,8 @@ extension on TranslationsRu {
 			'tour.steps.hymnsBook.text' => 'Проведи по обложке или нажми на название, чтобы сменить сборник. Всё читается без сети.',
 			'tour.steps.hymnsNumber.title' => 'Перейти к номеру',
 			'tour.steps.hymnsNumber.text' => 'Введи номер, объявленный на служении, и гимн откроется.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsSearch.title' => 'Поиск',
 			'tour.steps.hymnsSearch.text' => 'Найди гимн по названию или нескольким словам из текста.',
 			'tour.steps.hymnsViews.title' => 'Избранное и недавние',

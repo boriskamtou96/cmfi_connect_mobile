@@ -2825,6 +2825,8 @@ class _Translations$games$he extends Translations$games$fr {
 	@override String get flightNext => 'פסוק אחר';
 	@override String get flightDone => 'סיום';
 	@override late final _Translations$games$journey$he journey = _Translations$games$journey$he._(_root);
+	@override late final _Translations$games$crossing$he crossing = _Translations$games$crossing$he._(_root);
+	@override late final _Translations$games$battles$he battles = _Translations$games$battles$he._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
 		one: 'לב אחד',
 		two: 'שני לבבות',
@@ -5656,6 +5658,96 @@ class _Translations$games$journey$he extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} מתוך ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$he extends Translations$games$crossing$fr {
+	_Translations$games$crossing$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'חציית הים';
+	@override String get how => 'החליקו ימינה או שמאלה כדי להחליף מסלול, למעלה כדי לקפוץ. אספו את מילות הפסוק לפי הסדר.';
+	@override String get start => 'לחצות את הים';
+	@override String get opening => 'הים נפתח…';
+	@override String get wrong => 'זה לא ההמשך';
+	@override String get missed => 'המילה תחזור בהמשך';
+	@override String get arrived => 'הגדה השנייה';
+	@override String get again => 'לחצות שוב';
+	@override String get fallen => 'הריצה נגמרת כאן';
+	@override String found({required Object n, required Object total}) => 'חלקי הפסוק שנמצאו: ${n} מתוך ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$he extends Translations$games$battles$fr {
+	_Translations$games$battles$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'קרבות ישראל';
+	@override String get card => 'חוו את קרבות התנ״ך בתלת־ממד';
+	@override String get subtitle => 'עשרה קרבות שבהם יהוה נלחם למען עמו';
+	@override Map<String, String> get names => {
+		'redSea': 'ים סוף',
+		'amalek': 'הידיים המורמות',
+		'jericho': 'חומות יריחו',
+		'gibeon': 'השמש שעמדה מלכת',
+		'kishon': 'מרכבות סיסרא',
+		'gideon': 'שלוש מאות אנשי גדעון',
+		'jonathan': 'יונתן ונושא כליו',
+		'goliath': 'דוד וגוליית',
+		'jehoshaphat': 'המשוררים של יהושפט',
+		'nehemiah': 'חומת נחמיה',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'על שפת הים',
+		'amalek': 'רפידים',
+		'jericho': 'יריחו',
+		'gibeon': 'גבעון',
+		'kishon': 'נחל קישון',
+		'gideon': 'עמק גבעת המורה',
+		'jonathan': 'מכמש',
+		'goliath': 'עמק האלה',
+		'jehoshaphat': 'מדבר תקוע',
+		'nehemiah': 'ירושלים',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'פרעה מגיע עם כל מרכבותיו, והים חוסם את הדרך. משה נוטה את ידו: יהוה פותח דרך בין המים.',
+		'amalek': 'עמלק תוקף במדבר. יהושע נלחם במישור; בראש הגבעה, אהרן וחור תומכים בידי משה.',
+		'jericho': 'העיר סגורה וחומותיה גבוהות. שבעה ימים העם צועד סביבה, ואז מריע בקול גדול.',
+		'gibeon': 'חמישה מלכים עולים על גבעון. יהושע צועד כל הלילה, והשמש עומדת מלכת עד הניצחון.',
+		'kishon': 'לסיסרא תשע מאות מרכבות ברזל. דבורה קוראת לברק, ונחל קישון גורף את המרכבות.',
+		'gideon': 'הם היו שלושים ושניים אלף; יהוה השאיר רק שלוש מאות, עם שופרות, כדים ולפידים.',
+		'jonathan': 'שני אנשים לבדם מטפסים על הסלע אל מוצב הפלשתים. אין ליהוה מעצור להושיע, ברב או במעט.',
+		'goliath': 'כבר ארבעים יום ענק מתגרה בצבא ישראל, ואיש אינו מעז לצאת. רועה צעיר מתקדם עם הקלע שלו.',
+		'jehoshaphat': 'שלושה צבאות עולים על יהודה. המלך מעמיד את המשוררים לפני החיילים, והם מהללים את יהוה.',
+		'nehemiah': 'האויבים רוצים לעצור את המלאכה. כל אחד בונה ביד אחת ומחזיק את נשקו בשנייה.',
+	};
+	@override String get fight => 'להילחם';
+	@override String get again => 'להילחם שוב';
+	@override String get next => 'הקרב הבא';
+	@override String get map => 'הצגת המפה';
+	@override String get soon => 'בקרוב';
+	@override String count({required Object n, required Object total}) => '${n} מתוך ${total}';
+	@override String lockedText({required Object name}) => 'קודם נצחו בקרב ”${name}“.';
+	@override String get soonText => 'הקרב הזה יגיע בקרוב.';
+	@override String openLabel({required Object name}) => '${name}, קרב פתוח';
+	@override String wonLabel({required Object name}) => '${name}, קרב שניצחתם בו';
+	@override String lockedLabel({required Object name}) => '${name}, קרב נעול';
+	@override String soonLabel({required Object name}) => '${name}, בקרוב';
+	@override late final _Translations$games$battles$amalek$he amalek = _Translations$games$battles$amalek$he._(_root);
+	@override late final _Translations$games$battles$jericho$he jericho = _Translations$games$battles$jericho$he._(_root);
+	@override late final _Translations$games$battles$goliath$he goliath = _Translations$games$battles$goliath$he._(_root);
+	@override String get pause => 'השהיה';
+	@override String get mute => 'השתקת הצליל';
+	@override String get unmute => 'הפעלת הצליל';
+	@override String get paused => 'מושהה';
+	@override String get resume => 'המשך';
+	@override String get unsupported => 'המשחק הזה לא עובד בטלפון הזה';
+	@override String unsupportedText({required Object game}) => 'השבב הגרפי שלו לא יכול לצייר את הסצנה הזאת בתלת־ממד. ”${game}“ עובד בכל טלפון.';
+	@override String openOther({required Object game}) => 'פתיחת ”${game}“';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$he extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$he._(TranslationsHe root) : this._root = root, super.internal(root);
@@ -6416,6 +6508,90 @@ class _Translations$journey$steps$firstEncouragement$he extends Translations$jou
 	// Translations
 	@override String get title => 'מעודד';
 	@override String get text => 'שלח דברי עידוד לתלמיד.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$he extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'משה עולה אל ראש הגבעה…';
+	@override String get how => 'הניחו אצבע בכל צד כדי להרים את ידי משה. יד מורמת מקדמת את ישראל; יד שיורדת מניחה לעמלק להתקדם. תנו לזרוע לנוח לפני שתיפול.';
+	@override String get start => 'עלו אל הגבעה';
+	@override String get hold => 'החזיקו אצבע בכל צד';
+	@override String get rest => 'הזרוע נחלשת: שחררו אותה לרגע';
+	@override String get spent => 'הזרוע הזאת לא יכולה עוד';
+	@override String get chargeLeft => 'עמלק מסתער משמאל';
+	@override String get chargeRight => 'עמלק מסתער מימין';
+	@override String get last => 'הסתערות אחרונה: הרימו את שתי הידיים!';
+	@override String get broken => 'השורה נסוגה, ויהושע מאחד אותה';
+	@override String get upheld => 'אהרן וחור תומכים בידיו';
+	@override String get day => 'השמש יורדת, החזיקו עד שתשקע';
+	@override String get leftHand => 'ידו השמאלית של משה';
+	@override String get rightHand => 'ידו הימנית של משה';
+	@override String get won => 'עמלק הובס';
+	@override String get lost => 'הרימו שוב את הידיים';
+	@override String get lostText => 'ידיו היו כבדות, וישראל נסוג. תנו לזרוע אחת לנוח בזמן שהאחרת מחזיקה.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$he extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'השחר עולה על יריחו…';
+	@override String get how => 'געו במסך כשתו זהוב מגיע אל העיגול: שבעת השופרות תוקעים יחד. החזיקו אצבע על תו ארוך. בזמן השתיקה אל תיגעו בדבר.';
+	@override String get start => 'לצאת לדרך';
+	@override String get touch => 'געו כשהתו מגיע אל העיגול';
+	@override String get hold => 'החזיקו אצבע עד הסוף';
+	@override String get silence => 'שתיקה: אף מילה';
+	@override String round({required Object n, required Object total}) => 'סיבוב ${n} מתוך ${total}';
+	@override String get seventh => 'הסיבוב השביעי';
+	@override String get spoke => 'ששש! אף מילה';
+	@override String get tooSoon => 'חכו לפקודת יהושע';
+	@override String get wait => 'אין קול… חכו ליהושע';
+	@override String get shout => 'הריעו! החזיקו אצבע';
+	@override String get broken => 'השופרות כבר לא יחד';
+	@override String get unison => 'התאמת השופרות';
+	@override String get sound => 'לתקוע בשופר';
+	@override String get won => 'החומה נפלה';
+	@override String get lost => 'חזרו אל הקצב';
+	@override String get lostText => 'השופרות כבר לא תקעו יחד. הקשיבו לצעדי העם ותקעו איתם.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$he extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$he._(TranslationsHe root) : this._root = root, super.internal(root);
+
+	final TranslationsHe _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'שני הצבאות עומדים זה מול זה…';
+	@override String get how => 'בחרו חמש אבנים חלקות. אחר כך החזיקו את האצבע על המסך כדי לסובב את הקלע, כוונו אל מצח הענק ושחררו.';
+	@override String get start => 'לרדת אל הנחל';
+	@override String get choose => 'בחרו חמש אבנים חלקות';
+	@override String get rough => 'זאת מחוספסת: היא תעוף עקום';
+	@override String get hold => 'החזיקו את האצבע כדי לסובב את הקלע';
+	@override String get aim => 'כוונו אל המצח ושחררו';
+	@override String get dodge => 'החליקו הצידה כדי להתחמק מהכידון';
+	@override String get shield => 'המגן! חכו שיזוז הצידה';
+	@override String get armour => 'השריון! כוונו אל המצח';
+	@override String get missed => 'לא פגעתם';
+	@override String get hit => 'פגיעה! זוזו כשהוא מטיל את הכידון';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n,
+		one: 'נשארה אבן אחת',
+		two: 'נשארו שתי אבנים',
+		other: 'נשארו ${n} אבנים',
+	);
+	@override String get won => 'גוליית נפל';
+	@override String get lost => 'קום, דוד';
+	@override String get lostStones => 'נגמרו האבנים';
+	@override String get lostText => 'לא בחרב ובחנית מושיע יהוה. קחו שוב את הקלע.';
+	@override String get again => 'להילחם בגוליית';
 }
 
 // Path: tour.steps.homeDay
@@ -10257,6 +10433,122 @@ extension on TranslationsHe {
 			'games.journey.open' => ({required Object place}) => '${place}, שלב למשחק',
 			'games.journey.done' => ({required Object place}) => '${place}, שלב שהושלם',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} מתוך ${total}',
+			'games.crossing.title' => 'חציית הים',
+			'games.crossing.how' => 'החליקו ימינה או שמאלה כדי להחליף מסלול, למעלה כדי לקפוץ. אספו את מילות הפסוק לפי הסדר.',
+			'games.crossing.start' => 'לחצות את הים',
+			'games.crossing.opening' => 'הים נפתח…',
+			'games.crossing.wrong' => 'זה לא ההמשך',
+			'games.crossing.missed' => 'המילה תחזור בהמשך',
+			'games.crossing.arrived' => 'הגדה השנייה',
+			'games.crossing.again' => 'לחצות שוב',
+			'games.crossing.fallen' => 'הריצה נגמרת כאן',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'חלקי הפסוק שנמצאו: ${n} מתוך ${total}',
+			'games.battles.title' => 'קרבות ישראל',
+			'games.battles.card' => 'חוו את קרבות התנ״ך בתלת־ממד',
+			'games.battles.subtitle' => 'עשרה קרבות שבהם יהוה נלחם למען עמו',
+			'games.battles.names.redSea' => 'ים סוף',
+			'games.battles.names.amalek' => 'הידיים המורמות',
+			'games.battles.names.jericho' => 'חומות יריחו',
+			'games.battles.names.gibeon' => 'השמש שעמדה מלכת',
+			'games.battles.names.kishon' => 'מרכבות סיסרא',
+			'games.battles.names.gideon' => 'שלוש מאות אנשי גדעון',
+			'games.battles.names.jonathan' => 'יונתן ונושא כליו',
+			'games.battles.names.goliath' => 'דוד וגוליית',
+			'games.battles.names.jehoshaphat' => 'המשוררים של יהושפט',
+			'games.battles.names.nehemiah' => 'חומת נחמיה',
+			'games.battles.places.redSea' => 'על שפת הים',
+			'games.battles.places.amalek' => 'רפידים',
+			'games.battles.places.jericho' => 'יריחו',
+			'games.battles.places.gibeon' => 'גבעון',
+			'games.battles.places.kishon' => 'נחל קישון',
+			'games.battles.places.gideon' => 'עמק גבעת המורה',
+			'games.battles.places.jonathan' => 'מכמש',
+			'games.battles.places.goliath' => 'עמק האלה',
+			'games.battles.places.jehoshaphat' => 'מדבר תקוע',
+			'games.battles.places.nehemiah' => 'ירושלים',
+			'games.battles.stories.redSea' => 'פרעה מגיע עם כל מרכבותיו, והים חוסם את הדרך. משה נוטה את ידו: יהוה פותח דרך בין המים.',
+			'games.battles.stories.amalek' => 'עמלק תוקף במדבר. יהושע נלחם במישור; בראש הגבעה, אהרן וחור תומכים בידי משה.',
+			'games.battles.stories.jericho' => 'העיר סגורה וחומותיה גבוהות. שבעה ימים העם צועד סביבה, ואז מריע בקול גדול.',
+			'games.battles.stories.gibeon' => 'חמישה מלכים עולים על גבעון. יהושע צועד כל הלילה, והשמש עומדת מלכת עד הניצחון.',
+			'games.battles.stories.kishon' => 'לסיסרא תשע מאות מרכבות ברזל. דבורה קוראת לברק, ונחל קישון גורף את המרכבות.',
+			'games.battles.stories.gideon' => 'הם היו שלושים ושניים אלף; יהוה השאיר רק שלוש מאות, עם שופרות, כדים ולפידים.',
+			'games.battles.stories.jonathan' => 'שני אנשים לבדם מטפסים על הסלע אל מוצב הפלשתים. אין ליהוה מעצור להושיע, ברב או במעט.',
+			'games.battles.stories.goliath' => 'כבר ארבעים יום ענק מתגרה בצבא ישראל, ואיש אינו מעז לצאת. רועה צעיר מתקדם עם הקלע שלו.',
+			'games.battles.stories.jehoshaphat' => 'שלושה צבאות עולים על יהודה. המלך מעמיד את המשוררים לפני החיילים, והם מהללים את יהוה.',
+			'games.battles.stories.nehemiah' => 'האויבים רוצים לעצור את המלאכה. כל אחד בונה ביד אחת ומחזיק את נשקו בשנייה.',
+			'games.battles.fight' => 'להילחם',
+			'games.battles.again' => 'להילחם שוב',
+			'games.battles.next' => 'הקרב הבא',
+			'games.battles.map' => 'הצגת המפה',
+			'games.battles.soon' => 'בקרוב',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} מתוך ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'קודם נצחו בקרב ”${name}“.',
+			'games.battles.soonText' => 'הקרב הזה יגיע בקרוב.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, קרב פתוח',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, קרב שניצחתם בו',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, קרב נעול',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, בקרוב',
+			'games.battles.amalek.opening' => 'משה עולה אל ראש הגבעה…',
+			'games.battles.amalek.how' => 'הניחו אצבע בכל צד כדי להרים את ידי משה. יד מורמת מקדמת את ישראל; יד שיורדת מניחה לעמלק להתקדם. תנו לזרוע לנוח לפני שתיפול.',
+			'games.battles.amalek.start' => 'עלו אל הגבעה',
+			'games.battles.amalek.hold' => 'החזיקו אצבע בכל צד',
+			'games.battles.amalek.rest' => 'הזרוע נחלשת: שחררו אותה לרגע',
+			'games.battles.amalek.spent' => 'הזרוע הזאת לא יכולה עוד',
+			'games.battles.amalek.chargeLeft' => 'עמלק מסתער משמאל',
+			'games.battles.amalek.chargeRight' => 'עמלק מסתער מימין',
+			'games.battles.amalek.last' => 'הסתערות אחרונה: הרימו את שתי הידיים!',
+			'games.battles.amalek.broken' => 'השורה נסוגה, ויהושע מאחד אותה',
+			'games.battles.amalek.upheld' => 'אהרן וחור תומכים בידיו',
+			'games.battles.amalek.day' => 'השמש יורדת, החזיקו עד שתשקע',
+			'games.battles.amalek.leftHand' => 'ידו השמאלית של משה',
+			'games.battles.amalek.rightHand' => 'ידו הימנית של משה',
+			'games.battles.amalek.won' => 'עמלק הובס',
+			'games.battles.amalek.lost' => 'הרימו שוב את הידיים',
+			'games.battles.amalek.lostText' => 'ידיו היו כבדות, וישראל נסוג. תנו לזרוע אחת לנוח בזמן שהאחרת מחזיקה.',
+			'games.battles.jericho.opening' => 'השחר עולה על יריחו…',
+			'games.battles.jericho.how' => 'געו במסך כשתו זהוב מגיע אל העיגול: שבעת השופרות תוקעים יחד. החזיקו אצבע על תו ארוך. בזמן השתיקה אל תיגעו בדבר.',
+			'games.battles.jericho.start' => 'לצאת לדרך',
+			'games.battles.jericho.touch' => 'געו כשהתו מגיע אל העיגול',
+			'games.battles.jericho.hold' => 'החזיקו אצבע עד הסוף',
+			'games.battles.jericho.silence' => 'שתיקה: אף מילה',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'סיבוב ${n} מתוך ${total}',
+			'games.battles.jericho.seventh' => 'הסיבוב השביעי',
+			'games.battles.jericho.spoke' => 'ששש! אף מילה',
+			'games.battles.jericho.tooSoon' => 'חכו לפקודת יהושע',
+			'games.battles.jericho.wait' => 'אין קול… חכו ליהושע',
+			'games.battles.jericho.shout' => 'הריעו! החזיקו אצבע',
+			'games.battles.jericho.broken' => 'השופרות כבר לא יחד',
+			'games.battles.jericho.unison' => 'התאמת השופרות',
+			'games.battles.jericho.sound' => 'לתקוע בשופר',
+			'games.battles.jericho.won' => 'החומה נפלה',
+			'games.battles.jericho.lost' => 'חזרו אל הקצב',
+			'games.battles.jericho.lostText' => 'השופרות כבר לא תקעו יחד. הקשיבו לצעדי העם ותקעו איתם.',
+			'games.battles.goliath.opening' => 'שני הצבאות עומדים זה מול זה…',
+			'games.battles.goliath.how' => 'בחרו חמש אבנים חלקות. אחר כך החזיקו את האצבע על המסך כדי לסובב את הקלע, כוונו אל מצח הענק ושחררו.',
+			'games.battles.goliath.start' => 'לרדת אל הנחל',
+			'games.battles.goliath.choose' => 'בחרו חמש אבנים חלקות',
+			'games.battles.goliath.rough' => 'זאת מחוספסת: היא תעוף עקום',
+			'games.battles.goliath.hold' => 'החזיקו את האצבע כדי לסובב את הקלע',
+			'games.battles.goliath.aim' => 'כוונו אל המצח ושחררו',
+			'games.battles.goliath.dodge' => 'החליקו הצידה כדי להתחמק מהכידון',
+			'games.battles.goliath.shield' => 'המגן! חכו שיזוז הצידה',
+			'games.battles.goliath.armour' => 'השריון! כוונו אל המצח',
+			'games.battles.goliath.missed' => 'לא פגעתם',
+			'games.battles.goliath.hit' => 'פגיעה! זוזו כשהוא מטיל את הכידון',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'נשארה אבן אחת', two: 'נשארו שתי אבנים', other: 'נשארו ${n} אבנים', ), 
+			'games.battles.goliath.won' => 'גוליית נפל',
+			'games.battles.goliath.lost' => 'קום, דוד',
+			'games.battles.goliath.lostStones' => 'נגמרו האבנים',
+			'games.battles.goliath.lostText' => 'לא בחרב ובחנית מושיע יהוה. קחו שוב את הקלע.',
+			'games.battles.goliath.again' => 'להילחם בגוליית',
+			'games.battles.pause' => 'השהיה',
+			'games.battles.mute' => 'השתקת הצליל',
+			'games.battles.unmute' => 'הפעלת הצליל',
+			'games.battles.paused' => 'מושהה',
+			'games.battles.resume' => 'המשך',
+			'games.battles.unsupported' => 'המשחק הזה לא עובד בטלפון הזה',
+			'games.battles.unsupportedText' => ({required Object game}) => 'השבב הגרפי שלו לא יכול לצייר את הסצנה הזאת בתלת־ממד. ”${game}“ עובד בכל טלפון.',
+			'games.battles.openOther' => ({required Object game}) => 'פתיחת ”${game}“',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('he'))(n, one: 'לב אחד', two: 'שני לבבות', other: '${n} לבבות', ), 
 			'sheetImport.title' => 'ייבוא מ-Excel',
 			'sheetImport.intro' => 'מלא את הימים הקודמים שלך בבת אחת: קובץ Excel, שורה אחת לכל יום. יום שכבר יש לו דוח לא יוחלף לעולם.',
@@ -10368,6 +10660,8 @@ extension on TranslationsHe {
 			'tour.steps.hymnsBook.title' => 'השירון',
 			'tour.steps.hymnsBook.text' => 'החלק את הכריכה או הקש על שמה כדי להחליף שירון. הכול עובד במצב לא מקוון.',
 			'tour.steps.hymnsNumber.title' => 'עבור למספר',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsNumber.text' => 'הקלד את המספר שהוכרז בשירות, והשיר נפתח.',
 			'tour.steps.hymnsSearch.title' => 'חיפוש',
 			'tour.steps.hymnsSearch.text' => 'מצא שיר לפי הכותרת או כמה מילים מהמילים שלו.',

@@ -141,7 +141,7 @@ abstract class _$AppUpdate extends $AsyncNotifier<AppUpdateStatus> {
   FutureOr<AppUpdateStatus> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<AppUpdateStatus>, AppUpdateStatus>;
     final element =
         ref.element
@@ -151,6 +151,6 @@ abstract class _$AppUpdate extends $AsyncNotifier<AppUpdateStatus> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

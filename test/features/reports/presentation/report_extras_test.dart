@@ -292,38 +292,36 @@ void main() {
       expect(app.preferences.getBool('reminder_enabled'), isFalse);
     });
 
-    testWidgets(
-      'on iPhone the time turns on the iOS wheel, in 24 hours',
-      (tester) async {
-        final app = await pumpApp(
-          tester,
-          token: 't',
-          initialPreferences: {'reminder_enabled': true, 'reminder_time': 1290},
-        );
-        await openSettings(tester);
-        await tester.pumpAndSettle();
-        await scrollTo(tester, find.text('Rappel du soir'));
-        await tester.tap(find.text('Rappel du soir'));
-        await tester.pumpAndSettle();
-        // the time row of the sheet (Plus shows it too, behind)
-        await tester.tap(find.text('21:30').last);
-        await tester.pumpAndSettle();
+    testWidgets('on iPhone the time turns on the iOS wheel, in 24 hours', (
+      tester,
+    ) async {
+      final app = await pumpApp(
+        tester,
+        token: 't',
+        initialPreferences: {'reminder_enabled': true, 'reminder_time': 1290},
+      );
+      await openSettings(tester);
+      await tester.pumpAndSettle();
+      await scrollTo(tester, find.text('Rappel du soir'));
+      await tester.tap(find.text('Rappel du soir'));
+      await tester.pumpAndSettle();
+      // the time row of the sheet (Plus shows it too, behind)
+      await tester.tap(find.text('21:30').last);
+      await tester.pumpAndSettle();
 
-        final wheel = find.byType(CupertinoDatePicker);
-        expect(wheel, findsOneWidget);
-        expect(tester.widget<CupertinoDatePicker>(wheel).use24hFormat, isTrue);
-        tester
-            .widget<CupertinoDatePicker>(wheel)
-            .onDateTimeChanged(DateTime(2000, 1, 1, 20, 45));
-        await tester.tap(find.text('OK'));
-        await tester.pumpAndSettle();
+      final wheel = find.byType(CupertinoDatePicker);
+      expect(wheel, findsOneWidget);
+      expect(tester.widget<CupertinoDatePicker>(wheel).use24hFormat, isTrue);
+      tester
+          .widget<CupertinoDatePicker>(wheel)
+          .onDateTimeChanged(DateTime(2000, 1, 1, 20, 45));
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
 
-        expect(app.preferences.getInt('reminder_time'), 20 * 60 + 45);
-        expect(app.notifications.planned.last.at.hour, 20);
-        expect(app.notifications.planned.last.at.minute, 45);
-      },
-      variant: TargetPlatformVariant.only(TargetPlatform.iOS),
-    );
+      expect(app.preferences.getInt('reminder_time'), 20 * 60 + 45);
+      expect(app.notifications.planned.last.at.hour, 20);
+      expect(app.notifications.planned.last.at.minute, 45);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
     testWidgets("a tapped reminder opens the day's report", (tester) async {
       final app = await pumpApp(tester, token: 't');

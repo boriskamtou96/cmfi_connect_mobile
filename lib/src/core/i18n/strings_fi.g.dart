@@ -2718,6 +2718,8 @@ class _Translations$games$fi extends Translations$games$fr {
 	@override String get flightNext => 'Toinen jae';
 	@override String get flightDone => 'Valmis';
 	@override late final _Translations$games$journey$fi journey = _Translations$games$journey$fi._(_root);
+	@override late final _Translations$games$crossing$fi crossing = _Translations$games$crossing$fi._(_root);
+	@override late final _Translations$games$battles$fi battles = _Translations$games$battles$fi._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
 		one: '${n} sydän',
 		other: '${n} sydäntä',
@@ -5488,6 +5490,96 @@ class _Translations$games$journey$fi extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n}/${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$fi extends Translations$games$crossing$fr {
+	_Translations$games$crossing$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Meren halki';
+	@override String get how => 'Pyyhkäise vasemmalle tai oikealle vaihtaaksesi kaistaa, ylös hypätäksesi. Kerää jakeen sanat järjestyksessä.';
+	@override String get start => 'Ylitä meri';
+	@override String get opening => 'Meri avautuu…';
+	@override String get wrong => 'Tämä ei ole jatkoa';
+	@override String get missed => 'Sana tulee vielä vastaan';
+	@override String get arrived => 'Toinen ranta';
+	@override String get again => 'Ylitä uudelleen';
+	@override String get fallen => 'Juoksu päättyy tähän';
+	@override String found({required Object n, required Object total}) => 'Löydetyt jakeen osat: ${n}/${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$fi extends Translations$games$battles$fr {
+	_Translations$games$battles$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Israelin taistelut';
+	@override String get card => 'Koe Raamatun taistelut 3D:nä';
+	@override String get subtitle => 'Kymmenen taistelua, joissa HERRA sotii kansansa puolesta';
+	@override Map<String, String> get names => {
+		'redSea': 'Punainenmeri',
+		'amalek': 'Kohotetut kädet',
+		'jericho': 'Jerikon muurit',
+		'gibeon': 'Aurinko pysähtyi',
+		'kishon': 'Siiseran vaunut',
+		'gideon': 'Gideonin kolmesataa',
+		'jonathan': 'Joonatan ja aseenkantaja',
+		'goliath': 'Daavid ja Goljat',
+		'jehoshaphat': 'Joosafatin laulajat',
+		'nehemiah': 'Nehemian muuri',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'Meren rannalla',
+		'amalek': 'Refidim',
+		'jericho': 'Jeriko',
+		'gibeon': 'Gibeon',
+		'kishon': 'Kiisonin puro',
+		'gideon': 'Mooren kukkula',
+		'jonathan': 'Mikmas',
+		'goliath': 'Tammilaakso',
+		'jehoshaphat': 'Tekoan erämaa',
+		'nehemiah': 'Jerusalem',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Farao saapuu kaikkine vaunuineen, ja meri sulkee tien. Mooses ojentaa kätensä, ja HERRA avaa tien vesien keskelle.',
+		'amalek': 'Amalek hyökkää erämaassa. Joosua taistelee tasangolla, ja kukkulalla Aaron ja Huur kannattelevat Mooseksen käsiä.',
+		'jericho': 'Kaupunki on suljettu, ja sen muurit ovat korkeat. Seitsemän päivää kansa kiertää sitä, ja sitten se huutaa.',
+		'gibeon': 'Viisi kuningasta hyökkää Gibeonia vastaan. Joosua marssii koko yön, ja aurinko pysyy paikallaan voittoon asti.',
+		'kishon': 'Siiseralla on yhdeksänsataa rautavaunua. Debora kutsuu Baarakin, ja Kiisonin puro vie vaunut mennessään.',
+		'gideon': 'Heitä oli kolmekymmentäkaksituhatta, mutta HERRA jättää jäljelle vain kolmesataa, joilla on torvet, ruukut ja soihdut.',
+		'jonathan': 'Kaksi miestä kiipeää yksin kalliolle filistealaisten vartioasemaa kohti. Mikään ei estä HERRAA pelastamasta harvojen kautta yhtä hyvin kuin monien.',
+		'goliath': 'Neljäkymmentä päivää jättiläinen on pilkannut Israelin sotajoukkoa, eikä kukaan uskalla häntä vastaan. Nuori paimen astuu esiin linko kädessään.',
+		'jehoshaphat': 'Kolme sotajoukkoa marssii Juudaa vastaan. Kuningas asettaa laulajat sotilaiden eteen, ja he ylistävät HERRAA.',
+		'nehemiah': 'Viholliset haluavat pysäyttää työn. Jokainen rakentaa toisella kädellä ja pitää toisessa asetta.',
+	};
+	@override String get fight => 'Taistele';
+	@override String get again => 'Taistele uudelleen';
+	@override String get next => 'Seuraava taistelu';
+	@override String get map => 'Katso kartta';
+	@override String get soon => 'Pian';
+	@override String count({required Object n, required Object total}) => '${n}/${total}';
+	@override String lockedText({required Object name}) => 'Voita ensin ”${name}”.';
+	@override String get soonText => 'Tämä taistelu tulee pian.';
+	@override String openLabel({required Object name}) => '${name}, taistelu odottaa';
+	@override String wonLabel({required Object name}) => '${name}, taistelu voitettu';
+	@override String lockedLabel({required Object name}) => '${name}, taistelu lukittu';
+	@override String soonLabel({required Object name}) => '${name}, pian';
+	@override late final _Translations$games$battles$amalek$fi amalek = _Translations$games$battles$amalek$fi._(_root);
+	@override late final _Translations$games$battles$jericho$fi jericho = _Translations$games$battles$jericho$fi._(_root);
+	@override late final _Translations$games$battles$goliath$fi goliath = _Translations$games$battles$goliath$fi._(_root);
+	@override String get pause => 'Keskeytä';
+	@override String get mute => 'Poista ääni';
+	@override String get unmute => 'Laita ääni päälle';
+	@override String get paused => 'Tauolla';
+	@override String get resume => 'Jatka';
+	@override String get unsupported => 'Tämä peli ei toimi tässä puhelimessa';
+	@override String unsupportedText({required Object game}) => 'Sen grafiikkapiiri ei pysty piirtämään tätä maisemaa 3D:nä. ”${game}” toimii kaikkialla.';
+	@override String openOther({required Object game}) => 'Avaa ”${game}”';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$fi extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$fi._(TranslationsFi root) : this._root = root, super.internal(root);
@@ -6242,6 +6334,89 @@ class _Translations$journey$steps$firstEncouragement$fi extends Translations$jou
 	// Translations
 	@override String get title => 'Rohkaisija';
 	@override String get text => 'Lähetä rohkaiseva sana opetuslapselle.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$fi extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Mooses nousee kukkulalle…';
+	@override String get how => 'Aseta sormi kummallekin puolelle, niin Mooseksen kädet kohoavat. Kohotettu käsi vie Israelia eteenpäin, laskettu käsi päästää Amalekin etenemään. Lepuuta käsivartta, ennen kuin se putoaa.';
+	@override String get start => 'Nouse kukkulalle';
+	@override String get hold => 'Pidä sormi kummallakin puolella';
+	@override String get rest => 'Käsivarsi heikkenee: päästä hetkeksi';
+	@override String get spent => 'Tämä käsivarsi ei jaksa enempää';
+	@override String get chargeLeft => 'Amalek hyökkää vasemmalta';
+	@override String get chargeRight => 'Amalek hyökkää oikealta';
+	@override String get last => 'Viimeinen hyökkäys: kohota molemmat kädet!';
+	@override String get broken => 'Rivi antaa periksi, Joosua kokoaa sen';
+	@override String get upheld => 'Aaron ja Huur kannattelevat hänen käsiään';
+	@override String get day => 'Aurinko laskee, kestä sen laskuun asti';
+	@override String get leftHand => 'Mooseksen vasen käsi';
+	@override String get rightHand => 'Mooseksen oikea käsi';
+	@override String get won => 'Amalek on voitettu';
+	@override String get lost => 'Kohota kädet uudelleen';
+	@override String get lostText => 'Hänen kätensä olivat raskaat, ja Israel perääntyi. Lepuuta toista käsivartta, kun toinen jaksaa.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$fi extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Jerikon yllä valkenee…';
+	@override String get how => 'Kosketa näyttöä, kun kultainen sävel saapuu ympyrään: seitsemän pasuunaa soi yhdessä. Pidä sormi pitkällä sävelellä. Hiljaisuuden aikana älä koske mihinkään.';
+	@override String get start => 'Lähde liikkeelle';
+	@override String get touch => 'Kosketa, kun sävel on ympyrässä';
+	@override String get hold => 'Pidä sormi loppuun asti';
+	@override String get silence => 'Hiljaisuus: ei sanaakaan';
+	@override String round({required Object n, required Object total}) => 'Kierros ${n}/${total}';
+	@override String get seventh => 'Seitsemäs kierros';
+	@override String get spoke => 'Hys! Ei sanaakaan';
+	@override String get tooSoon => 'Odota Joosuan käskyä';
+	@override String get wait => 'Ei ääntäkään… odota Joosuaa';
+	@override String get shout => 'Huuda! Pidä sormi';
+	@override String get broken => 'Pasuunat eivät ole enää yhdessä';
+	@override String get unison => 'Pasuunoiden yhteissointi';
+	@override String get sound => 'Puhalla pasuunaan';
+	@override String get won => 'Muuri on sortunut';
+	@override String get lost => 'Löydä askel uudelleen';
+	@override String get lostText => 'Pasuunat eivät enää soineet yhdessä. Kuuntele kansan askelia ja puhalla niiden tahdissa.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$fi extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Sotajoukot seisovat vastakkain…';
+	@override String get how => 'Valitse viisi sileää kiveä. Pidä sitten sormi näytöllä, niin linko pyörii, tähtää jättiläisen otsaan ja päästä irti.';
+	@override String get start => 'Laskeudu purolle';
+	@override String get choose => 'Valitse viisi sileää kiveä';
+	@override String get rough => 'Tämä on karhea: se lentäisi vinoon';
+	@override String get hold => 'Pidä sormi näytöllä, niin linko pyörii';
+	@override String get aim => 'Tähtää otsaan ja päästä irti';
+	@override String get dodge => 'Pyyhkäise sivulle ja väistä keihäs';
+	@override String get shield => 'Kilpi! Odota, että se siirtyy';
+	@override String get armour => 'Haarniska! Tähtää otsaan';
+	@override String get missed => 'Ohi';
+	@override String get hit => 'Osuma! Vaihda paikkaa, kun hän heittää';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: 'Yksi kivi jäljellä',
+		other: '${n} kiveä jäljellä',
+	);
+	@override String get won => 'Goljat on kaatunut';
+	@override String get lost => 'Nouse, Daavid';
+	@override String get lostStones => 'Kivet loppuivat';
+	@override String get lostText => 'HERRA ei pelasta miekalla eikä keihäällä. Tartu taas linkoosi.';
+	@override String get again => 'Kohtaa Goljat';
 }
 
 // Path: tour.steps.homeDay
@@ -10081,6 +10256,122 @@ extension on TranslationsFi {
 			'games.journey.open' => ({required Object place}) => '${place}, pelattava etappi',
 			'games.journey.done' => ({required Object place}) => '${place}, etappi suoritettu',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n}/${total}',
+			'games.crossing.title' => 'Meren halki',
+			'games.crossing.how' => 'Pyyhkäise vasemmalle tai oikealle vaihtaaksesi kaistaa, ylös hypätäksesi. Kerää jakeen sanat järjestyksessä.',
+			'games.crossing.start' => 'Ylitä meri',
+			'games.crossing.opening' => 'Meri avautuu…',
+			'games.crossing.wrong' => 'Tämä ei ole jatkoa',
+			'games.crossing.missed' => 'Sana tulee vielä vastaan',
+			'games.crossing.arrived' => 'Toinen ranta',
+			'games.crossing.again' => 'Ylitä uudelleen',
+			'games.crossing.fallen' => 'Juoksu päättyy tähän',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Löydetyt jakeen osat: ${n}/${total}',
+			'games.battles.title' => 'Israelin taistelut',
+			'games.battles.card' => 'Koe Raamatun taistelut 3D:nä',
+			'games.battles.subtitle' => 'Kymmenen taistelua, joissa HERRA sotii kansansa puolesta',
+			'games.battles.names.redSea' => 'Punainenmeri',
+			'games.battles.names.amalek' => 'Kohotetut kädet',
+			'games.battles.names.jericho' => 'Jerikon muurit',
+			'games.battles.names.gibeon' => 'Aurinko pysähtyi',
+			'games.battles.names.kishon' => 'Siiseran vaunut',
+			'games.battles.names.gideon' => 'Gideonin kolmesataa',
+			'games.battles.names.jonathan' => 'Joonatan ja aseenkantaja',
+			'games.battles.names.goliath' => 'Daavid ja Goljat',
+			'games.battles.names.jehoshaphat' => 'Joosafatin laulajat',
+			'games.battles.names.nehemiah' => 'Nehemian muuri',
+			'games.battles.places.redSea' => 'Meren rannalla',
+			'games.battles.places.amalek' => 'Refidim',
+			'games.battles.places.jericho' => 'Jeriko',
+			'games.battles.places.gibeon' => 'Gibeon',
+			'games.battles.places.kishon' => 'Kiisonin puro',
+			'games.battles.places.gideon' => 'Mooren kukkula',
+			'games.battles.places.jonathan' => 'Mikmas',
+			'games.battles.places.goliath' => 'Tammilaakso',
+			'games.battles.places.jehoshaphat' => 'Tekoan erämaa',
+			'games.battles.places.nehemiah' => 'Jerusalem',
+			'games.battles.stories.redSea' => 'Farao saapuu kaikkine vaunuineen, ja meri sulkee tien. Mooses ojentaa kätensä, ja HERRA avaa tien vesien keskelle.',
+			'games.battles.stories.amalek' => 'Amalek hyökkää erämaassa. Joosua taistelee tasangolla, ja kukkulalla Aaron ja Huur kannattelevat Mooseksen käsiä.',
+			'games.battles.stories.jericho' => 'Kaupunki on suljettu, ja sen muurit ovat korkeat. Seitsemän päivää kansa kiertää sitä, ja sitten se huutaa.',
+			'games.battles.stories.gibeon' => 'Viisi kuningasta hyökkää Gibeonia vastaan. Joosua marssii koko yön, ja aurinko pysyy paikallaan voittoon asti.',
+			'games.battles.stories.kishon' => 'Siiseralla on yhdeksänsataa rautavaunua. Debora kutsuu Baarakin, ja Kiisonin puro vie vaunut mennessään.',
+			'games.battles.stories.gideon' => 'Heitä oli kolmekymmentäkaksituhatta, mutta HERRA jättää jäljelle vain kolmesataa, joilla on torvet, ruukut ja soihdut.',
+			'games.battles.stories.jonathan' => 'Kaksi miestä kiipeää yksin kalliolle filistealaisten vartioasemaa kohti. Mikään ei estä HERRAA pelastamasta harvojen kautta yhtä hyvin kuin monien.',
+			'games.battles.stories.goliath' => 'Neljäkymmentä päivää jättiläinen on pilkannut Israelin sotajoukkoa, eikä kukaan uskalla häntä vastaan. Nuori paimen astuu esiin linko kädessään.',
+			'games.battles.stories.jehoshaphat' => 'Kolme sotajoukkoa marssii Juudaa vastaan. Kuningas asettaa laulajat sotilaiden eteen, ja he ylistävät HERRAA.',
+			'games.battles.stories.nehemiah' => 'Viholliset haluavat pysäyttää työn. Jokainen rakentaa toisella kädellä ja pitää toisessa asetta.',
+			'games.battles.fight' => 'Taistele',
+			'games.battles.again' => 'Taistele uudelleen',
+			'games.battles.next' => 'Seuraava taistelu',
+			'games.battles.map' => 'Katso kartta',
+			'games.battles.soon' => 'Pian',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n}/${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Voita ensin ”${name}”.',
+			'games.battles.soonText' => 'Tämä taistelu tulee pian.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, taistelu odottaa',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, taistelu voitettu',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, taistelu lukittu',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, pian',
+			'games.battles.amalek.opening' => 'Mooses nousee kukkulalle…',
+			'games.battles.amalek.how' => 'Aseta sormi kummallekin puolelle, niin Mooseksen kädet kohoavat. Kohotettu käsi vie Israelia eteenpäin, laskettu käsi päästää Amalekin etenemään. Lepuuta käsivartta, ennen kuin se putoaa.',
+			'games.battles.amalek.start' => 'Nouse kukkulalle',
+			'games.battles.amalek.hold' => 'Pidä sormi kummallakin puolella',
+			'games.battles.amalek.rest' => 'Käsivarsi heikkenee: päästä hetkeksi',
+			'games.battles.amalek.spent' => 'Tämä käsivarsi ei jaksa enempää',
+			'games.battles.amalek.chargeLeft' => 'Amalek hyökkää vasemmalta',
+			'games.battles.amalek.chargeRight' => 'Amalek hyökkää oikealta',
+			'games.battles.amalek.last' => 'Viimeinen hyökkäys: kohota molemmat kädet!',
+			'games.battles.amalek.broken' => 'Rivi antaa periksi, Joosua kokoaa sen',
+			'games.battles.amalek.upheld' => 'Aaron ja Huur kannattelevat hänen käsiään',
+			'games.battles.amalek.day' => 'Aurinko laskee, kestä sen laskuun asti',
+			'games.battles.amalek.leftHand' => 'Mooseksen vasen käsi',
+			'games.battles.amalek.rightHand' => 'Mooseksen oikea käsi',
+			'games.battles.amalek.won' => 'Amalek on voitettu',
+			'games.battles.amalek.lost' => 'Kohota kädet uudelleen',
+			'games.battles.amalek.lostText' => 'Hänen kätensä olivat raskaat, ja Israel perääntyi. Lepuuta toista käsivartta, kun toinen jaksaa.',
+			'games.battles.jericho.opening' => 'Jerikon yllä valkenee…',
+			'games.battles.jericho.how' => 'Kosketa näyttöä, kun kultainen sävel saapuu ympyrään: seitsemän pasuunaa soi yhdessä. Pidä sormi pitkällä sävelellä. Hiljaisuuden aikana älä koske mihinkään.',
+			'games.battles.jericho.start' => 'Lähde liikkeelle',
+			'games.battles.jericho.touch' => 'Kosketa, kun sävel on ympyrässä',
+			'games.battles.jericho.hold' => 'Pidä sormi loppuun asti',
+			'games.battles.jericho.silence' => 'Hiljaisuus: ei sanaakaan',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Kierros ${n}/${total}',
+			'games.battles.jericho.seventh' => 'Seitsemäs kierros',
+			'games.battles.jericho.spoke' => 'Hys! Ei sanaakaan',
+			'games.battles.jericho.tooSoon' => 'Odota Joosuan käskyä',
+			'games.battles.jericho.wait' => 'Ei ääntäkään… odota Joosuaa',
+			'games.battles.jericho.shout' => 'Huuda! Pidä sormi',
+			'games.battles.jericho.broken' => 'Pasuunat eivät ole enää yhdessä',
+			'games.battles.jericho.unison' => 'Pasuunoiden yhteissointi',
+			'games.battles.jericho.sound' => 'Puhalla pasuunaan',
+			'games.battles.jericho.won' => 'Muuri on sortunut',
+			'games.battles.jericho.lost' => 'Löydä askel uudelleen',
+			'games.battles.jericho.lostText' => 'Pasuunat eivät enää soineet yhdessä. Kuuntele kansan askelia ja puhalla niiden tahdissa.',
+			'games.battles.goliath.opening' => 'Sotajoukot seisovat vastakkain…',
+			'games.battles.goliath.how' => 'Valitse viisi sileää kiveä. Pidä sitten sormi näytöllä, niin linko pyörii, tähtää jättiläisen otsaan ja päästä irti.',
+			'games.battles.goliath.start' => 'Laskeudu purolle',
+			'games.battles.goliath.choose' => 'Valitse viisi sileää kiveä',
+			'games.battles.goliath.rough' => 'Tämä on karhea: se lentäisi vinoon',
+			'games.battles.goliath.hold' => 'Pidä sormi näytöllä, niin linko pyörii',
+			'games.battles.goliath.aim' => 'Tähtää otsaan ja päästä irti',
+			'games.battles.goliath.dodge' => 'Pyyhkäise sivulle ja väistä keihäs',
+			'games.battles.goliath.shield' => 'Kilpi! Odota, että se siirtyy',
+			'games.battles.goliath.armour' => 'Haarniska! Tähtää otsaan',
+			'games.battles.goliath.missed' => 'Ohi',
+			'games.battles.goliath.hit' => 'Osuma! Vaihda paikkaa, kun hän heittää',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: 'Yksi kivi jäljellä', other: '${n} kiveä jäljellä', ), 
+			'games.battles.goliath.won' => 'Goljat on kaatunut',
+			'games.battles.goliath.lost' => 'Nouse, Daavid',
+			'games.battles.goliath.lostStones' => 'Kivet loppuivat',
+			'games.battles.goliath.lostText' => 'HERRA ei pelasta miekalla eikä keihäällä. Tartu taas linkoosi.',
+			'games.battles.goliath.again' => 'Kohtaa Goljat',
+			'games.battles.pause' => 'Keskeytä',
+			'games.battles.mute' => 'Poista ääni',
+			'games.battles.unmute' => 'Laita ääni päälle',
+			'games.battles.paused' => 'Tauolla',
+			'games.battles.resume' => 'Jatka',
+			'games.battles.unsupported' => 'Tämä peli ei toimi tässä puhelimessa',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Sen grafiikkapiiri ei pysty piirtämään tätä maisemaa 3D:nä. ”${game}” toimii kaikkialla.',
+			'games.battles.openOther' => ({required Object game}) => 'Avaa ”${game}”',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} sydän', other: '${n} sydäntä', ), 
 			'sheetImport.title' => 'Tuo Excelistä',
 			'sheetImport.intro' => 'Täytä menneet päiväsi kerralla: Excel-tiedosto, yksi rivi päivää kohden. Päivää, jolla on jo raportti, ei koskaan korvata.',
@@ -10194,6 +10485,8 @@ extension on TranslationsFi {
 			'tour.steps.hymnsNumber.title' => 'Siirry numeroon',
 			'tour.steps.hymnsNumber.text' => 'Kirjoita jumalanpalveluksessa ilmoitettu numero, niin virsi aukeaa.',
 			'tour.steps.hymnsSearch.title' => 'Haku',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsSearch.text' => 'Löydä virsi nimen tai muutaman sanan perusteella.',
 			'tour.steps.hymnsViews.title' => 'Suosikit ja viimeisimmät',
 			'tour.steps.hymnsViews.text' => 'Napauta virren tähteä säilyttääksesi sen; viimeksi laulamasi odottavat täällä.',

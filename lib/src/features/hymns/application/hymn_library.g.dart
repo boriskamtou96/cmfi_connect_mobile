@@ -48,7 +48,7 @@ abstract class _$HymnLibrary extends $AsyncNotifier<List<HymnBook>> {
   FutureOr<List<HymnBook>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<List<HymnBook>>, List<HymnBook>>;
     final element =
         ref.element
@@ -58,7 +58,7 @@ abstract class _$HymnLibrary extends $AsyncNotifier<List<HymnBook>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -107,7 +107,7 @@ abstract class _$SelectedHymnBookCode extends $Notifier<String?> {
   String? build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<String?, String?>;
     final element =
         ref.element
@@ -117,7 +117,7 @@ abstract class _$SelectedHymnBookCode extends $Notifier<String?> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 

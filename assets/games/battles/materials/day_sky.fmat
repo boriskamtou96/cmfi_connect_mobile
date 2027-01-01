@@ -1,0 +1,31 @@
+// The end of an afternoon over the valley of Elah: the sun is behind us.
+material {
+  name: "DaySky",
+  parameters: [
+    { name: "t", type: float, default: 0.0 },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+sky {
+  vec3 Sky(vec3 direction) {
+    float t = material_params.t;
+    vec3 d = normalize(direction);
+    float h = max(d.y, 0.0);
+    vec3 c = mix(vec3(0.98, 0.72, 0.45), vec3(0.42, 0.57, 0.74), smoothstep(0.0, 0.20, h));
+    c = mix(c, vec3(0.10, 0.24, 0.52), smoothstep(0.12, 0.85, h));
+    // long clouds, lit from our side, rosy underneath
+    vec2 p = d.xz / (h + 0.16);
+    float n1 = texture(foam, p * vec2(0.060, 0.110) + vec2(0.0016, 0.0) * t).b;
+    float n2 = texture(foam, p * vec2(0.17, 0.31) + vec2(0.0035, 0.001) * t + 0.35 * n1).b;
+    float n3 = texture(foam, p * vec2(0.47, 0.90) + vec2(0.006, 0.0) * t).b;
+    float n = n1 * 0.55 + n2 * 0.31 + n3 * 0.16;
+    float cloud = smoothstep(0.50, 0.70, n) * smoothstep(0.015, 0.16, h);
+    float thick = smoothstep(0.55, 0.80, n);
+    vec3 lit = mix(vec3(1.05, 0.86, 0.68), vec3(0.70, 0.56, 0.58), thick);
+    c = mix(c, lit, cloud * 0.80);
+    // the dust of the evening, low over the hills
+    c = mix(c, vec3(1.0, 0.75, 0.48), 0.45 * exp(-h * 16.0));
+    return c;
+  }
+}

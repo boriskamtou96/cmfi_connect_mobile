@@ -138,7 +138,7 @@ final class GamePlayerSettingsProvider
 }
 
 String _$gamePlayerSettingsHash() =>
-    r'8f82be720d25e53b8f2e6263cef26c86fd6e6e27';
+    r'237788bfe130d731f09e9f76e2e432abc7a9cc04';
 
 /// The choices of the player. To appear in the leaderboard or not is theirs:
 /// asked the first time they open it, changed whenever they want.
@@ -147,7 +147,7 @@ abstract class _$GamePlayerSettings extends $AsyncNotifier<void> {
   FutureOr<void> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<void>, void>;
     final element =
         ref.element
@@ -157,6 +157,6 @@ abstract class _$GamePlayerSettings extends $AsyncNotifier<void> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

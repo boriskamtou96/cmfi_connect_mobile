@@ -170,25 +170,19 @@ void main() {
   });
 
   // on Android, the text selection would otherwise take the drag
-  testWidgets(
-    'swipe to the next hymn, even starting on the words',
-    (tester) async {
-      await openHymns(tester);
-      await tester.tap(find.text('A Toi la gloire'));
-      await tester.pumpAndSettle();
+  testWidgets('swipe to the next hymn, even starting on the words', (
+    tester,
+  ) async {
+    await openHymns(tester);
+    await tester.tap(find.text('A Toi la gloire'));
+    await tester.pumpAndSettle();
 
-      await tester.fling(
-        find.text('Ô Ressuscité'),
-        const Offset(-300, 0),
-        1000,
-      );
-      await tester.pumpAndSettle();
+    await tester.fling(find.text('Ô Ressuscité'), const Offset(-300, 0), 1000);
+    await tester.pumpAndSettle();
 
-      expect(find.text('N° 2'), findsOneWidget);
-      expect(find.text('EMPEYTAZ.'), findsOneWidget);
-    },
-    variant: TargetPlatformVariant.mobile(),
-  );
+    expect(find.text('N° 2'), findsOneWidget);
+    expect(find.text('EMPEYTAZ.'), findsOneWidget);
+  }, variant: TargetPlatformVariant.mobile());
 
   testWidgets('a long press selects the words, copied line by line', (
     tester,

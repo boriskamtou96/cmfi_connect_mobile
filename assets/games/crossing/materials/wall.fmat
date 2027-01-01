@@ -1,0 +1,208 @@
+// A wall of water of the Red Sea: the sea held upright, flowing down itself.
+material {
+  name: "SeaWall",
+  shading_model: unlit,
+  blending: opaque,
+  culling: none,
+  vertex_displaces_position: true,
+  parameters: [
+    { name: "t", type: float, default: 0.0 },
+    { name: "end", type: float, default: -100000.0 },
+    { name: "fire", type: vec4, default: [0.0, 0.0, -60.0, 1.0] },
+    { name: "whale", type: vec4, default: [-50.0, 6.0, 1.0, 1.0] },
+    { name: "water", type: sampler2D, hint: default_normal },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+vertex {
+  // the shape of the wall: its height, a foot that spreads, a crest that leans
+  // [p]: 1 near us, 0 far away, where the wall has too few points for small waves
+  highp float WallHeight(highp float z, highp float t, highp float p) {
+    highp float open = smoothstep(material_params.end - 6.0, material_params.end + 46.0, z);
+    return 0.15 + open * (12.6 + 1.5 * sin(z * 0.11 + t * 0.21) + 0.8 * sin(z * 0.29 - t * 0.37) + 0.35 * p * sin(z * 0.83 + t * 0.9));
+  }
+  highp vec3 Wall(highp float z0, highp float v, highp float side, highp float t, highp float p) {
+    highp float z = z0 + side * 137.0;
+    highp float y = v * WallHeight(z0 + side * 21.0, t, p);
+    highp float b = 1.0 - v;
+    highp float inward = 1.1 * b * b * b * b + 2.5 * v * v * v * v * v + 0.35 * sin(v * 5.0 + z * 0.2);
+    highp float m = smoothstep(0.0, 0.25, v);
+    highp float wave = 0.62 * sin(z * 0.21 + t * 0.45 + 0.8 * sin(y * 0.31 + t * 0.2)) + 0.36 * (0.4 + 0.6 * p) * sin(z * 0.53 - t * 0.62 + y * 0.42) + 0.17 * p * sin(z * 1.21 + y * 0.93 + t * 1.2) + 0.09 * p * p * sin(z * 2.3 - y * 1.7 + t * 1.9);
+    return vec3(side * (5.9 - inward + wave * (0.35 + 0.65 * m)), y - 0.12, z0);
+  }
+
+  void Vertex(inout VertexInputs vertex) {
+    highp float t = material_params.t;
+    highp float z = vertex.world_position.z;
+    highp float v = vertex.uv.y;
+    highp float c = vertex.color.r * 2.0 - 1.0;
+    highp float p = smoothstep(-62.0, -14.0, vertex.position.z);
+    highp vec3 a = Wall(z, v, c, t, p);
+    highp vec3 dz = Wall(z + 0.25, v, c, t, p) - a;
+    highp vec3 dv = Wall(z, v + 0.02, c, t, p) - a;
+    highp vec3 n = normalize(cross(dz, dv));
+    vertex.world_position = a;
+    vertex.world_normal = n * (n.x * c > 0.0 ? -1.0 : 1.0);
+  }
+}
+
+fragment {
+  // --- the same in every material of the scene ---
+  const vec3 kFire = vec3(1.0, 0.43, 0.12);
+  vec3 SkyColor(vec3 d) {
+    float h = clamp(d.y, 0.0, 1.0);
+    vec3 c = mix(vec3(0.13, 0.10, 0.16), vec3(0.018, 0.040, 0.115), smoothstep(0.0, 0.6, h));
+    float f = max(-d.z, 0.0);
+    return c + vec3(0.55, 0.22, 0.08) * pow(f, 5.0) * exp(-h * 4.5);
+  }
+  // the pillar of fire reflected in a more or less smooth surface
+  float PillarGlow(highp vec3 p, vec3 r, highp vec3 fire, float spread) {
+    highp vec2 to = fire.xz - p.xz;
+    float l = max(length(r.xz), 1e-3);
+    vec2 u = r.xz / l;
+    float a = dot(to, u);
+    float lat = to.x * u.y - to.y * u.x;
+    float y = p.y + r.y / l * a;
+    float w = 2.6 + spread * abs(a);
+    return step(0.0, a) * exp(-lat * lat / (w * w)) * smoothstep(-6.0 - w, 4.0, y) * smoothstep(75.0, 25.0, y);
+  }
+  vec3 Haze(vec3 c, vec3 v, float d, highp vec3 toFire, float strength) {
+    float f = 1.0 - exp(-max(d - 8.0, 0.0) * 0.0105 * strength);
+    float g = max(dot(-v, toFire), 0.0);
+    vec3 b = vec3(0.030, 0.050, 0.092) + kFire * (0.075 * pow(g, 5.0) + 0.34 * pow(g, 36.0));
+    return mix(c, b, f);
+  }
+  float random(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  // fish as silhouettes, deep in the water
+  float Fish(highp vec2 q, float t, float way, float size, float seed) {
+    q.x += way * t * 1.1;
+    vec2 c = vec2(3.4, 1.5) * size;
+    highp vec2 id = floor(q / c);
+    vec2 f = q - (id + 0.5) * c;
+    float r = random(id + seed);
+    if (r < 0.62) return 0.0;
+    f -= (vec2(random(id + 3.1), random(id + 7.7)) - 0.5) * c * 0.45;
+    f.y += 0.05 * size * sin(t * 2.0 + r * 40.0);
+    f /= size * (0.45 + 0.4 * r);
+    f.x *= way;
+    float x = f.x;
+    f.y += 0.07 * sin(x * 5.0 + t * 9.0 + r * 30.0) * smoothstep(-0.2, 0.7, x);
+    float body = 0.17 * sqrt(max(0.0, 1.0 - pow(abs(x + 0.05) / 0.52, 2.0))) * mix(1.0, 0.55, smoothstep(0.0, 0.45, x));
+    float tail = 0.20 * smoothstep(0.38, 0.72, x) * step(x, 0.70);
+    float d = abs(f.y) - max(body, tail);
+    return smoothstep(0.05, -0.02, d);
+  }
+  float Whale(highp vec2 q, vec4 b, float t) {
+    vec2 f = (q - b.xy) / b.w;
+    f.x *= b.z;
+    f.y += 0.35 * sin(f.x * 0.45 - t * 1.1) * smoothstep(-1.0, 5.5, f.x);
+    float x = f.x;
+    float body = 1.15 * pow(max(0.0, 1.0 - pow(abs(x + 1.2) / 5.4, 2.4)), 0.62) * mix(1.0, 0.20, smoothstep(-0.5, 4.2, x));
+    float tail = 0.62 * smoothstep(3.6, 5.3, x) * step(x, 5.2 - 0.6 * abs(f.y));
+    float flipper = 0.0;
+    vec2 g = f - vec2(-2.2, -0.9);
+    g = vec2(g.x * 0.8 + g.y * 0.6, -g.x * 0.6 + g.y * 0.8);
+    flipper = smoothstep(0.12, -0.05, length(g / vec2(0.42, 1.25)) - 1.0);
+    return max(smoothstep(0.18, -0.10, abs(f.y) - max(body, tail)), flipper * 0.9);
+  }
+
+  void Surface(inout MaterialInputs material) {
+    highp vec3 P = GetWorldPosition();
+    vec3 V = GetViewDirection();
+    float t = material_params.t;
+    float v = GetUV0().y;
+    highp vec3 fire = material_params.fire.xyz;
+    float strength = material_params.fire.w;
+    float side = sign(P.x);
+    highp vec2 q = vec2(P.z * side + side * 43.7, P.y);
+    float dist = length(v_viewvector);
+
+    // Everything drawn on the wall is about three times longer than tall: we
+    // look along the wall, and round shapes would become upright fibers.
+    vec3 n1 = texture(water, q * vec2(0.020, 0.050) + vec2(0.004, 0.022) * t).rgb;
+    vec3 n2 = texture(water, q * vec2(0.055, 0.130) + vec2(-0.008, 0.055) * t).rgb;
+    vec3 n3 = texture(water, q * vec2(0.150, 0.350) + vec2(0.010, 0.170) * t).rgb;
+    float near = smoothstep(55.0, 8.0, dist);
+    vec2 d = (n1.xy - 0.5) * 1.15 + (n2.xy - 0.5) * 0.95 + (n3.xy - 0.5) * 0.65 * near;
+    float h = n1.z * 0.5 + n2.z * 0.35 + n3.z * 0.15;
+
+    vec3 Ng = normalize(v_normal);
+    if (dot(Ng, V) < 0.0) Ng = -Ng;
+    vec3 N = normalize(Ng + vec3(0.0, d.y, d.x * side * 0.4) * 1.0);
+    if (dot(N, V) < 0.02) N = normalize(N + V * (0.05 - dot(N, V)));
+    float NV = max(dot(N, V), 0.0);
+
+    vec3 L = normalize(fire + vec3(0.0, 13.0, 0.0) - P);
+    float fireDist = length(fire.xz - P.xz);
+    float att = strength * 1.0 / (1.0 + fireDist * fireDist * 0.0011);
+
+    // --- the body of the water: deep at the bottom, lit through near the crest
+    float high = clamp(v + (h - 0.5) * 0.55, 0.0, 1.0);
+    vec3 body = mix(vec3(0.0025, 0.020, 0.036), vec3(0.004, 0.050, 0.075), smoothstep(0.0, 0.55, high));
+    body = mix(body, vec3(0.022, 0.175, 0.205), smoothstep(0.45, 1.0, high));
+
+    // --- inside: shafts of light, caustics, fish
+    highp vec2 inside = q - V.zy * vec2(side, 1.0) / max(abs(V.x), 0.22) * 1.7 + d * 0.8;
+    highp vec2 swim = inside - d * 0.72;
+    float shafts = texture(foam, vec2(inside.x * 0.018 + inside.y * 0.012 + 0.006 * t, inside.y * 0.006)).g;
+    float c1 = texture(foam, inside * vec2(0.032, 0.085) + vec2(0.010, 0.02) * t).r;
+    float c2 = texture(foam, inside * vec2(0.038, 0.10) - vec2(0.008, 0.01) * t + 0.4).r;
+    body += vec3(0.02, 0.17, 0.19) * pow(max(shafts, 0.0), 2.2) * smoothstep(0.05, 0.8, v) * 0.75;
+    body += vec3(0.04, 0.21, 0.21) * min(c1, c2) * 1.0 * (0.2 + 0.8 * v);
+    float shadow = max(Fish(swim, t, 1.0, 1.0, 0.0), 0.7 * Fish(swim + 11.0, t * 0.8, -1.0, 0.62, 5.0));
+    shadow = max(shadow, Whale(vec2(P.z, P.y) + (inside - q) * vec2(side, 1.0), material_params.whale, t) * step(side, 0.0));
+    body *= 1.0 - 0.62 * shadow * smoothstep(0.08, 0.2, v) * smoothstep(0.95, 0.75, v);
+
+    // the light of the fire goes through the waves
+    float through = pow(max(dot(-V, L), 0.0), 2.5);
+    body += (vec3(0.035, 0.26, 0.23) + kFire * 0.10) * att * (0.15 + 0.95 * through) * smoothstep(0.35, 1.0, high) * 0.95;
+    body += vec3(0.02, 0.09, 0.08) * att * max(dot(N, L), 0.0);
+
+    // --- the surface: reflections
+    // the fire is reflected by the wall as a whole, broken by the ripples: each
+    // fold of the swell would draw a line of light, and together, roots
+    vec3 Nw = normalize(mix(vec3(-side, 0.10, 0.0), Ng, 0.22));
+    // long ripples: the walls are seen at a slant, round ones would be fibers
+    vec2 w = texture(water, q * vec2(0.034, 0.120) + vec2(0.006, 0.050) * t).xy - 0.5;
+    w += 0.6 * (texture(water, q * vec2(0.085, 0.310) + vec2(-0.010, 0.120) * t).xy - 0.5);
+    vec3 Nr = normalize(Nw + vec3(0.0, w.y, w.x * side * 0.6) * 0.22);
+    float F = 0.02 + 0.20 * pow(1.0 - max(dot(Nr, V), 0.0), 4.2) * (0.55 + 0.9 * h);
+    vec3 Rr = reflect(-V, Nr);
+    vec3 refl = SkyColor(Rr) * 0.85 + kFire * vec3(0.80, 0.80, 0.84) * PillarGlow(P, Rr, fire, 0.40) * strength;
+    vec3 col = mix(body, refl, clamp(F, 0.0, 0.7));
+
+    // --- the foam: it tears at the crest, marbles the swell, boils at the
+    // foot. No long strands: lit by the fire, they looked like roots.
+    vec2 e = d * 0.05;
+    float cloud = texture(foam, q * vec2(0.045, 0.036) + vec2(0.003, 0.018) * t).b;
+    float puff = texture(foam, q * vec2(0.058, 0.150) + vec2(-0.006, 0.075) * t + e).b;
+    float bits = texture(foam, q * vec2(0.150, 0.400) + vec2(0.008, 0.16) * t + e).b;
+    float lace = texture(foam, q * vec2(0.052, 0.130) + vec2(0.0, 0.055) * t + e).r;
+    float fine = texture(foam, q * vec2(0.140, 0.340) + vec2(0.008, 0.12) * t + e).r;
+    // the water that falls: thin, straight, short
+    float fall = texture(foam, vec2(q.x * 0.105, q.y * 0.085 + 0.42 * t)).g;
+    float torn = (puff - 0.5) * 0.34 + (bits - 0.5) * 0.16 + (cloud - 0.5) * 0.22;
+    float crest = smoothstep(0.82, 1.0, v + torn * 0.8);
+    float foot = smoothstep(0.21, 0.0, v - torn * 0.62);
+    float swell = smoothstep(0.50, 0.78, cloud * 0.62 + h * 0.45) * smoothstep(0.03, 0.2, v);
+    float grain = mix(0.5, max(lace, fine * 0.8), near);
+    // seen at a slant, the lace becomes a veil: it would stretch into strands
+    float slant = smoothstep(0.70, 0.22, dot(Ng, V));
+    grain = mix(grain, 0.40 + 0.35 * puff, slant);
+    float froth = crest * (0.42 + 0.58 * smoothstep(0.30, 0.75, puff * 0.6 + bits * 0.5));
+    froth = max(froth, foot * (0.34 + 0.56 * smoothstep(0.30, 0.80, puff * 0.6 + bits * 0.5)));
+    froth = max(froth, swell * grain * mix(0.30, 0.13, slant));
+    froth += (1.0 - froth) * smoothstep(0.42, 0.85, fall) * smoothstep(0.35, 0.75, puff * 0.5 + cloud * 0.5) * 0.17 * smoothstep(0.1, 0.9, v);
+    froth = clamp(froth, 0.0, 0.94) * mix(0.86, 1.0, near);
+    // the lip of the wave, white and torn
+    float lip = smoothstep(0.900, 0.985, v + (puff - 0.5) * 0.16 + (bits - 0.5) * 0.10);
+    vec3 white = vec3(0.205, 0.315, 0.385) * (0.55 + 0.35 * N.y + 0.45 * v) * (0.72 + 0.42 * bits);
+    white += vec3(1.0, 0.63, 0.37) * att * (0.17 * max(dot(N, L) * 0.7 + 0.3, 0.0) + 0.15 * through);
+    col = mix(col, white, froth);
+    col = mix(col, (vec3(0.36, 0.50, 0.58) + vec3(1.0, 0.63, 0.37) * att * (0.05 + 0.22 * through)) * (0.78 + 0.36 * bits), lip * 0.92);
+
+    vec3 toFire = normalize(fire + vec3(0.0, 9.0, 0.0) - (P + v_viewvector));
+    material.base_color = vec4(Haze(col, V, dist, toFire, 0.62), 1.0);
+  }
+}

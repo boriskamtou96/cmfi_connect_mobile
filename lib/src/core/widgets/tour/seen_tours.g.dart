@@ -60,7 +60,7 @@ abstract class _$SeenTours extends $Notifier<Set<TourSpace>> {
   Set<TourSpace> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Set<TourSpace>, Set<TourSpace>>;
     final element =
         ref.element
@@ -70,6 +70,6 @@ abstract class _$SeenTours extends $Notifier<Set<TourSpace>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

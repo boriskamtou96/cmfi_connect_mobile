@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'daily_report.dart';
@@ -9,6 +9,7 @@ part of 'daily_report.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -29,16 +30,21 @@ $ReportEntryCopyWith<ReportEntry> get copyWith => _$ReportEntryCopyWithImpl<Repo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportEntry&&(identical(other.activityTypeId, activityTypeId) || other.activityTypeId == activityTypeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.tracksQuantity, tracksQuantity) || other.tracksQuantity == tracksQuantity)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.tracksDuration, tracksDuration) || other.tracksDuration == tracksDuration)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.book, book) || other.book == book));
+  final _this = this as ReportEntry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReportEntry&&(identical(other.activityTypeId, _this.activityTypeId) || other.activityTypeId == _this.activityTypeId)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.tracksQuantity, _this.tracksQuantity) || other.tracksQuantity == _this.tracksQuantity)&&(identical(other.quantityUnit, _this.quantityUnit) || other.quantityUnit == _this.quantityUnit)&&(identical(other.tracksDuration, _this.tracksDuration) || other.tracksDuration == _this.tracksDuration)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.book, _this.book) || other.book == _this.book));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,activityTypeId,code,label,tracksQuantity,quantityUnit,tracksDuration,quantity,durationMinutes,book);
+int get hashCode {
+  final _this = this as ReportEntry;
+  return Object.hash(runtimeType,_this.activityTypeId,_this.code,_this.label,_this.tracksQuantity,_this.quantityUnit,_this.tracksDuration,_this.quantity,_this.durationMinutes,_this.book);
+}
 
 @override
 String toString() {
-  return 'ReportEntry(activityTypeId: $activityTypeId, code: $code, label: $label, tracksQuantity: $tracksQuantity, quantityUnit: $quantityUnit, tracksDuration: $tracksDuration, quantity: $quantity, durationMinutes: $durationMinutes, book: $book)';
+  final _this = this as ReportEntry;
+  return 'ReportEntry(activityTypeId: ${_this.activityTypeId}, code: ${_this.code}, label: ${_this.label}, tracksQuantity: ${_this.tracksQuantity}, quantityUnit: ${_this.quantityUnit}, tracksDuration: ${_this.tracksDuration}, quantity: ${_this.quantity}, durationMinutes: ${_this.durationMinutes}, book: ${_this.book})';
 }
 
 
@@ -67,7 +73,7 @@ class _$ReportEntryCopyWithImpl<$Res>
 /// Create a copy of ReportEntry
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? activityTypeId = null,Object? code = null,Object? label = null,Object? tracksQuantity = null,Object? quantityUnit = freezed,Object? tracksDuration = null,Object? quantity = freezed,Object? durationMinutes = freezed,Object? book = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ReportEntry(
 activityTypeId: null == activityTypeId ? _self.activityTypeId : activityTypeId // ignore: cast_nullable_to_non_nullable
 as int,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
@@ -257,16 +263,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportEntry&&(identical(other.activityTypeId, activityTypeId) || other.activityTypeId == activityTypeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.tracksQuantity, tracksQuantity) || other.tracksQuantity == tracksQuantity)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.tracksDuration, tracksDuration) || other.tracksDuration == tracksDuration)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.book, book) || other.book == book));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReportEntry&&(identical(other.activityTypeId, activityTypeId) || other.activityTypeId == activityTypeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.tracksQuantity, tracksQuantity) || other.tracksQuantity == tracksQuantity)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.tracksDuration, tracksDuration) || other.tracksDuration == tracksDuration)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.book, book) || other.book == book));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,activityTypeId,code,label,tracksQuantity,quantityUnit,tracksDuration,quantity,durationMinutes,book);
+int get hashCode {
+    return Object.hash(runtimeType,activityTypeId,code,label,tracksQuantity,quantityUnit,tracksDuration,quantity,durationMinutes,book);
+}
 
 @override
 String toString() {
-  return 'ReportEntry(activityTypeId: $activityTypeId, code: $code, label: $label, tracksQuantity: $tracksQuantity, quantityUnit: $quantityUnit, tracksDuration: $tracksDuration, quantity: $quantity, durationMinutes: $durationMinutes, book: $book)';
+    return 'ReportEntry(activityTypeId: $activityTypeId, code: $code, label: $label, tracksQuantity: $tracksQuantity, quantityUnit: $quantityUnit, tracksDuration: $tracksDuration, quantity: $quantity, durationMinutes: $durationMinutes, book: $book)';
 }
 
 
@@ -342,16 +350,21 @@ $EntryBookCopyWith<EntryBook> get copyWith => _$EntryBookCopyWithImpl<EntryBook>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EntryBook&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages)&&(identical(other.coverUrl, coverUrl) || other.coverUrl == coverUrl)&&(identical(other.pageReached, pageReached) || other.pageReached == pageReached));
+  final _this = this as EntryBook;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EntryBook&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.author, _this.author) || other.author == _this.author)&&(identical(other.totalPages, _this.totalPages) || other.totalPages == _this.totalPages)&&(identical(other.coverUrl, _this.coverUrl) || other.coverUrl == _this.coverUrl)&&(identical(other.pageReached, _this.pageReached) || other.pageReached == _this.pageReached));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,author,totalPages,coverUrl,pageReached);
+int get hashCode {
+  final _this = this as EntryBook;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.author,_this.totalPages,_this.coverUrl,_this.pageReached);
+}
 
 @override
 String toString() {
-  return 'EntryBook(id: $id, title: $title, author: $author, totalPages: $totalPages, coverUrl: $coverUrl, pageReached: $pageReached)';
+  final _this = this as EntryBook;
+  return 'EntryBook(id: ${_this.id}, title: ${_this.title}, author: ${_this.author}, totalPages: ${_this.totalPages}, coverUrl: ${_this.coverUrl}, pageReached: ${_this.pageReached})';
 }
 
 
@@ -380,7 +393,7 @@ class _$EntryBookCopyWithImpl<$Res>
 /// Create a copy of EntryBook
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? author = null,Object? totalPages = null,Object? coverUrl = null,Object? pageReached = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(EntryBook(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,author: null == author ? _self.author : author // ignore: cast_nullable_to_non_nullable
@@ -552,16 +565,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EntryBook&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages)&&(identical(other.coverUrl, coverUrl) || other.coverUrl == coverUrl)&&(identical(other.pageReached, pageReached) || other.pageReached == pageReached));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EntryBook&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.author, author) || other.author == author)&&(identical(other.totalPages, totalPages) || other.totalPages == totalPages)&&(identical(other.coverUrl, coverUrl) || other.coverUrl == coverUrl)&&(identical(other.pageReached, pageReached) || other.pageReached == pageReached));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,author,totalPages,coverUrl,pageReached);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,author,totalPages,coverUrl,pageReached);
+}
 
 @override
 String toString() {
-  return 'EntryBook(id: $id, title: $title, author: $author, totalPages: $totalPages, coverUrl: $coverUrl, pageReached: $pageReached)';
+    return 'EntryBook(id: $id, title: $title, author: $author, totalPages: $totalPages, coverUrl: $coverUrl, pageReached: $pageReached)';
 }
 
 
@@ -622,16 +637,21 @@ $DailyReportCopyWith<DailyReport> get copyWith => _$DailyReportCopyWithImpl<Dail
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyReport&&(identical(other.date, date) || other.date == date)&&(identical(other.note, note) || other.note == note)&&(identical(other.submitted, submitted) || other.submitted == submitted)&&const DeepCollectionEquality().equals(other.entries, entries));
+  final _this = this as DailyReport;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyReport&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.note, _this.note) || other.note == _this.note)&&(identical(other.submitted, _this.submitted) || other.submitted == _this.submitted)&&const DeepCollectionEquality().equals(other.entries, _this.entries));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,date,note,submitted,const DeepCollectionEquality().hash(entries));
+int get hashCode {
+  final _this = this as DailyReport;
+  return Object.hash(runtimeType,_this.date,_this.note,_this.submitted,const DeepCollectionEquality().hash(_this.entries));
+}
 
 @override
 String toString() {
-  return 'DailyReport(date: $date, note: $note, submitted: $submitted, entries: $entries)';
+  final _this = this as DailyReport;
+  return 'DailyReport(date: ${_this.date}, note: ${_this.note}, submitted: ${_this.submitted}, entries: ${_this.entries})';
 }
 
 
@@ -660,7 +680,7 @@ class _$DailyReportCopyWithImpl<$Res>
 /// Create a copy of DailyReport
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? note = freezed,Object? submitted = null,Object? entries = null,}) {
-  return _then(_self.copyWith(
+  return _then(DailyReport(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,note: freezed == note ? _self.note : note // ignore: cast_nullable_to_non_nullable
 as String?,submitted: null == submitted ? _self.submitted : submitted // ignore: cast_nullable_to_non_nullable
@@ -806,7 +826,7 @@ return $default(_that.date,_that.note,_that.submitted,_that.entries);case _:
 @JsonSerializable()
 
 class _DailyReport implements DailyReport {
-  const _DailyReport({@ApiDateConverter() required this.date, this.note, this.submitted = false, final  List<ReportEntry> entries = const <ReportEntry>[]}): _entries = entries;
+  const _DailyReport({@ApiDateConverter() required this.date, this.note, this.submitted = false,  List<ReportEntry> entries = const <ReportEntry>[]}): _entries = entries;
   factory _DailyReport.fromJson(Map<String, dynamic> json) => _$DailyReportFromJson(json);
 
 @override@ApiDateConverter() final  DateTime date;
@@ -834,16 +854,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyReport&&(identical(other.date, date) || other.date == date)&&(identical(other.note, note) || other.note == note)&&(identical(other.submitted, submitted) || other.submitted == submitted)&&const DeepCollectionEquality().equals(other._entries, _entries));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DailyReport&&(identical(other.date, date) || other.date == date)&&(identical(other.note, note) || other.note == note)&&(identical(other.submitted, submitted) || other.submitted == submitted)&&const DeepCollectionEquality().equals(other.entries, _entries));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,date,note,submitted,const DeepCollectionEquality().hash(_entries));
+int get hashCode {
+    return Object.hash(runtimeType,date,note,submitted,const DeepCollectionEquality().hash(_entries));
+}
 
 @override
 String toString() {
-  return 'DailyReport(date: $date, note: $note, submitted: $submitted, entries: $entries)';
+    return 'DailyReport(date: $date, note: $note, submitted: $submitted, entries: $entries)';
 }
 
 

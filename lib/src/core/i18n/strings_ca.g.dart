@@ -2718,6 +2718,8 @@ class _Translations$games$ca extends Translations$games$fr {
 	@override String get flightNext => 'Un altre vers';
 	@override String get flightDone => 'Fet';
 	@override late final _Translations$games$journey$ca journey = _Translations$games$journey$ca._(_root);
+	@override late final _Translations$games$crossing$ca crossing = _Translations$games$crossing$ca._(_root);
+	@override late final _Translations$games$battles$ca battles = _Translations$games$battles$ca._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
 		one: '${n} cor',
 		other: '${n} cors',
@@ -5488,6 +5490,96 @@ class _Translations$games$journey$ca extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} de ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$ca extends Translations$games$crossing$fr {
+	_Translations$games$crossing$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'La travessia';
+	@override String get how => 'Llisca a l’esquerra o a la dreta per canviar de carril, amunt per saltar. Recull les paraules del verset per ordre.';
+	@override String get start => 'Travessar el mar';
+	@override String get opening => 'El mar s’obre…';
+	@override String get wrong => 'Això no és el que segueix';
+	@override String get missed => 'La paraula torna més endavant';
+	@override String get arrived => 'L’altra riba';
+	@override String get again => 'Torna a travessar';
+	@override String get fallen => 'La cursa s’acaba aquí';
+	@override String found({required Object n, required Object total}) => 'Parts del verset trobades: ${n} de ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$ca extends Translations$games$battles$fr {
+	_Translations$games$battles$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Les batalles d’Israel';
+	@override String get card => 'Viu les batalles de la Bíblia en 3D';
+	@override String get subtitle => 'Deu batalles on el SENYOR combat pel seu poble';
+	@override Map<String, String> get names => {
+		'redSea': 'La mar Roja',
+		'amalek': 'Les mans alçades',
+		'jericho': 'Les muralles de Jericó',
+		'gibeon': 'El sol aturat',
+		'kishon': 'Els carros de Sisserà',
+		'gideon': 'Els tres-cents de Gedeó',
+		'jonathan': 'Jonatan i el seu escuder',
+		'goliath': 'David i Goliat',
+		'jehoshaphat': 'Els cantors de Josafat',
+		'nehemiah': 'La muralla de Nehemies',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'A la vora del mar',
+		'amalek': 'Rafidim',
+		'jericho': 'Jericó',
+		'gibeon': 'Gabaon',
+		'kishon': 'El torrent de Quixon',
+		'gideon': 'La vall de Morè',
+		'jonathan': 'Micmàs',
+		'goliath': 'La vall de l’Alzina',
+		'jehoshaphat': 'El desert de Tecoa',
+		'nehemiah': 'Jerusalem',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'El faraó arriba amb tots els seus carros, i el mar barra el pas. Moisès estén la mà: el SENYOR obre un camí entre les aigües.',
+		'amalek': 'Amalec ataca al desert. Josuè combat a la plana; dalt del turó, Aaron i Hur sostenen les mans de Moisès.',
+		'jericho': 'La ciutat és tancada i les seves muralles són altes. Durant set dies el poble hi marxa al voltant, i després crida.',
+		'gibeon': 'Cinc reis pugen contra Gabaon. Josuè marxa tota la nit, i el sol s’atura fins a la victòria.',
+		'kishon': 'Sisserà té nou-cents carros de ferro. Dèbora crida Barac, i el torrent de Quixon s’endú els carros.',
+		'gideon': 'Eren trenta-dos mil; el SENYOR només se’n queda tres-cents, amb corns, gerres i torxes.',
+		'jonathan': 'Dos homes sols escalen la roca cap al post dels filisteus. Res no impedeix al SENYOR de salvar, amb molts o amb pocs.',
+		'goliath': 'Des de fa quaranta dies, un gegant desafia l’exèrcit d’Israel, i ningú no gosa sortir. Un pastor jove avança amb la seva fona.',
+		'jehoshaphat': 'Tres exèrcits marxen contra Judà. El rei posa els cantors davant dels soldats, i ells lloen el SENYOR.',
+		'nehemiah': 'Els enemics volen aturar les obres. Cadascú construeix amb una mà i sosté l’arma amb l’altra.',
+	};
+	@override String get fight => 'Lluita';
+	@override String get again => 'Torna a lluitar';
+	@override String get next => 'Batalla següent';
+	@override String get map => 'Mostra el mapa';
+	@override String get soon => 'Aviat';
+	@override String count({required Object n, required Object total}) => '${n} de ${total}';
+	@override String lockedText({required Object name}) => 'Guanya primer «${name}».';
+	@override String get soonText => 'Aquesta batalla arribarà aviat.';
+	@override String openLabel({required Object name}) => '${name}, batalla per lliurar';
+	@override String wonLabel({required Object name}) => '${name}, batalla guanyada';
+	@override String lockedLabel({required Object name}) => '${name}, batalla tancada';
+	@override String soonLabel({required Object name}) => '${name}, aviat';
+	@override late final _Translations$games$battles$amalek$ca amalek = _Translations$games$battles$amalek$ca._(_root);
+	@override late final _Translations$games$battles$jericho$ca jericho = _Translations$games$battles$jericho$ca._(_root);
+	@override late final _Translations$games$battles$goliath$ca goliath = _Translations$games$battles$goliath$ca._(_root);
+	@override String get pause => 'Posa en pausa';
+	@override String get mute => 'Treu el so';
+	@override String get unmute => 'Activa el so';
+	@override String get paused => 'En pausa';
+	@override String get resume => 'Continua';
+	@override String get unsupported => 'Aquest joc no funciona en aquest telèfon';
+	@override String unsupportedText({required Object game}) => 'El seu processador gràfic no pot dibuixar aquest escenari en 3D. «${game}» funciona a tot arreu.';
+	@override String openOther({required Object game}) => 'Obre «${game}»';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$ca extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$ca._(TranslationsCa root) : this._root = root, super.internal(root);
@@ -6242,6 +6334,89 @@ class _Translations$journey$steps$firstEncouragement$ca extends Translations$jou
 	// Translations
 	@override String get title => 'Animador';
 	@override String get text => 'Envia unes paraules d\'ànim a un deixeble.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$ca extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Moisès puja al turó…';
+	@override String get how => 'Posa un dit a cada costat per alçar les mans de Moisès. Una mà alçada fa avançar Israel; una mà abaixada deixa avançar Amalec. Fes reposar un braç abans que caigui.';
+	@override String get start => 'Pujar al turó';
+	@override String get hold => 'Mantén un dit a cada costat';
+	@override String get rest => 'El braç defalleix: deixa’l anar un moment';
+	@override String get spent => 'Aquest braç no pot més';
+	@override String get chargeLeft => 'Amalec carrega per l’esquerra';
+	@override String get chargeRight => 'Amalec carrega per la dreta';
+	@override String get last => 'Últim assalt: alça les dues mans!';
+	@override String get broken => 'La línia cedeix, Josuè la reagrupa';
+	@override String get upheld => 'Aaron i Hur sostenen les seves mans';
+	@override String get day => 'El sol baixa, aguanta fins que es pongui';
+	@override String get leftHand => 'Mà esquerra de Moisès';
+	@override String get rightHand => 'Mà dreta de Moisès';
+	@override String get won => 'Amalec ha estat vençut';
+	@override String get lost => 'Torna a alçar les mans';
+	@override String get lostText => 'Les mans li pesaven, i Israel va recular. Fes reposar un braç mentre l’altre aguanta.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$ca extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Es fa de dia sobre Jericó…';
+	@override String get how => 'Toca la pantalla quan una nota daurada arribi al cercle: les set trompetes sonen juntes. Mantén el dit en una nota llarga. Durant el silenci, no toquis res.';
+	@override String get start => 'Posar-se en marxa';
+	@override String get touch => 'Toca quan la nota arribi al cercle';
+	@override String get hold => 'Mantén el dit fins al final';
+	@override String get silence => 'Silenci: ni una paraula';
+	@override String round({required Object n, required Object total}) => 'Volta ${n} de ${total}';
+	@override String get seventh => 'Setena volta';
+	@override String get spoke => 'Xst! Ni una paraula';
+	@override String get tooSoon => 'Espera l’ordre de Josuè';
+	@override String get wait => 'Ni un soroll… espera Josuè';
+	@override String get shout => 'Crida! Mantén el dit';
+	@override String get broken => 'Les trompetes ja no van juntes';
+	@override String get unison => 'L’harmonia de les trompetes';
+	@override String get sound => 'Tocar la trompeta';
+	@override String get won => 'La muralla ha caigut';
+	@override String get lost => 'Reprèn el pas';
+	@override String get lostText => 'Les trompetes ja no sonaven juntes. Escolta el pas del poble i toca amb ell.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$ca extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$ca._(TranslationsCa root) : this._root = root, super.internal(root);
+
+	final TranslationsCa _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Els dos exèrcits estan cara a cara…';
+	@override String get how => 'Tria cinc pedres llises. Després mantén el dit a la pantalla per fer girar la fona, apunta al front del gegant i deixa anar.';
+	@override String get start => 'Baixa al torrent';
+	@override String get choose => 'Tria cinc pedres llises';
+	@override String get rough => 'Aquesta és rugosa: volaria torta';
+	@override String get hold => 'Mantén el dit a la pantalla per fer girar la fona';
+	@override String get aim => 'Apunta al front i deixa anar';
+	@override String get dodge => 'Llisca cap a un costat per evitar la javelina';
+	@override String get shield => 'L’escut! Espera que l’aparti';
+	@override String get armour => 'L’armadura! Apunta al front';
+	@override String get missed => 'Has fallat';
+	@override String get hit => 'Tocat! Canvia de lloc quan llanci';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n,
+		one: 'Et queda una pedra',
+		other: 'Et queden ${n} pedres',
+	);
+	@override String get won => 'Goliat ha caigut';
+	@override String get lost => 'Aixeca’t, David';
+	@override String get lostStones => 'No queden pedres';
+	@override String get lostText => 'El SENYOR no salva ni amb l’espasa ni amb la llança. Torna a agafar la fona.';
+	@override String get again => 'Enfronta’t a Goliat';
 }
 
 // Path: tour.steps.homeDay
@@ -10081,6 +10256,122 @@ extension on TranslationsCa {
 			'games.journey.open' => ({required Object place}) => '${place}, etapa per jugar',
 			'games.journey.done' => ({required Object place}) => '${place}, etapa superada',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} de ${total}',
+			'games.crossing.title' => 'La travessia',
+			'games.crossing.how' => 'Llisca a l’esquerra o a la dreta per canviar de carril, amunt per saltar. Recull les paraules del verset per ordre.',
+			'games.crossing.start' => 'Travessar el mar',
+			'games.crossing.opening' => 'El mar s’obre…',
+			'games.crossing.wrong' => 'Això no és el que segueix',
+			'games.crossing.missed' => 'La paraula torna més endavant',
+			'games.crossing.arrived' => 'L’altra riba',
+			'games.crossing.again' => 'Torna a travessar',
+			'games.crossing.fallen' => 'La cursa s’acaba aquí',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Parts del verset trobades: ${n} de ${total}',
+			'games.battles.title' => 'Les batalles d’Israel',
+			'games.battles.card' => 'Viu les batalles de la Bíblia en 3D',
+			'games.battles.subtitle' => 'Deu batalles on el SENYOR combat pel seu poble',
+			'games.battles.names.redSea' => 'La mar Roja',
+			'games.battles.names.amalek' => 'Les mans alçades',
+			'games.battles.names.jericho' => 'Les muralles de Jericó',
+			'games.battles.names.gibeon' => 'El sol aturat',
+			'games.battles.names.kishon' => 'Els carros de Sisserà',
+			'games.battles.names.gideon' => 'Els tres-cents de Gedeó',
+			'games.battles.names.jonathan' => 'Jonatan i el seu escuder',
+			'games.battles.names.goliath' => 'David i Goliat',
+			'games.battles.names.jehoshaphat' => 'Els cantors de Josafat',
+			'games.battles.names.nehemiah' => 'La muralla de Nehemies',
+			'games.battles.places.redSea' => 'A la vora del mar',
+			'games.battles.places.amalek' => 'Rafidim',
+			'games.battles.places.jericho' => 'Jericó',
+			'games.battles.places.gibeon' => 'Gabaon',
+			'games.battles.places.kishon' => 'El torrent de Quixon',
+			'games.battles.places.gideon' => 'La vall de Morè',
+			'games.battles.places.jonathan' => 'Micmàs',
+			'games.battles.places.goliath' => 'La vall de l’Alzina',
+			'games.battles.places.jehoshaphat' => 'El desert de Tecoa',
+			'games.battles.places.nehemiah' => 'Jerusalem',
+			'games.battles.stories.redSea' => 'El faraó arriba amb tots els seus carros, i el mar barra el pas. Moisès estén la mà: el SENYOR obre un camí entre les aigües.',
+			'games.battles.stories.amalek' => 'Amalec ataca al desert. Josuè combat a la plana; dalt del turó, Aaron i Hur sostenen les mans de Moisès.',
+			'games.battles.stories.jericho' => 'La ciutat és tancada i les seves muralles són altes. Durant set dies el poble hi marxa al voltant, i després crida.',
+			'games.battles.stories.gibeon' => 'Cinc reis pugen contra Gabaon. Josuè marxa tota la nit, i el sol s’atura fins a la victòria.',
+			'games.battles.stories.kishon' => 'Sisserà té nou-cents carros de ferro. Dèbora crida Barac, i el torrent de Quixon s’endú els carros.',
+			'games.battles.stories.gideon' => 'Eren trenta-dos mil; el SENYOR només se’n queda tres-cents, amb corns, gerres i torxes.',
+			'games.battles.stories.jonathan' => 'Dos homes sols escalen la roca cap al post dels filisteus. Res no impedeix al SENYOR de salvar, amb molts o amb pocs.',
+			'games.battles.stories.goliath' => 'Des de fa quaranta dies, un gegant desafia l’exèrcit d’Israel, i ningú no gosa sortir. Un pastor jove avança amb la seva fona.',
+			'games.battles.stories.jehoshaphat' => 'Tres exèrcits marxen contra Judà. El rei posa els cantors davant dels soldats, i ells lloen el SENYOR.',
+			'games.battles.stories.nehemiah' => 'Els enemics volen aturar les obres. Cadascú construeix amb una mà i sosté l’arma amb l’altra.',
+			'games.battles.fight' => 'Lluita',
+			'games.battles.again' => 'Torna a lluitar',
+			'games.battles.next' => 'Batalla següent',
+			'games.battles.map' => 'Mostra el mapa',
+			'games.battles.soon' => 'Aviat',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} de ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Guanya primer «${name}».',
+			'games.battles.soonText' => 'Aquesta batalla arribarà aviat.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, batalla per lliurar',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, batalla guanyada',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, batalla tancada',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, aviat',
+			'games.battles.amalek.opening' => 'Moisès puja al turó…',
+			'games.battles.amalek.how' => 'Posa un dit a cada costat per alçar les mans de Moisès. Una mà alçada fa avançar Israel; una mà abaixada deixa avançar Amalec. Fes reposar un braç abans que caigui.',
+			'games.battles.amalek.start' => 'Pujar al turó',
+			'games.battles.amalek.hold' => 'Mantén un dit a cada costat',
+			'games.battles.amalek.rest' => 'El braç defalleix: deixa’l anar un moment',
+			'games.battles.amalek.spent' => 'Aquest braç no pot més',
+			'games.battles.amalek.chargeLeft' => 'Amalec carrega per l’esquerra',
+			'games.battles.amalek.chargeRight' => 'Amalec carrega per la dreta',
+			'games.battles.amalek.last' => 'Últim assalt: alça les dues mans!',
+			'games.battles.amalek.broken' => 'La línia cedeix, Josuè la reagrupa',
+			'games.battles.amalek.upheld' => 'Aaron i Hur sostenen les seves mans',
+			'games.battles.amalek.day' => 'El sol baixa, aguanta fins que es pongui',
+			'games.battles.amalek.leftHand' => 'Mà esquerra de Moisès',
+			'games.battles.amalek.rightHand' => 'Mà dreta de Moisès',
+			'games.battles.amalek.won' => 'Amalec ha estat vençut',
+			'games.battles.amalek.lost' => 'Torna a alçar les mans',
+			'games.battles.amalek.lostText' => 'Les mans li pesaven, i Israel va recular. Fes reposar un braç mentre l’altre aguanta.',
+			'games.battles.jericho.opening' => 'Es fa de dia sobre Jericó…',
+			'games.battles.jericho.how' => 'Toca la pantalla quan una nota daurada arribi al cercle: les set trompetes sonen juntes. Mantén el dit en una nota llarga. Durant el silenci, no toquis res.',
+			'games.battles.jericho.start' => 'Posar-se en marxa',
+			'games.battles.jericho.touch' => 'Toca quan la nota arribi al cercle',
+			'games.battles.jericho.hold' => 'Mantén el dit fins al final',
+			'games.battles.jericho.silence' => 'Silenci: ni una paraula',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Volta ${n} de ${total}',
+			'games.battles.jericho.seventh' => 'Setena volta',
+			'games.battles.jericho.spoke' => 'Xst! Ni una paraula',
+			'games.battles.jericho.tooSoon' => 'Espera l’ordre de Josuè',
+			'games.battles.jericho.wait' => 'Ni un soroll… espera Josuè',
+			'games.battles.jericho.shout' => 'Crida! Mantén el dit',
+			'games.battles.jericho.broken' => 'Les trompetes ja no van juntes',
+			'games.battles.jericho.unison' => 'L’harmonia de les trompetes',
+			'games.battles.jericho.sound' => 'Tocar la trompeta',
+			'games.battles.jericho.won' => 'La muralla ha caigut',
+			'games.battles.jericho.lost' => 'Reprèn el pas',
+			'games.battles.jericho.lostText' => 'Les trompetes ja no sonaven juntes. Escolta el pas del poble i toca amb ell.',
+			'games.battles.goliath.opening' => 'Els dos exèrcits estan cara a cara…',
+			'games.battles.goliath.how' => 'Tria cinc pedres llises. Després mantén el dit a la pantalla per fer girar la fona, apunta al front del gegant i deixa anar.',
+			'games.battles.goliath.start' => 'Baixa al torrent',
+			'games.battles.goliath.choose' => 'Tria cinc pedres llises',
+			'games.battles.goliath.rough' => 'Aquesta és rugosa: volaria torta',
+			'games.battles.goliath.hold' => 'Mantén el dit a la pantalla per fer girar la fona',
+			'games.battles.goliath.aim' => 'Apunta al front i deixa anar',
+			'games.battles.goliath.dodge' => 'Llisca cap a un costat per evitar la javelina',
+			'games.battles.goliath.shield' => 'L’escut! Espera que l’aparti',
+			'games.battles.goliath.armour' => 'L’armadura! Apunta al front',
+			'games.battles.goliath.missed' => 'Has fallat',
+			'games.battles.goliath.hit' => 'Tocat! Canvia de lloc quan llanci',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: 'Et queda una pedra', other: 'Et queden ${n} pedres', ), 
+			'games.battles.goliath.won' => 'Goliat ha caigut',
+			'games.battles.goliath.lost' => 'Aixeca’t, David',
+			'games.battles.goliath.lostStones' => 'No queden pedres',
+			'games.battles.goliath.lostText' => 'El SENYOR no salva ni amb l’espasa ni amb la llança. Torna a agafar la fona.',
+			'games.battles.goliath.again' => 'Enfronta’t a Goliat',
+			'games.battles.pause' => 'Posa en pausa',
+			'games.battles.mute' => 'Treu el so',
+			'games.battles.unmute' => 'Activa el so',
+			'games.battles.paused' => 'En pausa',
+			'games.battles.resume' => 'Continua',
+			'games.battles.unsupported' => 'Aquest joc no funciona en aquest telèfon',
+			'games.battles.unsupportedText' => ({required Object game}) => 'El seu processador gràfic no pot dibuixar aquest escenari en 3D. «${game}» funciona a tot arreu.',
+			'games.battles.openOther' => ({required Object game}) => 'Obre «${game}»',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ca'))(n, one: '${n} cor', other: '${n} cors', ), 
 			'sheetImport.title' => 'Importa des d\'Excel',
 			'sheetImport.intro' => 'Omple els teus dies passats d\'un cop: un fitxer Excel, una fila per dia. Un dia que ja té informe no se substitueix mai.',
@@ -10194,6 +10485,8 @@ extension on TranslationsCa {
 			'tour.steps.hymnsNumber.title' => 'Ves al número',
 			'tour.steps.hymnsNumber.text' => 'Escriu el número anunciat al culte i el cant s\'obre.',
 			'tour.steps.hymnsSearch.title' => 'Cerca',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsSearch.text' => 'Troba un cant pel títol o per unes quantes paraules de la lletra.',
 			'tour.steps.hymnsViews.title' => 'Preferits i recents',
 			'tour.steps.hymnsViews.text' => 'Toca l\'estrella d\'un cant per guardar-lo; els últims que has cantat t\'esperen aquí.',

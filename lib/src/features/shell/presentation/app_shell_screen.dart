@@ -190,7 +190,7 @@ class _Tabs extends HookConsumerWidget {
           // slides down under the edge of the screen, its top last
           SizeTransition(
             sizeFactor: shownness,
-            axisAlignment: -1,
+            alignment: AlignmentDirectional.topStart,
             child: AppTabBar(
               activeIndex: index,
               onSelected: tabsRouter.setActiveIndex,

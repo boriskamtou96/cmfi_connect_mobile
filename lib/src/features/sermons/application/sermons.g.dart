@@ -60,7 +60,7 @@ abstract class _$Sermons extends $Notifier<Map<String, Sermon>> {
   Map<String, Sermon> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, Sermon>, Map<String, Sermon>>;
     final element =
         ref.element
@@ -70,7 +70,7 @@ abstract class _$Sermons extends $Notifier<Map<String, Sermon>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -169,7 +169,7 @@ abstract class _$PreachTextSize extends $Notifier<double> {
   double build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<double, double>;
     final element =
         ref.element
@@ -179,6 +179,6 @@ abstract class _$PreachTextSize extends $Notifier<double> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

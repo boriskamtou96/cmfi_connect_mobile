@@ -56,7 +56,7 @@ abstract class _$BibleTags extends $Notifier<BibleTagsState> {
   BibleTagsState build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<BibleTagsState, BibleTagsState>;
     final element =
         ref.element
@@ -66,6 +66,6 @@ abstract class _$BibleTags extends $Notifier<BibleTagsState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

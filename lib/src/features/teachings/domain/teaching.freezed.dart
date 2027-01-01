@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'teaching.dart';
@@ -9,6 +9,7 @@ part of 'teaching.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $TeachingAudioCopyWith<TeachingAudio> get copyWith => _$TeachingAudioCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingAudio&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.format, format) || other.format == format)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+  final _this = this as TeachingAudio;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingAudio&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.format, _this.format) || other.format == _this.format)&&(identical(other.sizeBytes, _this.sizeBytes) || other.sizeBytes == _this.sizeBytes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,url,format,sizeBytes);
+int get hashCode {
+  final _this = this as TeachingAudio;
+  return Object.hash(runtimeType,_this.id,_this.url,_this.format,_this.sizeBytes);
+}
 
 @override
 String toString() {
-  return 'TeachingAudio(id: $id, url: $url, format: $format, sizeBytes: $sizeBytes)';
+  final _this = this as TeachingAudio;
+  return 'TeachingAudio(id: ${_this.id}, url: ${_this.url}, format: ${_this.format}, sizeBytes: ${_this.sizeBytes})';
 }
 
 
@@ -66,7 +72,7 @@ class _$TeachingAudioCopyWithImpl<$Res>
 /// Create a copy of TeachingAudio
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? url = null,Object? format = null,Object? sizeBytes = null,}) {
-  return _then(_self.copyWith(
+  return _then(TeachingAudio(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String,format: null == format ? _self.format : format // ignore: cast_nullable_to_non_nullable
@@ -233,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingAudio&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.format, format) || other.format == format)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingAudio&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.format, format) || other.format == format)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,url,format,sizeBytes);
+int get hashCode {
+    return Object.hash(runtimeType,id,url,format,sizeBytes);
+}
 
 @override
 String toString() {
-  return 'TeachingAudio(id: $id, url: $url, format: $format, sizeBytes: $sizeBytes)';
+    return 'TeachingAudio(id: $id, url: $url, format: $format, sizeBytes: $sizeBytes)';
 }
 
 
@@ -300,16 +308,21 @@ $TeachingEditionBriefCopyWith<TeachingEditionBrief> get copyWith => _$TeachingEd
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingEditionBrief&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.year, year) || other.year == year));
+  final _this = this as TeachingEditionBrief;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingEditionBrief&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.theme, _this.theme) || other.theme == _this.theme)&&(identical(other.year, _this.year) || other.year == _this.year));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,theme,year);
+int get hashCode {
+  final _this = this as TeachingEditionBrief;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.theme,_this.year);
+}
 
 @override
 String toString() {
-  return 'TeachingEditionBrief(id: $id, title: $title, theme: $theme, year: $year)';
+  final _this = this as TeachingEditionBrief;
+  return 'TeachingEditionBrief(id: ${_this.id}, title: ${_this.title}, theme: ${_this.theme}, year: ${_this.year})';
 }
 
 
@@ -338,7 +351,7 @@ class _$TeachingEditionBriefCopyWithImpl<$Res>
 /// Create a copy of TeachingEditionBrief
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? theme = null,Object? year = null,}) {
-  return _then(_self.copyWith(
+  return _then(TeachingEditionBrief(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,theme: null == theme ? _self.theme : theme // ignore: cast_nullable_to_non_nullable
@@ -505,16 +518,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingEditionBrief&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.year, year) || other.year == year));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingEditionBrief&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.year, year) || other.year == year));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,theme,year);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,theme,year);
+}
 
 @override
 String toString() {
-  return 'TeachingEditionBrief(id: $id, title: $title, theme: $theme, year: $year)';
+    return 'TeachingEditionBrief(id: $id, title: $title, theme: $theme, year: $year)';
 }
 
 
@@ -572,16 +587,21 @@ $TeachingSeriesBriefCopyWith<TeachingSeriesBrief> get copyWith => _$TeachingSeri
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingSeriesBrief&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug));
+  final _this = this as TeachingSeriesBrief;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingSeriesBrief&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.slug, _this.slug) || other.slug == _this.slug));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,slug);
+int get hashCode {
+  final _this = this as TeachingSeriesBrief;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.slug);
+}
 
 @override
 String toString() {
-  return 'TeachingSeriesBrief(id: $id, title: $title, slug: $slug)';
+  final _this = this as TeachingSeriesBrief;
+  return 'TeachingSeriesBrief(id: ${_this.id}, title: ${_this.title}, slug: ${_this.slug})';
 }
 
 
@@ -610,7 +630,7 @@ class _$TeachingSeriesBriefCopyWithImpl<$Res>
 /// Create a copy of TeachingSeriesBrief
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? slug = null,}) {
-  return _then(_self.copyWith(
+  return _then(TeachingSeriesBrief(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
@@ -775,16 +795,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingSeriesBrief&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingSeriesBrief&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,slug);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,slug);
+}
 
 @override
 String toString() {
-  return 'TeachingSeriesBrief(id: $id, title: $title, slug: $slug)';
+    return 'TeachingSeriesBrief(id: $id, title: $title, slug: $slug)';
 }
 
 
@@ -857,16 +879,21 @@ $TeachingCopyWith<Teaching> get copyWith => _$TeachingCopyWithImpl<Teaching>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.series, series) || other.series == series)&&(identical(other.partNumber, partNumber) || other.partNumber == partNumber)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt));
+  final _this = this as Teaching;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Teaching&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.speaker, _this.speaker) || other.speaker == _this.speaker)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.categorySlug, _this.categorySlug) || other.categorySlug == _this.categorySlug)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.dayNumber, _this.dayNumber) || other.dayNumber == _this.dayNumber)&&(identical(other.position, _this.position) || other.position == _this.position)&&(identical(other.edition, _this.edition) || other.edition == _this.edition)&&(identical(other.series, _this.series) || other.series == _this.series)&&(identical(other.partNumber, _this.partNumber) || other.partNumber == _this.partNumber)&&(identical(other.recordedOn, _this.recordedOn) || other.recordedOn == _this.recordedOn)&&(identical(other.audio, _this.audio) || other.audio == _this.audio)&&(identical(other.durationSeconds, _this.durationSeconds) || other.durationSeconds == _this.durationSeconds)&&(identical(other.cover, _this.cover) || other.cover == _this.cover)&&(identical(other.publishedAt, _this.publishedAt) || other.publishedAt == _this.publishedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,series,partNumber,recordedOn,audio,durationSeconds,cover,publishedAt);
+int get hashCode {
+  final _this = this as Teaching;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.speaker,_this.description,_this.category,_this.categoryId,_this.categorySlug,_this.year,_this.dayNumber,_this.position,_this.edition,_this.series,_this.partNumber,_this.recordedOn,_this.audio,_this.durationSeconds,_this.cover,_this.publishedAt);
+}
 
 @override
 String toString() {
-  return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, series: $series, partNumber: $partNumber, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover, publishedAt: $publishedAt)';
+  final _this = this as Teaching;
+  return 'Teaching(id: ${_this.id}, title: ${_this.title}, speaker: ${_this.speaker}, description: ${_this.description}, category: ${_this.category}, categoryId: ${_this.categoryId}, categorySlug: ${_this.categorySlug}, year: ${_this.year}, dayNumber: ${_this.dayNumber}, position: ${_this.position}, edition: ${_this.edition}, series: ${_this.series}, partNumber: ${_this.partNumber}, recordedOn: ${_this.recordedOn}, audio: ${_this.audio}, durationSeconds: ${_this.durationSeconds}, cover: ${_this.cover}, publishedAt: ${_this.publishedAt})';
 }
 
 
@@ -895,7 +922,7 @@ class _$TeachingCopyWithImpl<$Res>
 /// Create a copy of Teaching
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? speaker = null,Object? description = null,Object? category = null,Object? categoryId = freezed,Object? categorySlug = null,Object? year = freezed,Object? dayNumber = freezed,Object? position = null,Object? edition = freezed,Object? series = freezed,Object? partNumber = freezed,Object? recordedOn = freezed,Object? audio = null,Object? durationSeconds = null,Object? cover = freezed,Object? publishedAt = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Teaching(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,speaker: null == speaker ? _self.speaker : speaker // ignore: cast_nullable_to_non_nullable
@@ -1151,16 +1178,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.series, series) || other.series == series)&&(identical(other.partNumber, partNumber) || other.partNumber == partNumber)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Teaching&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.position, position) || other.position == position)&&(identical(other.edition, edition) || other.edition == edition)&&(identical(other.series, series) || other.series == series)&&(identical(other.partNumber, partNumber) || other.partNumber == partNumber)&&(identical(other.recordedOn, recordedOn) || other.recordedOn == recordedOn)&&(identical(other.audio, audio) || other.audio == audio)&&(identical(other.durationSeconds, durationSeconds) || other.durationSeconds == durationSeconds)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,series,partNumber,recordedOn,audio,durationSeconds,cover,publishedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,speaker,description,category,categoryId,categorySlug,year,dayNumber,position,edition,series,partNumber,recordedOn,audio,durationSeconds,cover,publishedAt);
+}
 
 @override
 String toString() {
-  return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, series: $series, partNumber: $partNumber, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover, publishedAt: $publishedAt)';
+    return 'Teaching(id: $id, title: $title, speaker: $speaker, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, year: $year, dayNumber: $dayNumber, position: $position, edition: $edition, series: $series, partNumber: $partNumber, recordedOn: $recordedOn, audio: $audio, durationSeconds: $durationSeconds, cover: $cover, publishedAt: $publishedAt)';
 }
 
 
@@ -1279,16 +1308,21 @@ $TeachingCategoryCopyWith<TeachingCategory> get copyWith => _$TeachingCategoryCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.count, count) || other.count == count)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&const DeepCollectionEquality().equals(other.children, children));
+  final _this = this as TeachingCategory;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingCategory&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.count, _this.count) || other.count == _this.count)&&(identical(other.parentId, _this.parentId) || other.parentId == _this.parentId)&&const DeepCollectionEquality().equals(other.children, _this.children));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,slug,count,parentId,const DeepCollectionEquality().hash(children));
+int get hashCode {
+  final _this = this as TeachingCategory;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.slug,_this.count,_this.parentId,const DeepCollectionEquality().hash(_this.children));
+}
 
 @override
 String toString() {
-  return 'TeachingCategory(id: $id, name: $name, slug: $slug, count: $count, parentId: $parentId, children: $children)';
+  final _this = this as TeachingCategory;
+  return 'TeachingCategory(id: ${_this.id}, name: ${_this.name}, slug: ${_this.slug}, count: ${_this.count}, parentId: ${_this.parentId}, children: ${_this.children})';
 }
 
 
@@ -1317,7 +1351,7 @@ class _$TeachingCategoryCopyWithImpl<$Res>
 /// Create a copy of TeachingCategory
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? slug = null,Object? count = null,Object? parentId = freezed,Object? children = null,}) {
-  return _then(_self.copyWith(
+  return _then(TeachingCategory(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
@@ -1465,7 +1499,7 @@ return $default(_that.id,_that.name,_that.slug,_that.count,_that.parentId,_that.
 @JsonSerializable()
 
 class _TeachingCategory implements TeachingCategory {
-  const _TeachingCategory({this.id = 0, required this.name, this.slug = '', this.count = 0, this.parentId, final  List<TeachingCategory> children = const []}): _children = children;
+  const _TeachingCategory({this.id = 0, required this.name, this.slug = '', this.count = 0, this.parentId,  List<TeachingCategory> children = const []}): _children = children;
   factory _TeachingCategory.fromJson(Map<String, dynamic> json) => _$TeachingCategoryFromJson(json);
 
 @override@JsonKey() final  int id;
@@ -1497,16 +1531,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.count, count) || other.count == count)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&const DeepCollectionEquality().equals(other._children, _children));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.count, count) || other.count == count)&&(identical(other.parentId, parentId) || other.parentId == parentId)&&const DeepCollectionEquality().equals(other.children, _children));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,slug,count,parentId,const DeepCollectionEquality().hash(_children));
+int get hashCode {
+    return Object.hash(runtimeType,id,name,slug,count,parentId,const DeepCollectionEquality().hash(_children));
+}
 
 @override
 String toString() {
-  return 'TeachingCategory(id: $id, name: $name, slug: $slug, count: $count, parentId: $parentId, children: $children)';
+    return 'TeachingCategory(id: $id, name: $name, slug: $slug, count: $count, parentId: $parentId, children: $children)';
 }
 
 
@@ -1566,16 +1602,21 @@ $TeachingSpeakerFacetCopyWith<TeachingSpeakerFacet> get copyWith => _$TeachingSp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingSpeakerFacet&&(identical(other.name, name) || other.name == name)&&(identical(other.count, count) || other.count == count));
+  final _this = this as TeachingSpeakerFacet;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingSpeakerFacet&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,count);
+int get hashCode {
+  final _this = this as TeachingSpeakerFacet;
+  return Object.hash(runtimeType,_this.name,_this.count);
+}
 
 @override
 String toString() {
-  return 'TeachingSpeakerFacet(name: $name, count: $count)';
+  final _this = this as TeachingSpeakerFacet;
+  return 'TeachingSpeakerFacet(name: ${_this.name}, count: ${_this.count})';
 }
 
 
@@ -1604,7 +1645,7 @@ class _$TeachingSpeakerFacetCopyWithImpl<$Res>
 /// Create a copy of TeachingSpeakerFacet
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(TeachingSpeakerFacet(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,
@@ -1767,16 +1808,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingSpeakerFacet&&(identical(other.name, name) || other.name == name)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingSpeakerFacet&&(identical(other.name, name) || other.name == name)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,count);
+int get hashCode {
+    return Object.hash(runtimeType,name,count);
+}
 
 @override
 String toString() {
-  return 'TeachingSpeakerFacet(name: $name, count: $count)';
+    return 'TeachingSpeakerFacet(name: $name, count: $count)';
 }
 
 
@@ -1832,16 +1875,21 @@ $TeachingYearFacetCopyWith<TeachingYearFacet> get copyWith => _$TeachingYearFace
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingYearFacet&&(identical(other.year, year) || other.year == year)&&(identical(other.count, count) || other.count == count));
+  final _this = this as TeachingYearFacet;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingYearFacet&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,year,count);
+int get hashCode {
+  final _this = this as TeachingYearFacet;
+  return Object.hash(runtimeType,_this.year,_this.count);
+}
 
 @override
 String toString() {
-  return 'TeachingYearFacet(year: $year, count: $count)';
+  final _this = this as TeachingYearFacet;
+  return 'TeachingYearFacet(year: ${_this.year}, count: ${_this.count})';
 }
 
 
@@ -1870,7 +1918,7 @@ class _$TeachingYearFacetCopyWithImpl<$Res>
 /// Create a copy of TeachingYearFacet
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? year = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(TeachingYearFacet(
 year: null == year ? _self.year : year // ignore: cast_nullable_to_non_nullable
 as int,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,
@@ -2033,16 +2081,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingYearFacet&&(identical(other.year, year) || other.year == year)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingYearFacet&&(identical(other.year, year) || other.year == year)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,year,count);
+int get hashCode {
+    return Object.hash(runtimeType,year,count);
+}
 
 @override
 String toString() {
-  return 'TeachingYearFacet(year: $year, count: $count)';
+    return 'TeachingYearFacet(year: $year, count: $count)';
 }
 
 
@@ -2098,16 +2148,21 @@ $TeachingDayFacetCopyWith<TeachingDayFacet> get copyWith => _$TeachingDayFacetCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingDayFacet&&(identical(other.day, day) || other.day == day)&&(identical(other.count, count) || other.count == count));
+  final _this = this as TeachingDayFacet;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingDayFacet&&(identical(other.day, _this.day) || other.day == _this.day)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,day,count);
+int get hashCode {
+  final _this = this as TeachingDayFacet;
+  return Object.hash(runtimeType,_this.day,_this.count);
+}
 
 @override
 String toString() {
-  return 'TeachingDayFacet(day: $day, count: $count)';
+  final _this = this as TeachingDayFacet;
+  return 'TeachingDayFacet(day: ${_this.day}, count: ${_this.count})';
 }
 
 
@@ -2136,7 +2191,7 @@ class _$TeachingDayFacetCopyWithImpl<$Res>
 /// Create a copy of TeachingDayFacet
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? day = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(TeachingDayFacet(
 day: null == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
 as int,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,
@@ -2299,16 +2354,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingDayFacet&&(identical(other.day, day) || other.day == day)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingDayFacet&&(identical(other.day, day) || other.day == day)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,day,count);
+int get hashCode {
+    return Object.hash(runtimeType,day,count);
+}
 
 @override
 String toString() {
-  return 'TeachingDayFacet(day: $day, count: $count)';
+    return 'TeachingDayFacet(day: $day, count: $count)';
 }
 
 
@@ -2364,16 +2421,21 @@ $TeachingEditionFacetCopyWith<TeachingEditionFacet> get copyWith => _$TeachingEd
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingEditionFacet&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.title, title) || other.title == title)&&(identical(other.count, count) || other.count == count));
+  final _this = this as TeachingEditionFacet;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingEditionFacet&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.categoryName, _this.categoryName) || other.categoryName == _this.categoryName)&&(identical(other.categorySlug, _this.categorySlug) || other.categorySlug == _this.categorySlug)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,categoryId,categoryName,categorySlug,year,title,count);
+int get hashCode {
+  final _this = this as TeachingEditionFacet;
+  return Object.hash(runtimeType,_this.id,_this.categoryId,_this.categoryName,_this.categorySlug,_this.year,_this.title,_this.count);
+}
 
 @override
 String toString() {
-  return 'TeachingEditionFacet(id: $id, categoryId: $categoryId, categoryName: $categoryName, categorySlug: $categorySlug, year: $year, title: $title, count: $count)';
+  final _this = this as TeachingEditionFacet;
+  return 'TeachingEditionFacet(id: ${_this.id}, categoryId: ${_this.categoryId}, categoryName: ${_this.categoryName}, categorySlug: ${_this.categorySlug}, year: ${_this.year}, title: ${_this.title}, count: ${_this.count})';
 }
 
 
@@ -2402,7 +2464,7 @@ class _$TeachingEditionFacetCopyWithImpl<$Res>
 /// Create a copy of TeachingEditionFacet
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? categoryId = null,Object? categoryName = null,Object? categorySlug = null,Object? year = null,Object? title = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(TeachingEditionFacet(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,categoryId: null == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
 as int,categoryName: null == categoryName ? _self.categoryName : categoryName // ignore: cast_nullable_to_non_nullable
@@ -2575,16 +2637,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingEditionFacet&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.title, title) || other.title == title)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingEditionFacet&&(identical(other.id, id) || other.id == id)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.year, year) || other.year == year)&&(identical(other.title, title) || other.title == title)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,categoryId,categoryName,categorySlug,year,title,count);
+int get hashCode {
+    return Object.hash(runtimeType,id,categoryId,categoryName,categorySlug,year,title,count);
+}
 
 @override
 String toString() {
-  return 'TeachingEditionFacet(id: $id, categoryId: $categoryId, categoryName: $categoryName, categorySlug: $categorySlug, year: $year, title: $title, count: $count)';
+    return 'TeachingEditionFacet(id: $id, categoryId: $categoryId, categoryName: $categoryName, categorySlug: $categorySlug, year: $year, title: $title, count: $count)';
 }
 
 
@@ -2645,16 +2709,21 @@ $TeachingSeriesFacetCopyWith<TeachingSeriesFacet> get copyWith => _$TeachingSeri
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingSeriesFacet&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.description, description) || other.description == description)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.speakerName, speakerName) || other.speakerName == speakerName)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.teachingCount, teachingCount) || other.teachingCount == teachingCount));
+  final _this = this as TeachingSeriesFacet;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingSeriesFacet&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.categoryName, _this.categoryName) || other.categoryName == _this.categoryName)&&(identical(other.categorySlug, _this.categorySlug) || other.categorySlug == _this.categorySlug)&&(identical(other.speakerName, _this.speakerName) || other.speakerName == _this.speakerName)&&(identical(other.cover, _this.cover) || other.cover == _this.cover)&&(identical(other.teachingCount, _this.teachingCount) || other.teachingCount == _this.teachingCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,slug,description,categoryId,categoryName,categorySlug,speakerName,cover,teachingCount);
+int get hashCode {
+  final _this = this as TeachingSeriesFacet;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.slug,_this.description,_this.categoryId,_this.categoryName,_this.categorySlug,_this.speakerName,_this.cover,_this.teachingCount);
+}
 
 @override
 String toString() {
-  return 'TeachingSeriesFacet(id: $id, title: $title, slug: $slug, description: $description, categoryId: $categoryId, categoryName: $categoryName, categorySlug: $categorySlug, speakerName: $speakerName, cover: $cover, teachingCount: $teachingCount)';
+  final _this = this as TeachingSeriesFacet;
+  return 'TeachingSeriesFacet(id: ${_this.id}, title: ${_this.title}, slug: ${_this.slug}, description: ${_this.description}, categoryId: ${_this.categoryId}, categoryName: ${_this.categoryName}, categorySlug: ${_this.categorySlug}, speakerName: ${_this.speakerName}, cover: ${_this.cover}, teachingCount: ${_this.teachingCount})';
 }
 
 
@@ -2683,7 +2752,7 @@ class _$TeachingSeriesFacetCopyWithImpl<$Res>
 /// Create a copy of TeachingSeriesFacet
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? slug = null,Object? description = null,Object? categoryId = freezed,Object? categoryName = null,Object? categorySlug = null,Object? speakerName = null,Object? cover = freezed,Object? teachingCount = null,}) {
-  return _then(_self.copyWith(
+  return _then(TeachingSeriesFacet(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
@@ -2874,16 +2943,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingSeriesFacet&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.description, description) || other.description == description)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.speakerName, speakerName) || other.speakerName == speakerName)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.teachingCount, teachingCount) || other.teachingCount == teachingCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingSeriesFacet&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.description, description) || other.description == description)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categoryName, categoryName) || other.categoryName == categoryName)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.speakerName, speakerName) || other.speakerName == speakerName)&&(identical(other.cover, cover) || other.cover == cover)&&(identical(other.teachingCount, teachingCount) || other.teachingCount == teachingCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,slug,description,categoryId,categoryName,categorySlug,speakerName,cover,teachingCount);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,slug,description,categoryId,categoryName,categorySlug,speakerName,cover,teachingCount);
+}
 
 @override
 String toString() {
-  return 'TeachingSeriesFacet(id: $id, title: $title, slug: $slug, description: $description, categoryId: $categoryId, categoryName: $categoryName, categorySlug: $categorySlug, speakerName: $speakerName, cover: $cover, teachingCount: $teachingCount)';
+    return 'TeachingSeriesFacet(id: $id, title: $title, slug: $slug, description: $description, categoryId: $categoryId, categoryName: $categoryName, categorySlug: $categorySlug, speakerName: $speakerName, cover: $cover, teachingCount: $teachingCount)';
 }
 
 
@@ -2960,16 +3031,21 @@ $TeachingFacetsCopyWith<TeachingFacets> get copyWith => _$TeachingFacetsCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingFacets&&const DeepCollectionEquality().equals(other.categories, categories)&&const DeepCollectionEquality().equals(other.speakers, speakers)&&const DeepCollectionEquality().equals(other.years, years)&&const DeepCollectionEquality().equals(other.editions, editions)&&const DeepCollectionEquality().equals(other.days, days)&&const DeepCollectionEquality().equals(other.series, series));
+  final _this = this as TeachingFacets;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TeachingFacets&&const DeepCollectionEquality().equals(other.categories, _this.categories)&&const DeepCollectionEquality().equals(other.speakers, _this.speakers)&&const DeepCollectionEquality().equals(other.years, _this.years)&&const DeepCollectionEquality().equals(other.editions, _this.editions)&&const DeepCollectionEquality().equals(other.days, _this.days)&&const DeepCollectionEquality().equals(other.series, _this.series));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(categories),const DeepCollectionEquality().hash(speakers),const DeepCollectionEquality().hash(years),const DeepCollectionEquality().hash(editions),const DeepCollectionEquality().hash(days),const DeepCollectionEquality().hash(series));
+int get hashCode {
+  final _this = this as TeachingFacets;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.categories),const DeepCollectionEquality().hash(_this.speakers),const DeepCollectionEquality().hash(_this.years),const DeepCollectionEquality().hash(_this.editions),const DeepCollectionEquality().hash(_this.days),const DeepCollectionEquality().hash(_this.series));
+}
 
 @override
 String toString() {
-  return 'TeachingFacets(categories: $categories, speakers: $speakers, years: $years, editions: $editions, days: $days, series: $series)';
+  final _this = this as TeachingFacets;
+  return 'TeachingFacets(categories: ${_this.categories}, speakers: ${_this.speakers}, years: ${_this.years}, editions: ${_this.editions}, days: ${_this.days}, series: ${_this.series})';
 }
 
 
@@ -2998,7 +3074,7 @@ class _$TeachingFacetsCopyWithImpl<$Res>
 /// Create a copy of TeachingFacets
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? categories = null,Object? speakers = null,Object? years = null,Object? editions = null,Object? days = null,Object? series = null,}) {
-  return _then(_self.copyWith(
+  return _then(TeachingFacets(
 categories: null == categories ? _self.categories : categories // ignore: cast_nullable_to_non_nullable
 as List<TeachingCategory>,speakers: null == speakers ? _self.speakers : speakers // ignore: cast_nullable_to_non_nullable
 as List<TeachingSpeakerFacet>,years: null == years ? _self.years : years // ignore: cast_nullable_to_non_nullable
@@ -3146,7 +3222,7 @@ return $default(_that.categories,_that.speakers,_that.years,_that.editions,_that
 @JsonSerializable()
 
 class _TeachingFacets implements TeachingFacets {
-  const _TeachingFacets({final  List<TeachingCategory> categories = const [], final  List<TeachingSpeakerFacet> speakers = const [], final  List<TeachingYearFacet> years = const [], final  List<TeachingEditionFacet> editions = const [], final  List<TeachingDayFacet> days = const [], final  List<TeachingSeriesFacet> series = const []}): _categories = categories,_speakers = speakers,_years = years,_editions = editions,_days = days,_series = series;
+  const _TeachingFacets({ List<TeachingCategory> categories = const [],  List<TeachingSpeakerFacet> speakers = const [],  List<TeachingYearFacet> years = const [],  List<TeachingEditionFacet> editions = const [],  List<TeachingDayFacet> days = const [],  List<TeachingSeriesFacet> series = const []}): _categories = categories,_speakers = speakers,_years = years,_editions = editions,_days = days,_series = series;
   factory _TeachingFacets.fromJson(Map<String, dynamic> json) => _$TeachingFacetsFromJson(json);
 
  final  List<TeachingCategory> _categories;
@@ -3207,16 +3283,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingFacets&&const DeepCollectionEquality().equals(other._categories, _categories)&&const DeepCollectionEquality().equals(other._speakers, _speakers)&&const DeepCollectionEquality().equals(other._years, _years)&&const DeepCollectionEquality().equals(other._editions, _editions)&&const DeepCollectionEquality().equals(other._days, _days)&&const DeepCollectionEquality().equals(other._series, _series));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TeachingFacets&&const DeepCollectionEquality().equals(other.categories, _categories)&&const DeepCollectionEquality().equals(other.speakers, _speakers)&&const DeepCollectionEquality().equals(other.years, _years)&&const DeepCollectionEquality().equals(other.editions, _editions)&&const DeepCollectionEquality().equals(other.days, _days)&&const DeepCollectionEquality().equals(other.series, _series));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_speakers),const DeepCollectionEquality().hash(_years),const DeepCollectionEquality().hash(_editions),const DeepCollectionEquality().hash(_days),const DeepCollectionEquality().hash(_series));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_categories),const DeepCollectionEquality().hash(_speakers),const DeepCollectionEquality().hash(_years),const DeepCollectionEquality().hash(_editions),const DeepCollectionEquality().hash(_days),const DeepCollectionEquality().hash(_series));
+}
 
 @override
 String toString() {
-  return 'TeachingFacets(categories: $categories, speakers: $speakers, years: $years, editions: $editions, days: $days, series: $series)';
+    return 'TeachingFacets(categories: $categories, speakers: $speakers, years: $years, editions: $editions, days: $days, series: $series)';
 }
 
 

@@ -1,0 +1,50 @@
+// The armour of Goliath (1 Samuel 17.5-6): bronze, hammered or in scales.
+material {
+  name: "Bronze",
+  shading_model: lit,
+  blending: opaque,
+  culling: none,
+  parameters: [
+    { name: "tint", type: vec4, default: [0.86, 0.50, 0.19, 1.0] },
+    { name: "scales", type: float, default: 0.0 },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    vec2 u = GetUV0();
+    vec4 vc = GetVertexColor();
+    vec3 N = GetWorldNormal();
+    vec3 V = GetViewDirection();
+    float wear = texture(foam, u * 3.1 + 0.2).b;
+    float fine = texture(foam, u * 11.0).g;
+    vec3 c = material_params.tint.rgb * (0.72 + 0.5 * wear);
+    float rough = 0.30 + 0.28 * wear;
+    float ao = vc.g;
+    // rows of round scales, each one over the two below
+    if (material_params.scales > 0.0) {
+      vec2 q = u * vec2(34.0, 30.0);
+      float row = floor(q.y);
+      q.x += 0.5 * mod(row, 2.0);
+      vec2 f = fract(q) - vec2(0.5, 0.0);
+      float d = length(vec2(f.x * 1.05, (1.0 - f.y) * 0.62 - 0.02));
+      float rim = smoothstep(0.42, 0.60, d);
+      float id = fract(sin(dot(vec2(floor(q.x), row), vec2(12.9898, 78.233))) * 43758.5453);
+      float keep = 1.0 - smoothstep(0.35, 0.6, vc.b);
+      c *= mix(1.0, (0.78 + 0.45 * id) * mix(1.12, 0.28, rim), keep);
+      ao *= mix(1.0, 1.0 - 0.6 * rim, keep);
+      rough = mix(rough, 0.34 + 0.25 * id, keep);
+      vec3 T = normalize(cross(vec3(0.0, 1.0, 0.0), N));
+      N = normalize(N + (T * f.x * 0.75 + vec3(0.0, 1.0, 0.0) * (f.y - 0.55) * 0.55) * keep);
+    }
+    c = mix(c, material_params.tint.rgb * 1.15, smoothstep(0.4, 0.7, vc.b));
+    // verdigris in the hollows
+    c = mix(c, vec3(0.10, 0.20, 0.15), smoothstep(0.62, 0.80, wear) * 0.30 * (1.0 - fine));
+    material.base_color = vec4(c, 1.0);
+    material.normal = N;
+    material.metallic = 0.92;
+    material.roughness = rough;
+    material.occlusion = ao;
+  }
+}

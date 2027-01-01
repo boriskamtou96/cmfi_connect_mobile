@@ -265,7 +265,7 @@ class SermonEditorScreen extends HookConsumerWidget {
           Expanded(
             child: ReorderableListView.builder(
               // a block added after a long one is there to be written in
-              cacheExtent: 5000,
+              scrollCacheExtent: const ScrollCacheExtent.pixels(5000),
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.lg,
                 AppSpacing.sm,
@@ -344,10 +344,8 @@ class SermonEditorScreen extends HookConsumerWidget {
                 ),
               ),
               itemCount: sermon.blocks.length,
-              onReorder: (from, to) => edit(
-                // the list counts the place before the block is taken out
-                (sermon) => sermon.move(from, to > from ? to - 1 : to),
-              ),
+              onReorderItem: (from, to) =>
+                  edit((sermon) => sermon.move(from, to)),
               itemBuilder: (context, index) {
                 final block = sermon.blocks[index];
                 return SermonBlockField(

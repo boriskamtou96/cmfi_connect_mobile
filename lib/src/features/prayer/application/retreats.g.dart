@@ -244,7 +244,7 @@ final class RetreatLogProvider
   RetreatLog create() => RetreatLog();
 }
 
-String _$retreatLogHash() => r'54441851270cb14f314d6abf1907f63b29793e4d';
+String _$retreatLogHash() => r'88b13da9c98662dadeef973ec2584ebe150a80af';
 
 /// The retreats of the last week: from the server, or the copy kept on the
 /// phone, with what waits to be sent. A retreat made (or taken back) is kept
@@ -255,7 +255,7 @@ abstract class _$RetreatLog extends $AsyncNotifier<List<RetreatRecord>> {
   FutureOr<List<RetreatRecord>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<RetreatRecord>>, List<RetreatRecord>>;
     final element =
@@ -266,7 +266,7 @@ abstract class _$RetreatLog extends $AsyncNotifier<List<RetreatRecord>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -560,7 +560,7 @@ abstract class _$RetreatReport extends $Notifier<void> {
   void build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<void, void>;
     final element =
         ref.element
@@ -570,6 +570,6 @@ abstract class _$RetreatReport extends $Notifier<void> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

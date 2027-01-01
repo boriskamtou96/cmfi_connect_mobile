@@ -2825,6 +2825,8 @@ class _Translations$games$sr extends Translations$games$fr {
 	@override String get flightNext => 'Други стих';
 	@override String get flightDone => 'Готово';
 	@override late final _Translations$games$journey$sr journey = _Translations$games$journey$sr._(_root);
+	@override late final _Translations$games$crossing$sr crossing = _Translations$games$crossing$sr._(_root);
+	@override late final _Translations$games$battles$sr battles = _Translations$games$battles$sr._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
 		one: '${n} срце',
 		few: '${n} срца',
@@ -5655,6 +5657,96 @@ class _Translations$games$journey$sr extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} од ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$sr extends Translations$games$crossing$fr {
+	_Translations$games$crossing$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Прелазак преко мора';
+	@override String get how => 'Превуци лево или десно да промениш стазу, нагоре да скочиш. Сакупљај речи стиха по реду.';
+	@override String get start => 'Пређи море';
+	@override String get opening => 'Море се отвара…';
+	@override String get wrong => 'То није наставак';
+	@override String get missed => 'Реч се враћа мало даље';
+	@override String get arrived => 'Друга обала';
+	@override String get again => 'Пређи поново';
+	@override String get fallen => 'Трка се завршава овде';
+	@override String found({required Object n, required Object total}) => 'Пронађени делови стиха: ${n} од ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$sr extends Translations$games$battles$fr {
+	_Translations$games$battles$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Битке Израиља';
+	@override String get card => 'Доживи библијске битке у 3D';
+	@override String get subtitle => 'Десет битака у којима се Господ бори за свој народ';
+	@override Map<String, String> get names => {
+		'redSea': 'Црвено море',
+		'amalek': 'Подигнуте руке',
+		'jericho': 'Зидине Јерихона',
+		'gibeon': 'Сунце је стало',
+		'kishon': 'Сисарина кола',
+		'gideon': 'Гедеонових триста',
+		'jonathan': 'Јонатан и његов штитоноша',
+		'goliath': 'Давид и Голијат',
+		'jehoshaphat': 'Јосафатови певачи',
+		'nehemiah': 'Немијин зид',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'На обали мора',
+		'amalek': 'Рефидим',
+		'jericho': 'Јерихон',
+		'gibeon': 'Гаваон',
+		'kishon': 'Поток Кисон',
+		'gideon': 'Крај горе Мореха',
+		'jonathan': 'Михмас',
+		'goliath': 'Долина Ила',
+		'jehoshaphat': 'Текујска пустиња',
+		'nehemiah': 'Јерусалим',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Фараон стиже са свим својим колима, а море препречује пут. Мојсије пружа руку, и Господ отвара пролаз међу водама.',
+		'amalek': 'Амалик напада у пустињи. Исус Навин се бори у долини, а на брду Арон и Ор придржавају Мојсијеве руке.',
+		'jericho': 'Град је затворен, зидине су му високе. Седам дана народ иде око њега, а онда громко повиче.',
+		'gibeon': 'Пет царева креће на Гаваон. Исус Навин маршира целу ноћ, а сунце стоји све до победе.',
+		'kishon': 'Сисара има девет стотина гвоздених кола. Девора позива Варака, а поток Кисон односи кола.',
+		'gideon': 'Било их је тридесет две хиљаде, али Господ оставља само триста, с трубама, крчазима и бакљама.',
+		'jonathan': 'Само двојица се пењу уз стену ка филистејској стражи. Ништа не спречава Господа да избави, било с мало људи, било с много.',
+		'goliath': 'Већ четрдесет дана див изазива војску Израиља и нико не сме да изађе. Напред иступа млади пастир с праћком.',
+		'jehoshaphat': 'Три војске крећу на Јуду. Цар поставља певаче испред војника, и они хвале Господа.',
+		'nehemiah': 'Непријатељи хоће да зауставе радове. Свако једном руком гради, а у другој држи оружје.',
+	};
+	@override String get fight => 'Бори се';
+	@override String get again => 'Бори се поново';
+	@override String get next => 'Следећа битка';
+	@override String get map => 'Види мапу';
+	@override String get soon => 'Ускоро';
+	@override String count({required Object n, required Object total}) => '${n} од ${total}';
+	@override String lockedText({required Object name}) => 'Прво победи у бици „${name}“.';
+	@override String get soonText => 'Ова битка стиже ускоро.';
+	@override String openLabel({required Object name}) => '${name}, битка те чека';
+	@override String wonLabel({required Object name}) => '${name}, битка добијена';
+	@override String lockedLabel({required Object name}) => '${name}, битка закључана';
+	@override String soonLabel({required Object name}) => '${name}, ускоро';
+	@override late final _Translations$games$battles$amalek$sr amalek = _Translations$games$battles$amalek$sr._(_root);
+	@override late final _Translations$games$battles$jericho$sr jericho = _Translations$games$battles$jericho$sr._(_root);
+	@override late final _Translations$games$battles$goliath$sr goliath = _Translations$games$battles$goliath$sr._(_root);
+	@override String get pause => 'Паузирај';
+	@override String get mute => 'Искључи звук';
+	@override String get unmute => 'Укључи звук';
+	@override String get paused => 'Паузирано';
+	@override String get resume => 'Настави';
+	@override String get unsupported => 'Ова игра не ради на овом телефону';
+	@override String unsupportedText({required Object game}) => 'Његов графички чип не може да нацрта ову сцену у 3D. „${game}“ ради свуда.';
+	@override String openOther({required Object game}) => 'Отвори „${game}“';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$sr extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$sr._(TranslationsSr root) : this._root = root, super.internal(root);
@@ -6415,6 +6507,90 @@ class _Translations$journey$steps$firstEncouragement$sr extends Translations$jou
 	// Translations
 	@override String get title => 'Охрабритељ';
 	@override String get text => 'Пошаљи реч охрабрења једном ученику.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$sr extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Мојсије се пење на брдо…';
+	@override String get how => 'Стави по један прст са сваке стране да подигнеш Мојсијеве руке. Подигнута рука води Израиљ напред; спуштена пушта Амалика да напредује. Одмори руку пре него што падне.';
+	@override String get start => 'Попни се на брдо';
+	@override String get hold => 'Држи по један прст са сваке стране';
+	@override String get rest => 'Рука слаби: пусти је на трен';
+	@override String get spent => 'Ова рука више не може';
+	@override String get chargeLeft => 'Амалик јуриша слева';
+	@override String get chargeRight => 'Амалик јуриша здесна';
+	@override String get last => 'Последњи јуриш: подигни обе руке!';
+	@override String get broken => 'Ред попушта, Исус Навин га окупља';
+	@override String get upheld => 'Арон и Ор придржавају његове руке';
+	@override String get day => 'Сунце залази, издржи до заласка';
+	@override String get leftHand => 'Мојсијева лева рука';
+	@override String get rightHand => 'Мојсијева десна рука';
+	@override String get won => 'Амалик је побеђен';
+	@override String get lost => 'Поново подигни руке';
+	@override String get lostText => 'Руке су му отежале и Израиљ се повукао. Одмори једну руку док друга држи.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$sr extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Свиће над Јерихоном…';
+	@override String get how => 'Додирни екран кад златна нота стигне у круг: седам труба звучи заједно. На дугој ноти држи прст. За време тишине не дирај ништа.';
+	@override String get start => 'Крени у поход';
+	@override String get touch => 'Додирни кад нота стигне у круг';
+	@override String get hold => 'Држи прст до краја';
+	@override String get silence => 'Тишина: ни речи';
+	@override String round({required Object n, required Object total}) => 'Круг ${n} од ${total}';
+	@override String get seventh => 'Седми круг';
+	@override String get spoke => 'Пст! Ни речи';
+	@override String get tooSoon => 'Чекај заповест Исуса Навина';
+	@override String get wait => 'Ни звука… чекај Исуса Навина';
+	@override String get shout => 'Вичи! Држи прст';
+	@override String get broken => 'Трубе више нису заједно';
+	@override String get unison => 'Сагласје труба';
+	@override String get sound => 'Затруби';
+	@override String get won => 'Зид је пао';
+	@override String get lost => 'Врати се у корак';
+	@override String get lostText => 'Трубе више нису звучале заједно. Слушај корак народа и труби с њим.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$sr extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$sr._(TranslationsSr root) : this._root = root, super.internal(root);
+
+	final TranslationsSr _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Две војске стоје очи у очи…';
+	@override String get how => 'Изабери пет глатких каменова. Затим држи прст на екрану да завртиш праћку, циљај у чело дива и пусти.';
+	@override String get start => 'Сиђи до потока';
+	@override String get choose => 'Изабери пет глатких каменова';
+	@override String get rough => 'Овај је храпав: летео би укриво';
+	@override String get hold => 'Држи прст на екрану да вртиш праћку';
+	@override String get aim => 'Циљај у чело, па пусти';
+	@override String get dodge => 'Превуци у страну да избегнеш копље';
+	@override String get shield => 'Штит! Сачекај да се помери';
+	@override String get armour => 'Оклоп! Циљај у чело';
+	@override String get missed => 'Промашај';
+	@override String get hit => 'Погодак! Промени место кад он баца';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n,
+		one: 'Остао ти је један камен',
+		few: 'Остала су ти ${n} камена',
+		other: 'Остало ти је ${n} каменова',
+	);
+	@override String get won => 'Голијат је пао';
+	@override String get lost => 'Устани, Давиде';
+	@override String get lostStones => 'Нема више каменова';
+	@override String get lostText => 'Господ не спасава мачем ни копљем. Поново узми праћку.';
+	@override String get again => 'Изађи на Голијата';
 }
 
 // Path: tour.steps.homeDay
@@ -10255,6 +10431,122 @@ extension on TranslationsSr {
 			'games.journey.open' => ({required Object place}) => '${place}, етапа за играње',
 			'games.journey.done' => ({required Object place}) => '${place}, етапа пређена',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} од ${total}',
+			'games.crossing.title' => 'Прелазак преко мора',
+			'games.crossing.how' => 'Превуци лево или десно да промениш стазу, нагоре да скочиш. Сакупљај речи стиха по реду.',
+			'games.crossing.start' => 'Пређи море',
+			'games.crossing.opening' => 'Море се отвара…',
+			'games.crossing.wrong' => 'То није наставак',
+			'games.crossing.missed' => 'Реч се враћа мало даље',
+			'games.crossing.arrived' => 'Друга обала',
+			'games.crossing.again' => 'Пређи поново',
+			'games.crossing.fallen' => 'Трка се завршава овде',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Пронађени делови стиха: ${n} од ${total}',
+			'games.battles.title' => 'Битке Израиља',
+			'games.battles.card' => 'Доживи библијске битке у 3D',
+			'games.battles.subtitle' => 'Десет битака у којима се Господ бори за свој народ',
+			'games.battles.names.redSea' => 'Црвено море',
+			'games.battles.names.amalek' => 'Подигнуте руке',
+			'games.battles.names.jericho' => 'Зидине Јерихона',
+			'games.battles.names.gibeon' => 'Сунце је стало',
+			'games.battles.names.kishon' => 'Сисарина кола',
+			'games.battles.names.gideon' => 'Гедеонових триста',
+			'games.battles.names.jonathan' => 'Јонатан и његов штитоноша',
+			'games.battles.names.goliath' => 'Давид и Голијат',
+			'games.battles.names.jehoshaphat' => 'Јосафатови певачи',
+			'games.battles.names.nehemiah' => 'Немијин зид',
+			'games.battles.places.redSea' => 'На обали мора',
+			'games.battles.places.amalek' => 'Рефидим',
+			'games.battles.places.jericho' => 'Јерихон',
+			'games.battles.places.gibeon' => 'Гаваон',
+			'games.battles.places.kishon' => 'Поток Кисон',
+			'games.battles.places.gideon' => 'Крај горе Мореха',
+			'games.battles.places.jonathan' => 'Михмас',
+			'games.battles.places.goliath' => 'Долина Ила',
+			'games.battles.places.jehoshaphat' => 'Текујска пустиња',
+			'games.battles.places.nehemiah' => 'Јерусалим',
+			'games.battles.stories.redSea' => 'Фараон стиже са свим својим колима, а море препречује пут. Мојсије пружа руку, и Господ отвара пролаз међу водама.',
+			'games.battles.stories.amalek' => 'Амалик напада у пустињи. Исус Навин се бори у долини, а на брду Арон и Ор придржавају Мојсијеве руке.',
+			'games.battles.stories.jericho' => 'Град је затворен, зидине су му високе. Седам дана народ иде око њега, а онда громко повиче.',
+			'games.battles.stories.gibeon' => 'Пет царева креће на Гаваон. Исус Навин маршира целу ноћ, а сунце стоји све до победе.',
+			'games.battles.stories.kishon' => 'Сисара има девет стотина гвоздених кола. Девора позива Варака, а поток Кисон односи кола.',
+			'games.battles.stories.gideon' => 'Било их је тридесет две хиљаде, али Господ оставља само триста, с трубама, крчазима и бакљама.',
+			'games.battles.stories.jonathan' => 'Само двојица се пењу уз стену ка филистејској стражи. Ништа не спречава Господа да избави, било с мало људи, било с много.',
+			'games.battles.stories.goliath' => 'Већ четрдесет дана див изазива војску Израиља и нико не сме да изађе. Напред иступа млади пастир с праћком.',
+			'games.battles.stories.jehoshaphat' => 'Три војске крећу на Јуду. Цар поставља певаче испред војника, и они хвале Господа.',
+			'games.battles.stories.nehemiah' => 'Непријатељи хоће да зауставе радове. Свако једном руком гради, а у другој држи оружје.',
+			'games.battles.fight' => 'Бори се',
+			'games.battles.again' => 'Бори се поново',
+			'games.battles.next' => 'Следећа битка',
+			'games.battles.map' => 'Види мапу',
+			'games.battles.soon' => 'Ускоро',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} од ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Прво победи у бици „${name}“.',
+			'games.battles.soonText' => 'Ова битка стиже ускоро.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, битка те чека',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, битка добијена',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, битка закључана',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, ускоро',
+			'games.battles.amalek.opening' => 'Мојсије се пење на брдо…',
+			'games.battles.amalek.how' => 'Стави по један прст са сваке стране да подигнеш Мојсијеве руке. Подигнута рука води Израиљ напред; спуштена пушта Амалика да напредује. Одмори руку пре него што падне.',
+			'games.battles.amalek.start' => 'Попни се на брдо',
+			'games.battles.amalek.hold' => 'Држи по један прст са сваке стране',
+			'games.battles.amalek.rest' => 'Рука слаби: пусти је на трен',
+			'games.battles.amalek.spent' => 'Ова рука више не може',
+			'games.battles.amalek.chargeLeft' => 'Амалик јуриша слева',
+			'games.battles.amalek.chargeRight' => 'Амалик јуриша здесна',
+			'games.battles.amalek.last' => 'Последњи јуриш: подигни обе руке!',
+			'games.battles.amalek.broken' => 'Ред попушта, Исус Навин га окупља',
+			'games.battles.amalek.upheld' => 'Арон и Ор придржавају његове руке',
+			'games.battles.amalek.day' => 'Сунце залази, издржи до заласка',
+			'games.battles.amalek.leftHand' => 'Мојсијева лева рука',
+			'games.battles.amalek.rightHand' => 'Мојсијева десна рука',
+			'games.battles.amalek.won' => 'Амалик је побеђен',
+			'games.battles.amalek.lost' => 'Поново подигни руке',
+			'games.battles.amalek.lostText' => 'Руке су му отежале и Израиљ се повукао. Одмори једну руку док друга држи.',
+			'games.battles.jericho.opening' => 'Свиће над Јерихоном…',
+			'games.battles.jericho.how' => 'Додирни екран кад златна нота стигне у круг: седам труба звучи заједно. На дугој ноти држи прст. За време тишине не дирај ништа.',
+			'games.battles.jericho.start' => 'Крени у поход',
+			'games.battles.jericho.touch' => 'Додирни кад нота стигне у круг',
+			'games.battles.jericho.hold' => 'Држи прст до краја',
+			'games.battles.jericho.silence' => 'Тишина: ни речи',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Круг ${n} од ${total}',
+			'games.battles.jericho.seventh' => 'Седми круг',
+			'games.battles.jericho.spoke' => 'Пст! Ни речи',
+			'games.battles.jericho.tooSoon' => 'Чекај заповест Исуса Навина',
+			'games.battles.jericho.wait' => 'Ни звука… чекај Исуса Навина',
+			'games.battles.jericho.shout' => 'Вичи! Држи прст',
+			'games.battles.jericho.broken' => 'Трубе више нису заједно',
+			'games.battles.jericho.unison' => 'Сагласје труба',
+			'games.battles.jericho.sound' => 'Затруби',
+			'games.battles.jericho.won' => 'Зид је пао',
+			'games.battles.jericho.lost' => 'Врати се у корак',
+			'games.battles.jericho.lostText' => 'Трубе више нису звучале заједно. Слушај корак народа и труби с њим.',
+			'games.battles.goliath.opening' => 'Две војске стоје очи у очи…',
+			'games.battles.goliath.how' => 'Изабери пет глатких каменова. Затим држи прст на екрану да завртиш праћку, циљај у чело дива и пусти.',
+			'games.battles.goliath.start' => 'Сиђи до потока',
+			'games.battles.goliath.choose' => 'Изабери пет глатких каменова',
+			'games.battles.goliath.rough' => 'Овај је храпав: летео би укриво',
+			'games.battles.goliath.hold' => 'Држи прст на екрану да вртиш праћку',
+			'games.battles.goliath.aim' => 'Циљај у чело, па пусти',
+			'games.battles.goliath.dodge' => 'Превуци у страну да избегнеш копље',
+			'games.battles.goliath.shield' => 'Штит! Сачекај да се помери',
+			'games.battles.goliath.armour' => 'Оклоп! Циљај у чело',
+			'games.battles.goliath.missed' => 'Промашај',
+			'games.battles.goliath.hit' => 'Погодак! Промени место кад он баца',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: 'Остао ти је један камен', few: 'Остала су ти ${n} камена', other: 'Остало ти је ${n} каменова', ), 
+			'games.battles.goliath.won' => 'Голијат је пао',
+			'games.battles.goliath.lost' => 'Устани, Давиде',
+			'games.battles.goliath.lostStones' => 'Нема више каменова',
+			'games.battles.goliath.lostText' => 'Господ не спасава мачем ни копљем. Поново узми праћку.',
+			'games.battles.goliath.again' => 'Изађи на Голијата',
+			'games.battles.pause' => 'Паузирај',
+			'games.battles.mute' => 'Искључи звук',
+			'games.battles.unmute' => 'Укључи звук',
+			'games.battles.paused' => 'Паузирано',
+			'games.battles.resume' => 'Настави',
+			'games.battles.unsupported' => 'Ова игра не ради на овом телефону',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Његов графички чип не може да нацрта ову сцену у 3D. „${game}“ ради свуда.',
+			'games.battles.openOther' => ({required Object game}) => 'Отвори „${game}“',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sr'))(n, one: '${n} срце', few: '${n} срца', other: '${n} срца', ), 
 			'sheetImport.title' => 'Увоз из Excel-а',
 			'sheetImport.intro' => 'Попуни своје прошле дане одједном: Excel датотека, један ред по дану. Дан који већ има извештај никада се не мења.',
@@ -10367,6 +10659,8 @@ extension on TranslationsSr {
 			'tour.steps.hymnsBook.text' => 'Превуци корицу или додирни њено име да промениш песмарицу. Све ради без интернета.',
 			'tour.steps.hymnsNumber.title' => 'Иди на број',
 			'tour.steps.hymnsNumber.text' => 'Укуцај број најављен на богослужењу и песма се отвара.',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsSearch.title' => 'Претрага',
 			'tour.steps.hymnsSearch.text' => 'Пронађи песму по наслову или по неколико речи њеног текста.',
 			'tour.steps.hymnsViews.title' => 'Омиљене и недавне',

@@ -57,7 +57,7 @@ abstract class _$BibleAudioDownloads extends $Notifier<Map<String, double>> {
   Map<String, double> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<String, double>, Map<String, double>>;
     final element =
         ref.element
@@ -67,7 +67,7 @@ abstract class _$BibleAudioDownloads extends $Notifier<Map<String, double>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 

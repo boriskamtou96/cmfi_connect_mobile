@@ -25,10 +25,13 @@ class GamePlayerSettings extends _$GamePlayerSettings {
   /// Says yes or no to the leaderboard; false when it could not be saved
   /// (the error is in the state).
   Future<bool> appear({required bool inLeaderboard}) async {
+    // the path and the leaderboard follow even if the member left the page
+    final link = ref.keepAlive();
     state = const AsyncLoading();
     final saved = await AsyncValue.guard(
       () => ref.read(gamesApiProvider).updateMe(inLeaderboard: inLeaderboard),
     );
+    link.close();
     if (!ref.mounted) {
       return !saved.hasError;
     }

@@ -2,6 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
+	<!-- « La traversée », the 3D game, draws with the graphics card -->
+	<key>FLTEnableFlutterGPU</key>
+	<true/>
 		<key>AppGroupId</key>
 		<string>$(APP_GROUP_ID)</string>
 		<key>CADisableMinimumFrameDurationOnPhone</key>

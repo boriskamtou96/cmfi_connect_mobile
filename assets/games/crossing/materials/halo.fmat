@@ -1,0 +1,27 @@
+// The light that fills the air around the pillar.
+material {
+  name: "Halo",
+  shading_model: unlit,
+  blending: additive,
+  culling: none,
+  depth_write: false,
+  parameters: [
+    { name: "t", type: float, default: 0.0 },
+    { name: "tint", type: vec4, default: [1.0, 0.43, 0.12, 1.0] },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    vec2 p = GetUV0() * 2.0 - 1.0;
+    float t = material_params.t;
+    float r = length(p * vec2(1.0, 0.72));
+    float g = pow(max(1.0 - r, 0.0), 3.6);
+    float an = atan(p.x, p.y + 0.35);
+    float shafts = texture(foam, vec2(an * 0.55 + 0.006 * t, 0.3 + 0.01 * t)).g;
+    float flicker = 0.93 + 0.07 * sin(t * 7.0) * sin(t * 4.3);
+    float a = g * (0.96 + 0.08 * shafts) * flicker;
+    material.base_color = vec4(material_params.tint.rgb * material_params.tint.a * a, 1.0);
+  }
+}

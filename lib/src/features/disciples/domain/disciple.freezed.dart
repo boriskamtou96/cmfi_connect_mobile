@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'disciple.dart';
@@ -9,6 +9,7 @@ part of 'disciple.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -31,16 +32,21 @@ $DiscipleCopyWith<Disciple> get copyWith => _$DiscipleCopyWithImpl<Disciple>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Disciple&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.sharesRegularity, sharesRegularity) || other.sharesRegularity == sharesRegularity)&&(identical(other.regularity, regularity) || other.regularity == regularity));
+  final _this = this as Disciple;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Disciple&&(identical(other.authorityId, _this.authorityId) || other.authorityId == _this.authorityId)&&(identical(other.member, _this.member) || other.member == _this.member)&&(identical(other.isDiscipleMaker, _this.isDiscipleMaker) || other.isDiscipleMaker == _this.isDiscipleMaker)&&(identical(other.sharesRegularity, _this.sharesRegularity) || other.sharesRegularity == _this.sharesRegularity)&&(identical(other.regularity, _this.regularity) || other.regularity == _this.regularity));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,authorityId,member,isDiscipleMaker,sharesRegularity,regularity);
+int get hashCode {
+  final _this = this as Disciple;
+  return Object.hash(runtimeType,_this.authorityId,_this.member,_this.isDiscipleMaker,_this.sharesRegularity,_this.regularity);
+}
 
 @override
 String toString() {
-  return 'Disciple(authorityId: $authorityId, member: $member, isDiscipleMaker: $isDiscipleMaker, sharesRegularity: $sharesRegularity, regularity: $regularity)';
+  final _this = this as Disciple;
+  return 'Disciple(authorityId: ${_this.authorityId}, member: ${_this.member}, isDiscipleMaker: ${_this.isDiscipleMaker}, sharesRegularity: ${_this.sharesRegularity}, regularity: ${_this.regularity})';
 }
 
 
@@ -69,7 +75,7 @@ class _$DiscipleCopyWithImpl<$Res>
 /// Create a copy of Disciple
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? authorityId = null,Object? member = null,Object? isDiscipleMaker = null,Object? sharesRegularity = null,Object? regularity = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Disciple(
 authorityId: null == authorityId ? _self.authorityId : authorityId // ignore: cast_nullable_to_non_nullable
 as int,member: null == member ? _self.member : member // ignore: cast_nullable_to_non_nullable
 as MemberCard,isDiscipleMaker: null == isDiscipleMaker ? _self.isDiscipleMaker : isDiscipleMaker // ignore: cast_nullable_to_non_nullable
@@ -262,16 +268,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Disciple&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.sharesRegularity, sharesRegularity) || other.sharesRegularity == sharesRegularity)&&(identical(other.regularity, regularity) || other.regularity == regularity));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Disciple&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.sharesRegularity, sharesRegularity) || other.sharesRegularity == sharesRegularity)&&(identical(other.regularity, regularity) || other.regularity == regularity));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,authorityId,member,isDiscipleMaker,sharesRegularity,regularity);
+int get hashCode {
+    return Object.hash(runtimeType,authorityId,member,isDiscipleMaker,sharesRegularity,regularity);
+}
 
 @override
 String toString() {
-  return 'Disciple(authorityId: $authorityId, member: $member, isDiscipleMaker: $isDiscipleMaker, sharesRegularity: $sharesRegularity, regularity: $regularity)';
+    return 'Disciple(authorityId: $authorityId, member: $member, isDiscipleMaker: $isDiscipleMaker, sharesRegularity: $sharesRegularity, regularity: $regularity)';
 }
 
 
@@ -358,16 +366,21 @@ $DiscipleRegularityCopyWith<DiscipleRegularity> get copyWith => _$DiscipleRegula
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscipleRegularity&&(identical(other.streak, streak) || other.streak == streak)&&const DeepCollectionEquality().equals(other.days, days)&&(identical(other.filledLast30, filledLast30) || other.filledLast30 == filledLast30)&&(identical(other.lastDay, lastDay) || other.lastDay == lastDay)&&(identical(other.goalPercent, goalPercent) || other.goalPercent == goalPercent)&&(identical(other.itemsPercent, itemsPercent) || other.itemsPercent == itemsPercent));
+  final _this = this as DiscipleRegularity;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscipleRegularity&&(identical(other.streak, _this.streak) || other.streak == _this.streak)&&const DeepCollectionEquality().equals(other.days, _this.days)&&(identical(other.filledLast30, _this.filledLast30) || other.filledLast30 == _this.filledLast30)&&(identical(other.lastDay, _this.lastDay) || other.lastDay == _this.lastDay)&&(identical(other.goalPercent, _this.goalPercent) || other.goalPercent == _this.goalPercent)&&(identical(other.itemsPercent, _this.itemsPercent) || other.itemsPercent == _this.itemsPercent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,streak,const DeepCollectionEquality().hash(days),filledLast30,lastDay,goalPercent,itemsPercent);
+int get hashCode {
+  final _this = this as DiscipleRegularity;
+  return Object.hash(runtimeType,_this.streak,const DeepCollectionEquality().hash(_this.days),_this.filledLast30,_this.lastDay,_this.goalPercent,_this.itemsPercent);
+}
 
 @override
 String toString() {
-  return 'DiscipleRegularity(streak: $streak, days: $days, filledLast30: $filledLast30, lastDay: $lastDay, goalPercent: $goalPercent, itemsPercent: $itemsPercent)';
+  final _this = this as DiscipleRegularity;
+  return 'DiscipleRegularity(streak: ${_this.streak}, days: ${_this.days}, filledLast30: ${_this.filledLast30}, lastDay: ${_this.lastDay}, goalPercent: ${_this.goalPercent}, itemsPercent: ${_this.itemsPercent})';
 }
 
 
@@ -396,7 +409,7 @@ class _$DiscipleRegularityCopyWithImpl<$Res>
 /// Create a copy of DiscipleRegularity
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? streak = null,Object? days = null,Object? filledLast30 = null,Object? lastDay = freezed,Object? goalPercent = freezed,Object? itemsPercent = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(DiscipleRegularity(
 streak: null == streak ? _self.streak : streak // ignore: cast_nullable_to_non_nullable
 as int,days: null == days ? _self.days : days // ignore: cast_nullable_to_non_nullable
 as List<DateTime>,filledLast30: null == filledLast30 ? _self.filledLast30 : filledLast30 // ignore: cast_nullable_to_non_nullable
@@ -544,7 +557,7 @@ return $default(_that.streak,_that.days,_that.filledLast30,_that.lastDay,_that.g
 @JsonSerializable()
 
 class _DiscipleRegularity implements DiscipleRegularity {
-  const _DiscipleRegularity({this.streak = 0, @ApiDateConverter() final  List<DateTime> days = const <DateTime>[], this.filledLast30 = 0, @ApiDateConverter() this.lastDay, this.goalPercent, this.itemsPercent}): _days = days;
+  const _DiscipleRegularity({this.streak = 0, @ApiDateConverter()  List<DateTime> days = const <DateTime>[], this.filledLast30 = 0, @ApiDateConverter() this.lastDay, this.goalPercent, this.itemsPercent}): _days = days;
   factory _DiscipleRegularity.fromJson(Map<String, dynamic> json) => _$DiscipleRegularityFromJson(json);
 
 /// Days in a row with a report, like the disciple's own streak.
@@ -581,16 +594,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscipleRegularity&&(identical(other.streak, streak) || other.streak == streak)&&const DeepCollectionEquality().equals(other._days, _days)&&(identical(other.filledLast30, filledLast30) || other.filledLast30 == filledLast30)&&(identical(other.lastDay, lastDay) || other.lastDay == lastDay)&&(identical(other.goalPercent, goalPercent) || other.goalPercent == goalPercent)&&(identical(other.itemsPercent, itemsPercent) || other.itemsPercent == itemsPercent));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscipleRegularity&&(identical(other.streak, streak) || other.streak == streak)&&const DeepCollectionEquality().equals(other.days, _days)&&(identical(other.filledLast30, filledLast30) || other.filledLast30 == filledLast30)&&(identical(other.lastDay, lastDay) || other.lastDay == lastDay)&&(identical(other.goalPercent, goalPercent) || other.goalPercent == goalPercent)&&(identical(other.itemsPercent, itemsPercent) || other.itemsPercent == itemsPercent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,streak,const DeepCollectionEquality().hash(_days),filledLast30,lastDay,goalPercent,itemsPercent);
+int get hashCode {
+    return Object.hash(runtimeType,streak,const DeepCollectionEquality().hash(_days),filledLast30,lastDay,goalPercent,itemsPercent);
+}
 
 @override
 String toString() {
-  return 'DiscipleRegularity(streak: $streak, days: $days, filledLast30: $filledLast30, lastDay: $lastDay, goalPercent: $goalPercent, itemsPercent: $itemsPercent)';
+    return 'DiscipleRegularity(streak: $streak, days: $days, filledLast30: $filledLast30, lastDay: $lastDay, goalPercent: $goalPercent, itemsPercent: $itemsPercent)';
 }
 
 
@@ -652,16 +667,21 @@ $DiscipleReportsCopyWith<DiscipleReports> get copyWith => _$DiscipleReportsCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscipleReports&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&const DeepCollectionEquality().equals(other.days, days)&&(identical(other.booksFinished, booksFinished) || other.booksFinished == booksFinished));
+  final _this = this as DiscipleReports;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscipleReports&&(identical(other.authorityId, _this.authorityId) || other.authorityId == _this.authorityId)&&(identical(other.member, _this.member) || other.member == _this.member)&&(identical(other.isDiscipleMaker, _this.isDiscipleMaker) || other.isDiscipleMaker == _this.isDiscipleMaker)&&(identical(other.totalItems, _this.totalItems) || other.totalItems == _this.totalItems)&&const DeepCollectionEquality().equals(other.days, _this.days)&&(identical(other.booksFinished, _this.booksFinished) || other.booksFinished == _this.booksFinished));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,authorityId,member,isDiscipleMaker,totalItems,const DeepCollectionEquality().hash(days),booksFinished);
+int get hashCode {
+  final _this = this as DiscipleReports;
+  return Object.hash(runtimeType,_this.authorityId,_this.member,_this.isDiscipleMaker,_this.totalItems,const DeepCollectionEquality().hash(_this.days),_this.booksFinished);
+}
 
 @override
 String toString() {
-  return 'DiscipleReports(authorityId: $authorityId, member: $member, isDiscipleMaker: $isDiscipleMaker, totalItems: $totalItems, days: $days, booksFinished: $booksFinished)';
+  final _this = this as DiscipleReports;
+  return 'DiscipleReports(authorityId: ${_this.authorityId}, member: ${_this.member}, isDiscipleMaker: ${_this.isDiscipleMaker}, totalItems: ${_this.totalItems}, days: ${_this.days}, booksFinished: ${_this.booksFinished})';
 }
 
 
@@ -690,7 +710,7 @@ class _$DiscipleReportsCopyWithImpl<$Res>
 /// Create a copy of DiscipleReports
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? authorityId = null,Object? member = null,Object? isDiscipleMaker = null,Object? totalItems = null,Object? days = null,Object? booksFinished = null,}) {
-  return _then(_self.copyWith(
+  return _then(DiscipleReports(
 authorityId: null == authorityId ? _self.authorityId : authorityId // ignore: cast_nullable_to_non_nullable
 as int,member: null == member ? _self.member : member // ignore: cast_nullable_to_non_nullable
 as MemberCard,isDiscipleMaker: null == isDiscipleMaker ? _self.isDiscipleMaker : isDiscipleMaker // ignore: cast_nullable_to_non_nullable
@@ -847,7 +867,7 @@ return $default(_that.authorityId,_that.member,_that.isDiscipleMaker,_that.total
 @JsonSerializable()
 
 class _DiscipleReports implements DiscipleReports {
-  const _DiscipleReports({required this.authorityId, required this.member, this.isDiscipleMaker = true, this.totalItems = 0, final  List<DiscipleDay> days = const <DiscipleDay>[], this.booksFinished = 0}): _days = days;
+  const _DiscipleReports({required this.authorityId, required this.member, this.isDiscipleMaker = true, this.totalItems = 0,  List<DiscipleDay> days = const <DiscipleDay>[], this.booksFinished = 0}): _days = days;
   factory _DiscipleReports.fromJson(Map<String, dynamic> json) => _$DiscipleReportsFromJson(json);
 
 @override final  int authorityId;
@@ -878,16 +898,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscipleReports&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&const DeepCollectionEquality().equals(other._days, _days)&&(identical(other.booksFinished, booksFinished) || other.booksFinished == booksFinished));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscipleReports&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.member, member) || other.member == member)&&(identical(other.isDiscipleMaker, isDiscipleMaker) || other.isDiscipleMaker == isDiscipleMaker)&&(identical(other.totalItems, totalItems) || other.totalItems == totalItems)&&const DeepCollectionEquality().equals(other.days, _days)&&(identical(other.booksFinished, booksFinished) || other.booksFinished == booksFinished));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,authorityId,member,isDiscipleMaker,totalItems,const DeepCollectionEquality().hash(_days),booksFinished);
+int get hashCode {
+    return Object.hash(runtimeType,authorityId,member,isDiscipleMaker,totalItems,const DeepCollectionEquality().hash(_days),booksFinished);
+}
 
 @override
 String toString() {
-  return 'DiscipleReports(authorityId: $authorityId, member: $member, isDiscipleMaker: $isDiscipleMaker, totalItems: $totalItems, days: $days, booksFinished: $booksFinished)';
+    return 'DiscipleReports(authorityId: $authorityId, member: $member, isDiscipleMaker: $isDiscipleMaker, totalItems: $totalItems, days: $days, booksFinished: $booksFinished)';
 }
 
 
@@ -957,16 +979,21 @@ $DiscipleDayCopyWith<DiscipleDay> get copyWith => _$DiscipleDayCopyWithImpl<Disc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscipleDay&&(identical(other.date, date) || other.date == date)&&(identical(other.goalPercent, goalPercent) || other.goalPercent == goalPercent)&&(identical(other.filled, filled) || other.filled == filled)&&(identical(other.total, total) || other.total == total)&&(identical(other.itemsPercent, itemsPercent) || other.itemsPercent == itemsPercent)&&const DeepCollectionEquality().equals(other.entries, entries));
+  final _this = this as DiscipleDay;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscipleDay&&(identical(other.date, _this.date) || other.date == _this.date)&&(identical(other.goalPercent, _this.goalPercent) || other.goalPercent == _this.goalPercent)&&(identical(other.filled, _this.filled) || other.filled == _this.filled)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.itemsPercent, _this.itemsPercent) || other.itemsPercent == _this.itemsPercent)&&const DeepCollectionEquality().equals(other.entries, _this.entries));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,date,goalPercent,filled,total,itemsPercent,const DeepCollectionEquality().hash(entries));
+int get hashCode {
+  final _this = this as DiscipleDay;
+  return Object.hash(runtimeType,_this.date,_this.goalPercent,_this.filled,_this.total,_this.itemsPercent,const DeepCollectionEquality().hash(_this.entries));
+}
 
 @override
 String toString() {
-  return 'DiscipleDay(date: $date, goalPercent: $goalPercent, filled: $filled, total: $total, itemsPercent: $itemsPercent, entries: $entries)';
+  final _this = this as DiscipleDay;
+  return 'DiscipleDay(date: ${_this.date}, goalPercent: ${_this.goalPercent}, filled: ${_this.filled}, total: ${_this.total}, itemsPercent: ${_this.itemsPercent}, entries: ${_this.entries})';
 }
 
 
@@ -995,7 +1022,7 @@ class _$DiscipleDayCopyWithImpl<$Res>
 /// Create a copy of DiscipleDay
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? date = null,Object? goalPercent = freezed,Object? filled = null,Object? total = null,Object? itemsPercent = null,Object? entries = null,}) {
-  return _then(_self.copyWith(
+  return _then(DiscipleDay(
 date: null == date ? _self.date : date // ignore: cast_nullable_to_non_nullable
 as DateTime,goalPercent: freezed == goalPercent ? _self.goalPercent : goalPercent // ignore: cast_nullable_to_non_nullable
 as int?,filled: null == filled ? _self.filled : filled // ignore: cast_nullable_to_non_nullable
@@ -1143,7 +1170,7 @@ return $default(_that.date,_that.goalPercent,_that.filled,_that.total,_that.item
 @JsonSerializable()
 
 class _DiscipleDay implements DiscipleDay {
-  const _DiscipleDay({@ApiDateConverter() required this.date, this.goalPercent, this.filled = 0, this.total = 0, this.itemsPercent = 0, final  List<DiscipleEntry> entries = const <DiscipleEntry>[]}): _entries = entries;
+  const _DiscipleDay({@ApiDateConverter() required this.date, this.goalPercent, this.filled = 0, this.total = 0, this.itemsPercent = 0,  List<DiscipleEntry> entries = const <DiscipleEntry>[]}): _entries = entries;
   factory _DiscipleDay.fromJson(Map<String, dynamic> json) => _$DiscipleDayFromJson(json);
 
 @override@ApiDateConverter() final  DateTime date;
@@ -1173,16 +1200,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscipleDay&&(identical(other.date, date) || other.date == date)&&(identical(other.goalPercent, goalPercent) || other.goalPercent == goalPercent)&&(identical(other.filled, filled) || other.filled == filled)&&(identical(other.total, total) || other.total == total)&&(identical(other.itemsPercent, itemsPercent) || other.itemsPercent == itemsPercent)&&const DeepCollectionEquality().equals(other._entries, _entries));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscipleDay&&(identical(other.date, date) || other.date == date)&&(identical(other.goalPercent, goalPercent) || other.goalPercent == goalPercent)&&(identical(other.filled, filled) || other.filled == filled)&&(identical(other.total, total) || other.total == total)&&(identical(other.itemsPercent, itemsPercent) || other.itemsPercent == itemsPercent)&&const DeepCollectionEquality().equals(other.entries, _entries));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,date,goalPercent,filled,total,itemsPercent,const DeepCollectionEquality().hash(_entries));
+int get hashCode {
+    return Object.hash(runtimeType,date,goalPercent,filled,total,itemsPercent,const DeepCollectionEquality().hash(_entries));
+}
 
 @override
 String toString() {
-  return 'DiscipleDay(date: $date, goalPercent: $goalPercent, filled: $filled, total: $total, itemsPercent: $itemsPercent, entries: $entries)';
+    return 'DiscipleDay(date: $date, goalPercent: $goalPercent, filled: $filled, total: $total, itemsPercent: $itemsPercent, entries: $entries)';
 }
 
 
@@ -1244,16 +1273,21 @@ $DiscipleEntryCopyWith<DiscipleEntry> get copyWith => _$DiscipleEntryCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscipleEntry&&(identical(other.activityTypeId, activityTypeId) || other.activityTypeId == activityTypeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.book, book) || other.book == book));
+  final _this = this as DiscipleEntry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscipleEntry&&(identical(other.activityTypeId, _this.activityTypeId) || other.activityTypeId == _this.activityTypeId)&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.label, _this.label) || other.label == _this.label)&&(identical(other.quantityUnit, _this.quantityUnit) || other.quantityUnit == _this.quantityUnit)&&(identical(other.quantity, _this.quantity) || other.quantity == _this.quantity)&&(identical(other.durationMinutes, _this.durationMinutes) || other.durationMinutes == _this.durationMinutes)&&(identical(other.book, _this.book) || other.book == _this.book));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,activityTypeId,code,label,quantityUnit,quantity,durationMinutes,book);
+int get hashCode {
+  final _this = this as DiscipleEntry;
+  return Object.hash(runtimeType,_this.activityTypeId,_this.code,_this.label,_this.quantityUnit,_this.quantity,_this.durationMinutes,_this.book);
+}
 
 @override
 String toString() {
-  return 'DiscipleEntry(activityTypeId: $activityTypeId, code: $code, label: $label, quantityUnit: $quantityUnit, quantity: $quantity, durationMinutes: $durationMinutes, book: $book)';
+  final _this = this as DiscipleEntry;
+  return 'DiscipleEntry(activityTypeId: ${_this.activityTypeId}, code: ${_this.code}, label: ${_this.label}, quantityUnit: ${_this.quantityUnit}, quantity: ${_this.quantity}, durationMinutes: ${_this.durationMinutes}, book: ${_this.book})';
 }
 
 
@@ -1282,7 +1316,7 @@ class _$DiscipleEntryCopyWithImpl<$Res>
 /// Create a copy of DiscipleEntry
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? activityTypeId = null,Object? code = null,Object? label = null,Object? quantityUnit = freezed,Object? quantity = freezed,Object? durationMinutes = freezed,Object? book = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(DiscipleEntry(
 activityTypeId: null == activityTypeId ? _self.activityTypeId : activityTypeId // ignore: cast_nullable_to_non_nullable
 as int,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
@@ -1469,16 +1503,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscipleEntry&&(identical(other.activityTypeId, activityTypeId) || other.activityTypeId == activityTypeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.book, book) || other.book == book));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscipleEntry&&(identical(other.activityTypeId, activityTypeId) || other.activityTypeId == activityTypeId)&&(identical(other.code, code) || other.code == code)&&(identical(other.label, label) || other.label == label)&&(identical(other.quantityUnit, quantityUnit) || other.quantityUnit == quantityUnit)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.durationMinutes, durationMinutes) || other.durationMinutes == durationMinutes)&&(identical(other.book, book) || other.book == book));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,activityTypeId,code,label,quantityUnit,quantity,durationMinutes,book);
+int get hashCode {
+    return Object.hash(runtimeType,activityTypeId,code,label,quantityUnit,quantity,durationMinutes,book);
+}
 
 @override
 String toString() {
-  return 'DiscipleEntry(activityTypeId: $activityTypeId, code: $code, label: $label, quantityUnit: $quantityUnit, quantity: $quantity, durationMinutes: $durationMinutes, book: $book)';
+    return 'DiscipleEntry(activityTypeId: $activityTypeId, code: $code, label: $label, quantityUnit: $quantityUnit, quantity: $quantity, durationMinutes: $durationMinutes, book: $book)';
 }
 
 

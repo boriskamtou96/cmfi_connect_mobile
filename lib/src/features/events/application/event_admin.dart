@@ -27,10 +27,8 @@ class EventAdmin {
   final Ref _ref;
 
   /// Sends an image picked on the phone (poster, news, gallery).
-  Future<EventImage> upload(PickedImage image) => _kept(
-    () =>
-        _ref.read(eventsApiProvider).upload(image.bytes, filename: image.name),
-  );
+  Future<EventImage> upload(PickedImage image) =>
+      _ref.read(eventsApiProvider).upload(image.bytes, filename: image.name);
 
   Future<CommunityEvent> create(EventDraft draft) =>
       _changing(() => _ref.read(eventsApiProvider).create(draft));
@@ -81,39 +79,30 @@ class EventAdmin {
         );
       });
 
-  Future<void> delete(int id) => _kept(() async {
+  Future<void> delete(int id) async {
     await _ref.read(eventsApiProvider).delete(id);
     _ref
       ..invalidate(eventListProvider)
       ..invalidate(adminEventsProvider)
       ..invalidate(eventDetailProvider(id));
-  });
+  }
 
   /// Runs [request], then shows the event it gives back.
-  Future<CommunityEvent> _changing(Future<CommunityEvent> Function() request) =>
-      _kept(() async {
-        final event = await request();
-        if (_ref.exists(eventDetailProvider(event.id))) {
-          await _ref
-              .read(eventDetailProvider(event.id).notifier)
-              .replace(event);
-        } else {
-          _ref.invalidate(eventListProvider);
-        }
-        _ref.invalidate(adminEventsProvider);
-        return event;
-      });
-
-  /// The answer is used even if the admin left the page meanwhile.
-  Future<T> _kept<T>(Future<T> Function() action) async {
-    final link = _ref.keepAlive();
-    try {
-      return await action();
-    } finally {
-      link.close();
+  Future<CommunityEvent> _changing(
+    Future<CommunityEvent> Function() request,
+  ) async {
+    final event = await request();
+    if (_ref.read(eventDetailProvider(event.id).exists)) {
+      await _ref.read(eventDetailProvider(event.id).notifier).replace(event);
+    } else {
+      _ref.invalidate(eventListProvider);
     }
+    _ref.invalidate(adminEventsProvider);
+    return event;
   }
 }
 
-@riverpod
+/// Kept alive: the screens hold it while the admin writes or confirms, and
+/// the answer of the server is used even if they left the page meanwhile.
+@Riverpod(keepAlive: true)
 EventAdmin eventAdmin(Ref ref) => EventAdmin(ref);

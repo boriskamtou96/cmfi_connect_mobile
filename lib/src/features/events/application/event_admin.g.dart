@@ -141,19 +141,27 @@ final class EventRegistrationsFamily extends $Family
   String toString() => r'eventRegistrationsProvider';
 }
 
+/// Kept alive: the screens hold it while the admin writes or confirms, and
+/// the answer of the server is used even if they left the page meanwhile.
+
 @ProviderFor(eventAdmin)
 final eventAdminProvider = EventAdminProvider._();
+
+/// Kept alive: the screens hold it while the admin writes or confirms, and
+/// the answer of the server is used even if they left the page meanwhile.
 
 final class EventAdminProvider
     extends $FunctionalProvider<EventAdmin, EventAdmin, EventAdmin>
     with $Provider<EventAdmin> {
+  /// Kept alive: the screens hold it while the admin writes or confirms, and
+  /// the answer of the server is used even if they left the page meanwhile.
   EventAdminProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
         name: r'eventAdminProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -180,4 +188,4 @@ final class EventAdminProvider
   }
 }
 
-String _$eventAdminHash() => r'4e9633cdd0d9095cb67f03660d0230c427cc3cb5';
+String _$eventAdminHash() => r'9487d7cdee25cced3e4594e8ea900121ddeb5a8c';

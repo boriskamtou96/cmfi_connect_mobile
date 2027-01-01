@@ -33,10 +33,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
         // the id on Google Play; the dev flavor adds ".dev" (flavorizr.gradle.kts)
         applicationId = "com.cmficonnect.app"
@@ -65,6 +61,12 @@ android {
             // mapping can't be sent, and the app's own code is Dart anyway
             configure<CrashlyticsExtension> { mappingFileUploadEnabled = false }
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 

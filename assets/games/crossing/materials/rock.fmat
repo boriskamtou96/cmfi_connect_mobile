@@ -1,0 +1,36 @@
+// The rocks and reefs of the sea floor: wet, with a little weed on top.
+material {
+  name: "Rock",
+  shading_model: lit,
+  blending: opaque,
+  parameters: [
+    { name: "tint", type: vec4, default: [1.0, 1.0, 1.0, 1.0] },
+    { name: "tiling", type: float, default: 0.45 },
+    { name: "rock", type: sampler2D, hint: default_white },
+    { name: "rock_normal", type: sampler2D, hint: default_normal },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    highp vec3 P = GetWorldPosition();
+    vec3 N = GetWorldNormal();
+    highp vec3 q = P * material_params.tiling;
+    vec3 k = pow(abs(N), vec3(5.0));
+    k /= k.x + k.y + k.z;
+    vec3 c = texture(rock, q.zy).rgb * k.x + texture(rock, q.xz).rgb * k.y + texture(rock, q.xy).rgb * k.z;
+    c = SRGBToLinear(c) * material_params.tint.rgb;
+    vec2 nx = texture(rock_normal, q.zy).xy - 0.5, ny = texture(rock_normal, q.xz).xy - 0.5, nz = texture(rock_normal, q.xy).xy - 0.5;
+    vec3 M = normalize(N + (vec3(0.0, nx.y, nx.x) * k.x + vec3(ny.x, 0.0, ny.y) * k.y + vec3(nz.x, nz.y, 0.0) * k.z) * 1.7);
+    float n = texture(foam, P.xz * 0.21 + P.y * 0.1).b;
+    float weed = smoothstep(0.35, 0.75, N.y + (n - 0.5) * 1.1) * 0.55;
+    c = mix(c, vec3(0.045, 0.075, 0.028) * (0.6 + n), weed);
+    float base = smoothstep(0.5, 0.0, P.y);
+    c *= mix(0.62, 0.34, base);
+    material.base_color = vec4(c * GetVertexColor().rgb, 1.0);
+    material.normal = M;
+    material.roughness = mix(0.42, 0.24, base);
+    material.occlusion = mix(1.0, 0.45, base);
+  }
+}

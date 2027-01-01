@@ -52,7 +52,7 @@ abstract class _$Importunities extends $AsyncNotifier<List<Importunity>> {
   FutureOr<List<Importunity>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<Importunity>>, List<Importunity>>;
     final element =
@@ -63,7 +63,7 @@ abstract class _$Importunities extends $AsyncNotifier<List<Importunity>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -329,7 +329,7 @@ abstract class _$BlockedMembers extends $AsyncNotifier<List<MemberCard>> {
   FutureOr<List<MemberCard>> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<List<MemberCard>>, List<MemberCard>>;
     final element =
@@ -340,6 +340,6 @@ abstract class _$BlockedMembers extends $AsyncNotifier<List<MemberCard>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

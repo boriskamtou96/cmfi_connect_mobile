@@ -99,7 +99,7 @@ abstract class _$Documents extends $AsyncNotifier<DocumentsState> {
   FutureOr<DocumentsState> build(DocumentsQuery query);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<DocumentsState>, DocumentsState>;
     final element =
         ref.element
@@ -109,7 +109,7 @@ abstract class _$Documents extends $AsyncNotifier<DocumentsState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
 

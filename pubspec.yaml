@@ -17,24 +17,24 @@ dependencies:
   cupertino_icons: ^1.0.8
 
   # State management
-  hooks_riverpod: ^3.1.0
+  hooks_riverpod: ^3.5.0
   flutter_hooks: ^0.21.3+1
-  riverpod_annotation: ^4.0.0
+  riverpod_annotation: ^4.0.8
 
   # Models (immutable classes + JSON)
   freezed_annotation: ^3.1.0
-  json_annotation: ^4.9.0
+  json_annotation: ^4.12.0
 
   # HTTP client
   dio: ^5.9.2
   pretty_dio_logger: ^1.4.0
 
-  # Routing. 11.2+ needs a newer Flutter than 3.38 (Viewport.scrollCacheExtent)
-  auto_route: '>=11.1.0 <11.2.0'
+  # Routing
+  auto_route: ^11.2.0
 
   # Internationalization
-  slang: ^4.13.0
-  slang_flutter: ^4.13.0
+  slang: ^4.19.4
+  slang_flutter: ^4.19.0
   intl: ^0.20.2
 
   # Secure storage (access token)
@@ -65,7 +65,9 @@ dependencies:
   # screens and contents (animations: shared axis, fade through, container transform)
   flutter_animate: ^4.5.2
   animations: ^2.2.0
-  # Icons (Phosphor), only through AppIcons (core/theme/app_icons.dart)
+  # Icons (Phosphor): only the fonts of the package. Its Dart code no longer
+  # builds (IconData is final since Flutter 3.50), so the icons used are written
+  # by `make icons` (core/theme/phosphor_icons.dart), only through AppIcons
   phosphor_flutter: ^2.1.0
 
   # Events: posters and photos (picked, uploaded, cached), "add to my
@@ -117,14 +119,20 @@ dependencies:
   rename: ^3.1.0
   file_picker: ^13.3.0
   flame: ^1.35.1
+  # « La traversée », the 3D game of the Red Sea (features/games): exact
+  # versions, the engine is young and its materials are compiled for it
+  flutter_scene: 0.25.1
+  scene3d: 0.25.0
+  vector_math: ^2.2.0
+  hooks: ^2.0.0
   archive: ^4.0.9
   xml: ^6.6.1
   showcaseview: ^5.1.0
   # The member's growing data (Bible marks, notes, tags, plan, memory verses,
   # meditations, listening progress, account sync): one SQLite row per item
   # (core/storage/local_store.dart), not whole JSON blobs in shared_preferences
-  drift: ^2.31.0
-  drift_flutter: ^0.2.8
+  drift: ^2.36.0
+  drift_flutter: ^0.3.1
 
 dev_dependencies:
   flutter_test:
@@ -133,15 +141,13 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
   # Code generation: dart run build_runner watch --force-jit
-  build_runner: ^2.12.2
-  riverpod_generator: ^4.0.0+1
-  freezed: ^3.2.3
-  json_serializable: ^6.11.2
-  auto_route_generator: ^10.4.0
-  slang_build_runner: ^4.13.0
+  build_runner: ^2.16.2
+  riverpod_generator: ^4.0.10
+  freezed: ^4.0.3
+  json_serializable: ^6.15.2
+  auto_route_generator: ^10.7.0
+  slang_build_runner: ^4.19.0
 
-  # Flavors (dev / prod): dart run flutter_flavorizr
-  flutter_flavorizr: ^2.4.2
 
   # App icons per flavor: dart run flutter_launcher_icons (flutter_launcher_icons-<flavor>.yaml)
   flutter_launcher_icons: ^0.14.4
@@ -151,10 +157,14 @@ dev_dependencies:
   http_mock_adapter: ^0.6.1
 
   # Drift tables (core/storage/local_database.dart)
-  drift_dev: ^2.31.0
+  drift_dev: ^2.36.0
 
 flutter:
   uses-material-design: true
+  config:
+    # iOS plugins stay on CocoaPods (Flutter 3.50 would move the Xcode project
+    # to Swift packages on the next build): change it on purpose, not in passing
+    enable-swift-package-manager: false
 
   # Hymn books shipped with the app (offline from the first launch), in the API format.
   # Refresh them from the API: see CLAUDE.md, "Cantiques".
@@ -165,9 +175,31 @@ flutter:
     - assets/sounds/music/
     # the sounds of the games, made for the app (core/services/game_sounds.dart)
     - assets/sounds/games/
+    # … and of « Les batailles d'Israël » (make battle-sounds)
+    - assets/sounds/games/amalek/
+    - assets/sounds/games/crossing/
+    - assets/sounds/games/goliath/
+    - assets/sounds/games/jericho/
     # « La conquête de Canaan », the journey of « Verset en vol »: its verses
     # in the Bibles of the app (made by tool/flight_journey.mjs)
     - assets/games/
+    # « La traversée »: the Red Sea in 3D. The models and the materials are
+    # compiled by hook/build.dart into flutter_scene_generated/, one folder
+    # per kind of graphics card (credits: assets/games/crossing/CREDITS.md)
+    - assets/games/crossing/
+    # David and Goliath: textures shared with the crossing (assets/games/battles/CREDITS.md)
+    - assets/games/battles/
+    # the soldiers of « Les mains levées », animated by the graphics card
+    - assets/games/battles/models/warriors.bin
+    - flutter_scene_generated/
+    - path: flutter_scene_generated/metal_ios/
+      platforms: [ios]
+    - path: flutter_scene_generated/metal_desktop/
+      platforms: [macos]
+    - path: flutter_scene_generated/opengl_es_vulkan/
+      platforms: [android, linux, windows]
+    - path: flutter_scene_generated/opengl_es/
+      platforms: [web]
     # Our ministry: the nations (copy of GET /v1/ministry/nations) and the land
     # of the globe (Natural Earth, public domain: see features/ministry/application/land.dart)
     - assets/ministry/

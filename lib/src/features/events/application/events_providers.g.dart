@@ -105,7 +105,7 @@ abstract class _$EventList extends $AsyncNotifier<List<CommunityEvent>> {
   FutureOr<List<CommunityEvent>> build(EventPeriod period);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<AsyncValue<List<CommunityEvent>>, List<CommunityEvent>>;
@@ -120,7 +120,7 @@ abstract class _$EventList extends $AsyncNotifier<List<CommunityEvent>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
 
@@ -253,7 +253,7 @@ abstract class _$EventDetail extends $AsyncNotifier<CommunityEvent> {
   FutureOr<CommunityEvent> build(int id);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<CommunityEvent>, CommunityEvent>;
     final element =
         ref.element
@@ -263,6 +263,6 @@ abstract class _$EventDetail extends $AsyncNotifier<CommunityEvent> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

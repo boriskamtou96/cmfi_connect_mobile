@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'nation.dart';
@@ -9,6 +9,7 @@ part of 'nation.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -32,16 +33,21 @@ $NationCopyWith<Nation> get copyWith => _$NationCopyWithImpl<Nation>(this as Nat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Nation&&(identical(other.id, id) || other.id == id)&&(identical(other.position, position) || other.position == position)&&(identical(other.name, name) || other.name == name)&&(identical(other.countryCode, countryCode) || other.countryCode == countryCode)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.arrivalYear, arrivalYear) || other.arrivalYear == arrivalYear));
+  final _this = this as Nation;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Nation&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.position, _this.position) || other.position == _this.position)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.countryCode, _this.countryCode) || other.countryCode == _this.countryCode)&&(identical(other.latitude, _this.latitude) || other.latitude == _this.latitude)&&(identical(other.longitude, _this.longitude) || other.longitude == _this.longitude)&&(identical(other.arrivalYear, _this.arrivalYear) || other.arrivalYear == _this.arrivalYear));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,position,name,countryCode,latitude,longitude,arrivalYear);
+int get hashCode {
+  final _this = this as Nation;
+  return Object.hash(runtimeType,_this.id,_this.position,_this.name,_this.countryCode,_this.latitude,_this.longitude,_this.arrivalYear);
+}
 
 @override
 String toString() {
-  return 'Nation(id: $id, position: $position, name: $name, countryCode: $countryCode, latitude: $latitude, longitude: $longitude, arrivalYear: $arrivalYear)';
+  final _this = this as Nation;
+  return 'Nation(id: ${_this.id}, position: ${_this.position}, name: ${_this.name}, countryCode: ${_this.countryCode}, latitude: ${_this.latitude}, longitude: ${_this.longitude}, arrivalYear: ${_this.arrivalYear})';
 }
 
 
@@ -70,7 +76,7 @@ class _$NationCopyWithImpl<$Res>
 /// Create a copy of Nation
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? position = null,Object? name = null,Object? countryCode = null,Object? latitude = null,Object? longitude = null,Object? arrivalYear = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Nation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -247,16 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Nation&&(identical(other.id, id) || other.id == id)&&(identical(other.position, position) || other.position == position)&&(identical(other.name, name) || other.name == name)&&(identical(other.countryCode, countryCode) || other.countryCode == countryCode)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.arrivalYear, arrivalYear) || other.arrivalYear == arrivalYear));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Nation&&(identical(other.id, id) || other.id == id)&&(identical(other.position, position) || other.position == position)&&(identical(other.name, name) || other.name == name)&&(identical(other.countryCode, countryCode) || other.countryCode == countryCode)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.arrivalYear, arrivalYear) || other.arrivalYear == arrivalYear));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,position,name,countryCode,latitude,longitude,arrivalYear);
+int get hashCode {
+    return Object.hash(runtimeType,id,position,name,countryCode,latitude,longitude,arrivalYear);
+}
 
 @override
 String toString() {
-  return 'Nation(id: $id, position: $position, name: $name, countryCode: $countryCode, latitude: $latitude, longitude: $longitude, arrivalYear: $arrivalYear)';
+    return 'Nation(id: $id, position: $position, name: $name, countryCode: $countryCode, latitude: $latitude, longitude: $longitude, arrivalYear: $arrivalYear)';
 }
 
 

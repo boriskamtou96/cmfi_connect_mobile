@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'disciple_finances.dart';
@@ -9,6 +9,7 @@ part of 'disciple_finances.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -32,16 +33,21 @@ $DiscipleFinancesCopyWith<DiscipleFinances> get copyWith => _$DiscipleFinancesCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscipleFinances&&(identical(other.givenPercent, givenPercent) || other.givenPercent == givenPercent)&&(identical(other.titheFaithful, titheFaithful) || other.titheFaithful == titheFaithful)&&(identical(other.offeringGiven, offeringGiven) || other.offeringGiven == offeringGiven)&&(identical(other.hasSavings, hasSavings) || other.hasSavings == hasSavings)&&(identical(other.savedPercent, savedPercent) || other.savedPercent == savedPercent)&&(identical(other.savingsTargetPercent, savingsTargetPercent) || other.savingsTargetPercent == savingsTargetPercent)&&(identical(other.inDebt, inDebt) || other.inDebt == inDebt)&&(identical(other.debtsGoingDown, debtsGoingDown) || other.debtsGoingDown == debtsGoingDown)&&(identical(other.budgetKept, budgetKept) || other.budgetKept == budgetKept)&&(identical(other.commitments, commitments) || other.commitments == commitments));
+  final _this = this as DiscipleFinances;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DiscipleFinances&&(identical(other.givenPercent, _this.givenPercent) || other.givenPercent == _this.givenPercent)&&(identical(other.titheFaithful, _this.titheFaithful) || other.titheFaithful == _this.titheFaithful)&&(identical(other.offeringGiven, _this.offeringGiven) || other.offeringGiven == _this.offeringGiven)&&(identical(other.hasSavings, _this.hasSavings) || other.hasSavings == _this.hasSavings)&&(identical(other.savedPercent, _this.savedPercent) || other.savedPercent == _this.savedPercent)&&(identical(other.savingsTargetPercent, _this.savingsTargetPercent) || other.savingsTargetPercent == _this.savingsTargetPercent)&&(identical(other.inDebt, _this.inDebt) || other.inDebt == _this.inDebt)&&(identical(other.debtsGoingDown, _this.debtsGoingDown) || other.debtsGoingDown == _this.debtsGoingDown)&&(identical(other.budgetKept, _this.budgetKept) || other.budgetKept == _this.budgetKept)&&(identical(other.commitments, _this.commitments) || other.commitments == _this.commitments));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,givenPercent,titheFaithful,offeringGiven,hasSavings,savedPercent,savingsTargetPercent,inDebt,debtsGoingDown,budgetKept,commitments);
+int get hashCode {
+  final _this = this as DiscipleFinances;
+  return Object.hash(runtimeType,_this.givenPercent,_this.titheFaithful,_this.offeringGiven,_this.hasSavings,_this.savedPercent,_this.savingsTargetPercent,_this.inDebt,_this.debtsGoingDown,_this.budgetKept,_this.commitments);
+}
 
 @override
 String toString() {
-  return 'DiscipleFinances(givenPercent: $givenPercent, titheFaithful: $titheFaithful, offeringGiven: $offeringGiven, hasSavings: $hasSavings, savedPercent: $savedPercent, savingsTargetPercent: $savingsTargetPercent, inDebt: $inDebt, debtsGoingDown: $debtsGoingDown, budgetKept: $budgetKept, commitments: $commitments)';
+  final _this = this as DiscipleFinances;
+  return 'DiscipleFinances(givenPercent: ${_this.givenPercent}, titheFaithful: ${_this.titheFaithful}, offeringGiven: ${_this.offeringGiven}, hasSavings: ${_this.hasSavings}, savedPercent: ${_this.savedPercent}, savingsTargetPercent: ${_this.savingsTargetPercent}, inDebt: ${_this.inDebt}, debtsGoingDown: ${_this.debtsGoingDown}, budgetKept: ${_this.budgetKept}, commitments: ${_this.commitments})';
 }
 
 
@@ -70,7 +76,7 @@ class _$DiscipleFinancesCopyWithImpl<$Res>
 /// Create a copy of DiscipleFinances
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? givenPercent = freezed,Object? titheFaithful = freezed,Object? offeringGiven = null,Object? hasSavings = null,Object? savedPercent = freezed,Object? savingsTargetPercent = freezed,Object? inDebt = null,Object? debtsGoingDown = null,Object? budgetKept = freezed,Object? commitments = null,}) {
-  return _then(_self.copyWith(
+  return _then(DiscipleFinances(
 givenPercent: freezed == givenPercent ? _self.givenPercent : givenPercent // ignore: cast_nullable_to_non_nullable
 as double?,titheFaithful: freezed == titheFaithful ? _self.titheFaithful : titheFaithful // ignore: cast_nullable_to_non_nullable
 as bool?,offeringGiven: null == offeringGiven ? _self.offeringGiven : offeringGiven // ignore: cast_nullable_to_non_nullable
@@ -262,16 +268,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscipleFinances&&(identical(other.givenPercent, givenPercent) || other.givenPercent == givenPercent)&&(identical(other.titheFaithful, titheFaithful) || other.titheFaithful == titheFaithful)&&(identical(other.offeringGiven, offeringGiven) || other.offeringGiven == offeringGiven)&&(identical(other.hasSavings, hasSavings) || other.hasSavings == hasSavings)&&(identical(other.savedPercent, savedPercent) || other.savedPercent == savedPercent)&&(identical(other.savingsTargetPercent, savingsTargetPercent) || other.savingsTargetPercent == savingsTargetPercent)&&(identical(other.inDebt, inDebt) || other.inDebt == inDebt)&&(identical(other.debtsGoingDown, debtsGoingDown) || other.debtsGoingDown == debtsGoingDown)&&(identical(other.budgetKept, budgetKept) || other.budgetKept == budgetKept)&&(identical(other.commitments, commitments) || other.commitments == commitments));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DiscipleFinances&&(identical(other.givenPercent, givenPercent) || other.givenPercent == givenPercent)&&(identical(other.titheFaithful, titheFaithful) || other.titheFaithful == titheFaithful)&&(identical(other.offeringGiven, offeringGiven) || other.offeringGiven == offeringGiven)&&(identical(other.hasSavings, hasSavings) || other.hasSavings == hasSavings)&&(identical(other.savedPercent, savedPercent) || other.savedPercent == savedPercent)&&(identical(other.savingsTargetPercent, savingsTargetPercent) || other.savingsTargetPercent == savingsTargetPercent)&&(identical(other.inDebt, inDebt) || other.inDebt == inDebt)&&(identical(other.debtsGoingDown, debtsGoingDown) || other.debtsGoingDown == debtsGoingDown)&&(identical(other.budgetKept, budgetKept) || other.budgetKept == budgetKept)&&(identical(other.commitments, commitments) || other.commitments == commitments));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,givenPercent,titheFaithful,offeringGiven,hasSavings,savedPercent,savingsTargetPercent,inDebt,debtsGoingDown,budgetKept,commitments);
+int get hashCode {
+    return Object.hash(runtimeType,givenPercent,titheFaithful,offeringGiven,hasSavings,savedPercent,savingsTargetPercent,inDebt,debtsGoingDown,budgetKept,commitments);
+}
 
 @override
 String toString() {
-  return 'DiscipleFinances(givenPercent: $givenPercent, titheFaithful: $titheFaithful, offeringGiven: $offeringGiven, hasSavings: $hasSavings, savedPercent: $savedPercent, savingsTargetPercent: $savingsTargetPercent, inDebt: $inDebt, debtsGoingDown: $debtsGoingDown, budgetKept: $budgetKept, commitments: $commitments)';
+    return 'DiscipleFinances(givenPercent: $givenPercent, titheFaithful: $titheFaithful, offeringGiven: $offeringGiven, hasSavings: $hasSavings, savedPercent: $savedPercent, savingsTargetPercent: $savingsTargetPercent, inDebt: $inDebt, debtsGoingDown: $debtsGoingDown, budgetKept: $budgetKept, commitments: $commitments)';
 }
 
 
@@ -344,16 +352,21 @@ $FinanceCommitmentsCopyWith<FinanceCommitments> get copyWith => _$FinanceCommitm
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FinanceCommitments&&(identical(other.budget, budget) || other.budget == budget)&&(identical(other.tithe, tithe) || other.tithe == tithe)&&(identical(other.offering, offering) || other.offering == offering));
+  final _this = this as FinanceCommitments;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FinanceCommitments&&(identical(other.budget, _this.budget) || other.budget == _this.budget)&&(identical(other.tithe, _this.tithe) || other.tithe == _this.tithe)&&(identical(other.offering, _this.offering) || other.offering == _this.offering));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,budget,tithe,offering);
+int get hashCode {
+  final _this = this as FinanceCommitments;
+  return Object.hash(runtimeType,_this.budget,_this.tithe,_this.offering);
+}
 
 @override
 String toString() {
-  return 'FinanceCommitments(budget: $budget, tithe: $tithe, offering: $offering)';
+  final _this = this as FinanceCommitments;
+  return 'FinanceCommitments(budget: ${_this.budget}, tithe: ${_this.tithe}, offering: ${_this.offering})';
 }
 
 
@@ -382,7 +395,7 @@ class _$FinanceCommitmentsCopyWithImpl<$Res>
 /// Create a copy of FinanceCommitments
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? budget = null,Object? tithe = null,Object? offering = null,}) {
-  return _then(_self.copyWith(
+  return _then(FinanceCommitments(
 budget: null == budget ? _self.budget : budget // ignore: cast_nullable_to_non_nullable
 as bool,tithe: null == tithe ? _self.tithe : tithe // ignore: cast_nullable_to_non_nullable
 as bool,offering: null == offering ? _self.offering : offering // ignore: cast_nullable_to_non_nullable
@@ -547,16 +560,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FinanceCommitments&&(identical(other.budget, budget) || other.budget == budget)&&(identical(other.tithe, tithe) || other.tithe == tithe)&&(identical(other.offering, offering) || other.offering == offering));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FinanceCommitments&&(identical(other.budget, budget) || other.budget == budget)&&(identical(other.tithe, tithe) || other.tithe == tithe)&&(identical(other.offering, offering) || other.offering == offering));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,budget,tithe,offering);
+int get hashCode {
+    return Object.hash(runtimeType,budget,tithe,offering);
+}
 
 @override
 String toString() {
-  return 'FinanceCommitments(budget: $budget, tithe: $tithe, offering: $offering)';
+    return 'FinanceCommitments(budget: $budget, tithe: $tithe, offering: $offering)';
 }
 
 

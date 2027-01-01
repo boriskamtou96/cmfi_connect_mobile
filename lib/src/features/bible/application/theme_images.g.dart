@@ -100,7 +100,7 @@ abstract class _$ThemeImages extends $AsyncNotifier<ThemeImagesState> {
   FutureOr<ThemeImagesState> build(String query, String language);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<AsyncValue<ThemeImagesState>, ThemeImagesState>;
     final element =
@@ -111,6 +111,6 @@ abstract class _$ThemeImages extends $AsyncNotifier<ThemeImagesState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args.$1, _$args.$2));
+    return element.handleCreate(ref, () => build(_$args.$1, _$args.$2));
   }
 }

@@ -107,7 +107,7 @@ abstract class _$AmbientMusic extends $Notifier<AmbientState?> {
   AmbientState? build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AmbientState?, AmbientState?>;
     final element =
         ref.element
@@ -117,6 +117,6 @@ abstract class _$AmbientMusic extends $Notifier<AmbientState?> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

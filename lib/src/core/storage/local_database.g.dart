@@ -1079,7 +1079,16 @@ class $$KeptItemsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$KeptItemsTable, KeptItem>(table),
+                  BaseReferences<_$LocalDatabase, $KeptItemsTable, KeptItem>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1259,7 +1268,16 @@ class $$OfflineCopiesTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$OfflineCopiesTable, OfflineCopy>(table),
+                  BaseReferences<
+                    _$LocalDatabase,
+                    $OfflineCopiesTable,
+                    OfflineCopy
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1459,7 +1477,16 @@ class $$OfflineChangesTableTableManager
                 attempts: attempts,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$OfflineChangesTable, OfflineChange>(table),
+                  BaseReferences<
+                    _$LocalDatabase,
+                    $OfflineChangesTable,
+                    OfflineChange
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

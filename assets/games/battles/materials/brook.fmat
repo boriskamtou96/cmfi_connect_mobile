@@ -1,0 +1,47 @@
+// The brook: thin clear water over the stones, and the sky in it.
+material {
+  name: "Brook",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  depth_write: false,
+  parameters: [
+    { name: "t", type: float, default: 0.0 },
+    { name: "water", type: sampler2D, hint: default_normal },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    highp vec3 P = GetWorldPosition();
+    vec3 V = GetViewDirection();
+    vec2 u = GetUV0();
+    float t = material_params.t;
+    highp vec2 w = P.xz;
+    vec2 a = texture(water, w * vec2(0.50, 0.80) - vec2(0.21, 0.015) * t).xy - 0.5;
+    vec2 b = texture(water, w * vec2(1.30, 1.90) - vec2(0.43, -0.04) * t).xy - 0.5;
+    vec2 n = a * 0.55 + b * 0.35;
+    vec3 N = normalize(vec3(n.x, 1.0, n.y));
+    vec3 R = reflect(-V, N);
+    float NV = max(dot(N, V), 0.0);
+    float F = 0.03 + 0.97 * pow(1.0 - NV, 5.0);
+    vec3 sky = mix(vec3(0.98, 0.74, 0.50), vec3(0.18, 0.34, 0.58), smoothstep(0.05, 0.65, R.y));
+    // the light that dances on the bed, and the sky on the side of each ripple
+    float ca = min(texture(foam, w * 0.62 - vec2(0.10, 0.02) * t).r, texture(foam, w * 0.79 - vec2(0.17, -0.03) * t + 0.3).r);
+    vec2 s = texture(water, w * vec2(0.85, 2.60) - vec2(0.62, 0.05) * t).xy - 0.5;
+    float ripple = smoothstep(0.10, 0.42, n.x * 0.7 + n.y * 1.1 + s.y * 0.9);
+    float glint = pow(max(dot(R, normalize(vec3(0.45, 0.6, 0.66))), 0.0), 220.0);
+    float bank = min(u.y, 1.0 - u.y);
+    float edge = smoothstep(0.0, 0.07, bank);
+    // deeper, so greener, in the middle
+    float deep = smoothstep(0.03, 0.42, bank);
+    float froth = smoothstep(0.42, 0.85, texture(foam, w * 1.35 - vec2(0.30, 0.0) * t).r) * (1.0 - smoothstep(0.04, 0.16, bank)) * 0.55;
+    vec3 c = mix(vec3(0.16, 0.20, 0.15), vec3(0.055, 0.150, 0.150), deep) + sky * F + vec3(0.42, 0.56, 0.62) * ripple * 0.55
+      + vec3(1.0, 0.90, 0.70) * (ca * 0.26 + glint * 2.4);
+    float alpha = clamp(0.20 + 0.26 * deep + F + ripple * 0.24 + ca * 0.18 + glint, 0.0, 1.0);
+    c = mix(c, vec3(0.86, 0.84, 0.78), froth);
+    alpha = max(alpha, froth);
+    material.base_color = vec4(c, alpha * edge);
+  }
+}

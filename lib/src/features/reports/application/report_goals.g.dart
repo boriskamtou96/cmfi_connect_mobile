@@ -64,7 +64,7 @@ abstract class _$ReportGoals extends $Notifier<Map<int, ReportGoal>> {
   Map<int, ReportGoal> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<Map<int, ReportGoal>, Map<int, ReportGoal>>;
     final element =
         ref.element
@@ -74,7 +74,7 @@ abstract class _$ReportGoals extends $Notifier<Map<int, ReportGoal>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 

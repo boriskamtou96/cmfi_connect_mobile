@@ -68,7 +68,7 @@ abstract class _$BibleListening extends $Notifier<BibleListeningState?> {
   BibleListeningState? build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<BibleListeningState?, BibleListeningState?>;
     final element =
         ref.element
@@ -78,6 +78,6 @@ abstract class _$BibleListening extends $Notifier<BibleListeningState?> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

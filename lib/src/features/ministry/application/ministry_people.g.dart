@@ -105,7 +105,7 @@ abstract class _$MinistryPeople extends $AsyncNotifier<List<MinistryPerson>> {
   FutureOr<List<MinistryPerson>> build(MinistryPersonKind kind);
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref
             as $Ref<AsyncValue<List<MinistryPerson>>, List<MinistryPerson>>;
@@ -120,6 +120,6 @@ abstract class _$MinistryPeople extends $AsyncNotifier<List<MinistryPerson>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, () => build(_$args));
+    return element.handleCreate(ref, () => build(_$args));
   }
 }

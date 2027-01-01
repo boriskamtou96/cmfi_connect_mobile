@@ -2718,6 +2718,8 @@ class _Translations$games$sw extends Translations$games$fr {
 	@override String get flightNext => 'Mstari mwingine';
 	@override String get flightDone => 'Maliza';
 	@override late final _Translations$games$journey$sw journey = _Translations$games$journey$sw._(_root);
+	@override late final _Translations$games$crossing$sw crossing = _Translations$games$crossing$sw._(_root);
+	@override late final _Translations$games$battles$sw battles = _Translations$games$battles$sw._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
 		one: 'Moyo ${n}',
 		other: 'Mioyo ${n}',
@@ -5488,6 +5490,96 @@ class _Translations$games$journey$sw extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} kati ya ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$sw extends Translations$games$crossing$fr {
+	_Translations$games$crossing$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kuvuka bahari';
+	@override String get how => 'Telezesha kushoto au kulia kubadilisha njia, juu kuruka. Okota maneno ya mstari kwa mpangilio.';
+	@override String get start => 'Vuka bahari';
+	@override String get opening => 'Bahari inafunguka…';
+	@override String get wrong => 'Hilo silo linalofuata';
+	@override String get missed => 'Neno litarudi mbele kidogo';
+	@override String get arrived => 'Ng’ambo ya pili';
+	@override String get again => 'Vuka tena';
+	@override String get fallen => 'Mbio zinaishia hapa';
+	@override String found({required Object n, required Object total}) => 'Sehemu za mstari zilizopatikana: ${n} kati ya ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$sw extends Translations$games$battles$fr {
+	_Translations$games$battles$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Vita vya Israeli';
+	@override String get card => 'Shiriki vita vya Biblia kwa 3D';
+	@override String get subtitle => 'Vita kumi ambamo BWANA anawapigania watu wake';
+	@override Map<String, String> get names => {
+		'redSea': 'Bahari ya Shamu',
+		'amalek': 'Mikono iliyoinuliwa',
+		'jericho': 'Kuta za Yeriko',
+		'gibeon': 'Jua lililosimama',
+		'kishon': 'Magari ya Sisera',
+		'gideon': 'Watu mia tatu wa Gideoni',
+		'jonathan': 'Yonathani na mchukua silaha',
+		'goliath': 'Daudi na Goliathi',
+		'jehoshaphat': 'Waimbaji wa Yehoshafati',
+		'nehemiah': 'Ukuta wa Nehemia',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'Kando ya bahari',
+		'amalek': 'Refidimu',
+		'jericho': 'Yeriko',
+		'gibeon': 'Gibeoni',
+		'kishon': 'Mto wa Kishoni',
+		'gideon': 'Bonde la More',
+		'jonathan': 'Mikmashi',
+		'goliath': 'Bonde la Ela',
+		'jehoshaphat': 'Jangwa la Tekoa',
+		'nehemiah': 'Yerusalemu',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'Farao anakuja na magari yake yote, na bahari imeziba njia. Musa ananyosha mkono wake: BWANA anafungua njia katikati ya maji.',
+		'amalek': 'Amaleki wanashambulia jangwani. Yoshua anapigana uwandani; juu ya kilima, Haruni na Huri wanaitegemeza mikono ya Musa.',
+		'jericho': 'Mji umefungwa, na kuta zake ni ndefu. Kwa siku saba watu wanauzunguka, kisha wanapiga kelele kuu.',
+		'gibeon': 'Wafalme watano wanakwea kuupiga Gibeoni. Yoshua anasafiri usiku kucha, na jua linasimama mpaka ushindi upatikane.',
+		'kishon': 'Sisera ana magari mia tisa ya chuma. Debora anamwita Baraka, na mto wa Kishoni unayasomba magari hayo.',
+		'gideon': 'Walikuwa elfu thelathini na mbili; BWANA anabakiza mia tatu tu, wenye tarumbeta, mitungi na mienge.',
+		'jonathan': 'Watu wawili tu wanapanda mwamba kuelekea ngome ya Wafilisti. Hakuna kinachomzuia BWANA kuokoa, kwa wengi au kwa wachache.',
+		'goliath': 'Kwa siku arobaini, jitu linalitukana jeshi la Israeli, na hakuna anayethubutu kutoka. Kijana mchungaji anasonga mbele na kombeo lake.',
+		'jehoshaphat': 'Majeshi matatu yanakuja kupigana na Yuda. Mfalme anawaweka waimbaji mbele ya askari, nao wanamsifu BWANA.',
+		'nehemiah': 'Maadui wanataka kuizuia kazi. Kila mtu anajenga kwa mkono mmoja na kushika silaha kwa mwingine.',
+	};
+	@override String get fight => 'Pigana';
+	@override String get again => 'Pigana tena';
+	@override String get next => 'Vita vinavyofuata';
+	@override String get map => 'Tazama ramani';
+	@override String get soon => 'Hivi karibuni';
+	@override String count({required Object n, required Object total}) => '${n} kati ya ${total}';
+	@override String lockedText({required Object name}) => 'Shinda kwanza “${name}”.';
+	@override String get soonText => 'Vita hivi vinakuja hivi karibuni.';
+	@override String openLabel({required Object name}) => '${name}, vita vya kupigana';
+	@override String wonLabel({required Object name}) => '${name}, umeshinda vita';
+	@override String lockedLabel({required Object name}) => '${name}, vita vimefungwa';
+	@override String soonLabel({required Object name}) => '${name}, hivi karibuni';
+	@override late final _Translations$games$battles$amalek$sw amalek = _Translations$games$battles$amalek$sw._(_root);
+	@override late final _Translations$games$battles$jericho$sw jericho = _Translations$games$battles$jericho$sw._(_root);
+	@override late final _Translations$games$battles$goliath$sw goliath = _Translations$games$battles$goliath$sw._(_root);
+	@override String get pause => 'Simamisha kidogo';
+	@override String get mute => 'Zima sauti';
+	@override String get unmute => 'Washa sauti';
+	@override String get paused => 'Imesimamishwa';
+	@override String get resume => 'Endelea';
+	@override String get unsupported => 'Mchezo huu haufanyi kazi kwenye simu hii';
+	@override String unsupportedText({required Object game}) => 'Chipu yake ya picha haiwezi kuchora mandhari hii kwa 3D. “${game}” hufanya kazi kila mahali.';
+	@override String openOther({required Object game}) => 'Fungua “${game}”';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$sw extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$sw._(TranslationsSw root) : this._root = root, super.internal(root);
@@ -6242,6 +6334,89 @@ class _Translations$journey$steps$firstEncouragement$sw extends Translations$jou
 	// Translations
 	@override String get title => 'Mtia moyo';
 	@override String get text => 'Tuma neno la kutia moyo kwa mwanafunzi.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$sw extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Musa anapanda kilimani…';
+	@override String get how => 'Weka kidole kila upande ili kuinua mikono ya Musa. Mkono ulioinuliwa huwasogeza Israeli mbele; mkono ulioshushwa huwaacha Amaleki wasonge. Pumzisha mkono kabla haujaanguka.';
+	@override String get start => 'Panda kilimani';
+	@override String get hold => 'Shikilia kidole kila upande';
+	@override String get rest => 'Mkono unachoka: uachie kidogo';
+	@override String get spent => 'Mkono huu hauwezi tena';
+	@override String get chargeLeft => 'Amaleki wanashambulia kushoto';
+	@override String get chargeRight => 'Amaleki wanashambulia kulia';
+	@override String get last => 'Shambulio la mwisho: inua mikono yote miwili!';
+	@override String get broken => 'Safu inarudi nyuma, Yoshua anaikusanya';
+	@override String get upheld => 'Haruni na Huri wanaitegemeza mikono yake';
+	@override String get day => 'Jua linashuka, vumilia mpaka litue';
+	@override String get leftHand => 'Mkono wa kushoto wa Musa';
+	@override String get rightHand => 'Mkono wa kulia wa Musa';
+	@override String get won => 'Amaleki wameshindwa';
+	@override String get lost => 'Inua mikono tena';
+	@override String get lostText => 'Mikono yake ilikuwa mizito, na Israeli wakarudi nyuma. Pumzisha mkono mmoja huku mwingine ukishikilia.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$sw extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Kunapambazuka juu ya Yeriko…';
+	@override String get how => 'Gusa skrini noti ya dhahabu inapofika kwenye duara: tarumbeta saba zinalia pamoja. Shikilia kidole kwenye noti ndefu. Wakati wa kimya, usiguse chochote.';
+	@override String get start => 'Anza kutembea';
+	@override String get touch => 'Gusa noti inapofika kwenye duara';
+	@override String get hold => 'Shikilia kidole hadi mwisho';
+	@override String get silence => 'Kimya: hata neno moja';
+	@override String round({required Object n, required Object total}) => 'Mzunguko ${n} kati ya ${total}';
+	@override String get seventh => 'Mzunguko wa saba';
+	@override String get spoke => 'Nyamaza! Hata neno moja';
+	@override String get tooSoon => 'Subiri amri ya Yoshua';
+	@override String get wait => 'Hakuna sauti… msubiri Yoshua';
+	@override String get shout => 'Piga kelele! Shikilia kidole';
+	@override String get broken => 'Tarumbeta haziko pamoja tena';
+	@override String get unison => 'Upatano wa tarumbeta';
+	@override String get sound => 'Piga tarumbeta';
+	@override String get won => 'Ukuta umeanguka';
+	@override String get lost => 'Rudi kwenye hatua';
+	@override String get lostText => 'Tarumbeta hazikulia pamoja tena. Sikiliza hatua za watu na upige pamoja nazo.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$sw extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Majeshi mawili yanatazamana…';
+	@override String get how => 'Chagua mawe laini matano. Kisha shikilia kidole ili kuzungusha kombeo, lenga paji la uso la jitu na uachie.';
+	@override String get start => 'Shuka kijitoni';
+	@override String get choose => 'Chagua mawe laini matano';
+	@override String get rough => 'Hili si laini: litapinda njiani';
+	@override String get hold => 'Shikilia kidole ili kuzungusha kombeo';
+	@override String get aim => 'Lenga paji la uso, kisha achia';
+	@override String get dodge => 'Telezesha kando ili kuukwepa mkuki';
+	@override String get shield => 'Ngao! Subiri isogee';
+	@override String get armour => 'Deraya! Lenga paji la uso';
+	@override String get missed => 'Umekosa';
+	@override String get hit => 'Umempiga! Hama anaporusha mkuki';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
+		one: 'Umebaki na jiwe moja',
+		other: 'Umebaki na mawe ${n}',
+	);
+	@override String get won => 'Goliathi ameanguka';
+	@override String get lost => 'Inuka, Daudi';
+	@override String get lostStones => 'Mawe yamekwisha';
+	@override String get lostText => 'BWANA haokoi kwa upanga wala kwa mkuki. Chukua tena kombeo lako.';
+	@override String get again => 'Mkabili Goliathi';
 }
 
 // Path: tour.steps.homeDay
@@ -10081,6 +10256,122 @@ extension on TranslationsSw {
 			'games.journey.open' => ({required Object place}) => '${place}, hatua ya kucheza',
 			'games.journey.done' => ({required Object place}) => '${place}, hatua imevukwa',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} kati ya ${total}',
+			'games.crossing.title' => 'Kuvuka bahari',
+			'games.crossing.how' => 'Telezesha kushoto au kulia kubadilisha njia, juu kuruka. Okota maneno ya mstari kwa mpangilio.',
+			'games.crossing.start' => 'Vuka bahari',
+			'games.crossing.opening' => 'Bahari inafunguka…',
+			'games.crossing.wrong' => 'Hilo silo linalofuata',
+			'games.crossing.missed' => 'Neno litarudi mbele kidogo',
+			'games.crossing.arrived' => 'Ng’ambo ya pili',
+			'games.crossing.again' => 'Vuka tena',
+			'games.crossing.fallen' => 'Mbio zinaishia hapa',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Sehemu za mstari zilizopatikana: ${n} kati ya ${total}',
+			'games.battles.title' => 'Vita vya Israeli',
+			'games.battles.card' => 'Shiriki vita vya Biblia kwa 3D',
+			'games.battles.subtitle' => 'Vita kumi ambamo BWANA anawapigania watu wake',
+			'games.battles.names.redSea' => 'Bahari ya Shamu',
+			'games.battles.names.amalek' => 'Mikono iliyoinuliwa',
+			'games.battles.names.jericho' => 'Kuta za Yeriko',
+			'games.battles.names.gibeon' => 'Jua lililosimama',
+			'games.battles.names.kishon' => 'Magari ya Sisera',
+			'games.battles.names.gideon' => 'Watu mia tatu wa Gideoni',
+			'games.battles.names.jonathan' => 'Yonathani na mchukua silaha',
+			'games.battles.names.goliath' => 'Daudi na Goliathi',
+			'games.battles.names.jehoshaphat' => 'Waimbaji wa Yehoshafati',
+			'games.battles.names.nehemiah' => 'Ukuta wa Nehemia',
+			'games.battles.places.redSea' => 'Kando ya bahari',
+			'games.battles.places.amalek' => 'Refidimu',
+			'games.battles.places.jericho' => 'Yeriko',
+			'games.battles.places.gibeon' => 'Gibeoni',
+			'games.battles.places.kishon' => 'Mto wa Kishoni',
+			'games.battles.places.gideon' => 'Bonde la More',
+			'games.battles.places.jonathan' => 'Mikmashi',
+			'games.battles.places.goliath' => 'Bonde la Ela',
+			'games.battles.places.jehoshaphat' => 'Jangwa la Tekoa',
+			'games.battles.places.nehemiah' => 'Yerusalemu',
+			'games.battles.stories.redSea' => 'Farao anakuja na magari yake yote, na bahari imeziba njia. Musa ananyosha mkono wake: BWANA anafungua njia katikati ya maji.',
+			'games.battles.stories.amalek' => 'Amaleki wanashambulia jangwani. Yoshua anapigana uwandani; juu ya kilima, Haruni na Huri wanaitegemeza mikono ya Musa.',
+			'games.battles.stories.jericho' => 'Mji umefungwa, na kuta zake ni ndefu. Kwa siku saba watu wanauzunguka, kisha wanapiga kelele kuu.',
+			'games.battles.stories.gibeon' => 'Wafalme watano wanakwea kuupiga Gibeoni. Yoshua anasafiri usiku kucha, na jua linasimama mpaka ushindi upatikane.',
+			'games.battles.stories.kishon' => 'Sisera ana magari mia tisa ya chuma. Debora anamwita Baraka, na mto wa Kishoni unayasomba magari hayo.',
+			'games.battles.stories.gideon' => 'Walikuwa elfu thelathini na mbili; BWANA anabakiza mia tatu tu, wenye tarumbeta, mitungi na mienge.',
+			'games.battles.stories.jonathan' => 'Watu wawili tu wanapanda mwamba kuelekea ngome ya Wafilisti. Hakuna kinachomzuia BWANA kuokoa, kwa wengi au kwa wachache.',
+			'games.battles.stories.goliath' => 'Kwa siku arobaini, jitu linalitukana jeshi la Israeli, na hakuna anayethubutu kutoka. Kijana mchungaji anasonga mbele na kombeo lake.',
+			'games.battles.stories.jehoshaphat' => 'Majeshi matatu yanakuja kupigana na Yuda. Mfalme anawaweka waimbaji mbele ya askari, nao wanamsifu BWANA.',
+			'games.battles.stories.nehemiah' => 'Maadui wanataka kuizuia kazi. Kila mtu anajenga kwa mkono mmoja na kushika silaha kwa mwingine.',
+			'games.battles.fight' => 'Pigana',
+			'games.battles.again' => 'Pigana tena',
+			'games.battles.next' => 'Vita vinavyofuata',
+			'games.battles.map' => 'Tazama ramani',
+			'games.battles.soon' => 'Hivi karibuni',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} kati ya ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Shinda kwanza “${name}”.',
+			'games.battles.soonText' => 'Vita hivi vinakuja hivi karibuni.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, vita vya kupigana',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, umeshinda vita',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, vita vimefungwa',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, hivi karibuni',
+			'games.battles.amalek.opening' => 'Musa anapanda kilimani…',
+			'games.battles.amalek.how' => 'Weka kidole kila upande ili kuinua mikono ya Musa. Mkono ulioinuliwa huwasogeza Israeli mbele; mkono ulioshushwa huwaacha Amaleki wasonge. Pumzisha mkono kabla haujaanguka.',
+			'games.battles.amalek.start' => 'Panda kilimani',
+			'games.battles.amalek.hold' => 'Shikilia kidole kila upande',
+			'games.battles.amalek.rest' => 'Mkono unachoka: uachie kidogo',
+			'games.battles.amalek.spent' => 'Mkono huu hauwezi tena',
+			'games.battles.amalek.chargeLeft' => 'Amaleki wanashambulia kushoto',
+			'games.battles.amalek.chargeRight' => 'Amaleki wanashambulia kulia',
+			'games.battles.amalek.last' => 'Shambulio la mwisho: inua mikono yote miwili!',
+			'games.battles.amalek.broken' => 'Safu inarudi nyuma, Yoshua anaikusanya',
+			'games.battles.amalek.upheld' => 'Haruni na Huri wanaitegemeza mikono yake',
+			'games.battles.amalek.day' => 'Jua linashuka, vumilia mpaka litue',
+			'games.battles.amalek.leftHand' => 'Mkono wa kushoto wa Musa',
+			'games.battles.amalek.rightHand' => 'Mkono wa kulia wa Musa',
+			'games.battles.amalek.won' => 'Amaleki wameshindwa',
+			'games.battles.amalek.lost' => 'Inua mikono tena',
+			'games.battles.amalek.lostText' => 'Mikono yake ilikuwa mizito, na Israeli wakarudi nyuma. Pumzisha mkono mmoja huku mwingine ukishikilia.',
+			'games.battles.jericho.opening' => 'Kunapambazuka juu ya Yeriko…',
+			'games.battles.jericho.how' => 'Gusa skrini noti ya dhahabu inapofika kwenye duara: tarumbeta saba zinalia pamoja. Shikilia kidole kwenye noti ndefu. Wakati wa kimya, usiguse chochote.',
+			'games.battles.jericho.start' => 'Anza kutembea',
+			'games.battles.jericho.touch' => 'Gusa noti inapofika kwenye duara',
+			'games.battles.jericho.hold' => 'Shikilia kidole hadi mwisho',
+			'games.battles.jericho.silence' => 'Kimya: hata neno moja',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Mzunguko ${n} kati ya ${total}',
+			'games.battles.jericho.seventh' => 'Mzunguko wa saba',
+			'games.battles.jericho.spoke' => 'Nyamaza! Hata neno moja',
+			'games.battles.jericho.tooSoon' => 'Subiri amri ya Yoshua',
+			'games.battles.jericho.wait' => 'Hakuna sauti… msubiri Yoshua',
+			'games.battles.jericho.shout' => 'Piga kelele! Shikilia kidole',
+			'games.battles.jericho.broken' => 'Tarumbeta haziko pamoja tena',
+			'games.battles.jericho.unison' => 'Upatano wa tarumbeta',
+			'games.battles.jericho.sound' => 'Piga tarumbeta',
+			'games.battles.jericho.won' => 'Ukuta umeanguka',
+			'games.battles.jericho.lost' => 'Rudi kwenye hatua',
+			'games.battles.jericho.lostText' => 'Tarumbeta hazikulia pamoja tena. Sikiliza hatua za watu na upige pamoja nazo.',
+			'games.battles.goliath.opening' => 'Majeshi mawili yanatazamana…',
+			'games.battles.goliath.how' => 'Chagua mawe laini matano. Kisha shikilia kidole ili kuzungusha kombeo, lenga paji la uso la jitu na uachie.',
+			'games.battles.goliath.start' => 'Shuka kijitoni',
+			'games.battles.goliath.choose' => 'Chagua mawe laini matano',
+			'games.battles.goliath.rough' => 'Hili si laini: litapinda njiani',
+			'games.battles.goliath.hold' => 'Shikilia kidole ili kuzungusha kombeo',
+			'games.battles.goliath.aim' => 'Lenga paji la uso, kisha achia',
+			'games.battles.goliath.dodge' => 'Telezesha kando ili kuukwepa mkuki',
+			'games.battles.goliath.shield' => 'Ngao! Subiri isogee',
+			'games.battles.goliath.armour' => 'Deraya! Lenga paji la uso',
+			'games.battles.goliath.missed' => 'Umekosa',
+			'games.battles.goliath.hit' => 'Umempiga! Hama anaporusha mkuki',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Umebaki na jiwe moja', other: 'Umebaki na mawe ${n}', ), 
+			'games.battles.goliath.won' => 'Goliathi ameanguka',
+			'games.battles.goliath.lost' => 'Inuka, Daudi',
+			'games.battles.goliath.lostStones' => 'Mawe yamekwisha',
+			'games.battles.goliath.lostText' => 'BWANA haokoi kwa upanga wala kwa mkuki. Chukua tena kombeo lako.',
+			'games.battles.goliath.again' => 'Mkabili Goliathi',
+			'games.battles.pause' => 'Simamisha kidogo',
+			'games.battles.mute' => 'Zima sauti',
+			'games.battles.unmute' => 'Washa sauti',
+			'games.battles.paused' => 'Imesimamishwa',
+			'games.battles.resume' => 'Endelea',
+			'games.battles.unsupported' => 'Mchezo huu haufanyi kazi kwenye simu hii',
+			'games.battles.unsupportedText' => ({required Object game}) => 'Chipu yake ya picha haiwezi kuchora mandhari hii kwa 3D. “${game}” hufanya kazi kila mahali.',
+			'games.battles.openOther' => ({required Object game}) => 'Fungua “${game}”',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Moyo ${n}', other: 'Mioyo ${n}', ), 
 			'sheetImport.title' => 'Leta kutoka Excel',
 			'sheetImport.intro' => 'Jaza siku zako zilizopita kwa mara moja: faili la Excel, mstari mmoja kwa kila siku. Siku ambayo tayari ina ripoti haibadilishwi kamwe.',
@@ -10194,6 +10485,8 @@ extension on TranslationsSw {
 			'tour.steps.hymnsNumber.title' => 'Nenda kwenye namba',
 			'tour.steps.hymnsNumber.text' => 'Andika namba iliyotangazwa ibadani, na wimbo unafunguka.',
 			'tour.steps.hymnsSearch.title' => 'Tafuta',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsSearch.text' => 'Pata wimbo kwa kichwa chake au maneno machache ya beti zake.',
 			'tour.steps.hymnsViews.title' => 'Vipendwa na vya karibuni',
 			'tour.steps.hymnsViews.text' => 'Gusa nyota ya wimbo ili kuuhifadhi; nyimbo ulizoimba mwisho zinakusubiri hapa.',

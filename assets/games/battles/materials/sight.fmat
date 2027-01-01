@@ -1,0 +1,30 @@
+// Where the stone would go: a ring of light that closes as the arm steadies.
+material {
+  name: "Sight",
+  shading_model: unlit,
+  blending: alpha,
+  culling: none,
+  depth_write: false,
+  depth_test: always,
+  render_order: 9,
+  parameters: [
+    { name: "alpha", type: float, default: 1.0 },
+    { name: "ring", type: float, default: 0.7 },
+    { name: "tint", type: vec4, default: [1.0, 0.82, 0.42, 1.0] },
+  ],
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    vec2 p = GetUV0() * 2.0 - 1.0;
+    float r = length(p);
+    float e = 0.022;
+    float ring = smoothstep(e + 0.02, e, abs(r - material_params.ring));
+    float dark = smoothstep(0.085, 0.02, abs(r - material_params.ring)) * 0.45;
+    float dot0 = smoothstep(0.055, 0.035, r);
+    float dotDark = smoothstep(0.11, 0.04, r) * 0.45;
+    float light = max(ring, dot0);
+    vec3 c = mix(vec3(0.02, 0.02, 0.05), material_params.tint.rgb * 1.5, light);
+    material.base_color = vec4(c, max(light, max(dark, dotDark)) * material_params.alpha);
+  }
+}

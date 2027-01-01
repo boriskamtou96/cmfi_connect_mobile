@@ -9,8 +9,19 @@ analyzer:
     - '**/*.g.dart'
     - '**/*.freezed.dart'
     - '**/*.gr.dart'
+    - flutter_scene_generated/**
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
   errors:
     invalid_annotation_target: ignore
+    # Flutter 3.47 moved material.dart and cupertino.dart to packages of their
+    # own (material_ui, cupertino_ui): 458 imports, to be moved together
+    deprecated_member_use: ignore
   language:
     strict-casts: true
     strict-raw-types: true

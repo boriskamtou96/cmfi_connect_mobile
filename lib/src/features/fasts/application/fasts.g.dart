@@ -67,7 +67,7 @@ abstract class _$Fasts extends $Notifier<FastsState> {
   FastsState build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<FastsState, FastsState>;
     final element =
         ref.element
@@ -77,6 +77,6 @@ abstract class _$Fasts extends $Notifier<FastsState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

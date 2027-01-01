@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cmfi_connect/src/core/network/app_exception.dart';
+import 'package:cmfi_connect/src/core/services/amalek_sounds.dart';
 import 'package:cmfi_connect/src/core/services/ambient_player.dart';
 import 'package:cmfi_connect/src/core/services/analytics.dart';
 import 'package:cmfi_connect/src/core/services/app_shield.dart';
@@ -11,15 +12,19 @@ import 'package:cmfi_connect/src/core/services/app_shortcuts.dart';
 import 'package:cmfi_connect/src/core/services/app_update.dart';
 import 'package:cmfi_connect/src/core/services/audio_playback.dart';
 import 'package:cmfi_connect/src/core/services/background_music.dart';
+import 'package:cmfi_connect/src/core/services/battle_sounds.dart';
 import 'package:cmfi_connect/src/core/services/biometrics.dart';
 import 'package:cmfi_connect/src/core/services/calendar_service.dart';
 import 'package:cmfi_connect/src/core/services/crash_reporting.dart';
+import 'package:cmfi_connect/src/core/services/crossing_sounds.dart';
 import 'package:cmfi_connect/src/core/services/deep_links.dart';
 import 'package:cmfi_connect/src/core/services/document_picking.dart';
 import 'package:cmfi_connect/src/core/services/game_sounds.dart';
+import 'package:cmfi_connect/src/core/services/goliath_sounds.dart';
 import 'package:cmfi_connect/src/core/services/home_widgets.dart';
 import 'package:cmfi_connect/src/core/services/image_picking.dart';
 import 'package:cmfi_connect/src/core/services/install_referrer.dart';
+import 'package:cmfi_connect/src/core/services/jericho_sounds.dart';
 import 'package:cmfi_connect/src/core/services/link_launcher.dart';
 import 'package:cmfi_connect/src/core/services/local_notifications.dart';
 import 'package:cmfi_connect/src/core/services/lock_screen_timer.dart';
@@ -4482,6 +4487,79 @@ class FakeGameSounds implements GameSounds {
   Future<void> lessonDone({bool level = false}) async =>
       played.add(level ? 'level' : 'lesson');
 }
+
+/// The sounds of « La traversée »: what was heard, in order.
+class FakeCrossingSounds implements CrossingSounds {
+  bool opened = false;
+  double seaVolume = 0;
+  int steps = 0;
+  final List<CrossingSound> played = [];
+  final List<int> words = [];
+
+  @override
+  Future<void> open() async => opened = true;
+
+  @override
+  Future<void> close() async {
+    opened = false;
+    seaVolume = 0;
+  }
+
+  @override
+  void sea(double volume, {bool now = false}) => seaVolume = volume;
+
+  @override
+  void step() => steps++;
+
+  @override
+  void play(CrossingSound sound) => played.add(sound);
+
+  @override
+  void word(int n) => words.add(n);
+
+  @override
+  void restart() => words.clear();
+}
+
+/// The sounds of a battle: what was heard, in order.
+class _FakeBattleSounds<S extends BattleSound> implements BattleSounds<S> {
+  bool opened = false;
+  double bedVolume = 0;
+  final List<S> played = [];
+
+  /// Those that last, let go.
+  final List<S> stopped = [];
+
+  @override
+  Future<void> open() async => opened = true;
+
+  @override
+  Future<void> close() async {
+    opened = false;
+    bedVolume = 0;
+  }
+
+  @override
+  void bed(double volume, {bool now = false}) => bedVolume = volume;
+
+  @override
+  void play(S sound) => played.add(sound);
+
+  @override
+  void stop(S sound) => stopped.add(sound);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class FakeGoliathSounds extends _FakeBattleSounds<GoliathSound>
+    implements GoliathSounds {}
+
+class FakeAmalekSounds extends _FakeBattleSounds<AmalekSound>
+    implements AmalekSounds {}
+
+class FakeJerichoSounds extends _FakeBattleSounds<JerichoSound>
+    implements JerichoSounds {}
 
 /// The background music of the Bible: what it was asked.
 class FakeAmbientPlayer implements AmbientPlayer {

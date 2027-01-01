@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'in_app_sending.dart';
@@ -9,6 +9,7 @@ part of 'in_app_sending.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -29,16 +30,21 @@ $InAppSendingCopyWith<InAppSending> get copyWith => _$InAppSendingCopyWithImpl<I
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is InAppSending&&(identical(other.id, id) || other.id == id)&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.periodFrom, periodFrom) || other.periodFrom == periodFrom)&&(identical(other.periodTo, periodTo) || other.periodTo == periodTo)&&(identical(other.sentAt, sentAt) || other.sentAt == sentAt)&&(identical(other.readAt, readAt) || other.readAt == readAt)&&(identical(other.reply, reply) || other.reply == reply)&&(identical(other.repliedAt, repliedAt) || other.repliedAt == repliedAt));
+  final _this = this as InAppSending;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is InAppSending&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.authorityId, _this.authorityId) || other.authorityId == _this.authorityId)&&(identical(other.periodFrom, _this.periodFrom) || other.periodFrom == _this.periodFrom)&&(identical(other.periodTo, _this.periodTo) || other.periodTo == _this.periodTo)&&(identical(other.sentAt, _this.sentAt) || other.sentAt == _this.sentAt)&&(identical(other.readAt, _this.readAt) || other.readAt == _this.readAt)&&(identical(other.reply, _this.reply) || other.reply == _this.reply)&&(identical(other.repliedAt, _this.repliedAt) || other.repliedAt == _this.repliedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,authorityId,periodFrom,periodTo,sentAt,readAt,reply,repliedAt);
+int get hashCode {
+  final _this = this as InAppSending;
+  return Object.hash(runtimeType,_this.id,_this.authorityId,_this.periodFrom,_this.periodTo,_this.sentAt,_this.readAt,_this.reply,_this.repliedAt);
+}
 
 @override
 String toString() {
-  return 'InAppSending(id: $id, authorityId: $authorityId, periodFrom: $periodFrom, periodTo: $periodTo, sentAt: $sentAt, readAt: $readAt, reply: $reply, repliedAt: $repliedAt)';
+  final _this = this as InAppSending;
+  return 'InAppSending(id: ${_this.id}, authorityId: ${_this.authorityId}, periodFrom: ${_this.periodFrom}, periodTo: ${_this.periodTo}, sentAt: ${_this.sentAt}, readAt: ${_this.readAt}, reply: ${_this.reply}, repliedAt: ${_this.repliedAt})';
 }
 
 
@@ -67,7 +73,7 @@ class _$InAppSendingCopyWithImpl<$Res>
 /// Create a copy of InAppSending
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? authorityId = null,Object? periodFrom = null,Object? periodTo = null,Object? sentAt = null,Object? readAt = freezed,Object? reply = null,Object? repliedAt = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(InAppSending(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,authorityId: null == authorityId ? _self.authorityId : authorityId // ignore: cast_nullable_to_non_nullable
 as int,periodFrom: null == periodFrom ? _self.periodFrom : periodFrom // ignore: cast_nullable_to_non_nullable
@@ -243,16 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _InAppSending&&(identical(other.id, id) || other.id == id)&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.periodFrom, periodFrom) || other.periodFrom == periodFrom)&&(identical(other.periodTo, periodTo) || other.periodTo == periodTo)&&(identical(other.sentAt, sentAt) || other.sentAt == sentAt)&&(identical(other.readAt, readAt) || other.readAt == readAt)&&(identical(other.reply, reply) || other.reply == reply)&&(identical(other.repliedAt, repliedAt) || other.repliedAt == repliedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _InAppSending&&(identical(other.id, id) || other.id == id)&&(identical(other.authorityId, authorityId) || other.authorityId == authorityId)&&(identical(other.periodFrom, periodFrom) || other.periodFrom == periodFrom)&&(identical(other.periodTo, periodTo) || other.periodTo == periodTo)&&(identical(other.sentAt, sentAt) || other.sentAt == sentAt)&&(identical(other.readAt, readAt) || other.readAt == readAt)&&(identical(other.reply, reply) || other.reply == reply)&&(identical(other.repliedAt, repliedAt) || other.repliedAt == repliedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,authorityId,periodFrom,periodTo,sentAt,readAt,reply,repliedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,authorityId,periodFrom,periodTo,sentAt,readAt,reply,repliedAt);
+}
 
 @override
 String toString() {
-  return 'InAppSending(id: $id, authorityId: $authorityId, periodFrom: $periodFrom, periodTo: $periodTo, sentAt: $sentAt, readAt: $readAt, reply: $reply, repliedAt: $repliedAt)';
+    return 'InAppSending(id: $id, authorityId: $authorityId, periodFrom: $periodFrom, periodTo: $periodTo, sentAt: $sentAt, readAt: $readAt, reply: $reply, repliedAt: $repliedAt)';
 }
 
 

@@ -36,6 +36,10 @@
     <service android:name=".SeekFirstService" android:foregroundServiceType="specialUse" android:exported="false">
       <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Digital wellbeing: keeps the apps the user chose closed each morning until they fill in their daily spiritual report, as they asked." />
     </service>
+        <!-- « La traversée », the 3D game, draws with the graphics card -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableFlutterGPU"
+            android:value="true" />
     <activity android:name=".ShieldActivity" android:exported="false" android:excludeFromRecents="true" android:launchMode="singleTask" android:taskAffinity="com.cmficonnect.shield" android:theme="@android:style/Theme.Material.NoActionBar" />
     <receiver android:name=".SeekFirstBootReceiver" android:exported="false">
       <intent-filter>

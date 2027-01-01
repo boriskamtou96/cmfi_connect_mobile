@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'event.dart';
@@ -9,6 +9,7 @@ part of 'event.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -30,16 +31,21 @@ $EventImageCopyWith<EventImage> get copyWith => _$EventImageCopyWithImpl<EventIm
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventImage&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.color, color) || other.color == color));
+  final _this = this as EventImage;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventImage&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.width, _this.width) || other.width == _this.width)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.color, _this.color) || other.color == _this.color));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,url,width,height,color);
+int get hashCode {
+  final _this = this as EventImage;
+  return Object.hash(runtimeType,_this.id,_this.url,_this.width,_this.height,_this.color);
+}
 
 @override
 String toString() {
-  return 'EventImage(id: $id, url: $url, width: $width, height: $height, color: $color)';
+  final _this = this as EventImage;
+  return 'EventImage(id: ${_this.id}, url: ${_this.url}, width: ${_this.width}, height: ${_this.height}, color: ${_this.color})';
 }
 
 
@@ -68,7 +74,7 @@ class _$EventImageCopyWithImpl<$Res>
 /// Create a copy of EventImage
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? url = null,Object? width = null,Object? height = null,Object? color = null,}) {
-  return _then(_self.copyWith(
+  return _then(EventImage(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String,width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventImage&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.color, color) || other.color == color));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventImage&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.color, color) || other.color == color));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,url,width,height,color);
+int get hashCode {
+    return Object.hash(runtimeType,id,url,width,height,color);
+}
 
 @override
 String toString() {
-  return 'EventImage(id: $id, url: $url, width: $width, height: $height, color: $color)';
+    return 'EventImage(id: $id, url: $url, width: $width, height: $height, color: $color)';
 }
 
 
@@ -307,16 +315,21 @@ $RegistrationSummaryCopyWith<RegistrationSummary> get copyWith => _$Registration
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RegistrationSummary&&(identical(other.state, state) || other.state == state)&&(identical(other.registered, registered) || other.registered == registered)&&(identical(other.registrations, registrations) || other.registrations == registrations)&&(identical(other.people, people) || other.people == people));
+  final _this = this as RegistrationSummary;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RegistrationSummary&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.registered, _this.registered) || other.registered == _this.registered)&&(identical(other.registrations, _this.registrations) || other.registrations == _this.registrations)&&(identical(other.people, _this.people) || other.people == _this.people));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,state,registered,registrations,people);
+int get hashCode {
+  final _this = this as RegistrationSummary;
+  return Object.hash(runtimeType,_this.state,_this.registered,_this.registrations,_this.people);
+}
 
 @override
 String toString() {
-  return 'RegistrationSummary(state: $state, registered: $registered, registrations: $registrations, people: $people)';
+  final _this = this as RegistrationSummary;
+  return 'RegistrationSummary(state: ${_this.state}, registered: ${_this.registered}, registrations: ${_this.registrations}, people: ${_this.people})';
 }
 
 
@@ -345,7 +358,7 @@ class _$RegistrationSummaryCopyWithImpl<$Res>
 /// Create a copy of RegistrationSummary
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? state = null,Object? registered = null,Object? registrations = null,Object? people = null,}) {
-  return _then(_self.copyWith(
+  return _then(RegistrationSummary(
 state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as RegistrationState,registered: null == registered ? _self.registered : registered // ignore: cast_nullable_to_non_nullable
 as bool,registrations: null == registrations ? _self.registrations : registrations // ignore: cast_nullable_to_non_nullable
@@ -512,16 +525,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _RegistrationSummary&&(identical(other.state, state) || other.state == state)&&(identical(other.registered, registered) || other.registered == registered)&&(identical(other.registrations, registrations) || other.registrations == registrations)&&(identical(other.people, people) || other.people == people));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RegistrationSummary&&(identical(other.state, state) || other.state == state)&&(identical(other.registered, registered) || other.registered == registered)&&(identical(other.registrations, registrations) || other.registrations == registrations)&&(identical(other.people, people) || other.people == people));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,state,registered,registrations,people);
+int get hashCode {
+    return Object.hash(runtimeType,state,registered,registrations,people);
+}
 
 @override
 String toString() {
-  return 'RegistrationSummary(state: $state, registered: $registered, registrations: $registrations, people: $people)';
+    return 'RegistrationSummary(state: $state, registered: $registered, registrations: $registrations, people: $people)';
 }
 
 
@@ -579,16 +594,21 @@ $SessionHymnCopyWith<SessionHymn> get copyWith => _$SessionHymnCopyWithImpl<Sess
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionHymn&&(identical(other.book, book) || other.book == book)&&(identical(other.number, number) || other.number == number));
+  final _this = this as SessionHymn;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SessionHymn&&(identical(other.book, _this.book) || other.book == _this.book)&&(identical(other.number, _this.number) || other.number == _this.number));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,book,number);
+int get hashCode {
+  final _this = this as SessionHymn;
+  return Object.hash(runtimeType,_this.book,_this.number);
+}
 
 @override
 String toString() {
-  return 'SessionHymn(book: $book, number: $number)';
+  final _this = this as SessionHymn;
+  return 'SessionHymn(book: ${_this.book}, number: ${_this.number})';
 }
 
 
@@ -617,7 +637,7 @@ class _$SessionHymnCopyWithImpl<$Res>
 /// Create a copy of SessionHymn
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? book = null,Object? number = null,}) {
-  return _then(_self.copyWith(
+  return _then(SessionHymn(
 book: null == book ? _self.book : book // ignore: cast_nullable_to_non_nullable
 as String,number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int,
@@ -780,16 +800,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionHymn&&(identical(other.book, book) || other.book == book)&&(identical(other.number, number) || other.number == number));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SessionHymn&&(identical(other.book, book) || other.book == book)&&(identical(other.number, number) || other.number == number));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,book,number);
+int get hashCode {
+    return Object.hash(runtimeType,book,number);
+}
 
 @override
 String toString() {
-  return 'SessionHymn(book: $book, number: $number)';
+    return 'SessionHymn(book: $book, number: $number)';
 }
 
 
@@ -845,16 +867,21 @@ $EventSessionCopyWith<EventSession> get copyWith => _$EventSessionCopyWithImpl<E
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventSession&&(identical(other.id, id) || other.id == id)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.place, place) || other.place == place)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.hymns, hymns));
+  final _this = this as EventSession;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventSession&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.startsAt, _this.startsAt) || other.startsAt == _this.startsAt)&&(identical(other.endsAt, _this.endsAt) || other.endsAt == _this.endsAt)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.speaker, _this.speaker) || other.speaker == _this.speaker)&&(identical(other.place, _this.place) || other.place == _this.place)&&(identical(other.description, _this.description) || other.description == _this.description)&&const DeepCollectionEquality().equals(other.hymns, _this.hymns));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,startsAt,endsAt,title,speaker,place,description,const DeepCollectionEquality().hash(hymns));
+int get hashCode {
+  final _this = this as EventSession;
+  return Object.hash(runtimeType,_this.id,_this.startsAt,_this.endsAt,_this.title,_this.speaker,_this.place,_this.description,const DeepCollectionEquality().hash(_this.hymns));
+}
 
 @override
 String toString() {
-  return 'EventSession(id: $id, startsAt: $startsAt, endsAt: $endsAt, title: $title, speaker: $speaker, place: $place, description: $description, hymns: $hymns)';
+  final _this = this as EventSession;
+  return 'EventSession(id: ${_this.id}, startsAt: ${_this.startsAt}, endsAt: ${_this.endsAt}, title: ${_this.title}, speaker: ${_this.speaker}, place: ${_this.place}, description: ${_this.description}, hymns: ${_this.hymns})';
 }
 
 
@@ -883,7 +910,7 @@ class _$EventSessionCopyWithImpl<$Res>
 /// Create a copy of EventSession
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? startsAt = null,Object? endsAt = freezed,Object? title = null,Object? speaker = null,Object? place = null,Object? description = null,Object? hymns = null,}) {
-  return _then(_self.copyWith(
+  return _then(EventSession(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,startsAt: null == startsAt ? _self.startsAt : startsAt // ignore: cast_nullable_to_non_nullable
 as DateTime,endsAt: freezed == endsAt ? _self.endsAt : endsAt // ignore: cast_nullable_to_non_nullable
@@ -1033,7 +1060,7 @@ return $default(_that.id,_that.startsAt,_that.endsAt,_that.title,_that.speaker,_
 @JsonSerializable()
 
 class _EventSession implements EventSession {
-  const _EventSession({required this.id, required this.startsAt, this.endsAt, required this.title, this.speaker = '', this.place = '', this.description = '', final  List<SessionHymn> hymns = const <SessionHymn>[]}): _hymns = hymns;
+  const _EventSession({required this.id, required this.startsAt, this.endsAt, required this.title, this.speaker = '', this.place = '', this.description = '',  List<SessionHymn> hymns = const <SessionHymn>[]}): _hymns = hymns;
   factory _EventSession.fromJson(Map<String, dynamic> json) => _$EventSessionFromJson(json);
 
 @override final  int id;
@@ -1064,16 +1091,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventSession&&(identical(other.id, id) || other.id == id)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.place, place) || other.place == place)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other._hymns, _hymns));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventSession&&(identical(other.id, id) || other.id == id)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.title, title) || other.title == title)&&(identical(other.speaker, speaker) || other.speaker == speaker)&&(identical(other.place, place) || other.place == place)&&(identical(other.description, description) || other.description == description)&&const DeepCollectionEquality().equals(other.hymns, _hymns));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,startsAt,endsAt,title,speaker,place,description,const DeepCollectionEquality().hash(_hymns));
+int get hashCode {
+    return Object.hash(runtimeType,id,startsAt,endsAt,title,speaker,place,description,const DeepCollectionEquality().hash(_hymns));
+}
 
 @override
 String toString() {
-  return 'EventSession(id: $id, startsAt: $startsAt, endsAt: $endsAt, title: $title, speaker: $speaker, place: $place, description: $description, hymns: $hymns)';
+    return 'EventSession(id: $id, startsAt: $startsAt, endsAt: $endsAt, title: $title, speaker: $speaker, place: $place, description: $description, hymns: $hymns)';
 }
 
 
@@ -1135,16 +1164,21 @@ $EventPostCopyWith<EventPost> get copyWith => _$EventPostCopyWithImpl<EventPost>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventPost&&(identical(other.id, id) || other.id == id)&&(identical(other.body, body) || other.body == body)&&(identical(other.image, image) || other.image == image)&&(identical(other.pinned, pinned) || other.pinned == pinned)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+  final _this = this as EventPost;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventPost&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.body, _this.body) || other.body == _this.body)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.pinned, _this.pinned) || other.pinned == _this.pinned)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,body,image,pinned,createdAt);
+int get hashCode {
+  final _this = this as EventPost;
+  return Object.hash(runtimeType,_this.id,_this.body,_this.image,_this.pinned,_this.createdAt);
+}
 
 @override
 String toString() {
-  return 'EventPost(id: $id, body: $body, image: $image, pinned: $pinned, createdAt: $createdAt)';
+  final _this = this as EventPost;
+  return 'EventPost(id: ${_this.id}, body: ${_this.body}, image: ${_this.image}, pinned: ${_this.pinned}, createdAt: ${_this.createdAt})';
 }
 
 
@@ -1173,7 +1207,7 @@ class _$EventPostCopyWithImpl<$Res>
 /// Create a copy of EventPost
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? body = null,Object? image = freezed,Object? pinned = null,Object? createdAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(EventPost(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,body: null == body ? _self.body : body // ignore: cast_nullable_to_non_nullable
 as String,image: freezed == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
@@ -1354,16 +1388,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventPost&&(identical(other.id, id) || other.id == id)&&(identical(other.body, body) || other.body == body)&&(identical(other.image, image) || other.image == image)&&(identical(other.pinned, pinned) || other.pinned == pinned)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventPost&&(identical(other.id, id) || other.id == id)&&(identical(other.body, body) || other.body == body)&&(identical(other.image, image) || other.image == image)&&(identical(other.pinned, pinned) || other.pinned == pinned)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,body,image,pinned,createdAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,body,image,pinned,createdAt);
+}
 
 @override
 String toString() {
-  return 'EventPost(id: $id, body: $body, image: $image, pinned: $pinned, createdAt: $createdAt)';
+    return 'EventPost(id: $id, body: $body, image: $image, pinned: $pinned, createdAt: $createdAt)';
 }
 
 
@@ -1434,16 +1470,21 @@ $EventPhotoCopyWith<EventPhoto> get copyWith => _$EventPhotoCopyWithImpl<EventPh
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventPhoto&&(identical(other.id, id) || other.id == id)&&(identical(other.image, image) || other.image == image)&&(identical(other.caption, caption) || other.caption == caption));
+  final _this = this as EventPhoto;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventPhoto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.image, _this.image) || other.image == _this.image)&&(identical(other.caption, _this.caption) || other.caption == _this.caption));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,image,caption);
+int get hashCode {
+  final _this = this as EventPhoto;
+  return Object.hash(runtimeType,_this.id,_this.image,_this.caption);
+}
 
 @override
 String toString() {
-  return 'EventPhoto(id: $id, image: $image, caption: $caption)';
+  final _this = this as EventPhoto;
+  return 'EventPhoto(id: ${_this.id}, image: ${_this.image}, caption: ${_this.caption})';
 }
 
 
@@ -1472,7 +1513,7 @@ class _$EventPhotoCopyWithImpl<$Res>
 /// Create a copy of EventPhoto
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? image = null,Object? caption = null,}) {
-  return _then(_self.copyWith(
+  return _then(EventPhoto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,image: null == image ? _self.image : image // ignore: cast_nullable_to_non_nullable
 as EventImage,caption: null == caption ? _self.caption : caption // ignore: cast_nullable_to_non_nullable
@@ -1646,16 +1687,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventPhoto&&(identical(other.id, id) || other.id == id)&&(identical(other.image, image) || other.image == image)&&(identical(other.caption, caption) || other.caption == caption));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventPhoto&&(identical(other.id, id) || other.id == id)&&(identical(other.image, image) || other.image == image)&&(identical(other.caption, caption) || other.caption == caption));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,image,caption);
+int get hashCode {
+    return Object.hash(runtimeType,id,image,caption);
+}
 
 @override
 String toString() {
-  return 'EventPhoto(id: $id, image: $image, caption: $caption)';
+    return 'EventPhoto(id: $id, image: $image, caption: $caption)';
 }
 
 
@@ -1721,16 +1764,21 @@ $EventPriceCopyWith<EventPrice> get copyWith => _$EventPriceCopyWithImpl<EventPr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventPrice&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency));
+  final _this = this as EventPrice;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventPrice&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.currency, _this.currency) || other.currency == _this.currency));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,amount,currency);
+int get hashCode {
+  final _this = this as EventPrice;
+  return Object.hash(runtimeType,_this.amount,_this.currency);
+}
 
 @override
 String toString() {
-  return 'EventPrice(amount: $amount, currency: $currency)';
+  final _this = this as EventPrice;
+  return 'EventPrice(amount: ${_this.amount}, currency: ${_this.currency})';
 }
 
 
@@ -1759,7 +1807,7 @@ class _$EventPriceCopyWithImpl<$Res>
 /// Create a copy of EventPrice
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? amount = null,Object? currency = null,}) {
-  return _then(_self.copyWith(
+  return _then(EventPrice(
 amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
 as int,currency: null == currency ? _self.currency : currency // ignore: cast_nullable_to_non_nullable
 as String,
@@ -1922,16 +1970,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventPrice&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventPrice&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.currency, currency) || other.currency == currency));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,amount,currency);
+int get hashCode {
+    return Object.hash(runtimeType,amount,currency);
+}
 
 @override
 String toString() {
-  return 'EventPrice(amount: $amount, currency: $currency)';
+    return 'EventPrice(amount: $amount, currency: $currency)';
 }
 
 
@@ -1989,16 +2039,21 @@ $MyRegistrationCopyWith<MyRegistration> get copyWith => _$MyRegistrationCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyRegistration&&(identical(other.people, people) || other.people == people)&&(identical(other.needsLodging, needsLodging) || other.needsLodging == needsLodging)&&(identical(other.departureCity, departureCity) || other.departureCity == departureCity)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.paid, paid) || other.paid == paid));
+  final _this = this as MyRegistration;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MyRegistration&&(identical(other.people, _this.people) || other.people == _this.people)&&(identical(other.needsLodging, _this.needsLodging) || other.needsLodging == _this.needsLodging)&&(identical(other.departureCity, _this.departureCity) || other.departureCity == _this.departureCity)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.paid, _this.paid) || other.paid == _this.paid));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,people,needsLodging,departureCity,updatedAt,paid);
+int get hashCode {
+  final _this = this as MyRegistration;
+  return Object.hash(runtimeType,_this.people,_this.needsLodging,_this.departureCity,_this.updatedAt,_this.paid);
+}
 
 @override
 String toString() {
-  return 'MyRegistration(people: $people, needsLodging: $needsLodging, departureCity: $departureCity, updatedAt: $updatedAt, paid: $paid)';
+  final _this = this as MyRegistration;
+  return 'MyRegistration(people: ${_this.people}, needsLodging: ${_this.needsLodging}, departureCity: ${_this.departureCity}, updatedAt: ${_this.updatedAt}, paid: ${_this.paid})';
 }
 
 
@@ -2027,7 +2082,7 @@ class _$MyRegistrationCopyWithImpl<$Res>
 /// Create a copy of MyRegistration
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? people = null,Object? needsLodging = null,Object? departureCity = null,Object? updatedAt = freezed,Object? paid = null,}) {
-  return _then(_self.copyWith(
+  return _then(MyRegistration(
 people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
 as int,needsLodging: null == needsLodging ? _self.needsLodging : needsLodging // ignore: cast_nullable_to_non_nullable
 as bool,departureCity: null == departureCity ? _self.departureCity : departureCity // ignore: cast_nullable_to_non_nullable
@@ -2198,16 +2253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MyRegistration&&(identical(other.people, people) || other.people == people)&&(identical(other.needsLodging, needsLodging) || other.needsLodging == needsLodging)&&(identical(other.departureCity, departureCity) || other.departureCity == departureCity)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.paid, paid) || other.paid == paid));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MyRegistration&&(identical(other.people, people) || other.people == people)&&(identical(other.needsLodging, needsLodging) || other.needsLodging == needsLodging)&&(identical(other.departureCity, departureCity) || other.departureCity == departureCity)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.paid, paid) || other.paid == paid));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,people,needsLodging,departureCity,updatedAt,paid);
+int get hashCode {
+    return Object.hash(runtimeType,people,needsLodging,departureCity,updatedAt,paid);
+}
 
 @override
 String toString() {
-  return 'MyRegistration(people: $people, needsLodging: $needsLodging, departureCity: $departureCity, updatedAt: $updatedAt, paid: $paid)';
+    return 'MyRegistration(people: $people, needsLodging: $needsLodging, departureCity: $departureCity, updatedAt: $updatedAt, paid: $paid)';
 }
 
 
@@ -2266,16 +2323,21 @@ $EventEditionCopyWith<EventEdition> get copyWith => _$EventEditionCopyWithImpl<E
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventEdition&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.timeZone, timeZone) || other.timeZone == timeZone)&&(identical(other.poster, poster) || other.poster == poster));
+  final _this = this as EventEdition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventEdition&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.startsAt, _this.startsAt) || other.startsAt == _this.startsAt)&&(identical(other.endsAt, _this.endsAt) || other.endsAt == _this.endsAt)&&(identical(other.timeZone, _this.timeZone) || other.timeZone == _this.timeZone)&&(identical(other.poster, _this.poster) || other.poster == _this.poster));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,startsAt,endsAt,timeZone,poster);
+int get hashCode {
+  final _this = this as EventEdition;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.startsAt,_this.endsAt,_this.timeZone,_this.poster);
+}
 
 @override
 String toString() {
-  return 'EventEdition(id: $id, title: $title, startsAt: $startsAt, endsAt: $endsAt, timeZone: $timeZone, poster: $poster)';
+  final _this = this as EventEdition;
+  return 'EventEdition(id: ${_this.id}, title: ${_this.title}, startsAt: ${_this.startsAt}, endsAt: ${_this.endsAt}, timeZone: ${_this.timeZone}, poster: ${_this.poster})';
 }
 
 
@@ -2304,7 +2366,7 @@ class _$EventEditionCopyWithImpl<$Res>
 /// Create a copy of EventEdition
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? startsAt = null,Object? endsAt = null,Object? timeZone = null,Object? poster = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(EventEdition(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,startsAt: null == startsAt ? _self.startsAt : startsAt // ignore: cast_nullable_to_non_nullable
@@ -2487,16 +2549,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventEdition&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.timeZone, timeZone) || other.timeZone == timeZone)&&(identical(other.poster, poster) || other.poster == poster));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventEdition&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.timeZone, timeZone) || other.timeZone == timeZone)&&(identical(other.poster, poster) || other.poster == poster));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,startsAt,endsAt,timeZone,poster);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,startsAt,endsAt,timeZone,poster);
+}
 
 @override
 String toString() {
-  return 'EventEdition(id: $id, title: $title, startsAt: $startsAt, endsAt: $endsAt, timeZone: $timeZone, poster: $poster)';
+    return 'EventEdition(id: $id, title: $title, startsAt: $startsAt, endsAt: $endsAt, timeZone: $timeZone, poster: $poster)';
 }
 
 
@@ -2557,8 +2621,7 @@ mixin _$CommunityEvent {
 
  int get id; int? get seriesId; String get title; String get theme; DateTime get startsAt; DateTime get endsAt;/// The clock of the venue: times are shown as announced there.
  String get timeZone; String get venue; String get city; String get country; EventImage? get poster;@JsonKey(unknownEnumValue: EventStatus.published) EventStatus get status; RegistrationSummary get registration;/// Per person; null for a free event.
- EventPrice? get price;// ----- the whole event only -----
- String get themeVerse; String get description; String get address; String get mapsUrl; String get contactName; String get contactPhone; bool get registrationOpen; DateTime? get registrationDeadline; int? get capacity; bool get asksLodging; bool get asksDepartureCity; String get feeNote; List<EventSession> get sessions; List<EventPost> get posts; List<EventPhoto> get photos; MyRegistration? get myRegistration; List<EventEdition> get editions;
+ EventPrice? get price; String get themeVerse; String get description; String get address; String get mapsUrl; String get contactName; String get contactPhone; bool get registrationOpen; DateTime? get registrationDeadline; int? get capacity; bool get asksLodging; bool get asksDepartureCity; String get feeNote; List<EventSession> get sessions; List<EventPost> get posts; List<EventPhoto> get photos; MyRegistration? get myRegistration; List<EventEdition> get editions;
 /// Create a copy of CommunityEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -2571,16 +2634,21 @@ $CommunityEventCopyWith<CommunityEvent> get copyWith => _$CommunityEventCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.seriesId, seriesId) || other.seriesId == seriesId)&&(identical(other.title, title) || other.title == title)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.timeZone, timeZone) || other.timeZone == timeZone)&&(identical(other.venue, venue) || other.venue == venue)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.status, status) || other.status == status)&&(identical(other.registration, registration) || other.registration == registration)&&(identical(other.price, price) || other.price == price)&&(identical(other.themeVerse, themeVerse) || other.themeVerse == themeVerse)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.mapsUrl, mapsUrl) || other.mapsUrl == mapsUrl)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.registrationOpen, registrationOpen) || other.registrationOpen == registrationOpen)&&(identical(other.registrationDeadline, registrationDeadline) || other.registrationDeadline == registrationDeadline)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.asksLodging, asksLodging) || other.asksLodging == asksLodging)&&(identical(other.asksDepartureCity, asksDepartureCity) || other.asksDepartureCity == asksDepartureCity)&&(identical(other.feeNote, feeNote) || other.feeNote == feeNote)&&const DeepCollectionEquality().equals(other.sessions, sessions)&&const DeepCollectionEquality().equals(other.posts, posts)&&const DeepCollectionEquality().equals(other.photos, photos)&&(identical(other.myRegistration, myRegistration) || other.myRegistration == myRegistration)&&const DeepCollectionEquality().equals(other.editions, editions));
+  final _this = this as CommunityEvent;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CommunityEvent&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.seriesId, _this.seriesId) || other.seriesId == _this.seriesId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.theme, _this.theme) || other.theme == _this.theme)&&(identical(other.startsAt, _this.startsAt) || other.startsAt == _this.startsAt)&&(identical(other.endsAt, _this.endsAt) || other.endsAt == _this.endsAt)&&(identical(other.timeZone, _this.timeZone) || other.timeZone == _this.timeZone)&&(identical(other.venue, _this.venue) || other.venue == _this.venue)&&(identical(other.city, _this.city) || other.city == _this.city)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.registration, _this.registration) || other.registration == _this.registration)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.themeVerse, _this.themeVerse) || other.themeVerse == _this.themeVerse)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.address, _this.address) || other.address == _this.address)&&(identical(other.mapsUrl, _this.mapsUrl) || other.mapsUrl == _this.mapsUrl)&&(identical(other.contactName, _this.contactName) || other.contactName == _this.contactName)&&(identical(other.contactPhone, _this.contactPhone) || other.contactPhone == _this.contactPhone)&&(identical(other.registrationOpen, _this.registrationOpen) || other.registrationOpen == _this.registrationOpen)&&(identical(other.registrationDeadline, _this.registrationDeadline) || other.registrationDeadline == _this.registrationDeadline)&&(identical(other.capacity, _this.capacity) || other.capacity == _this.capacity)&&(identical(other.asksLodging, _this.asksLodging) || other.asksLodging == _this.asksLodging)&&(identical(other.asksDepartureCity, _this.asksDepartureCity) || other.asksDepartureCity == _this.asksDepartureCity)&&(identical(other.feeNote, _this.feeNote) || other.feeNote == _this.feeNote)&&const DeepCollectionEquality().equals(other.sessions, _this.sessions)&&const DeepCollectionEquality().equals(other.posts, _this.posts)&&const DeepCollectionEquality().equals(other.photos, _this.photos)&&(identical(other.myRegistration, _this.myRegistration) || other.myRegistration == _this.myRegistration)&&const DeepCollectionEquality().equals(other.editions, _this.editions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,seriesId,title,theme,startsAt,endsAt,timeZone,venue,city,country,poster,status,registration,price,themeVerse,description,address,mapsUrl,contactName,contactPhone,registrationOpen,registrationDeadline,capacity,asksLodging,asksDepartureCity,feeNote,const DeepCollectionEquality().hash(sessions),const DeepCollectionEquality().hash(posts),const DeepCollectionEquality().hash(photos),myRegistration,const DeepCollectionEquality().hash(editions)]);
+int get hashCode {
+  final _this = this as CommunityEvent;
+  return Object.hashAll([runtimeType,_this.id,_this.seriesId,_this.title,_this.theme,_this.startsAt,_this.endsAt,_this.timeZone,_this.venue,_this.city,_this.country,_this.poster,_this.status,_this.registration,_this.price,_this.themeVerse,_this.description,_this.address,_this.mapsUrl,_this.contactName,_this.contactPhone,_this.registrationOpen,_this.registrationDeadline,_this.capacity,_this.asksLodging,_this.asksDepartureCity,_this.feeNote,const DeepCollectionEquality().hash(_this.sessions),const DeepCollectionEquality().hash(_this.posts),const DeepCollectionEquality().hash(_this.photos),_this.myRegistration,const DeepCollectionEquality().hash(_this.editions)]);
+}
 
 @override
 String toString() {
-  return 'CommunityEvent(id: $id, seriesId: $seriesId, title: $title, theme: $theme, startsAt: $startsAt, endsAt: $endsAt, timeZone: $timeZone, venue: $venue, city: $city, country: $country, poster: $poster, status: $status, registration: $registration, price: $price, themeVerse: $themeVerse, description: $description, address: $address, mapsUrl: $mapsUrl, contactName: $contactName, contactPhone: $contactPhone, registrationOpen: $registrationOpen, registrationDeadline: $registrationDeadline, capacity: $capacity, asksLodging: $asksLodging, asksDepartureCity: $asksDepartureCity, feeNote: $feeNote, sessions: $sessions, posts: $posts, photos: $photos, myRegistration: $myRegistration, editions: $editions)';
+  final _this = this as CommunityEvent;
+  return 'CommunityEvent(id: ${_this.id}, seriesId: ${_this.seriesId}, title: ${_this.title}, theme: ${_this.theme}, startsAt: ${_this.startsAt}, endsAt: ${_this.endsAt}, timeZone: ${_this.timeZone}, venue: ${_this.venue}, city: ${_this.city}, country: ${_this.country}, poster: ${_this.poster}, status: ${_this.status}, registration: ${_this.registration}, price: ${_this.price}, themeVerse: ${_this.themeVerse}, description: ${_this.description}, address: ${_this.address}, mapsUrl: ${_this.mapsUrl}, contactName: ${_this.contactName}, contactPhone: ${_this.contactPhone}, registrationOpen: ${_this.registrationOpen}, registrationDeadline: ${_this.registrationDeadline}, capacity: ${_this.capacity}, asksLodging: ${_this.asksLodging}, asksDepartureCity: ${_this.asksDepartureCity}, feeNote: ${_this.feeNote}, sessions: ${_this.sessions}, posts: ${_this.posts}, photos: ${_this.photos}, myRegistration: ${_this.myRegistration}, editions: ${_this.editions})';
 }
 
 
@@ -2609,7 +2677,7 @@ class _$CommunityEventCopyWithImpl<$Res>
 /// Create a copy of CommunityEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? seriesId = freezed,Object? title = null,Object? theme = null,Object? startsAt = null,Object? endsAt = null,Object? timeZone = null,Object? venue = null,Object? city = null,Object? country = null,Object? poster = freezed,Object? status = null,Object? registration = null,Object? price = freezed,Object? themeVerse = null,Object? description = null,Object? address = null,Object? mapsUrl = null,Object? contactName = null,Object? contactPhone = null,Object? registrationOpen = null,Object? registrationDeadline = freezed,Object? capacity = freezed,Object? asksLodging = null,Object? asksDepartureCity = null,Object? feeNote = null,Object? sessions = null,Object? posts = null,Object? photos = null,Object? myRegistration = freezed,Object? editions = null,}) {
-  return _then(_self.copyWith(
+  return _then(CommunityEvent(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,seriesId: freezed == seriesId ? _self.seriesId : seriesId // ignore: cast_nullable_to_non_nullable
 as int?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -2827,7 +2895,7 @@ return $default(_that.id,_that.seriesId,_that.title,_that.theme,_that.startsAt,_
 @JsonSerializable()
 
 class _CommunityEvent extends CommunityEvent {
-  const _CommunityEvent({required this.id, this.seriesId, required this.title, this.theme = '', required this.startsAt, required this.endsAt, this.timeZone = CommunityEvent.defaultTimeZone, this.venue = '', this.city = '', this.country = '', this.poster, @JsonKey(unknownEnumValue: EventStatus.published) this.status = EventStatus.published, this.registration = const RegistrationSummary(), this.price, this.themeVerse = '', this.description = '', this.address = '', this.mapsUrl = '', this.contactName = '', this.contactPhone = '', this.registrationOpen = true, this.registrationDeadline, this.capacity, this.asksLodging = false, this.asksDepartureCity = false, this.feeNote = '', final  List<EventSession> sessions = const <EventSession>[], final  List<EventPost> posts = const <EventPost>[], final  List<EventPhoto> photos = const <EventPhoto>[], this.myRegistration, final  List<EventEdition> editions = const <EventEdition>[]}): _sessions = sessions,_posts = posts,_photos = photos,_editions = editions,super._();
+  const _CommunityEvent({required this.id, this.seriesId, required this.title, this.theme = '', required this.startsAt, required this.endsAt, this.timeZone = CommunityEvent.defaultTimeZone, this.venue = '', this.city = '', this.country = '', this.poster, @JsonKey(unknownEnumValue: EventStatus.published) this.status = EventStatus.published, this.registration = const RegistrationSummary(), this.price, this.themeVerse = '', this.description = '', this.address = '', this.mapsUrl = '', this.contactName = '', this.contactPhone = '', this.registrationOpen = true, this.registrationDeadline, this.capacity, this.asksLodging = false, this.asksDepartureCity = false, this.feeNote = '',  List<EventSession> sessions = const <EventSession>[],  List<EventPost> posts = const <EventPost>[],  List<EventPhoto> photos = const <EventPhoto>[], this.myRegistration,  List<EventEdition> editions = const <EventEdition>[]}): _sessions = sessions,_posts = posts,_photos = photos,_editions = editions,super._();
   factory _CommunityEvent.fromJson(Map<String, dynamic> json) => _$CommunityEventFromJson(json);
 
 @override final  int id;
@@ -2846,7 +2914,6 @@ class _CommunityEvent extends CommunityEvent {
 @override@JsonKey() final  RegistrationSummary registration;
 /// Per person; null for a free event.
 @override final  EventPrice? price;
-// ----- the whole event only -----
 @override@JsonKey() final  String themeVerse;
 @override@JsonKey() final  String description;
 @override@JsonKey() final  String address;
@@ -2902,16 +2969,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.seriesId, seriesId) || other.seriesId == seriesId)&&(identical(other.title, title) || other.title == title)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.timeZone, timeZone) || other.timeZone == timeZone)&&(identical(other.venue, venue) || other.venue == venue)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.status, status) || other.status == status)&&(identical(other.registration, registration) || other.registration == registration)&&(identical(other.price, price) || other.price == price)&&(identical(other.themeVerse, themeVerse) || other.themeVerse == themeVerse)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.mapsUrl, mapsUrl) || other.mapsUrl == mapsUrl)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.registrationOpen, registrationOpen) || other.registrationOpen == registrationOpen)&&(identical(other.registrationDeadline, registrationDeadline) || other.registrationDeadline == registrationDeadline)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.asksLodging, asksLodging) || other.asksLodging == asksLodging)&&(identical(other.asksDepartureCity, asksDepartureCity) || other.asksDepartureCity == asksDepartureCity)&&(identical(other.feeNote, feeNote) || other.feeNote == feeNote)&&const DeepCollectionEquality().equals(other._sessions, _sessions)&&const DeepCollectionEquality().equals(other._posts, _posts)&&const DeepCollectionEquality().equals(other._photos, _photos)&&(identical(other.myRegistration, myRegistration) || other.myRegistration == myRegistration)&&const DeepCollectionEquality().equals(other._editions, _editions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CommunityEvent&&(identical(other.id, id) || other.id == id)&&(identical(other.seriesId, seriesId) || other.seriesId == seriesId)&&(identical(other.title, title) || other.title == title)&&(identical(other.theme, theme) || other.theme == theme)&&(identical(other.startsAt, startsAt) || other.startsAt == startsAt)&&(identical(other.endsAt, endsAt) || other.endsAt == endsAt)&&(identical(other.timeZone, timeZone) || other.timeZone == timeZone)&&(identical(other.venue, venue) || other.venue == venue)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.status, status) || other.status == status)&&(identical(other.registration, registration) || other.registration == registration)&&(identical(other.price, price) || other.price == price)&&(identical(other.themeVerse, themeVerse) || other.themeVerse == themeVerse)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.mapsUrl, mapsUrl) || other.mapsUrl == mapsUrl)&&(identical(other.contactName, contactName) || other.contactName == contactName)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.registrationOpen, registrationOpen) || other.registrationOpen == registrationOpen)&&(identical(other.registrationDeadline, registrationDeadline) || other.registrationDeadline == registrationDeadline)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.asksLodging, asksLodging) || other.asksLodging == asksLodging)&&(identical(other.asksDepartureCity, asksDepartureCity) || other.asksDepartureCity == asksDepartureCity)&&(identical(other.feeNote, feeNote) || other.feeNote == feeNote)&&const DeepCollectionEquality().equals(other.sessions, _sessions)&&const DeepCollectionEquality().equals(other.posts, _posts)&&const DeepCollectionEquality().equals(other.photos, _photos)&&(identical(other.myRegistration, myRegistration) || other.myRegistration == myRegistration)&&const DeepCollectionEquality().equals(other.editions, _editions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,id,seriesId,title,theme,startsAt,endsAt,timeZone,venue,city,country,poster,status,registration,price,themeVerse,description,address,mapsUrl,contactName,contactPhone,registrationOpen,registrationDeadline,capacity,asksLodging,asksDepartureCity,feeNote,const DeepCollectionEquality().hash(_sessions),const DeepCollectionEquality().hash(_posts),const DeepCollectionEquality().hash(_photos),myRegistration,const DeepCollectionEquality().hash(_editions)]);
+int get hashCode {
+    return Object.hashAll([runtimeType,id,seriesId,title,theme,startsAt,endsAt,timeZone,venue,city,country,poster,status,registration,price,themeVerse,description,address,mapsUrl,contactName,contactPhone,registrationOpen,registrationDeadline,capacity,asksLodging,asksDepartureCity,feeNote,const DeepCollectionEquality().hash(_sessions),const DeepCollectionEquality().hash(_posts),const DeepCollectionEquality().hash(_photos),myRegistration,const DeepCollectionEquality().hash(_editions)]);
+}
 
 @override
 String toString() {
-  return 'CommunityEvent(id: $id, seriesId: $seriesId, title: $title, theme: $theme, startsAt: $startsAt, endsAt: $endsAt, timeZone: $timeZone, venue: $venue, city: $city, country: $country, poster: $poster, status: $status, registration: $registration, price: $price, themeVerse: $themeVerse, description: $description, address: $address, mapsUrl: $mapsUrl, contactName: $contactName, contactPhone: $contactPhone, registrationOpen: $registrationOpen, registrationDeadline: $registrationDeadline, capacity: $capacity, asksLodging: $asksLodging, asksDepartureCity: $asksDepartureCity, feeNote: $feeNote, sessions: $sessions, posts: $posts, photos: $photos, myRegistration: $myRegistration, editions: $editions)';
+    return 'CommunityEvent(id: $id, seriesId: $seriesId, title: $title, theme: $theme, startsAt: $startsAt, endsAt: $endsAt, timeZone: $timeZone, venue: $venue, city: $city, country: $country, poster: $poster, status: $status, registration: $registration, price: $price, themeVerse: $themeVerse, description: $description, address: $address, mapsUrl: $mapsUrl, contactName: $contactName, contactPhone: $contactPhone, registrationOpen: $registrationOpen, registrationDeadline: $registrationDeadline, capacity: $capacity, asksLodging: $asksLodging, asksDepartureCity: $asksDepartureCity, feeNote: $feeNote, sessions: $sessions, posts: $posts, photos: $photos, myRegistration: $myRegistration, editions: $editions)';
 }
 
 
@@ -3041,16 +3110,21 @@ $EventRegistrationsCopyWith<EventRegistrations> get copyWith => _$EventRegistrat
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventRegistrations&&(identical(other.registrations, registrations) || other.registrations == registrations)&&(identical(other.people, people) || other.people == people)&&(identical(other.lodging, lodging) || other.lodging == lodging)&&const DeepCollectionEquality().equals(other.cities, cities)&&const DeepCollectionEquality().equals(other.registrants, registrants));
+  final _this = this as EventRegistrations;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventRegistrations&&(identical(other.registrations, _this.registrations) || other.registrations == _this.registrations)&&(identical(other.people, _this.people) || other.people == _this.people)&&(identical(other.lodging, _this.lodging) || other.lodging == _this.lodging)&&const DeepCollectionEquality().equals(other.cities, _this.cities)&&const DeepCollectionEquality().equals(other.registrants, _this.registrants));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,registrations,people,lodging,const DeepCollectionEquality().hash(cities),const DeepCollectionEquality().hash(registrants));
+int get hashCode {
+  final _this = this as EventRegistrations;
+  return Object.hash(runtimeType,_this.registrations,_this.people,_this.lodging,const DeepCollectionEquality().hash(_this.cities),const DeepCollectionEquality().hash(_this.registrants));
+}
 
 @override
 String toString() {
-  return 'EventRegistrations(registrations: $registrations, people: $people, lodging: $lodging, cities: $cities, registrants: $registrants)';
+  final _this = this as EventRegistrations;
+  return 'EventRegistrations(registrations: ${_this.registrations}, people: ${_this.people}, lodging: ${_this.lodging}, cities: ${_this.cities}, registrants: ${_this.registrants})';
 }
 
 
@@ -3079,7 +3153,7 @@ class _$EventRegistrationsCopyWithImpl<$Res>
 /// Create a copy of EventRegistrations
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? registrations = null,Object? people = null,Object? lodging = null,Object? cities = null,Object? registrants = null,}) {
-  return _then(_self.copyWith(
+  return _then(EventRegistrations(
 registrations: null == registrations ? _self.registrations : registrations // ignore: cast_nullable_to_non_nullable
 as int,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
 as int,lodging: null == lodging ? _self.lodging : lodging // ignore: cast_nullable_to_non_nullable
@@ -3226,7 +3300,7 @@ return $default(_that.registrations,_that.people,_that.lodging,_that.cities,_tha
 @JsonSerializable()
 
 class _EventRegistrations implements EventRegistrations {
-  const _EventRegistrations({this.registrations = 0, this.people = 0, this.lodging = 0, final  List<CityCount> cities = const <CityCount>[], final  List<Registrant> registrants = const <Registrant>[]}): _cities = cities,_registrants = registrants;
+  const _EventRegistrations({this.registrations = 0, this.people = 0, this.lodging = 0,  List<CityCount> cities = const <CityCount>[],  List<Registrant> registrants = const <Registrant>[]}): _cities = cities,_registrants = registrants;
   factory _EventRegistrations.fromJson(Map<String, dynamic> json) => _$EventRegistrationsFromJson(json);
 
 @override@JsonKey() final  int registrations;
@@ -3260,16 +3334,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventRegistrations&&(identical(other.registrations, registrations) || other.registrations == registrations)&&(identical(other.people, people) || other.people == people)&&(identical(other.lodging, lodging) || other.lodging == lodging)&&const DeepCollectionEquality().equals(other._cities, _cities)&&const DeepCollectionEquality().equals(other._registrants, _registrants));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventRegistrations&&(identical(other.registrations, registrations) || other.registrations == registrations)&&(identical(other.people, people) || other.people == people)&&(identical(other.lodging, lodging) || other.lodging == lodging)&&const DeepCollectionEquality().equals(other.cities, _cities)&&const DeepCollectionEquality().equals(other.registrants, _registrants));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,registrations,people,lodging,const DeepCollectionEquality().hash(_cities),const DeepCollectionEquality().hash(_registrants));
+int get hashCode {
+    return Object.hash(runtimeType,registrations,people,lodging,const DeepCollectionEquality().hash(_cities),const DeepCollectionEquality().hash(_registrants));
+}
 
 @override
 String toString() {
-  return 'EventRegistrations(registrations: $registrations, people: $people, lodging: $lodging, cities: $cities, registrants: $registrants)';
+    return 'EventRegistrations(registrations: $registrations, people: $people, lodging: $lodging, cities: $cities, registrants: $registrants)';
 }
 
 
@@ -3328,16 +3404,21 @@ $CityCountCopyWith<CityCount> get copyWith => _$CityCountCopyWithImpl<CityCount>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CityCount&&(identical(other.city, city) || other.city == city)&&(identical(other.people, people) || other.people == people));
+  final _this = this as CityCount;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CityCount&&(identical(other.city, _this.city) || other.city == _this.city)&&(identical(other.people, _this.people) || other.people == _this.people));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,city,people);
+int get hashCode {
+  final _this = this as CityCount;
+  return Object.hash(runtimeType,_this.city,_this.people);
+}
 
 @override
 String toString() {
-  return 'CityCount(city: $city, people: $people)';
+  final _this = this as CityCount;
+  return 'CityCount(city: ${_this.city}, people: ${_this.people})';
 }
 
 
@@ -3366,7 +3447,7 @@ class _$CityCountCopyWithImpl<$Res>
 /// Create a copy of CityCount
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? city = null,Object? people = null,}) {
-  return _then(_self.copyWith(
+  return _then(CityCount(
 city: null == city ? _self.city : city // ignore: cast_nullable_to_non_nullable
 as String,people: null == people ? _self.people : people // ignore: cast_nullable_to_non_nullable
 as int,
@@ -3529,16 +3610,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CityCount&&(identical(other.city, city) || other.city == city)&&(identical(other.people, people) || other.people == people));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CityCount&&(identical(other.city, city) || other.city == city)&&(identical(other.people, people) || other.people == people));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,city,people);
+int get hashCode {
+    return Object.hash(runtimeType,city,people);
+}
 
 @override
 String toString() {
-  return 'CityCount(city: $city, people: $people)';
+    return 'CityCount(city: $city, people: $people)';
 }
 
 
@@ -3594,16 +3677,21 @@ $RegistrantCopyWith<Registrant> get copyWith => _$RegistrantCopyWithImpl<Registr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Registrant&&(identical(other.username, username) || other.username == username)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.people, people) || other.people == people)&&(identical(other.needsLodging, needsLodging) || other.needsLodging == needsLodging)&&(identical(other.departureCity, departureCity) || other.departureCity == departureCity)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.avatar, avatar) || other.avatar == avatar));
+  final _this = this as Registrant;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Registrant&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.church, _this.church) || other.church == _this.church)&&(identical(other.assembly, _this.assembly) || other.assembly == _this.assembly)&&(identical(other.phoneNumber, _this.phoneNumber) || other.phoneNumber == _this.phoneNumber)&&(identical(other.people, _this.people) || other.people == _this.people)&&(identical(other.needsLodging, _this.needsLodging) || other.needsLodging == _this.needsLodging)&&(identical(other.departureCity, _this.departureCity) || other.departureCity == _this.departureCity)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,username,firstName,lastName,church,assembly,phoneNumber,people,needsLodging,departureCity,createdAt,avatar);
+int get hashCode {
+  final _this = this as Registrant;
+  return Object.hash(runtimeType,_this.username,_this.firstName,_this.lastName,_this.church,_this.assembly,_this.phoneNumber,_this.people,_this.needsLodging,_this.departureCity,_this.createdAt,_this.avatar);
+}
 
 @override
 String toString() {
-  return 'Registrant(username: $username, firstName: $firstName, lastName: $lastName, church: $church, assembly: $assembly, phoneNumber: $phoneNumber, people: $people, needsLodging: $needsLodging, departureCity: $departureCity, createdAt: $createdAt, avatar: $avatar)';
+  final _this = this as Registrant;
+  return 'Registrant(username: ${_this.username}, firstName: ${_this.firstName}, lastName: ${_this.lastName}, church: ${_this.church}, assembly: ${_this.assembly}, phoneNumber: ${_this.phoneNumber}, people: ${_this.people}, needsLodging: ${_this.needsLodging}, departureCity: ${_this.departureCity}, createdAt: ${_this.createdAt}, avatar: ${_this.avatar})';
 }
 
 
@@ -3632,7 +3720,7 @@ class _$RegistrantCopyWithImpl<$Res>
 /// Create a copy of Registrant
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? username = null,Object? firstName = null,Object? lastName = null,Object? church = null,Object? assembly = null,Object? phoneNumber = null,Object? people = null,Object? needsLodging = null,Object? departureCity = null,Object? createdAt = null,Object? avatar = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Registrant(
 username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
@@ -3825,16 +3913,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Registrant&&(identical(other.username, username) || other.username == username)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.people, people) || other.people == people)&&(identical(other.needsLodging, needsLodging) || other.needsLodging == needsLodging)&&(identical(other.departureCity, departureCity) || other.departureCity == departureCity)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.avatar, avatar) || other.avatar == avatar));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Registrant&&(identical(other.username, username) || other.username == username)&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.people, people) || other.people == people)&&(identical(other.needsLodging, needsLodging) || other.needsLodging == needsLodging)&&(identical(other.departureCity, departureCity) || other.departureCity == departureCity)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.avatar, avatar) || other.avatar == avatar));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,username,firstName,lastName,church,assembly,phoneNumber,people,needsLodging,departureCity,createdAt,avatar);
+int get hashCode {
+    return Object.hash(runtimeType,username,firstName,lastName,church,assembly,phoneNumber,people,needsLodging,departureCity,createdAt,avatar);
+}
 
 @override
 String toString() {
-  return 'Registrant(username: $username, firstName: $firstName, lastName: $lastName, church: $church, assembly: $assembly, phoneNumber: $phoneNumber, people: $people, needsLodging: $needsLodging, departureCity: $departureCity, createdAt: $createdAt, avatar: $avatar)';
+    return 'Registrant(username: $username, firstName: $firstName, lastName: $lastName, church: $church, assembly: $assembly, phoneNumber: $phoneNumber, people: $people, needsLodging: $needsLodging, departureCity: $departureCity, createdAt: $createdAt, avatar: $avatar)';
 }
 
 

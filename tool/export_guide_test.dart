@@ -71,15 +71,15 @@ Map<DateTime, DailyReport> _reportDays() {
   final now = today();
   return {
     for (var i = 0; i < 60; i++)
-        DateTime(now.year, now.month, now.day - i): DailyReport(
-          date: DateTime(now.year, now.month, now.day - i),
-          submitted: true,
-          entries: [
-            _entry(1, quantity: 2 + random.nextInt(3)),
-            _entry(2, minutes: 30 + random.nextInt(5) * 10),
-            _entry(3, quantity: 1, minutes: 15 + random.nextInt(3) * 5),
-          ],
-        ),
+      DateTime(now.year, now.month, now.day - i): DailyReport(
+        date: DateTime(now.year, now.month, now.day - i),
+        submitted: true,
+        entries: [
+          _entry(1, quantity: 2 + random.nextInt(3)),
+          _entry(2, minutes: 30 + random.nextInt(5) * 10),
+          _entry(3, quantity: 1, minutes: 15 + random.nextInt(3) * 5),
+        ],
+      ),
   };
 }
 
@@ -97,7 +97,13 @@ void main() {
   setUpAll(() async {
     await initializeDateFormatting();
     await _loadFont('Onest', [
-      for (final weight in ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'])
+      for (final weight in [
+        'Regular',
+        'Medium',
+        'SemiBold',
+        'Bold',
+        'ExtraBold',
+      ])
         'assets/fonts/Onest-$weight.ttf',
     ]);
     await _loadFont('Lora', [
@@ -142,7 +148,10 @@ void main() {
       screenKey: key,
     );
     tester.view.padding = const FakeViewPadding(top: 59 * 3, bottom: 34 * 3);
-    tester.view.viewPadding = const FakeViewPadding(top: 59 * 3, bottom: 34 * 3);
+    tester.view.viewPadding = const FakeViewPadding(
+      top: 59 * 3,
+      bottom: 34 * 3,
+    );
     await tester.pumpAndSettle();
 
     final out = Directory('build/export_guide')..createSync(recursive: true);
@@ -163,9 +172,9 @@ void main() {
       await tester.runAsync(() async {
         final image = await boundary.toImage(pixelRatio: 3);
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-        File('${out.path}/$name.png').writeAsBytesSync(
-          bytes!.buffer.asUint8List(),
-        );
+        File(
+          '${out.path}/$name.png',
+        ).writeAsBytesSync(bytes!.buffer.asUint8List());
       });
     }
 
@@ -179,10 +188,12 @@ void main() {
     await tester.pumpAndSettle();
     await shoot('2_historique', [
       find.text('Historique'),
-      find.ancestor(
-        of: find.text('PDF, tableur, WhatsApp'),
-        matching: find.byType(InkWell),
-      ).first,
+      find
+          .ancestor(
+            of: find.text('PDF, tableur, WhatsApp'),
+            matching: find.byType(InkWell),
+          )
+          .first,
     ]);
 
     // 3. the export screen: period, format, button

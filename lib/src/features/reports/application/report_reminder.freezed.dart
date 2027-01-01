@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'report_reminder.dart';
@@ -9,6 +9,7 @@ part of 'report_reminder.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -26,16 +27,21 @@ $ReminderSettingsCopyWith<ReminderSettings> get copyWith => _$ReminderSettingsCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReminderSettings&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.time, time) || other.time == time)&&(identical(other.offered, offered) || other.offered == offered));
+  final _this = this as ReminderSettings;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ReminderSettings&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled)&&(identical(other.time, _this.time) || other.time == _this.time)&&(identical(other.offered, _this.offered) || other.offered == _this.offered));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,enabled,time,offered);
+int get hashCode {
+  final _this = this as ReminderSettings;
+  return Object.hash(runtimeType,_this.enabled,_this.time,_this.offered);
+}
 
 @override
 String toString() {
-  return 'ReminderSettings(enabled: $enabled, time: $time, offered: $offered)';
+  final _this = this as ReminderSettings;
+  return 'ReminderSettings(enabled: ${_this.enabled}, time: ${_this.time}, offered: ${_this.offered})';
 }
 
 
@@ -64,7 +70,7 @@ class _$ReminderSettingsCopyWithImpl<$Res>
 /// Create a copy of ReminderSettings
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? enabled = null,Object? time = null,Object? offered = null,}) {
-  return _then(_self.copyWith(
+  return _then(ReminderSettings(
 enabled: null == enabled ? _self.enabled : enabled // ignore: cast_nullable_to_non_nullable
 as bool,time: null == time ? _self.time : time // ignore: cast_nullable_to_non_nullable
 as TimeOfDay,offered: null == offered ? _self.offered : offered // ignore: cast_nullable_to_non_nullable
@@ -227,16 +233,18 @@ _$ReminderSettingsCopyWith<_ReminderSettings> get copyWith => __$ReminderSetting
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReminderSettings&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.time, time) || other.time == time)&&(identical(other.offered, offered) || other.offered == offered));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ReminderSettings&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.time, time) || other.time == time)&&(identical(other.offered, offered) || other.offered == offered));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,enabled,time,offered);
+int get hashCode {
+    return Object.hash(runtimeType,enabled,time,offered);
+}
 
 @override
 String toString() {
-  return 'ReminderSettings(enabled: $enabled, time: $time, offered: $offered)';
+    return 'ReminderSettings(enabled: $enabled, time: $time, offered: $offered)';
 }
 
 

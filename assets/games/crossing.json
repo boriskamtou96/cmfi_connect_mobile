@@ -1,0 +1,244 @@
+{
+ "fr": {
+  "source": "Louis Segond 1910",
+  "ref": "Exode 14.22",
+  "joiner": " ",
+  "words": [
+   "Les enfants d’Israël",
+   "entrèrent",
+   "au milieu de la mer",
+   "à sec,",
+   "et les eaux",
+   "formaient",
+   "comme une muraille",
+   "à leur droite",
+   "et à leur gauche."
+  ],
+  "decoys": [
+   "Les bergers",
+   "sortirent",
+   "au sommet du mont",
+   "sous la pluie,",
+   "et les vents",
+   "soufflaient",
+   "comme un ruisseau",
+   "à leurs pieds",
+   "et devant eux."
+  ]
+ },
+ "en": {
+  "source": "World English Bible",
+  "ref": "Exodus 14:22",
+  "joiner": " ",
+  "words": [
+   "The children of Israel",
+   "went",
+   "into the middle of the sea",
+   "on the dry ground;",
+   "and the waters",
+   "were a wall to them",
+   "on their right hand",
+   "and on their left."
+  ],
+  "decoys": [
+   "The shepherds",
+   "climbed",
+   "to the top of the hill",
+   "in the pouring rain;",
+   "and the winds",
+   "were a song to them",
+   "under their feet",
+   "and before them."
+  ]
+ },
+ "de": {
+  "source": "Lutherbibel 1912",
+  "ref": "2. Mose 14,22",
+  "joiner": " ",
+  "words": [
+   "Und die Kinder Israel",
+   "gingen hinein,",
+   "mitten ins Meer",
+   "auf dem Trockenen;",
+   "und das Wasser",
+   "war ihnen",
+   "für Mauern",
+   "zur Rechten",
+   "und zur Linken."
+  ],
+  "decoys": [
+   "Und die Hirten",
+   "kehrten um,",
+   "hinauf zum Berg",
+   "durch den Regen;",
+   "und der Wind",
+   "rief ihnen",
+   "vor Zelten",
+   "zu Füßen",
+   "und vor ihnen."
+  ]
+ },
+ "es": {
+  "source": "Reina-Valera 1909",
+  "ref": "Éxodo 14:22",
+  "joiner": " ",
+  "words": [
+   "Entonces los hijos de Israel",
+   "entraron",
+   "por medio de la mar",
+   "en seco,",
+   "teniendo las aguas",
+   "como muro",
+   "á su diestra",
+   "y á su siniestra."
+  ],
+  "decoys": [
+   "Entonces los pastores",
+   "salieron",
+   "por lo alto del monte",
+   "bajo la lluvia,",
+   "teniendo los vientos",
+   "como canto",
+   "á sus pies",
+   "y delante de ellos."
+  ]
+ },
+ "ar": {
+  "source": "ترجمة فاندايك",
+  "ref": "الخروج 14:22",
+  "joiner": " ",
+  "words": [
+   "فَدَخَلَ بَنُو إِسْرَائِيلَ",
+   "فِي وَسَطِ ٱلْبَحْرِ",
+   "عَلَى ٱلْيَابِسَةِ،",
+   "وَٱلْمَاءُ",
+   "سُورٌ لَهُمْ",
+   "عَنْ يَمِينِهِمْ",
+   "وَعَنْ يَسَارِهِمْ."
+  ],
+  "decoys": [
+   "فَرَجَعَ ٱلرُّعَاةُ",
+   "فِي رَأْسِ ٱلْجَبَلِ",
+   "تَحْتَ ٱلْمَطَرِ،",
+   "وَٱلرِّيحُ",
+   "طَرِيقٌ لَهُمْ",
+   "تَحْتَ أَقْدَامِهِمْ",
+   "وَأَمَامَ وُجُوهِهِمْ."
+  ]
+ },
+ "zh": {
+  "source": "和合本",
+  "ref": "出埃及记 14:22",
+  "joiner": "",
+  "words": [
+   "以色列人",
+   "下海中",
+   "走干地，",
+   "水在他们的",
+   "左右",
+   "作了墙垣。"
+  ],
+  "decoys": [
+   "牧羊的人",
+   "上高山",
+   "走水路，",
+   "风在他们的",
+   "脚下",
+   "作了歌声。"
+  ]
+ },
+ "hi": {
+  "source": "Indian Revised Version, © 2017–2019 Bridge Connectivity Solutions, CC BY-SA 4.0",
+  "ref": "निर्गमन 14:22",
+  "joiner": " ",
+  "words": [
+   "तब इस्राएली",
+   "समुद्र के बीच",
+   "स्थल ही स्थल पर",
+   "होकर चले,",
+   "और जल",
+   "उनकी दाहिनी",
+   "और बाईं ओर",
+   "दीवार का काम देता था।"
+  ],
+  "decoys": [
+   "तब चरवाहे",
+   "पहाड़ की चोटी पर",
+   "वर्षा ही वर्षा में",
+   "लौट आए,",
+   "और पवन",
+   "उनके पाँवों तले",
+   "और सामने की ओर",
+   "मार्ग का काम देता था।"
+  ]
+ },
+ "pt": {
+  "source": "Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, CC BY 3.0",
+  "ref": "Êxodo 14:22",
+  "joiner": " ",
+  "words": [
+   "Então os filhos de Israel",
+   "entraram",
+   "por meio do mar",
+   "em seco,",
+   "tendo as águas",
+   "como muro",
+   "à sua direita",
+   "e à sua esquerda."
+  ],
+  "decoys": [
+   "Então os pastores",
+   "saíram",
+   "pelo alto do monte",
+   "sob a chuva,",
+   "tendo os ventos",
+   "como canto",
+   "a seus pés",
+   "e diante deles."
+  ]
+ },
+ "sw": {
+  "source": "Neno: Maandiko Matakatifu, © 2018, 2024 Biblica, Inc., CC BY-SA 4.0",
+  "ref": "Kutoka 14:22",
+  "joiner": " ",
+  "words": [
+   "nao Waisraeli",
+   "wakapita baharini",
+   "mahali pakavu,",
+   "maji yakiwa ukuta",
+   "upande wao wa kuume",
+   "na upande wao wa kushoto."
+  ],
+  "decoys": [
+   "nao wachungaji",
+   "wakapanda mlimani",
+   "wakati wa mvua,",
+   "upepo ukiwa wimbo",
+   "chini ya miguu yao",
+   "na mbele ya nyuso zao."
+  ]
+ },
+ "ru": {
+  "source": "Синодальный перевод",
+  "ref": "Исход 14:22",
+  "joiner": " ",
+  "words": [
+   "И пошли сыны Израилевы",
+   "среди моря",
+   "по суше:",
+   "воды же",
+   "были им стеною",
+   "по правую",
+   "и по левую сторону."
+  ],
+  "decoys": [
+   "И вернулись пастухи",
+   "на вершину горы",
+   "под дождём:",
+   "ветры же",
+   "были им песнею",
+   "под ногами",
+   "и перед лицом их."
+  ]
+ }
+}

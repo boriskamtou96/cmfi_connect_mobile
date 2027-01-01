@@ -218,24 +218,20 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets(
-      'on iPhone: an action sheet, then an alert',
-      (tester) async {
-        final (api, _) = await openDisciples(tester);
+    testWidgets('on iPhone: an action sheet, then an alert', (tester) async {
+      final (api, _) = await openDisciples(tester);
 
-        await tester.tap(find.byTooltip('Options pour Paul Ndi'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Retirer de mes disciples'));
-        await tester.pumpAndSettle();
-        expect(find.byType(CupertinoAlertDialog), findsOneWidget);
-        await tester.tap(find.text('Retirer'));
-        await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Options pour Paul Ndi'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Retirer de mes disciples'));
+      await tester.pumpAndSettle();
+      expect(find.byType(CupertinoAlertDialog), findsOneWidget);
+      await tester.tap(find.text('Retirer'));
+      await tester.pumpAndSettle();
 
-        expect(api.removed, [11]);
-        expect(find.text('Paul Ndi'), findsNothing);
-      },
-      variant: TargetPlatformVariant.only(TargetPlatform.iOS),
-    );
+      expect(api.removed, [11]);
+      expect(find.text('Paul Ndi'), findsNothing);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
   });
 
   testWidgets('the disciple turns off what their disciple maker sees', (

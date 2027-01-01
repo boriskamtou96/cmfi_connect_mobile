@@ -1,0 +1,45 @@
+// Blades of grass and leaves: a bent strip or a small diamond, moved by the
+// wind. Red of the vertex: how freely it moves; green: how deep in the shade.
+material {
+  name: "Leaves",
+  shading_model: lit,
+  blending: opaque,
+  culling: none,
+  vertex_displaces_position: true,
+  parameters: [
+    { name: "t", type: float, default: 0.0 },
+    { name: "wind", type: float, default: 1.0 },
+    { name: "dark", type: vec4, default: [0.05, 0.07, 0.02, 1.0] },
+    { name: "light", type: vec4, default: [0.40, 0.36, 0.14, 1.0] },
+    { name: "sun", type: vec4, default: [0.45, 0.6, 0.66, 1.0] },
+  ],
+}
+
+vertex {
+  void Vertex(inout VertexInputs vertex) {
+    highp float k = vertex.color.r * material_params.wind;
+    highp float t = material_params.t;
+    highp vec3 p = vertex.world_position;
+    highp float gust = 0.55 + 0.45 * sin(t * 0.7 + p.x * 0.10 - p.z * 0.14);
+    highp float o = sin(t * 2.3 + p.x * 0.9 + p.z * 0.7) * 0.6 + sin(t * 5.1 + p.x * 3.7 - p.z * 2.9) * 0.25;
+    vertex.world_position += vec3(0.7 + o, -0.18, 0.25 * o) * (0.13 * k * gust);
+  }
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    vec4 vc = GetVertexColor();
+    vec3 V = GetViewDirection();
+    vec3 N = GetWorldNormal();
+    vec3 c = mix(material_params.dark.rgb, material_params.light.rgb, clamp(vc.g, 0.0, 1.0)) * (0.75 + 0.5 * vc.b);
+    vec3 L = normalize(material_params.sun.xyz);
+    // the light that comes through
+    float through = pow(max(dot(-V, L), 0.0), 3.0) * 0.5 + 0.10;
+    material.base_color = vec4(c, 1.0);
+    material.normal = N;
+    material.roughness = 0.88;
+    material.specular = 0.18;
+    material.occlusion = 0.35 + 0.65 * vc.g;
+    material.emissive = c * vec3(1.0, 0.85, 0.5) * through * vc.g;
+  }
+}

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'game.dart';
@@ -9,6 +9,7 @@ part of 'game.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $GameCourseCopyWith<GameCourse> get copyWith => _$GameCourseCopyWithImpl<GameCou
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameCourse&&(identical(other.code, code) || other.code == code)&&(identical(other.title, title) || other.title == title));
+  final _this = this as GameCourse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameCourse&&(identical(other.code, _this.code) || other.code == _this.code)&&(identical(other.title, _this.title) || other.title == _this.title));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,title);
+int get hashCode {
+  final _this = this as GameCourse;
+  return Object.hash(runtimeType,_this.code,_this.title);
+}
 
 @override
 String toString() {
-  return 'GameCourse(code: $code, title: $title)';
+  final _this = this as GameCourse;
+  return 'GameCourse(code: ${_this.code}, title: ${_this.title})';
 }
 
 
@@ -66,7 +72,7 @@ class _$GameCourseCopyWithImpl<$Res>
 /// Create a copy of GameCourse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? code = null,Object? title = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameCourse(
 code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,
@@ -229,16 +235,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameCourse&&(identical(other.code, code) || other.code == code)&&(identical(other.title, title) || other.title == title));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameCourse&&(identical(other.code, code) || other.code == code)&&(identical(other.title, title) || other.title == title));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,code,title);
+int get hashCode {
+    return Object.hash(runtimeType,code,title);
+}
 
 @override
 String toString() {
-  return 'GameCourse(code: $code, title: $title)';
+    return 'GameCourse(code: $code, title: $title)';
 }
 
 
@@ -297,16 +305,21 @@ $GamePlayerCopyWith<GamePlayer> get copyWith => _$GamePlayerCopyWithImpl<GamePla
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GamePlayer&&(identical(other.totalPoints, totalPoints) || other.totalPoints == totalPoints)&&(identical(other.level, level) || other.level == level)&&(identical(other.levelFloor, levelFloor) || other.levelFloor == levelFloor)&&(identical(other.nextLevelAt, nextLevelAt) || other.nextLevelAt == nextLevelAt)&&(identical(other.streakDays, streakDays) || other.streakDays == streakDays)&&(identical(other.playedToday, playedToday) || other.playedToday == playedToday)&&(identical(other.dailyGoal, dailyGoal) || other.dailyGoal == dailyGoal)&&(identical(other.pointsToday, pointsToday) || other.pointsToday == pointsToday)&&(identical(other.inLeaderboard, inLeaderboard) || other.inLeaderboard == inLeaderboard)&&(identical(other.weekRank, weekRank) || other.weekRank == weekRank)&&(identical(other.dailyDone, dailyDone) || other.dailyDone == dailyDone));
+  final _this = this as GamePlayer;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GamePlayer&&(identical(other.totalPoints, _this.totalPoints) || other.totalPoints == _this.totalPoints)&&(identical(other.level, _this.level) || other.level == _this.level)&&(identical(other.levelFloor, _this.levelFloor) || other.levelFloor == _this.levelFloor)&&(identical(other.nextLevelAt, _this.nextLevelAt) || other.nextLevelAt == _this.nextLevelAt)&&(identical(other.streakDays, _this.streakDays) || other.streakDays == _this.streakDays)&&(identical(other.playedToday, _this.playedToday) || other.playedToday == _this.playedToday)&&(identical(other.dailyGoal, _this.dailyGoal) || other.dailyGoal == _this.dailyGoal)&&(identical(other.pointsToday, _this.pointsToday) || other.pointsToday == _this.pointsToday)&&(identical(other.inLeaderboard, _this.inLeaderboard) || other.inLeaderboard == _this.inLeaderboard)&&(identical(other.weekRank, _this.weekRank) || other.weekRank == _this.weekRank)&&(identical(other.dailyDone, _this.dailyDone) || other.dailyDone == _this.dailyDone));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,totalPoints,level,levelFloor,nextLevelAt,streakDays,playedToday,dailyGoal,pointsToday,inLeaderboard,weekRank,dailyDone);
+int get hashCode {
+  final _this = this as GamePlayer;
+  return Object.hash(runtimeType,_this.totalPoints,_this.level,_this.levelFloor,_this.nextLevelAt,_this.streakDays,_this.playedToday,_this.dailyGoal,_this.pointsToday,_this.inLeaderboard,_this.weekRank,_this.dailyDone);
+}
 
 @override
 String toString() {
-  return 'GamePlayer(totalPoints: $totalPoints, level: $level, levelFloor: $levelFloor, nextLevelAt: $nextLevelAt, streakDays: $streakDays, playedToday: $playedToday, dailyGoal: $dailyGoal, pointsToday: $pointsToday, inLeaderboard: $inLeaderboard, weekRank: $weekRank, dailyDone: $dailyDone)';
+  final _this = this as GamePlayer;
+  return 'GamePlayer(totalPoints: ${_this.totalPoints}, level: ${_this.level}, levelFloor: ${_this.levelFloor}, nextLevelAt: ${_this.nextLevelAt}, streakDays: ${_this.streakDays}, playedToday: ${_this.playedToday}, dailyGoal: ${_this.dailyGoal}, pointsToday: ${_this.pointsToday}, inLeaderboard: ${_this.inLeaderboard}, weekRank: ${_this.weekRank}, dailyDone: ${_this.dailyDone})';
 }
 
 
@@ -335,7 +348,7 @@ class _$GamePlayerCopyWithImpl<$Res>
 /// Create a copy of GamePlayer
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? totalPoints = null,Object? level = null,Object? levelFloor = null,Object? nextLevelAt = null,Object? streakDays = null,Object? playedToday = null,Object? dailyGoal = null,Object? pointsToday = null,Object? inLeaderboard = freezed,Object? weekRank = freezed,Object? dailyDone = null,}) {
-  return _then(_self.copyWith(
+  return _then(GamePlayer(
 totalPoints: null == totalPoints ? _self.totalPoints : totalPoints // ignore: cast_nullable_to_non_nullable
 as int,level: null == level ? _self.level : level // ignore: cast_nullable_to_non_nullable
 as int,levelFloor: null == levelFloor ? _self.levelFloor : levelFloor // ignore: cast_nullable_to_non_nullable
@@ -519,16 +532,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GamePlayer&&(identical(other.totalPoints, totalPoints) || other.totalPoints == totalPoints)&&(identical(other.level, level) || other.level == level)&&(identical(other.levelFloor, levelFloor) || other.levelFloor == levelFloor)&&(identical(other.nextLevelAt, nextLevelAt) || other.nextLevelAt == nextLevelAt)&&(identical(other.streakDays, streakDays) || other.streakDays == streakDays)&&(identical(other.playedToday, playedToday) || other.playedToday == playedToday)&&(identical(other.dailyGoal, dailyGoal) || other.dailyGoal == dailyGoal)&&(identical(other.pointsToday, pointsToday) || other.pointsToday == pointsToday)&&(identical(other.inLeaderboard, inLeaderboard) || other.inLeaderboard == inLeaderboard)&&(identical(other.weekRank, weekRank) || other.weekRank == weekRank)&&(identical(other.dailyDone, dailyDone) || other.dailyDone == dailyDone));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GamePlayer&&(identical(other.totalPoints, totalPoints) || other.totalPoints == totalPoints)&&(identical(other.level, level) || other.level == level)&&(identical(other.levelFloor, levelFloor) || other.levelFloor == levelFloor)&&(identical(other.nextLevelAt, nextLevelAt) || other.nextLevelAt == nextLevelAt)&&(identical(other.streakDays, streakDays) || other.streakDays == streakDays)&&(identical(other.playedToday, playedToday) || other.playedToday == playedToday)&&(identical(other.dailyGoal, dailyGoal) || other.dailyGoal == dailyGoal)&&(identical(other.pointsToday, pointsToday) || other.pointsToday == pointsToday)&&(identical(other.inLeaderboard, inLeaderboard) || other.inLeaderboard == inLeaderboard)&&(identical(other.weekRank, weekRank) || other.weekRank == weekRank)&&(identical(other.dailyDone, dailyDone) || other.dailyDone == dailyDone));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,totalPoints,level,levelFloor,nextLevelAt,streakDays,playedToday,dailyGoal,pointsToday,inLeaderboard,weekRank,dailyDone);
+int get hashCode {
+    return Object.hash(runtimeType,totalPoints,level,levelFloor,nextLevelAt,streakDays,playedToday,dailyGoal,pointsToday,inLeaderboard,weekRank,dailyDone);
+}
 
 @override
 String toString() {
-  return 'GamePlayer(totalPoints: $totalPoints, level: $level, levelFloor: $levelFloor, nextLevelAt: $nextLevelAt, streakDays: $streakDays, playedToday: $playedToday, dailyGoal: $dailyGoal, pointsToday: $pointsToday, inLeaderboard: $inLeaderboard, weekRank: $weekRank, dailyDone: $dailyDone)';
+    return 'GamePlayer(totalPoints: $totalPoints, level: $level, levelFloor: $levelFloor, nextLevelAt: $nextLevelAt, streakDays: $streakDays, playedToday: $playedToday, dailyGoal: $dailyGoal, pointsToday: $pointsToday, inLeaderboard: $inLeaderboard, weekRank: $weekRank, dailyDone: $dailyDone)';
 }
 
 
@@ -594,16 +609,21 @@ $GameLessonSummaryCopyWith<GameLessonSummary> get copyWith => _$GameLessonSummar
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameLessonSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.position, position) || other.position == position)&&(identical(other.title, title) || other.title == title)&&(identical(other.state, state) || other.state == state)&&(identical(other.stars, stars) || other.stars == stars));
+  final _this = this as GameLessonSummary;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameLessonSummary&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.position, _this.position) || other.position == _this.position)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.stars, _this.stars) || other.stars == _this.stars));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,position,title,state,stars);
+int get hashCode {
+  final _this = this as GameLessonSummary;
+  return Object.hash(runtimeType,_this.id,_this.position,_this.title,_this.state,_this.stars);
+}
 
 @override
 String toString() {
-  return 'GameLessonSummary(id: $id, position: $position, title: $title, state: $state, stars: $stars)';
+  final _this = this as GameLessonSummary;
+  return 'GameLessonSummary(id: ${_this.id}, position: ${_this.position}, title: ${_this.title}, state: ${_this.state}, stars: ${_this.stars})';
 }
 
 
@@ -632,7 +652,7 @@ class _$GameLessonSummaryCopyWithImpl<$Res>
 /// Create a copy of GameLessonSummary
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? position = null,Object? title = null,Object? state = null,Object? stars = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameLessonSummary(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -802,16 +822,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameLessonSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.position, position) || other.position == position)&&(identical(other.title, title) || other.title == title)&&(identical(other.state, state) || other.state == state)&&(identical(other.stars, stars) || other.stars == stars));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameLessonSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.position, position) || other.position == position)&&(identical(other.title, title) || other.title == title)&&(identical(other.state, state) || other.state == state)&&(identical(other.stars, stars) || other.stars == stars));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,position,title,state,stars);
+int get hashCode {
+    return Object.hash(runtimeType,id,position,title,state,stars);
+}
 
 @override
 String toString() {
-  return 'GameLessonSummary(id: $id, position: $position, title: $title, state: $state, stars: $stars)';
+    return 'GameLessonSummary(id: $id, position: $position, title: $title, state: $state, stars: $stars)';
 }
 
 
@@ -871,16 +893,21 @@ $GameLevelCopyWith<GameLevel> get copyWith => _$GameLevelCopyWithImpl<GameLevel>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameLevel&&(identical(other.id, id) || other.id == id)&&(identical(other.position, position) || other.position == position)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.color, color) || other.color == color)&&const DeepCollectionEquality().equals(other.lessons, lessons));
+  final _this = this as GameLevel;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameLevel&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.position, _this.position) || other.position == _this.position)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.color, _this.color) || other.color == _this.color)&&const DeepCollectionEquality().equals(other.lessons, _this.lessons));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,position,title,description,color,const DeepCollectionEquality().hash(lessons));
+int get hashCode {
+  final _this = this as GameLevel;
+  return Object.hash(runtimeType,_this.id,_this.position,_this.title,_this.description,_this.color,const DeepCollectionEquality().hash(_this.lessons));
+}
 
 @override
 String toString() {
-  return 'GameLevel(id: $id, position: $position, title: $title, description: $description, color: $color, lessons: $lessons)';
+  final _this = this as GameLevel;
+  return 'GameLevel(id: ${_this.id}, position: ${_this.position}, title: ${_this.title}, description: ${_this.description}, color: ${_this.color}, lessons: ${_this.lessons})';
 }
 
 
@@ -909,7 +936,7 @@ class _$GameLevelCopyWithImpl<$Res>
 /// Create a copy of GameLevel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? position = null,Object? title = null,Object? description = null,Object? color = null,Object? lessons = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameLevel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -1057,7 +1084,7 @@ return $default(_that.id,_that.position,_that.title,_that.description,_that.colo
 @JsonSerializable()
 
 class _GameLevel implements GameLevel {
-  const _GameLevel({required this.id, this.position = 0, required this.title, this.description = '', this.color = '#0B3B70', final  List<GameLessonSummary> lessons = const <GameLessonSummary>[]}): _lessons = lessons;
+  const _GameLevel({required this.id, this.position = 0, required this.title, this.description = '', this.color = '#0B3B70',  List<GameLessonSummary> lessons = const <GameLessonSummary>[]}): _lessons = lessons;
   factory _GameLevel.fromJson(Map<String, dynamic> json) => _$GameLevelFromJson(json);
 
 @override final  int id;
@@ -1087,16 +1114,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameLevel&&(identical(other.id, id) || other.id == id)&&(identical(other.position, position) || other.position == position)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.color, color) || other.color == color)&&const DeepCollectionEquality().equals(other._lessons, _lessons));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameLevel&&(identical(other.id, id) || other.id == id)&&(identical(other.position, position) || other.position == position)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.color, color) || other.color == color)&&const DeepCollectionEquality().equals(other.lessons, _lessons));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,position,title,description,color,const DeepCollectionEquality().hash(_lessons));
+int get hashCode {
+    return Object.hash(runtimeType,id,position,title,description,color,const DeepCollectionEquality().hash(_lessons));
+}
 
 @override
 String toString() {
-  return 'GameLevel(id: $id, position: $position, title: $title, description: $description, color: $color, lessons: $lessons)';
+    return 'GameLevel(id: $id, position: $position, title: $title, description: $description, color: $color, lessons: $lessons)';
 }
 
 
@@ -1159,16 +1188,21 @@ $GamePathCopyWith<GamePath> get copyWith => _$GamePathCopyWithImpl<GamePath>(thi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GamePath&&const DeepCollectionEquality().equals(other.courses, courses)&&(identical(other.course, course) || other.course == course)&&(identical(other.player, player) || other.player == player)&&const DeepCollectionEquality().equals(other.levels, levels)&&(identical(other.offline, offline) || other.offline == offline));
+  final _this = this as GamePath;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GamePath&&const DeepCollectionEquality().equals(other.courses, _this.courses)&&(identical(other.course, _this.course) || other.course == _this.course)&&(identical(other.player, _this.player) || other.player == _this.player)&&const DeepCollectionEquality().equals(other.levels, _this.levels)&&(identical(other.offline, _this.offline) || other.offline == _this.offline));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(courses),course,player,const DeepCollectionEquality().hash(levels),offline);
+int get hashCode {
+  final _this = this as GamePath;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.courses),_this.course,_this.player,const DeepCollectionEquality().hash(_this.levels),_this.offline);
+}
 
 @override
 String toString() {
-  return 'GamePath(courses: $courses, course: $course, player: $player, levels: $levels, offline: $offline)';
+  final _this = this as GamePath;
+  return 'GamePath(courses: ${_this.courses}, course: ${_this.course}, player: ${_this.player}, levels: ${_this.levels}, offline: ${_this.offline})';
 }
 
 
@@ -1197,7 +1231,7 @@ class _$GamePathCopyWithImpl<$Res>
 /// Create a copy of GamePath
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? courses = null,Object? course = null,Object? player = null,Object? levels = null,Object? offline = null,}) {
-  return _then(_self.copyWith(
+  return _then(GamePath(
 courses: null == courses ? _self.courses : courses // ignore: cast_nullable_to_non_nullable
 as List<GameCourse>,course: null == course ? _self.course : course // ignore: cast_nullable_to_non_nullable
 as String,player: null == player ? _self.player : player // ignore: cast_nullable_to_non_nullable
@@ -1353,7 +1387,7 @@ return $default(_that.courses,_that.course,_that.player,_that.levels,_that.offli
 @JsonSerializable()
 
 class _GamePath implements GamePath {
-  const _GamePath({final  List<GameCourse> courses = const <GameCourse>[], required this.course, this.player = const GamePlayer(), final  List<GameLevel> levels = const <GameLevel>[], this.offline = false}): _courses = courses,_levels = levels;
+  const _GamePath({ List<GameCourse> courses = const <GameCourse>[], required this.course, this.player = const GamePlayer(),  List<GameLevel> levels = const <GameLevel>[], this.offline = false}): _courses = courses,_levels = levels;
   factory _GamePath.fromJson(Map<String, dynamic> json) => _$GamePathFromJson(json);
 
  final  List<GameCourse> _courses;
@@ -1390,16 +1424,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GamePath&&const DeepCollectionEquality().equals(other._courses, _courses)&&(identical(other.course, course) || other.course == course)&&(identical(other.player, player) || other.player == player)&&const DeepCollectionEquality().equals(other._levels, _levels)&&(identical(other.offline, offline) || other.offline == offline));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GamePath&&const DeepCollectionEquality().equals(other.courses, _courses)&&(identical(other.course, course) || other.course == course)&&(identical(other.player, player) || other.player == player)&&const DeepCollectionEquality().equals(other.levels, _levels)&&(identical(other.offline, offline) || other.offline == offline));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_courses),course,player,const DeepCollectionEquality().hash(_levels),offline);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_courses),course,player,const DeepCollectionEquality().hash(_levels),offline);
+}
 
 @override
 String toString() {
-  return 'GamePath(courses: $courses, course: $course, player: $player, levels: $levels, offline: $offline)';
+    return 'GamePath(courses: $courses, course: $course, player: $player, levels: $levels, offline: $offline)';
 }
 
 
@@ -1467,16 +1503,21 @@ $GameChoiceCopyWith<GameChoice> get copyWith => _$GameChoiceCopyWithImpl<GameCho
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameChoice&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text));
+  final _this = this as GameChoice;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameChoice&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.text, _this.text) || other.text == _this.text));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,text);
+int get hashCode {
+  final _this = this as GameChoice;
+  return Object.hash(runtimeType,_this.id,_this.text);
+}
 
 @override
 String toString() {
-  return 'GameChoice(id: $id, text: $text)';
+  final _this = this as GameChoice;
+  return 'GameChoice(id: ${_this.id}, text: ${_this.text})';
 }
 
 
@@ -1505,7 +1546,7 @@ class _$GameChoiceCopyWithImpl<$Res>
 /// Create a copy of GameChoice
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? text = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameChoice(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,
@@ -1668,16 +1709,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameChoice&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameChoice&&(identical(other.id, id) || other.id == id)&&(identical(other.text, text) || other.text == text));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,text);
+int get hashCode {
+    return Object.hash(runtimeType,id,text);
+}
 
 @override
 String toString() {
-  return 'GameChoice(id: $id, text: $text)';
+    return 'GameChoice(id: $id, text: $text)';
 }
 
 
@@ -1733,16 +1776,21 @@ $GameQuestionCopyWith<GameQuestion> get copyWith => _$GameQuestionCopyWithImpl<G
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameQuestion&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.prompt, prompt) || other.prompt == prompt)&&const DeepCollectionEquality().equals(other.choices, choices)&&(identical(other.answer, answer) || other.answer == answer)&&(identical(other.explanation, explanation) || other.explanation == explanation)&&(identical(other.source, source) || other.source == source));
+  final _this = this as GameQuestion;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameQuestion&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.prompt, _this.prompt) || other.prompt == _this.prompt)&&const DeepCollectionEquality().equals(other.choices, _this.choices)&&(identical(other.answer, _this.answer) || other.answer == _this.answer)&&(identical(other.explanation, _this.explanation) || other.explanation == _this.explanation)&&(identical(other.source, _this.source) || other.source == _this.source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,kind,prompt,const DeepCollectionEquality().hash(choices),answer,explanation,source);
+int get hashCode {
+  final _this = this as GameQuestion;
+  return Object.hash(runtimeType,_this.id,_this.kind,_this.prompt,const DeepCollectionEquality().hash(_this.choices),_this.answer,_this.explanation,_this.source);
+}
 
 @override
 String toString() {
-  return 'GameQuestion(id: $id, kind: $kind, prompt: $prompt, choices: $choices, answer: $answer, explanation: $explanation, source: $source)';
+  final _this = this as GameQuestion;
+  return 'GameQuestion(id: ${_this.id}, kind: ${_this.kind}, prompt: ${_this.prompt}, choices: ${_this.choices}, answer: ${_this.answer}, explanation: ${_this.explanation}, source: ${_this.source})';
 }
 
 
@@ -1771,7 +1819,7 @@ class _$GameQuestionCopyWithImpl<$Res>
 /// Create a copy of GameQuestion
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? kind = null,Object? prompt = null,Object? choices = null,Object? answer = null,Object? explanation = null,Object? source = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameQuestion(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as String,prompt: null == prompt ? _self.prompt : prompt // ignore: cast_nullable_to_non_nullable
@@ -1920,7 +1968,7 @@ return $default(_that.id,_that.kind,_that.prompt,_that.choices,_that.answer,_tha
 @JsonSerializable()
 
 class _GameQuestion implements GameQuestion {
-  const _GameQuestion({required this.id, this.kind = 'choice', required this.prompt, final  List<GameChoice> choices = const <GameChoice>[], required this.answer, this.explanation = '', this.source = ''}): _choices = choices;
+  const _GameQuestion({required this.id, this.kind = 'choice', required this.prompt,  List<GameChoice> choices = const <GameChoice>[], required this.answer, this.explanation = '', this.source = ''}): _choices = choices;
   factory _GameQuestion.fromJson(Map<String, dynamic> json) => _$GameQuestionFromJson(json);
 
 @override final  int id;
@@ -1950,16 +1998,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameQuestion&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.prompt, prompt) || other.prompt == prompt)&&const DeepCollectionEquality().equals(other._choices, _choices)&&(identical(other.answer, answer) || other.answer == answer)&&(identical(other.explanation, explanation) || other.explanation == explanation)&&(identical(other.source, source) || other.source == source));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameQuestion&&(identical(other.id, id) || other.id == id)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.prompt, prompt) || other.prompt == prompt)&&const DeepCollectionEquality().equals(other.choices, _choices)&&(identical(other.answer, answer) || other.answer == answer)&&(identical(other.explanation, explanation) || other.explanation == explanation)&&(identical(other.source, source) || other.source == source));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,kind,prompt,const DeepCollectionEquality().hash(_choices),answer,explanation,source);
+int get hashCode {
+    return Object.hash(runtimeType,id,kind,prompt,const DeepCollectionEquality().hash(_choices),answer,explanation,source);
+}
 
 @override
 String toString() {
-  return 'GameQuestion(id: $id, kind: $kind, prompt: $prompt, choices: $choices, answer: $answer, explanation: $explanation, source: $source)';
+    return 'GameQuestion(id: $id, kind: $kind, prompt: $prompt, choices: $choices, answer: $answer, explanation: $explanation, source: $source)';
 }
 
 
@@ -2020,16 +2070,21 @@ $GameLessonCopyWith<GameLesson> get copyWith => _$GameLessonCopyWithImpl<GameLes
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameLesson&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.levelTitle, levelTitle) || other.levelTitle == levelTitle)&&(identical(other.course, course) || other.course == course)&&const DeepCollectionEquality().equals(other.questions, questions));
+  final _this = this as GameLesson;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameLesson&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.levelTitle, _this.levelTitle) || other.levelTitle == _this.levelTitle)&&(identical(other.course, _this.course) || other.course == _this.course)&&const DeepCollectionEquality().equals(other.questions, _this.questions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,levelTitle,course,const DeepCollectionEquality().hash(questions));
+int get hashCode {
+  final _this = this as GameLesson;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.levelTitle,_this.course,const DeepCollectionEquality().hash(_this.questions));
+}
 
 @override
 String toString() {
-  return 'GameLesson(id: $id, title: $title, levelTitle: $levelTitle, course: $course, questions: $questions)';
+  final _this = this as GameLesson;
+  return 'GameLesson(id: ${_this.id}, title: ${_this.title}, levelTitle: ${_this.levelTitle}, course: ${_this.course}, questions: ${_this.questions})';
 }
 
 
@@ -2058,7 +2113,7 @@ class _$GameLessonCopyWithImpl<$Res>
 /// Create a copy of GameLesson
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? levelTitle = null,Object? course = null,Object? questions = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameLesson(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,levelTitle: null == levelTitle ? _self.levelTitle : levelTitle // ignore: cast_nullable_to_non_nullable
@@ -2205,7 +2260,7 @@ return $default(_that.id,_that.title,_that.levelTitle,_that.course,_that.questio
 @JsonSerializable()
 
 class _GameLesson implements GameLesson {
-  const _GameLesson({required this.id, required this.title, this.levelTitle = '', this.course = '', final  List<GameQuestion> questions = const <GameQuestion>[]}): _questions = questions;
+  const _GameLesson({required this.id, required this.title, this.levelTitle = '', this.course = '',  List<GameQuestion> questions = const <GameQuestion>[]}): _questions = questions;
   factory _GameLesson.fromJson(Map<String, dynamic> json) => _$GameLessonFromJson(json);
 
 @override final  int id;
@@ -2233,16 +2288,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameLesson&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.levelTitle, levelTitle) || other.levelTitle == levelTitle)&&(identical(other.course, course) || other.course == course)&&const DeepCollectionEquality().equals(other._questions, _questions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameLesson&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.levelTitle, levelTitle) || other.levelTitle == levelTitle)&&(identical(other.course, course) || other.course == course)&&const DeepCollectionEquality().equals(other.questions, _questions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,levelTitle,course,const DeepCollectionEquality().hash(_questions));
+int get hashCode {
+    return Object.hash(runtimeType,id,title,levelTitle,course,const DeepCollectionEquality().hash(_questions));
+}
 
 @override
 String toString() {
-  return 'GameLesson(id: $id, title: $title, levelTitle: $levelTitle, course: $course, questions: $questions)';
+    return 'GameLesson(id: $id, title: $title, levelTitle: $levelTitle, course: $course, questions: $questions)';
 }
 
 
@@ -2301,16 +2358,21 @@ $GameAnswerCopyWith<GameAnswer> get copyWith => _$GameAnswerCopyWithImpl<GameAns
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameAnswer&&(identical(other.questionId, questionId) || other.questionId == questionId)&&(identical(other.choice, choice) || other.choice == choice)&&(identical(other.attempt, attempt) || other.attempt == attempt));
+  final _this = this as GameAnswer;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameAnswer&&(identical(other.questionId, _this.questionId) || other.questionId == _this.questionId)&&(identical(other.choice, _this.choice) || other.choice == _this.choice)&&(identical(other.attempt, _this.attempt) || other.attempt == _this.attempt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,questionId,choice,attempt);
+int get hashCode {
+  final _this = this as GameAnswer;
+  return Object.hash(runtimeType,_this.questionId,_this.choice,_this.attempt);
+}
 
 @override
 String toString() {
-  return 'GameAnswer(questionId: $questionId, choice: $choice, attempt: $attempt)';
+  final _this = this as GameAnswer;
+  return 'GameAnswer(questionId: ${_this.questionId}, choice: ${_this.choice}, attempt: ${_this.attempt})';
 }
 
 
@@ -2339,7 +2401,7 @@ class _$GameAnswerCopyWithImpl<$Res>
 /// Create a copy of GameAnswer
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? questionId = null,Object? choice = null,Object? attempt = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameAnswer(
 questionId: null == questionId ? _self.questionId : questionId // ignore: cast_nullable_to_non_nullable
 as int,choice: null == choice ? _self.choice : choice // ignore: cast_nullable_to_non_nullable
 as String,attempt: null == attempt ? _self.attempt : attempt // ignore: cast_nullable_to_non_nullable
@@ -2504,16 +2566,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameAnswer&&(identical(other.questionId, questionId) || other.questionId == questionId)&&(identical(other.choice, choice) || other.choice == choice)&&(identical(other.attempt, attempt) || other.attempt == attempt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameAnswer&&(identical(other.questionId, questionId) || other.questionId == questionId)&&(identical(other.choice, choice) || other.choice == choice)&&(identical(other.attempt, attempt) || other.attempt == attempt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,questionId,choice,attempt);
+int get hashCode {
+    return Object.hash(runtimeType,questionId,choice,attempt);
+}
 
 @override
 String toString() {
-  return 'GameAnswer(questionId: $questionId, choice: $choice, attempt: $attempt)';
+    return 'GameAnswer(questionId: $questionId, choice: $choice, attempt: $attempt)';
 }
 
 
@@ -2571,16 +2635,21 @@ $GameResultCopyWith<GameResult> get copyWith => _$GameResultCopyWithImpl<GameRes
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameResult&&(identical(other.points, points) || other.points == points)&&(identical(other.firstTry, firstTry) || other.firstTry == firstTry)&&(identical(other.total, total) || other.total == total)&&(identical(other.stars, stars) || other.stars == stars)&&(identical(other.bestStars, bestStars) || other.bestStars == bestStars)&&(identical(other.perfect, perfect) || other.perfect == perfect)&&(identical(other.comboBonus, comboBonus) || other.comboBonus == comboBonus)&&(identical(other.replay, replay) || other.replay == replay)&&(identical(other.levelUp, levelUp) || other.levelUp == levelUp)&&(identical(other.nextLessonId, nextLessonId) || other.nextLessonId == nextLessonId)&&(identical(other.levelCompleted, levelCompleted) || other.levelCompleted == levelCompleted)&&(identical(other.player, player) || other.player == player));
+  final _this = this as GameResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameResult&&(identical(other.points, _this.points) || other.points == _this.points)&&(identical(other.firstTry, _this.firstTry) || other.firstTry == _this.firstTry)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.stars, _this.stars) || other.stars == _this.stars)&&(identical(other.bestStars, _this.bestStars) || other.bestStars == _this.bestStars)&&(identical(other.perfect, _this.perfect) || other.perfect == _this.perfect)&&(identical(other.comboBonus, _this.comboBonus) || other.comboBonus == _this.comboBonus)&&(identical(other.replay, _this.replay) || other.replay == _this.replay)&&(identical(other.levelUp, _this.levelUp) || other.levelUp == _this.levelUp)&&(identical(other.nextLessonId, _this.nextLessonId) || other.nextLessonId == _this.nextLessonId)&&(identical(other.levelCompleted, _this.levelCompleted) || other.levelCompleted == _this.levelCompleted)&&(identical(other.player, _this.player) || other.player == _this.player));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,points,firstTry,total,stars,bestStars,perfect,comboBonus,replay,levelUp,nextLessonId,levelCompleted,player);
+int get hashCode {
+  final _this = this as GameResult;
+  return Object.hash(runtimeType,_this.points,_this.firstTry,_this.total,_this.stars,_this.bestStars,_this.perfect,_this.comboBonus,_this.replay,_this.levelUp,_this.nextLessonId,_this.levelCompleted,_this.player);
+}
 
 @override
 String toString() {
-  return 'GameResult(points: $points, firstTry: $firstTry, total: $total, stars: $stars, bestStars: $bestStars, perfect: $perfect, comboBonus: $comboBonus, replay: $replay, levelUp: $levelUp, nextLessonId: $nextLessonId, levelCompleted: $levelCompleted, player: $player)';
+  final _this = this as GameResult;
+  return 'GameResult(points: ${_this.points}, firstTry: ${_this.firstTry}, total: ${_this.total}, stars: ${_this.stars}, bestStars: ${_this.bestStars}, perfect: ${_this.perfect}, comboBonus: ${_this.comboBonus}, replay: ${_this.replay}, levelUp: ${_this.levelUp}, nextLessonId: ${_this.nextLessonId}, levelCompleted: ${_this.levelCompleted}, player: ${_this.player})';
 }
 
 
@@ -2609,7 +2678,7 @@ class _$GameResultCopyWithImpl<$Res>
 /// Create a copy of GameResult
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? points = null,Object? firstTry = null,Object? total = null,Object? stars = null,Object? bestStars = null,Object? perfect = null,Object? comboBonus = null,Object? replay = null,Object? levelUp = null,Object? nextLessonId = freezed,Object? levelCompleted = null,Object? player = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameResult(
 points: null == points ? _self.points : points // ignore: cast_nullable_to_non_nullable
 as int,firstTry: null == firstTry ? _self.firstTry : firstTry // ignore: cast_nullable_to_non_nullable
 as int,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
@@ -2802,16 +2871,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameResult&&(identical(other.points, points) || other.points == points)&&(identical(other.firstTry, firstTry) || other.firstTry == firstTry)&&(identical(other.total, total) || other.total == total)&&(identical(other.stars, stars) || other.stars == stars)&&(identical(other.bestStars, bestStars) || other.bestStars == bestStars)&&(identical(other.perfect, perfect) || other.perfect == perfect)&&(identical(other.comboBonus, comboBonus) || other.comboBonus == comboBonus)&&(identical(other.replay, replay) || other.replay == replay)&&(identical(other.levelUp, levelUp) || other.levelUp == levelUp)&&(identical(other.nextLessonId, nextLessonId) || other.nextLessonId == nextLessonId)&&(identical(other.levelCompleted, levelCompleted) || other.levelCompleted == levelCompleted)&&(identical(other.player, player) || other.player == player));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameResult&&(identical(other.points, points) || other.points == points)&&(identical(other.firstTry, firstTry) || other.firstTry == firstTry)&&(identical(other.total, total) || other.total == total)&&(identical(other.stars, stars) || other.stars == stars)&&(identical(other.bestStars, bestStars) || other.bestStars == bestStars)&&(identical(other.perfect, perfect) || other.perfect == perfect)&&(identical(other.comboBonus, comboBonus) || other.comboBonus == comboBonus)&&(identical(other.replay, replay) || other.replay == replay)&&(identical(other.levelUp, levelUp) || other.levelUp == levelUp)&&(identical(other.nextLessonId, nextLessonId) || other.nextLessonId == nextLessonId)&&(identical(other.levelCompleted, levelCompleted) || other.levelCompleted == levelCompleted)&&(identical(other.player, player) || other.player == player));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,points,firstTry,total,stars,bestStars,perfect,comboBonus,replay,levelUp,nextLessonId,levelCompleted,player);
+int get hashCode {
+    return Object.hash(runtimeType,points,firstTry,total,stars,bestStars,perfect,comboBonus,replay,levelUp,nextLessonId,levelCompleted,player);
+}
 
 @override
 String toString() {
-  return 'GameResult(points: $points, firstTry: $firstTry, total: $total, stars: $stars, bestStars: $bestStars, perfect: $perfect, comboBonus: $comboBonus, replay: $replay, levelUp: $levelUp, nextLessonId: $nextLessonId, levelCompleted: $levelCompleted, player: $player)';
+    return 'GameResult(points: $points, firstTry: $firstTry, total: $total, stars: $stars, bestStars: $bestStars, perfect: $perfect, comboBonus: $comboBonus, replay: $replay, levelUp: $levelUp, nextLessonId: $nextLessonId, levelCompleted: $levelCompleted, player: $player)';
 }
 
 
@@ -2887,16 +2958,21 @@ $GameLeaderboardEntryCopyWith<GameLeaderboardEntry> get copyWith => _$GameLeader
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameLeaderboardEntry&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.username, username) || other.username == username)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.points, points) || other.points == points)&&(identical(other.me, me) || other.me == me));
+  final _this = this as GameLeaderboardEntry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameLeaderboardEntry&&(identical(other.rank, _this.rank) || other.rank == _this.rank)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.points, _this.points) || other.points == _this.points)&&(identical(other.me, _this.me) || other.me == _this.me));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,rank,username,avatar,points,me);
+int get hashCode {
+  final _this = this as GameLeaderboardEntry;
+  return Object.hash(runtimeType,_this.rank,_this.username,_this.avatar,_this.points,_this.me);
+}
 
 @override
 String toString() {
-  return 'GameLeaderboardEntry(rank: $rank, username: $username, avatar: $avatar, points: $points, me: $me)';
+  final _this = this as GameLeaderboardEntry;
+  return 'GameLeaderboardEntry(rank: ${_this.rank}, username: ${_this.username}, avatar: ${_this.avatar}, points: ${_this.points}, me: ${_this.me})';
 }
 
 
@@ -2925,7 +3001,7 @@ class _$GameLeaderboardEntryCopyWithImpl<$Res>
 /// Create a copy of GameLeaderboardEntry
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? rank = null,Object? username = null,Object? avatar = freezed,Object? points = null,Object? me = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameLeaderboardEntry(
 rank: null == rank ? _self.rank : rank // ignore: cast_nullable_to_non_nullable
 as int,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,avatar: freezed == avatar ? _self.avatar : avatar // ignore: cast_nullable_to_non_nullable
@@ -3107,16 +3183,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameLeaderboardEntry&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.username, username) || other.username == username)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.points, points) || other.points == points)&&(identical(other.me, me) || other.me == me));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameLeaderboardEntry&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.username, username) || other.username == username)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.points, points) || other.points == points)&&(identical(other.me, me) || other.me == me));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,rank,username,avatar,points,me);
+int get hashCode {
+    return Object.hash(runtimeType,rank,username,avatar,points,me);
+}
 
 @override
 String toString() {
-  return 'GameLeaderboardEntry(rank: $rank, username: $username, avatar: $avatar, points: $points, me: $me)';
+    return 'GameLeaderboardEntry(rank: $rank, username: $username, avatar: $avatar, points: $points, me: $me)';
 }
 
 
@@ -3187,16 +3265,21 @@ $GameStandingCopyWith<GameStanding> get copyWith => _$GameStandingCopyWithImpl<G
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameStanding&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.points, points) || other.points == points));
+  final _this = this as GameStanding;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameStanding&&(identical(other.rank, _this.rank) || other.rank == _this.rank)&&(identical(other.points, _this.points) || other.points == _this.points));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,rank,points);
+int get hashCode {
+  final _this = this as GameStanding;
+  return Object.hash(runtimeType,_this.rank,_this.points);
+}
 
 @override
 String toString() {
-  return 'GameStanding(rank: $rank, points: $points)';
+  final _this = this as GameStanding;
+  return 'GameStanding(rank: ${_this.rank}, points: ${_this.points})';
 }
 
 
@@ -3225,7 +3308,7 @@ class _$GameStandingCopyWithImpl<$Res>
 /// Create a copy of GameStanding
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? rank = null,Object? points = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameStanding(
 rank: null == rank ? _self.rank : rank // ignore: cast_nullable_to_non_nullable
 as int,points: null == points ? _self.points : points // ignore: cast_nullable_to_non_nullable
 as int,
@@ -3388,16 +3471,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameStanding&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.points, points) || other.points == points));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameStanding&&(identical(other.rank, rank) || other.rank == rank)&&(identical(other.points, points) || other.points == points));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,rank,points);
+int get hashCode {
+    return Object.hash(runtimeType,rank,points);
+}
 
 @override
 String toString() {
-  return 'GameStanding(rank: $rank, points: $points)';
+    return 'GameStanding(rank: $rank, points: $points)';
 }
 
 
@@ -3455,16 +3540,21 @@ $GameLeaderboardCopyWith<GameLeaderboard> get copyWith => _$GameLeaderboardCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameLeaderboard&&(identical(other.period, period) || other.period == period)&&(identical(other.scope, scope) || other.scope == scope)&&const DeepCollectionEquality().equals(other.entries, entries)&&(identical(other.me, me) || other.me == me));
+  final _this = this as GameLeaderboard;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameLeaderboard&&(identical(other.period, _this.period) || other.period == _this.period)&&(identical(other.scope, _this.scope) || other.scope == _this.scope)&&const DeepCollectionEquality().equals(other.entries, _this.entries)&&(identical(other.me, _this.me) || other.me == _this.me));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,period,scope,const DeepCollectionEquality().hash(entries),me);
+int get hashCode {
+  final _this = this as GameLeaderboard;
+  return Object.hash(runtimeType,_this.period,_this.scope,const DeepCollectionEquality().hash(_this.entries),_this.me);
+}
 
 @override
 String toString() {
-  return 'GameLeaderboard(period: $period, scope: $scope, entries: $entries, me: $me)';
+  final _this = this as GameLeaderboard;
+  return 'GameLeaderboard(period: ${_this.period}, scope: ${_this.scope}, entries: ${_this.entries}, me: ${_this.me})';
 }
 
 
@@ -3493,7 +3583,7 @@ class _$GameLeaderboardCopyWithImpl<$Res>
 /// Create a copy of GameLeaderboard
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? period = null,Object? scope = null,Object? entries = null,Object? me = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(GameLeaderboard(
 period: null == period ? _self.period : period // ignore: cast_nullable_to_non_nullable
 as String,scope: null == scope ? _self.scope : scope // ignore: cast_nullable_to_non_nullable
 as String,entries: null == entries ? _self.entries : entries // ignore: cast_nullable_to_non_nullable
@@ -3651,7 +3741,7 @@ return $default(_that.period,_that.scope,_that.entries,_that.me);case _:
 @JsonSerializable()
 
 class _GameLeaderboard implements GameLeaderboard {
-  const _GameLeaderboard({this.period = 'week', this.scope = 'all', final  List<GameLeaderboardEntry> entries = const <GameLeaderboardEntry>[], this.me}): _entries = entries;
+  const _GameLeaderboard({this.period = 'week', this.scope = 'all',  List<GameLeaderboardEntry> entries = const <GameLeaderboardEntry>[], this.me}): _entries = entries;
   factory _GameLeaderboard.fromJson(Map<String, dynamic> json) => _$GameLeaderboardFromJson(json);
 
 @override@JsonKey() final  String period;
@@ -3680,16 +3770,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameLeaderboard&&(identical(other.period, period) || other.period == period)&&(identical(other.scope, scope) || other.scope == scope)&&const DeepCollectionEquality().equals(other._entries, _entries)&&(identical(other.me, me) || other.me == me));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameLeaderboard&&(identical(other.period, period) || other.period == period)&&(identical(other.scope, scope) || other.scope == scope)&&const DeepCollectionEquality().equals(other.entries, _entries)&&(identical(other.me, me) || other.me == me));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,period,scope,const DeepCollectionEquality().hash(_entries),me);
+int get hashCode {
+    return Object.hash(runtimeType,period,scope,const DeepCollectionEquality().hash(_entries),me);
+}
 
 @override
 String toString() {
-  return 'GameLeaderboard(period: $period, scope: $scope, entries: $entries, me: $me)';
+    return 'GameLeaderboard(period: $period, scope: $scope, entries: $entries, me: $me)';
 }
 
 
@@ -3760,16 +3852,21 @@ $GameDailyCopyWith<GameDaily> get copyWith => _$GameDailyCopyWithImpl<GameDaily>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameDaily&&(identical(other.done, done) || other.done == done)&&const DeepCollectionEquality().equals(other.questions, questions));
+  final _this = this as GameDaily;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameDaily&&(identical(other.done, _this.done) || other.done == _this.done)&&const DeepCollectionEquality().equals(other.questions, _this.questions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,done,const DeepCollectionEquality().hash(questions));
+int get hashCode {
+  final _this = this as GameDaily;
+  return Object.hash(runtimeType,_this.done,const DeepCollectionEquality().hash(_this.questions));
+}
 
 @override
 String toString() {
-  return 'GameDaily(done: $done, questions: $questions)';
+  final _this = this as GameDaily;
+  return 'GameDaily(done: ${_this.done}, questions: ${_this.questions})';
 }
 
 
@@ -3798,7 +3895,7 @@ class _$GameDailyCopyWithImpl<$Res>
 /// Create a copy of GameDaily
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? done = null,Object? questions = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameDaily(
 done: null == done ? _self.done : done // ignore: cast_nullable_to_non_nullable
 as bool,questions: null == questions ? _self.questions : questions // ignore: cast_nullable_to_non_nullable
 as List<GameQuestion>,
@@ -3942,7 +4039,7 @@ return $default(_that.done,_that.questions);case _:
 @JsonSerializable()
 
 class _GameDaily implements GameDaily {
-  const _GameDaily({this.done = false, final  List<GameQuestion> questions = const <GameQuestion>[]}): _questions = questions;
+  const _GameDaily({this.done = false,  List<GameQuestion> questions = const <GameQuestion>[]}): _questions = questions;
   factory _GameDaily.fromJson(Map<String, dynamic> json) => _$GameDailyFromJson(json);
 
 /// Already done today.
@@ -3968,16 +4065,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameDaily&&(identical(other.done, done) || other.done == done)&&const DeepCollectionEquality().equals(other._questions, _questions));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameDaily&&(identical(other.done, done) || other.done == done)&&const DeepCollectionEquality().equals(other.questions, _questions));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,done,const DeepCollectionEquality().hash(_questions));
+int get hashCode {
+    return Object.hash(runtimeType,done,const DeepCollectionEquality().hash(_questions));
+}
 
 @override
 String toString() {
-  return 'GameDaily(done: $done, questions: $questions)';
+    return 'GameDaily(done: $done, questions: $questions)';
 }
 
 
@@ -4033,16 +4132,21 @@ $GameDailyResultCopyWith<GameDailyResult> get copyWith => _$GameDailyResultCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameDailyResult&&(identical(other.points, points) || other.points == points)&&(identical(other.firstTry, firstTry) || other.firstTry == firstTry)&&(identical(other.total, total) || other.total == total)&&(identical(other.levelUp, levelUp) || other.levelUp == levelUp)&&(identical(other.player, player) || other.player == player));
+  final _this = this as GameDailyResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameDailyResult&&(identical(other.points, _this.points) || other.points == _this.points)&&(identical(other.firstTry, _this.firstTry) || other.firstTry == _this.firstTry)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.levelUp, _this.levelUp) || other.levelUp == _this.levelUp)&&(identical(other.player, _this.player) || other.player == _this.player));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,points,firstTry,total,levelUp,player);
+int get hashCode {
+  final _this = this as GameDailyResult;
+  return Object.hash(runtimeType,_this.points,_this.firstTry,_this.total,_this.levelUp,_this.player);
+}
 
 @override
 String toString() {
-  return 'GameDailyResult(points: $points, firstTry: $firstTry, total: $total, levelUp: $levelUp, player: $player)';
+  final _this = this as GameDailyResult;
+  return 'GameDailyResult(points: ${_this.points}, firstTry: ${_this.firstTry}, total: ${_this.total}, levelUp: ${_this.levelUp}, player: ${_this.player})';
 }
 
 
@@ -4071,7 +4175,7 @@ class _$GameDailyResultCopyWithImpl<$Res>
 /// Create a copy of GameDailyResult
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? points = null,Object? firstTry = null,Object? total = null,Object? levelUp = null,Object? player = null,}) {
-  return _then(_self.copyWith(
+  return _then(GameDailyResult(
 points: null == points ? _self.points : points // ignore: cast_nullable_to_non_nullable
 as int,firstTry: null == firstTry ? _self.firstTry : firstTry // ignore: cast_nullable_to_non_nullable
 as int,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
@@ -4249,16 +4353,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameDailyResult&&(identical(other.points, points) || other.points == points)&&(identical(other.firstTry, firstTry) || other.firstTry == firstTry)&&(identical(other.total, total) || other.total == total)&&(identical(other.levelUp, levelUp) || other.levelUp == levelUp)&&(identical(other.player, player) || other.player == player));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameDailyResult&&(identical(other.points, points) || other.points == points)&&(identical(other.firstTry, firstTry) || other.firstTry == firstTry)&&(identical(other.total, total) || other.total == total)&&(identical(other.levelUp, levelUp) || other.levelUp == levelUp)&&(identical(other.player, player) || other.player == player));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,points,firstTry,total,levelUp,player);
+int get hashCode {
+    return Object.hash(runtimeType,points,firstTry,total,levelUp,player);
+}
 
 @override
 String toString() {
-  return 'GameDailyResult(points: $points, firstTry: $firstTry, total: $total, levelUp: $levelUp, player: $player)';
+    return 'GameDailyResult(points: $points, firstTry: $firstTry, total: $total, levelUp: $levelUp, player: $player)';
 }
 
 

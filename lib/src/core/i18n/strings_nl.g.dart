@@ -2718,6 +2718,8 @@ class _Translations$games$nl extends Translations$games$fr {
 	@override String get flightNext => 'Een ander vers';
 	@override String get flightDone => 'Klaar';
 	@override late final _Translations$games$journey$nl journey = _Translations$games$journey$nl._(_root);
+	@override late final _Translations$games$crossing$nl crossing = _Translations$games$crossing$nl._(_root);
+	@override late final _Translations$games$battles$nl battles = _Translations$games$battles$nl._(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
 		one: '${n} hartje',
 		other: '${n} hartjes',
@@ -5490,6 +5492,96 @@ class _Translations$games$journey$nl extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} van ${total}';
 }
 
+// Path: games.crossing
+class _Translations$games$crossing$nl extends Translations$games$crossing$fr {
+	_Translations$games$crossing$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'De doortocht';
+	@override String get how => 'Veeg naar links of rechts om van baan te wisselen, omhoog om te springen. Raap de woorden van het vers op volgorde op.';
+	@override String get start => 'De zee oversteken';
+	@override String get opening => 'De zee gaat open…';
+	@override String get wrong => 'Dat is niet het vervolg';
+	@override String get missed => 'Het woord komt verderop terug';
+	@override String get arrived => 'De overkant';
+	@override String get again => 'Opnieuw oversteken';
+	@override String get fallen => 'De tocht eindigt hier';
+	@override String found({required Object n, required Object total}) => 'Gevonden delen van het vers: ${n} van ${total}';
+}
+
+// Path: games.battles
+class _Translations$games$battles$nl extends Translations$games$battles$fr {
+	_Translations$games$battles$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'De veldslagen van Israël';
+	@override String get card => 'Beleef de veldslagen van de Bijbel in 3D';
+	@override String get subtitle => 'Tien veldslagen waarin de HEER voor zijn volk strijdt';
+	@override Map<String, String> get names => {
+		'redSea': 'De Rode Zee',
+		'amalek': 'De opgeheven handen',
+		'jericho': 'De muren van Jericho',
+		'gibeon': 'De zon staat stil',
+		'kishon': 'Sisera’s strijdwagens',
+		'gideon': 'Gideons driehonderd',
+		'jonathan': 'Jonatan en zijn wapendrager',
+		'goliath': 'David en Goliat',
+		'jehoshaphat': 'De zangers van Josafat',
+		'nehemiah': 'De muur van Nehemia',
+	};
+	@override Map<String, String> get places => {
+		'redSea': 'Aan de zee',
+		'amalek': 'Refidim',
+		'jericho': 'Jericho',
+		'gibeon': 'Gibeon',
+		'kishon': 'De beek Kison',
+		'gideon': 'Het dal van More',
+		'jonathan': 'Michmas',
+		'goliath': 'De Terebintenvallei',
+		'jehoshaphat': 'De woestijn van Tekoa',
+		'nehemiah': 'Jeruzalem',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': 'De farao komt eraan met al zijn strijdwagens, en de zee verspert de weg. Mozes strekt zijn hand uit: de HEER baant een pad door het water.',
+		'amalek': 'Amalek valt aan in de woestijn. Jozua strijdt in de vlakte; op de heuvel ondersteunen Aäron en Chur de handen van Mozes.',
+		'jericho': 'De stad is gesloten, haar muren zijn hoog. Zeven dagen lang trekt het volk eromheen; dan barst het gejuich los.',
+		'gibeon': 'Vijf koningen trekken op tegen Gibeon. Jozua marcheert de hele nacht, en de zon staat stil tot de overwinning.',
+		'kishon': 'Sisera heeft negenhonderd ijzeren strijdwagens. Debora roept Barak, en de beek Kison sleurt de wagens mee.',
+		'gideon': 'Ze waren met tweeëndertigduizend; de HEER houdt er maar driehonderd over, met ramshoorns, kruiken en fakkels.',
+		'jonathan': 'Slechts twee mannen beklimmen de rots naar de post van de Filistijnen. Niets belet de HEER te redden, met velen of met weinigen.',
+		'goliath': 'Al veertig dagen daagt een reus het leger van Israël uit, en niemand durft te gaan. Een jonge herder stapt naar voren met zijn slinger.',
+		'jehoshaphat': 'Drie legers trekken op tegen Juda. De koning zet de zangers voor de soldaten, en zij loven de HEER.',
+		'nehemiah': 'De vijanden willen het werk stilleggen. Iedereen bouwt met de ene hand en houdt in de andere zijn wapen.',
+	};
+	@override String get fight => 'Strijden';
+	@override String get again => 'Opnieuw strijden';
+	@override String get next => 'Volgende veldslag';
+	@override String get map => 'Kaart bekijken';
+	@override String get soon => 'Binnenkort';
+	@override String count({required Object n, required Object total}) => '${n} van ${total}';
+	@override String lockedText({required Object name}) => 'Win eerst ‘${name}’.';
+	@override String get soonText => 'Deze veldslag komt binnenkort.';
+	@override String openLabel({required Object name}) => '${name}, veldslag om te voeren';
+	@override String wonLabel({required Object name}) => '${name}, veldslag gewonnen';
+	@override String lockedLabel({required Object name}) => '${name}, veldslag vergrendeld';
+	@override String soonLabel({required Object name}) => '${name}, binnenkort';
+	@override late final _Translations$games$battles$amalek$nl amalek = _Translations$games$battles$amalek$nl._(_root);
+	@override late final _Translations$games$battles$jericho$nl jericho = _Translations$games$battles$jericho$nl._(_root);
+	@override late final _Translations$games$battles$goliath$nl goliath = _Translations$games$battles$goliath$nl._(_root);
+	@override String get pause => 'Pauzeren';
+	@override String get mute => 'Geluid uitzetten';
+	@override String get unmute => 'Geluid aanzetten';
+	@override String get paused => 'Gepauzeerd';
+	@override String get resume => 'Hervatten';
+	@override String get unsupported => 'Dit spel werkt niet op deze telefoon';
+	@override String unsupportedText({required Object game}) => 'De grafische chip kan dit decor niet in 3D tekenen. ‘${game}’ werkt overal.';
+	@override String openOther({required Object game}) => '‘${game}’ openen';
+}
+
 // Path: tour.spaces
 class _Translations$tour$spaces$nl extends Translations$tour$spaces$fr {
 	_Translations$tour$spaces$nl._(TranslationsNl root) : this._root = root, super.internal(root);
@@ -6244,6 +6336,89 @@ class _Translations$journey$steps$firstEncouragement$nl extends Translations$jou
 	// Translations
 	@override String get title => 'Bemoediger';
 	@override String get text => 'Stuur een bemoedigend woord naar een discipel.';
+}
+
+// Path: games.battles.amalek
+class _Translations$games$battles$amalek$nl extends Translations$games$battles$amalek$fr {
+	_Translations$games$battles$amalek$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'Mozes klimt de heuvel op…';
+	@override String get how => 'Leg aan elke kant een vinger om Mozes’ handen op te heffen. Een opgeheven hand laat Israël oprukken; een gezakte hand laat Amalek naderen. Laat een arm rusten voordat hij zakt.';
+	@override String get start => 'De heuvel op';
+	@override String get hold => 'Houd aan elke kant een vinger';
+	@override String get rest => 'De arm verslapt: laat hem even los';
+	@override String get spent => 'Deze arm kan niet meer';
+	@override String get chargeLeft => 'Amalek stormt links';
+	@override String get chargeRight => 'Amalek stormt rechts';
+	@override String get last => 'Laatste aanval: hef beide handen op!';
+	@override String get broken => 'De linie wijkt, Jozua verzamelt haar';
+	@override String get upheld => 'Aäron en Chur ondersteunen zijn handen';
+	@override String get day => 'De zon zakt, houd vol tot ze ondergaat';
+	@override String get leftHand => 'Mozes’ linkerhand';
+	@override String get rightHand => 'Mozes’ rechterhand';
+	@override String get won => 'Amalek is verslagen';
+	@override String get lost => 'Hef je handen weer op';
+	@override String get lostText => 'Zijn handen werden zwaar en Israël week terug. Laat de ene arm rusten terwijl de andere volhoudt.';
+}
+
+// Path: games.battles.jericho
+class _Translations$games$battles$jericho$nl extends Translations$games$battles$jericho$fr {
+	_Translations$games$battles$jericho$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'De dag breekt aan boven Jericho…';
+	@override String get how => 'Tik op het scherm als een gouden noot de cirkel bereikt: de zeven ramshoorns klinken samen. Houd je vinger op een lange noot. Raak tijdens de stilte niets aan.';
+	@override String get start => 'Op weg gaan';
+	@override String get touch => 'Tik als de noot de cirkel bereikt';
+	@override String get hold => 'Houd je vinger tot het einde';
+	@override String get silence => 'Stilte: geen woord';
+	@override String round({required Object n, required Object total}) => 'Ronde ${n} van ${total}';
+	@override String get seventh => 'Zevende ronde';
+	@override String get spoke => 'Sst! Geen woord';
+	@override String get tooSoon => 'Wacht op het bevel van Jozua';
+	@override String get wait => 'Geen geluid… wacht op Jozua';
+	@override String get shout => 'Juich! Houd je vinger vast';
+	@override String get broken => 'De hoorns klinken niet meer samen';
+	@override String get unison => 'De samenklank van de hoorns';
+	@override String get sound => 'Op de ramshoorn blazen';
+	@override String get won => 'De muur is gevallen';
+	@override String get lost => 'Vind de pas terug';
+	@override String get lostText => 'De hoorns klonken niet meer samen. Luister naar de stap van het volk en blaas mee.';
+}
+
+// Path: games.battles.goliath
+class _Translations$games$battles$goliath$nl extends Translations$games$battles$goliath$fr {
+	_Translations$games$battles$goliath$nl._(TranslationsNl root) : this._root = root, super.internal(root);
+
+	final TranslationsNl _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => 'De twee legers staan tegenover elkaar…';
+	@override String get how => 'Kies vijf gladde stenen. Houd dan je vinger op het scherm om de slinger te draaien, richt op het voorhoofd van de reus en laat los.';
+	@override String get start => 'Afdalen naar de beek';
+	@override String get choose => 'Kies vijf gladde stenen';
+	@override String get rough => 'Deze is ruw: hij zou scheef vliegen';
+	@override String get hold => 'Houd je vinger op het scherm om de slinger te draaien';
+	@override String get aim => 'Richt op het voorhoofd en laat los';
+	@override String get dodge => 'Veeg opzij om de werpspeer te ontwijken';
+	@override String get shield => 'Het schild! Wacht tot het opzij gaat';
+	@override String get armour => 'Het harnas! Richt op het voorhoofd';
+	@override String get missed => 'Mis';
+	@override String get hit => 'Raak! Ga ergens anders staan als hij gooit';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n,
+		one: 'Je hebt nog één steen',
+		other: 'Je hebt nog ${n} stenen',
+	);
+	@override String get won => 'Goliat is gevallen';
+	@override String get lost => 'Sta op, David';
+	@override String get lostStones => 'Geen stenen meer';
+	@override String get lostText => 'De HEER redt niet door zwaard of speer. Pak je slinger weer op.';
+	@override String get again => 'Goliat trotseren';
 }
 
 // Path: tour.steps.homeDay
@@ -10085,6 +10260,122 @@ extension on TranslationsNl {
 			'games.journey.open' => ({required Object place}) => '${place}, etappe om te spelen',
 			'games.journey.done' => ({required Object place}) => '${place}, etappe volbracht',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} van ${total}',
+			'games.crossing.title' => 'De doortocht',
+			'games.crossing.how' => 'Veeg naar links of rechts om van baan te wisselen, omhoog om te springen. Raap de woorden van het vers op volgorde op.',
+			'games.crossing.start' => 'De zee oversteken',
+			'games.crossing.opening' => 'De zee gaat open…',
+			'games.crossing.wrong' => 'Dat is niet het vervolg',
+			'games.crossing.missed' => 'Het woord komt verderop terug',
+			'games.crossing.arrived' => 'De overkant',
+			'games.crossing.again' => 'Opnieuw oversteken',
+			'games.crossing.fallen' => 'De tocht eindigt hier',
+			'games.crossing.found' => ({required Object n, required Object total}) => 'Gevonden delen van het vers: ${n} van ${total}',
+			'games.battles.title' => 'De veldslagen van Israël',
+			'games.battles.card' => 'Beleef de veldslagen van de Bijbel in 3D',
+			'games.battles.subtitle' => 'Tien veldslagen waarin de HEER voor zijn volk strijdt',
+			'games.battles.names.redSea' => 'De Rode Zee',
+			'games.battles.names.amalek' => 'De opgeheven handen',
+			'games.battles.names.jericho' => 'De muren van Jericho',
+			'games.battles.names.gibeon' => 'De zon staat stil',
+			'games.battles.names.kishon' => 'Sisera’s strijdwagens',
+			'games.battles.names.gideon' => 'Gideons driehonderd',
+			'games.battles.names.jonathan' => 'Jonatan en zijn wapendrager',
+			'games.battles.names.goliath' => 'David en Goliat',
+			'games.battles.names.jehoshaphat' => 'De zangers van Josafat',
+			'games.battles.names.nehemiah' => 'De muur van Nehemia',
+			'games.battles.places.redSea' => 'Aan de zee',
+			'games.battles.places.amalek' => 'Refidim',
+			'games.battles.places.jericho' => 'Jericho',
+			'games.battles.places.gibeon' => 'Gibeon',
+			'games.battles.places.kishon' => 'De beek Kison',
+			'games.battles.places.gideon' => 'Het dal van More',
+			'games.battles.places.jonathan' => 'Michmas',
+			'games.battles.places.goliath' => 'De Terebintenvallei',
+			'games.battles.places.jehoshaphat' => 'De woestijn van Tekoa',
+			'games.battles.places.nehemiah' => 'Jeruzalem',
+			'games.battles.stories.redSea' => 'De farao komt eraan met al zijn strijdwagens, en de zee verspert de weg. Mozes strekt zijn hand uit: de HEER baant een pad door het water.',
+			'games.battles.stories.amalek' => 'Amalek valt aan in de woestijn. Jozua strijdt in de vlakte; op de heuvel ondersteunen Aäron en Chur de handen van Mozes.',
+			'games.battles.stories.jericho' => 'De stad is gesloten, haar muren zijn hoog. Zeven dagen lang trekt het volk eromheen; dan barst het gejuich los.',
+			'games.battles.stories.gibeon' => 'Vijf koningen trekken op tegen Gibeon. Jozua marcheert de hele nacht, en de zon staat stil tot de overwinning.',
+			'games.battles.stories.kishon' => 'Sisera heeft negenhonderd ijzeren strijdwagens. Debora roept Barak, en de beek Kison sleurt de wagens mee.',
+			'games.battles.stories.gideon' => 'Ze waren met tweeëndertigduizend; de HEER houdt er maar driehonderd over, met ramshoorns, kruiken en fakkels.',
+			'games.battles.stories.jonathan' => 'Slechts twee mannen beklimmen de rots naar de post van de Filistijnen. Niets belet de HEER te redden, met velen of met weinigen.',
+			'games.battles.stories.goliath' => 'Al veertig dagen daagt een reus het leger van Israël uit, en niemand durft te gaan. Een jonge herder stapt naar voren met zijn slinger.',
+			'games.battles.stories.jehoshaphat' => 'Drie legers trekken op tegen Juda. De koning zet de zangers voor de soldaten, en zij loven de HEER.',
+			'games.battles.stories.nehemiah' => 'De vijanden willen het werk stilleggen. Iedereen bouwt met de ene hand en houdt in de andere zijn wapen.',
+			'games.battles.fight' => 'Strijden',
+			'games.battles.again' => 'Opnieuw strijden',
+			'games.battles.next' => 'Volgende veldslag',
+			'games.battles.map' => 'Kaart bekijken',
+			'games.battles.soon' => 'Binnenkort',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} van ${total}',
+			'games.battles.lockedText' => ({required Object name}) => 'Win eerst ‘${name}’.',
+			'games.battles.soonText' => 'Deze veldslag komt binnenkort.',
+			'games.battles.openLabel' => ({required Object name}) => '${name}, veldslag om te voeren',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}, veldslag gewonnen',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}, veldslag vergrendeld',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}, binnenkort',
+			'games.battles.amalek.opening' => 'Mozes klimt de heuvel op…',
+			'games.battles.amalek.how' => 'Leg aan elke kant een vinger om Mozes’ handen op te heffen. Een opgeheven hand laat Israël oprukken; een gezakte hand laat Amalek naderen. Laat een arm rusten voordat hij zakt.',
+			'games.battles.amalek.start' => 'De heuvel op',
+			'games.battles.amalek.hold' => 'Houd aan elke kant een vinger',
+			'games.battles.amalek.rest' => 'De arm verslapt: laat hem even los',
+			'games.battles.amalek.spent' => 'Deze arm kan niet meer',
+			'games.battles.amalek.chargeLeft' => 'Amalek stormt links',
+			'games.battles.amalek.chargeRight' => 'Amalek stormt rechts',
+			'games.battles.amalek.last' => 'Laatste aanval: hef beide handen op!',
+			'games.battles.amalek.broken' => 'De linie wijkt, Jozua verzamelt haar',
+			'games.battles.amalek.upheld' => 'Aäron en Chur ondersteunen zijn handen',
+			'games.battles.amalek.day' => 'De zon zakt, houd vol tot ze ondergaat',
+			'games.battles.amalek.leftHand' => 'Mozes’ linkerhand',
+			'games.battles.amalek.rightHand' => 'Mozes’ rechterhand',
+			'games.battles.amalek.won' => 'Amalek is verslagen',
+			'games.battles.amalek.lost' => 'Hef je handen weer op',
+			'games.battles.amalek.lostText' => 'Zijn handen werden zwaar en Israël week terug. Laat de ene arm rusten terwijl de andere volhoudt.',
+			'games.battles.jericho.opening' => 'De dag breekt aan boven Jericho…',
+			'games.battles.jericho.how' => 'Tik op het scherm als een gouden noot de cirkel bereikt: de zeven ramshoorns klinken samen. Houd je vinger op een lange noot. Raak tijdens de stilte niets aan.',
+			'games.battles.jericho.start' => 'Op weg gaan',
+			'games.battles.jericho.touch' => 'Tik als de noot de cirkel bereikt',
+			'games.battles.jericho.hold' => 'Houd je vinger tot het einde',
+			'games.battles.jericho.silence' => 'Stilte: geen woord',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => 'Ronde ${n} van ${total}',
+			'games.battles.jericho.seventh' => 'Zevende ronde',
+			'games.battles.jericho.spoke' => 'Sst! Geen woord',
+			'games.battles.jericho.tooSoon' => 'Wacht op het bevel van Jozua',
+			'games.battles.jericho.wait' => 'Geen geluid… wacht op Jozua',
+			'games.battles.jericho.shout' => 'Juich! Houd je vinger vast',
+			'games.battles.jericho.broken' => 'De hoorns klinken niet meer samen',
+			'games.battles.jericho.unison' => 'De samenklank van de hoorns',
+			'games.battles.jericho.sound' => 'Op de ramshoorn blazen',
+			'games.battles.jericho.won' => 'De muur is gevallen',
+			'games.battles.jericho.lost' => 'Vind de pas terug',
+			'games.battles.jericho.lostText' => 'De hoorns klonken niet meer samen. Luister naar de stap van het volk en blaas mee.',
+			'games.battles.goliath.opening' => 'De twee legers staan tegenover elkaar…',
+			'games.battles.goliath.how' => 'Kies vijf gladde stenen. Houd dan je vinger op het scherm om de slinger te draaien, richt op het voorhoofd van de reus en laat los.',
+			'games.battles.goliath.start' => 'Afdalen naar de beek',
+			'games.battles.goliath.choose' => 'Kies vijf gladde stenen',
+			'games.battles.goliath.rough' => 'Deze is ruw: hij zou scheef vliegen',
+			'games.battles.goliath.hold' => 'Houd je vinger op het scherm om de slinger te draaien',
+			'games.battles.goliath.aim' => 'Richt op het voorhoofd en laat los',
+			'games.battles.goliath.dodge' => 'Veeg opzij om de werpspeer te ontwijken',
+			'games.battles.goliath.shield' => 'Het schild! Wacht tot het opzij gaat',
+			'games.battles.goliath.armour' => 'Het harnas! Richt op het voorhoofd',
+			'games.battles.goliath.missed' => 'Mis',
+			'games.battles.goliath.hit' => 'Raak! Ga ergens anders staan als hij gooit',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: 'Je hebt nog één steen', other: 'Je hebt nog ${n} stenen', ), 
+			'games.battles.goliath.won' => 'Goliat is gevallen',
+			'games.battles.goliath.lost' => 'Sta op, David',
+			'games.battles.goliath.lostStones' => 'Geen stenen meer',
+			'games.battles.goliath.lostText' => 'De HEER redt niet door zwaard of speer. Pak je slinger weer op.',
+			'games.battles.goliath.again' => 'Goliat trotseren',
+			'games.battles.pause' => 'Pauzeren',
+			'games.battles.mute' => 'Geluid uitzetten',
+			'games.battles.unmute' => 'Geluid aanzetten',
+			'games.battles.paused' => 'Gepauzeerd',
+			'games.battles.resume' => 'Hervatten',
+			'games.battles.unsupported' => 'Dit spel werkt niet op deze telefoon',
+			'games.battles.unsupportedText' => ({required Object game}) => 'De grafische chip kan dit decor niet in 3D tekenen. ‘${game}’ werkt overal.',
+			'games.battles.openOther' => ({required Object game}) => '‘${game}’ openen',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('nl'))(n, one: '${n} hartje', other: '${n} hartjes', ), 
 			'sheetImport.title' => 'Importeren uit Excel',
 			'sheetImport.intro' => 'Vul je voorbije dagen in één keer in: een Excel-bestand, één rij per dag. Een dag die al een rapport heeft, wordt nooit vervangen.',
@@ -10196,6 +10487,8 @@ extension on TranslationsNl {
 			'tour.steps.hymnsBook.title' => 'Het liedboek',
 			'tour.steps.hymnsBook.text' => 'Veeg over de omslag of tik op de naam om van liedboek te wisselen. Alles werkt offline.',
 			'tour.steps.hymnsNumber.title' => 'Naar nummer gaan',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.hymnsNumber.text' => 'Typ het nummer dat in de dienst werd aangekondigd, en het lied opent.',
 			'tour.steps.hymnsSearch.title' => 'Zoeken',
 			'tour.steps.hymnsSearch.text' => 'Vind een lied via de titel of een paar woorden uit de tekst.',

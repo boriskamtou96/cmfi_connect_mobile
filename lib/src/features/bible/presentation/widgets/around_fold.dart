@@ -123,7 +123,7 @@ class AroundFolding extends HookWidget {
         excluding: !shown,
         child: SizeTransition(
           sizeFactor: sizeFactor,
-          axisAlignment: -1,
+          alignment: AlignmentDirectional.topStart,
           child: FadeTransition(opacity: opacity, child: child),
         ),
       ),

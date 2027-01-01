@@ -1,0 +1,492 @@
+{
+ "fr": {
+  "source": "Louis Segond 1910",
+  "amalek": {
+   "rule": {
+    "ref": "Exode 17.11",
+    "text": "Lorsque Moïse élevait sa main, Israël était le plus fort; et lorsqu’il baissait sa main, Amalek était le plus fort."
+   },
+   "stone": {
+    "ref": "Exode 17.12",
+    "text": "Les mains de Moïse étant fatiguées, ils prirent une pierre qu’ils placèrent sous lui, et il s’assit dessus. Aaron et Hur soutenaient ses mains, l’un d’un côté, l’autre de l’autre; et ses mains restèrent fermes jusqu’au coucher du soleil."
+   },
+   "keep": {
+    "ref": "Exode 17.15",
+    "text": "Moïse bâtit un autel, et lui donna pour nom: l’Éternel ma bannière."
+   }
+  },
+  "jericho": {
+   "rule": {
+    "ref": "Josué 6.4",
+    "text": "Sept sacrificateurs porteront devant l’arche sept trompettes retentissantes; le septième jour, vous ferez sept fois le tour de la ville; et les sacrificateurs sonneront des trompettes."
+   },
+   "silence": {
+    "ref": "Josué 6.10",
+    "text": "Josué avait donné cet ordre au peuple: Vous ne crierez point, vous ne ferez point entendre votre voix, et il ne sortira pas un mot de votre bouche jusqu’au jour où je vous dirai: Poussez des cris! Alors vous pousserez des cris."
+   },
+   "keep": {
+    "ref": "Josué 6.16",
+    "text": "A la septième fois, comme les sacrificateurs sonnaient des trompettes, Josué dit au peuple: Poussez des cris, car l’Éternel vous a livré la ville!"
+   }
+  },
+  "goliath": {
+   "stones": {
+    "ref": "1 Samuel 17.40",
+    "text": "Il prit en main son bâton, choisit dans le torrent cinq pierres polies, et les mit dans sa gibecière de berger et dans sa poche. Puis, sa fronde à la main, il s’avança contre le Philistin."
+   },
+   "answer": {
+    "ref": "1 Samuel 17.45",
+    "text": "David dit au Philistin: Tu marches contre moi avec l’épée, la lance et le javelot; et moi, je marche contre toi au nom de l’Éternel des armées, du Dieu de l’armée d’Israël, que tu as insultée."
+   },
+   "fall": {
+    "ref": "1 Samuel 17.49",
+    "text": "Il mit la main dans sa gibecière, y prit une pierre, et la lança avec sa fronde; il frappa le Philistin au front, et la pierre s’enfonça dans le front du Philistin, qui tomba le visage contre terre."
+   },
+   "keep": {
+    "ref": "1 Samuel 17.47",
+    "text": "Et toute cette multitude saura que ce n’est ni par l’épée ni par la lance que l’Éternel sauve. Car la victoire appartient à l’Éternel. Et il vous livre entre nos mains."
+   }
+  }
+ },
+ "en": {
+  "source": "World English Bible",
+  "amalek": {
+   "rule": {
+    "ref": "Exodus 17:11",
+    "text": "When Moses held up his hand, Israel prevailed. When he let down his hand, Amalek prevailed."
+   },
+   "stone": {
+    "ref": "Exodus 17:12",
+    "text": "But Moses’ hands were heavy; so they took a stone, and put it under him, and he sat on it. Aaron and Hur held up his hands, the one on the one side, and the other on the other side. His hands were steady until sunset."
+   },
+   "keep": {
+    "ref": "Exodus 17:15",
+    "text": "Moses built an altar, and called its name “The LORD our Banner”."
+   }
+  },
+  "jericho": {
+   "rule": {
+    "ref": "Joshua 6:4",
+    "text": "Seven priests shall bear seven trumpets of rams’ horns before the ark. On the seventh day, you shall march around the city seven times, and the priests shall blow the trumpets."
+   },
+   "silence": {
+    "ref": "Joshua 6:10",
+    "text": "Joshua commanded the people, saying, “You shall not shout nor let your voice be heard, neither shall any word proceed out of your mouth until the day I tell you to shout. Then you shall shout.”"
+   },
+   "keep": {
+    "ref": "Joshua 6:16",
+    "text": "At the seventh time, when the priests blew the trumpets, Joshua said to the people, Shout, for the LORD has given you the city!"
+   }
+  },
+  "goliath": {
+   "stones": {
+    "ref": "1 Samuel 17:40",
+    "text": "He took his staff in his hand, and chose for himself five smooth stones out of the brook, and put them in the pouch of his shepherd’s bag which he had. His sling was in his hand; and he came near to the Philistine."
+   },
+   "answer": {
+    "ref": "1 Samuel 17:45",
+    "text": "Then David said to the Philistine, You come to me with a sword, with a spear, and with a javelin; but I come to you in the name of the LORD of Armies, the God of the armies of Israel, whom you have defied."
+   },
+   "fall": {
+    "ref": "1 Samuel 17:49",
+    "text": "David put his hand in his bag, took a stone and slung it, and struck the Philistine in his forehead. The stone sank into his forehead, and he fell on his face to the earth."
+   },
+   "keep": {
+    "ref": "1 Samuel 17:47",
+    "text": "and that all this assembly may know that the LORD doesn’t save with sword and spear; for the battle is the LORD’s, and he will give you into our hand."
+   }
+  }
+ },
+ "de": {
+  "source": "Lutherbibel 1912",
+  "amalek": {
+   "rule": {
+    "ref": "2. Mose 17,11",
+    "text": "Und wenn Mose seine Hand emporhielt, siegte Israel; wenn er aber seine Hand niederließ, siegte Amalek."
+   },
+   "stone": {
+    "ref": "2. Mose 17,12",
+    "text": "Aber die Hände Mose's wurden schwer; darum nahmen sie einen Stein und legten ihn unter ihn, daß er sich daraufsetzte. Aaron aber und Hur stützten ihm seine Hände, auf jeglicher Seite einer. Also blieben seine Hände fest, bis die Sonne unterging."
+   },
+   "keep": {
+    "ref": "2. Mose 17,15",
+    "text": "Und Mose baute einen Altar und hieß ihn: Der HERR ist mein Panier."
+   }
+  },
+  "jericho": {
+   "rule": {
+    "ref": "Josua 6,4",
+    "text": "Und laß sieben Priester sieben Posaunen des Halljahrs tragen vor der Lade her, und am siebenten Tage geht siebenmal um die Stadt, und laß die Priester die Posaunen blasen."
+   },
+   "silence": {
+    "ref": "Josua 6,10",
+    "text": "Josua aber gebot dem Volk und sprach: Ihr sollt kein Feldgeschrei machen noch eure Stimme hören lassen, noch soll ein Wort aus eurem Munde gehen bis auf den Tag, da ich zu euch sagen werde: Macht ein Feldgeschrei! so macht dann ein Feldgeschrei."
+   },
+   "keep": {
+    "ref": "Josua 6,16",
+    "text": "Und beim siebentenmal, da die Priester die Posaunen bliesen, sprach Josua zum Volk: Macht ein Feldgeschrei; denn der HERR hat euch die Stadt gegeben."
+   }
+  },
+  "goliath": {
+   "stones": {
+    "ref": "1. Samuel 17,40",
+    "text": "und nahm seinen Stab in seine Hand und erwählte fünf glatte Steine aus dem Bach und tat sie in seine Hirtentasche, die er hatte, und in den Sack und nahm die Schleuder in seine Hand und machte sich zu dem Philister."
+   },
+   "answer": {
+    "ref": "1. Samuel 17,45",
+    "text": "David aber sprach zu dem Philister: Du kommst zu mir mit Schwert, Spieß und Schild; ich aber komme zu dir im Namen des HERRN Zebaoth, des Gottes des Heeres Israels, das du gehöhnt hast."
+   },
+   "fall": {
+    "ref": "1. Samuel 17,49",
+    "text": "Und David tat seine Hand in die Tasche und nahm einen Stein daraus und schleuderte und traf den Philister an seine Stirn, daß der Stein in seine Stirn fuhr und er zur Erde fiel auf sein Angesicht."
+   },
+   "keep": {
+    "ref": "1. Samuel 17,47",
+    "text": "und daß alle diese Gemeinde innewerde, daß der HERR nicht durch Schwert noch Spieß hilft; denn der Streit ist des HERRN, und er wird euch geben in unsre Hände."
+   }
+  }
+ },
+ "es": {
+  "source": "Reina-Valera 1909",
+  "amalek": {
+   "rule": {
+    "ref": "Éxodo 17:11",
+    "text": "Y sucedía que cuando alzaba Moisés su mano, Israel prevalecía; mas cuando él bajaba su mano, prevalecía Amalec."
+   },
+   "stone": {
+    "ref": "Éxodo 17:12",
+    "text": "Y las manos de Moisés estaban pesadas; por lo que tomaron una piedra, y pusiéronla debajo de él, y se sentó sobre ella: y Aarón y Hur sustentaban sus manos, el uno de una parte y el otro de otra; así hubo en sus manos firmeza hasta que se puso el sol."
+   },
+   "keep": {
+    "ref": "Éxodo 17:15",
+    "text": "Y Moisés edificó un altar, y llamó su nombre Jehová-nissi."
+   }
+  },
+  "jericho": {
+   "rule": {
+    "ref": "Josué 6:4",
+    "text": "Y siete sacerdotes llevarán siete bocinas de cuernos de carneros delante del arca; y al séptimo día daréis siete vueltas á la ciudad, y los sacerdotes tocarán las bocinas."
+   },
+   "silence": {
+    "ref": "Josué 6:10",
+    "text": "Y Josué mandó al pueblo, diciendo: Vosotros no daréis grita, ni se oirá vuestra voz, ni saldrá palabra de vuestra boca, hasta el día que yo os diga: Gritad: entonces daréis grita."
+   },
+   "keep": {
+    "ref": "Josué 6:16",
+    "text": "Y como los sacerdotes hubieron tocado las bocinas la séptima vez, Josué dijo al pueblo: Dad grita, porque Jehová os ha entregado la ciudad."
+   }
+  },
+  "goliath": {
+   "stones": {
+    "ref": "1 Samuel 17:40",
+    "text": "Tomó su cayado en su mano, y escogióse cinco piedras lisas del arroyo, y púsolas en el saco pastoril y en el zurrón que traía, y con su honda en su mano vase hacia el Filisteo."
+   },
+   "answer": {
+    "ref": "1 Samuel 17:45",
+    "text": "Entonces dijo David al Filisteo: Tú vienes á mí con espada y lanza y escudo; mas yo vengo á ti en el nombre de Jehová de los ejércitos, el Dios de los escuadrones de Israel, que tú has provocado."
+   },
+   "fall": {
+    "ref": "1 Samuel 17:49",
+    "text": "Y metiendo David su mano en el saco, tomó de allí una piedra, y tirósela con la honda, é hirió al Filisteo en la frente: y la piedra quedó hincada en la frente, y cayó en tierra sobre su rostro."
+   },
+   "keep": {
+    "ref": "1 Samuel 17:47",
+    "text": "Y sabrá toda esta congregación que Jehová no salva con espada y lanza; porque de Jehová es la guerra, y él os entregará en nuestras manos."
+   }
+  }
+ },
+ "ar": {
+  "source": "ترجمة فاندايك",
+  "amalek": {
+   "rule": {
+    "ref": "الخروج 17:11",
+    "text": "وَكَانَ إِذَا رَفَعَ مُوسَى يَدَهُ أَنَّ إِسْرَائِيلَ يَغْلِبُ، وَإِذَا خَفَضَ يَدَهُ أَنَّ عَمَالِيقَ يَغْلِبُ."
+   },
+   "stone": {
+    "ref": "الخروج 17:12",
+    "text": "فَلَمَّا صَارَتْ يَدَا مُوسَى ثَقِيلَتَيْنِ، أَخَذَا حَجَرًا وَوَضَعَاهُ تَحْتَهُ فَجَلَسَ عَلَيْهِ. وَدَعَمَ هَارُونُ وَحُورُ يَدَيْهِ، ٱلْوَاحِدُ مِنْ هُنَا وَٱلْآخَرُ مِنْ هُنَاكَ. فَكَانَتْ يَدَاهُ ثَابِتَتَيْنِ إِلَى غُرُوبِ ٱلشَّمْسِ."
+   },
+   "keep": {
+    "ref": "الخروج 17:15",
+    "text": "فَبَنَى مُوسَى مَذْبَحًا وَدَعَا ٱسْمَهُ «يَهْوَهْ نِسِّي»."
+   }
+  },
+  "jericho": {
+   "rule": {
+    "ref": "يشوع 6:4",
+    "text": "وَسَبْعَةُ كَهَنَةٍ يَحْمِلُونَ أَبْوَاقَ ٱلْهُتَافِ ٱلسَّبْعَةَ أَمَامَ ٱلتَّابُوتِ. وَفِي ٱلْيَوْمِ ٱلسَّابِعِ تَدُورُونَ دَائِرَةَ ٱلْمَدِينَةِ سَبْعَ مَرَّاتٍ، وَٱلْكَهَنَةُ يَضْرِبُونَ بِٱلْأَبْوَاقِ."
+   },
+   "silence": {
+    "ref": "يشوع 6:10",
+    "text": "وَأَمَرَ يَشُوعُ ٱلشَّعْبَ قَائِلًا: «لَا تَهْتِفُوا وَلَا تُسَمِّعُوا صَوْتَكُمْ، وَلَا تَخْرُجْ مِنْ أَفْوَاهِكُمْ كَلِمَةٌ حَتَّى يَوْمَ أَقُولُ لَكُمُ: ٱهْتِفُوا. فَتَهْتِفُونَ»."
+   },
+   "keep": {
+    "ref": "يشوع 6:16",
+    "text": "وَكَانَ فِي ٱلْمَرَّةِ ٱلسَّابِعَةِ عِنْدَمَا ضَرَبَ ٱلْكَهَنَةُ بِٱلْأَبْوَاقِ أَنَّ يَشُوعَ قَالَ لِلشَّعْبِ: ٱهْتِفُوا، لِأَنَّ ٱلرَّبَّ قَدْ أَعْطَاكُمُ ٱلْمَدِينَةَ."
+   }
+  },
+  "goliath": {
+   "stones": {
+    "ref": "صموئيل الأول 17:40",
+    "text": "وَأَخَذَ عَصَاهُ بِيَدِهِ، وَٱنْتَخَبَ لَهُ خَمْسَةَ حِجَارَةٍ مُلْسٍ مِنَ ٱلْوَادِي وَجَعَلَهَا فِي كِنْفِ ٱلرُّعَاةِ ٱلَّذِي لَهُ، أَيْ فِي ٱلْجِرَابِ، وَمِقْلَاعَهُ بِيَدِهِ وَتَقَدَّمَ نَحْوَ ٱلْفِلِسْطِينِيِّ."
+   },
+   "answer": {
+    "ref": "صموئيل الأول 17:45",
+    "text": "فَقَالَ دَاوُدُ لِلْفِلِسْطِينِيِّ: أَنْتَ تَأْتِي إِلَيَّ بِسَيْفٍ وَبِرُمْحٍ وَبِتُرْسٍ، وَأَنَا آتِي إِلَيْكَ بِٱسْمِ رَبِّ ٱلْجُنُودِ إِلَهِ صُفُوفِ إِسْرَائِيلَ ٱلَّذِينَ عَيَّرْتَهُمْ."
+   },
+   "fall": {
+    "ref": "صموئيل الأول 17:49",
+    "text": "وَمَدَّ دَاوُدُ يَدَهُ إِلَى ٱلْكِنْفِ وَأَخَذَ مِنْهُ حَجَرًا وَرَمَاهُ بِٱلْمِقْلَاعِ، وَضَرَبَ ٱلْفِلِسْطِينِيَّ فِي جِبْهَتِهِ، فَٱرْتَزَّ ٱلْحَجَرُ فِي جِبْهَتِهِ، وَسَقَطَ عَلَى وَجْهِهِ إِلَى ٱلْأَرْضِ."
+   },
+   "keep": {
+    "ref": "صموئيل الأول 17:47",
+    "text": "وَتَعْلَمُ هَذِهِ ٱلْجَمَاعَةُ كُلُّهَا أَنَّهُ لَيْسَ بِسَيْفٍ وَلَا بِرُمْحٍ يُخَلِّصُ ٱلرَّبُّ، لِأَنَّ ٱلْحَرْبَ لِلرَّبِّ وَهُوَ يَدْفَعُكُمْ لِيَدِنَا."
+   }
+  }
+ },
+ "zh": {
+  "source": "和合本",
+  "amalek": {
+   "rule": {
+    "ref": "出埃及记 17:11",
+    "text": "摩西何时举手，以色列人就得胜，何时垂手，亚玛力人就得胜。"
+   },
+   "stone": {
+    "ref": "出埃及记 17:12",
+    "text": "但摩西的手发沉，他们就搬石头来，放在他以下，他就坐在上面。亚伦与户珥扶着他的手，一个在这边，一个在那边，他的手就稳住，直到日落的时候。"
+   },
+   "keep": {
+    "ref": "出埃及记 17:15",
+    "text": "摩西筑了一座坛，起名叫「耶和华尼西」。"
+   }
+  },
+  "jericho": {
+   "rule": {
+    "ref": "约书亚记 6:4",
+    "text": "七个祭司要拿七个羊角走在约柜前。到第七日，你们要绕城七次，祭司也要吹角。"
+   },
+   "silence": {
+    "ref": "约书亚记 6:10",
+    "text": "约书亚吩咐百姓说：「你们不可呼喊，不可出声，连一句话也不可出你们的口，等到我吩咐你们呼喊的日子，那时才可以呼喊。」"
+   },
+   "keep": {
+    "ref": "约书亚记 6:16",
+    "text": "到了第七次，祭司吹角的时候，约书亚吩咐百姓说：呼喊吧，因为耶和华已经把城交给你们了！"
+   }
+  },
+  "goliath": {
+   "stones": {
+    "ref": "撒母耳记上 17:40",
+    "text": "他手中拿杖，又在溪中挑选了五块光滑石子，放在袋里，就是牧人带的囊里；手中拿着甩石的机弦，就去迎那非利士人。"
+   },
+   "answer": {
+    "ref": "撒母耳记上 17:45",
+    "text": "大卫对非利士人说：你来攻击我，是靠着刀枪和铜戟；我来攻击你，是靠着万军之耶和华的名，就是你所怒骂带领以色列军队的 神。"
+   },
+   "fall": {
+    "ref": "撒母耳记上 17:49",
+    "text": "大卫用手从囊中掏出一块石子来，用机弦甩去，打中非利士人的额，石子进入额内，他就仆倒，面伏于地。"
+   },
+   "keep": {
+    "ref": "撒母耳记上 17:47",
+    "text": "又使这众人知道耶和华使人得胜，不是用刀用枪，因为争战的胜败全在乎耶和华。他必将你们交在我们手里。"
+   }
+  }
+ },
+ "hi": {
+  "source": "Indian Revised Version, © 2017–2019 Bridge Connectivity Solutions, CC BY-SA 4.0",
+  "amalek": {
+   "rule": {
+    "ref": "निर्गमन 17:11",
+    "text": "और जब तक मूसा अपना हाथ उठाए रहता था तब तक तो इस्राएल प्रबल होता था; परन्तु जब जब वह उसे नीचे करता तब-तब अमालेक प्रबल होता था।"
+   },
+   "stone": {
+    "ref": "निर्गमन 17:12",
+    "text": "और जब मूसा के हाथ भर गए, तब उन्होंने एक पत्थर लेकर मूसा के नीचे रख दिया, और वह उस पर बैठ गया, और हारून और हूर एक-एक ओर में उसके हाथों को सम्भाले रहे; और उसके हाथ सूर्यास्त तक स्थिर रहे।"
+   },
+   "keep": {
+    "ref": "निर्गमन 17:15",
+    "text": "तब मूसा ने एक वेदी बनाकर उसका नाम ‘यहोवा निस्सी’ रखा।"
+   }
+  },
+  "jericho": {
+   "rule": {
+    "ref": "यहोशू 6:4",
+    "text": "और सात याजक सन्दूक के आगे-आगे मेढ़ों के सींगों के सात नरसिंगे लिए हुए चलें; फिर सातवें दिन तुम नगर के चारों ओर सात बार घूमना, और याजक भी नरसिंगे फूँकते चलें।"
+   },
+   "silence": {
+    "ref": "यहोशू 6:10",
+    "text": "और यहोशू ने लोगों को आज्ञा दी, “जब तक मैं तुम्हें जयजयकार करने की आज्ञा न दूँ, तब तक जयजयकार न करना, और न तुम्हारा कोई शब्द सुनने में आए, न कोई बात तुम्हारे मुँह से निकलने पाए; आज्ञा पाते ही जयजयकार करना।”"
+   },
+   "keep": {
+    "ref": "यहोशू 6:16",
+    "text": "तब सातवीं बार जब याजक नरसिंगे फूँकते थे, तब यहोशू ने लोगों से कहा, जयजयकार करो; क्योंकि यहोवा ने यह नगर तुम्हें दे दिया है।"
+   }
+  },
+  "goliath": {
+   "stones": {
+    "ref": "1 शमूएल 17:40",
+    "text": "तब उसने अपनी लाठी हाथ में ली और नदी में से पाँच चिकने पत्थर छाँटकर अपनी चरवाही की थैली, अर्थात् अपने झोले में रखे; और अपना गोफन हाथ में लेकर पलिश्ती के निकट गया।"
+   },
+   "answer": {
+    "ref": "1 शमूएल 17:45",
+    "text": "दाऊद ने पलिश्ती से कहा, तू तो तलवार और भाला और सांग लिए हुए मेरे पास आता है; परन्तु मैं सेनाओं के यहोवा के नाम से तेरे पास आता हूँ, जो इस्राएली सेना का परमेश्वर है, और उसी को तूने ललकारा है।"
+   },
+   "fall": {
+    "ref": "1 शमूएल 17:49",
+    "text": "फिर दाऊद ने अपनी थैली में हाथ डालकर उसमें से एक पत्थर निकाला, और उसे गोफन में रखकर पलिश्ती के माथे पर ऐसा मारा कि पत्थर उसके माथे के भीतर घुस गया, और वह भूमि पर मुँह के बल गिर पड़ा।"
+   },
+   "keep": {
+    "ref": "1 शमूएल 17:47",
+    "text": "और यह समस्त मण्डली जान लेगी कि यहोवा तलवार या भाले के द्वारा जयवन्त नहीं करता, इसलिए कि संग्राम तो यहोवा का है, और वही तुम्हें हमारे हाथ में कर देगा।"
+   }
+  }
+ },
+ "pt": {
+  "source": "Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, CC BY 3.0",
+  "amalek": {
+   "rule": {
+    "ref": "Êxodo 17:11",
+    "text": "E sucedia que quando erguia Moisés sua mão, Israel prevalecia; mas quando ele baixava sua mão, prevalecia Amaleque."
+   },
+   "stone": {
+    "ref": "Êxodo 17:12",
+    "text": "E as mãos de Moisés estavam pesadas; pelo que tomaram uma pedra, e puseram-na debaixo dele, e se sentou sobre ela; e Arão e Hur sustentavam suas mãos, o um de uma parte e o outro de outra; assim houve em suas mãos firmeza até que se pôs o sol."
+   },
+   "keep": {
+    "ref": "Êxodo 17:15",
+    "text": "E Moisés edificou um altar, e chamou seu nome O SENHOR é minha bandeira."
+   }
+  },
+  "jericho": {
+   "rule": {
+    "ref": "Josué 6:4",
+    "text": "E sete sacerdotes levarão sete trombetas de chifres de carneiros diante da arca; e ao sétimo dia dareis sete voltas à cidade, e os sacerdotes tocarão as trombetas."
+   },
+   "silence": {
+    "ref": "Josué 6:10",
+    "text": "E Josué mandou ao povo, dizendo: Vós não dareis grito, nem se ouvirá vossa voz, nem sairá palavra de vossa boca, até o dia que eu vos diga: Gritai: então dareis grito."
+   },
+   "keep": {
+    "ref": "Josué 6:16",
+    "text": "E quando os sacerdotes tocaram as trombetas pela sétima vez, Josué disse ao povo: Gritai, porque o SENHOR vos entregou a cidade."
+   }
+  },
+  "goliath": {
+   "stones": {
+    "ref": "1 Samuel 17:40",
+    "text": "Tomou seu cajado em sua mão, e escolheu para si cinco pedras lisas do ribeiro, e as pôs no saco pastoril e na sacola que trazia, e com sua funda em sua mão foi até o filisteu."
+   },
+   "answer": {
+    "ref": "1 Samuel 17:45",
+    "text": "Então disse Davi ao filisteu: Tu vens a mim com espada e lança e escudo; mas eu venho a ti no nome do SENHOR dos exércitos, o Deus dos esquadrões de Israel, que tu provocaste."
+   },
+   "fall": {
+    "ref": "1 Samuel 17:49",
+    "text": "E metendo Davi sua mão no saco, tomou dali uma pedra, e atirou-a com a funda, e feriu ao filisteu na testa: e a pedra ficou fincada na testa, e caiu em terra sobre seu rosto."
+   },
+   "keep": {
+    "ref": "1 Samuel 17:47",
+    "text": "E saberá toda esta congregação que o SENHOR não salva com espada e lança; porque do SENHOR é la guerra, e ele vos entregará em nossas mãos."
+   }
+  }
+ },
+ "sw": {
+  "source": "Neno: Maandiko Matakatifu, © 2018, 2024 Biblica, Inc., CC BY-SA 4.0",
+  "amalek": {
+   "rule": {
+    "ref": "Kutoka 17:11",
+    "text": "Ikawa wakati wote Musa alipokuwa amenyanyua mikono yake, Waisraeli walikuwa wakishinda, lakini kila aliposhusha mikono yake Waamaleki walishinda."
+   },
+   "stone": {
+    "ref": "Kutoka 17:12",
+    "text": "Mikono ya Musa ilipochoka, wakachukua jiwe na kumpa alikalie. Haruni na Huri wakaishikilia juu mikono ya Musa, mmoja upande huu na mwingine upande huu. Wakaitegemeza mikono yake ikabaki thabiti hadi jua lilipozama."
+   },
+   "keep": {
+    "ref": "Kutoka 17:15",
+    "text": "Musa akajenga madhabahu na kuiita Yehova Nisi."
+   }
+  },
+  "jericho": {
+   "rule": {
+    "ref": "Yoshua 6:4",
+    "text": "Uwe na makuhani saba wakibeba mabaragumu ya pembe za kondoo dume mbele ya Sanduku. Siku ya saba, mzunguke mji mara saba, nao makuhani wakipiga baragumu hizo."
+   },
+   "silence": {
+    "ref": "Yoshua 6:10",
+    "text": "Bali Yoshua alikuwa amewaagiza watu, “Msipige ukelele wa vita; msipaze sauti zenu, wala kusema neno lolote hadi siku ile nitakayowaambia mpige kelele. Ndipo mtapiga kelele!”"
+   },
+   "keep": {
+    "ref": "Yoshua 6:16",
+    "text": "Walipouzunguka mara ya saba, makuhani walipiga baragumu kwa sauti kubwa, naye Yoshua akawaamuru watu akisema, Pigeni kelele! Kwa maana Mwenyezi Mungu amewapa mji huu!"
+   }
+  },
+  "goliath": {
+   "stones": {
+    "ref": "1 Samweli 17:40",
+    "text": "Kisha akachukua fimbo yake mkononi, akachagua mawe laini matano katika kijito, akayaweka kwenye kifuko ndani ya mfuko wake wa kichungaji, akiwa na kombeo yake mkononi mwake, akamkaribia yule Mfilisti."
+   },
+   "answer": {
+    "ref": "1 Samweli 17:45",
+    "text": "Daudi akamwambia yule Mfilisti. Wewe unanijia na upanga, mkuki na fumo, lakini mimi ninakujia kwa jina la Mwenyezi Mungu, Mungu wa majeshi ya mbinguni, Mungu wa majeshi ya Israeli, ambaye wewe umemtukana."
+   },
+   "fall": {
+    "ref": "1 Samweli 17:49",
+    "text": "Daudi akatia mkono wake mfukoni na kuchukua jiwe, akalirusha kwa kombeo, nalo likampiga yule Mfilisti kwenye paji la uso. Lile jiwe likaingia kipajini mwa uso, akaanguka kifudifudi."
+   },
+   "keep": {
+    "ref": "1 Samweli 17:47",
+    "text": "Wale wote waliokusanyika hapa watajua kuwa Mwenyezi Mungu haokoi kwa upanga wala kwa mkuki; kwa kuwa vita ni vya Mwenyezi Mungu, naye atawatia ninyi wote mikononi mwetu."
+   }
+  }
+ },
+ "ru": {
+  "source": "Синодальный перевод",
+  "amalek": {
+   "rule": {
+    "ref": "Исход 17:11",
+    "text": "И когда Моисей поднимал руки свои, одолевал Израиль, а когда опускал руки свои, одолевал Амалик."
+   },
+   "stone": {
+    "ref": "Исход 17:12",
+    "text": "но руки Моисеевы отяжелели, и тогда взяли камень и подложили под него, и он сел на нем, Аарон же и Ор поддерживали руки его, один с одной, а другой с другой стороны. И были руки его подняты до захождения солнца."
+   },
+   "keep": {
+    "ref": "Исход 17:15",
+    "text": "И устроил Моисей жертвенник Господу и нарек ему имя: Иегова Нисси."
+   }
+  },
+  "jericho": {
+   "rule": {
+    "ref": "Иисус Навин 6:3",
+    "text": "и семь священников пусть несут семь труб юбилейных пред ковчегом; а в седьмой день обойдите вокруг города семь раз, и священники пусть трубят трубами."
+   },
+   "silence": {
+    "ref": "Иисус Навин 6:9",
+    "text": "Народу же Иисус дал повеление и сказал: не восклицайте и не давайте слышать голоса вашего, и чтобы слово не выходило из уст ваших до того дня, доколе я не скажу вам: “воскликните!” и тогда воскликните."
+   },
+   "keep": {
+    "ref": "Иисус Навин 6:15",
+    "text": "Когда в седьмой раз священники трубили трубами, Иисус сказал народу: воскликните, ибо Господь предал вам город!"
+   }
+  },
+  "goliath": {
+   "stones": {
+    "ref": "1-я Царств 17:40",
+    "text": "И взял посох свой в руку свою, и выбрал себе пять гладких камней из ручья, и положил их в пастушескую сумку, которая была с ним; и с сумкою и с пращею в руке своей выступил против Филистимлянина."
+   },
+   "answer": {
+    "ref": "1-я Царств 17:45",
+    "text": "А Давид отвечал Филистимлянину: ты идешь против меня с мечом и копьем и щитом, а я иду против тебя во имя Господа Саваофа, Бога воинств Израильских, которые ты поносил."
+   },
+   "fall": {
+    "ref": "1-я Царств 17:49",
+    "text": "И опустил Давид руку свою в сумку и взял оттуда камень, и бросил из пращи и поразил Филистимлянина в лоб, так что камень вонзился в лоб его, и он упал лицем на землю."
+   },
+   "keep": {
+    "ref": "1-я Царств 17:47",
+    "text": "и узнает весь этот сонм, что не мечом и копьем спасает Господь, ибо это война Господа, и Он предаст вас в руки наши."
+   }
+  }
+ }
+}

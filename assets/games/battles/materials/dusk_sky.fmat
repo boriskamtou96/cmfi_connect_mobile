@@ -1,0 +1,48 @@
+// From the afternoon to the going down of the sun (Exodus 17.12): it sinks in
+// front of us, over the mountains of Sinai. `sun`: where it is, and how far
+// the day has gone, from 0 to 1.
+material {
+  name: "DuskSky",
+  parameters: [
+    { name: "t", type: float, default: 0.0 },
+    { name: "sun", type: vec4, default: [0.0, 0.5, -1.0, 0.0] },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+}
+
+sky {
+  vec3 Sky(vec3 direction) {
+    float t = material_params.t;
+    float day = material_params.sun.w;
+    vec3 d = normalize(direction);
+    vec3 s = normalize(material_params.sun.xyz);
+    float h = max(d.y, 0.0);
+    float near = max(dot(d, s), 0.0);
+    float gold = smoothstep(0.15, 0.80, day), late = smoothstep(0.72, 1.0, day);
+    // by day pale and blue, then gold, then purple
+    vec3 low = mix(mix(vec3(0.88, 0.80, 0.68), vec3(1.05, 0.62, 0.30), gold), vec3(0.95, 0.36, 0.17), late);
+    vec3 mid = mix(mix(vec3(0.50, 0.66, 0.82), vec3(0.68, 0.55, 0.52), gold), vec3(0.42, 0.24, 0.34), late);
+    vec3 high = mix(mix(vec3(0.17, 0.36, 0.64), vec3(0.16, 0.25, 0.46), gold), vec3(0.055, 0.075, 0.20), late);
+    vec3 c = mix(low, mid, smoothstep(0.0, 0.24, h));
+    c = mix(c, high, smoothstep(0.16, 0.85, h));
+    vec3 fire = mix(vec3(1.0, 0.90, 0.70), vec3(1.0, 0.50, 0.18), gold);
+    c += fire * (0.55 * pow(near, 9.0) + 0.50 * pow(near, 60.0)) * (0.55 + 0.45 * gold) * (1.0 - 0.35 * late);
+    // long clouds, burning underneath when the sun is low
+    vec2 p = d.xz / (h + 0.14);
+    float n1 = texture(foam, p * vec2(0.050, 0.120) + vec2(0.0012, 0.0) * t).b;
+    float n2 = texture(foam, p * vec2(0.15, 0.33) + vec2(0.0028, 0.001) * t + 0.35 * n1).b;
+    float n3 = texture(foam, p * vec2(0.43, 0.95) + vec2(0.005, 0.0) * t).b;
+    float n = n1 * 0.55 + n2 * 0.31 + n3 * 0.16;
+    float cloud = smoothstep(0.49, 0.70, n) * smoothstep(0.02, 0.15, h);
+    float thick = smoothstep(0.54, 0.80, n);
+    vec3 lit = mix(vec3(1.0, 0.95, 0.88), mix(vec3(1.35, 0.72, 0.36), vec3(1.25, 0.42, 0.24), late), gold);
+    vec3 shade = mix(vec3(0.66, 0.68, 0.74), mix(vec3(0.62, 0.40, 0.42), vec3(0.24, 0.14, 0.24), late), gold);
+    c = mix(c, mix(lit, shade, thick * (1.0 - 0.6 * pow(near, 6.0))), cloud * 0.82);
+    // the sun itself
+    float disc = smoothstep(0.99930, 0.99955, near);
+    c += fire * vec3(1.0, 0.92, 0.80) * disc * (1.0 - cloud * 0.55) * 7.0;
+    // the dust of the desert over the horizon
+    c = mix(c, low * 1.02, 0.42 * exp(-h * 15.0));
+    return c;
+  }
+}

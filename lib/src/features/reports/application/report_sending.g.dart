@@ -60,7 +60,7 @@ abstract class _$ReportSending extends $Notifier<SendingSettings> {
   SendingSettings build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<SendingSettings, SendingSettings>;
     final element =
         ref.element
@@ -70,7 +70,7 @@ abstract class _$ReportSending extends $Notifier<SendingSettings> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }
 
@@ -118,7 +118,7 @@ abstract class _$SentReports extends $Notifier<List<SentReport>> {
   List<SentReport> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<List<SentReport>, List<SentReport>>;
     final element =
         ref.element
@@ -128,6 +128,6 @@ abstract class _$SentReports extends $Notifier<List<SentReport>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

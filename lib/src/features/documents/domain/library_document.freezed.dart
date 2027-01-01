@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'library_document.dart';
@@ -9,6 +9,7 @@ part of 'library_document.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -29,16 +30,21 @@ $LibraryFileCopyWith<LibraryFile> get copyWith => _$LibraryFileCopyWithImpl<Libr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryFile&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.name, name) || other.name == name)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+  final _this = this as LibraryFile;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryFile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.sizeBytes, _this.sizeBytes) || other.sizeBytes == _this.sizeBytes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,url,name,kind,sizeBytes);
+int get hashCode {
+  final _this = this as LibraryFile;
+  return Object.hash(runtimeType,_this.id,_this.url,_this.name,_this.kind,_this.sizeBytes);
+}
 
 @override
 String toString() {
-  return 'LibraryFile(id: $id, url: $url, name: $name, kind: $kind, sizeBytes: $sizeBytes)';
+  final _this = this as LibraryFile;
+  return 'LibraryFile(id: ${_this.id}, url: ${_this.url}, name: ${_this.name}, kind: ${_this.kind}, sizeBytes: ${_this.sizeBytes})';
 }
 
 
@@ -67,7 +73,7 @@ class _$LibraryFileCopyWithImpl<$Res>
 /// Create a copy of LibraryFile
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? url = null,Object? name = null,Object? kind = null,Object? sizeBytes = null,}) {
-  return _then(_self.copyWith(
+  return _then(LibraryFile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -237,16 +243,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryFile&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.name, name) || other.name == name)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryFile&&(identical(other.id, id) || other.id == id)&&(identical(other.url, url) || other.url == url)&&(identical(other.name, name) || other.name == name)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,url,name,kind,sizeBytes);
+int get hashCode {
+    return Object.hash(runtimeType,id,url,name,kind,sizeBytes);
+}
 
 @override
 String toString() {
-  return 'LibraryFile(id: $id, url: $url, name: $name, kind: $kind, sizeBytes: $sizeBytes)';
+    return 'LibraryFile(id: $id, url: $url, name: $name, kind: $kind, sizeBytes: $sizeBytes)';
 }
 
 
@@ -310,16 +318,21 @@ $LibraryDocumentCopyWith<LibraryDocument> get copyWith => _$LibraryDocumentCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryDocument&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.file, file) || other.file == file)&&(identical(other.published, published) || other.published == published)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt));
+  final _this = this as LibraryDocument;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryDocument&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.description, _this.description) || other.description == _this.description)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.categorySlug, _this.categorySlug) || other.categorySlug == _this.categorySlug)&&(identical(other.file, _this.file) || other.file == _this.file)&&(identical(other.published, _this.published) || other.published == _this.published)&&(identical(other.publishedAt, _this.publishedAt) || other.publishedAt == _this.publishedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,category,categoryId,categorySlug,file,published,publishedAt);
+int get hashCode {
+  final _this = this as LibraryDocument;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.description,_this.category,_this.categoryId,_this.categorySlug,_this.file,_this.published,_this.publishedAt);
+}
 
 @override
 String toString() {
-  return 'LibraryDocument(id: $id, title: $title, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, file: $file, published: $published, publishedAt: $publishedAt)';
+  final _this = this as LibraryDocument;
+  return 'LibraryDocument(id: ${_this.id}, title: ${_this.title}, description: ${_this.description}, category: ${_this.category}, categoryId: ${_this.categoryId}, categorySlug: ${_this.categorySlug}, file: ${_this.file}, published: ${_this.published}, publishedAt: ${_this.publishedAt})';
 }
 
 
@@ -348,7 +361,7 @@ class _$LibraryDocumentCopyWithImpl<$Res>
 /// Create a copy of LibraryDocument
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? description = null,Object? category = null,Object? categoryId = freezed,Object? categorySlug = null,Object? file = null,Object? published = null,Object? publishedAt = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(LibraryDocument(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -539,16 +552,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryDocument&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.file, file) || other.file == file)&&(identical(other.published, published) || other.published == published)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryDocument&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.category, category) || other.category == category)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.categorySlug, categorySlug) || other.categorySlug == categorySlug)&&(identical(other.file, file) || other.file == file)&&(identical(other.published, published) || other.published == published)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,description,category,categoryId,categorySlug,file,published,publishedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,description,category,categoryId,categorySlug,file,published,publishedAt);
+}
 
 @override
 String toString() {
-  return 'LibraryDocument(id: $id, title: $title, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, file: $file, published: $published, publishedAt: $publishedAt)';
+    return 'LibraryDocument(id: $id, title: $title, description: $description, category: $category, categoryId: $categoryId, categorySlug: $categorySlug, file: $file, published: $published, publishedAt: $publishedAt)';
 }
 
 
@@ -620,16 +635,21 @@ $DocumentCategoryCopyWith<DocumentCategory> get copyWith => _$DocumentCategoryCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DocumentCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.count, count) || other.count == count));
+  final _this = this as DocumentCategory;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DocumentCategory&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,slug,count);
+int get hashCode {
+  final _this = this as DocumentCategory;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.slug,_this.count);
+}
 
 @override
 String toString() {
-  return 'DocumentCategory(id: $id, name: $name, slug: $slug, count: $count)';
+  final _this = this as DocumentCategory;
+  return 'DocumentCategory(id: ${_this.id}, name: ${_this.name}, slug: ${_this.slug}, count: ${_this.count})';
 }
 
 
@@ -658,7 +678,7 @@ class _$DocumentCategoryCopyWithImpl<$Res>
 /// Create a copy of DocumentCategory
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? slug = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(DocumentCategory(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
@@ -825,16 +845,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DocumentCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DocumentCategory&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,slug,count);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,slug,count);
+}
 
 @override
 String toString() {
-  return 'DocumentCategory(id: $id, name: $name, slug: $slug, count: $count)';
+    return 'DocumentCategory(id: $id, name: $name, slug: $slug, count: $count)';
 }
 
 

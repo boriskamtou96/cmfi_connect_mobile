@@ -2623,6 +2623,8 @@ class Translations$games$zh extends Translations$games$fr {
 	@override String get flightNext => '换一节经文';
 	@override String get flightDone => '完成';
 	@override late final Translations$games$journey$zh journey = Translations$games$journey$zh.internal(_root);
+	@override late final Translations$games$crossing$zh crossing = Translations$games$crossing$zh.internal(_root);
+	@override late final Translations$games$battles$zh battles = Translations$games$battles$zh.internal(_root);
 	@override String flightHearts({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 颗心',
 	);
@@ -5332,6 +5334,96 @@ class Translations$games$journey$zh extends Translations$games$journey$fr {
 	@override String kept({required Object n, required Object total}) => '${n} / ${total}';
 }
 
+// Path: games.crossing
+class Translations$games$crossing$zh extends Translations$games$crossing$fr {
+	Translations$games$crossing$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '过红海';
+	@override String get how => '左右滑动换道，向上滑动跳跃。按顺序拾起经文的词语。';
+	@override String get start => '穿越红海';
+	@override String get opening => '海水正在分开…';
+	@override String get wrong => '这不是下一句';
+	@override String get missed => '这个词稍后会再出现';
+	@override String get arrived => '到达彼岸';
+	@override String get again => '再过一次';
+	@override String get fallen => '奔跑到此为止';
+	@override String found({required Object n, required Object total}) => '已找到的经文部分：${n} / ${total}';
+}
+
+// Path: games.battles
+class Translations$games$battles$zh extends Translations$games$battles$fr {
+	Translations$games$battles$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '以色列的战役';
+	@override String get card => '在 3D 中亲历圣经里的战役';
+	@override String get subtitle => '十场战役，耶和华为他的百姓争战';
+	@override Map<String, String> get names => {
+		'redSea': '红海',
+		'amalek': '举起的双手',
+		'jericho': '耶利哥的城墙',
+		'gibeon': '日头停住',
+		'kishon': '西西拉的铁车',
+		'gideon': '基甸的三百人',
+		'jonathan': '约拿单和拿兵器的人',
+		'goliath': '大卫和歌利亚',
+		'jehoshaphat': '约沙法的诗班',
+		'nehemiah': '尼希米的城墙',
+	};
+	@override Map<String, String> get places => {
+		'redSea': '红海边',
+		'amalek': '利非订',
+		'jericho': '耶利哥',
+		'gibeon': '基遍',
+		'kishon': '基顺河',
+		'gideon': '摩利冈平原',
+		'jonathan': '密抹',
+		'goliath': '以拉谷',
+		'jehoshaphat': '提哥亚的旷野',
+		'nehemiah': '耶路撒冷',
+	};
+	@override Map<String, String> get stories => {
+		'redSea': '法老带着所有的战车追来，前面又有大海拦路。摩西伸出手，耶和华就在水中开出一条路。',
+		'amalek': '亚玛力人在旷野来攻击。约书亚在平原争战；山顶上，亚伦和户珥扶着摩西的手。',
+		'jericho': '城门紧闭，城墙高大。百姓绕城走了七天，然后大声呼喊。',
+		'gibeon': '五个王上来攻打基遍。约书亚连夜行军，日头停住，直到得胜。',
+		'kishon': '西西拉有九百辆铁车。底波拉召来巴拉，基顺河把铁车都冲走了。',
+		'gideon': '他们原有三万二千人；耶和华只留下三百人，手拿号角、瓦瓶和火把。',
+		'jonathan': '只有两个人攀上山岩，直奔非利士人的防营。耶和华使人得胜，不在乎人多人少。',
+		'goliath': '四十天来，一个巨人向以色列的军队骂阵，没有人敢出战。一个年轻的牧人拿着机弦走上前去。',
+		'jehoshaphat': '三支军队来攻打犹大。王让歌唱的人走在军兵前面，赞美耶和华。',
+		'nehemiah': '仇敌想要阻止工程。人人一手做工，一手拿着兵器。',
+	};
+	@override String get fight => '出战';
+	@override String get again => '再战一次';
+	@override String get next => '下一场战役';
+	@override String get map => '查看地图';
+	@override String get soon => '即将推出';
+	@override String count({required Object n, required Object total}) => '${n} / ${total}';
+	@override String lockedText({required Object name}) => '先打赢“${name}”这一战。';
+	@override String get soonText => '这场战役即将推出。';
+	@override String openLabel({required Object name}) => '${name}，可以出战';
+	@override String wonLabel({required Object name}) => '${name}，已得胜';
+	@override String lockedLabel({required Object name}) => '${name}，尚未开放';
+	@override String soonLabel({required Object name}) => '${name}，即将推出';
+	@override late final Translations$games$battles$amalek$zh amalek = Translations$games$battles$amalek$zh.internal(_root);
+	@override late final Translations$games$battles$jericho$zh jericho = Translations$games$battles$jericho$zh.internal(_root);
+	@override late final Translations$games$battles$goliath$zh goliath = Translations$games$battles$goliath$zh.internal(_root);
+	@override String get pause => '暂停';
+	@override String get mute => '关闭声音';
+	@override String get unmute => '打开声音';
+	@override String get paused => '已暂停';
+	@override String get resume => '继续';
+	@override String get unsupported => '这款游戏无法在此手机上运行';
+	@override String unsupportedText({required Object game}) => '手机的图形芯片无法绘制这个 3D 场景。“${game}”在任何手机上都能玩。';
+	@override String openOther({required Object game}) => '打开“${game}”';
+}
+
 // Path: tour.spaces
 class Translations$tour$spaces$zh extends Translations$tour$spaces$fr {
 	Translations$tour$spaces$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
@@ -6080,6 +6172,88 @@ class Translations$journey$steps$firstEncouragement$zh extends Translations$jour
 	// Translations
 	@override String get title => '鼓励者';
 	@override String get text => '给门徒发送一句鼓励的话。';
+}
+
+// Path: games.battles.amalek
+class Translations$games$battles$amalek$zh extends Translations$games$battles$amalek$fr {
+	Translations$games$battles$amalek$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => '摩西登上山顶……';
+	@override String get how => '两边各按一根手指，举起摩西的手。手举起，以色列人前进；手垂下，亚玛力人前进。趁手臂还没垂下，让它歇一歇。';
+	@override String get start => '登上山顶';
+	@override String get hold => '两边各按住一根手指';
+	@override String get rest => '手臂没力了：松开一会儿';
+	@override String get spent => '这只手臂撑不住了';
+	@override String get chargeLeft => '亚玛力人从左边冲来';
+	@override String get chargeRight => '亚玛力人从右边冲来';
+	@override String get last => '最后的进攻：举起双手！';
+	@override String get broken => '阵线退了，约书亚重整队伍';
+	@override String get upheld => '亚伦和户珥扶着他的手';
+	@override String get day => '太阳正在落下，坚持到日落';
+	@override String get leftHand => '摩西的左手';
+	@override String get rightHand => '摩西的右手';
+	@override String get won => '亚玛力人被打败了';
+	@override String get lost => '再举起双手';
+	@override String get lostText => '他的手发沉，以色列人后退了。一只手臂撑着，让另一只歇一歇。';
+}
+
+// Path: games.battles.jericho
+class Translations$games$battles$jericho$zh extends Translations$games$battles$jericho$fr {
+	Translations$games$battles$jericho$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => '耶利哥天亮了……';
+	@override String get how => '金色音符到达圆圈时，轻触屏幕：七支羊角号一齐吹响。遇到长音，手指按住不放。静默时，什么都不要碰。';
+	@override String get start => '出发';
+	@override String get touch => '音符到圆圈时轻触';
+	@override String get hold => '手指按住，直到结束';
+	@override String get silence => '静默：不可出声';
+	@override String round({required Object n, required Object total}) => '第 ${n} 圈，共 ${total} 圈';
+	@override String get seventh => '第七圈';
+	@override String get spoke => '嘘！不可出声';
+	@override String get tooSoon => '等约书亚的命令';
+	@override String get wait => '一点声音都没有……等约书亚';
+	@override String get shout => '呼喊！手指按住';
+	@override String get broken => '号声不齐了';
+	@override String get unison => '号声的齐整';
+	@override String get sound => '吹响羊角号';
+	@override String get won => '城墙倒塌了';
+	@override String get lost => '重新跟上脚步';
+	@override String get lostText => '号声不再齐整。听百姓的脚步，跟着吹响。';
+}
+
+// Path: games.battles.goliath
+class Translations$games$battles$goliath$zh extends Translations$games$battles$goliath$fr {
+	Translations$games$battles$goliath$zh.internal(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get opening => '两军彼此相对…';
+	@override String get how => '挑选五块光滑的石子。然后用手指按住屏幕，甩动机弦，瞄准巨人的额头，再松手。';
+	@override String get start => '下到溪边';
+	@override String get choose => '挑选五块光滑的石子';
+	@override String get rough => '这块太粗糙，会飞偏';
+	@override String get hold => '按住屏幕不放，甩动机弦';
+	@override String get aim => '瞄准额头，再松手';
+	@override String get dodge => '向旁边滑动，躲开标枪';
+	@override String get shield => '是盾牌！等它移开';
+	@override String get armour => '是铠甲！瞄准额头';
+	@override String get missed => '没打中';
+	@override String get hit => '打中了！他投枪时，快换位置';
+	@override String stones({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '你还剩 ${n} 块石子',
+	);
+	@override String get won => '歌利亚倒下了';
+	@override String get lost => '起来，大卫';
+	@override String get lostStones => '石子用完了';
+	@override String get lostText => '耶和华使人得胜，不是用刀用枪。再拿起你的机弦吧。';
+	@override String get again => '迎战歌利亚';
 }
 
 // Path: tour.steps.homeDay
@@ -9916,6 +10090,122 @@ extension on TranslationsZh {
 			'games.journey.open' => ({required Object place}) => '${place}，可以开始',
 			'games.journey.done' => ({required Object place}) => '${place}，已过关',
 			'games.journey.kept' => ({required Object n, required Object total}) => '${n} / ${total}',
+			'games.crossing.title' => '过红海',
+			'games.crossing.how' => '左右滑动换道，向上滑动跳跃。按顺序拾起经文的词语。',
+			'games.crossing.start' => '穿越红海',
+			'games.crossing.opening' => '海水正在分开…',
+			'games.crossing.wrong' => '这不是下一句',
+			'games.crossing.missed' => '这个词稍后会再出现',
+			'games.crossing.arrived' => '到达彼岸',
+			'games.crossing.again' => '再过一次',
+			'games.crossing.fallen' => '奔跑到此为止',
+			'games.crossing.found' => ({required Object n, required Object total}) => '已找到的经文部分：${n} / ${total}',
+			'games.battles.title' => '以色列的战役',
+			'games.battles.card' => '在 3D 中亲历圣经里的战役',
+			'games.battles.subtitle' => '十场战役，耶和华为他的百姓争战',
+			'games.battles.names.redSea' => '红海',
+			'games.battles.names.amalek' => '举起的双手',
+			'games.battles.names.jericho' => '耶利哥的城墙',
+			'games.battles.names.gibeon' => '日头停住',
+			'games.battles.names.kishon' => '西西拉的铁车',
+			'games.battles.names.gideon' => '基甸的三百人',
+			'games.battles.names.jonathan' => '约拿单和拿兵器的人',
+			'games.battles.names.goliath' => '大卫和歌利亚',
+			'games.battles.names.jehoshaphat' => '约沙法的诗班',
+			'games.battles.names.nehemiah' => '尼希米的城墙',
+			'games.battles.places.redSea' => '红海边',
+			'games.battles.places.amalek' => '利非订',
+			'games.battles.places.jericho' => '耶利哥',
+			'games.battles.places.gibeon' => '基遍',
+			'games.battles.places.kishon' => '基顺河',
+			'games.battles.places.gideon' => '摩利冈平原',
+			'games.battles.places.jonathan' => '密抹',
+			'games.battles.places.goliath' => '以拉谷',
+			'games.battles.places.jehoshaphat' => '提哥亚的旷野',
+			'games.battles.places.nehemiah' => '耶路撒冷',
+			'games.battles.stories.redSea' => '法老带着所有的战车追来，前面又有大海拦路。摩西伸出手，耶和华就在水中开出一条路。',
+			'games.battles.stories.amalek' => '亚玛力人在旷野来攻击。约书亚在平原争战；山顶上，亚伦和户珥扶着摩西的手。',
+			'games.battles.stories.jericho' => '城门紧闭，城墙高大。百姓绕城走了七天，然后大声呼喊。',
+			'games.battles.stories.gibeon' => '五个王上来攻打基遍。约书亚连夜行军，日头停住，直到得胜。',
+			'games.battles.stories.kishon' => '西西拉有九百辆铁车。底波拉召来巴拉，基顺河把铁车都冲走了。',
+			'games.battles.stories.gideon' => '他们原有三万二千人；耶和华只留下三百人，手拿号角、瓦瓶和火把。',
+			'games.battles.stories.jonathan' => '只有两个人攀上山岩，直奔非利士人的防营。耶和华使人得胜，不在乎人多人少。',
+			'games.battles.stories.goliath' => '四十天来，一个巨人向以色列的军队骂阵，没有人敢出战。一个年轻的牧人拿着机弦走上前去。',
+			'games.battles.stories.jehoshaphat' => '三支军队来攻打犹大。王让歌唱的人走在军兵前面，赞美耶和华。',
+			'games.battles.stories.nehemiah' => '仇敌想要阻止工程。人人一手做工，一手拿着兵器。',
+			'games.battles.fight' => '出战',
+			'games.battles.again' => '再战一次',
+			'games.battles.next' => '下一场战役',
+			'games.battles.map' => '查看地图',
+			'games.battles.soon' => '即将推出',
+			'games.battles.count' => ({required Object n, required Object total}) => '${n} / ${total}',
+			'games.battles.lockedText' => ({required Object name}) => '先打赢“${name}”这一战。',
+			'games.battles.soonText' => '这场战役即将推出。',
+			'games.battles.openLabel' => ({required Object name}) => '${name}，可以出战',
+			'games.battles.wonLabel' => ({required Object name}) => '${name}，已得胜',
+			'games.battles.lockedLabel' => ({required Object name}) => '${name}，尚未开放',
+			'games.battles.soonLabel' => ({required Object name}) => '${name}，即将推出',
+			'games.battles.amalek.opening' => '摩西登上山顶……',
+			'games.battles.amalek.how' => '两边各按一根手指，举起摩西的手。手举起，以色列人前进；手垂下，亚玛力人前进。趁手臂还没垂下，让它歇一歇。',
+			'games.battles.amalek.start' => '登上山顶',
+			'games.battles.amalek.hold' => '两边各按住一根手指',
+			'games.battles.amalek.rest' => '手臂没力了：松开一会儿',
+			'games.battles.amalek.spent' => '这只手臂撑不住了',
+			'games.battles.amalek.chargeLeft' => '亚玛力人从左边冲来',
+			'games.battles.amalek.chargeRight' => '亚玛力人从右边冲来',
+			'games.battles.amalek.last' => '最后的进攻：举起双手！',
+			'games.battles.amalek.broken' => '阵线退了，约书亚重整队伍',
+			'games.battles.amalek.upheld' => '亚伦和户珥扶着他的手',
+			'games.battles.amalek.day' => '太阳正在落下，坚持到日落',
+			'games.battles.amalek.leftHand' => '摩西的左手',
+			'games.battles.amalek.rightHand' => '摩西的右手',
+			'games.battles.amalek.won' => '亚玛力人被打败了',
+			'games.battles.amalek.lost' => '再举起双手',
+			'games.battles.amalek.lostText' => '他的手发沉，以色列人后退了。一只手臂撑着，让另一只歇一歇。',
+			'games.battles.jericho.opening' => '耶利哥天亮了……',
+			'games.battles.jericho.how' => '金色音符到达圆圈时，轻触屏幕：七支羊角号一齐吹响。遇到长音，手指按住不放。静默时，什么都不要碰。',
+			'games.battles.jericho.start' => '出发',
+			'games.battles.jericho.touch' => '音符到圆圈时轻触',
+			'games.battles.jericho.hold' => '手指按住，直到结束',
+			'games.battles.jericho.silence' => '静默：不可出声',
+			'games.battles.jericho.round' => ({required Object n, required Object total}) => '第 ${n} 圈，共 ${total} 圈',
+			'games.battles.jericho.seventh' => '第七圈',
+			'games.battles.jericho.spoke' => '嘘！不可出声',
+			'games.battles.jericho.tooSoon' => '等约书亚的命令',
+			'games.battles.jericho.wait' => '一点声音都没有……等约书亚',
+			'games.battles.jericho.shout' => '呼喊！手指按住',
+			'games.battles.jericho.broken' => '号声不齐了',
+			'games.battles.jericho.unison' => '号声的齐整',
+			'games.battles.jericho.sound' => '吹响羊角号',
+			'games.battles.jericho.won' => '城墙倒塌了',
+			'games.battles.jericho.lost' => '重新跟上脚步',
+			'games.battles.jericho.lostText' => '号声不再齐整。听百姓的脚步，跟着吹响。',
+			'games.battles.goliath.opening' => '两军彼此相对…',
+			'games.battles.goliath.how' => '挑选五块光滑的石子。然后用手指按住屏幕，甩动机弦，瞄准巨人的额头，再松手。',
+			'games.battles.goliath.start' => '下到溪边',
+			'games.battles.goliath.choose' => '挑选五块光滑的石子',
+			'games.battles.goliath.rough' => '这块太粗糙，会飞偏',
+			'games.battles.goliath.hold' => '按住屏幕不放，甩动机弦',
+			'games.battles.goliath.aim' => '瞄准额头，再松手',
+			'games.battles.goliath.dodge' => '向旁边滑动，躲开标枪',
+			'games.battles.goliath.shield' => '是盾牌！等它移开',
+			'games.battles.goliath.armour' => '是铠甲！瞄准额头',
+			'games.battles.goliath.missed' => '没打中',
+			'games.battles.goliath.hit' => '打中了！他投枪时，快换位置',
+			'games.battles.goliath.stones' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '你还剩 ${n} 块石子', ), 
+			'games.battles.goliath.won' => '歌利亚倒下了',
+			'games.battles.goliath.lost' => '起来，大卫',
+			'games.battles.goliath.lostStones' => '石子用完了',
+			'games.battles.goliath.lostText' => '耶和华使人得胜，不是用刀用枪。再拿起你的机弦吧。',
+			'games.battles.goliath.again' => '迎战歌利亚',
+			'games.battles.pause' => '暂停',
+			'games.battles.mute' => '关闭声音',
+			'games.battles.unmute' => '打开声音',
+			'games.battles.paused' => '已暂停',
+			'games.battles.resume' => '继续',
+			'games.battles.unsupported' => '这款游戏无法在此手机上运行',
+			'games.battles.unsupportedText' => ({required Object game}) => '手机的图形芯片无法绘制这个 3D 场景。“${game}”在任何手机上都能玩。',
+			'games.battles.openOther' => ({required Object game}) => '打开“${game}”',
 			'games.flightHearts' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 颗心', ), 
 			'sheetImport.title' => '从 Excel 导入',
 			'sheetImport.intro' => '一次填好过去的日子：一个 Excel 文件，每天一行。已有记录的日子绝不会被替换。',
@@ -10032,6 +10322,8 @@ extension on TranslationsZh {
 			'tour.steps.hymnsSearch.text' => '通过标题或几句歌词找到一首诗歌。',
 			'tour.steps.hymnsViews.title' => '收藏和最近',
 			'tour.steps.hymnsViews.text' => '点诗歌旁的星星即可收藏；你最近唱过的诗歌在这里等你。',
+			_ => null,
+		} ?? switch (path) {
 			'tour.steps.teachingsSearch.title' => '查找信息',
 			'tour.steps.teachingsSearch.text' => '按标题、讲员或描述中的词语查找。',
 			'tour.steps.teachingsFilters.title' => '筛选',

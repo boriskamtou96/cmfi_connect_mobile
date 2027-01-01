@@ -38,6 +38,8 @@ class LeaderboardScreen extends HookConsumerWidget {
       gameLeaderboardProvider(period: period.value, scope: scope.value),
     );
     final asked = useRef(false);
+    // observed, or its error would be gone before it can be said
+    ref.watch(gamePlayerSettingsProvider);
 
     Future<void> choose({required bool appear}) async {
       final toast = ref.read(toasterProvider).of(context);

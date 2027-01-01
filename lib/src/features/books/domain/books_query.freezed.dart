@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'books_query.dart';
@@ -9,6 +9,7 @@ part of 'books_query.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -25,16 +26,21 @@ $BooksQueryCopyWith<BooksQuery> get copyWith => _$BooksQueryCopyWithImpl<BooksQu
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BooksQuery&&(identical(other.search, search) || other.search == search)&&(identical(other.language, language) || other.language == language)&&(identical(other.series, series) || other.series == series)&&(identical(other.topic, topic) || other.topic == topic)&&(identical(other.author, author) || other.author == author)&&(identical(other.freeOnly, freeOnly) || other.freeOnly == freeOnly)&&(identical(other.sort, sort) || other.sort == sort));
+  final _this = this as BooksQuery;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BooksQuery&&(identical(other.search, _this.search) || other.search == _this.search)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.series, _this.series) || other.series == _this.series)&&(identical(other.topic, _this.topic) || other.topic == _this.topic)&&(identical(other.author, _this.author) || other.author == _this.author)&&(identical(other.freeOnly, _this.freeOnly) || other.freeOnly == _this.freeOnly)&&(identical(other.sort, _this.sort) || other.sort == _this.sort));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,search,language,series,topic,author,freeOnly,sort);
+int get hashCode {
+  final _this = this as BooksQuery;
+  return Object.hash(runtimeType,_this.search,_this.language,_this.series,_this.topic,_this.author,_this.freeOnly,_this.sort);
+}
 
 @override
 String toString() {
-  return 'BooksQuery(search: $search, language: $language, series: $series, topic: $topic, author: $author, freeOnly: $freeOnly, sort: $sort)';
+  final _this = this as BooksQuery;
+  return 'BooksQuery(search: ${_this.search}, language: ${_this.language}, series: ${_this.series}, topic: ${_this.topic}, author: ${_this.author}, freeOnly: ${_this.freeOnly}, sort: ${_this.sort})';
 }
 
 
@@ -63,7 +69,7 @@ class _$BooksQueryCopyWithImpl<$Res>
 /// Create a copy of BooksQuery
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? search = null,Object? language = null,Object? series = null,Object? topic = null,Object? author = null,Object? freeOnly = null,Object? sort = null,}) {
-  return _then(_self.copyWith(
+  return _then(BooksQuery(
 search: null == search ? _self.search : search // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
 as String,series: null == series ? _self.series : series // ignore: cast_nullable_to_non_nullable
@@ -233,16 +239,18 @@ _$BooksQueryCopyWith<_BooksQuery> get copyWith => __$BooksQueryCopyWithImpl<_Boo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BooksQuery&&(identical(other.search, search) || other.search == search)&&(identical(other.language, language) || other.language == language)&&(identical(other.series, series) || other.series == series)&&(identical(other.topic, topic) || other.topic == topic)&&(identical(other.author, author) || other.author == author)&&(identical(other.freeOnly, freeOnly) || other.freeOnly == freeOnly)&&(identical(other.sort, sort) || other.sort == sort));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _BooksQuery&&(identical(other.search, search) || other.search == search)&&(identical(other.language, language) || other.language == language)&&(identical(other.series, series) || other.series == series)&&(identical(other.topic, topic) || other.topic == topic)&&(identical(other.author, author) || other.author == author)&&(identical(other.freeOnly, freeOnly) || other.freeOnly == freeOnly)&&(identical(other.sort, sort) || other.sort == sort));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,search,language,series,topic,author,freeOnly,sort);
+int get hashCode {
+    return Object.hash(runtimeType,search,language,series,topic,author,freeOnly,sort);
+}
 
 @override
 String toString() {
-  return 'BooksQuery(search: $search, language: $language, series: $series, topic: $topic, author: $author, freeOnly: $freeOnly, sort: $sort)';
+    return 'BooksQuery(search: $search, language: $language, series: $series, topic: $topic, author: $author, freeOnly: $freeOnly, sort: $sort)';
 }
 
 

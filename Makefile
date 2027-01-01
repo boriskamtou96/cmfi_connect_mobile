@@ -22,7 +22,7 @@ export LC_ALL := en_US.UTF-8
 
 .DEFAULT_GOAL := help
 .PHONY: help setup gen gen-clean watch run run-dev run-staging run-prod run-device catalog \
-	analyze test check format brand mascots screenshots landing-screens promo-film \
+	analyze test check format brand mascots icons battle-sounds screenshots landing-screens promo-film \
 	build-apk build-aab build-ipa build-dev-apk pods clean \
 	lanes bump bump-dry ios-beta ios-beta-staging ios-metadata ios-release ios-submit android-beta match-setup match-setup-dev match-refresh asc-env play-env ci-secrets publish
 
@@ -91,6 +91,16 @@ brand: ## Régénère icônes, icônes adaptatives et écran de lancement depuis
 
 mascots: ## Régénère les images de Zoé (widget de l'écran d'accueil)
 	$(FLUTTER) test tool/brand_assets_test.dart --plain-name 'generate mascot images'
+
+icons: ## Copie de Phosphor les icônes utilisées (après une nouvelle icône dans AppIcons)
+	node tool/phosphor_icons.mjs
+	$(DART) format lib/src/core/theme/phosphor_icons.dart
+
+battle-sounds: ## Recalcule les sons des batailles d'Israël (assets/sounds/games/crossing, amalek, goliath et jericho)
+	node tool/crossing_sounds.mjs
+	node tool/amalek_sounds.mjs
+	node tool/goliath_sounds.mjs
+	node tool/jericho_sounds.mjs
 
 screenshots: ## Refait les captures des stores et l'image de mise en avant (store/screenshots), en JPEG sans transparence
 	$(FLUTTER) test tool/store_screenshots_test.dart --plain-name 'store screenshot'

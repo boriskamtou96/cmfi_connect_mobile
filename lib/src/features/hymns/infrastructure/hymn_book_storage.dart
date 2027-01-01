@@ -34,7 +34,7 @@ class HymnBookStorage {
 
   Future<HymnBook?> readBundled(String code) async {
     try {
-      return _parse(
+      return await _parse(
         await _bundle.loadString('$_assets/$code.json', cache: false),
       );
     } on FlutterError {
@@ -49,7 +49,7 @@ class HymnBookStorage {
       return null;
     }
     try {
-      return _parse(await file.readAsString());
+      return await _parse(await file.readAsString());
     } on Object {
       return null; // a broken file: the shipped copy or the server will replace it
     }

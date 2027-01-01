@@ -99,13 +99,24 @@ Future<void> _openBoard(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
+/// A server that takes a second to answer, as a real one does.
+class _SlowGamesApi extends FakeGamesApi {
+  _SlowGamesApi({super.gamePath});
+
+  @override
+  Future<GamePlayer> updateMe({bool? inLeaderboard, int? dailyGoal}) async {
+    await Future<void>.delayed(const Duration(seconds: 1));
+    return super.updateMe(inLeaderboard: inLeaderboard, dailyGoal: dailyGoal);
+  }
+}
+
 void main() {
   setUpAll(initializeDateFormatting);
   setUp(() => LocaleSettings.setLocale(AppLocale.fr));
 
   testWidgets('the first time, the leaderboard asks whether to appear, and '
       'keeps the answer', (tester) async {
-    final api = FakeGamesApi(gamePath: _path())..board = _board;
+    final api = _SlowGamesApi(gamePath: _path())..board = _board;
     await pumpApp(tester, token: 't', gamesApi: api);
     await _openBoard(tester);
 
@@ -113,6 +124,8 @@ void main() {
     expect(find.text('Apparaître dans le classement ?'), findsOneWidget);
     expect(find.textContaining('ton pseudo, ta photo'), findsOneWidget);
     await tester.tap(find.text("Oui, j'y entre"));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
 
     expect(api.settings, [(inLeaderboard: true, dailyGoal: null)]);

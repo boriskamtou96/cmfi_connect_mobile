@@ -43,7 +43,7 @@ class ListeningBar extends ConsumerWidget {
       // teaching follows another
       transitionBuilder: (child, animation) => SizeTransition(
         sizeFactor: animation,
-        axisAlignment: 1,
+        alignment: AlignmentDirectional.bottomStart,
         child: FadeTransition(opacity: animation, child: child),
       ),
       child: full == null

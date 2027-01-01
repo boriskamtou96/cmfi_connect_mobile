@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'profile.dart';
@@ -9,6 +9,7 @@ part of 'profile.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -30,16 +31,21 @@ $ProfileCopyWith<Profile> get copyWith => _$ProfileCopyWithImpl<Profile>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.exists, exists) || other.exists == exists));
+  final _this = this as Profile;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Profile&&(identical(other.firstName, _this.firstName) || other.firstName == _this.firstName)&&(identical(other.lastName, _this.lastName) || other.lastName == _this.lastName)&&(identical(other.phoneNumber, _this.phoneNumber) || other.phoneNumber == _this.phoneNumber)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.birthDate, _this.birthDate) || other.birthDate == _this.birthDate)&&(identical(other.city, _this.city) || other.city == _this.city)&&(identical(other.country, _this.country) || other.country == _this.country)&&(identical(other.church, _this.church) || other.church == _this.church)&&(identical(other.assembly, _this.assembly) || other.assembly == _this.assembly)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.exists, _this.exists) || other.exists == _this.exists));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,firstName,lastName,phoneNumber,email,birthDate,city,country,church,assembly,avatar,exists);
+int get hashCode {
+  final _this = this as Profile;
+  return Object.hash(runtimeType,_this.firstName,_this.lastName,_this.phoneNumber,_this.email,_this.birthDate,_this.city,_this.country,_this.church,_this.assembly,_this.avatar,_this.exists);
+}
 
 @override
 String toString() {
-  return 'Profile(firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, birthDate: $birthDate, city: $city, country: $country, church: $church, assembly: $assembly, avatar: $avatar, exists: $exists)';
+  final _this = this as Profile;
+  return 'Profile(firstName: ${_this.firstName}, lastName: ${_this.lastName}, phoneNumber: ${_this.phoneNumber}, email: ${_this.email}, birthDate: ${_this.birthDate}, city: ${_this.city}, country: ${_this.country}, church: ${_this.church}, assembly: ${_this.assembly}, avatar: ${_this.avatar}, exists: ${_this.exists})';
 }
 
 
@@ -68,7 +74,7 @@ class _$ProfileCopyWithImpl<$Res>
 /// Create a copy of Profile
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? firstName = null,Object? lastName = null,Object? phoneNumber = null,Object? email = null,Object? birthDate = freezed,Object? city = freezed,Object? country = freezed,Object? church = freezed,Object? assembly = freezed,Object? avatar = freezed,Object? exists = null,}) {
-  return _then(_self.copyWith(
+  return _then(Profile(
 firstName: null == firstName ? _self.firstName : firstName // ignore: cast_nullable_to_non_nullable
 as String,lastName: null == lastName ? _self.lastName : lastName // ignore: cast_nullable_to_non_nullable
 as String,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
@@ -263,16 +269,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.exists, exists) || other.exists == exists));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Profile&&(identical(other.firstName, firstName) || other.firstName == firstName)&&(identical(other.lastName, lastName) || other.lastName == lastName)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.email, email) || other.email == email)&&(identical(other.birthDate, birthDate) || other.birthDate == birthDate)&&(identical(other.city, city) || other.city == city)&&(identical(other.country, country) || other.country == country)&&(identical(other.church, church) || other.church == church)&&(identical(other.assembly, assembly) || other.assembly == assembly)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.exists, exists) || other.exists == exists));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,firstName,lastName,phoneNumber,email,birthDate,city,country,church,assembly,avatar,exists);
+int get hashCode {
+    return Object.hash(runtimeType,firstName,lastName,phoneNumber,email,birthDate,city,country,church,assembly,avatar,exists);
+}
 
 @override
 String toString() {
-  return 'Profile(firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, birthDate: $birthDate, city: $city, country: $country, church: $church, assembly: $assembly, avatar: $avatar, exists: $exists)';
+    return 'Profile(firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, email: $email, birthDate: $birthDate, city: $city, country: $country, church: $church, assembly: $assembly, avatar: $avatar, exists: $exists)';
 }
 
 

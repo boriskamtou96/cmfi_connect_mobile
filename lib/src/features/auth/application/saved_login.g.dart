@@ -52,7 +52,7 @@ abstract class _$SavedLogin extends $AsyncNotifier<SavedLoginState> {
   FutureOr<SavedLoginState> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref = this.ref as $Ref<AsyncValue<SavedLoginState>, SavedLoginState>;
     final element =
         ref.element
@@ -62,6 +62,6 @@ abstract class _$SavedLogin extends $AsyncNotifier<SavedLoginState> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

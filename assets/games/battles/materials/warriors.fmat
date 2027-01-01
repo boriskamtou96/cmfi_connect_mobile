@@ -1,0 +1,74 @@
+// The two armies: one body, whose moves are rows of a texture. Each soldier
+// says which rows he is between; the graphics card does the rest.
+material {
+  name: "Warriors",
+  shading_model: lit,
+  blending: opaque,
+  culling: none,
+  vertex_displaces_position: true,
+  parameters: [
+    { name: "size", type: vec4, default: [1024.0, 36.0, 0.0, 0.0] },
+    { name: "sun", type: vec4, default: [0.0, 0.3, -1.0, 1.0] },
+    { name: "sunlight", type: vec4, default: [1.0, 0.7, 0.4, 1.0] },
+    { name: "ground", type: float, default: -8.0 },
+    { name: "poses", type: sampler2D, stage: vertex },
+    { name: "foam", type: sampler2D, hint: default_black },
+  ],
+  instance_attributes: [
+    { name: "pose", type: vec4 },
+    { name: "look", type: vec4 },
+  ],
+}
+
+vertex {
+  // the normal is folded in the fourth number: two times 12 bits
+  vec3 Unfold(highp float w) {
+    highp float y = floor(w / 4096.0);
+    highp float x = w - y * 4096.0;
+    vec2 e = vec2(x, y) / 2047.5 - 1.0;
+    vec3 n = vec3(e, 1.0 - abs(e.x) - abs(e.y));
+    if (n.z < 0.0) n.xy = (1.0 - abs(n.yx)) * vec2(n.x >= 0.0 ? 1.0 : -1.0, n.y >= 0.0 ? 1.0 : -1.0);
+    return normalize(n);
+  }
+  void Vertex(inout VertexInputs vertex) {
+    highp vec2 size = material_params.size.xy;
+    highp vec4 pose = instance_pose;
+    highp float u = (vertex.uv.x + 0.5) / size.x;
+    highp vec4 a = textureLod(poses, vec2(u, (pose.x + 0.5) / size.y), 0.0);
+    highp vec4 b = textureLod(poses, vec2(u, (pose.y + 0.5) / size.y), 0.0);
+    highp vec3 p = mix(a.xyz, b.xyz, pose.z);
+    vec3 n = normalize(mix(Unfold(a.w), Unfold(b.w), pose.z) + vec3(1e-5));
+    vertex.world_position = (vertex.model_transform * vec4(p, 1.0)).xyz;
+    vertex.world_normal = normalize(mat3(vertex.model_transform) * n);
+  }
+}
+
+fragment {
+  void Surface(inout MaterialInputs material) {
+    vec4 vc = GetVertexColor();
+    vec4 look = GetInstanceLook();
+    vec3 N = GetWorldNormal();
+    vec3 V = GetViewDirection();
+    highp vec3 P = GetWorldPosition();
+    float part = vc.a;
+    float amalek = step(1.0, look.w);
+    float own = fract(look.w);
+    vec3 c = vc.rgb;
+    vec3 veil = mix(mix(vec3(0.52, 0.46, 0.36), vec3(0.085, 0.15, 0.36), step(0.45, own)), mix(vec3(0.030, 0.024, 0.024), vec3(0.23, 0.030, 0.022), step(0.55, own)), amalek);
+    vec3 belt = mix(vec3(0.10, 0.17, 0.40), vec3(0.42, 0.26, 0.07), amalek);
+    vec3 hide = mix(vec3(0.42, 0.30, 0.17), vec3(0.16, 0.030, 0.022), amalek);
+    float metal = smoothstep(0.18, 0.30, vc.r - vc.b) * step(2.5, part) * step(part, 3.5);
+    c = mix(c, look.rgb * vc.rgb, step(0.5, part) * step(part, 1.5));
+    c = mix(c, veil * vc.rgb, step(1.5, part) * step(part, 2.5));
+    c = mix(c, mix(hide * vc.rgb, vc.rgb, metal), step(2.5, part) * step(part, 3.5));
+    c = mix(c, belt, step(3.5, part));
+    // the dust of the battle on the legs
+    c = mix(c, vec3(0.47, 0.31, 0.19), 0.30 * smoothstep(material_params.ground + 0.7, material_params.ground, P.y));
+    vec3 L = normalize(material_params.sun.xyz);
+    float rim = pow(1.0 - abs(dot(N, V)), 2.6) * (0.25 + 0.75 * max(dot(-V, L), 0.0));
+    material.base_color = vec4(c, 1.0);
+    material.roughness = 0.85;
+    material.specular = 0.3;
+    material.emissive = (0.25 + c) * material_params.sunlight.rgb * (material_params.sun.w * rim);
+  }
+}

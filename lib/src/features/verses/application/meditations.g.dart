@@ -68,7 +68,7 @@ abstract class _$Meditations extends $Notifier<Map<String, Meditation>> {
   Map<String, Meditation> build();
   @$mustCallSuper
   @override
-  void runBuild() {
+  WhenComplete runBuild() {
     final ref =
         this.ref as $Ref<Map<String, Meditation>, Map<String, Meditation>>;
     final element =
@@ -79,6 +79,6 @@ abstract class _$Meditations extends $Notifier<Map<String, Meditation>> {
               Object?,
               Object?
             >;
-    element.handleCreate(ref, build);
+    return element.handleCreate(ref, build);
   }
 }

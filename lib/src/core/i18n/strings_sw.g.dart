@@ -104,6 +104,7 @@ class TranslationsSw extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$sw donation = _Translations$donation$sw._(_root);
 	@override late final _Translations$tour$sw tour = _Translations$tour$sw._(_root);
 	@override late final _Translations$books$sw books = _Translations$books$sw._(_root);
+	@override late final _Translations$emailNews$sw emailNews = _Translations$emailNews$sw._(_root);
 }
 
 // Path: app
@@ -2162,11 +2163,11 @@ class _Translations$sermons$sw extends Translations$sermons$fr {
 	@override String get title => 'Mahubiri yangu';
 	@override String get add => 'Hubiri jipya';
 	@override String get search => 'Tafuta hubiri…';
-	@override String get empty => 'Andaa hapa ujumbe wako unaofuata: mpango wako, mistari, maandishi yako. Kisha uhubiri ukitumia simu yako.';
+	@override String get empty => 'Andaa hapa ujumbe wako unaofuata, hatua kwa hatua: kuanzia kuchagua andiko hadi mimbarani.';
 	@override String get none => 'Hakuna hubiri linalolingana.';
 	@override String get untitled => 'Bila kichwa';
 	@override late final _Translations$sermons$starts$sw starts = _Translations$sermons$starts$sw._(_root);
-	@override late final _Translations$sermons$outline$sw outline = _Translations$sermons$outline$sw._(_root);
+	@override late final _Translations$sermons$method$sw method = _Translations$sermons$method$sw._(_root);
 	@override String get titleHint => 'Kichwa cha ujumbe';
 	@override String get placeHint => 'Wapi? (si lazima)';
 	@override String get pointHint => 'Kichwa cha sehemu hii';
@@ -2859,6 +2860,19 @@ class _Translations$books$sw extends Translations$books$fr {
 		one: 'Kitabu ${n}',
 		other: 'Vitabu ${n}',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$sw extends Translations$emailNews$fr {
+	_Translations$emailNews$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Habari kwa barua pepe';
+	@override String get signUp => 'Nataka kupokea habari zenu kwa barua pepe';
+	@override String get text => 'Matukio, mafundisho, mambo mapya ya programu. Unaweza kuacha wakati wowote.';
+	@override String get noAddress => 'Akaunti yako haina anwani ya barua pepe.';
 }
 
 // Path: welcome.seek
@@ -4660,27 +4674,102 @@ class _Translations$sermons$starts$sw extends Translations$sermons$starts$fr {
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Anza na';
-	@override String get message => 'Ujumbe wa hoja tatu';
-	@override String get study => 'Somo la Biblia';
+	@override String get title => 'Unaandaa ujumbe gani?';
+	@override String get advised => 'Inashauriwa';
 	@override String get blank => 'Ukurasa mtupu';
+	@override String get blankText => 'Unaandika kwa uhuru, bila hatua.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$sw extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$sw extends Translations$sermons$method$fr {
+	_Translations$sermons$method$sw._(TranslationsSw root) : this._root = root, super.internal(root);
 
 	final TranslationsSw _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Utangulizi';
-	@override String get first => 'Hoja ya kwanza';
-	@override String get second => 'Hoja ya pili';
-	@override String get third => 'Hoja ya tatu';
-	@override String get conclusion => 'Hitimisho na mwito';
-	@override String get says => 'Andiko linasema nini';
-	@override String get means => 'Lina maana gani';
-	@override String get changes => 'Linabadilisha nini kwetu';
+	@override late final _Translations$sermons$method$kinds$sw kinds = _Translations$sermons$method$kinds$sw._(_root);
+	@override String get prepare => 'Andaa';
+	@override String get plan => 'Mpango wangu';
+	@override String get planEmpty => 'Mpango wako utajiandika hapa, hatua baada ya hatua.';
+	@override String get credit => 'Kulingana na mbinu ya James Braga, “How to Prepare Bible Messages”.';
+	@override String get help => 'Jinsi ya kufanya';
+	@override String get example => 'Mfano';
+	@override String get advice => 'Ushauri';
+	@override late final _Translations$sermons$method$steps$sw steps = _Translations$sermons$method$steps$sw._(_root);
+	@override String get kind => 'Aina ya ujumbe';
+	@override String get audience => 'Kwa nani, katika tukio gani?';
+	@override String get audienceHint => 'Watakaokuwepo, wanayopitia';
+	@override String get text => 'Andiko';
+	@override String get chooseText => 'Chagua kifungu';
+	@override String get topic => 'Mada ya Biblia';
+	@override String get topicHint => 'Mf.: msamaha wa Mungu';
+	@override String get details => 'Wapi, lini, muda gani?';
+	@override late final _Translations$sermons$method$study$sw study = _Translations$sermons$method$study$sw._(_root);
+	@override String get related => 'Mistari inayohusiana';
+	@override String get subject => 'Mada';
+	@override String get subjectHint => 'Kifungu hiki kinazungumzia nini?';
+	@override String get complement => 'Kijalizo';
+	@override String get complementHint => 'Kinasema nini kuhusu mada hiyo?';
+	@override String get idea => 'Wazo la andiko';
+	@override String get ideaHint => 'Mada na kijalizo katika sentensi moja';
+	@override String get proposition => 'Dai kuu';
+	@override String get propositionHint => 'Kweli ambayo andiko hili linamwambia kila mtu, hata leo';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n,
+		one: 'Neno ${n} kati ya ${max}',
+		other: 'Maneno ${n} kati ya ${max}',
+	);
+	@override String get question => 'Sentensi ya kuuliza';
+	@override String get questionHint => 'Kwa nini? Vipi? Zipi?';
+	@override String get keyword => 'Neno kuu';
+	@override String get keywordHint => 'Kile ambacho hoja zako zote ni';
+	@override List<String> get keywords => [
+		'sababu',
+		'hatua',
+		'kweli',
+		'mafunzo',
+		'ahadi',
+		'masharti',
+		'njia',
+		'uthibitisho',
+		'ishara',
+		'vyanzo',
+		'matunda',
+		'hatari',
+		'vizuizi',
+		'wajibu',
+		'mifano',
+		'mahitaji',
+		'mapendeleo',
+		'majibu',
+	];
+	@override List<String> get vagueWords => [
+		'mambo',
+		'jambo',
+		'vitu',
+		'hoja',
+	];
+	@override String unity({required Object word}) => 'Kipimo cha umoja: je, hoja zako zote kweli ni “${word}”?';
+	@override String get transition => 'Sentensi ya mpito';
+	@override String get transitionHint => 'Inaongoza kwenye hoja ya kwanza, ikiwa na neno kuu';
+	@override String get pointHint => 'Wazo moja tu, katika sentensi fupi';
+	@override String get subpoint => 'Hoja ndogo';
+	@override String get support => 'Mstari wa kuunga mkono';
+	@override String get addPoint => 'Ongeza hoja';
+	@override String get up => 'Pandisha';
+	@override String get down => 'Shusha';
+	@override String toPoint({required Object n}) => 'Mpito kwenda ${n}';
+	@override String get toConclusion => 'Mpito kwenda hitimisho';
+	@override String get toHint => 'Sentensi inayorudia neno kuu';
+	@override String get noPoints => 'Kwanza andika hoja zako kwenye hatua ya “Jenga mpango”.';
+	@override String get introduction => 'Utangulizi';
+	@override String get conclusion => 'Hitimisho';
+	@override late final _Translations$sermons$method$blocks$sw blocks = _Translations$sermons$method$blocks$sw._(_root);
+	@override late final _Translations$sermons$method$ready$sw ready = _Translations$sermons$method$ready$sw._(_root);
+	@override String get prayer => 'Ombi langu';
+	@override String get prayerHint => 'Bwana…';
+	@override String get review => 'Kagua ujumbe wangu';
+	@override String get reviewOk => 'Hakuna cha kurekebisha. Lihubiri Neno!';
+	@override late final _Translations$sermons$method$advices$sw advices = _Translations$sermons$method$advices$sw._(_root);
 }
 
 // Path: finances.envelopes
@@ -6135,6 +6224,129 @@ class _Translations$meditation$fire$fields$sw extends Translations$meditation$fi
 	@override String get ask => 'Naomba…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$sw extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$sw expository = _Translations$sermons$method$kinds$expository$sw._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$sw textual = _Translations$sermons$method$kinds$textual$sw._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$sw topical = _Translations$sermons$method$kinds$topical$sw._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$sw extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$sw text = _Translations$sermons$method$steps$text$sw._(_root);
+	@override late final _Translations$sermons$method$steps$study$sw study = _Translations$sermons$method$steps$study$sw._(_root);
+	@override late final _Translations$sermons$method$steps$truth$sw truth = _Translations$sermons$method$steps$truth$sw._(_root);
+	@override late final _Translations$sermons$method$steps$outline$sw outline = _Translations$sermons$method$steps$outline$sw._(_root);
+	@override late final _Translations$sermons$method$steps$develop$sw develop = _Translations$sermons$method$steps$develop$sw._(_root);
+	@override late final _Translations$sermons$method$steps$close$sw close = _Translations$sermons$method$steps$close$sw._(_root);
+	@override late final _Translations$sermons$method$steps$pray$sw pray = _Translations$sermons$method$steps$pray$sw._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$sw extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Nani?';
+	@override String get whoHint => 'Nani anaongea, na nani, kuhusu nani?';
+	@override String get what => 'Nini?';
+	@override String get whatHint => 'Nini kinatokea, nini kinasemwa?';
+	@override String get when => 'Lini?';
+	@override String get whenHint => 'Baada ya nini, kabla ya nini?';
+	@override String get where => 'Wapi?';
+	@override String get whereHint => 'Mahali gani, na hilo linabadilisha nini?';
+	@override String get why => 'Kwa nini?';
+	@override String get whyHint => 'Kwa sababu gani, kwa lengo gani?';
+	@override String get how => 'Vipi?';
+	@override String get howHint => 'Kwa namna gani, kwa njia gani?';
+	@override String get words => 'Maneno';
+	@override String get wordsHint => 'Yenye uzito, yanayojirudia';
+	@override String get context => 'Muktadha';
+	@override String get contextHint => 'Kabla, baada, historia, desturi';
+	@override String get bible => 'Biblia inasema nini';
+	@override String get bibleHint => 'Vifungu vikuu, kila kimoja kinaleta nini';
+	@override String get contrast => 'Linganisha';
+	@override String get contrastHint => 'Mada hii inafanana na nini, inapingana na nini?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$sw extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Sentensi';
+	@override String get textHint => 'Sentensi fupi, wazo moja';
+	@override String get explanation => 'Ufafanuzi';
+	@override String get explanationHint => 'Andiko linamaanisha nini';
+	@override String get argument => 'Uthibitisho';
+	@override String get argumentHint => 'Kinachoonyesha kwamba ni kweli';
+	@override String get quote => 'Nukuu';
+	@override String get quoteHint => 'Maneno ya mtu mwingine, na jina lake';
+	@override String get illustration => 'Mfano';
+	@override String get illustrationHint => 'Picha, tukio, hadithi fupi';
+	@override String get application => 'Matumizi';
+	@override String get applicationHint => 'Kinabadilisha nini maishani mwetu';
+	@override String get recap => 'Muhtasari';
+	@override String get recapHint => 'Hoja zako, zikirudiwa kwa maneno machache';
+	@override String get motivation => 'Kutia moyo';
+	@override String get motivationHint => 'Kinachomfanya mtu atake kumwitikia Mungu';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$sw extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Nimeombea ujumbe huu na watakaousikia.';
+	@override String get lived => 'Ujumbe huu umesema nami, na ninautendea kazi.';
+	@override String get people => 'Najua nitaongea na nani na wanayopitia.';
+	@override String get spirit => 'Namtegemea Roho Mtakatifu, si nguvu zangu.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$sw extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Ujumbe wa andiko unaanza na andiko fupi, mistari mitatu tu au pungufu. Kwa kifungu hiki, ni bora uchague wa ufafanuzi.';
+	@override String get textShort => 'Ujumbe wa ufafanuzi unahitaji kifungu cha angalau mistari minne.';
+	@override String propositionLong({required Object max}) => 'Dai lako kuu ni refu: lifupishe lisizidi maneno ${max}.';
+	@override String get propositionQuestion => 'Dai lako kuu linauliza swali: ni bora lithibitishe kweli.';
+	@override String get propositionSeveral => 'Bakiza sentensi moja katika dai kuu, yaani wazo moja.';
+	@override String get keywordVague => 'Neno hili kuu si wazi: chagua linalosema hoja zako ni nini.';
+	@override String get keywordMissing => 'Sentensi yako ya mpito haina neno kuu.';
+	@override String get pointsFew => 'Zinahitajika angalau hoja mbili kulishikilia dai kuu.';
+	@override String get pointsMany => 'Zaidi ya hoja saba hazikumbukwi: ziunganishe.';
+	@override String subpointsMany({required Object points}) => 'Zaidi ya hoja ndogo nne: ${points}';
+	@override String supportMissing({required Object points}) => 'Bila mstari wa kuunga mkono: ${points}';
+	@override String pointEmpty({required Object points}) => 'Bado haijaendelezwa: ${points}';
+	@override String noExplanation({required Object points}) => 'Bila ufafanuzi: ${points}';
+	@override String noIllustration({required Object points}) => 'Bila mfano: ${points}';
+	@override String noApplication({required Object points}) => 'Bila matumizi: ${points}';
+	@override String unbalanced({required Object points}) => 'Ndefu zaidi sana kuliko nyingine: ${points}';
+	@override String get introductionLong => 'Utangulizi wako ni mrefu: fika kwenye mada haraka zaidi.';
+	@override String get conclusionLong => 'Hitimisho lako ni refu: sentensi chache zinatosha.';
+	@override String get titleLong => 'Kichwa chako ni kirefu: maneno yasiyozidi kumi hukumbukwa vizuri.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$sw extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$sw._(TranslationsSw root) : this._root = root, super.internal(root);
@@ -6879,6 +7091,194 @@ class _Translations$tour$steps$notificationsInbox$sw extends Translations$tour$s
 	// Translations
 	@override String get title => 'Matangazo';
 	@override String get text => 'Habari kutoka kwa viongozi wako zinafika hapa, pamoja na picha zao na PDF zao.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$sw extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Wa ufafanuzi';
+	@override String get text => 'Unafafanua kifungu cha mistari minne au zaidi. Hoja zako na maelezo yake yote yanatoka humo.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$sw extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Wa andiko';
+	@override String get text => 'Unaanza na andiko fupi, mistari mitatu tu au pungufu. Maneno yake yanakupa hoja, na Biblia iliyobaki inaziangazia.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$sw extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Wa mada';
+	@override String get text => 'Unaanza na mada ya Biblia. Kila hoja inasimama juu ya mstari, mara nyingi kutoka mahali pengine.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$sw extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Chagua andiko';
+	@override String get why => 'Muulize Mungu anataka kuwaambia nini watakaokusikiliza.';
+	@override List<String> get tips => [
+		'Omba kabla ya kuchagua: ujumbe unaoubeba ni wake, si wako.',
+		'Wafikirie watakaokuwepo: furaha zao, mapambano yao, maswali yao, tukio linalowakusanya.',
+		'Chukua kifungu kizima, kinachofikisha wazo lake hadi mwisho.',
+		'Ni bora wazo moja lililosemwa vizuri kuliko mengi yaliyoguswa juu juu.',
+	];
+	@override List<String> get example => [
+		'Ibada ya mwisho wa mwaka, familia zilizomwona Mungu akitenda.',
+		'Andiko: Luka 17:11-19, wale wenye ukoma kumi.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$sw extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Jifunze andiko';
+	@override String get why => 'Tafuta andiko linasema nini kabla ya kutafuta jinsi ya kulihubiri.';
+	@override List<String> get tips => [
+		'Soma kifungu mara kadhaa, pamoja na yanayotangulia na yanayofuata.',
+		'Kiulize maswali sita: nani, nini, lini, wapi, kwa nini, vipi.',
+		'Zingatia maneno yanayobeba maana na yale yanayojirudia.',
+		'Acha Biblia ifafanue Biblia: tafuta mistari inayozungumzia jambo hilo hilo.',
+		'Andika kila kitu. Baadaye utachagua kinachoutumikia ujumbe wako.',
+	];
+	@override List<String> get example => [
+		'Nani: wenye ukoma kumi, mmoja wao Msamaria, na Yesu.',
+		'Nini: wanapaza sauti, wanatii, wanaponywa; mmoja tu anarudi.',
+		'Muktadha: mwenye ukoma aliishi mbali na familia yake na ibada.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$sw extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Pata kweli kuu';
+	@override String get why => 'Ujumbe unabeba kweli moja kuu tu. Mengine yote yanatoka humo.';
+	@override List<String> get tips => [
+		'Mada: kifungu kinazungumzia nini? Kijalizo: kinasema nini kuihusu?',
+		'Unganisha hayo mawili katika sentensi moja: hilo ndilo wazo la andiko.',
+		'Toa humo dai lako kuu: kweli ambayo andiko hili linamwambia kila mtu, nyakati zote.',
+		'Liandike kwa wakati uliopo, katika sentensi rahisi inayothibitisha, bila kuamuru wala kuuliza.',
+		'Usiweke mahali wala jina, isipokuwa ya Mungu, na usitangaze hoja zako bado.',
+	];
+	@override List<String> get example => [
+		'Mada: safari ya mtu aliyeponywa. Kijalizo: inatoka kwenye kilio hadi kuabudu.',
+		'Wazo la andiko: wenye ukoma kumi wanamlilia Yesu na kuponywa, mmoja tu anarudi kumwabudu.',
+		'Dai kuu: neema tuliyopokea hutuongoza kumwabudu anayeitoa.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$sw extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Jenga mpango';
+	@override String get why => 'Liulize dai lako kuu swali: hoja zako ndizo majibu yake.';
+	@override List<String> get tips => [
+		'Chagua neno kuu lililo wazi, linalofaa hoja zako zote. Kamwe si “mambo”.',
+		'Liweke katika sentensi inayotoka kwenye dai kuu kwenda kwenye hoja ya kwanza.',
+		'Angalau hoja mbili, zisizidi saba; tatu hadi tano karibu kila mara zinatosha.',
+		'Kila hoja inabeba wazo moja tu, tofauti na mengine, na kuusogeza ujumbe mbele.',
+		'Zipe muundo mmoja: zitakumbukwa vizuri zaidi.',
+		'Toa hoja ndogo kutoka kwenye hoja yake, tatu au nne tu.',
+	];
+	@override List<String> get example => [
+		'Swali: neema inatuongozaje kwenye kuabudu?',
+		'Neno kuu: hatua. Mpito: simulizi hii inatufanya tufuate hatua tatu.',
+		'I. Kumlilia Yesu katika shida yetu. II. Kutii neno lake kabla ya kuona. III. Kurudi kumpa utukufu.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$sw extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Endeleza';
+	@override String get why => 'Ipe kila hoja kile kinachoiwezesha kueleweka, kuaminiwa na kuishiwa.';
+	@override List<String> get tips => [
+		'Kwanza fafanua: muktadha, maneno, desturi, mistari mingine.',
+		'Thibitisha kwa Biblia, kwa hoja za akili, kwa ushuhuda wa kuaminika.',
+		'Nukuu kidogo, kwa ufupi na usahihi, ukisema ni maneno ya nani.',
+		'Toa mfano ili kuangaza: picha iliyo wazi, ya kweli, fupi, kwa kawaida mmoja kwa kila hoja.',
+		'Tumia katika maisha ya leo, kwa usahihi, ukisema “sisi” kuliko “ninyi”.',
+		'Ondoa kilicho kizuri lakini hakilitumikii dai kuu.',
+	];
+	@override List<String> get example => [
+		'Ufafanuzi: wakiwa mbali na wote, wenye ukoma walibaki na sauti yao tu.',
+		'Mfano: mtoto anayelia usiku anajua anamwita nani.',
+		'Matumizi: ni shida gani bado tunamficha Yesu?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$sw extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hitimisha, tanguliza, weka kichwa';
+	@override String get why => 'Ujumbe wako umejengwa: sasa unajua jinsi ya kuumaliza, kuufungua na kuupa jina.';
+	@override List<String> get tips => [
+		'Hitimisho kwanza. Ni kilele: hakuna jipya, sentensi chache zinazojumlisha, zinazogusa na kuita watu waitikie.',
+		'Chagua kwa makini maneno yako ya mwisho, na unyamaze ukimaliza.',
+		'Kisha utangulizi. Mfupi, unaamsha shauku na kuongoza kwenye dai kuu.',
+		'Andika sentensi fupi, wazo moja kwa kila mstari.',
+		'Kichwa mwishoni: kifupi, chaaminifu kwa andiko, karibu na maisha, kinachostahili Neno.',
+	];
+	@override List<String> get example => [
+		'Hitimisho: kumi walilia, kumi waliponywa, mmoja tu alirudi. Je, sisi tutarudi?',
+		'Utangulizi: mtoto hujifunza mapema kusema “tafadhali”, huchelewa kusema “asante”.',
+		'Kichwa: Wako wapi wale wengine tisa?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$sw extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$sw._(TranslationsSw root) : this._root = root, super.internal(root);
+
+	final TranslationsSw _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Omba na ujiandae';
+	@override String get why => 'Mpango wako uko tayari. Imebaki kumwandaa anayeubeba.';
+	@override List<String> get tips => [
+		'Acha ujumbe huu useme nawe kwanza, na uutii.',
+		'Waombee watakaousikia, kwa majina yao ukiwajua.',
+		'Soma tena mpango wako hadi uweze kuinua macho.',
+		'Ongea kwa urahisi, kwa maneno yako.',
+	];
 }
 
 /// The flat map containing all translations for locale <sw>.
@@ -9374,21 +9774,216 @@ extension on TranslationsSw {
 			'sermons.title' => 'Mahubiri yangu',
 			'sermons.add' => 'Hubiri jipya',
 			'sermons.search' => 'Tafuta hubiri…',
-			'sermons.empty' => 'Andaa hapa ujumbe wako unaofuata: mpango wako, mistari, maandishi yako. Kisha uhubiri ukitumia simu yako.',
+			'sermons.empty' => 'Andaa hapa ujumbe wako unaofuata, hatua kwa hatua: kuanzia kuchagua andiko hadi mimbarani.',
 			'sermons.none' => 'Hakuna hubiri linalolingana.',
 			'sermons.untitled' => 'Bila kichwa',
-			'sermons.starts.title' => 'Anza na',
-			'sermons.starts.message' => 'Ujumbe wa hoja tatu',
-			'sermons.starts.study' => 'Somo la Biblia',
+			'sermons.starts.title' => 'Unaandaa ujumbe gani?',
+			'sermons.starts.advised' => 'Inashauriwa',
 			'sermons.starts.blank' => 'Ukurasa mtupu',
-			'sermons.outline.intro' => 'Utangulizi',
-			'sermons.outline.first' => 'Hoja ya kwanza',
-			'sermons.outline.second' => 'Hoja ya pili',
-			'sermons.outline.third' => 'Hoja ya tatu',
-			'sermons.outline.conclusion' => 'Hitimisho na mwito',
-			'sermons.outline.says' => 'Andiko linasema nini',
-			'sermons.outline.means' => 'Lina maana gani',
-			'sermons.outline.changes' => 'Linabadilisha nini kwetu',
+			'sermons.starts.blankText' => 'Unaandika kwa uhuru, bila hatua.',
+			'sermons.method.kinds.expository.name' => 'Wa ufafanuzi',
+			'sermons.method.kinds.expository.text' => 'Unafafanua kifungu cha mistari minne au zaidi. Hoja zako na maelezo yake yote yanatoka humo.',
+			'sermons.method.kinds.textual.name' => 'Wa andiko',
+			'sermons.method.kinds.textual.text' => 'Unaanza na andiko fupi, mistari mitatu tu au pungufu. Maneno yake yanakupa hoja, na Biblia iliyobaki inaziangazia.',
+			'sermons.method.kinds.topical.name' => 'Wa mada',
+			'sermons.method.kinds.topical.text' => 'Unaanza na mada ya Biblia. Kila hoja inasimama juu ya mstari, mara nyingi kutoka mahali pengine.',
+			'sermons.method.prepare' => 'Andaa',
+			'sermons.method.plan' => 'Mpango wangu',
+			'sermons.method.planEmpty' => 'Mpango wako utajiandika hapa, hatua baada ya hatua.',
+			'sermons.method.credit' => 'Kulingana na mbinu ya James Braga, “How to Prepare Bible Messages”.',
+			'sermons.method.help' => 'Jinsi ya kufanya',
+			'sermons.method.example' => 'Mfano',
+			'sermons.method.advice' => 'Ushauri',
+			'sermons.method.steps.text.title' => 'Chagua andiko',
+			'sermons.method.steps.text.why' => 'Muulize Mungu anataka kuwaambia nini watakaokusikiliza.',
+			'sermons.method.steps.text.tips.0' => 'Omba kabla ya kuchagua: ujumbe unaoubeba ni wake, si wako.',
+			'sermons.method.steps.text.tips.1' => 'Wafikirie watakaokuwepo: furaha zao, mapambano yao, maswali yao, tukio linalowakusanya.',
+			'sermons.method.steps.text.tips.2' => 'Chukua kifungu kizima, kinachofikisha wazo lake hadi mwisho.',
+			'sermons.method.steps.text.tips.3' => 'Ni bora wazo moja lililosemwa vizuri kuliko mengi yaliyoguswa juu juu.',
+			'sermons.method.steps.text.example.0' => 'Ibada ya mwisho wa mwaka, familia zilizomwona Mungu akitenda.',
+			'sermons.method.steps.text.example.1' => 'Andiko: Luka 17:11-19, wale wenye ukoma kumi.',
+			'sermons.method.steps.study.title' => 'Jifunze andiko',
+			'sermons.method.steps.study.why' => 'Tafuta andiko linasema nini kabla ya kutafuta jinsi ya kulihubiri.',
+			'sermons.method.steps.study.tips.0' => 'Soma kifungu mara kadhaa, pamoja na yanayotangulia na yanayofuata.',
+			'sermons.method.steps.study.tips.1' => 'Kiulize maswali sita: nani, nini, lini, wapi, kwa nini, vipi.',
+			'sermons.method.steps.study.tips.2' => 'Zingatia maneno yanayobeba maana na yale yanayojirudia.',
+			'sermons.method.steps.study.tips.3' => 'Acha Biblia ifafanue Biblia: tafuta mistari inayozungumzia jambo hilo hilo.',
+			'sermons.method.steps.study.tips.4' => 'Andika kila kitu. Baadaye utachagua kinachoutumikia ujumbe wako.',
+			'sermons.method.steps.study.example.0' => 'Nani: wenye ukoma kumi, mmoja wao Msamaria, na Yesu.',
+			'sermons.method.steps.study.example.1' => 'Nini: wanapaza sauti, wanatii, wanaponywa; mmoja tu anarudi.',
+			'sermons.method.steps.study.example.2' => 'Muktadha: mwenye ukoma aliishi mbali na familia yake na ibada.',
+			'sermons.method.steps.truth.title' => 'Pata kweli kuu',
+			'sermons.method.steps.truth.why' => 'Ujumbe unabeba kweli moja kuu tu. Mengine yote yanatoka humo.',
+			'sermons.method.steps.truth.tips.0' => 'Mada: kifungu kinazungumzia nini? Kijalizo: kinasema nini kuihusu?',
+			'sermons.method.steps.truth.tips.1' => 'Unganisha hayo mawili katika sentensi moja: hilo ndilo wazo la andiko.',
+			'sermons.method.steps.truth.tips.2' => 'Toa humo dai lako kuu: kweli ambayo andiko hili linamwambia kila mtu, nyakati zote.',
+			'sermons.method.steps.truth.tips.3' => 'Liandike kwa wakati uliopo, katika sentensi rahisi inayothibitisha, bila kuamuru wala kuuliza.',
+			'sermons.method.steps.truth.tips.4' => 'Usiweke mahali wala jina, isipokuwa ya Mungu, na usitangaze hoja zako bado.',
+			'sermons.method.steps.truth.example.0' => 'Mada: safari ya mtu aliyeponywa. Kijalizo: inatoka kwenye kilio hadi kuabudu.',
+			'sermons.method.steps.truth.example.1' => 'Wazo la andiko: wenye ukoma kumi wanamlilia Yesu na kuponywa, mmoja tu anarudi kumwabudu.',
+			'sermons.method.steps.truth.example.2' => 'Dai kuu: neema tuliyopokea hutuongoza kumwabudu anayeitoa.',
+			'sermons.method.steps.outline.title' => 'Jenga mpango',
+			'sermons.method.steps.outline.why' => 'Liulize dai lako kuu swali: hoja zako ndizo majibu yake.',
+			'sermons.method.steps.outline.tips.0' => 'Chagua neno kuu lililo wazi, linalofaa hoja zako zote. Kamwe si “mambo”.',
+			'sermons.method.steps.outline.tips.1' => 'Liweke katika sentensi inayotoka kwenye dai kuu kwenda kwenye hoja ya kwanza.',
+			'sermons.method.steps.outline.tips.2' => 'Angalau hoja mbili, zisizidi saba; tatu hadi tano karibu kila mara zinatosha.',
+			'sermons.method.steps.outline.tips.3' => 'Kila hoja inabeba wazo moja tu, tofauti na mengine, na kuusogeza ujumbe mbele.',
+			'sermons.method.steps.outline.tips.4' => 'Zipe muundo mmoja: zitakumbukwa vizuri zaidi.',
+			'sermons.method.steps.outline.tips.5' => 'Toa hoja ndogo kutoka kwenye hoja yake, tatu au nne tu.',
+			'sermons.method.steps.outline.example.0' => 'Swali: neema inatuongozaje kwenye kuabudu?',
+			'sermons.method.steps.outline.example.1' => 'Neno kuu: hatua. Mpito: simulizi hii inatufanya tufuate hatua tatu.',
+			'sermons.method.steps.outline.example.2' => 'I. Kumlilia Yesu katika shida yetu. II. Kutii neno lake kabla ya kuona. III. Kurudi kumpa utukufu.',
+			'sermons.method.steps.develop.title' => 'Endeleza',
+			'sermons.method.steps.develop.why' => 'Ipe kila hoja kile kinachoiwezesha kueleweka, kuaminiwa na kuishiwa.',
+			'sermons.method.steps.develop.tips.0' => 'Kwanza fafanua: muktadha, maneno, desturi, mistari mingine.',
+			'sermons.method.steps.develop.tips.1' => 'Thibitisha kwa Biblia, kwa hoja za akili, kwa ushuhuda wa kuaminika.',
+			'sermons.method.steps.develop.tips.2' => 'Nukuu kidogo, kwa ufupi na usahihi, ukisema ni maneno ya nani.',
+			'sermons.method.steps.develop.tips.3' => 'Toa mfano ili kuangaza: picha iliyo wazi, ya kweli, fupi, kwa kawaida mmoja kwa kila hoja.',
+			'sermons.method.steps.develop.tips.4' => 'Tumia katika maisha ya leo, kwa usahihi, ukisema “sisi” kuliko “ninyi”.',
+			'sermons.method.steps.develop.tips.5' => 'Ondoa kilicho kizuri lakini hakilitumikii dai kuu.',
+			'sermons.method.steps.develop.example.0' => 'Ufafanuzi: wakiwa mbali na wote, wenye ukoma walibaki na sauti yao tu.',
+			'sermons.method.steps.develop.example.1' => 'Mfano: mtoto anayelia usiku anajua anamwita nani.',
+			'sermons.method.steps.develop.example.2' => 'Matumizi: ni shida gani bado tunamficha Yesu?',
+			'sermons.method.steps.close.title' => 'Hitimisha, tanguliza, weka kichwa',
+			'sermons.method.steps.close.why' => 'Ujumbe wako umejengwa: sasa unajua jinsi ya kuumaliza, kuufungua na kuupa jina.',
+			'sermons.method.steps.close.tips.0' => 'Hitimisho kwanza. Ni kilele: hakuna jipya, sentensi chache zinazojumlisha, zinazogusa na kuita watu waitikie.',
+			'sermons.method.steps.close.tips.1' => 'Chagua kwa makini maneno yako ya mwisho, na unyamaze ukimaliza.',
+			'sermons.method.steps.close.tips.2' => 'Kisha utangulizi. Mfupi, unaamsha shauku na kuongoza kwenye dai kuu.',
+			'sermons.method.steps.close.tips.3' => 'Andika sentensi fupi, wazo moja kwa kila mstari.',
+			'sermons.method.steps.close.tips.4' => 'Kichwa mwishoni: kifupi, chaaminifu kwa andiko, karibu na maisha, kinachostahili Neno.',
+			'sermons.method.steps.close.example.0' => 'Hitimisho: kumi walilia, kumi waliponywa, mmoja tu alirudi. Je, sisi tutarudi?',
+			'sermons.method.steps.close.example.1' => 'Utangulizi: mtoto hujifunza mapema kusema “tafadhali”, huchelewa kusema “asante”.',
+			'sermons.method.steps.close.example.2' => 'Kichwa: Wako wapi wale wengine tisa?',
+			'sermons.method.steps.pray.title' => 'Omba na ujiandae',
+			'sermons.method.steps.pray.why' => 'Mpango wako uko tayari. Imebaki kumwandaa anayeubeba.',
+			'sermons.method.steps.pray.tips.0' => 'Acha ujumbe huu useme nawe kwanza, na uutii.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Waombee watakaousikia, kwa majina yao ukiwajua.',
+			'sermons.method.steps.pray.tips.2' => 'Soma tena mpango wako hadi uweze kuinua macho.',
+			'sermons.method.steps.pray.tips.3' => 'Ongea kwa urahisi, kwa maneno yako.',
+			'sermons.method.kind' => 'Aina ya ujumbe',
+			'sermons.method.audience' => 'Kwa nani, katika tukio gani?',
+			'sermons.method.audienceHint' => 'Watakaokuwepo, wanayopitia',
+			'sermons.method.text' => 'Andiko',
+			'sermons.method.chooseText' => 'Chagua kifungu',
+			'sermons.method.topic' => 'Mada ya Biblia',
+			'sermons.method.topicHint' => 'Mf.: msamaha wa Mungu',
+			'sermons.method.details' => 'Wapi, lini, muda gani?',
+			'sermons.method.study.who' => 'Nani?',
+			'sermons.method.study.whoHint' => 'Nani anaongea, na nani, kuhusu nani?',
+			'sermons.method.study.what' => 'Nini?',
+			'sermons.method.study.whatHint' => 'Nini kinatokea, nini kinasemwa?',
+			'sermons.method.study.when' => 'Lini?',
+			'sermons.method.study.whenHint' => 'Baada ya nini, kabla ya nini?',
+			'sermons.method.study.where' => 'Wapi?',
+			'sermons.method.study.whereHint' => 'Mahali gani, na hilo linabadilisha nini?',
+			'sermons.method.study.why' => 'Kwa nini?',
+			'sermons.method.study.whyHint' => 'Kwa sababu gani, kwa lengo gani?',
+			'sermons.method.study.how' => 'Vipi?',
+			'sermons.method.study.howHint' => 'Kwa namna gani, kwa njia gani?',
+			'sermons.method.study.words' => 'Maneno',
+			'sermons.method.study.wordsHint' => 'Yenye uzito, yanayojirudia',
+			'sermons.method.study.context' => 'Muktadha',
+			'sermons.method.study.contextHint' => 'Kabla, baada, historia, desturi',
+			'sermons.method.study.bible' => 'Biblia inasema nini',
+			'sermons.method.study.bibleHint' => 'Vifungu vikuu, kila kimoja kinaleta nini',
+			'sermons.method.study.contrast' => 'Linganisha',
+			'sermons.method.study.contrastHint' => 'Mada hii inafanana na nini, inapingana na nini?',
+			'sermons.method.related' => 'Mistari inayohusiana',
+			'sermons.method.subject' => 'Mada',
+			'sermons.method.subjectHint' => 'Kifungu hiki kinazungumzia nini?',
+			'sermons.method.complement' => 'Kijalizo',
+			'sermons.method.complementHint' => 'Kinasema nini kuhusu mada hiyo?',
+			'sermons.method.idea' => 'Wazo la andiko',
+			'sermons.method.ideaHint' => 'Mada na kijalizo katika sentensi moja',
+			'sermons.method.proposition' => 'Dai kuu',
+			'sermons.method.propositionHint' => 'Kweli ambayo andiko hili linamwambia kila mtu, hata leo',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Neno ${n} kati ya ${max}', other: 'Maneno ${n} kati ya ${max}', ), 
+			'sermons.method.question' => 'Sentensi ya kuuliza',
+			'sermons.method.questionHint' => 'Kwa nini? Vipi? Zipi?',
+			'sermons.method.keyword' => 'Neno kuu',
+			'sermons.method.keywordHint' => 'Kile ambacho hoja zako zote ni',
+			'sermons.method.keywords.0' => 'sababu',
+			'sermons.method.keywords.1' => 'hatua',
+			'sermons.method.keywords.2' => 'kweli',
+			'sermons.method.keywords.3' => 'mafunzo',
+			'sermons.method.keywords.4' => 'ahadi',
+			'sermons.method.keywords.5' => 'masharti',
+			'sermons.method.keywords.6' => 'njia',
+			'sermons.method.keywords.7' => 'uthibitisho',
+			'sermons.method.keywords.8' => 'ishara',
+			'sermons.method.keywords.9' => 'vyanzo',
+			'sermons.method.keywords.10' => 'matunda',
+			'sermons.method.keywords.11' => 'hatari',
+			'sermons.method.keywords.12' => 'vizuizi',
+			'sermons.method.keywords.13' => 'wajibu',
+			'sermons.method.keywords.14' => 'mifano',
+			'sermons.method.keywords.15' => 'mahitaji',
+			'sermons.method.keywords.16' => 'mapendeleo',
+			'sermons.method.keywords.17' => 'majibu',
+			'sermons.method.vagueWords.0' => 'mambo',
+			'sermons.method.vagueWords.1' => 'jambo',
+			'sermons.method.vagueWords.2' => 'vitu',
+			'sermons.method.vagueWords.3' => 'hoja',
+			'sermons.method.unity' => ({required Object word}) => 'Kipimo cha umoja: je, hoja zako zote kweli ni “${word}”?',
+			'sermons.method.transition' => 'Sentensi ya mpito',
+			'sermons.method.transitionHint' => 'Inaongoza kwenye hoja ya kwanza, ikiwa na neno kuu',
+			'sermons.method.pointHint' => 'Wazo moja tu, katika sentensi fupi',
+			'sermons.method.subpoint' => 'Hoja ndogo',
+			'sermons.method.support' => 'Mstari wa kuunga mkono',
+			'sermons.method.addPoint' => 'Ongeza hoja',
+			'sermons.method.up' => 'Pandisha',
+			'sermons.method.down' => 'Shusha',
+			'sermons.method.toPoint' => ({required Object n}) => 'Mpito kwenda ${n}',
+			'sermons.method.toConclusion' => 'Mpito kwenda hitimisho',
+			'sermons.method.toHint' => 'Sentensi inayorudia neno kuu',
+			'sermons.method.noPoints' => 'Kwanza andika hoja zako kwenye hatua ya “Jenga mpango”.',
+			'sermons.method.introduction' => 'Utangulizi',
+			'sermons.method.conclusion' => 'Hitimisho',
+			'sermons.method.blocks.text' => 'Sentensi',
+			'sermons.method.blocks.textHint' => 'Sentensi fupi, wazo moja',
+			'sermons.method.blocks.explanation' => 'Ufafanuzi',
+			'sermons.method.blocks.explanationHint' => 'Andiko linamaanisha nini',
+			'sermons.method.blocks.argument' => 'Uthibitisho',
+			'sermons.method.blocks.argumentHint' => 'Kinachoonyesha kwamba ni kweli',
+			'sermons.method.blocks.quote' => 'Nukuu',
+			'sermons.method.blocks.quoteHint' => 'Maneno ya mtu mwingine, na jina lake',
+			'sermons.method.blocks.illustration' => 'Mfano',
+			'sermons.method.blocks.illustrationHint' => 'Picha, tukio, hadithi fupi',
+			'sermons.method.blocks.application' => 'Matumizi',
+			'sermons.method.blocks.applicationHint' => 'Kinabadilisha nini maishani mwetu',
+			'sermons.method.blocks.recap' => 'Muhtasari',
+			'sermons.method.blocks.recapHint' => 'Hoja zako, zikirudiwa kwa maneno machache',
+			'sermons.method.blocks.motivation' => 'Kutia moyo',
+			'sermons.method.blocks.motivationHint' => 'Kinachomfanya mtu atake kumwitikia Mungu',
+			'sermons.method.ready.prayed' => 'Nimeombea ujumbe huu na watakaousikia.',
+			'sermons.method.ready.lived' => 'Ujumbe huu umesema nami, na ninautendea kazi.',
+			'sermons.method.ready.people' => 'Najua nitaongea na nani na wanayopitia.',
+			'sermons.method.ready.spirit' => 'Namtegemea Roho Mtakatifu, si nguvu zangu.',
+			'sermons.method.prayer' => 'Ombi langu',
+			'sermons.method.prayerHint' => 'Bwana…',
+			'sermons.method.review' => 'Kagua ujumbe wangu',
+			'sermons.method.reviewOk' => 'Hakuna cha kurekebisha. Lihubiri Neno!',
+			'sermons.method.advices.textLong' => 'Ujumbe wa andiko unaanza na andiko fupi, mistari mitatu tu au pungufu. Kwa kifungu hiki, ni bora uchague wa ufafanuzi.',
+			'sermons.method.advices.textShort' => 'Ujumbe wa ufafanuzi unahitaji kifungu cha angalau mistari minne.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Dai lako kuu ni refu: lifupishe lisizidi maneno ${max}.',
+			'sermons.method.advices.propositionQuestion' => 'Dai lako kuu linauliza swali: ni bora lithibitishe kweli.',
+			'sermons.method.advices.propositionSeveral' => 'Bakiza sentensi moja katika dai kuu, yaani wazo moja.',
+			'sermons.method.advices.keywordVague' => 'Neno hili kuu si wazi: chagua linalosema hoja zako ni nini.',
+			'sermons.method.advices.keywordMissing' => 'Sentensi yako ya mpito haina neno kuu.',
+			'sermons.method.advices.pointsFew' => 'Zinahitajika angalau hoja mbili kulishikilia dai kuu.',
+			'sermons.method.advices.pointsMany' => 'Zaidi ya hoja saba hazikumbukwi: ziunganishe.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Zaidi ya hoja ndogo nne: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Bila mstari wa kuunga mkono: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Bado haijaendelezwa: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Bila ufafanuzi: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Bila mfano: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Bila matumizi: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Ndefu zaidi sana kuliko nyingine: ${points}',
+			'sermons.method.advices.introductionLong' => 'Utangulizi wako ni mrefu: fika kwenye mada haraka zaidi.',
+			'sermons.method.advices.conclusionLong' => 'Hitimisho lako ni refu: sentensi chache zinatosha.',
+			'sermons.method.advices.titleLong' => 'Kichwa chako ni kirefu: maneno yasiyozidi kumi hukumbukwa vizuri.',
 			'sermons.titleHint' => 'Kichwa cha ujumbe',
 			'sermons.placeHint' => 'Wapi? (si lazima)',
 			'sermons.pointHint' => 'Kichwa cha sehemu hii',
@@ -9457,8 +10052,6 @@ extension on TranslationsSw {
 			'finances.envelopes.utilities' => 'Bili',
 			'finances.envelopes.leisure' => 'Matembezi',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Mapato',
 			'finances.titheAhead' => 'Zaka: umetangulia',
 			'finances.left' => ({required Object amount}) => 'Imebaki ${amount}',
@@ -9778,6 +10371,8 @@ extension on TranslationsSw {
 			'finances.categoryWords.education.6' => 'masomo',
 			'finances.categoryWords.education.7' => 'mafunzo',
 			'finances.categoryWords.family.0' => 'familia',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.1' => 'wazazi',
 			'finances.categoryWords.family.2' => 'ndugu',
 			'finances.categoryWords.family.3' => 'msaada',
@@ -9971,8 +10566,6 @@ extension on TranslationsSw {
 			'journey.steps.lyricsShared.text' => 'Shiriki maneno ya wimbo.',
 			'journey.steps.firstSoul.title' => 'Mpanzi',
 			'journey.steps.firstSoul.text' => 'Fuatilia roho yako ya kwanza.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.tenSouls.title' => 'Roho kumi zinazofuatiliwa',
 			'journey.steps.tenSouls.text' => 'Fuatilia watu 10 katika ufuatiliaji wa roho.',
 			'journey.steps.soulBaptized.title' => 'Roho iliyobatizwa',
@@ -10292,6 +10885,8 @@ extension on TranslationsSw {
 			'games.battles.stories.redSea' => 'Farao anakuja na magari yake yote, na bahari imeziba njia. Musa ananyosha mkono wake: BWANA anafungua njia katikati ya maji.',
 			'games.battles.stories.amalek' => 'Amaleki wanashambulia jangwani. Yoshua anapigana uwandani; juu ya kilima, Haruni na Huri wanaitegemeza mikono ya Musa.',
 			'games.battles.stories.jericho' => 'Mji umefungwa, na kuta zake ni ndefu. Kwa siku saba watu wanauzunguka, kisha wanapiga kelele kuu.',
+			_ => null,
+		} ?? switch (path) {
 			'games.battles.stories.gibeon' => 'Wafalme watano wanakwea kuupiga Gibeoni. Yoshua anasafiri usiku kucha, na jua linasimama mpaka ushindi upatikane.',
 			'games.battles.stories.kishon' => 'Sisera ana magari mia tisa ya chuma. Debora anamwita Baraka, na mto wa Kishoni unayasomba magari hayo.',
 			'games.battles.stories.gideon' => 'Walikuwa elfu thelathini na mbili; BWANA anabakiza mia tatu tu, wenye tarumbeta, mitungi na mienge.',
@@ -10485,8 +11080,6 @@ extension on TranslationsSw {
 			'tour.steps.hymnsNumber.title' => 'Nenda kwenye namba',
 			'tour.steps.hymnsNumber.text' => 'Andika namba iliyotangazwa ibadani, na wimbo unafunguka.',
 			'tour.steps.hymnsSearch.title' => 'Tafuta',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.hymnsSearch.text' => 'Pata wimbo kwa kichwa chake au maneno machache ya beti zake.',
 			'tour.steps.hymnsViews.title' => 'Vipendwa na vya karibuni',
 			'tour.steps.hymnsViews.text' => 'Gusa nyota ya wimbo ili kuuhifadhi; nyimbo ulizoimba mwisho zinakusubiri hapa.',
@@ -10546,6 +11139,10 @@ extension on TranslationsSw {
 			'books.seeBook' => 'Tazama kitabu',
 			'books.addReading' => 'Ongeza kwenye usomaji wangu',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sw'))(n, one: 'Kitabu ${n}', other: 'Vitabu ${n}', ), 
+			'emailNews.title' => 'Habari kwa barua pepe',
+			'emailNews.signUp' => 'Nataka kupokea habari zenu kwa barua pepe',
+			'emailNews.text' => 'Matukio, mafundisho, mambo mapya ya programu. Unaweza kuacha wakati wowote.',
+			'emailNews.noAddress' => 'Akaunti yako haina anwani ya barua pepe.',
 			_ => null,
 		};
 	}

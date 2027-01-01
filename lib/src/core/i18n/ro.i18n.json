@@ -3326,24 +3326,283 @@
     "title": "Predicile mele",
     "add": "Predică nouă",
     "search": "Caută o predică…",
-    "empty": "Pregătește aici următorul tău mesaj: planul, versetele, notițele. Apoi predică-l de pe telefon.",
+    "empty": "Pregătește aici următorul tău mesaj, pas cu pas: de la alegerea textului până la amvon.",
     "none": "Nicio predică nu corespunde.",
     "untitled": "Fără titlu",
     "starts": {
-      "title": "Începe cu",
-      "message": "Un mesaj în trei puncte",
-      "study": "Un studiu biblic",
-      "blank": "O pagină goală"
+      "title": "Ce mesaj pregătești?",
+      "advised": "Recomandat",
+      "blank": "O pagină goală",
+      "blankText": "Scrii liber, fără pași."
     },
-    "outline": {
-      "intro": "Introducere",
-      "first": "Primul punct",
-      "second": "Al doilea punct",
-      "third": "Al treilea punct",
-      "conclusion": "Concluzie și chemare",
-      "says": "Ce spune textul",
-      "means": "Ce înseamnă",
-      "changes": "Ce schimbă pentru noi"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Expozitiv",
+          "text": "Explici un pasaj de patru versete sau mai multe. Punctele tale și detaliile lor vin toate din el."
+        },
+        "textual": {
+          "name": "Textual",
+          "text": "Pornești de la un text scurt, cel mult trei versete. Cuvintele lui îți dau punctele, iar restul Bibliei le luminează."
+        },
+        "topical": {
+          "name": "Tematic (topical)",
+          "text": "Pornești de la un subiect din Biblie. Fiecare punct se sprijină pe un verset, adesea luat din altă parte."
+        }
+      },
+      "prepare": "Pregătește",
+      "plan": "Planul meu",
+      "planEmpty": "Planul tău se va scrie aici, pas cu pas.",
+      "credit": "După metoda lui James Braga, „How to Prepare Bible Messages”.",
+      "help": "Cum se face",
+      "example": "Exemplu",
+      "advice": "Sfaturi",
+      "steps": {
+        "text": {
+          "title": "Alege textul",
+          "why": "Întreabă-L pe Dumnezeu ce vrea să le spună celor care te vor asculta.",
+          "tips": [
+            "Roagă-te înainte să alegi: mesajul pe care îl duci este al Lui, nu al tău.",
+            "Gândește-te la cei care vor fi acolo: bucuriile, luptele, întrebările lor, ocazia care îi adună.",
+            "Ia un pasaj întreg, care își duce ideea până la capăt.",
+            "Mai bine un singur gând bine spus decât mai multe abia atinse."
+          ],
+          "example": [
+            "O slujbă de sfârșit de an, familii care L-au văzut pe Dumnezeu lucrând.",
+            "Text: Luca 17:11-19, cei zece leproși."
+          ]
+        },
+        "study": {
+          "title": "Studiază textul",
+          "why": "Caută ce spune textul înainte să cauți cum să-l predici.",
+          "tips": [
+            "Citește pasajul de mai multe ori, cu ce vine înainte și după.",
+            "Pune-i cele șase întrebări: cine, ce, când, unde, de ce, cum.",
+            "Notează cuvintele care poartă sensul și pe cele care revin.",
+            "Lasă Biblia să explice Biblia: caută versetele care vorbesc despre același lucru.",
+            "Notează tot. Apoi vei alege ce slujește mesajului tău."
+          ],
+          "example": [
+            "Cine: zece leproși, între care un samaritean, și Isus.",
+            "Ce: strigă, ascultă, sunt vindecați; numai unul se întoarce.",
+            "Context: un lepros trăia departe de familie și de închinare."
+          ]
+        },
+        "truth": {
+          "title": "Găsește adevărul central",
+          "why": "Un mesaj poartă un singur mare adevăr. Tot restul vine din el.",
+          "tips": [
+            "Subiect: despre ce vorbește pasajul? Complement: ce spune despre asta?",
+            "Unește-le într-o frază: aceasta este ideea textului.",
+            "Scoate din ea propoziția ta: adevărul pe care acest text îl spune tuturor, în orice vreme.",
+            "Scrie-o la prezent, într-o frază simplă care afirmă, fără să poruncească și fără să întrebe.",
+            "Nu pune locuri sau nume, în afară de ale lui Dumnezeu, și nu-ți anunța încă punctele."
+          ],
+          "example": [
+            "Subiect: drumul omului vindecat. Complement: merge de la strigăt la închinare.",
+            "Ideea textului: zece leproși strigă către Isus și sunt vindecați, unul singur se întoarce să I se închine.",
+            "Propoziție: harul primit ne duce să ne închinăm Celui care îl dă."
+          ]
+        },
+        "outline": {
+          "title": "Construiește planul",
+          "why": "Pune o întrebare propoziției tale: punctele tale sunt răspunsurile.",
+          "tips": [
+            "Alege un cuvânt-cheie precis, potrivit pentru toate punctele. Niciodată „lucruri”.",
+            "Pune-l în fraza care duce de la propoziție la primul punct.",
+            "Cel puțin două puncte, cel mult șapte; de la trei la cinci ajung aproape mereu.",
+            "Fiecare punct poartă o singură idee, diferită de celelalte, și duce mesajul înainte.",
+            "Dă-le aceeași formă: se vor reține mai bine.",
+            "Scoate subpunctele din punctul lor, cel mult trei sau patru."
+          ],
+          "example": [
+            "Întrebare: cum ne duce harul la închinare?",
+            "Cuvânt-cheie: pași. Tranziție: această relatare ne face să urmăm trei pași.",
+            "I. Să strigăm la Isus din mizeria noastră. II. Să ascultăm cuvântul Lui înainte să vedem. III. Să ne întoarcem să-I dăm slavă."
+          ]
+        },
+        "develop": {
+          "title": "Dezvoltă",
+          "why": "Dă fiecărui punct ce-i trebuie ca să fie înțeles, crezut și trăit.",
+          "tips": [
+            "Mai întâi explică: contextul, cuvintele, obiceiurile, alte versete.",
+            "Dovedește cu Biblia, cu argumente, cu o mărturie sigură.",
+            "Citează puțin, scurt și exact, spunând pe cine.",
+            "Ilustrează ca să luminezi: o imagine clară, adevărată, scurtă, în general una pe punct.",
+            "Aplică la viața de azi, cu precizie, spunând „noi” mai degrabă decât „voi”.",
+            "Scoate ce e bun, dar nu slujește propoziției."
+          ],
+          "example": [
+            "Explicație: departe de toți, leproșii nu mai aveau decât glasul.",
+            "Ilustrație: copilul care strigă în noapte știe pe cine cheamă.",
+            "Aplicație: ce mizerie Îi mai ascundem lui Isus?"
+          ]
+        },
+        "close": {
+          "title": "Încheie, introdu, pune titlul",
+          "why": "Mesajul tău e construit: acum știi cum să-l închei, să-l deschizi și să-l numești.",
+          "tips": [
+            "Întâi concluzia. Este vârful: nimic nou, câteva fraze care rezumă, ating și cheamă la răspuns.",
+            "Alege cu grijă ultimele cuvinte și oprește-te când ai terminat.",
+            "Apoi introducerea. Scurtă, trezește interesul și duce la propoziție.",
+            "Scrie fraze scurte, o idee pe rând.",
+            "Titlul la urmă: scurt, fidel textului, aproape de viață, vrednic de Cuvânt."
+          ],
+          "example": [
+            "Concluzie: zece au strigat, zece au fost vindecați, unul singur s-a întors. Ne vom întoarce noi?",
+            "Introducere: un copil învață repede să spună „te rog”, mai greu să spună „mulțumesc”.",
+            "Titlu: Unde sunt ceilalți nouă?"
+          ]
+        },
+        "pray": {
+          "title": "Roagă-te și pregătește-te",
+          "why": "Planul tău e gata. Rămâne să fie pregătit cel care îl duce.",
+          "tips": [
+            "Lasă mesajul să-ți vorbească mai întâi ție și ascultă-l.",
+            "Roagă-te pentru cei care îl vor auzi, pe nume dacă îi cunoști.",
+            "Recitește planul până poți să-ți ridici ochii.",
+            "Vorbește simplu, cu cuvintele tale."
+          ]
+        }
+      },
+      "kind": "Tipul mesajului",
+      "audience": "Cui, cu ce ocazie?",
+      "audienceHint": "Cine va fi acolo, prin ce trece",
+      "text": "Textul",
+      "chooseText": "Alege pasajul",
+      "topic": "Subiectul biblic",
+      "topicHint": "Ex.: iertarea lui Dumnezeu",
+      "details": "Unde, când, cât timp?",
+      "study": {
+        "who": "Cine?",
+        "whoHint": "Cine vorbește, cui, despre cine?",
+        "what": "Ce?",
+        "whatHint": "Ce se întâmplă, ce se spune?",
+        "when": "Când?",
+        "whenHint": "După ce, înainte de ce?",
+        "where": "Unde?",
+        "whereHint": "În ce loc, și ce schimbă asta?",
+        "why": "De ce?",
+        "whyHint": "Din ce motiv, cu ce scop?",
+        "how": "Cum?",
+        "howHint": "În ce fel, prin ce mijloc?",
+        "words": "Cuvintele",
+        "wordsHint": "Cele care contează, cele care revin",
+        "context": "Contextul",
+        "contextHint": "Înainte, după, istoria, obiceiurile",
+        "bible": "Ce spune Biblia",
+        "bibleHint": "Marile pasaje, ce aduce fiecare",
+        "contrast": "Compară",
+        "contrastHint": "Cu ce seamănă acest subiect, cui i se opune?"
+      },
+      "related": "Versete înrudite",
+      "subject": "Subiect",
+      "subjectHint": "Despre ce vorbește acest pasaj?",
+      "complement": "Complement",
+      "complementHint": "Ce spune despre acest subiect?",
+      "idea": "Ideea textului",
+      "ideaHint": "Subiectul și complementul într-o frază",
+      "proposition": "Propoziție",
+      "propositionHint": "Adevărul pe care acest text îl spune tuturor, și azi",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} cuvânt din {max}",
+        "few": "{n} cuvinte din {max}",
+        "other": "{n} de cuvinte din {max}"
+      },
+      "question": "Frază interogativă",
+      "questionHint": "De ce? Cum? Care?",
+      "keyword": "Cuvânt-cheie",
+      "keywordHint": "Ce sunt toate punctele tale",
+      "keywords": [
+        "motive",
+        "pași",
+        "adevăruri",
+        "lecții",
+        "promisiuni",
+        "condiții",
+        "mijloace",
+        "dovezi",
+        "semne",
+        "cauze",
+        "roade",
+        "pericole",
+        "piedici",
+        "datorii",
+        "exemple",
+        "nevoi",
+        "privilegii",
+        "răspunsuri"
+      ],
+      "vagueWords": [
+        "lucruri",
+        "lucru",
+        "chestii",
+        "puncte"
+      ],
+      "unity": "Testul unității: toate punctele tale sunt într-adevăr „{word}”?",
+      "transition": "Frază de tranziție",
+      "transitionHint": "Duce la primul punct, cu cuvântul-cheie",
+      "pointHint": "O singură idee, într-o frază scurtă",
+      "subpoint": "Subpunct",
+      "support": "Verset de sprijin",
+      "addPoint": "Adaugă un punct",
+      "up": "Mută sus",
+      "down": "Mută jos",
+      "toPoint": "Tranziție spre {n}",
+      "toConclusion": "Tranziție spre concluzie",
+      "toHint": "O frază care reia cuvântul-cheie",
+      "noPoints": "Scrie mai întâi punctele la pasul „Construiește planul”.",
+      "introduction": "Introducere",
+      "conclusion": "Concluzie",
+      "blocks": {
+        "text": "Frază",
+        "textHint": "O frază scurtă, o idee",
+        "explanation": "Explicație",
+        "explanationHint": "Ce vrea să spună textul",
+        "argument": "Argument",
+        "argumentHint": "Ce arată că e adevărat",
+        "quote": "Citat",
+        "quoteHint": "Cuvintele altcuiva, cu numele lui",
+        "illustration": "Ilustrație",
+        "illustrationHint": "O imagine, un fapt, o povestire scurtă",
+        "application": "Aplicație",
+        "applicationHint": "Ce schimbă în viața noastră",
+        "recap": "Recapitulare",
+        "recapHint": "Punctele tale, reluate în câteva cuvinte",
+        "motivation": "Motivație",
+        "motivationHint": "Ce te face să vrei să-I răspunzi lui Dumnezeu"
+      },
+      "ready": {
+        "prayed": "M-am rugat pentru acest mesaj și pentru cei care îl vor auzi.",
+        "lived": "Mesajul acesta mi-a vorbit și îl pun în practică.",
+        "people": "Știu cui voi vorbi și prin ce trece.",
+        "spirit": "Mă bizui pe Duhul Sfânt, nu pe puterile mele."
+      },
+      "prayer": "Rugăciunea mea",
+      "prayerHint": "Doamne…",
+      "review": "Recitește mesajul",
+      "reviewOk": "Nimic de semnalat. Predică Cuvântul!",
+      "advices": {
+        "textLong": "Un mesaj textual pornește de la un text scurt, cel mult trei versete. Pentru acest pasaj, alege mai bine expozitiv.",
+        "textShort": "Un mesaj expozitiv cere un pasaj de cel puțin patru versete.",
+        "propositionLong": "Propoziția ta e lungă: redu-o la cel mult {max} cuvinte.",
+        "propositionQuestion": "Propoziția ta pune o întrebare: mai bine afirmă un adevăr.",
+        "propositionSeveral": "Păstrează o singură frază în propoziție, deci o singură idee.",
+        "keywordVague": "Acest cuvânt-cheie e vag: alege unul care spune ce sunt punctele tale.",
+        "keywordMissing": "Fraza ta de tranziție nu conține cuvântul-cheie.",
+        "pointsFew": "E nevoie de cel puțin două puncte ca să susții propoziția.",
+        "pointsMany": "Peste șapte puncte nu se mai rețin: grupează-le.",
+        "subpointsMany": "Mai mult de patru subpuncte: {points}",
+        "supportMissing": "Fără verset de sprijin: {points}",
+        "pointEmpty": "Încă nedezvoltat: {points}",
+        "noExplanation": "Fără explicație: {points}",
+        "noIllustration": "Fără ilustrație: {points}",
+        "noApplication": "Fără aplicație: {points}",
+        "unbalanced": "Mult mai lung decât celelalte: {points}",
+        "introductionLong": "Introducerea ta e lungă: treci mai repede la subiect.",
+        "conclusionLong": "Concluzia ta e lungă: ajung câteva fraze.",
+        "titleLong": "Titlul tău e lung: cel mult zece cuvinte se rețin mai bine."
+      }
     },
     "titleHint": "Titlul mesajului",
     "placeHint": "Unde? (opțional)",
@@ -4957,5 +5216,11 @@
       "few": "{n} cărți",
       "other": "{n} de cărți"
     }
+  },
+  "emailNews": {
+    "title": "Noutăți prin e-mail",
+    "signUp": "Vreau să primesc noutățile voastre prin e-mail",
+    "text": "Evenimente, învățături, noutăți din aplicație. Te oprești când vrei.",
+    "noAddress": "Contul tău nu are adresă de e-mail."
   }
 }

@@ -104,6 +104,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$ro donation = _Translations$donation$ro._(_root);
 	@override late final _Translations$tour$ro tour = _Translations$tour$ro._(_root);
 	@override late final _Translations$books$ro books = _Translations$books$ro._(_root);
+	@override late final _Translations$emailNews$ro emailNews = _Translations$emailNews$ro._(_root);
 }
 
 // Path: app
@@ -2254,11 +2255,11 @@ class _Translations$sermons$ro extends Translations$sermons$fr {
 	@override String get title => 'Predicile mele';
 	@override String get add => 'Predică nouă';
 	@override String get search => 'Caută o predică…';
-	@override String get empty => 'Pregătește aici următorul tău mesaj: planul, versetele, notițele. Apoi predică-l de pe telefon.';
+	@override String get empty => 'Pregătește aici următorul tău mesaj, pas cu pas: de la alegerea textului până la amvon.';
 	@override String get none => 'Nicio predică nu corespunde.';
 	@override String get untitled => 'Fără titlu';
 	@override late final _Translations$sermons$starts$ro starts = _Translations$sermons$starts$ro._(_root);
-	@override late final _Translations$sermons$outline$ro outline = _Translations$sermons$outline$ro._(_root);
+	@override late final _Translations$sermons$method$ro method = _Translations$sermons$method$ro._(_root);
 	@override String get titleHint => 'Titlul mesajului';
 	@override String get placeHint => 'Unde? (opțional)';
 	@override String get pointHint => 'Titlul acestei părți';
@@ -2975,6 +2976,19 @@ class _Translations$books$ro extends Translations$books$fr {
 		few: '${n} cărți',
 		other: '${n} de cărți',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$ro extends Translations$emailNews$fr {
+	_Translations$emailNews$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Noutăți prin e-mail';
+	@override String get signUp => 'Vreau să primesc noutățile voastre prin e-mail';
+	@override String get text => 'Evenimente, învățături, noutăți din aplicație. Te oprești când vrei.';
+	@override String get noAddress => 'Contul tău nu are adresă de e-mail.';
 }
 
 // Path: welcome.seek
@@ -4802,27 +4816,103 @@ class _Translations$sermons$starts$ro extends Translations$sermons$starts$fr {
 	final TranslationsRo _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Începe cu';
-	@override String get message => 'Un mesaj în trei puncte';
-	@override String get study => 'Un studiu biblic';
+	@override String get title => 'Ce mesaj pregătești?';
+	@override String get advised => 'Recomandat';
 	@override String get blank => 'O pagină goală';
+	@override String get blankText => 'Scrii liber, fără pași.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$ro extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$ro extends Translations$sermons$method$fr {
+	_Translations$sermons$method$ro._(TranslationsRo root) : this._root = root, super.internal(root);
 
 	final TranslationsRo _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Introducere';
-	@override String get first => 'Primul punct';
-	@override String get second => 'Al doilea punct';
-	@override String get third => 'Al treilea punct';
-	@override String get conclusion => 'Concluzie și chemare';
-	@override String get says => 'Ce spune textul';
-	@override String get means => 'Ce înseamnă';
-	@override String get changes => 'Ce schimbă pentru noi';
+	@override late final _Translations$sermons$method$kinds$ro kinds = _Translations$sermons$method$kinds$ro._(_root);
+	@override String get prepare => 'Pregătește';
+	@override String get plan => 'Planul meu';
+	@override String get planEmpty => 'Planul tău se va scrie aici, pas cu pas.';
+	@override String get credit => 'După metoda lui James Braga, „How to Prepare Bible Messages”.';
+	@override String get help => 'Cum se face';
+	@override String get example => 'Exemplu';
+	@override String get advice => 'Sfaturi';
+	@override late final _Translations$sermons$method$steps$ro steps = _Translations$sermons$method$steps$ro._(_root);
+	@override String get kind => 'Tipul mesajului';
+	@override String get audience => 'Cui, cu ce ocazie?';
+	@override String get audienceHint => 'Cine va fi acolo, prin ce trece';
+	@override String get text => 'Textul';
+	@override String get chooseText => 'Alege pasajul';
+	@override String get topic => 'Subiectul biblic';
+	@override String get topicHint => 'Ex.: iertarea lui Dumnezeu';
+	@override String get details => 'Unde, când, cât timp?';
+	@override late final _Translations$sermons$method$study$ro study = _Translations$sermons$method$study$ro._(_root);
+	@override String get related => 'Versete înrudite';
+	@override String get subject => 'Subiect';
+	@override String get subjectHint => 'Despre ce vorbește acest pasaj?';
+	@override String get complement => 'Complement';
+	@override String get complementHint => 'Ce spune despre acest subiect?';
+	@override String get idea => 'Ideea textului';
+	@override String get ideaHint => 'Subiectul și complementul într-o frază';
+	@override String get proposition => 'Propoziție';
+	@override String get propositionHint => 'Adevărul pe care acest text îl spune tuturor, și azi';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n,
+		one: '${n} cuvânt din ${max}',
+		few: '${n} cuvinte din ${max}',
+		other: '${n} de cuvinte din ${max}',
+	);
+	@override String get question => 'Frază interogativă';
+	@override String get questionHint => 'De ce? Cum? Care?';
+	@override String get keyword => 'Cuvânt-cheie';
+	@override String get keywordHint => 'Ce sunt toate punctele tale';
+	@override List<String> get keywords => [
+		'motive',
+		'pași',
+		'adevăruri',
+		'lecții',
+		'promisiuni',
+		'condiții',
+		'mijloace',
+		'dovezi',
+		'semne',
+		'cauze',
+		'roade',
+		'pericole',
+		'piedici',
+		'datorii',
+		'exemple',
+		'nevoi',
+		'privilegii',
+		'răspunsuri',
+	];
+	@override List<String> get vagueWords => [
+		'lucruri',
+		'lucru',
+		'chestii',
+		'puncte',
+	];
+	@override String unity({required Object word}) => 'Testul unității: toate punctele tale sunt într-adevăr „${word}”?';
+	@override String get transition => 'Frază de tranziție';
+	@override String get transitionHint => 'Duce la primul punct, cu cuvântul-cheie';
+	@override String get pointHint => 'O singură idee, într-o frază scurtă';
+	@override String get subpoint => 'Subpunct';
+	@override String get support => 'Verset de sprijin';
+	@override String get addPoint => 'Adaugă un punct';
+	@override String get up => 'Mută sus';
+	@override String get down => 'Mută jos';
+	@override String toPoint({required Object n}) => 'Tranziție spre ${n}';
+	@override String get toConclusion => 'Tranziție spre concluzie';
+	@override String get toHint => 'O frază care reia cuvântul-cheie';
+	@override String get noPoints => 'Scrie mai întâi punctele la pasul „Construiește planul”.';
+	@override String get introduction => 'Introducere';
+	@override String get conclusion => 'Concluzie';
+	@override late final _Translations$sermons$method$blocks$ro blocks = _Translations$sermons$method$blocks$ro._(_root);
+	@override late final _Translations$sermons$method$ready$ro ready = _Translations$sermons$method$ready$ro._(_root);
+	@override String get prayer => 'Rugăciunea mea';
+	@override String get prayerHint => 'Doamne…';
+	@override String get review => 'Recitește mesajul';
+	@override String get reviewOk => 'Nimic de semnalat. Predică Cuvântul!';
+	@override late final _Translations$sermons$method$advices$ro advices = _Translations$sermons$method$advices$ro._(_root);
 }
 
 // Path: finances.envelopes
@@ -6309,6 +6399,129 @@ class _Translations$meditation$fire$fields$ro extends Translations$meditation$fi
 	@override String get ask => 'Cer…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$ro extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$ro expository = _Translations$sermons$method$kinds$expository$ro._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$ro textual = _Translations$sermons$method$kinds$textual$ro._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$ro topical = _Translations$sermons$method$kinds$topical$ro._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$ro extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$ro text = _Translations$sermons$method$steps$text$ro._(_root);
+	@override late final _Translations$sermons$method$steps$study$ro study = _Translations$sermons$method$steps$study$ro._(_root);
+	@override late final _Translations$sermons$method$steps$truth$ro truth = _Translations$sermons$method$steps$truth$ro._(_root);
+	@override late final _Translations$sermons$method$steps$outline$ro outline = _Translations$sermons$method$steps$outline$ro._(_root);
+	@override late final _Translations$sermons$method$steps$develop$ro develop = _Translations$sermons$method$steps$develop$ro._(_root);
+	@override late final _Translations$sermons$method$steps$close$ro close = _Translations$sermons$method$steps$close$ro._(_root);
+	@override late final _Translations$sermons$method$steps$pray$ro pray = _Translations$sermons$method$steps$pray$ro._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$ro extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Cine?';
+	@override String get whoHint => 'Cine vorbește, cui, despre cine?';
+	@override String get what => 'Ce?';
+	@override String get whatHint => 'Ce se întâmplă, ce se spune?';
+	@override String get when => 'Când?';
+	@override String get whenHint => 'După ce, înainte de ce?';
+	@override String get where => 'Unde?';
+	@override String get whereHint => 'În ce loc, și ce schimbă asta?';
+	@override String get why => 'De ce?';
+	@override String get whyHint => 'Din ce motiv, cu ce scop?';
+	@override String get how => 'Cum?';
+	@override String get howHint => 'În ce fel, prin ce mijloc?';
+	@override String get words => 'Cuvintele';
+	@override String get wordsHint => 'Cele care contează, cele care revin';
+	@override String get context => 'Contextul';
+	@override String get contextHint => 'Înainte, după, istoria, obiceiurile';
+	@override String get bible => 'Ce spune Biblia';
+	@override String get bibleHint => 'Marile pasaje, ce aduce fiecare';
+	@override String get contrast => 'Compară';
+	@override String get contrastHint => 'Cu ce seamănă acest subiect, cui i se opune?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$ro extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Frază';
+	@override String get textHint => 'O frază scurtă, o idee';
+	@override String get explanation => 'Explicație';
+	@override String get explanationHint => 'Ce vrea să spună textul';
+	@override String get argument => 'Argument';
+	@override String get argumentHint => 'Ce arată că e adevărat';
+	@override String get quote => 'Citat';
+	@override String get quoteHint => 'Cuvintele altcuiva, cu numele lui';
+	@override String get illustration => 'Ilustrație';
+	@override String get illustrationHint => 'O imagine, un fapt, o povestire scurtă';
+	@override String get application => 'Aplicație';
+	@override String get applicationHint => 'Ce schimbă în viața noastră';
+	@override String get recap => 'Recapitulare';
+	@override String get recapHint => 'Punctele tale, reluate în câteva cuvinte';
+	@override String get motivation => 'Motivație';
+	@override String get motivationHint => 'Ce te face să vrei să-I răspunzi lui Dumnezeu';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$ro extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'M-am rugat pentru acest mesaj și pentru cei care îl vor auzi.';
+	@override String get lived => 'Mesajul acesta mi-a vorbit și îl pun în practică.';
+	@override String get people => 'Știu cui voi vorbi și prin ce trece.';
+	@override String get spirit => 'Mă bizui pe Duhul Sfânt, nu pe puterile mele.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$ro extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Un mesaj textual pornește de la un text scurt, cel mult trei versete. Pentru acest pasaj, alege mai bine expozitiv.';
+	@override String get textShort => 'Un mesaj expozitiv cere un pasaj de cel puțin patru versete.';
+	@override String propositionLong({required Object max}) => 'Propoziția ta e lungă: redu-o la cel mult ${max} cuvinte.';
+	@override String get propositionQuestion => 'Propoziția ta pune o întrebare: mai bine afirmă un adevăr.';
+	@override String get propositionSeveral => 'Păstrează o singură frază în propoziție, deci o singură idee.';
+	@override String get keywordVague => 'Acest cuvânt-cheie e vag: alege unul care spune ce sunt punctele tale.';
+	@override String get keywordMissing => 'Fraza ta de tranziție nu conține cuvântul-cheie.';
+	@override String get pointsFew => 'E nevoie de cel puțin două puncte ca să susții propoziția.';
+	@override String get pointsMany => 'Peste șapte puncte nu se mai rețin: grupează-le.';
+	@override String subpointsMany({required Object points}) => 'Mai mult de patru subpuncte: ${points}';
+	@override String supportMissing({required Object points}) => 'Fără verset de sprijin: ${points}';
+	@override String pointEmpty({required Object points}) => 'Încă nedezvoltat: ${points}';
+	@override String noExplanation({required Object points}) => 'Fără explicație: ${points}';
+	@override String noIllustration({required Object points}) => 'Fără ilustrație: ${points}';
+	@override String noApplication({required Object points}) => 'Fără aplicație: ${points}';
+	@override String unbalanced({required Object points}) => 'Mult mai lung decât celelalte: ${points}';
+	@override String get introductionLong => 'Introducerea ta e lungă: treci mai repede la subiect.';
+	@override String get conclusionLong => 'Concluzia ta e lungă: ajung câteva fraze.';
+	@override String get titleLong => 'Titlul tău e lung: cel mult zece cuvinte se rețin mai bine.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$ro extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$ro._(TranslationsRo root) : this._root = root, super.internal(root);
@@ -7054,6 +7267,194 @@ class _Translations$tour$steps$notificationsInbox$ro extends Translations$tour$s
 	// Translations
 	@override String get title => 'Anunțuri';
 	@override String get text => 'Veștile de la liderii tăi ajung aici, cu imaginile și PDF-urile lor.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$ro extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Expozitiv';
+	@override String get text => 'Explici un pasaj de patru versete sau mai multe. Punctele tale și detaliile lor vin toate din el.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$ro extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Textual';
+	@override String get text => 'Pornești de la un text scurt, cel mult trei versete. Cuvintele lui îți dau punctele, iar restul Bibliei le luminează.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$ro extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Tematic (topical)';
+	@override String get text => 'Pornești de la un subiect din Biblie. Fiecare punct se sprijină pe un verset, adesea luat din altă parte.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$ro extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Alege textul';
+	@override String get why => 'Întreabă-L pe Dumnezeu ce vrea să le spună celor care te vor asculta.';
+	@override List<String> get tips => [
+		'Roagă-te înainte să alegi: mesajul pe care îl duci este al Lui, nu al tău.',
+		'Gândește-te la cei care vor fi acolo: bucuriile, luptele, întrebările lor, ocazia care îi adună.',
+		'Ia un pasaj întreg, care își duce ideea până la capăt.',
+		'Mai bine un singur gând bine spus decât mai multe abia atinse.',
+	];
+	@override List<String> get example => [
+		'O slujbă de sfârșit de an, familii care L-au văzut pe Dumnezeu lucrând.',
+		'Text: Luca 17:11-19, cei zece leproși.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$ro extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Studiază textul';
+	@override String get why => 'Caută ce spune textul înainte să cauți cum să-l predici.';
+	@override List<String> get tips => [
+		'Citește pasajul de mai multe ori, cu ce vine înainte și după.',
+		'Pune-i cele șase întrebări: cine, ce, când, unde, de ce, cum.',
+		'Notează cuvintele care poartă sensul și pe cele care revin.',
+		'Lasă Biblia să explice Biblia: caută versetele care vorbesc despre același lucru.',
+		'Notează tot. Apoi vei alege ce slujește mesajului tău.',
+	];
+	@override List<String> get example => [
+		'Cine: zece leproși, între care un samaritean, și Isus.',
+		'Ce: strigă, ascultă, sunt vindecați; numai unul se întoarce.',
+		'Context: un lepros trăia departe de familie și de închinare.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$ro extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Găsește adevărul central';
+	@override String get why => 'Un mesaj poartă un singur mare adevăr. Tot restul vine din el.';
+	@override List<String> get tips => [
+		'Subiect: despre ce vorbește pasajul? Complement: ce spune despre asta?',
+		'Unește-le într-o frază: aceasta este ideea textului.',
+		'Scoate din ea propoziția ta: adevărul pe care acest text îl spune tuturor, în orice vreme.',
+		'Scrie-o la prezent, într-o frază simplă care afirmă, fără să poruncească și fără să întrebe.',
+		'Nu pune locuri sau nume, în afară de ale lui Dumnezeu, și nu-ți anunța încă punctele.',
+	];
+	@override List<String> get example => [
+		'Subiect: drumul omului vindecat. Complement: merge de la strigăt la închinare.',
+		'Ideea textului: zece leproși strigă către Isus și sunt vindecați, unul singur se întoarce să I se închine.',
+		'Propoziție: harul primit ne duce să ne închinăm Celui care îl dă.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$ro extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Construiește planul';
+	@override String get why => 'Pune o întrebare propoziției tale: punctele tale sunt răspunsurile.';
+	@override List<String> get tips => [
+		'Alege un cuvânt-cheie precis, potrivit pentru toate punctele. Niciodată „lucruri”.',
+		'Pune-l în fraza care duce de la propoziție la primul punct.',
+		'Cel puțin două puncte, cel mult șapte; de la trei la cinci ajung aproape mereu.',
+		'Fiecare punct poartă o singură idee, diferită de celelalte, și duce mesajul înainte.',
+		'Dă-le aceeași formă: se vor reține mai bine.',
+		'Scoate subpunctele din punctul lor, cel mult trei sau patru.',
+	];
+	@override List<String> get example => [
+		'Întrebare: cum ne duce harul la închinare?',
+		'Cuvânt-cheie: pași. Tranziție: această relatare ne face să urmăm trei pași.',
+		'I. Să strigăm la Isus din mizeria noastră. II. Să ascultăm cuvântul Lui înainte să vedem. III. Să ne întoarcem să-I dăm slavă.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$ro extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Dezvoltă';
+	@override String get why => 'Dă fiecărui punct ce-i trebuie ca să fie înțeles, crezut și trăit.';
+	@override List<String> get tips => [
+		'Mai întâi explică: contextul, cuvintele, obiceiurile, alte versete.',
+		'Dovedește cu Biblia, cu argumente, cu o mărturie sigură.',
+		'Citează puțin, scurt și exact, spunând pe cine.',
+		'Ilustrează ca să luminezi: o imagine clară, adevărată, scurtă, în general una pe punct.',
+		'Aplică la viața de azi, cu precizie, spunând „noi” mai degrabă decât „voi”.',
+		'Scoate ce e bun, dar nu slujește propoziției.',
+	];
+	@override List<String> get example => [
+		'Explicație: departe de toți, leproșii nu mai aveau decât glasul.',
+		'Ilustrație: copilul care strigă în noapte știe pe cine cheamă.',
+		'Aplicație: ce mizerie Îi mai ascundem lui Isus?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$ro extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Încheie, introdu, pune titlul';
+	@override String get why => 'Mesajul tău e construit: acum știi cum să-l închei, să-l deschizi și să-l numești.';
+	@override List<String> get tips => [
+		'Întâi concluzia. Este vârful: nimic nou, câteva fraze care rezumă, ating și cheamă la răspuns.',
+		'Alege cu grijă ultimele cuvinte și oprește-te când ai terminat.',
+		'Apoi introducerea. Scurtă, trezește interesul și duce la propoziție.',
+		'Scrie fraze scurte, o idee pe rând.',
+		'Titlul la urmă: scurt, fidel textului, aproape de viață, vrednic de Cuvânt.',
+	];
+	@override List<String> get example => [
+		'Concluzie: zece au strigat, zece au fost vindecați, unul singur s-a întors. Ne vom întoarce noi?',
+		'Introducere: un copil învață repede să spună „te rog”, mai greu să spună „mulțumesc”.',
+		'Titlu: Unde sunt ceilalți nouă?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$ro extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$ro._(TranslationsRo root) : this._root = root, super.internal(root);
+
+	final TranslationsRo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Roagă-te și pregătește-te';
+	@override String get why => 'Planul tău e gata. Rămâne să fie pregătit cel care îl duce.';
+	@override List<String> get tips => [
+		'Lasă mesajul să-ți vorbească mai întâi ție și ascultă-l.',
+		'Roagă-te pentru cei care îl vor auzi, pe nume dacă îi cunoști.',
+		'Recitește planul până poți să-ți ridici ochii.',
+		'Vorbește simplu, cu cuvintele tale.',
+	];
 }
 
 /// The flat map containing all translations for locale <ro>.
@@ -9549,21 +9950,216 @@ extension on TranslationsRo {
 			'sermons.title' => 'Predicile mele',
 			'sermons.add' => 'Predică nouă',
 			'sermons.search' => 'Caută o predică…',
-			'sermons.empty' => 'Pregătește aici următorul tău mesaj: planul, versetele, notițele. Apoi predică-l de pe telefon.',
+			'sermons.empty' => 'Pregătește aici următorul tău mesaj, pas cu pas: de la alegerea textului până la amvon.',
 			'sermons.none' => 'Nicio predică nu corespunde.',
 			'sermons.untitled' => 'Fără titlu',
-			'sermons.starts.title' => 'Începe cu',
-			'sermons.starts.message' => 'Un mesaj în trei puncte',
-			'sermons.starts.study' => 'Un studiu biblic',
+			'sermons.starts.title' => 'Ce mesaj pregătești?',
+			'sermons.starts.advised' => 'Recomandat',
 			'sermons.starts.blank' => 'O pagină goală',
-			'sermons.outline.intro' => 'Introducere',
-			'sermons.outline.first' => 'Primul punct',
-			'sermons.outline.second' => 'Al doilea punct',
-			'sermons.outline.third' => 'Al treilea punct',
-			'sermons.outline.conclusion' => 'Concluzie și chemare',
-			'sermons.outline.says' => 'Ce spune textul',
-			'sermons.outline.means' => 'Ce înseamnă',
-			'sermons.outline.changes' => 'Ce schimbă pentru noi',
+			'sermons.starts.blankText' => 'Scrii liber, fără pași.',
+			'sermons.method.kinds.expository.name' => 'Expozitiv',
+			'sermons.method.kinds.expository.text' => 'Explici un pasaj de patru versete sau mai multe. Punctele tale și detaliile lor vin toate din el.',
+			'sermons.method.kinds.textual.name' => 'Textual',
+			'sermons.method.kinds.textual.text' => 'Pornești de la un text scurt, cel mult trei versete. Cuvintele lui îți dau punctele, iar restul Bibliei le luminează.',
+			'sermons.method.kinds.topical.name' => 'Tematic (topical)',
+			'sermons.method.kinds.topical.text' => 'Pornești de la un subiect din Biblie. Fiecare punct se sprijină pe un verset, adesea luat din altă parte.',
+			'sermons.method.prepare' => 'Pregătește',
+			'sermons.method.plan' => 'Planul meu',
+			'sermons.method.planEmpty' => 'Planul tău se va scrie aici, pas cu pas.',
+			'sermons.method.credit' => 'După metoda lui James Braga, „How to Prepare Bible Messages”.',
+			'sermons.method.help' => 'Cum se face',
+			'sermons.method.example' => 'Exemplu',
+			'sermons.method.advice' => 'Sfaturi',
+			'sermons.method.steps.text.title' => 'Alege textul',
+			'sermons.method.steps.text.why' => 'Întreabă-L pe Dumnezeu ce vrea să le spună celor care te vor asculta.',
+			'sermons.method.steps.text.tips.0' => 'Roagă-te înainte să alegi: mesajul pe care îl duci este al Lui, nu al tău.',
+			'sermons.method.steps.text.tips.1' => 'Gândește-te la cei care vor fi acolo: bucuriile, luptele, întrebările lor, ocazia care îi adună.',
+			'sermons.method.steps.text.tips.2' => 'Ia un pasaj întreg, care își duce ideea până la capăt.',
+			'sermons.method.steps.text.tips.3' => 'Mai bine un singur gând bine spus decât mai multe abia atinse.',
+			'sermons.method.steps.text.example.0' => 'O slujbă de sfârșit de an, familii care L-au văzut pe Dumnezeu lucrând.',
+			'sermons.method.steps.text.example.1' => 'Text: Luca 17:11-19, cei zece leproși.',
+			'sermons.method.steps.study.title' => 'Studiază textul',
+			'sermons.method.steps.study.why' => 'Caută ce spune textul înainte să cauți cum să-l predici.',
+			'sermons.method.steps.study.tips.0' => 'Citește pasajul de mai multe ori, cu ce vine înainte și după.',
+			'sermons.method.steps.study.tips.1' => 'Pune-i cele șase întrebări: cine, ce, când, unde, de ce, cum.',
+			'sermons.method.steps.study.tips.2' => 'Notează cuvintele care poartă sensul și pe cele care revin.',
+			'sermons.method.steps.study.tips.3' => 'Lasă Biblia să explice Biblia: caută versetele care vorbesc despre același lucru.',
+			'sermons.method.steps.study.tips.4' => 'Notează tot. Apoi vei alege ce slujește mesajului tău.',
+			'sermons.method.steps.study.example.0' => 'Cine: zece leproși, între care un samaritean, și Isus.',
+			'sermons.method.steps.study.example.1' => 'Ce: strigă, ascultă, sunt vindecați; numai unul se întoarce.',
+			'sermons.method.steps.study.example.2' => 'Context: un lepros trăia departe de familie și de închinare.',
+			'sermons.method.steps.truth.title' => 'Găsește adevărul central',
+			'sermons.method.steps.truth.why' => 'Un mesaj poartă un singur mare adevăr. Tot restul vine din el.',
+			'sermons.method.steps.truth.tips.0' => 'Subiect: despre ce vorbește pasajul? Complement: ce spune despre asta?',
+			'sermons.method.steps.truth.tips.1' => 'Unește-le într-o frază: aceasta este ideea textului.',
+			'sermons.method.steps.truth.tips.2' => 'Scoate din ea propoziția ta: adevărul pe care acest text îl spune tuturor, în orice vreme.',
+			'sermons.method.steps.truth.tips.3' => 'Scrie-o la prezent, într-o frază simplă care afirmă, fără să poruncească și fără să întrebe.',
+			'sermons.method.steps.truth.tips.4' => 'Nu pune locuri sau nume, în afară de ale lui Dumnezeu, și nu-ți anunța încă punctele.',
+			'sermons.method.steps.truth.example.0' => 'Subiect: drumul omului vindecat. Complement: merge de la strigăt la închinare.',
+			'sermons.method.steps.truth.example.1' => 'Ideea textului: zece leproși strigă către Isus și sunt vindecați, unul singur se întoarce să I se închine.',
+			'sermons.method.steps.truth.example.2' => 'Propoziție: harul primit ne duce să ne închinăm Celui care îl dă.',
+			'sermons.method.steps.outline.title' => 'Construiește planul',
+			'sermons.method.steps.outline.why' => 'Pune o întrebare propoziției tale: punctele tale sunt răspunsurile.',
+			'sermons.method.steps.outline.tips.0' => 'Alege un cuvânt-cheie precis, potrivit pentru toate punctele. Niciodată „lucruri”.',
+			'sermons.method.steps.outline.tips.1' => 'Pune-l în fraza care duce de la propoziție la primul punct.',
+			'sermons.method.steps.outline.tips.2' => 'Cel puțin două puncte, cel mult șapte; de la trei la cinci ajung aproape mereu.',
+			'sermons.method.steps.outline.tips.3' => 'Fiecare punct poartă o singură idee, diferită de celelalte, și duce mesajul înainte.',
+			'sermons.method.steps.outline.tips.4' => 'Dă-le aceeași formă: se vor reține mai bine.',
+			'sermons.method.steps.outline.tips.5' => 'Scoate subpunctele din punctul lor, cel mult trei sau patru.',
+			'sermons.method.steps.outline.example.0' => 'Întrebare: cum ne duce harul la închinare?',
+			'sermons.method.steps.outline.example.1' => 'Cuvânt-cheie: pași. Tranziție: această relatare ne face să urmăm trei pași.',
+			'sermons.method.steps.outline.example.2' => 'I. Să strigăm la Isus din mizeria noastră. II. Să ascultăm cuvântul Lui înainte să vedem. III. Să ne întoarcem să-I dăm slavă.',
+			'sermons.method.steps.develop.title' => 'Dezvoltă',
+			'sermons.method.steps.develop.why' => 'Dă fiecărui punct ce-i trebuie ca să fie înțeles, crezut și trăit.',
+			'sermons.method.steps.develop.tips.0' => 'Mai întâi explică: contextul, cuvintele, obiceiurile, alte versete.',
+			'sermons.method.steps.develop.tips.1' => 'Dovedește cu Biblia, cu argumente, cu o mărturie sigură.',
+			'sermons.method.steps.develop.tips.2' => 'Citează puțin, scurt și exact, spunând pe cine.',
+			'sermons.method.steps.develop.tips.3' => 'Ilustrează ca să luminezi: o imagine clară, adevărată, scurtă, în general una pe punct.',
+			'sermons.method.steps.develop.tips.4' => 'Aplică la viața de azi, cu precizie, spunând „noi” mai degrabă decât „voi”.',
+			'sermons.method.steps.develop.tips.5' => 'Scoate ce e bun, dar nu slujește propoziției.',
+			'sermons.method.steps.develop.example.0' => 'Explicație: departe de toți, leproșii nu mai aveau decât glasul.',
+			'sermons.method.steps.develop.example.1' => 'Ilustrație: copilul care strigă în noapte știe pe cine cheamă.',
+			'sermons.method.steps.develop.example.2' => 'Aplicație: ce mizerie Îi mai ascundem lui Isus?',
+			'sermons.method.steps.close.title' => 'Încheie, introdu, pune titlul',
+			'sermons.method.steps.close.why' => 'Mesajul tău e construit: acum știi cum să-l închei, să-l deschizi și să-l numești.',
+			'sermons.method.steps.close.tips.0' => 'Întâi concluzia. Este vârful: nimic nou, câteva fraze care rezumă, ating și cheamă la răspuns.',
+			'sermons.method.steps.close.tips.1' => 'Alege cu grijă ultimele cuvinte și oprește-te când ai terminat.',
+			'sermons.method.steps.close.tips.2' => 'Apoi introducerea. Scurtă, trezește interesul și duce la propoziție.',
+			'sermons.method.steps.close.tips.3' => 'Scrie fraze scurte, o idee pe rând.',
+			'sermons.method.steps.close.tips.4' => 'Titlul la urmă: scurt, fidel textului, aproape de viață, vrednic de Cuvânt.',
+			'sermons.method.steps.close.example.0' => 'Concluzie: zece au strigat, zece au fost vindecați, unul singur s-a întors. Ne vom întoarce noi?',
+			'sermons.method.steps.close.example.1' => 'Introducere: un copil învață repede să spună „te rog”, mai greu să spună „mulțumesc”.',
+			'sermons.method.steps.close.example.2' => 'Titlu: Unde sunt ceilalți nouă?',
+			'sermons.method.steps.pray.title' => 'Roagă-te și pregătește-te',
+			'sermons.method.steps.pray.why' => 'Planul tău e gata. Rămâne să fie pregătit cel care îl duce.',
+			'sermons.method.steps.pray.tips.0' => 'Lasă mesajul să-ți vorbească mai întâi ție și ascultă-l.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Roagă-te pentru cei care îl vor auzi, pe nume dacă îi cunoști.',
+			'sermons.method.steps.pray.tips.2' => 'Recitește planul până poți să-ți ridici ochii.',
+			'sermons.method.steps.pray.tips.3' => 'Vorbește simplu, cu cuvintele tale.',
+			'sermons.method.kind' => 'Tipul mesajului',
+			'sermons.method.audience' => 'Cui, cu ce ocazie?',
+			'sermons.method.audienceHint' => 'Cine va fi acolo, prin ce trece',
+			'sermons.method.text' => 'Textul',
+			'sermons.method.chooseText' => 'Alege pasajul',
+			'sermons.method.topic' => 'Subiectul biblic',
+			'sermons.method.topicHint' => 'Ex.: iertarea lui Dumnezeu',
+			'sermons.method.details' => 'Unde, când, cât timp?',
+			'sermons.method.study.who' => 'Cine?',
+			'sermons.method.study.whoHint' => 'Cine vorbește, cui, despre cine?',
+			'sermons.method.study.what' => 'Ce?',
+			'sermons.method.study.whatHint' => 'Ce se întâmplă, ce se spune?',
+			'sermons.method.study.when' => 'Când?',
+			'sermons.method.study.whenHint' => 'După ce, înainte de ce?',
+			'sermons.method.study.where' => 'Unde?',
+			'sermons.method.study.whereHint' => 'În ce loc, și ce schimbă asta?',
+			'sermons.method.study.why' => 'De ce?',
+			'sermons.method.study.whyHint' => 'Din ce motiv, cu ce scop?',
+			'sermons.method.study.how' => 'Cum?',
+			'sermons.method.study.howHint' => 'În ce fel, prin ce mijloc?',
+			'sermons.method.study.words' => 'Cuvintele',
+			'sermons.method.study.wordsHint' => 'Cele care contează, cele care revin',
+			'sermons.method.study.context' => 'Contextul',
+			'sermons.method.study.contextHint' => 'Înainte, după, istoria, obiceiurile',
+			'sermons.method.study.bible' => 'Ce spune Biblia',
+			'sermons.method.study.bibleHint' => 'Marile pasaje, ce aduce fiecare',
+			'sermons.method.study.contrast' => 'Compară',
+			'sermons.method.study.contrastHint' => 'Cu ce seamănă acest subiect, cui i se opune?',
+			'sermons.method.related' => 'Versete înrudite',
+			'sermons.method.subject' => 'Subiect',
+			'sermons.method.subjectHint' => 'Despre ce vorbește acest pasaj?',
+			'sermons.method.complement' => 'Complement',
+			'sermons.method.complementHint' => 'Ce spune despre acest subiect?',
+			'sermons.method.idea' => 'Ideea textului',
+			'sermons.method.ideaHint' => 'Subiectul și complementul într-o frază',
+			'sermons.method.proposition' => 'Propoziție',
+			'sermons.method.propositionHint' => 'Adevărul pe care acest text îl spune tuturor, și azi',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} cuvânt din ${max}', few: '${n} cuvinte din ${max}', other: '${n} de cuvinte din ${max}', ), 
+			'sermons.method.question' => 'Frază interogativă',
+			'sermons.method.questionHint' => 'De ce? Cum? Care?',
+			'sermons.method.keyword' => 'Cuvânt-cheie',
+			'sermons.method.keywordHint' => 'Ce sunt toate punctele tale',
+			'sermons.method.keywords.0' => 'motive',
+			'sermons.method.keywords.1' => 'pași',
+			'sermons.method.keywords.2' => 'adevăruri',
+			'sermons.method.keywords.3' => 'lecții',
+			'sermons.method.keywords.4' => 'promisiuni',
+			'sermons.method.keywords.5' => 'condiții',
+			'sermons.method.keywords.6' => 'mijloace',
+			'sermons.method.keywords.7' => 'dovezi',
+			'sermons.method.keywords.8' => 'semne',
+			'sermons.method.keywords.9' => 'cauze',
+			'sermons.method.keywords.10' => 'roade',
+			'sermons.method.keywords.11' => 'pericole',
+			'sermons.method.keywords.12' => 'piedici',
+			'sermons.method.keywords.13' => 'datorii',
+			'sermons.method.keywords.14' => 'exemple',
+			'sermons.method.keywords.15' => 'nevoi',
+			'sermons.method.keywords.16' => 'privilegii',
+			'sermons.method.keywords.17' => 'răspunsuri',
+			'sermons.method.vagueWords.0' => 'lucruri',
+			'sermons.method.vagueWords.1' => 'lucru',
+			'sermons.method.vagueWords.2' => 'chestii',
+			'sermons.method.vagueWords.3' => 'puncte',
+			'sermons.method.unity' => ({required Object word}) => 'Testul unității: toate punctele tale sunt într-adevăr „${word}”?',
+			'sermons.method.transition' => 'Frază de tranziție',
+			'sermons.method.transitionHint' => 'Duce la primul punct, cu cuvântul-cheie',
+			'sermons.method.pointHint' => 'O singură idee, într-o frază scurtă',
+			'sermons.method.subpoint' => 'Subpunct',
+			'sermons.method.support' => 'Verset de sprijin',
+			'sermons.method.addPoint' => 'Adaugă un punct',
+			'sermons.method.up' => 'Mută sus',
+			'sermons.method.down' => 'Mută jos',
+			'sermons.method.toPoint' => ({required Object n}) => 'Tranziție spre ${n}',
+			'sermons.method.toConclusion' => 'Tranziție spre concluzie',
+			'sermons.method.toHint' => 'O frază care reia cuvântul-cheie',
+			'sermons.method.noPoints' => 'Scrie mai întâi punctele la pasul „Construiește planul”.',
+			'sermons.method.introduction' => 'Introducere',
+			'sermons.method.conclusion' => 'Concluzie',
+			'sermons.method.blocks.text' => 'Frază',
+			'sermons.method.blocks.textHint' => 'O frază scurtă, o idee',
+			'sermons.method.blocks.explanation' => 'Explicație',
+			'sermons.method.blocks.explanationHint' => 'Ce vrea să spună textul',
+			'sermons.method.blocks.argument' => 'Argument',
+			'sermons.method.blocks.argumentHint' => 'Ce arată că e adevărat',
+			'sermons.method.blocks.quote' => 'Citat',
+			'sermons.method.blocks.quoteHint' => 'Cuvintele altcuiva, cu numele lui',
+			'sermons.method.blocks.illustration' => 'Ilustrație',
+			'sermons.method.blocks.illustrationHint' => 'O imagine, un fapt, o povestire scurtă',
+			'sermons.method.blocks.application' => 'Aplicație',
+			'sermons.method.blocks.applicationHint' => 'Ce schimbă în viața noastră',
+			'sermons.method.blocks.recap' => 'Recapitulare',
+			'sermons.method.blocks.recapHint' => 'Punctele tale, reluate în câteva cuvinte',
+			'sermons.method.blocks.motivation' => 'Motivație',
+			'sermons.method.blocks.motivationHint' => 'Ce te face să vrei să-I răspunzi lui Dumnezeu',
+			'sermons.method.ready.prayed' => 'M-am rugat pentru acest mesaj și pentru cei care îl vor auzi.',
+			'sermons.method.ready.lived' => 'Mesajul acesta mi-a vorbit și îl pun în practică.',
+			'sermons.method.ready.people' => 'Știu cui voi vorbi și prin ce trece.',
+			'sermons.method.ready.spirit' => 'Mă bizui pe Duhul Sfânt, nu pe puterile mele.',
+			'sermons.method.prayer' => 'Rugăciunea mea',
+			'sermons.method.prayerHint' => 'Doamne…',
+			'sermons.method.review' => 'Recitește mesajul',
+			'sermons.method.reviewOk' => 'Nimic de semnalat. Predică Cuvântul!',
+			'sermons.method.advices.textLong' => 'Un mesaj textual pornește de la un text scurt, cel mult trei versete. Pentru acest pasaj, alege mai bine expozitiv.',
+			'sermons.method.advices.textShort' => 'Un mesaj expozitiv cere un pasaj de cel puțin patru versete.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Propoziția ta e lungă: redu-o la cel mult ${max} cuvinte.',
+			'sermons.method.advices.propositionQuestion' => 'Propoziția ta pune o întrebare: mai bine afirmă un adevăr.',
+			'sermons.method.advices.propositionSeveral' => 'Păstrează o singură frază în propoziție, deci o singură idee.',
+			'sermons.method.advices.keywordVague' => 'Acest cuvânt-cheie e vag: alege unul care spune ce sunt punctele tale.',
+			'sermons.method.advices.keywordMissing' => 'Fraza ta de tranziție nu conține cuvântul-cheie.',
+			'sermons.method.advices.pointsFew' => 'E nevoie de cel puțin două puncte ca să susții propoziția.',
+			'sermons.method.advices.pointsMany' => 'Peste șapte puncte nu se mai rețin: grupează-le.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Mai mult de patru subpuncte: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Fără verset de sprijin: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Încă nedezvoltat: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Fără explicație: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Fără ilustrație: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Fără aplicație: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Mult mai lung decât celelalte: ${points}',
+			'sermons.method.advices.introductionLong' => 'Introducerea ta e lungă: treci mai repede la subiect.',
+			'sermons.method.advices.conclusionLong' => 'Concluzia ta e lungă: ajung câteva fraze.',
+			'sermons.method.advices.titleLong' => 'Titlul tău e lung: cel mult zece cuvinte se rețin mai bine.',
 			'sermons.titleHint' => 'Titlul mesajului',
 			'sermons.placeHint' => 'Unde? (opțional)',
 			'sermons.pointHint' => 'Titlul acestei părți',
@@ -9632,8 +10228,6 @@ extension on TranslationsRo {
 			'finances.envelopes.utilities' => 'Facturi',
 			'finances.envelopes.leisure' => 'Ieșiri',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Venituri',
 			'finances.titheAhead' => 'Zeciuială: în avans',
 			'finances.left' => ({required Object amount}) => 'Mai rămân ${amount}',
@@ -9953,6 +10547,8 @@ extension on TranslationsRo {
 			'finances.categoryWords.education.5' => 'cărți',
 			'finances.categoryWords.education.6' => 'curs',
 			'finances.categoryWords.education.7' => 'studii',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.0' => 'familie',
 			'finances.categoryWords.family.1' => 'părinți',
 			'finances.categoryWords.family.2' => 'rude',
@@ -10146,8 +10742,6 @@ extension on TranslationsRo {
 			'journey.steps.planDone.text' => 'Termină un plan de citire a Bibliei.',
 			'journey.steps.lyricsShared.title' => 'O cântare distribuită',
 			'journey.steps.lyricsShared.text' => 'Distribuie versurile unei cântări.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.title' => 'Semănător',
 			'journey.steps.firstSoul.text' => 'Urmărește primul tău suflet.',
 			'journey.steps.tenSouls.title' => 'Zece suflete urmărite',
@@ -10467,6 +11061,8 @@ extension on TranslationsRo {
 			'games.battles.places.jehoshaphat' => 'Pustiul Tecoa',
 			'games.battles.places.nehemiah' => 'Ierusalim',
 			'games.battles.stories.redSea' => 'Faraon vine cu toate carele lui, iar marea închide drumul. Moise întinde mâna: DOMNUL deschide o cale printre ape.',
+			_ => null,
+		} ?? switch (path) {
 			'games.battles.stories.amalek' => 'Amalec atacă în pustiu. Iosua luptă în câmpie; pe deal, Aaron și Hur sprijină mâinile lui Moise.',
 			'games.battles.stories.jericho' => 'Cetatea este închisă, zidurile ei sunt înalte. Șapte zile poporul merge în jurul ei, apoi strigă.',
 			'games.battles.stories.gibeon' => 'Cinci regi pornesc împotriva Gabaonului. Iosua merge toată noaptea, iar soarele se oprește până la biruință.',
@@ -10660,8 +11256,6 @@ extension on TranslationsRo {
 			'tour.steps.hymnsBook.title' => 'Cărticica de cântări',
 			'tour.steps.hymnsBook.text' => 'Glisează coperta sau atinge numele ei ca să schimbi cărticica de cântări. Totul funcționează offline.',
 			'tour.steps.hymnsNumber.title' => 'Mergi la numărul',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.hymnsNumber.text' => 'Scrie numărul anunțat la serviciu și cântarea se deschide.',
 			'tour.steps.hymnsSearch.title' => 'Căutare',
 			'tour.steps.hymnsSearch.text' => 'Găsește o cântare după titlu sau după câteva cuvinte din versuri.',
@@ -10723,6 +11317,10 @@ extension on TranslationsRo {
 			'books.seeBook' => 'Vezi cartea',
 			'books.addReading' => 'Adaugă la lecturile mele',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ro'))(n, one: '${n} carte', few: '${n} cărți', other: '${n} de cărți', ), 
+			'emailNews.title' => 'Noutăți prin e-mail',
+			'emailNews.signUp' => 'Vreau să primesc noutățile voastre prin e-mail',
+			'emailNews.text' => 'Evenimente, învățături, noutăți din aplicație. Te oprești când vrei.',
+			'emailNews.noAddress' => 'Contul tău nu are adresă de e-mail.',
 			_ => null,
 		};
 	}

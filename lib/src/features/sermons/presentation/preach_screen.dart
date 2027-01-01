@@ -16,9 +16,9 @@ import '../../../core/utils/stopwatch_clock.dart';
 import '../../../core/utils/text_direction.dart';
 import '../../../core/widgets/adaptive_menus.dart';
 import '../../../core/widgets/app_toast.dart';
-import '../../../core/widgets/passage_card.dart';
 import '../application/sermons.dart';
 import '../domain/sermon.dart';
+import 'widgets/outline_line_view.dart';
 
 enum _End { note, leave }
 
@@ -76,6 +76,8 @@ class PreachScreen extends HookConsumerWidget {
     if (sermon == null) {
       return const Scaffold();
     }
+
+    final lines = sermon.outline;
 
     void toggle() {
       if (running) {
@@ -140,8 +142,8 @@ class PreachScreen extends HookConsumerWidget {
     void jump({required bool next}) {
       final position = scroll.position;
       final places = [
-        for (final block in sermon.written)
-          if (points[block.id]?.currentContext?.findRenderObject()
+        for (final line in lines)
+          if (points[line.id]?.currentContext?.findRenderObject()
               case final box?)
             RenderAbstractViewport.of(box)
                 .getOffsetToReveal(box, 0)
@@ -234,48 +236,17 @@ class PreachScreen extends HookConsumerWidget {
                               color: scheme.onSurface,
                             ),
                           ),
-                        for (final block in sermon.written)
-                          if (block.kind == SermonBlockKind.point)
-                            Padding(
-                              key: points[block.id] ??= GlobalKey(),
-                              padding: const EdgeInsets.only(
-                                top: AppSpacing.xl,
-                              ),
-                              child: Semantics(
-                                header: true,
-                                child: Text(
-                                  block.text.trim(),
-                                  textDirection: contentDirection(block.text),
-                                  style: TextStyle(
-                                    fontSize: size * 1.1,
-                                    height: 1.3,
-                                    fontWeight: FontWeight.w800,
-                                    color: scheme.primary,
-                                  ),
-                                ),
-                              ),
-                            )
-                          else
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                top: AppSpacing.md,
-                              ),
-                              child: switch (block.passage) {
-                                final passage? => PassageCard(
-                                  passage: passage,
-                                  size: size,
-                                ),
-                                _ => Text(
-                                  block.text.trim(),
-                                  textDirection: contentDirection(block.text),
-                                  style: TextStyle(
-                                    fontSize: size,
-                                    height: 1.5,
-                                    color: scheme.onSurface,
-                                  ),
-                                ),
-                              },
+                        for (final line in lines)
+                          Padding(
+                            // the parts the arrows jump to
+                            key: line.part.isHeading
+                                ? points[line.id] ??= GlobalKey()
+                                : null,
+                            padding: EdgeInsets.only(
+                              top: OutlineLineView.gapOf(line),
                             ),
+                            child: OutlineLineView(line: line, size: size),
+                          ),
                       ],
                     ),
                   ),

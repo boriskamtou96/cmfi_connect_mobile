@@ -97,20 +97,27 @@ void main() {
   });
 
   group('the plan of the shares', () {
-    final january = DateTime(2027);
+    // what the phone calls this month, whatever the day of the run: a share
+    // plans from the month it was made in on, never before
+    final now = DateTime.now();
+    final lastMonth = DateTime(now.year, now.month - 1);
+    final thisMonth = DateTime(now.year, now.month);
+    final nextMonth = DateTime(now.year, now.month + 1);
 
     FinanceEntry income(int amount, DateTime day) =>
         FinanceEntry(kind: EntryKind.income, amount: amount, day: day);
 
     Future<(TestApp, FakeFinancesApi)> open(WidgetTester tester) async {
-      final server = committed()..today = DateTime(2026, 12, 7);
+      final server = committed()..today = now;
       final app = await pumpApp(
         tester,
         token: 't',
         account: sampleAccount,
         financesApi: server,
       );
-      await app.container.read(financeMonthControllerProvider(december).future);
+      await app.container.read(
+        financeMonthControllerProvider(thisMonth).future,
+      );
       return (app, server);
     }
 
@@ -118,7 +125,7 @@ void main() {
       tester,
     ) async {
       final (app, _) = await open(tester);
-      final provider = financeMonthControllerProvider(december);
+      final provider = financeMonthControllerProvider(thisMonth);
       final notifier = app.container.read(provider.notifier);
 
       await notifier.addEnvelope(
@@ -133,7 +140,7 @@ void main() {
         0,
       );
 
-      await notifier.add(income(152500, DateTime(2026, 12, 3)));
+      await notifier.add(income(152500, thisMonth));
 
       final home = (await app.container.read(provider.future)).envelopes.single;
       expect(home.planned, 30500);
@@ -147,12 +154,12 @@ void main() {
     ) async {
       final (app, _) = await open(tester);
       await app.container
-          .read(financeMonthControllerProvider(december).notifier)
+          .read(financeMonthControllerProvider(thisMonth).notifier)
           .addEnvelope(
             const FinanceEnvelope(name: 'Nourriture', shareAmount: 40000),
           );
 
-      for (final month in [december, january]) {
+      for (final month in [thisMonth, nextMonth]) {
         final read = await app.container.read(
           financeMonthControllerProvider(month).future,
         );
@@ -162,13 +169,13 @@ void main() {
 
     testWidgets('an amount typed wins for its month only', (tester) async {
       final (app, server) = await open(tester);
-      final provider = financeMonthControllerProvider(december);
+      final provider = financeMonthControllerProvider(thisMonth);
       final notifier = app.container.read(provider.notifier);
       await notifier.addEnvelope(
         const FinanceEnvelope(name: 'Maison', sharePercent: 20),
       );
-      await notifier.add(income(152500, DateTime(2026, 12, 3)));
-      await notifier.add(income(100000, DateTime(2027, 1, 3)));
+      await notifier.add(income(152500, thisMonth));
+      await notifier.add(income(100000, nextMonth));
       final id = server.envelopeList.single.id;
 
       await notifier.setPlanned(id, 35000);
@@ -178,7 +185,7 @@ void main() {
       expect(adjusted.single.adjusted, isTrue);
       // not copied to the month after: its own income decides
       final next = await app.container.read(
-        financeMonthControllerProvider(january).future,
+        financeMonthControllerProvider(nextMonth).future,
       );
       expect(next.envelopes.single.planned, 20000);
       expect(next.envelopes.single.adjusted, isFalse);
@@ -195,7 +202,7 @@ void main() {
     ) async {
       final (app, server) = await open(tester);
       final notifier = app.container.read(
-        financeMonthControllerProvider(december).notifier,
+        financeMonthControllerProvider(thisMonth).notifier,
       );
       await notifier.addEnvelope(const FinanceEnvelope(name: 'Divers'));
       await tester.pumpAndSettle();
@@ -206,7 +213,7 @@ void main() {
       // refused by the server: undone, and said
       expect(app.container.read(refusedChangesProvider), 1);
       final month = await app.container.read(
-        financeMonthControllerProvider(december).future,
+        financeMonthControllerProvider(thisMonth).future,
       );
       expect(month.envelopes.single.planned, 40000);
     });
@@ -215,21 +222,20 @@ void main() {
       tester,
     ) async {
       final (app, server) = await open(tester);
-      final november = DateTime(2026, 11);
       server
         ..envelopeList.add(
           const FinanceEnvelope(id: 50, name: 'Maison', sharePercent: 20),
         )
         ..entries.addAll([
-          income(100000, DateTime(2026, 11, 3)).copyWith(id: 51),
-          income(152500, DateTime(2026, 12, 3)).copyWith(id: 52),
+          income(100000, lastMonth).copyWith(id: 51),
+          income(152500, thisMonth).copyWith(id: 52),
         ]);
       // the phone reads both months as the screen would
       final ledger = app.container.read(financeLedgerProvider.notifier);
-      await ledger.readMonth(december);
-      await ledger.readMonth(november);
+      await ledger.readMonth(thisMonth);
+      await ledger.readMonth(lastMonth);
       final notifier = app.container.read(
-        financeMonthControllerProvider(december).notifier,
+        financeMonthControllerProvider(thisMonth).notifier,
       );
 
       await notifier.saveEnvelope(
@@ -237,11 +243,11 @@ void main() {
       );
 
       final now = await app.container.read(
-        financeMonthControllerProvider(december).future,
+        financeMonthControllerProvider(thisMonth).future,
       );
       expect(now.envelopes.single.planned, 45750);
       final past = await app.container.read(
-        financeMonthControllerProvider(november).future,
+        financeMonthControllerProvider(lastMonth).future,
       );
       expect(past.envelopes.single.planned, 20000);
     });
@@ -250,20 +256,15 @@ void main() {
       tester,
     ) async {
       final (app, server) = await open(tester);
-      final november = DateTime(2026, 11);
-      // what the phone calls this month, whatever the day of the run
-      final now = DateTime.now();
-      final thisMonth = DateTime(now.year, now.month);
       server
-        ..today = now
         ..envelopeList.add(
           const FinanceEnvelope(id: 50, name: 'Maison', sharePercent: 20),
         )
         ..entries.addAll([
-          income(100000, DateTime(2026, 11, 3)).copyWith(id: 51),
+          income(100000, lastMonth).copyWith(id: 51),
           income(152500, thisMonth).copyWith(id: 52),
         ]);
-      final past = financeMonthControllerProvider(november);
+      final past = financeMonthControllerProvider(lastMonth);
       await app.container.read(past.future);
 
       await app.container

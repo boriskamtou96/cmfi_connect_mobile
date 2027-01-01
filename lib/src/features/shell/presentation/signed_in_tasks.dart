@@ -41,6 +41,7 @@ import '../../home/application/year_story.dart';
 import '../../home/domain/week_story.dart';
 import '../../home/domain/year_story.dart';
 import '../../journey/presentation/journey_watcher.dart';
+import '../../members/application/email_news.dart';
 import '../../notifications/application/inbox.dart';
 import '../../notifications/application/push_registration.dart';
 import '../../prayer/application/importunities.dart';
@@ -573,9 +574,13 @@ class SignedInTasks extends HookConsumerWidget {
       // what was prayed without network
       void sendPrayer() =>
           unawaited(ref.read(pendingPrayerProvider.notifier).send());
+      // « Nouvelles par e-mail », changed without network
+      void sendEmailNews() =>
+          unawaited(ref.read(emailNewsProvider.notifier).send());
 
       unawaited(pending.send());
       sendPrayer();
+      sendEmailNews();
       plan();
       unawaited(notifications.takeLaunchPayload().then(openPayload));
       unawaited(ref.read(pushRegistrationProvider.notifier).start());
@@ -644,6 +649,7 @@ class SignedInTasks extends HookConsumerWidget {
           // Suivi des âmes changed offline, or on another phone
           unawaited(ref.read(soulsProvider.notifier).sync());
           sendPrayer();
+          sendEmailNews();
           // a new day: the reminders reach two weeks ahead again
           if (plannedOn.value != today()) {
             plan();

@@ -104,6 +104,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$de donation = _Translations$donation$de._(_root);
 	@override late final _Translations$tour$de tour = _Translations$tour$de._(_root);
 	@override late final _Translations$books$de books = _Translations$books$de._(_root);
+	@override late final _Translations$emailNews$de emailNews = _Translations$emailNews$de._(_root);
 }
 
 // Path: app
@@ -2161,11 +2162,11 @@ class _Translations$sermons$de extends Translations$sermons$fr {
 	@override String get title => 'Meine Predigten';
 	@override String get add => 'Neue Predigt';
 	@override String get search => 'Predigt suchen…';
-	@override String get empty => 'Bereite hier deine nächste Botschaft vor: deine Gliederung, die Verse, deine Notizen. Dann predige sie von deinem Handy aus.';
+	@override String get empty => 'Bereite hier deine nächste Botschaft vor, Schritt für Schritt: von der Textwahl bis zur Kanzel.';
 	@override String get none => 'Keine passende Predigt.';
 	@override String get untitled => 'Ohne Titel';
 	@override late final _Translations$sermons$starts$de starts = _Translations$sermons$starts$de._(_root);
-	@override late final _Translations$sermons$outline$de outline = _Translations$sermons$outline$de._(_root);
+	@override late final _Translations$sermons$method$de method = _Translations$sermons$method$de._(_root);
 	@override String get titleHint => 'Titel der Botschaft';
 	@override String get placeHint => 'Wo? (optional)';
 	@override String get pointHint => 'Titel dieses Teils';
@@ -2858,6 +2859,19 @@ class _Translations$books$de extends Translations$books$fr {
 		one: '${n} Buch',
 		other: '${n} Bücher',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$de extends Translations$emailNews$fr {
+	_Translations$emailNews$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Neuigkeiten per E-Mail';
+	@override String get signUp => 'Ich möchte eure Neuigkeiten per E-Mail erhalten';
+	@override String get text => 'Veranstaltungen, Lehren, Neues in der App. Du kannst jederzeit aufhören.';
+	@override String get noAddress => 'Dein Konto hat keine E-Mail-Adresse.';
 }
 
 // Path: welcome.seek
@@ -4659,27 +4673,102 @@ class _Translations$sermons$starts$de extends Translations$sermons$starts$fr {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Beginnen mit';
-	@override String get message => 'Eine Botschaft in drei Punkten';
-	@override String get study => 'Ein Bibelstudium';
+	@override String get title => 'Welche Botschaft bereitest du vor?';
+	@override String get advised => 'Empfohlen';
 	@override String get blank => 'Eine leere Seite';
+	@override String get blankText => 'Du schreibst frei, ohne Schritte.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$de extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$de._(TranslationsDe root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$de extends Translations$sermons$method$fr {
+	_Translations$sermons$method$de._(TranslationsDe root) : this._root = root, super.internal(root);
 
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Einleitung';
-	@override String get first => 'Erster Punkt';
-	@override String get second => 'Zweiter Punkt';
-	@override String get third => 'Dritter Punkt';
-	@override String get conclusion => 'Schluss und Aufruf';
-	@override String get says => 'Was der Text sagt';
-	@override String get means => 'Was er bedeutet';
-	@override String get changes => 'Was er für uns ändert';
+	@override late final _Translations$sermons$method$kinds$de kinds = _Translations$sermons$method$kinds$de._(_root);
+	@override String get prepare => 'Vorbereiten';
+	@override String get plan => 'Meine Gliederung';
+	@override String get planEmpty => 'Hier entsteht deine Gliederung, Schritt für Schritt.';
+	@override String get credit => 'Nach der Methode von James Braga, „How to Prepare Bible Messages“.';
+	@override String get help => 'So geht\'s';
+	@override String get example => 'Beispiel';
+	@override String get advice => 'Tipps';
+	@override late final _Translations$sermons$method$steps$de steps = _Translations$sermons$method$steps$de._(_root);
+	@override String get kind => 'Art der Predigt';
+	@override String get audience => 'Zu wem, bei welchem Anlass?';
+	@override String get audienceHint => 'Wer da sein wird und was sie erleben';
+	@override String get text => 'Der Text';
+	@override String get chooseText => 'Abschnitt wählen';
+	@override String get topic => 'Das biblische Thema';
+	@override String get topicHint => 'z. B. Gottes Vergebung';
+	@override String get details => 'Wo, wann, wie lange?';
+	@override late final _Translations$sermons$method$study$de study = _Translations$sermons$method$study$de._(_root);
+	@override String get related => 'Verwandte Verse';
+	@override String get subject => 'Thema';
+	@override String get subjectHint => 'Wovon spricht dieser Abschnitt?';
+	@override String get complement => 'Ergänzung';
+	@override String get complementHint => 'Was sagt er über dieses Thema?';
+	@override String get idea => 'Textidee';
+	@override String get ideaHint => 'Thema und Ergänzung in einem Satz';
+	@override String get proposition => 'Leitsatz';
+	@override String get propositionHint => 'Die Wahrheit, die dieser Text allen sagt, auch heute';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n,
+		one: '${n} Wort von ${max}',
+		other: '${n} Wörter von ${max}',
+	);
+	@override String get question => 'Fragesatz';
+	@override String get questionHint => 'Warum? Wie? Welche?';
+	@override String get keyword => 'Schlüsselwort';
+	@override String get keywordHint => 'Was alle deine Punkte sind';
+	@override List<String> get keywords => [
+		'Gründe',
+		'Schritte',
+		'Wahrheiten',
+		'Lektionen',
+		'Verheißungen',
+		'Bedingungen',
+		'Mittel',
+		'Beweise',
+		'Zeichen',
+		'Ursachen',
+		'Früchte',
+		'Gefahren',
+		'Hindernisse',
+		'Pflichten',
+		'Beispiele',
+		'Bedürfnisse',
+		'Vorrechte',
+		'Antworten',
+	];
+	@override List<String> get vagueWords => [
+		'Dinge',
+		'Ding',
+		'Sachen',
+		'Punkte',
+	];
+	@override String unity({required Object word}) => 'Einheitstest: Sind wirklich alle deine Punkte „${word}“?';
+	@override String get transition => 'Überleitungssatz';
+	@override String get transitionHint => 'Er führt zum ersten Punkt, mit dem Schlüsselwort';
+	@override String get pointHint => 'Ein einziger Gedanke in einem kurzen Satz';
+	@override String get subpoint => 'Unterpunkt';
+	@override String get support => 'Belegvers';
+	@override String get addPoint => 'Punkt hinzufügen';
+	@override String get up => 'Nach oben';
+	@override String get down => 'Nach unten';
+	@override String toPoint({required Object n}) => 'Überleitung zu ${n}';
+	@override String get toConclusion => 'Überleitung zum Schluss';
+	@override String get toHint => 'Ein Satz, der das Schlüsselwort aufgreift';
+	@override String get noPoints => 'Schreib zuerst deine Punkte im Schritt „Die Gliederung bauen“.';
+	@override String get introduction => 'Einleitung';
+	@override String get conclusion => 'Schluss';
+	@override late final _Translations$sermons$method$blocks$de blocks = _Translations$sermons$method$blocks$de._(_root);
+	@override late final _Translations$sermons$method$ready$de ready = _Translations$sermons$method$ready$de._(_root);
+	@override String get prayer => 'Mein Gebet';
+	@override String get prayerHint => 'Herr…';
+	@override String get review => 'Meine Botschaft prüfen';
+	@override String get reviewOk => 'Nichts zu bemängeln. Predige das Wort!';
+	@override late final _Translations$sermons$method$advices$de advices = _Translations$sermons$method$advices$de._(_root);
 }
 
 // Path: finances.envelopes
@@ -6126,6 +6215,129 @@ class _Translations$meditation$fire$fields$de extends Translations$meditation$fi
 	@override String get ask => 'Ich bitte…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$de extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$de expository = _Translations$sermons$method$kinds$expository$de._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$de textual = _Translations$sermons$method$kinds$textual$de._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$de topical = _Translations$sermons$method$kinds$topical$de._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$de extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$de text = _Translations$sermons$method$steps$text$de._(_root);
+	@override late final _Translations$sermons$method$steps$study$de study = _Translations$sermons$method$steps$study$de._(_root);
+	@override late final _Translations$sermons$method$steps$truth$de truth = _Translations$sermons$method$steps$truth$de._(_root);
+	@override late final _Translations$sermons$method$steps$outline$de outline = _Translations$sermons$method$steps$outline$de._(_root);
+	@override late final _Translations$sermons$method$steps$develop$de develop = _Translations$sermons$method$steps$develop$de._(_root);
+	@override late final _Translations$sermons$method$steps$close$de close = _Translations$sermons$method$steps$close$de._(_root);
+	@override late final _Translations$sermons$method$steps$pray$de pray = _Translations$sermons$method$steps$pray$de._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$de extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Wer?';
+	@override String get whoHint => 'Wer spricht, zu wem, über wen?';
+	@override String get what => 'Was?';
+	@override String get whatHint => 'Was geschieht, was wird gesagt?';
+	@override String get when => 'Wann?';
+	@override String get whenHint => 'Wonach, wovor?';
+	@override String get where => 'Wo?';
+	@override String get whereHint => 'An welchem Ort, und was ändert das?';
+	@override String get why => 'Warum?';
+	@override String get whyHint => 'Aus welchem Grund, mit welchem Ziel?';
+	@override String get how => 'Wie?';
+	@override String get howHint => 'Auf welche Weise, mit welchem Mittel?';
+	@override String get words => 'Die Wörter';
+	@override String get wordsHint => 'Die wichtigen, die wiederkehrenden';
+	@override String get context => 'Der Zusammenhang';
+	@override String get contextHint => 'Davor, danach, die Geschichte, die Bräuche';
+	@override String get bible => 'Was die Bibel dazu sagt';
+	@override String get bibleHint => 'Die großen Stellen und was jede beiträgt';
+	@override String get contrast => 'Vergleichen';
+	@override String get contrastHint => 'Womit ist dieses Thema verwandt, was ist sein Gegenteil?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$de extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Satz';
+	@override String get textHint => 'Ein kurzer Satz, ein Gedanke';
+	@override String get explanation => 'Erklärung';
+	@override String get explanationHint => 'Was der Text sagen will';
+	@override String get argument => 'Argument';
+	@override String get argumentHint => 'Was zeigt, dass es wahr ist';
+	@override String get quote => 'Zitat';
+	@override String get quoteHint => 'Die Worte eines anderen, mit Namen';
+	@override String get illustration => 'Veranschaulichung';
+	@override String get illustrationHint => 'Ein Bild, eine Tatsache, eine kurze Geschichte';
+	@override String get application => 'Anwendung';
+	@override String get applicationHint => 'Was sich in unserem Leben ändert';
+	@override String get recap => 'Zusammenfassung';
+	@override String get recapHint => 'Deine Punkte, in wenigen Worten wiederholt';
+	@override String get motivation => 'Motivation';
+	@override String get motivationHint => 'Was Lust macht, Gott zu antworten';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$de extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Ich habe für diese Botschaft und für die Zuhörer gebetet.';
+	@override String get lived => 'Diese Botschaft hat zu mir gesprochen, ich setze sie um.';
+	@override String get people => 'Ich weiß, zu wem ich spreche und was sie erleben.';
+	@override String get spirit => 'Ich verlasse mich auf den Heiligen Geist, nicht auf meine Kraft.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$de extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Eine Textpredigt geht von einem kurzen Text aus, höchstens drei Verse. Wähle für diesen Abschnitt lieber die Auslegungspredigt.';
+	@override String get textShort => 'Eine Auslegungspredigt braucht einen Abschnitt von mindestens vier Versen.';
+	@override String propositionLong({required Object max}) => 'Dein Leitsatz ist lang: Kürze ihn auf höchstens ${max} Wörter.';
+	@override String get propositionQuestion => 'Dein Leitsatz stellt eine Frage: Stell lieber eine Wahrheit fest.';
+	@override String get propositionSeveral => 'Behalte nur einen Satz als Leitsatz, also nur einen Gedanken.';
+	@override String get keywordVague => 'Dieses Schlüsselwort ist vage: Nimm eines, das sagt, was deine Punkte sind.';
+	@override String get keywordMissing => 'Dein Überleitungssatz enthält das Schlüsselwort nicht.';
+	@override String get pointsFew => 'Es braucht mindestens zwei Punkte, um den Leitsatz zu tragen.';
+	@override String get pointsMany => 'Mehr als sieben Punkte behält niemand: Fasse sie zusammen.';
+	@override String subpointsMany({required Object points}) => 'Mehr als vier Unterpunkte: ${points}';
+	@override String supportMissing({required Object points}) => 'Ohne Belegvers: ${points}';
+	@override String pointEmpty({required Object points}) => 'Noch nicht entfaltet: ${points}';
+	@override String noExplanation({required Object points}) => 'Ohne Erklärung: ${points}';
+	@override String noIllustration({required Object points}) => 'Ohne Veranschaulichung: ${points}';
+	@override String noApplication({required Object points}) => 'Ohne Anwendung: ${points}';
+	@override String unbalanced({required Object points}) => 'Viel länger als die anderen: ${points}';
+	@override String get introductionLong => 'Deine Einleitung ist lang: Komm schneller zur Sache.';
+	@override String get conclusionLong => 'Dein Schluss ist lang: Ein paar Sätze genügen.';
+	@override String get titleLong => 'Dein Titel ist lang: Höchstens zehn Wörter bleiben besser hängen.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$de extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$de._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -6870,6 +7082,194 @@ class _Translations$tour$steps$notificationsInbox$de extends Translations$tour$s
 	// Translations
 	@override String get title => 'Die Ankündigungen';
 	@override String get text => 'Neuigkeiten deiner Verantwortlichen kommen hier an, mit ihren Bildern und PDFs.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$de extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Auslegungspredigt';
+	@override String get text => 'Du erklärst einen Abschnitt von vier Versen oder mehr. Deine Punkte und ihre Einzelheiten kommen alle aus ihm.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$de extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Textpredigt';
+	@override String get text => 'Du gehst von einem kurzen Text aus, höchstens drei Verse. Seine Worte geben dir die Punkte, die übrige Bibel erhellt sie.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$de extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Themenpredigt';
+	@override String get text => 'Du gehst von einem biblischen Thema aus. Jeder Punkt stützt sich auf einen Vers, oft von anderswo.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$de extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Den Text wählen';
+	@override String get why => 'Frag Gott, was er denen sagen will, die dir zuhören werden.';
+	@override List<String> get tips => [
+		'Bete, bevor du wählst: Du trägst seine Botschaft weiter, nicht deine.',
+		'Denk an die, die da sein werden: ihre Freuden, ihre Kämpfe, ihre Fragen, den Anlass, der sie zusammenführt.',
+		'Nimm einen ganzen Abschnitt, der seinen Gedanken zu Ende führt.',
+		'Lieber ein Gedanke, gut gesagt, als mehrere nur gestreift.',
+	];
+	@override List<String> get example => [
+		'Ein Gottesdienst zum Jahresende, Familien, die Gottes Wirken erlebt haben.',
+		'Text: Lukas 17,11-19, die zehn Aussätzigen.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$de extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Den Text studieren';
+	@override String get why => 'Such, was der Text sagt, bevor du suchst, wie du ihn predigst.';
+	@override List<String> get tips => [
+		'Lies den Abschnitt mehrmals, mit dem, was davor und danach kommt.',
+		'Stell ihm die sechs Fragen: wer, was, wann, wo, warum, wie.',
+		'Markiere die Wörter, die den Sinn tragen, und die, die sich wiederholen.',
+		'Lass die Bibel die Bibel erklären: Such Verse, die vom Gleichen sprechen.',
+		'Schreib alles auf. Später wählst du aus, was deiner Botschaft dient.',
+	];
+	@override List<String> get example => [
+		'Wer: zehn Aussätzige, darunter ein Samariter, und Jesus.',
+		'Was: Sie rufen, sie gehorchen, sie werden geheilt; nur einer kommt zurück.',
+		'Zusammenhang: Ein Aussätziger lebte fern von seiner Familie und vom Gottesdienst.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$de extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Die zentrale Wahrheit finden';
+	@override String get why => 'Eine Botschaft trägt eine einzige große Wahrheit. Alles andere kommt aus ihr.';
+	@override List<String> get tips => [
+		'Thema: Wovon spricht der Abschnitt? Ergänzung: Was sagt er darüber?',
+		'Verbinde beides in einem Satz: Das ist die Textidee.',
+		'Gewinne daraus deinen Leitsatz: die Wahrheit, die dieser Text allen sagt, zu jeder Zeit.',
+		'Schreib ihn im Präsens, als einen einfachen Satz, der etwas feststellt, ohne zu befehlen oder zu fragen.',
+		'Nenne weder Orte noch Namen außer denen Gottes, und kündige deine Punkte noch nicht an.',
+	];
+	@override List<String> get example => [
+		'Thema: der Weg des Geheilten. Ergänzung: Er führt vom Schrei zur Anbetung.',
+		'Textidee: Zehn Aussätzige rufen zu Jesus und werden geheilt, nur einer kommt zurück, um ihn anzubeten.',
+		'Leitsatz: Die empfangene Gnade führt uns dazu, den anzubeten, der sie schenkt.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$de extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Die Gliederung bauen';
+	@override String get why => 'Stell deinem Leitsatz eine Frage: Deine Punkte sind die Antworten.';
+	@override List<String> get tips => [
+		'Wähle ein genaues Schlüsselwort, das zu allen deinen Punkten passt. Nie „Dinge“.',
+		'Setz es in den Satz, der vom Leitsatz zum ersten Punkt führt.',
+		'Mindestens zwei Punkte, höchstens sieben; drei bis fünf reichen fast immer.',
+		'Jeder Punkt trägt einen einzigen Gedanken, anders als die anderen, und bringt die Botschaft voran.',
+		'Gib ihnen die gleiche Form: So bleiben sie besser hängen.',
+		'Leite die Unterpunkte aus ihrem Punkt ab, höchstens drei oder vier.',
+	];
+	@override List<String> get example => [
+		'Frage: Wie führt uns die Gnade zur Anbetung?',
+		'Schlüsselwort: Schritte. Überleitung: Diese Geschichte führt uns drei Schritte weit.',
+		'I. Jesus unser Elend zurufen. II. Seinem Wort gehorchen, bevor wir sehen. III. Zurückkommen und ihm die Ehre geben.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$de extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Entfalten';
+	@override String get why => 'Gib jedem Punkt, was man braucht, um ihn zu verstehen, zu glauben und zu leben.';
+	@override List<String> get tips => [
+		'Erkläre zuerst: den Zusammenhang, die Wörter, die Bräuche, die anderen Verse.',
+		'Belege es mit der Bibel, mit Argumenten, mit einem verlässlichen Zeugnis.',
+		'Zitiere wenig, kurz und genau, und sag, von wem.',
+		'Veranschauliche, um Licht zu geben: ein klares, wahres, kurzes Bild, meist eines pro Punkt.',
+		'Wende es auf das Leben heute an, ganz konkret, und sag eher „wir“ als „ihr“.',
+		'Streich, was gut ist, aber dem Leitsatz nicht dient.',
+	];
+	@override List<String> get example => [
+		'Erklärung: Fern von allen blieb den Aussätzigen nur noch ihre Stimme.',
+		'Veranschaulichung: Ein Kind, das in der Nacht schreit, weiß, wen es ruft.',
+		'Anwendung: Welches Elend verbergen wir noch vor Jesus?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$de extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Schluss, Einleitung, Titel';
+	@override String get why => 'Deine Botschaft steht: Jetzt weißt du, wie du sie beendest, eröffnest und nennst.';
+	@override List<String> get tips => [
+		'Zuerst der Schluss. Er ist der Höhepunkt: nichts Neues, ein paar Sätze, die zusammenfassen, berühren und zur Antwort rufen.',
+		'Wähle deine letzten Worte mit Sorgfalt und hör auf, wenn es zu Ende ist.',
+		'Dann die Einleitung. Kurz, sie weckt Interesse und führt zum Leitsatz.',
+		'Schreib kurze Sätze, ein Gedanke pro Zeile.',
+		'Den Titel zuletzt: kurz, texttreu, lebensnah, des Wortes würdig.',
+	];
+	@override List<String> get example => [
+		'Schluss: Zehn haben gerufen, zehn wurden geheilt, einer ist zurückgekommen. Kommen wir zurück?',
+		'Einleitung: Ein Kind lernt schnell, „bitte“ zu sagen, aber langsamer, „danke“ zu sagen.',
+		'Titel: Wo sind die anderen neun?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$de extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$de._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Beten und sich vorbereiten';
+	@override String get why => 'Deine Gliederung ist fertig. Jetzt wird der vorbereitet, der sie trägt.';
+	@override List<String> get tips => [
+		'Lass diese Botschaft zuerst zu dir sprechen und gehorche ihr.',
+		'Bete für die, die sie hören werden, mit Namen, wenn du sie kennst.',
+		'Lies deine Gliederung, bis du den Blick davon heben kannst.',
+		'Sprich einfach, mit deinen Worten.',
+	];
 }
 
 /// The flat map containing all translations for locale <de>.
@@ -9365,21 +9765,216 @@ extension on TranslationsDe {
 			'sermons.title' => 'Meine Predigten',
 			'sermons.add' => 'Neue Predigt',
 			'sermons.search' => 'Predigt suchen…',
-			'sermons.empty' => 'Bereite hier deine nächste Botschaft vor: deine Gliederung, die Verse, deine Notizen. Dann predige sie von deinem Handy aus.',
+			'sermons.empty' => 'Bereite hier deine nächste Botschaft vor, Schritt für Schritt: von der Textwahl bis zur Kanzel.',
 			'sermons.none' => 'Keine passende Predigt.',
 			'sermons.untitled' => 'Ohne Titel',
-			'sermons.starts.title' => 'Beginnen mit',
-			'sermons.starts.message' => 'Eine Botschaft in drei Punkten',
-			'sermons.starts.study' => 'Ein Bibelstudium',
+			'sermons.starts.title' => 'Welche Botschaft bereitest du vor?',
+			'sermons.starts.advised' => 'Empfohlen',
 			'sermons.starts.blank' => 'Eine leere Seite',
-			'sermons.outline.intro' => 'Einleitung',
-			'sermons.outline.first' => 'Erster Punkt',
-			'sermons.outline.second' => 'Zweiter Punkt',
-			'sermons.outline.third' => 'Dritter Punkt',
-			'sermons.outline.conclusion' => 'Schluss und Aufruf',
-			'sermons.outline.says' => 'Was der Text sagt',
-			'sermons.outline.means' => 'Was er bedeutet',
-			'sermons.outline.changes' => 'Was er für uns ändert',
+			'sermons.starts.blankText' => 'Du schreibst frei, ohne Schritte.',
+			'sermons.method.kinds.expository.name' => 'Auslegungspredigt',
+			'sermons.method.kinds.expository.text' => 'Du erklärst einen Abschnitt von vier Versen oder mehr. Deine Punkte und ihre Einzelheiten kommen alle aus ihm.',
+			'sermons.method.kinds.textual.name' => 'Textpredigt',
+			'sermons.method.kinds.textual.text' => 'Du gehst von einem kurzen Text aus, höchstens drei Verse. Seine Worte geben dir die Punkte, die übrige Bibel erhellt sie.',
+			'sermons.method.kinds.topical.name' => 'Themenpredigt',
+			'sermons.method.kinds.topical.text' => 'Du gehst von einem biblischen Thema aus. Jeder Punkt stützt sich auf einen Vers, oft von anderswo.',
+			'sermons.method.prepare' => 'Vorbereiten',
+			'sermons.method.plan' => 'Meine Gliederung',
+			'sermons.method.planEmpty' => 'Hier entsteht deine Gliederung, Schritt für Schritt.',
+			'sermons.method.credit' => 'Nach der Methode von James Braga, „How to Prepare Bible Messages“.',
+			'sermons.method.help' => 'So geht\'s',
+			'sermons.method.example' => 'Beispiel',
+			'sermons.method.advice' => 'Tipps',
+			'sermons.method.steps.text.title' => 'Den Text wählen',
+			'sermons.method.steps.text.why' => 'Frag Gott, was er denen sagen will, die dir zuhören werden.',
+			'sermons.method.steps.text.tips.0' => 'Bete, bevor du wählst: Du trägst seine Botschaft weiter, nicht deine.',
+			'sermons.method.steps.text.tips.1' => 'Denk an die, die da sein werden: ihre Freuden, ihre Kämpfe, ihre Fragen, den Anlass, der sie zusammenführt.',
+			'sermons.method.steps.text.tips.2' => 'Nimm einen ganzen Abschnitt, der seinen Gedanken zu Ende führt.',
+			'sermons.method.steps.text.tips.3' => 'Lieber ein Gedanke, gut gesagt, als mehrere nur gestreift.',
+			'sermons.method.steps.text.example.0' => 'Ein Gottesdienst zum Jahresende, Familien, die Gottes Wirken erlebt haben.',
+			'sermons.method.steps.text.example.1' => 'Text: Lukas 17,11-19, die zehn Aussätzigen.',
+			'sermons.method.steps.study.title' => 'Den Text studieren',
+			'sermons.method.steps.study.why' => 'Such, was der Text sagt, bevor du suchst, wie du ihn predigst.',
+			'sermons.method.steps.study.tips.0' => 'Lies den Abschnitt mehrmals, mit dem, was davor und danach kommt.',
+			'sermons.method.steps.study.tips.1' => 'Stell ihm die sechs Fragen: wer, was, wann, wo, warum, wie.',
+			'sermons.method.steps.study.tips.2' => 'Markiere die Wörter, die den Sinn tragen, und die, die sich wiederholen.',
+			'sermons.method.steps.study.tips.3' => 'Lass die Bibel die Bibel erklären: Such Verse, die vom Gleichen sprechen.',
+			'sermons.method.steps.study.tips.4' => 'Schreib alles auf. Später wählst du aus, was deiner Botschaft dient.',
+			'sermons.method.steps.study.example.0' => 'Wer: zehn Aussätzige, darunter ein Samariter, und Jesus.',
+			'sermons.method.steps.study.example.1' => 'Was: Sie rufen, sie gehorchen, sie werden geheilt; nur einer kommt zurück.',
+			'sermons.method.steps.study.example.2' => 'Zusammenhang: Ein Aussätziger lebte fern von seiner Familie und vom Gottesdienst.',
+			'sermons.method.steps.truth.title' => 'Die zentrale Wahrheit finden',
+			'sermons.method.steps.truth.why' => 'Eine Botschaft trägt eine einzige große Wahrheit. Alles andere kommt aus ihr.',
+			'sermons.method.steps.truth.tips.0' => 'Thema: Wovon spricht der Abschnitt? Ergänzung: Was sagt er darüber?',
+			'sermons.method.steps.truth.tips.1' => 'Verbinde beides in einem Satz: Das ist die Textidee.',
+			'sermons.method.steps.truth.tips.2' => 'Gewinne daraus deinen Leitsatz: die Wahrheit, die dieser Text allen sagt, zu jeder Zeit.',
+			'sermons.method.steps.truth.tips.3' => 'Schreib ihn im Präsens, als einen einfachen Satz, der etwas feststellt, ohne zu befehlen oder zu fragen.',
+			'sermons.method.steps.truth.tips.4' => 'Nenne weder Orte noch Namen außer denen Gottes, und kündige deine Punkte noch nicht an.',
+			'sermons.method.steps.truth.example.0' => 'Thema: der Weg des Geheilten. Ergänzung: Er führt vom Schrei zur Anbetung.',
+			'sermons.method.steps.truth.example.1' => 'Textidee: Zehn Aussätzige rufen zu Jesus und werden geheilt, nur einer kommt zurück, um ihn anzubeten.',
+			'sermons.method.steps.truth.example.2' => 'Leitsatz: Die empfangene Gnade führt uns dazu, den anzubeten, der sie schenkt.',
+			'sermons.method.steps.outline.title' => 'Die Gliederung bauen',
+			'sermons.method.steps.outline.why' => 'Stell deinem Leitsatz eine Frage: Deine Punkte sind die Antworten.',
+			'sermons.method.steps.outline.tips.0' => 'Wähle ein genaues Schlüsselwort, das zu allen deinen Punkten passt. Nie „Dinge“.',
+			'sermons.method.steps.outline.tips.1' => 'Setz es in den Satz, der vom Leitsatz zum ersten Punkt führt.',
+			'sermons.method.steps.outline.tips.2' => 'Mindestens zwei Punkte, höchstens sieben; drei bis fünf reichen fast immer.',
+			'sermons.method.steps.outline.tips.3' => 'Jeder Punkt trägt einen einzigen Gedanken, anders als die anderen, und bringt die Botschaft voran.',
+			'sermons.method.steps.outline.tips.4' => 'Gib ihnen die gleiche Form: So bleiben sie besser hängen.',
+			'sermons.method.steps.outline.tips.5' => 'Leite die Unterpunkte aus ihrem Punkt ab, höchstens drei oder vier.',
+			'sermons.method.steps.outline.example.0' => 'Frage: Wie führt uns die Gnade zur Anbetung?',
+			'sermons.method.steps.outline.example.1' => 'Schlüsselwort: Schritte. Überleitung: Diese Geschichte führt uns drei Schritte weit.',
+			'sermons.method.steps.outline.example.2' => 'I. Jesus unser Elend zurufen. II. Seinem Wort gehorchen, bevor wir sehen. III. Zurückkommen und ihm die Ehre geben.',
+			'sermons.method.steps.develop.title' => 'Entfalten',
+			'sermons.method.steps.develop.why' => 'Gib jedem Punkt, was man braucht, um ihn zu verstehen, zu glauben und zu leben.',
+			'sermons.method.steps.develop.tips.0' => 'Erkläre zuerst: den Zusammenhang, die Wörter, die Bräuche, die anderen Verse.',
+			'sermons.method.steps.develop.tips.1' => 'Belege es mit der Bibel, mit Argumenten, mit einem verlässlichen Zeugnis.',
+			'sermons.method.steps.develop.tips.2' => 'Zitiere wenig, kurz und genau, und sag, von wem.',
+			'sermons.method.steps.develop.tips.3' => 'Veranschauliche, um Licht zu geben: ein klares, wahres, kurzes Bild, meist eines pro Punkt.',
+			'sermons.method.steps.develop.tips.4' => 'Wende es auf das Leben heute an, ganz konkret, und sag eher „wir“ als „ihr“.',
+			'sermons.method.steps.develop.tips.5' => 'Streich, was gut ist, aber dem Leitsatz nicht dient.',
+			'sermons.method.steps.develop.example.0' => 'Erklärung: Fern von allen blieb den Aussätzigen nur noch ihre Stimme.',
+			'sermons.method.steps.develop.example.1' => 'Veranschaulichung: Ein Kind, das in der Nacht schreit, weiß, wen es ruft.',
+			'sermons.method.steps.develop.example.2' => 'Anwendung: Welches Elend verbergen wir noch vor Jesus?',
+			'sermons.method.steps.close.title' => 'Schluss, Einleitung, Titel',
+			'sermons.method.steps.close.why' => 'Deine Botschaft steht: Jetzt weißt du, wie du sie beendest, eröffnest und nennst.',
+			'sermons.method.steps.close.tips.0' => 'Zuerst der Schluss. Er ist der Höhepunkt: nichts Neues, ein paar Sätze, die zusammenfassen, berühren und zur Antwort rufen.',
+			'sermons.method.steps.close.tips.1' => 'Wähle deine letzten Worte mit Sorgfalt und hör auf, wenn es zu Ende ist.',
+			'sermons.method.steps.close.tips.2' => 'Dann die Einleitung. Kurz, sie weckt Interesse und führt zum Leitsatz.',
+			'sermons.method.steps.close.tips.3' => 'Schreib kurze Sätze, ein Gedanke pro Zeile.',
+			'sermons.method.steps.close.tips.4' => 'Den Titel zuletzt: kurz, texttreu, lebensnah, des Wortes würdig.',
+			'sermons.method.steps.close.example.0' => 'Schluss: Zehn haben gerufen, zehn wurden geheilt, einer ist zurückgekommen. Kommen wir zurück?',
+			'sermons.method.steps.close.example.1' => 'Einleitung: Ein Kind lernt schnell, „bitte“ zu sagen, aber langsamer, „danke“ zu sagen.',
+			'sermons.method.steps.close.example.2' => 'Titel: Wo sind die anderen neun?',
+			'sermons.method.steps.pray.title' => 'Beten und sich vorbereiten',
+			'sermons.method.steps.pray.why' => 'Deine Gliederung ist fertig. Jetzt wird der vorbereitet, der sie trägt.',
+			'sermons.method.steps.pray.tips.0' => 'Lass diese Botschaft zuerst zu dir sprechen und gehorche ihr.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Bete für die, die sie hören werden, mit Namen, wenn du sie kennst.',
+			'sermons.method.steps.pray.tips.2' => 'Lies deine Gliederung, bis du den Blick davon heben kannst.',
+			'sermons.method.steps.pray.tips.3' => 'Sprich einfach, mit deinen Worten.',
+			'sermons.method.kind' => 'Art der Predigt',
+			'sermons.method.audience' => 'Zu wem, bei welchem Anlass?',
+			'sermons.method.audienceHint' => 'Wer da sein wird und was sie erleben',
+			'sermons.method.text' => 'Der Text',
+			'sermons.method.chooseText' => 'Abschnitt wählen',
+			'sermons.method.topic' => 'Das biblische Thema',
+			'sermons.method.topicHint' => 'z. B. Gottes Vergebung',
+			'sermons.method.details' => 'Wo, wann, wie lange?',
+			'sermons.method.study.who' => 'Wer?',
+			'sermons.method.study.whoHint' => 'Wer spricht, zu wem, über wen?',
+			'sermons.method.study.what' => 'Was?',
+			'sermons.method.study.whatHint' => 'Was geschieht, was wird gesagt?',
+			'sermons.method.study.when' => 'Wann?',
+			'sermons.method.study.whenHint' => 'Wonach, wovor?',
+			'sermons.method.study.where' => 'Wo?',
+			'sermons.method.study.whereHint' => 'An welchem Ort, und was ändert das?',
+			'sermons.method.study.why' => 'Warum?',
+			'sermons.method.study.whyHint' => 'Aus welchem Grund, mit welchem Ziel?',
+			'sermons.method.study.how' => 'Wie?',
+			'sermons.method.study.howHint' => 'Auf welche Weise, mit welchem Mittel?',
+			'sermons.method.study.words' => 'Die Wörter',
+			'sermons.method.study.wordsHint' => 'Die wichtigen, die wiederkehrenden',
+			'sermons.method.study.context' => 'Der Zusammenhang',
+			'sermons.method.study.contextHint' => 'Davor, danach, die Geschichte, die Bräuche',
+			'sermons.method.study.bible' => 'Was die Bibel dazu sagt',
+			'sermons.method.study.bibleHint' => 'Die großen Stellen und was jede beiträgt',
+			'sermons.method.study.contrast' => 'Vergleichen',
+			'sermons.method.study.contrastHint' => 'Womit ist dieses Thema verwandt, was ist sein Gegenteil?',
+			'sermons.method.related' => 'Verwandte Verse',
+			'sermons.method.subject' => 'Thema',
+			'sermons.method.subjectHint' => 'Wovon spricht dieser Abschnitt?',
+			'sermons.method.complement' => 'Ergänzung',
+			'sermons.method.complementHint' => 'Was sagt er über dieses Thema?',
+			'sermons.method.idea' => 'Textidee',
+			'sermons.method.ideaHint' => 'Thema und Ergänzung in einem Satz',
+			'sermons.method.proposition' => 'Leitsatz',
+			'sermons.method.propositionHint' => 'Die Wahrheit, die dieser Text allen sagt, auch heute',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Wort von ${max}', other: '${n} Wörter von ${max}', ), 
+			'sermons.method.question' => 'Fragesatz',
+			'sermons.method.questionHint' => 'Warum? Wie? Welche?',
+			'sermons.method.keyword' => 'Schlüsselwort',
+			'sermons.method.keywordHint' => 'Was alle deine Punkte sind',
+			'sermons.method.keywords.0' => 'Gründe',
+			'sermons.method.keywords.1' => 'Schritte',
+			'sermons.method.keywords.2' => 'Wahrheiten',
+			'sermons.method.keywords.3' => 'Lektionen',
+			'sermons.method.keywords.4' => 'Verheißungen',
+			'sermons.method.keywords.5' => 'Bedingungen',
+			'sermons.method.keywords.6' => 'Mittel',
+			'sermons.method.keywords.7' => 'Beweise',
+			'sermons.method.keywords.8' => 'Zeichen',
+			'sermons.method.keywords.9' => 'Ursachen',
+			'sermons.method.keywords.10' => 'Früchte',
+			'sermons.method.keywords.11' => 'Gefahren',
+			'sermons.method.keywords.12' => 'Hindernisse',
+			'sermons.method.keywords.13' => 'Pflichten',
+			'sermons.method.keywords.14' => 'Beispiele',
+			'sermons.method.keywords.15' => 'Bedürfnisse',
+			'sermons.method.keywords.16' => 'Vorrechte',
+			'sermons.method.keywords.17' => 'Antworten',
+			'sermons.method.vagueWords.0' => 'Dinge',
+			'sermons.method.vagueWords.1' => 'Ding',
+			'sermons.method.vagueWords.2' => 'Sachen',
+			'sermons.method.vagueWords.3' => 'Punkte',
+			'sermons.method.unity' => ({required Object word}) => 'Einheitstest: Sind wirklich alle deine Punkte „${word}“?',
+			'sermons.method.transition' => 'Überleitungssatz',
+			'sermons.method.transitionHint' => 'Er führt zum ersten Punkt, mit dem Schlüsselwort',
+			'sermons.method.pointHint' => 'Ein einziger Gedanke in einem kurzen Satz',
+			'sermons.method.subpoint' => 'Unterpunkt',
+			'sermons.method.support' => 'Belegvers',
+			'sermons.method.addPoint' => 'Punkt hinzufügen',
+			'sermons.method.up' => 'Nach oben',
+			'sermons.method.down' => 'Nach unten',
+			'sermons.method.toPoint' => ({required Object n}) => 'Überleitung zu ${n}',
+			'sermons.method.toConclusion' => 'Überleitung zum Schluss',
+			'sermons.method.toHint' => 'Ein Satz, der das Schlüsselwort aufgreift',
+			'sermons.method.noPoints' => 'Schreib zuerst deine Punkte im Schritt „Die Gliederung bauen“.',
+			'sermons.method.introduction' => 'Einleitung',
+			'sermons.method.conclusion' => 'Schluss',
+			'sermons.method.blocks.text' => 'Satz',
+			'sermons.method.blocks.textHint' => 'Ein kurzer Satz, ein Gedanke',
+			'sermons.method.blocks.explanation' => 'Erklärung',
+			'sermons.method.blocks.explanationHint' => 'Was der Text sagen will',
+			'sermons.method.blocks.argument' => 'Argument',
+			'sermons.method.blocks.argumentHint' => 'Was zeigt, dass es wahr ist',
+			'sermons.method.blocks.quote' => 'Zitat',
+			'sermons.method.blocks.quoteHint' => 'Die Worte eines anderen, mit Namen',
+			'sermons.method.blocks.illustration' => 'Veranschaulichung',
+			'sermons.method.blocks.illustrationHint' => 'Ein Bild, eine Tatsache, eine kurze Geschichte',
+			'sermons.method.blocks.application' => 'Anwendung',
+			'sermons.method.blocks.applicationHint' => 'Was sich in unserem Leben ändert',
+			'sermons.method.blocks.recap' => 'Zusammenfassung',
+			'sermons.method.blocks.recapHint' => 'Deine Punkte, in wenigen Worten wiederholt',
+			'sermons.method.blocks.motivation' => 'Motivation',
+			'sermons.method.blocks.motivationHint' => 'Was Lust macht, Gott zu antworten',
+			'sermons.method.ready.prayed' => 'Ich habe für diese Botschaft und für die Zuhörer gebetet.',
+			'sermons.method.ready.lived' => 'Diese Botschaft hat zu mir gesprochen, ich setze sie um.',
+			'sermons.method.ready.people' => 'Ich weiß, zu wem ich spreche und was sie erleben.',
+			'sermons.method.ready.spirit' => 'Ich verlasse mich auf den Heiligen Geist, nicht auf meine Kraft.',
+			'sermons.method.prayer' => 'Mein Gebet',
+			'sermons.method.prayerHint' => 'Herr…',
+			'sermons.method.review' => 'Meine Botschaft prüfen',
+			'sermons.method.reviewOk' => 'Nichts zu bemängeln. Predige das Wort!',
+			'sermons.method.advices.textLong' => 'Eine Textpredigt geht von einem kurzen Text aus, höchstens drei Verse. Wähle für diesen Abschnitt lieber die Auslegungspredigt.',
+			'sermons.method.advices.textShort' => 'Eine Auslegungspredigt braucht einen Abschnitt von mindestens vier Versen.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Dein Leitsatz ist lang: Kürze ihn auf höchstens ${max} Wörter.',
+			'sermons.method.advices.propositionQuestion' => 'Dein Leitsatz stellt eine Frage: Stell lieber eine Wahrheit fest.',
+			'sermons.method.advices.propositionSeveral' => 'Behalte nur einen Satz als Leitsatz, also nur einen Gedanken.',
+			'sermons.method.advices.keywordVague' => 'Dieses Schlüsselwort ist vage: Nimm eines, das sagt, was deine Punkte sind.',
+			'sermons.method.advices.keywordMissing' => 'Dein Überleitungssatz enthält das Schlüsselwort nicht.',
+			'sermons.method.advices.pointsFew' => 'Es braucht mindestens zwei Punkte, um den Leitsatz zu tragen.',
+			'sermons.method.advices.pointsMany' => 'Mehr als sieben Punkte behält niemand: Fasse sie zusammen.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Mehr als vier Unterpunkte: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Ohne Belegvers: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Noch nicht entfaltet: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Ohne Erklärung: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Ohne Veranschaulichung: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Ohne Anwendung: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Viel länger als die anderen: ${points}',
+			'sermons.method.advices.introductionLong' => 'Deine Einleitung ist lang: Komm schneller zur Sache.',
+			'sermons.method.advices.conclusionLong' => 'Dein Schluss ist lang: Ein paar Sätze genügen.',
+			'sermons.method.advices.titleLong' => 'Dein Titel ist lang: Höchstens zehn Wörter bleiben besser hängen.',
 			'sermons.titleHint' => 'Titel der Botschaft',
 			'sermons.placeHint' => 'Wo? (optional)',
 			'sermons.pointHint' => 'Titel dieses Teils',
@@ -9448,8 +10043,6 @@ extension on TranslationsDe {
 			'finances.envelopes.utilities' => 'Rechnungen',
 			'finances.envelopes.leisure' => 'Ausgehen',
 			'finances.percent' => ({required Object n}) => '${n} %',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Einnahmen',
 			'finances.titheAhead' => 'Zehnter: im Voraus',
 			'finances.left' => ({required Object amount}) => 'Noch ${amount}',
@@ -9769,6 +10362,8 @@ extension on TranslationsDe {
 			'finances.categoryWords.family.3' => 'verwandte',
 			'finances.categoryWords.clothing.0' => 'kleidung',
 			'finances.categoryWords.clothing.1' => 'kleider',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.clothing.2' => 'schuhe',
 			'finances.categoryWords.leisure.0' => 'ausgehen',
 			'finances.categoryWords.leisure.1' => 'freizeit',
@@ -9962,8 +10557,6 @@ extension on TranslationsDe {
 			'journey.steps.firstSending.text' => 'Deinen Bericht in der App an eine Autorität senden.',
 			'journey.steps.firstEncouragement.title' => 'Ermutiger',
 			'journey.steps.firstEncouragement.text' => 'Einem Jünger ein ermutigendes Wort senden.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.daily.word' => 'Ein Kapitel der Bibel lesen',
 			'journey.daily.meditation' => 'Über das Wort nachsinnen',
 			'journey.daily.allDone' => 'Die vier Schritte sind gemacht. Einen schönen Tag mit Gott!',
@@ -10283,6 +10876,8 @@ extension on TranslationsDe {
 			'games.battles.stories.jehoshaphat' => 'Drei Heere ziehen gegen Juda. Der König stellt die Sänger vor die Soldaten, und sie loben den HERRN.',
 			'games.battles.stories.nehemiah' => 'Die Feinde wollen den Bau aufhalten. Jeder baut mit der einen Hand und hält in der anderen seine Waffe.',
 			'games.battles.fight' => 'Kämpfen',
+			_ => null,
+		} ?? switch (path) {
 			'games.battles.again' => 'Noch einmal kämpfen',
 			'games.battles.next' => 'Nächste Schlacht',
 			'games.battles.map' => 'Zur Karte',
@@ -10476,8 +11071,6 @@ extension on TranslationsDe {
 			'tour.steps.teachingsFilters.title' => 'Filtern',
 			'tour.steps.teachingsFilters.text' => 'Wähle einen Sprecher, ein Jahr oder eine Ausgabe.',
 			'tour.steps.teachingsCategories.title' => 'Die Themen',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.teachingsCategories.text' => 'Wechsle von Thema zu Thema; „Heruntergeladen“ bewahrt deine Botschaften zum Hören ohne Netz.',
 			'tour.steps.ministryNations.title' => 'Die Nationen',
 			'tour.steps.ministryNations.text' => 'Dreh den Globus der Nationen, in denen das Werk vertreten ist, und bete für jede.',
@@ -10529,6 +11122,10 @@ extension on TranslationsDe {
 			'books.seeBook' => 'Buch ansehen',
 			'books.addReading' => 'Zu meinen Büchern hinzufügen',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('de'))(n, one: '${n} Buch', other: '${n} Bücher', ), 
+			'emailNews.title' => 'Neuigkeiten per E-Mail',
+			'emailNews.signUp' => 'Ich möchte eure Neuigkeiten per E-Mail erhalten',
+			'emailNews.text' => 'Veranstaltungen, Lehren, Neues in der App. Du kannst jederzeit aufhören.',
+			'emailNews.noAddress' => 'Dein Konto hat keine E-Mail-Adresse.',
 			_ => null,
 		};
 	}

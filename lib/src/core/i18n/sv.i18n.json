@@ -3202,24 +3202,282 @@
     "title": "Mina predikningar",
     "add": "Ny predikan",
     "search": "Sök en predikan…",
-    "empty": "Förbered ditt nästa budskap här: din disposition, verserna, dina anteckningar. Predika det sedan från telefonen.",
+    "empty": "Förbered ditt nästa budskap här, steg för steg: från valet av text till talarstolen.",
     "none": "Ingen predikan matchar.",
     "untitled": "Utan titel",
     "starts": {
-      "title": "Börja med",
-      "message": "Ett budskap i tre punkter",
-      "study": "Ett bibelstudium",
-      "blank": "En tom sida"
+      "title": "Vilket budskap förbereder du?",
+      "advised": "Rekommenderas",
+      "blank": "En tom sida",
+      "blankText": "Du skriver fritt, utan steg."
     },
-    "outline": {
-      "intro": "Inledning",
-      "first": "Första punkten",
-      "second": "Andra punkten",
-      "third": "Tredje punkten",
-      "conclusion": "Avslutning och kallelse",
-      "says": "Vad texten säger",
-      "means": "Vad det betyder",
-      "changes": "Vad det förändrar för oss"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Utläggande",
+          "text": "Du förklarar ett avsnitt på fyra verser eller mer. Dina punkter och deras detaljer kommer alla från det."
+        },
+        "textual": {
+          "name": "Textpredikan",
+          "text": "Du utgår från en kort text, högst tre verser. Orden ger dina punkter, resten av Bibeln belyser dem."
+        },
+        "topical": {
+          "name": "Ämnespredikan",
+          "text": "Du utgår från ett bibliskt ämne. Varje punkt vilar på en vers, ofta från ett annat ställe."
+        }
+      },
+      "prepare": "Förbered",
+      "plan": "Min disposition",
+      "planEmpty": "Din disposition skrivs här, steg för steg.",
+      "credit": "Efter James Bragas metod, ”How to Prepare Bible Messages”.",
+      "help": "Så gör du",
+      "example": "Exempel",
+      "advice": "Tips",
+      "steps": {
+        "text": {
+          "title": "Välj texten",
+          "why": "Fråga Gud vad han vill säga till dem som ska lyssna på dig.",
+          "tips": [
+            "Be innan du väljer: det är hans budskap du bär, inte ditt.",
+            "Tänk på dem som kommer att vara där: deras glädje, deras kamp, deras frågor, tillfället som samlar dem.",
+            "Ta ett helt avsnitt, som för sin tanke ända till slut.",
+            "Hellre en tanke väl sagd än flera som bara snuddas vid."
+          ],
+          "example": [
+            "En gudstjänst vid årets slut, familjer som har sett Gud verka.",
+            "Text: Luk 17:11–19, de tio spetälska."
+          ]
+        },
+        "study": {
+          "title": "Studera texten",
+          "why": "Sök vad texten säger innan du söker hur du ska predika den.",
+          "tips": [
+            "Läs avsnittet flera gånger, med det som kommer före och efter.",
+            "Ställ de sex frågorna: vem, vad, när, var, varför, hur.",
+            "Markera orden som bär meningen och de som återkommer.",
+            "Låt Bibeln förklara Bibeln: sök verser som talar om samma sak.",
+            "Skriv ner allt. Sedan väljer du det som tjänar ditt budskap."
+          ],
+          "example": [
+            "Vem: tio spetälska, bland dem en samarier, och Jesus.",
+            "Vad: de ropar, de lyder, de blir botade; bara en kommer tillbaka.",
+            "Sammanhang: en spetälsk levde långt från sin familj och från gudstjänsten."
+          ]
+        },
+        "truth": {
+          "title": "Hitta den centrala sanningen",
+          "why": "Ett budskap bär en enda stor sanning. Allt annat kommer från den.",
+          "tips": [
+            "Ämne: vad handlar avsnittet om? Komplement: vad säger det om det?",
+            "Förena de två i en mening: det är textens tanke.",
+            "Dra ut din tes ur den: den sanning som texten säger till alla, i alla tider.",
+            "Skriv den i presens, som en enkel mening som slår fast något, utan att befalla eller fråga.",
+            "Ta inte med platser eller namn, utom Guds, och avslöja inte dina punkter än."
+          ],
+          "example": [
+            "Ämne: den botade mannens väg. Komplement: den går från rop till tillbedjan.",
+            "Textens tanke: tio spetälska ropar till Jesus och blir botade, bara en kommer tillbaka för att tillbe honom.",
+            "Tes: den nåd vi får leder oss att tillbe honom som ger den."
+          ]
+        },
+        "outline": {
+          "title": "Bygg dispositionen",
+          "why": "Ställ en fråga till din tes: dina punkter är svaren.",
+          "tips": [
+            "Välj ett precist nyckelord som passar alla dina punkter. Aldrig ”saker”.",
+            "Sätt det i meningen som leder från tesen till första punkten.",
+            "Minst två punkter, högst sju; tre till fem räcker nästan alltid.",
+            "Varje punkt bär en enda tanke, olik de andra, och för budskapet framåt.",
+            "Ge dem samma form: då blir de lättare att minnas.",
+            "Hämta underpunkterna ur sin punkt, högst tre eller fyra."
+          ],
+          "example": [
+            "Fråga: hur leder nåden oss till tillbedjan?",
+            "Nyckelord: steg. Övergång: den här berättelsen tar oss genom tre steg.",
+            "I. Ropa ut vår nöd till Jesus. II. Lyda hans ord innan vi ser. III. Vända tillbaka och ge honom äran."
+          ]
+        },
+        "develop": {
+          "title": "Utveckla",
+          "why": "Ge varje punkt det som behövs för att förstås, tros och levas.",
+          "tips": [
+            "Förklara först: sammanhanget, orden, sederna, de andra verserna.",
+            "Visa det med Bibeln, med resonemang, med ett pålitligt vittnesbörd.",
+            "Citera sparsamt, kort och exakt, och säg vem du citerar.",
+            "Illustrera för att kasta ljus: en klar, sann, kort bild, oftast en per punkt.",
+            "Tillämpa på livet i dag, konkret, och säg hellre ”vi” än ”ni”.",
+            "Ta bort det som är bra men inte tjänar tesen."
+          ],
+          "example": [
+            "Förklaring: långt borta från alla hade de spetälska bara sin röst kvar.",
+            "Illustration: barnet som ropar i natten vet vem det ropar på.",
+            "Tillämpning: vilken nöd gömmer vi fortfarande för Jesus?"
+          ]
+        },
+        "close": {
+          "title": "Avsluta, inled, ge titel",
+          "why": "Ditt budskap är byggt: nu vet du hur du ska avsluta, öppna och döpa det.",
+          "tips": [
+            "Avslutningen först. Den är höjdpunkten: inget nytt, några meningar som sammanfattar, berör och kallar till svar.",
+            "Välj dina sista ord med omsorg, och sluta när det är färdigt.",
+            "Sedan inledningen. Kort, väcker intresse och leder till tesen.",
+            "Skriv korta meningar, en tanke per rad.",
+            "Titeln sist: kort, trogen texten, nära livet, värdig Ordet."
+          ],
+          "example": [
+            "Avslutning: tio ropade, tio blev botade, en kom tillbaka. Kommer vi tillbaka?",
+            "Inledning: ett barn lär sig snabbt att säga ”snälla”, men långsammare att säga ”tack”.",
+            "Titel: Var är de andra nio?"
+          ]
+        },
+        "pray": {
+          "title": "Be och förbered dig",
+          "why": "Din disposition är klar. Nu återstår att förbereda den som bär den.",
+          "tips": [
+            "Låt budskapet först tala till dig, och lyd det.",
+            "Be för dem som ska höra det, vid namn om du känner dem.",
+            "Läs dispositionen tills du kan lyfta blicken.",
+            "Tala enkelt, med dina egna ord."
+          ]
+        }
+      },
+      "kind": "Typ av predikan",
+      "audience": "Till vem, vid vilket tillfälle?",
+      "audienceHint": "Vilka som kommer, vad de går igenom",
+      "text": "Texten",
+      "chooseText": "Välj avsnittet",
+      "topic": "Det bibliska ämnet",
+      "topicHint": "T.ex. Guds förlåtelse",
+      "details": "Var, när, hur länge?",
+      "study": {
+        "who": "Vem?",
+        "whoHint": "Vem talar, till vem, om vem?",
+        "what": "Vad?",
+        "whatHint": "Vad händer, vad sägs?",
+        "when": "När?",
+        "whenHint": "Efter vad, före vad?",
+        "where": "Var?",
+        "whereHint": "På vilken plats, och vad gör det för skillnad?",
+        "why": "Varför?",
+        "whyHint": "Av vilken orsak, i vilket syfte?",
+        "how": "Hur?",
+        "howHint": "På vilket sätt, med vilka medel?",
+        "words": "Orden",
+        "wordsHint": "De som väger, de som återkommer",
+        "context": "Sammanhanget",
+        "contextHint": "Före, efter, historien, sederna",
+        "bible": "Vad Bibeln säger om det",
+        "bibleHint": "De stora bibelställena, vad vart och ett bidrar med",
+        "contrast": "Jämför",
+        "contrastHint": "Vad liknar ämnet, vad står det emot?"
+      },
+      "related": "Relaterade verser",
+      "subject": "Ämne",
+      "subjectHint": "Vad handlar avsnittet om?",
+      "complement": "Komplement",
+      "complementHint": "Vad säger det om ämnet?",
+      "idea": "Textens tanke",
+      "ideaHint": "Ämnet och komplementet i en mening",
+      "proposition": "Tes",
+      "propositionHint": "Sanningen som texten säger till alla, också i dag",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} ord av {max}",
+        "other": "{n} ord av {max}"
+      },
+      "question": "Frågemening",
+      "questionHint": "Varför? Hur? Vilka?",
+      "keyword": "Nyckelord",
+      "keywordHint": "Det som alla dina punkter är",
+      "keywords": [
+        "skäl",
+        "steg",
+        "sanningar",
+        "lärdomar",
+        "löften",
+        "villkor",
+        "medel",
+        "bevis",
+        "tecken",
+        "orsaker",
+        "frukter",
+        "faror",
+        "hinder",
+        "plikter",
+        "exempel",
+        "behov",
+        "förmåner",
+        "svar"
+      ],
+      "vagueWords": [
+        "saker",
+        "sak",
+        "grejer",
+        "punkter"
+      ],
+      "unity": "Enhetstest: är alla dina punkter verkligen ”{word}”?",
+      "transition": "Övergångsmening",
+      "transitionHint": "Den leder till första punkten, med nyckelordet",
+      "pointHint": "En enda tanke, i en kort mening",
+      "subpoint": "Underpunkt",
+      "support": "Stödvers",
+      "addPoint": "Lägg till en punkt",
+      "up": "Flytta upp",
+      "down": "Flytta ner",
+      "toPoint": "Övergång till {n}",
+      "toConclusion": "Övergång till avslutningen",
+      "toHint": "En mening som tar upp nyckelordet",
+      "noPoints": "Skriv först dina punkter i steget ”Bygg dispositionen”.",
+      "introduction": "Inledning",
+      "conclusion": "Avslutning",
+      "blocks": {
+        "text": "Mening",
+        "textHint": "En kort mening, en tanke",
+        "explanation": "Förklaring",
+        "explanationHint": "Vad texten menar",
+        "argument": "Argument",
+        "argumentHint": "Det som visar att det är sant",
+        "quote": "Citat",
+        "quoteHint": "Någon annans ord, med namn",
+        "illustration": "Illustration",
+        "illustrationHint": "En bild, ett faktum, en kort berättelse",
+        "application": "Tillämpning",
+        "applicationHint": "Vad det förändrar i våra liv",
+        "recap": "Sammanfattning",
+        "recapHint": "Dina punkter, sagda igen med få ord",
+        "motivation": "Motivation",
+        "motivationHint": "Det som väcker lust att svara Gud"
+      },
+      "ready": {
+        "prayed": "Jag har bett för budskapet och för dem som ska höra det.",
+        "lived": "Budskapet har talat till mig, jag omsätter det i praktiken.",
+        "people": "Jag vet vilka jag ska tala till och vad de går igenom.",
+        "spirit": "Jag litar på den helige Ande, inte på min egen kraft."
+      },
+      "prayer": "Min bön",
+      "prayerHint": "Herre…",
+      "review": "Gå igenom mitt budskap",
+      "reviewOk": "Inget att anmärka. Predika ordet!",
+      "advices": {
+        "textLong": "En textpredikan utgår från en kort text, högst tre verser. Välj hellre en utläggande predikan för det här avsnittet.",
+        "textShort": "En utläggande predikan kräver ett avsnitt på minst fyra verser.",
+        "propositionLong": "Din tes är lång: korta den till högst {max} ord.",
+        "propositionQuestion": "Din tes ställer en fråga: slå hellre fast en sanning.",
+        "propositionSeveral": "Håll tesen till en enda mening, alltså en enda tanke.",
+        "keywordVague": "Nyckelordet är vagt: välj ett som säger vad dina punkter är.",
+        "keywordMissing": "Din övergångsmening innehåller inte nyckelordet.",
+        "pointsFew": "Det behövs minst två punkter för att bära tesen.",
+        "pointsMany": "Fler än sju punkter går inte att minnas: slå ihop dem.",
+        "subpointsMany": "Fler än fyra underpunkter: {points}",
+        "supportMissing": "Utan stödvers: {points}",
+        "pointEmpty": "Inte utvecklad än: {points}",
+        "noExplanation": "Utan förklaring: {points}",
+        "noIllustration": "Utan illustration: {points}",
+        "noApplication": "Utan tillämpning: {points}",
+        "unbalanced": "Mycket längre än de andra: {points}",
+        "introductionLong": "Din inledning är lång: kom snabbare till saken.",
+        "conclusionLong": "Din avslutning är lång: några meningar räcker.",
+        "titleLong": "Din titel är lång: högst tio ord är lättare att minnas."
+      }
     },
     "titleHint": "Budskapets titel",
     "placeHint": "Var? (valfritt)",
@@ -4782,5 +5040,11 @@
       "one": "{n} bok",
       "other": "{n} böcker"
     }
+  },
+  "emailNews": {
+    "title": "Nyheter via e-post",
+    "signUp": "Jag vill få era nyheter via e-post",
+    "text": "Evenemang, undervisning, nytt i appen. Du kan sluta när du vill.",
+    "noAddress": "Ditt konto har ingen e-postadress."
   }
 }

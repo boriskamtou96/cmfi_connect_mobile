@@ -7,6 +7,7 @@ import '../../../core/session/session.dart';
 import '../../../core/sync/account_sync.dart';
 import '../../../core/widgets/adaptive_dialogs.dart';
 import '../../finances/application/finance_ledger.dart';
+import '../../members/application/email_news.dart';
 import '../../notifications/application/push_registration.dart';
 import '../../prayer/application/pending_prayer.dart';
 import '../../reports/application/pending_reports.dart';
@@ -29,6 +30,8 @@ Future<void> signOut(BuildContext context, WidgetRef ref) async {
       ref.read(pendingReportsProvider.notifier).send(),
       finances.send(),
       prayer.send(),
+      // unsent, it waits on the phone for this account
+      ref.read(emailNewsProvider.notifier).send(),
       ref.read(accountSyncProvider.notifier).flush(),
     ].wait,
   );

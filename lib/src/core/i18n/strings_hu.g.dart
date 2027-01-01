@@ -104,6 +104,7 @@ class TranslationsHu extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$hu donation = _Translations$donation$hu._(_root);
 	@override late final _Translations$tour$hu tour = _Translations$tour$hu._(_root);
 	@override late final _Translations$books$hu books = _Translations$books$hu._(_root);
+	@override late final _Translations$emailNews$hu emailNews = _Translations$emailNews$hu._(_root);
 }
 
 // Path: app
@@ -2162,11 +2163,11 @@ class _Translations$sermons$hu extends Translations$sermons$fr {
 	@override String get title => 'Prédikációim';
 	@override String get add => 'Új prédikáció';
 	@override String get search => 'Prédikáció keresése…';
-	@override String get empty => 'Készítsd el itt a következő üzenetedet: a vázlatot, az igeverseket, a jegyzeteidet. Aztán hirdesd a telefonodról.';
+	@override String get empty => 'Készítsd el itt a következő prédikációdat lépésről lépésre: a szöveg kiválasztásától a szószékig.';
 	@override String get none => 'Nincs megfelelő prédikáció.';
 	@override String get untitled => 'Cím nélkül';
 	@override late final _Translations$sermons$starts$hu starts = _Translations$sermons$starts$hu._(_root);
-	@override late final _Translations$sermons$outline$hu outline = _Translations$sermons$outline$hu._(_root);
+	@override late final _Translations$sermons$method$hu method = _Translations$sermons$method$hu._(_root);
 	@override String get titleHint => 'Az üzenet címe';
 	@override String get placeHint => 'Hol? (nem kötelező)';
 	@override String get pointHint => 'Ennek a résznek a címe';
@@ -2859,6 +2860,19 @@ class _Translations$books$hu extends Translations$books$fr {
 		one: '${n} könyv',
 		other: '${n} könyv',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$hu extends Translations$emailNews$fr {
+	_Translations$emailNews$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hírek e-mailben';
+	@override String get signUp => 'Szeretném megkapni a híreiteket e-mailben';
+	@override String get text => 'Események, tanítások, újdonságok az appban. Bármikor leállhatsz.';
+	@override String get noAddress => 'A fiókodhoz nincs e-mail-cím.';
 }
 
 // Path: welcome.seek
@@ -4660,27 +4674,102 @@ class _Translations$sermons$starts$hu extends Translations$sermons$starts$fr {
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Kezdés ezzel';
-	@override String get message => 'Hárompontos üzenet';
-	@override String get study => 'Bibliatanulmány';
+	@override String get title => 'Milyen prédikációt készítesz?';
+	@override String get advised => 'Ajánlott';
 	@override String get blank => 'Üres oldal';
+	@override String get blankText => 'Szabadon írsz, lépések nélkül.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$hu extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$hu extends Translations$sermons$method$fr {
+	_Translations$sermons$method$hu._(TranslationsHu root) : this._root = root, super.internal(root);
 
 	final TranslationsHu _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Bevezetés';
-	@override String get first => 'Első pont';
-	@override String get second => 'Második pont';
-	@override String get third => 'Harmadik pont';
-	@override String get conclusion => 'Befejezés és felhívás';
-	@override String get says => 'Mit mond a szöveg';
-	@override String get means => 'Mit jelent';
-	@override String get changes => 'Mit változtat meg bennünk';
+	@override late final _Translations$sermons$method$kinds$hu kinds = _Translations$sermons$method$kinds$hu._(_root);
+	@override String get prepare => 'Előkészítés';
+	@override String get plan => 'Vázlatom';
+	@override String get planEmpty => 'A vázlatod itt fog kialakulni, lépésről lépésre.';
+	@override String get credit => 'James Braga módszere alapján: „How to Prepare Bible Messages”.';
+	@override String get help => 'Így csináld';
+	@override String get example => 'Példa';
+	@override String get advice => 'Tanácsok';
+	@override late final _Translations$sermons$method$steps$hu steps = _Translations$sermons$method$steps$hu._(_root);
+	@override String get kind => 'Az üzenet típusa';
+	@override String get audience => 'Kinek, milyen alkalomra?';
+	@override String get audienceHint => 'Kik lesznek ott, mit élnek át';
+	@override String get text => 'A szöveg';
+	@override String get chooseText => 'Szakasz választása';
+	@override String get topic => 'A bibliai téma';
+	@override String get topicHint => 'Pl. Isten megbocsátása';
+	@override String get details => 'Hol, mikor, mennyi ideig?';
+	@override late final _Translations$sermons$method$study$hu study = _Translations$sermons$method$study$hu._(_root);
+	@override String get related => 'Kapcsolódó igék';
+	@override String get subject => 'Tárgy';
+	@override String get subjectHint => 'Miről szól ez a szakasz?';
+	@override String get complement => 'Kiegészítés';
+	@override String get complementHint => 'Mit mond erről?';
+	@override String get idea => 'A szöveg gondolata';
+	@override String get ideaHint => 'A tárgy és a kiegészítés egy mondatban';
+	@override String get proposition => 'Tétel';
+	@override String get propositionHint => 'Igazság, amelyet ez a szöveg ma is mindenkinek mond';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n,
+		one: '${n} szó / ${max}',
+		other: '${n} szó / ${max}',
+	);
+	@override String get question => 'Kérdő mondat';
+	@override String get questionHint => 'Miért? Hogyan? Melyek?';
+	@override String get keyword => 'Kulcsszó';
+	@override String get keywordHint => 'Aminek minden pontod nevezhető';
+	@override List<String> get keywords => [
+		'okok',
+		'lépések',
+		'igazságok',
+		'leckék',
+		'ígéretek',
+		'feltételek',
+		'eszközök',
+		'bizonyítékok',
+		'jelek',
+		'kiváltó okok',
+		'gyümölcsök',
+		'veszélyek',
+		'akadályok',
+		'kötelességek',
+		'példák',
+		'szükségek',
+		'kiváltságok',
+		'válaszok',
+	];
+	@override List<String> get vagueWords => [
+		'dolgok',
+		'dolog',
+		'izé',
+		'pontok',
+	];
+	@override String unity({required Object word}) => 'Egységpróba: „${word}” – valóban ez minden pontod?';
+	@override String get transition => 'Átvezető mondat';
+	@override String get transitionHint => 'Az első ponthoz vezet, a kulcsszóval';
+	@override String get pointHint => 'Egy gondolat egy rövid mondatban';
+	@override String get subpoint => 'Alpont';
+	@override String get support => 'Alátámasztó ige';
+	@override String get addPoint => 'Pont hozzáadása';
+	@override String get up => 'Fel';
+	@override String get down => 'Le';
+	@override String toPoint({required Object n}) => 'Átvezetés ide: ${n}. pont';
+	@override String get toConclusion => 'Átvezetés a befejezéshez';
+	@override String get toHint => 'Mondat a kulcsszóval';
+	@override String get noPoints => 'Előbb írd meg a pontjaidat az „Építsd fel a vázlatot” lépésben.';
+	@override String get introduction => 'Bevezetés';
+	@override String get conclusion => 'Befejezés';
+	@override late final _Translations$sermons$method$blocks$hu blocks = _Translations$sermons$method$blocks$hu._(_root);
+	@override late final _Translations$sermons$method$ready$hu ready = _Translations$sermons$method$ready$hu._(_root);
+	@override String get prayer => 'Imádságom';
+	@override String get prayerHint => 'Uram…';
+	@override String get review => 'Üzenetem átnézése';
+	@override String get reviewOk => 'Nincs észrevétel. Hirdesd az Igét!';
+	@override late final _Translations$sermons$method$advices$hu advices = _Translations$sermons$method$advices$hu._(_root);
 }
 
 // Path: finances.envelopes
@@ -6137,6 +6226,129 @@ class _Translations$meditation$fire$fields$hu extends Translations$meditation$fi
 	@override String get ask => 'Kérem…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$hu extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$hu expository = _Translations$sermons$method$kinds$expository$hu._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$hu textual = _Translations$sermons$method$kinds$textual$hu._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$hu topical = _Translations$sermons$method$kinds$topical$hu._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$hu extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$hu text = _Translations$sermons$method$steps$text$hu._(_root);
+	@override late final _Translations$sermons$method$steps$study$hu study = _Translations$sermons$method$steps$study$hu._(_root);
+	@override late final _Translations$sermons$method$steps$truth$hu truth = _Translations$sermons$method$steps$truth$hu._(_root);
+	@override late final _Translations$sermons$method$steps$outline$hu outline = _Translations$sermons$method$steps$outline$hu._(_root);
+	@override late final _Translations$sermons$method$steps$develop$hu develop = _Translations$sermons$method$steps$develop$hu._(_root);
+	@override late final _Translations$sermons$method$steps$close$hu close = _Translations$sermons$method$steps$close$hu._(_root);
+	@override late final _Translations$sermons$method$steps$pray$hu pray = _Translations$sermons$method$steps$pray$hu._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$hu extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Ki?';
+	@override String get whoHint => 'Ki beszél, kihez, kiről?';
+	@override String get what => 'Mit?';
+	@override String get whatHint => 'Mi történik, mit mondanak?';
+	@override String get when => 'Mikor?';
+	@override String get whenHint => 'Mi után, mi előtt?';
+	@override String get where => 'Hol?';
+	@override String get whereHint => 'Milyen helyen, és mit változtat ez?';
+	@override String get why => 'Miért?';
+	@override String get whyHint => 'Mi okból, milyen céllal?';
+	@override String get how => 'Hogyan?';
+	@override String get howHint => 'Milyen módon, mi által?';
+	@override String get words => 'Szavak';
+	@override String get wordsHint => 'A fontosak és az ismétlődők';
+	@override String get context => 'Háttér';
+	@override String get contextHint => 'Előtte, utána, történelem, szokások';
+	@override String get bible => 'Mit mond erről a Biblia';
+	@override String get bibleHint => 'A fő szakaszok, és mit ad mindegyik';
+	@override String get contrast => 'Összevetés';
+	@override String get contrastHint => 'Mihez hasonlít ez a téma, és mivel áll szemben?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$hu extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Mondat';
+	@override String get textHint => 'Rövid mondat, egy gondolat';
+	@override String get explanation => 'Magyarázat';
+	@override String get explanationHint => 'Amit a szöveg mondani akar';
+	@override String get argument => 'Érv';
+	@override String get argumentHint => 'Ami megmutatja, hogy igaz';
+	@override String get quote => 'Idézet';
+	@override String get quoteHint => 'Más szavai, a nevével';
+	@override String get illustration => 'Szemléltetés';
+	@override String get illustrationHint => 'Egy kép, tény vagy rövid történet';
+	@override String get application => 'Alkalmazás';
+	@override String get applicationHint => 'Mit változtat ez az életünkön';
+	@override String get recap => 'Összefoglalás';
+	@override String get recapHint => 'A pontjaid újra, néhány szóban';
+	@override String get motivation => 'Ösztönzés';
+	@override String get motivationHint => 'Ami kedvet ad válaszolni Istennek';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$hu extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Imádkozom ezért az üzenetért és azokért, akik hallani fogják.';
+	@override String get lived => 'Ez az üzenet hozzám is szól, és a gyakorlatba ültetem.';
+	@override String get people => 'Tudom, kikhez fogok szólni, és mit élnek át.';
+	@override String get spirit => 'A Szentlélekre számítok, nem a saját erőmre.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$hu extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'A textuális prédikáció rövid szövegből indul, legfeljebb három versből. Ehhez a szakaszhoz inkább a kifejtőt válaszd.';
+	@override String get textShort => 'A kifejtő prédikációhoz legalább négyverses szakasz kell.';
+	@override String propositionLong({required Object max}) => 'A tételed hosszú: rövidítsd legfeljebb ${max} szóra.';
+	@override String get propositionQuestion => 'A tételed kérdést tesz fel: inkább állíts egy igazságot.';
+	@override String get propositionSeveral => 'Csak egy mondat maradjon a tételben, tehát egy gondolat.';
+	@override String get keywordVague => 'Ez a kulcsszó homályos: válassz olyat, amely megmondja, mik a pontjaid.';
+	@override String get keywordMissing => 'Az átvezető mondatodban nincs benne a kulcsszó.';
+	@override String get pointsFew => 'Legalább két pont kell a tétel alátámasztásához.';
+	@override String get pointsMany => 'Hét pontnál többet nem lehet megjegyezni: vond össze őket.';
+	@override String subpointsMany({required Object points}) => 'Négynél több alpont: ${points}';
+	@override String supportMissing({required Object points}) => 'Nincs alátámasztó ige: ${points}';
+	@override String pointEmpty({required Object points}) => 'Még nincs kifejtve: ${points}';
+	@override String noExplanation({required Object points}) => 'Nincs magyarázat: ${points}';
+	@override String noIllustration({required Object points}) => 'Nincs szemléltetés: ${points}';
+	@override String noApplication({required Object points}) => 'Nincs alkalmazás: ${points}';
+	@override String unbalanced({required Object points}) => 'Jóval hosszabb a többinél: ${points}';
+	@override String get introductionLong => 'A bevezetésed hosszú: térj hamarabb a tárgyra.';
+	@override String get conclusionLong => 'A befejezésed hosszú: néhány mondat elég.';
+	@override String get titleLong => 'A címed hosszú: legfeljebb tíz szó jobban megmarad.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$hu extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$hu._(TranslationsHu root) : this._root = root, super.internal(root);
@@ -6881,6 +7093,194 @@ class _Translations$tour$steps$notificationsInbox$hu extends Translations$tour$s
 	// Translations
 	@override String get title => 'Hirdetések';
 	@override String get text => 'A vezetőid hírei itt érkeznek meg, képeikkel és PDF-jeikkel.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$hu extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Kifejtő';
+	@override String get text => 'Egy legalább négyverses szakaszt magyarázol. A pontok és részleteik mind ebből jönnek.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$hu extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Textuális';
+	@override String get text => 'Rövid szövegből indulsz, legfeljebb három versből. A szavai adják a pontokat, a Biblia többi része megvilágítja őket.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$hu extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Tematikus';
+	@override String get text => 'Egy bibliai témából indulsz. Minden pont egy igeversre támaszkodik, gyakran máshonnan.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$hu extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Válaszd ki a szöveget';
+	@override String get why => 'Kérdezd meg Istent, mit akar mondani azoknak, akik hallgatnak majd.';
+	@override List<String> get tips => [
+		'Imádkozz a választás előtt: az ő üzenetét viszed, nem a sajátodat.',
+		'Gondolj azokra, akik ott lesznek: örömeikre, harcaikra, kérdéseikre, az alkalomra, amely összehozza őket.',
+		'Egész szakaszt válassz, amely végigviszi a gondolatát.',
+		'Jobb egyetlen jól elmondott gondolat, mint több csak érintett.',
+	];
+	@override List<String> get example => [
+		'Év végi istentisztelet, családok, akik látták Isten munkáját.',
+		'Szöveg: Lk 17,11–19, a tíz leprás.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$hu extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tanulmányozd a szöveget';
+	@override String get why => 'Előbb azt keresd, mit mond a szöveg, és csak utána azt, hogyan prédikáld.';
+	@override List<String> get tips => [
+		'Olvasd el többször a szakaszt az előtte és utána állókkal együtt.',
+		'Tedd fel neki a hat kérdést: ki, mit, mikor, hol, miért, hogyan.',
+		'Jegyezd fel a jelentést hordozó és az ismétlődő szavakat.',
+		'Hagyd, hogy a Biblia magyarázza a Bibliát: keress igéket, amelyek ugyanerről szólnak.',
+		'Írj fel mindent. Utána kiválasztod, ami az üzenetedet szolgálja.',
+	];
+	@override List<String> get example => [
+		'Ki: tíz leprás, köztük egy samáriai, és Jézus.',
+		'Mit: kiáltanak, engedelmeskednek, meggyógyulnak; csak egy tér vissza.',
+		'Háttér: a leprás a családjától és az istentisztelettől távol élt.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$hu extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Találd meg a központi igazságot';
+	@override String get why => 'Az üzenet egyetlen nagy igazságot hordoz. Minden más ebből nő ki.';
+	@override List<String> get tips => [
+		'Tárgy: miről szól a szakasz? Kiegészítés: mit mond róla?',
+		'Kapcsold össze a kettőt egy mondatban: ez a szöveg gondolata.',
+		'Vezesd le belőle a tételt: az igazságot, amelyet ez a szöveg mindenkinek, minden időben mond.',
+		'Írd jelen időben, egyszerű kijelentő mondatban, parancs és kérdés nélkül.',
+		'Ne írj bele helyet vagy nevet Istenén kívül, és még ne jelentsd be a pontokat.',
+	];
+	@override List<String> get example => [
+		'Tárgy: a meggyógyult ember útja. Kiegészítés: a kiáltástól az imádásig vezet.',
+		'A szöveg gondolata: tíz leprás Jézushoz kiált és meggyógyul, de csak egy tér vissza imádni őt.',
+		'Tétel: a kapott kegyelem arra vezet, hogy imádjuk azt, aki adja.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$hu extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Építsd fel a vázlatot';
+	@override String get why => 'Tegyél fel kérdést a tételednek: a pontjaid a válaszok rá.';
+	@override List<String> get tips => [
+		'Válassz pontos kulcsszót, amely minden pontodra illik. Soha ne „dolgok”.',
+		'Tedd abba a mondatba, amely a tételtől az első ponthoz vezet.',
+		'Legalább két pont, legfeljebb hét; három-öt szinte mindig elég.',
+		'Minden pont egyetlen, a többitől eltérő gondolatot hordoz, és előreviszi az üzenetet.',
+		'Adj nekik azonos formát: így könnyebb megjegyezni őket.',
+		'Az alpontokat a pontjukból vezesd le, legfeljebb hármat-négyet.',
+	];
+	@override List<String> get example => [
+		'Kérdés: hogyan vezet el a kegyelem az imádásig?',
+		'Kulcsszó: lépés. Átvezetés: ez a történet három lépésen vezet végig minket.',
+		'I. Jézushoz kiáltani a nyomorúságunkban. II. Engedelmeskedni a szavának, mielőtt látnánk. III. Visszatérni és dicsőséget adni neki.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$hu extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Fejtsd ki';
+	@override String get why => 'Adj minden pontnak annyit, hogy megérthessék, elhihessék és megélhessék.';
+	@override List<String> get tips => [
+		'Először magyarázz: a szövegkörnyezetet, a szavakat, a szokásokat, a többi igét.',
+		'Bizonyíts a Bibliával, érveléssel, megbízható bizonyságtétellel.',
+		'Keveset idézz, röviden és pontosan, és mondd meg, kitől.',
+		'Szemléltess a világosságért: tiszta, igaz, rövid kép, általában pontonként egy.',
+		'Alkalmazd a mai életre, konkrétan, és inkább „mi”-t mondj, mint „ti”-t.',
+		'Hagyd ki, ami jó, de nem szolgálja a tételt.',
+	];
+	@override List<String> get example => [
+		'Magyarázat: mindenkitől távol a leprásoknak csak a hangjuk maradt.',
+		'Szemléltetés: az éjszakában kiáltó gyerek tudja, kit hív.',
+		'Alkalmazás: milyen nyomorúságot rejtegetünk még Jézus elől?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$hu extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Befejezés, bevezetés, cím';
+	@override String get why => 'Az üzenet felépült: most már tudod, hogyan zárd le, nyisd meg és nevezd el.';
+	@override List<String> get tips => [
+		'Előbb a befejezés. Ez a csúcs: semmi új, néhány mondat, amely összefoglal, megérint és válaszra hív.',
+		'Gondosan válaszd meg az utolsó szavaidat, és állj meg, amikor vége.',
+		'Aztán a bevezetés. Rövid, felkelti az érdeklődést, és a tételhez vezet.',
+		'Írj rövid mondatokat, soronként egy gondolatot.',
+		'A cím a végén: rövid, a szöveghez hű, életközeli, az Igéhez méltó.',
+	];
+	@override List<String> get example => [
+		'Befejezés: tízen kiáltottak, tízen meggyógyultak, egy tért vissza. Visszatérünk mi is?',
+		'Bevezetés: a gyerek gyorsan megtanulja, hogy „kérlek”, a „köszönöm” lassabban megy.',
+		'Cím: „Hol van a többi kilenc?”',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$hu extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$hu._(TranslationsHu root) : this._root = root, super.internal(root);
+
+	final TranslationsHu _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Imádkozz és készülj fel';
+	@override String get why => 'A vázlatod kész. Most azt kell felkészíteni, aki elviszi.';
+	@override List<String> get tips => [
+		'Hagyd, hogy ez az üzenet először hozzád szóljon, és engedelmeskedj neki.',
+		'Imádkozz azokért, akik hallani fogják, név szerint, ha ismered őket.',
+		'Olvasd át a vázlatot, amíg fel tudsz nézni belőle.',
+		'Beszélj egyszerűen, a saját szavaiddal.',
+	];
 }
 
 /// The flat map containing all translations for locale <hu>.
@@ -9376,21 +9776,216 @@ extension on TranslationsHu {
 			'sermons.title' => 'Prédikációim',
 			'sermons.add' => 'Új prédikáció',
 			'sermons.search' => 'Prédikáció keresése…',
-			'sermons.empty' => 'Készítsd el itt a következő üzenetedet: a vázlatot, az igeverseket, a jegyzeteidet. Aztán hirdesd a telefonodról.',
+			'sermons.empty' => 'Készítsd el itt a következő prédikációdat lépésről lépésre: a szöveg kiválasztásától a szószékig.',
 			'sermons.none' => 'Nincs megfelelő prédikáció.',
 			'sermons.untitled' => 'Cím nélkül',
-			'sermons.starts.title' => 'Kezdés ezzel',
-			'sermons.starts.message' => 'Hárompontos üzenet',
-			'sermons.starts.study' => 'Bibliatanulmány',
+			'sermons.starts.title' => 'Milyen prédikációt készítesz?',
+			'sermons.starts.advised' => 'Ajánlott',
 			'sermons.starts.blank' => 'Üres oldal',
-			'sermons.outline.intro' => 'Bevezetés',
-			'sermons.outline.first' => 'Első pont',
-			'sermons.outline.second' => 'Második pont',
-			'sermons.outline.third' => 'Harmadik pont',
-			'sermons.outline.conclusion' => 'Befejezés és felhívás',
-			'sermons.outline.says' => 'Mit mond a szöveg',
-			'sermons.outline.means' => 'Mit jelent',
-			'sermons.outline.changes' => 'Mit változtat meg bennünk',
+			'sermons.starts.blankText' => 'Szabadon írsz, lépések nélkül.',
+			'sermons.method.kinds.expository.name' => 'Kifejtő',
+			'sermons.method.kinds.expository.text' => 'Egy legalább négyverses szakaszt magyarázol. A pontok és részleteik mind ebből jönnek.',
+			'sermons.method.kinds.textual.name' => 'Textuális',
+			'sermons.method.kinds.textual.text' => 'Rövid szövegből indulsz, legfeljebb három versből. A szavai adják a pontokat, a Biblia többi része megvilágítja őket.',
+			'sermons.method.kinds.topical.name' => 'Tematikus',
+			'sermons.method.kinds.topical.text' => 'Egy bibliai témából indulsz. Minden pont egy igeversre támaszkodik, gyakran máshonnan.',
+			'sermons.method.prepare' => 'Előkészítés',
+			'sermons.method.plan' => 'Vázlatom',
+			'sermons.method.planEmpty' => 'A vázlatod itt fog kialakulni, lépésről lépésre.',
+			'sermons.method.credit' => 'James Braga módszere alapján: „How to Prepare Bible Messages”.',
+			'sermons.method.help' => 'Így csináld',
+			'sermons.method.example' => 'Példa',
+			'sermons.method.advice' => 'Tanácsok',
+			'sermons.method.steps.text.title' => 'Válaszd ki a szöveget',
+			'sermons.method.steps.text.why' => 'Kérdezd meg Istent, mit akar mondani azoknak, akik hallgatnak majd.',
+			'sermons.method.steps.text.tips.0' => 'Imádkozz a választás előtt: az ő üzenetét viszed, nem a sajátodat.',
+			'sermons.method.steps.text.tips.1' => 'Gondolj azokra, akik ott lesznek: örömeikre, harcaikra, kérdéseikre, az alkalomra, amely összehozza őket.',
+			'sermons.method.steps.text.tips.2' => 'Egész szakaszt válassz, amely végigviszi a gondolatát.',
+			'sermons.method.steps.text.tips.3' => 'Jobb egyetlen jól elmondott gondolat, mint több csak érintett.',
+			'sermons.method.steps.text.example.0' => 'Év végi istentisztelet, családok, akik látták Isten munkáját.',
+			'sermons.method.steps.text.example.1' => 'Szöveg: Lk 17,11–19, a tíz leprás.',
+			'sermons.method.steps.study.title' => 'Tanulmányozd a szöveget',
+			'sermons.method.steps.study.why' => 'Előbb azt keresd, mit mond a szöveg, és csak utána azt, hogyan prédikáld.',
+			'sermons.method.steps.study.tips.0' => 'Olvasd el többször a szakaszt az előtte és utána állókkal együtt.',
+			'sermons.method.steps.study.tips.1' => 'Tedd fel neki a hat kérdést: ki, mit, mikor, hol, miért, hogyan.',
+			'sermons.method.steps.study.tips.2' => 'Jegyezd fel a jelentést hordozó és az ismétlődő szavakat.',
+			'sermons.method.steps.study.tips.3' => 'Hagyd, hogy a Biblia magyarázza a Bibliát: keress igéket, amelyek ugyanerről szólnak.',
+			'sermons.method.steps.study.tips.4' => 'Írj fel mindent. Utána kiválasztod, ami az üzenetedet szolgálja.',
+			'sermons.method.steps.study.example.0' => 'Ki: tíz leprás, köztük egy samáriai, és Jézus.',
+			'sermons.method.steps.study.example.1' => 'Mit: kiáltanak, engedelmeskednek, meggyógyulnak; csak egy tér vissza.',
+			'sermons.method.steps.study.example.2' => 'Háttér: a leprás a családjától és az istentisztelettől távol élt.',
+			'sermons.method.steps.truth.title' => 'Találd meg a központi igazságot',
+			'sermons.method.steps.truth.why' => 'Az üzenet egyetlen nagy igazságot hordoz. Minden más ebből nő ki.',
+			'sermons.method.steps.truth.tips.0' => 'Tárgy: miről szól a szakasz? Kiegészítés: mit mond róla?',
+			'sermons.method.steps.truth.tips.1' => 'Kapcsold össze a kettőt egy mondatban: ez a szöveg gondolata.',
+			'sermons.method.steps.truth.tips.2' => 'Vezesd le belőle a tételt: az igazságot, amelyet ez a szöveg mindenkinek, minden időben mond.',
+			'sermons.method.steps.truth.tips.3' => 'Írd jelen időben, egyszerű kijelentő mondatban, parancs és kérdés nélkül.',
+			'sermons.method.steps.truth.tips.4' => 'Ne írj bele helyet vagy nevet Istenén kívül, és még ne jelentsd be a pontokat.',
+			'sermons.method.steps.truth.example.0' => 'Tárgy: a meggyógyult ember útja. Kiegészítés: a kiáltástól az imádásig vezet.',
+			'sermons.method.steps.truth.example.1' => 'A szöveg gondolata: tíz leprás Jézushoz kiált és meggyógyul, de csak egy tér vissza imádni őt.',
+			'sermons.method.steps.truth.example.2' => 'Tétel: a kapott kegyelem arra vezet, hogy imádjuk azt, aki adja.',
+			'sermons.method.steps.outline.title' => 'Építsd fel a vázlatot',
+			'sermons.method.steps.outline.why' => 'Tegyél fel kérdést a tételednek: a pontjaid a válaszok rá.',
+			'sermons.method.steps.outline.tips.0' => 'Válassz pontos kulcsszót, amely minden pontodra illik. Soha ne „dolgok”.',
+			'sermons.method.steps.outline.tips.1' => 'Tedd abba a mondatba, amely a tételtől az első ponthoz vezet.',
+			'sermons.method.steps.outline.tips.2' => 'Legalább két pont, legfeljebb hét; három-öt szinte mindig elég.',
+			'sermons.method.steps.outline.tips.3' => 'Minden pont egyetlen, a többitől eltérő gondolatot hordoz, és előreviszi az üzenetet.',
+			'sermons.method.steps.outline.tips.4' => 'Adj nekik azonos formát: így könnyebb megjegyezni őket.',
+			'sermons.method.steps.outline.tips.5' => 'Az alpontokat a pontjukból vezesd le, legfeljebb hármat-négyet.',
+			'sermons.method.steps.outline.example.0' => 'Kérdés: hogyan vezet el a kegyelem az imádásig?',
+			'sermons.method.steps.outline.example.1' => 'Kulcsszó: lépés. Átvezetés: ez a történet három lépésen vezet végig minket.',
+			'sermons.method.steps.outline.example.2' => 'I. Jézushoz kiáltani a nyomorúságunkban. II. Engedelmeskedni a szavának, mielőtt látnánk. III. Visszatérni és dicsőséget adni neki.',
+			'sermons.method.steps.develop.title' => 'Fejtsd ki',
+			'sermons.method.steps.develop.why' => 'Adj minden pontnak annyit, hogy megérthessék, elhihessék és megélhessék.',
+			'sermons.method.steps.develop.tips.0' => 'Először magyarázz: a szövegkörnyezetet, a szavakat, a szokásokat, a többi igét.',
+			'sermons.method.steps.develop.tips.1' => 'Bizonyíts a Bibliával, érveléssel, megbízható bizonyságtétellel.',
+			'sermons.method.steps.develop.tips.2' => 'Keveset idézz, röviden és pontosan, és mondd meg, kitől.',
+			'sermons.method.steps.develop.tips.3' => 'Szemléltess a világosságért: tiszta, igaz, rövid kép, általában pontonként egy.',
+			'sermons.method.steps.develop.tips.4' => 'Alkalmazd a mai életre, konkrétan, és inkább „mi”-t mondj, mint „ti”-t.',
+			'sermons.method.steps.develop.tips.5' => 'Hagyd ki, ami jó, de nem szolgálja a tételt.',
+			'sermons.method.steps.develop.example.0' => 'Magyarázat: mindenkitől távol a leprásoknak csak a hangjuk maradt.',
+			'sermons.method.steps.develop.example.1' => 'Szemléltetés: az éjszakában kiáltó gyerek tudja, kit hív.',
+			'sermons.method.steps.develop.example.2' => 'Alkalmazás: milyen nyomorúságot rejtegetünk még Jézus elől?',
+			'sermons.method.steps.close.title' => 'Befejezés, bevezetés, cím',
+			'sermons.method.steps.close.why' => 'Az üzenet felépült: most már tudod, hogyan zárd le, nyisd meg és nevezd el.',
+			'sermons.method.steps.close.tips.0' => 'Előbb a befejezés. Ez a csúcs: semmi új, néhány mondat, amely összefoglal, megérint és válaszra hív.',
+			'sermons.method.steps.close.tips.1' => 'Gondosan válaszd meg az utolsó szavaidat, és állj meg, amikor vége.',
+			'sermons.method.steps.close.tips.2' => 'Aztán a bevezetés. Rövid, felkelti az érdeklődést, és a tételhez vezet.',
+			'sermons.method.steps.close.tips.3' => 'Írj rövid mondatokat, soronként egy gondolatot.',
+			'sermons.method.steps.close.tips.4' => 'A cím a végén: rövid, a szöveghez hű, életközeli, az Igéhez méltó.',
+			'sermons.method.steps.close.example.0' => 'Befejezés: tízen kiáltottak, tízen meggyógyultak, egy tért vissza. Visszatérünk mi is?',
+			'sermons.method.steps.close.example.1' => 'Bevezetés: a gyerek gyorsan megtanulja, hogy „kérlek”, a „köszönöm” lassabban megy.',
+			'sermons.method.steps.close.example.2' => 'Cím: „Hol van a többi kilenc?”',
+			'sermons.method.steps.pray.title' => 'Imádkozz és készülj fel',
+			'sermons.method.steps.pray.why' => 'A vázlatod kész. Most azt kell felkészíteni, aki elviszi.',
+			'sermons.method.steps.pray.tips.0' => 'Hagyd, hogy ez az üzenet először hozzád szóljon, és engedelmeskedj neki.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Imádkozz azokért, akik hallani fogják, név szerint, ha ismered őket.',
+			'sermons.method.steps.pray.tips.2' => 'Olvasd át a vázlatot, amíg fel tudsz nézni belőle.',
+			'sermons.method.steps.pray.tips.3' => 'Beszélj egyszerűen, a saját szavaiddal.',
+			'sermons.method.kind' => 'Az üzenet típusa',
+			'sermons.method.audience' => 'Kinek, milyen alkalomra?',
+			'sermons.method.audienceHint' => 'Kik lesznek ott, mit élnek át',
+			'sermons.method.text' => 'A szöveg',
+			'sermons.method.chooseText' => 'Szakasz választása',
+			'sermons.method.topic' => 'A bibliai téma',
+			'sermons.method.topicHint' => 'Pl. Isten megbocsátása',
+			'sermons.method.details' => 'Hol, mikor, mennyi ideig?',
+			'sermons.method.study.who' => 'Ki?',
+			'sermons.method.study.whoHint' => 'Ki beszél, kihez, kiről?',
+			'sermons.method.study.what' => 'Mit?',
+			'sermons.method.study.whatHint' => 'Mi történik, mit mondanak?',
+			'sermons.method.study.when' => 'Mikor?',
+			'sermons.method.study.whenHint' => 'Mi után, mi előtt?',
+			'sermons.method.study.where' => 'Hol?',
+			'sermons.method.study.whereHint' => 'Milyen helyen, és mit változtat ez?',
+			'sermons.method.study.why' => 'Miért?',
+			'sermons.method.study.whyHint' => 'Mi okból, milyen céllal?',
+			'sermons.method.study.how' => 'Hogyan?',
+			'sermons.method.study.howHint' => 'Milyen módon, mi által?',
+			'sermons.method.study.words' => 'Szavak',
+			'sermons.method.study.wordsHint' => 'A fontosak és az ismétlődők',
+			'sermons.method.study.context' => 'Háttér',
+			'sermons.method.study.contextHint' => 'Előtte, utána, történelem, szokások',
+			'sermons.method.study.bible' => 'Mit mond erről a Biblia',
+			'sermons.method.study.bibleHint' => 'A fő szakaszok, és mit ad mindegyik',
+			'sermons.method.study.contrast' => 'Összevetés',
+			'sermons.method.study.contrastHint' => 'Mihez hasonlít ez a téma, és mivel áll szemben?',
+			'sermons.method.related' => 'Kapcsolódó igék',
+			'sermons.method.subject' => 'Tárgy',
+			'sermons.method.subjectHint' => 'Miről szól ez a szakasz?',
+			'sermons.method.complement' => 'Kiegészítés',
+			'sermons.method.complementHint' => 'Mit mond erről?',
+			'sermons.method.idea' => 'A szöveg gondolata',
+			'sermons.method.ideaHint' => 'A tárgy és a kiegészítés egy mondatban',
+			'sermons.method.proposition' => 'Tétel',
+			'sermons.method.propositionHint' => 'Igazság, amelyet ez a szöveg ma is mindenkinek mond',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} szó / ${max}', other: '${n} szó / ${max}', ), 
+			'sermons.method.question' => 'Kérdő mondat',
+			'sermons.method.questionHint' => 'Miért? Hogyan? Melyek?',
+			'sermons.method.keyword' => 'Kulcsszó',
+			'sermons.method.keywordHint' => 'Aminek minden pontod nevezhető',
+			'sermons.method.keywords.0' => 'okok',
+			'sermons.method.keywords.1' => 'lépések',
+			'sermons.method.keywords.2' => 'igazságok',
+			'sermons.method.keywords.3' => 'leckék',
+			'sermons.method.keywords.4' => 'ígéretek',
+			'sermons.method.keywords.5' => 'feltételek',
+			'sermons.method.keywords.6' => 'eszközök',
+			'sermons.method.keywords.7' => 'bizonyítékok',
+			'sermons.method.keywords.8' => 'jelek',
+			'sermons.method.keywords.9' => 'kiváltó okok',
+			'sermons.method.keywords.10' => 'gyümölcsök',
+			'sermons.method.keywords.11' => 'veszélyek',
+			'sermons.method.keywords.12' => 'akadályok',
+			'sermons.method.keywords.13' => 'kötelességek',
+			'sermons.method.keywords.14' => 'példák',
+			'sermons.method.keywords.15' => 'szükségek',
+			'sermons.method.keywords.16' => 'kiváltságok',
+			'sermons.method.keywords.17' => 'válaszok',
+			'sermons.method.vagueWords.0' => 'dolgok',
+			'sermons.method.vagueWords.1' => 'dolog',
+			'sermons.method.vagueWords.2' => 'izé',
+			'sermons.method.vagueWords.3' => 'pontok',
+			'sermons.method.unity' => ({required Object word}) => 'Egységpróba: „${word}” – valóban ez minden pontod?',
+			'sermons.method.transition' => 'Átvezető mondat',
+			'sermons.method.transitionHint' => 'Az első ponthoz vezet, a kulcsszóval',
+			'sermons.method.pointHint' => 'Egy gondolat egy rövid mondatban',
+			'sermons.method.subpoint' => 'Alpont',
+			'sermons.method.support' => 'Alátámasztó ige',
+			'sermons.method.addPoint' => 'Pont hozzáadása',
+			'sermons.method.up' => 'Fel',
+			'sermons.method.down' => 'Le',
+			'sermons.method.toPoint' => ({required Object n}) => 'Átvezetés ide: ${n}. pont',
+			'sermons.method.toConclusion' => 'Átvezetés a befejezéshez',
+			'sermons.method.toHint' => 'Mondat a kulcsszóval',
+			'sermons.method.noPoints' => 'Előbb írd meg a pontjaidat az „Építsd fel a vázlatot” lépésben.',
+			'sermons.method.introduction' => 'Bevezetés',
+			'sermons.method.conclusion' => 'Befejezés',
+			'sermons.method.blocks.text' => 'Mondat',
+			'sermons.method.blocks.textHint' => 'Rövid mondat, egy gondolat',
+			'sermons.method.blocks.explanation' => 'Magyarázat',
+			'sermons.method.blocks.explanationHint' => 'Amit a szöveg mondani akar',
+			'sermons.method.blocks.argument' => 'Érv',
+			'sermons.method.blocks.argumentHint' => 'Ami megmutatja, hogy igaz',
+			'sermons.method.blocks.quote' => 'Idézet',
+			'sermons.method.blocks.quoteHint' => 'Más szavai, a nevével',
+			'sermons.method.blocks.illustration' => 'Szemléltetés',
+			'sermons.method.blocks.illustrationHint' => 'Egy kép, tény vagy rövid történet',
+			'sermons.method.blocks.application' => 'Alkalmazás',
+			'sermons.method.blocks.applicationHint' => 'Mit változtat ez az életünkön',
+			'sermons.method.blocks.recap' => 'Összefoglalás',
+			'sermons.method.blocks.recapHint' => 'A pontjaid újra, néhány szóban',
+			'sermons.method.blocks.motivation' => 'Ösztönzés',
+			'sermons.method.blocks.motivationHint' => 'Ami kedvet ad válaszolni Istennek',
+			'sermons.method.ready.prayed' => 'Imádkozom ezért az üzenetért és azokért, akik hallani fogják.',
+			'sermons.method.ready.lived' => 'Ez az üzenet hozzám is szól, és a gyakorlatba ültetem.',
+			'sermons.method.ready.people' => 'Tudom, kikhez fogok szólni, és mit élnek át.',
+			'sermons.method.ready.spirit' => 'A Szentlélekre számítok, nem a saját erőmre.',
+			'sermons.method.prayer' => 'Imádságom',
+			'sermons.method.prayerHint' => 'Uram…',
+			'sermons.method.review' => 'Üzenetem átnézése',
+			'sermons.method.reviewOk' => 'Nincs észrevétel. Hirdesd az Igét!',
+			'sermons.method.advices.textLong' => 'A textuális prédikáció rövid szövegből indul, legfeljebb három versből. Ehhez a szakaszhoz inkább a kifejtőt válaszd.',
+			'sermons.method.advices.textShort' => 'A kifejtő prédikációhoz legalább négyverses szakasz kell.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'A tételed hosszú: rövidítsd legfeljebb ${max} szóra.',
+			'sermons.method.advices.propositionQuestion' => 'A tételed kérdést tesz fel: inkább állíts egy igazságot.',
+			'sermons.method.advices.propositionSeveral' => 'Csak egy mondat maradjon a tételben, tehát egy gondolat.',
+			'sermons.method.advices.keywordVague' => 'Ez a kulcsszó homályos: válassz olyat, amely megmondja, mik a pontjaid.',
+			'sermons.method.advices.keywordMissing' => 'Az átvezető mondatodban nincs benne a kulcsszó.',
+			'sermons.method.advices.pointsFew' => 'Legalább két pont kell a tétel alátámasztásához.',
+			'sermons.method.advices.pointsMany' => 'Hét pontnál többet nem lehet megjegyezni: vond össze őket.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Négynél több alpont: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Nincs alátámasztó ige: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Még nincs kifejtve: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Nincs magyarázat: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Nincs szemléltetés: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Nincs alkalmazás: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Jóval hosszabb a többinél: ${points}',
+			'sermons.method.advices.introductionLong' => 'A bevezetésed hosszú: térj hamarabb a tárgyra.',
+			'sermons.method.advices.conclusionLong' => 'A befejezésed hosszú: néhány mondat elég.',
+			'sermons.method.advices.titleLong' => 'A címed hosszú: legfeljebb tíz szó jobban megmarad.',
 			'sermons.titleHint' => 'Az üzenet címe',
 			'sermons.placeHint' => 'Hol? (nem kötelező)',
 			'sermons.pointHint' => 'Ennek a résznek a címe',
@@ -9459,8 +10054,6 @@ extension on TranslationsHu {
 			'finances.envelopes.utilities' => 'Számlák',
 			'finances.envelopes.leisure' => 'Kikapcsolódás',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Jövedelem',
 			'finances.titheAhead' => 'Tized: előre megadva',
 			'finances.left' => ({required Object amount}) => '${amount} maradt',
@@ -9780,6 +10373,8 @@ extension on TranslationsHu {
 			'finances.categoryWords.education.4' => 'gyerekek',
 			'finances.categoryWords.education.5' => 'könyvek',
 			'finances.categoryWords.education.6' => 'képzés',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.education.7' => 'tanulmányok',
 			'finances.categoryWords.family.0' => 'család',
 			'finances.categoryWords.family.1' => 'szülők',
@@ -9973,8 +10568,6 @@ extension on TranslationsHu {
 			'journey.steps.planDone.text' => 'Fejezz be egy bibliaolvasási tervet.',
 			'journey.steps.lyricsShared.title' => 'Megosztott ének',
 			'journey.steps.lyricsShared.text' => 'Oszd meg egy ének szövegét.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.title' => 'Magvető',
 			'journey.steps.firstSoul.text' => 'Kezdd el gondozni az első lelket.',
 			'journey.steps.tenSouls.title' => 'Tíz gondozott lélek',
@@ -10294,6 +10887,8 @@ extension on TranslationsHu {
 			'games.battles.places.jehoshaphat' => 'Tekóa pusztája',
 			'games.battles.places.nehemiah' => 'Jeruzsálem',
 			'games.battles.stories.redSea' => 'Jön a fáraó minden harci kocsijával, és a tenger elzárja az utat. Mózes kinyújtja a kezét, és az ÚR utat nyit a vizek között.',
+			_ => null,
+		} ?? switch (path) {
 			'games.battles.stories.amalek' => 'Amálek a pusztában támad. Józsué a völgyben harcol, a dombon pedig Áron és Húr tartja Mózes kezét.',
 			'games.battles.stories.jericho' => 'A város zárva van, falai magasak. A nép hét napon át járja körül, azután hangosan felkiált.',
 			'games.battles.stories.gibeon' => 'Öt király vonul Gibeón ellen. Józsué egész éjjel menetel, és a nap megáll, míg meg nem születik a győzelem.',
@@ -10487,8 +11082,6 @@ extension on TranslationsHu {
 			'tour.steps.hymnsBook.title' => 'Az énekeskönyv',
 			'tour.steps.hymnsBook.text' => 'Húzd el a borítót, vagy koppints a nevére az énekeskönyv váltásához. Minden offline működik.',
 			'tour.steps.hymnsNumber.title' => 'Ugrás számra',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.hymnsNumber.text' => 'Írd be az istentiszteleten bemondott számot, és megnyílik az ének.',
 			'tour.steps.hymnsSearch.title' => 'Keresés',
 			'tour.steps.hymnsSearch.text' => 'Találj meg egy éneket a címe vagy a szövegének néhány szava alapján.',
@@ -10550,6 +11143,10 @@ extension on TranslationsHu {
 			'books.seeBook' => 'Könyv megtekintése',
 			'books.addReading' => 'Hozzáadás az olvasmányaimhoz',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hu'))(n, one: '${n} könyv', other: '${n} könyv', ), 
+			'emailNews.title' => 'Hírek e-mailben',
+			'emailNews.signUp' => 'Szeretném megkapni a híreiteket e-mailben',
+			'emailNews.text' => 'Események, tanítások, újdonságok az appban. Bármikor leállhatsz.',
+			'emailNews.noAddress' => 'A fiókodhoz nincs e-mail-cím.',
 			_ => null,
 		};
 	}

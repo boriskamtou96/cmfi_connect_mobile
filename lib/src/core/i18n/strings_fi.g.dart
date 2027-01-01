@@ -104,6 +104,7 @@ class TranslationsFi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$fi donation = _Translations$donation$fi._(_root);
 	@override late final _Translations$tour$fi tour = _Translations$tour$fi._(_root);
 	@override late final _Translations$books$fi books = _Translations$books$fi._(_root);
+	@override late final _Translations$emailNews$fi emailNews = _Translations$emailNews$fi._(_root);
 }
 
 // Path: app
@@ -2162,11 +2163,11 @@ class _Translations$sermons$fi extends Translations$sermons$fr {
 	@override String get title => 'Saarnani';
 	@override String get add => 'Uusi saarna';
 	@override String get search => 'Etsi saarnaa…';
-	@override String get empty => 'Valmistele seuraava sanomasi täällä: jäsentely, jakeet ja muistiinpanot. Saarnaa se sitten puhelimestasi.';
+	@override String get empty => 'Valmistele seuraava sanomasi täällä askel askeleelta: tekstin valinnasta saarnatuoliin.';
 	@override String get none => 'Mikään saarna ei vastaa hakua.';
 	@override String get untitled => 'Nimetön';
 	@override late final _Translations$sermons$starts$fi starts = _Translations$sermons$starts$fi._(_root);
-	@override late final _Translations$sermons$outline$fi outline = _Translations$sermons$outline$fi._(_root);
+	@override late final _Translations$sermons$method$fi method = _Translations$sermons$method$fi._(_root);
 	@override String get titleHint => 'Sanoman otsikko';
 	@override String get placeHint => 'Missä? (valinnainen)';
 	@override String get pointHint => 'Tämän osan otsikko';
@@ -2859,6 +2860,19 @@ class _Translations$books$fi extends Translations$books$fr {
 		one: '${n} kirja',
 		other: '${n} kirjaa',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$fi extends Translations$emailNews$fr {
+	_Translations$emailNews$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Uutiset sähköpostilla';
+	@override String get signUp => 'Haluan saada uutisenne sähköpostilla';
+	@override String get text => 'Tapahtumat, opetukset, sovelluksen uutuudet. Voit lopettaa milloin haluat.';
+	@override String get noAddress => 'Tililläsi ei ole sähköpostiosoitetta.';
 }
 
 // Path: welcome.seek
@@ -4660,27 +4674,102 @@ class _Translations$sermons$starts$fi extends Translations$sermons$starts$fr {
 	final TranslationsFi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Aloita';
-	@override String get message => 'Kolmen kohdan sanoma';
-	@override String get study => 'Raamatuntutkistelu';
+	@override String get title => 'Mitä sanomaa valmistelet?';
+	@override String get advised => 'Suositeltu';
 	@override String get blank => 'Tyhjä sivu';
+	@override String get blankText => 'Kirjoitat vapaasti, ilman vaiheita.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$fi extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$fi extends Translations$sermons$method$fr {
+	_Translations$sermons$method$fi._(TranslationsFi root) : this._root = root, super.internal(root);
 
 	final TranslationsFi _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Johdanto';
-	@override String get first => 'Ensimmäinen kohta';
-	@override String get second => 'Toinen kohta';
-	@override String get third => 'Kolmas kohta';
-	@override String get conclusion => 'Päätös ja kutsu';
-	@override String get says => 'Mitä teksti sanoo';
-	@override String get means => 'Mitä se tarkoittaa';
-	@override String get changes => 'Mitä se muuttaa meissä';
+	@override late final _Translations$sermons$method$kinds$fi kinds = _Translations$sermons$method$kinds$fi._(_root);
+	@override String get prepare => 'Valmistele';
+	@override String get plan => 'Jäsentelyni';
+	@override String get planEmpty => 'Jäsentelysi kirjoittuu tähän vaihe vaiheelta.';
+	@override String get credit => 'James Bragan menetelmän mukaan, ”How to Prepare Bible Messages”.';
+	@override String get help => 'Näin teet';
+	@override String get example => 'Esimerkki';
+	@override String get advice => 'Vinkit';
+	@override late final _Translations$sermons$method$steps$fi steps = _Translations$sermons$method$steps$fi._(_root);
+	@override String get kind => 'Saarnan tyyppi';
+	@override String get audience => 'Kenelle, missä tilaisuudessa?';
+	@override String get audienceHint => 'Keitä paikalla on ja mitä he elävät läpi';
+	@override String get text => 'Teksti';
+	@override String get chooseText => 'Valitse tekstikohta';
+	@override String get topic => 'Raamatullinen aihe';
+	@override String get topicHint => 'Esim. Jumalan anteeksianto';
+	@override String get details => 'Missä, milloin, kuinka kauan?';
+	@override late final _Translations$sermons$method$study$fi study = _Translations$sermons$method$study$fi._(_root);
+	@override String get related => 'Liittyvät jakeet';
+	@override String get subject => 'Aihe';
+	@override String get subjectHint => 'Mistä tämä tekstikohta puhuu?';
+	@override String get complement => 'Täydennys';
+	@override String get complementHint => 'Mitä se sanoo aiheesta?';
+	@override String get idea => 'Tekstin ajatus';
+	@override String get ideaHint => 'Aihe ja täydennys yhtenä lauseena';
+	@override String get proposition => 'Teesi';
+	@override String get propositionHint => 'Totuus, jonka teksti sanoo kaikille vielä tänäänkin';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n,
+		one: '${n} sana / ${max}',
+		other: '${n} sanaa / ${max}',
+	);
+	@override String get question => 'Kysymyslause';
+	@override String get questionHint => 'Miksi? Miten? Mitkä?';
+	@override String get keyword => 'Avainsana';
+	@override String get keywordHint => 'Se, mitä kaikki kohtasi ovat';
+	@override List<String> get keywords => [
+		'syyt',
+		'askeleet',
+		'totuudet',
+		'opetukset',
+		'lupaukset',
+		'ehdot',
+		'keinot',
+		'todisteet',
+		'merkit',
+		'aiheuttajat',
+		'hedelmät',
+		'vaarat',
+		'esteet',
+		'velvollisuudet',
+		'esimerkit',
+		'tarpeet',
+		'etuoikeudet',
+		'vastaukset',
+	];
+	@override List<String> get vagueWords => [
+		'asiat',
+		'asia',
+		'jutut',
+		'kohdat',
+	];
+	@override String unity({required Object word}) => 'Yhtenäisyystesti: ovatko kaikki kohtasi todella ”${word}”?';
+	@override String get transition => 'Siirtymälause';
+	@override String get transitionHint => 'Se vie ensimmäiseen kohtaan, avainsanan kanssa';
+	@override String get pointHint => 'Yksi ajatus lyhyenä lauseena';
+	@override String get subpoint => 'Alakohta';
+	@override String get support => 'Tukijae';
+	@override String get addPoint => 'Lisää kohta';
+	@override String get up => 'Siirrä ylös';
+	@override String get down => 'Siirrä alas';
+	@override String toPoint({required Object n}) => 'Siirtymä kohtaan ${n}';
+	@override String get toConclusion => 'Siirtymä päätökseen';
+	@override String get toHint => 'Lause, joka toistaa avainsanan';
+	@override String get noPoints => 'Kirjoita ensin kohtasi vaiheessa ”Rakenna jäsentely”.';
+	@override String get introduction => 'Johdanto';
+	@override String get conclusion => 'Päätös';
+	@override late final _Translations$sermons$method$blocks$fi blocks = _Translations$sermons$method$blocks$fi._(_root);
+	@override late final _Translations$sermons$method$ready$fi ready = _Translations$sermons$method$ready$fi._(_root);
+	@override String get prayer => 'Rukoukseni';
+	@override String get prayerHint => 'Herra…';
+	@override String get review => 'Tarkista sanomani';
+	@override String get reviewOk => 'Ei huomautettavaa. Saarnaa sanaa!';
+	@override late final _Translations$sermons$method$advices$fi advices = _Translations$sermons$method$advices$fi._(_root);
 }
 
 // Path: finances.envelopes
@@ -6135,6 +6224,129 @@ class _Translations$meditation$fire$fields$fi extends Translations$meditation$fi
 	@override String get ask => 'Pyydän…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$fi extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$fi expository = _Translations$sermons$method$kinds$expository$fi._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$fi textual = _Translations$sermons$method$kinds$textual$fi._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$fi topical = _Translations$sermons$method$kinds$topical$fi._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$fi extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$fi text = _Translations$sermons$method$steps$text$fi._(_root);
+	@override late final _Translations$sermons$method$steps$study$fi study = _Translations$sermons$method$steps$study$fi._(_root);
+	@override late final _Translations$sermons$method$steps$truth$fi truth = _Translations$sermons$method$steps$truth$fi._(_root);
+	@override late final _Translations$sermons$method$steps$outline$fi outline = _Translations$sermons$method$steps$outline$fi._(_root);
+	@override late final _Translations$sermons$method$steps$develop$fi develop = _Translations$sermons$method$steps$develop$fi._(_root);
+	@override late final _Translations$sermons$method$steps$close$fi close = _Translations$sermons$method$steps$close$fi._(_root);
+	@override late final _Translations$sermons$method$steps$pray$fi pray = _Translations$sermons$method$steps$pray$fi._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$fi extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Kuka?';
+	@override String get whoHint => 'Kuka puhuu, kenelle, kenestä?';
+	@override String get what => 'Mitä?';
+	@override String get whatHint => 'Mitä tapahtuu, mitä sanotaan?';
+	@override String get when => 'Milloin?';
+	@override String get whenHint => 'Minkä jälkeen, ennen mitä?';
+	@override String get where => 'Missä?';
+	@override String get whereHint => 'Missä paikassa, ja mitä se muuttaa?';
+	@override String get why => 'Miksi?';
+	@override String get whyHint => 'Mistä syystä, mitä varten?';
+	@override String get how => 'Miten?';
+	@override String get howHint => 'Millä tavalla, millä keinolla?';
+	@override String get words => 'Sanat';
+	@override String get wordsHint => 'Painavat ja toistuvat';
+	@override String get context => 'Asiayhteys';
+	@override String get contextHint => 'Ennen, jälkeen, historia, tavat';
+	@override String get bible => 'Mitä Raamattu sanoo siitä';
+	@override String get bibleHint => 'Tärkeät kohdat ja mitä kukin tuo';
+	@override String get contrast => 'Vertaa';
+	@override String get contrastHint => 'Mitä aihe muistuttaa, mikä on sen vastakohta?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$fi extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Lause';
+	@override String get textHint => 'Lyhyt lause, yksi ajatus';
+	@override String get explanation => 'Selitys';
+	@override String get explanationHint => 'Mitä teksti tarkoittaa';
+	@override String get argument => 'Perustelu';
+	@override String get argumentHint => 'Mikä osoittaa sen todeksi';
+	@override String get quote => 'Lainaus';
+	@override String get quoteHint => 'Toisen sanat ja hänen nimensä';
+	@override String get illustration => 'Havainnollistus';
+	@override String get illustrationHint => 'Kuva, tosiasia, lyhyt kertomus';
+	@override String get application => 'Sovellus';
+	@override String get applicationHint => 'Mitä se muuttaa elämässämme';
+	@override String get recap => 'Kertaus';
+	@override String get recapHint => 'Kohtasi uudestaan muutamalla sanalla';
+	@override String get motivation => 'Kannustus';
+	@override String get motivationHint => 'Mikä saa haluamaan vastata Jumalalle';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$fi extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Olen rukoillut tämän sanoman ja sen kuulijoiden puolesta.';
+	@override String get lived => 'Sanoma on puhunut minulle, ja elän sitä todeksi.';
+	@override String get people => 'Tiedän, kenelle puhun ja mitä he elävät läpi.';
+	@override String get spirit => 'Luotan Pyhään Henkeen, en omiin voimiini.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$fi extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Tekstisaarna lähtee lyhyestä tekstistä, enintään kolme jaetta. Valitse tälle kohdalle mieluummin selittävä saarna.';
+	@override String get textShort => 'Selittävä saarna vaatii vähintään neljän jakeen tekstikohdan.';
+	@override String propositionLong({required Object max}) => 'Teesisi on pitkä: lyhennä se enintään ${max} sanaan.';
+	@override String get propositionQuestion => 'Teesisi on kysymys: väitä mieluummin jokin totuus.';
+	@override String get propositionSeveral => 'Pidä teesi yhtenä lauseena, siis yhtenä ajatuksena.';
+	@override String get keywordVague => 'Avainsana on epämääräinen: valitse sellainen, joka kertoo, mitä kohtasi ovat.';
+	@override String get keywordMissing => 'Siirtymälauseessasi ei ole avainsanaa.';
+	@override String get pointsFew => 'Teesin tueksi tarvitaan vähintään kaksi kohtaa.';
+	@override String get pointsMany => 'Yli seitsemää kohtaa ei muisteta: yhdistele niitä.';
+	@override String subpointsMany({required Object points}) => 'Yli neljä alakohtaa: ${points}';
+	@override String supportMissing({required Object points}) => 'Ilman tukijaetta: ${points}';
+	@override String pointEmpty({required Object points}) => 'Ei vielä kehitetty: ${points}';
+	@override String noExplanation({required Object points}) => 'Ilman selitystä: ${points}';
+	@override String noIllustration({required Object points}) => 'Ilman havainnollistusta: ${points}';
+	@override String noApplication({required Object points}) => 'Ilman sovellusta: ${points}';
+	@override String unbalanced({required Object points}) => 'Paljon muita pidempi: ${points}';
+	@override String get introductionLong => 'Johdantosi on pitkä: mene nopeammin asiaan.';
+	@override String get conclusionLong => 'Päätöksesi on pitkä: muutama lause riittää.';
+	@override String get titleLong => 'Otsikkosi on pitkä: enintään kymmenen sanaa jää paremmin mieleen.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$fi extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$fi._(TranslationsFi root) : this._root = root, super.internal(root);
@@ -6879,6 +7091,194 @@ class _Translations$tour$steps$notificationsInbox$fi extends Translations$tour$s
 	// Translations
 	@override String get title => 'Tiedotteet';
 	@override String get text => 'Johtajiesi uutiset saapuvat tänne kuvineen ja PDF-tiedostoineen.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$fi extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Selittävä saarna';
+	@override String get text => 'Selität vähintään neljän jakeen tekstikohtaa. Kaikki kohtasi ja niiden yksityiskohdat nousevat siitä.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$fi extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Tekstisaarna';
+	@override String get text => 'Lähdet lyhyestä tekstistä, enintään kolme jaetta. Sen sanat antavat kohtasi, muu Raamattu valaisee niitä.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$fi extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Aihesaarna';
+	@override String get text => 'Lähdet raamatullisesta aiheesta. Jokainen kohta nojaa jakeeseen, usein muualta.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$fi extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Valitse teksti';
+	@override String get why => 'Kysy Jumalalta, mitä hän haluaa sanoa kuulijoillesi.';
+	@override List<String> get tips => [
+		'Rukoile ennen kuin valitset: viet hänen sanomaansa, et omaasi.',
+		'Ajattele paikalla olevia: heidän ilojaan, taistelujaan, kysymyksiään ja tilaisuutta, joka heidät kokoaa.',
+		'Ota kokonainen tekstikohta, joka vie ajatuksensa loppuun.',
+		'Parempi yksi ajatus hyvin sanottuna kuin monta vain sivuttuna.',
+	];
+	@override List<String> get example => [
+		'Vuoden viimeinen jumalanpalvelus, perheitä, jotka ovat nähneet Jumalan toimivan.',
+		'Teksti: Luuk. 17:11–19, kymmenen spitaalista.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$fi extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tutki tekstiä';
+	@override String get why => 'Etsi, mitä teksti sanoo, ennen kuin mietit, miten saarnaat sen.';
+	@override List<String> get tips => [
+		'Lue tekstikohta monta kertaa, sekä se, mitä on ennen ja jälkeen.',
+		'Esitä sille kuusi kysymystä: kuka, mitä, milloin, missä, miksi, miten.',
+		'Poimi merkitystä kantavat ja toistuvat sanat.',
+		'Anna Raamatun selittää Raamattua: etsi jakeita, jotka puhuvat samasta asiasta.',
+		'Kirjoita kaikki muistiin. Myöhemmin valitset, mikä palvelee sanomaasi.',
+	];
+	@override List<String> get example => [
+		'Kuka: kymmenen spitaalista, joukossa samarialainen, ja Jeesus.',
+		'Mitä: he huutavat, tottelevat ja paranevat; vain yksi palaa.',
+		'Asiayhteys: spitaalinen eli kaukana perheestään ja jumalanpalveluksesta.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$fi extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Löydä keskeinen totuus';
+	@override String get why => 'Sanoma kantaa yhtä suurta totuutta. Kaikki muu nousee siitä.';
+	@override List<String> get tips => [
+		'Aihe: mistä tekstikohta puhuu? Täydennys: mitä se sanoo siitä?',
+		'Yhdistä nämä yhdeksi lauseeksi: se on tekstin ajatus.',
+		'Johda siitä teesisi: totuus, jonka teksti sanoo kaikille kaikkina aikoina.',
+		'Kirjoita se preesensissä yhtenä yksinkertaisena väitelauseena, ilman käskyä tai kysymystä.',
+		'Älä mainitse paikkoja tai nimiä, paitsi Jumalan, äläkä vielä paljasta kohtiasi.',
+	];
+	@override List<String> get example => [
+		'Aihe: parantuneen miehen tie. Täydennys: se kulkee huudosta palvontaan.',
+		'Tekstin ajatus: kymmenen spitaalista huutaa Jeesusta ja paranee, vain yksi palaa palvomaan häntä.',
+		'Teesi: saatu armo johtaa meidät palvomaan sen antajaa.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$fi extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Rakenna jäsentely';
+	@override String get why => 'Esitä teesillesi kysymys: kohtasi ovat sen vastaukset.';
+	@override List<String> get tips => [
+		'Valitse tarkka avainsana, joka sopii kaikkiin kohtiisi. Ei koskaan ”asiat”.',
+		'Sijoita se lauseeseen, joka vie teesistä ensimmäiseen kohtaan.',
+		'Vähintään kaksi kohtaa, enintään seitsemän; kolmesta viiteen riittää lähes aina.',
+		'Jokainen kohta kantaa yhtä ajatusta, muista poikkeavaa, ja vie sanomaa eteenpäin.',
+		'Anna niille sama muoto: ne jäävät paremmin mieleen.',
+		'Johda alakohdat omasta kohdastaan, enintään kolme tai neljä.',
+	];
+	@override List<String> get example => [
+		'Kysymys: miten armo johtaa meidät palvontaan?',
+		'Avainsana: askeleet. Siirtymä: tämä kertomus vie meidät kolmen askeleen läpi.',
+		'I. Huutaa hätämme Jeesukselle. II. Totella hänen sanaansa ennen kuin näemme. III. Palata antamaan hänelle kunnia.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$fi extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kehitä';
+	@override String get why => 'Anna jokaiselle kohdalle se, mitä sen ymmärtäminen, uskominen ja eläminen vaatii.';
+	@override List<String> get tips => [
+		'Selitä ensin: asiayhteys, sanat, tavat, muut jakeet.',
+		'Osoita se todeksi Raamatulla, perusteluilla, luotettavalla todistuksella.',
+		'Lainaa vähän, lyhyesti ja tarkasti, ja kerro, ketä.',
+		'Havainnollista valaistaksesi: selkeä, tosi, lyhyt kuva, yleensä yksi kohtaa kohti.',
+		'Sovella tämän päivän elämään täsmällisesti ja sano mieluummin ”me” kuin ”te”.',
+		'Poista se, mikä on hyvää mutta ei palvele teesiä.',
+	];
+	@override List<String> get example => [
+		'Selitys: kaukana kaikista spitaalisilla oli jäljellä vain äänensä.',
+		'Havainnollistus: yöllä huutava lapsi tietää, ketä kutsuu.',
+		'Sovellus: mitä hätää salaamme yhä Jeesukselta?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$fi extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Päätös, johdanto, otsikko';
+	@override String get why => 'Sanomasi on rakennettu: nyt tiedät, miten päätät, avaat ja nimeät sen.';
+	@override List<String> get tips => [
+		'Ensin päätös. Se on huippu: ei mitään uutta, muutama lause, jotka kokoavat, koskettavat ja kutsuvat vastaamaan.',
+		'Valitse viimeiset sanasi huolella ja lopeta, kun olet valmis.',
+		'Sitten johdanto. Lyhyt, herättää kiinnostuksen ja vie teesiin.',
+		'Kirjoita lyhyitä lauseita, yksi ajatus rivillä.',
+		'Otsikko viimeiseksi: lyhyt, tekstille uskollinen, elämänläheinen, Sanan arvoinen.',
+	];
+	@override List<String> get example => [
+		'Päätös: kymmenen huusi, kymmenen parani, yksi palasi. Palaammeko me?',
+		'Johdanto: lapsi oppii nopeasti sanomaan ”ole kiltti”, hitaammin ”kiitos”.',
+		'Otsikko: Missä ne muut yhdeksän ovat?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$fi extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$fi._(TranslationsFi root) : this._root = root, super.internal(root);
+
+	final TranslationsFi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Rukoile ja valmistaudu';
+	@override String get why => 'Jäsentelysi on valmis. Vielä pitää valmistaa sen viejä.';
+	@override List<String> get tips => [
+		'Anna sanoman puhua ensin sinulle ja tottele sitä.',
+		'Rukoile kuulijoiden puolesta, nimeltä, jos tunnet heidät.',
+		'Lue jäsentelysi, kunnes voit nostaa katseesi siitä.',
+		'Puhu yksinkertaisesti, omin sanoin.',
+	];
 }
 
 /// The flat map containing all translations for locale <fi>.
@@ -9374,21 +9774,216 @@ extension on TranslationsFi {
 			'sermons.title' => 'Saarnani',
 			'sermons.add' => 'Uusi saarna',
 			'sermons.search' => 'Etsi saarnaa…',
-			'sermons.empty' => 'Valmistele seuraava sanomasi täällä: jäsentely, jakeet ja muistiinpanot. Saarnaa se sitten puhelimestasi.',
+			'sermons.empty' => 'Valmistele seuraava sanomasi täällä askel askeleelta: tekstin valinnasta saarnatuoliin.',
 			'sermons.none' => 'Mikään saarna ei vastaa hakua.',
 			'sermons.untitled' => 'Nimetön',
-			'sermons.starts.title' => 'Aloita',
-			'sermons.starts.message' => 'Kolmen kohdan sanoma',
-			'sermons.starts.study' => 'Raamatuntutkistelu',
+			'sermons.starts.title' => 'Mitä sanomaa valmistelet?',
+			'sermons.starts.advised' => 'Suositeltu',
 			'sermons.starts.blank' => 'Tyhjä sivu',
-			'sermons.outline.intro' => 'Johdanto',
-			'sermons.outline.first' => 'Ensimmäinen kohta',
-			'sermons.outline.second' => 'Toinen kohta',
-			'sermons.outline.third' => 'Kolmas kohta',
-			'sermons.outline.conclusion' => 'Päätös ja kutsu',
-			'sermons.outline.says' => 'Mitä teksti sanoo',
-			'sermons.outline.means' => 'Mitä se tarkoittaa',
-			'sermons.outline.changes' => 'Mitä se muuttaa meissä',
+			'sermons.starts.blankText' => 'Kirjoitat vapaasti, ilman vaiheita.',
+			'sermons.method.kinds.expository.name' => 'Selittävä saarna',
+			'sermons.method.kinds.expository.text' => 'Selität vähintään neljän jakeen tekstikohtaa. Kaikki kohtasi ja niiden yksityiskohdat nousevat siitä.',
+			'sermons.method.kinds.textual.name' => 'Tekstisaarna',
+			'sermons.method.kinds.textual.text' => 'Lähdet lyhyestä tekstistä, enintään kolme jaetta. Sen sanat antavat kohtasi, muu Raamattu valaisee niitä.',
+			'sermons.method.kinds.topical.name' => 'Aihesaarna',
+			'sermons.method.kinds.topical.text' => 'Lähdet raamatullisesta aiheesta. Jokainen kohta nojaa jakeeseen, usein muualta.',
+			'sermons.method.prepare' => 'Valmistele',
+			'sermons.method.plan' => 'Jäsentelyni',
+			'sermons.method.planEmpty' => 'Jäsentelysi kirjoittuu tähän vaihe vaiheelta.',
+			'sermons.method.credit' => 'James Bragan menetelmän mukaan, ”How to Prepare Bible Messages”.',
+			'sermons.method.help' => 'Näin teet',
+			'sermons.method.example' => 'Esimerkki',
+			'sermons.method.advice' => 'Vinkit',
+			'sermons.method.steps.text.title' => 'Valitse teksti',
+			'sermons.method.steps.text.why' => 'Kysy Jumalalta, mitä hän haluaa sanoa kuulijoillesi.',
+			'sermons.method.steps.text.tips.0' => 'Rukoile ennen kuin valitset: viet hänen sanomaansa, et omaasi.',
+			'sermons.method.steps.text.tips.1' => 'Ajattele paikalla olevia: heidän ilojaan, taistelujaan, kysymyksiään ja tilaisuutta, joka heidät kokoaa.',
+			'sermons.method.steps.text.tips.2' => 'Ota kokonainen tekstikohta, joka vie ajatuksensa loppuun.',
+			'sermons.method.steps.text.tips.3' => 'Parempi yksi ajatus hyvin sanottuna kuin monta vain sivuttuna.',
+			'sermons.method.steps.text.example.0' => 'Vuoden viimeinen jumalanpalvelus, perheitä, jotka ovat nähneet Jumalan toimivan.',
+			'sermons.method.steps.text.example.1' => 'Teksti: Luuk. 17:11–19, kymmenen spitaalista.',
+			'sermons.method.steps.study.title' => 'Tutki tekstiä',
+			'sermons.method.steps.study.why' => 'Etsi, mitä teksti sanoo, ennen kuin mietit, miten saarnaat sen.',
+			'sermons.method.steps.study.tips.0' => 'Lue tekstikohta monta kertaa, sekä se, mitä on ennen ja jälkeen.',
+			'sermons.method.steps.study.tips.1' => 'Esitä sille kuusi kysymystä: kuka, mitä, milloin, missä, miksi, miten.',
+			'sermons.method.steps.study.tips.2' => 'Poimi merkitystä kantavat ja toistuvat sanat.',
+			'sermons.method.steps.study.tips.3' => 'Anna Raamatun selittää Raamattua: etsi jakeita, jotka puhuvat samasta asiasta.',
+			'sermons.method.steps.study.tips.4' => 'Kirjoita kaikki muistiin. Myöhemmin valitset, mikä palvelee sanomaasi.',
+			'sermons.method.steps.study.example.0' => 'Kuka: kymmenen spitaalista, joukossa samarialainen, ja Jeesus.',
+			'sermons.method.steps.study.example.1' => 'Mitä: he huutavat, tottelevat ja paranevat; vain yksi palaa.',
+			'sermons.method.steps.study.example.2' => 'Asiayhteys: spitaalinen eli kaukana perheestään ja jumalanpalveluksesta.',
+			'sermons.method.steps.truth.title' => 'Löydä keskeinen totuus',
+			'sermons.method.steps.truth.why' => 'Sanoma kantaa yhtä suurta totuutta. Kaikki muu nousee siitä.',
+			'sermons.method.steps.truth.tips.0' => 'Aihe: mistä tekstikohta puhuu? Täydennys: mitä se sanoo siitä?',
+			'sermons.method.steps.truth.tips.1' => 'Yhdistä nämä yhdeksi lauseeksi: se on tekstin ajatus.',
+			'sermons.method.steps.truth.tips.2' => 'Johda siitä teesisi: totuus, jonka teksti sanoo kaikille kaikkina aikoina.',
+			'sermons.method.steps.truth.tips.3' => 'Kirjoita se preesensissä yhtenä yksinkertaisena väitelauseena, ilman käskyä tai kysymystä.',
+			'sermons.method.steps.truth.tips.4' => 'Älä mainitse paikkoja tai nimiä, paitsi Jumalan, äläkä vielä paljasta kohtiasi.',
+			'sermons.method.steps.truth.example.0' => 'Aihe: parantuneen miehen tie. Täydennys: se kulkee huudosta palvontaan.',
+			'sermons.method.steps.truth.example.1' => 'Tekstin ajatus: kymmenen spitaalista huutaa Jeesusta ja paranee, vain yksi palaa palvomaan häntä.',
+			'sermons.method.steps.truth.example.2' => 'Teesi: saatu armo johtaa meidät palvomaan sen antajaa.',
+			'sermons.method.steps.outline.title' => 'Rakenna jäsentely',
+			'sermons.method.steps.outline.why' => 'Esitä teesillesi kysymys: kohtasi ovat sen vastaukset.',
+			'sermons.method.steps.outline.tips.0' => 'Valitse tarkka avainsana, joka sopii kaikkiin kohtiisi. Ei koskaan ”asiat”.',
+			'sermons.method.steps.outline.tips.1' => 'Sijoita se lauseeseen, joka vie teesistä ensimmäiseen kohtaan.',
+			'sermons.method.steps.outline.tips.2' => 'Vähintään kaksi kohtaa, enintään seitsemän; kolmesta viiteen riittää lähes aina.',
+			'sermons.method.steps.outline.tips.3' => 'Jokainen kohta kantaa yhtä ajatusta, muista poikkeavaa, ja vie sanomaa eteenpäin.',
+			'sermons.method.steps.outline.tips.4' => 'Anna niille sama muoto: ne jäävät paremmin mieleen.',
+			'sermons.method.steps.outline.tips.5' => 'Johda alakohdat omasta kohdastaan, enintään kolme tai neljä.',
+			'sermons.method.steps.outline.example.0' => 'Kysymys: miten armo johtaa meidät palvontaan?',
+			'sermons.method.steps.outline.example.1' => 'Avainsana: askeleet. Siirtymä: tämä kertomus vie meidät kolmen askeleen läpi.',
+			'sermons.method.steps.outline.example.2' => 'I. Huutaa hätämme Jeesukselle. II. Totella hänen sanaansa ennen kuin näemme. III. Palata antamaan hänelle kunnia.',
+			'sermons.method.steps.develop.title' => 'Kehitä',
+			'sermons.method.steps.develop.why' => 'Anna jokaiselle kohdalle se, mitä sen ymmärtäminen, uskominen ja eläminen vaatii.',
+			'sermons.method.steps.develop.tips.0' => 'Selitä ensin: asiayhteys, sanat, tavat, muut jakeet.',
+			'sermons.method.steps.develop.tips.1' => 'Osoita se todeksi Raamatulla, perusteluilla, luotettavalla todistuksella.',
+			'sermons.method.steps.develop.tips.2' => 'Lainaa vähän, lyhyesti ja tarkasti, ja kerro, ketä.',
+			'sermons.method.steps.develop.tips.3' => 'Havainnollista valaistaksesi: selkeä, tosi, lyhyt kuva, yleensä yksi kohtaa kohti.',
+			'sermons.method.steps.develop.tips.4' => 'Sovella tämän päivän elämään täsmällisesti ja sano mieluummin ”me” kuin ”te”.',
+			'sermons.method.steps.develop.tips.5' => 'Poista se, mikä on hyvää mutta ei palvele teesiä.',
+			'sermons.method.steps.develop.example.0' => 'Selitys: kaukana kaikista spitaalisilla oli jäljellä vain äänensä.',
+			'sermons.method.steps.develop.example.1' => 'Havainnollistus: yöllä huutava lapsi tietää, ketä kutsuu.',
+			'sermons.method.steps.develop.example.2' => 'Sovellus: mitä hätää salaamme yhä Jeesukselta?',
+			'sermons.method.steps.close.title' => 'Päätös, johdanto, otsikko',
+			'sermons.method.steps.close.why' => 'Sanomasi on rakennettu: nyt tiedät, miten päätät, avaat ja nimeät sen.',
+			'sermons.method.steps.close.tips.0' => 'Ensin päätös. Se on huippu: ei mitään uutta, muutama lause, jotka kokoavat, koskettavat ja kutsuvat vastaamaan.',
+			'sermons.method.steps.close.tips.1' => 'Valitse viimeiset sanasi huolella ja lopeta, kun olet valmis.',
+			'sermons.method.steps.close.tips.2' => 'Sitten johdanto. Lyhyt, herättää kiinnostuksen ja vie teesiin.',
+			'sermons.method.steps.close.tips.3' => 'Kirjoita lyhyitä lauseita, yksi ajatus rivillä.',
+			'sermons.method.steps.close.tips.4' => 'Otsikko viimeiseksi: lyhyt, tekstille uskollinen, elämänläheinen, Sanan arvoinen.',
+			'sermons.method.steps.close.example.0' => 'Päätös: kymmenen huusi, kymmenen parani, yksi palasi. Palaammeko me?',
+			'sermons.method.steps.close.example.1' => 'Johdanto: lapsi oppii nopeasti sanomaan ”ole kiltti”, hitaammin ”kiitos”.',
+			'sermons.method.steps.close.example.2' => 'Otsikko: Missä ne muut yhdeksän ovat?',
+			'sermons.method.steps.pray.title' => 'Rukoile ja valmistaudu',
+			'sermons.method.steps.pray.why' => 'Jäsentelysi on valmis. Vielä pitää valmistaa sen viejä.',
+			'sermons.method.steps.pray.tips.0' => 'Anna sanoman puhua ensin sinulle ja tottele sitä.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Rukoile kuulijoiden puolesta, nimeltä, jos tunnet heidät.',
+			'sermons.method.steps.pray.tips.2' => 'Lue jäsentelysi, kunnes voit nostaa katseesi siitä.',
+			'sermons.method.steps.pray.tips.3' => 'Puhu yksinkertaisesti, omin sanoin.',
+			'sermons.method.kind' => 'Saarnan tyyppi',
+			'sermons.method.audience' => 'Kenelle, missä tilaisuudessa?',
+			'sermons.method.audienceHint' => 'Keitä paikalla on ja mitä he elävät läpi',
+			'sermons.method.text' => 'Teksti',
+			'sermons.method.chooseText' => 'Valitse tekstikohta',
+			'sermons.method.topic' => 'Raamatullinen aihe',
+			'sermons.method.topicHint' => 'Esim. Jumalan anteeksianto',
+			'sermons.method.details' => 'Missä, milloin, kuinka kauan?',
+			'sermons.method.study.who' => 'Kuka?',
+			'sermons.method.study.whoHint' => 'Kuka puhuu, kenelle, kenestä?',
+			'sermons.method.study.what' => 'Mitä?',
+			'sermons.method.study.whatHint' => 'Mitä tapahtuu, mitä sanotaan?',
+			'sermons.method.study.when' => 'Milloin?',
+			'sermons.method.study.whenHint' => 'Minkä jälkeen, ennen mitä?',
+			'sermons.method.study.where' => 'Missä?',
+			'sermons.method.study.whereHint' => 'Missä paikassa, ja mitä se muuttaa?',
+			'sermons.method.study.why' => 'Miksi?',
+			'sermons.method.study.whyHint' => 'Mistä syystä, mitä varten?',
+			'sermons.method.study.how' => 'Miten?',
+			'sermons.method.study.howHint' => 'Millä tavalla, millä keinolla?',
+			'sermons.method.study.words' => 'Sanat',
+			'sermons.method.study.wordsHint' => 'Painavat ja toistuvat',
+			'sermons.method.study.context' => 'Asiayhteys',
+			'sermons.method.study.contextHint' => 'Ennen, jälkeen, historia, tavat',
+			'sermons.method.study.bible' => 'Mitä Raamattu sanoo siitä',
+			'sermons.method.study.bibleHint' => 'Tärkeät kohdat ja mitä kukin tuo',
+			'sermons.method.study.contrast' => 'Vertaa',
+			'sermons.method.study.contrastHint' => 'Mitä aihe muistuttaa, mikä on sen vastakohta?',
+			'sermons.method.related' => 'Liittyvät jakeet',
+			'sermons.method.subject' => 'Aihe',
+			'sermons.method.subjectHint' => 'Mistä tämä tekstikohta puhuu?',
+			'sermons.method.complement' => 'Täydennys',
+			'sermons.method.complementHint' => 'Mitä se sanoo aiheesta?',
+			'sermons.method.idea' => 'Tekstin ajatus',
+			'sermons.method.ideaHint' => 'Aihe ja täydennys yhtenä lauseena',
+			'sermons.method.proposition' => 'Teesi',
+			'sermons.method.propositionHint' => 'Totuus, jonka teksti sanoo kaikille vielä tänäänkin',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} sana / ${max}', other: '${n} sanaa / ${max}', ), 
+			'sermons.method.question' => 'Kysymyslause',
+			'sermons.method.questionHint' => 'Miksi? Miten? Mitkä?',
+			'sermons.method.keyword' => 'Avainsana',
+			'sermons.method.keywordHint' => 'Se, mitä kaikki kohtasi ovat',
+			'sermons.method.keywords.0' => 'syyt',
+			'sermons.method.keywords.1' => 'askeleet',
+			'sermons.method.keywords.2' => 'totuudet',
+			'sermons.method.keywords.3' => 'opetukset',
+			'sermons.method.keywords.4' => 'lupaukset',
+			'sermons.method.keywords.5' => 'ehdot',
+			'sermons.method.keywords.6' => 'keinot',
+			'sermons.method.keywords.7' => 'todisteet',
+			'sermons.method.keywords.8' => 'merkit',
+			'sermons.method.keywords.9' => 'aiheuttajat',
+			'sermons.method.keywords.10' => 'hedelmät',
+			'sermons.method.keywords.11' => 'vaarat',
+			'sermons.method.keywords.12' => 'esteet',
+			'sermons.method.keywords.13' => 'velvollisuudet',
+			'sermons.method.keywords.14' => 'esimerkit',
+			'sermons.method.keywords.15' => 'tarpeet',
+			'sermons.method.keywords.16' => 'etuoikeudet',
+			'sermons.method.keywords.17' => 'vastaukset',
+			'sermons.method.vagueWords.0' => 'asiat',
+			'sermons.method.vagueWords.1' => 'asia',
+			'sermons.method.vagueWords.2' => 'jutut',
+			'sermons.method.vagueWords.3' => 'kohdat',
+			'sermons.method.unity' => ({required Object word}) => 'Yhtenäisyystesti: ovatko kaikki kohtasi todella ”${word}”?',
+			'sermons.method.transition' => 'Siirtymälause',
+			'sermons.method.transitionHint' => 'Se vie ensimmäiseen kohtaan, avainsanan kanssa',
+			'sermons.method.pointHint' => 'Yksi ajatus lyhyenä lauseena',
+			'sermons.method.subpoint' => 'Alakohta',
+			'sermons.method.support' => 'Tukijae',
+			'sermons.method.addPoint' => 'Lisää kohta',
+			'sermons.method.up' => 'Siirrä ylös',
+			'sermons.method.down' => 'Siirrä alas',
+			'sermons.method.toPoint' => ({required Object n}) => 'Siirtymä kohtaan ${n}',
+			'sermons.method.toConclusion' => 'Siirtymä päätökseen',
+			'sermons.method.toHint' => 'Lause, joka toistaa avainsanan',
+			'sermons.method.noPoints' => 'Kirjoita ensin kohtasi vaiheessa ”Rakenna jäsentely”.',
+			'sermons.method.introduction' => 'Johdanto',
+			'sermons.method.conclusion' => 'Päätös',
+			'sermons.method.blocks.text' => 'Lause',
+			'sermons.method.blocks.textHint' => 'Lyhyt lause, yksi ajatus',
+			'sermons.method.blocks.explanation' => 'Selitys',
+			'sermons.method.blocks.explanationHint' => 'Mitä teksti tarkoittaa',
+			'sermons.method.blocks.argument' => 'Perustelu',
+			'sermons.method.blocks.argumentHint' => 'Mikä osoittaa sen todeksi',
+			'sermons.method.blocks.quote' => 'Lainaus',
+			'sermons.method.blocks.quoteHint' => 'Toisen sanat ja hänen nimensä',
+			'sermons.method.blocks.illustration' => 'Havainnollistus',
+			'sermons.method.blocks.illustrationHint' => 'Kuva, tosiasia, lyhyt kertomus',
+			'sermons.method.blocks.application' => 'Sovellus',
+			'sermons.method.blocks.applicationHint' => 'Mitä se muuttaa elämässämme',
+			'sermons.method.blocks.recap' => 'Kertaus',
+			'sermons.method.blocks.recapHint' => 'Kohtasi uudestaan muutamalla sanalla',
+			'sermons.method.blocks.motivation' => 'Kannustus',
+			'sermons.method.blocks.motivationHint' => 'Mikä saa haluamaan vastata Jumalalle',
+			'sermons.method.ready.prayed' => 'Olen rukoillut tämän sanoman ja sen kuulijoiden puolesta.',
+			'sermons.method.ready.lived' => 'Sanoma on puhunut minulle, ja elän sitä todeksi.',
+			'sermons.method.ready.people' => 'Tiedän, kenelle puhun ja mitä he elävät läpi.',
+			'sermons.method.ready.spirit' => 'Luotan Pyhään Henkeen, en omiin voimiini.',
+			'sermons.method.prayer' => 'Rukoukseni',
+			'sermons.method.prayerHint' => 'Herra…',
+			'sermons.method.review' => 'Tarkista sanomani',
+			'sermons.method.reviewOk' => 'Ei huomautettavaa. Saarnaa sanaa!',
+			'sermons.method.advices.textLong' => 'Tekstisaarna lähtee lyhyestä tekstistä, enintään kolme jaetta. Valitse tälle kohdalle mieluummin selittävä saarna.',
+			'sermons.method.advices.textShort' => 'Selittävä saarna vaatii vähintään neljän jakeen tekstikohdan.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Teesisi on pitkä: lyhennä se enintään ${max} sanaan.',
+			'sermons.method.advices.propositionQuestion' => 'Teesisi on kysymys: väitä mieluummin jokin totuus.',
+			'sermons.method.advices.propositionSeveral' => 'Pidä teesi yhtenä lauseena, siis yhtenä ajatuksena.',
+			'sermons.method.advices.keywordVague' => 'Avainsana on epämääräinen: valitse sellainen, joka kertoo, mitä kohtasi ovat.',
+			'sermons.method.advices.keywordMissing' => 'Siirtymälauseessasi ei ole avainsanaa.',
+			'sermons.method.advices.pointsFew' => 'Teesin tueksi tarvitaan vähintään kaksi kohtaa.',
+			'sermons.method.advices.pointsMany' => 'Yli seitsemää kohtaa ei muisteta: yhdistele niitä.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Yli neljä alakohtaa: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Ilman tukijaetta: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Ei vielä kehitetty: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Ilman selitystä: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Ilman havainnollistusta: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Ilman sovellusta: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Paljon muita pidempi: ${points}',
+			'sermons.method.advices.introductionLong' => 'Johdantosi on pitkä: mene nopeammin asiaan.',
+			'sermons.method.advices.conclusionLong' => 'Päätöksesi on pitkä: muutama lause riittää.',
+			'sermons.method.advices.titleLong' => 'Otsikkosi on pitkä: enintään kymmenen sanaa jää paremmin mieleen.',
 			'sermons.titleHint' => 'Sanoman otsikko',
 			'sermons.placeHint' => 'Missä? (valinnainen)',
 			'sermons.pointHint' => 'Tämän osan otsikko',
@@ -9457,8 +10052,6 @@ extension on TranslationsFi {
 			'finances.envelopes.utilities' => 'Laskut',
 			'finances.envelopes.leisure' => 'Vapaa-aika',
 			'finances.percent' => ({required Object n}) => '${n} %',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Tulot',
 			'finances.titheAhead' => 'Kymmenykset: etuajassa',
 			'finances.left' => ({required Object amount}) => '${amount} jäljellä',
@@ -9778,6 +10371,8 @@ extension on TranslationsFi {
 			'finances.categoryWords.education.6' => 'kurssi',
 			'finances.categoryWords.education.7' => 'opinnot',
 			'finances.categoryWords.family.0' => 'perhe',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.1' => 'vanhemmat',
 			'finances.categoryWords.family.2' => 'sukulaiset',
 			'finances.categoryWords.family.3' => 'tuki',
@@ -9971,8 +10566,6 @@ extension on TranslationsFi {
 			'journey.steps.lyricsShared.text' => 'Jaa virren sanat.',
 			'journey.steps.firstSoul.title' => 'Kylväjä',
 			'journey.steps.firstSoul.text' => 'Seuraa ensimmäistä sieluasi.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.tenSouls.title' => 'Kymmenen seurattua sielua',
 			'journey.steps.tenSouls.text' => 'Seuraa 10 ihmistä sielujen seurannassa.',
 			'journey.steps.soulBaptized.title' => 'Kastettu sielu',
@@ -10292,6 +10885,8 @@ extension on TranslationsFi {
 			'games.battles.stories.redSea' => 'Farao saapuu kaikkine vaunuineen, ja meri sulkee tien. Mooses ojentaa kätensä, ja HERRA avaa tien vesien keskelle.',
 			'games.battles.stories.amalek' => 'Amalek hyökkää erämaassa. Joosua taistelee tasangolla, ja kukkulalla Aaron ja Huur kannattelevat Mooseksen käsiä.',
 			'games.battles.stories.jericho' => 'Kaupunki on suljettu, ja sen muurit ovat korkeat. Seitsemän päivää kansa kiertää sitä, ja sitten se huutaa.',
+			_ => null,
+		} ?? switch (path) {
 			'games.battles.stories.gibeon' => 'Viisi kuningasta hyökkää Gibeonia vastaan. Joosua marssii koko yön, ja aurinko pysyy paikallaan voittoon asti.',
 			'games.battles.stories.kishon' => 'Siiseralla on yhdeksänsataa rautavaunua. Debora kutsuu Baarakin, ja Kiisonin puro vie vaunut mennessään.',
 			'games.battles.stories.gideon' => 'Heitä oli kolmekymmentäkaksituhatta, mutta HERRA jättää jäljelle vain kolmesataa, joilla on torvet, ruukut ja soihdut.',
@@ -10485,8 +11080,6 @@ extension on TranslationsFi {
 			'tour.steps.hymnsNumber.title' => 'Siirry numeroon',
 			'tour.steps.hymnsNumber.text' => 'Kirjoita jumalanpalveluksessa ilmoitettu numero, niin virsi aukeaa.',
 			'tour.steps.hymnsSearch.title' => 'Haku',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.hymnsSearch.text' => 'Löydä virsi nimen tai muutaman sanan perusteella.',
 			'tour.steps.hymnsViews.title' => 'Suosikit ja viimeisimmät',
 			'tour.steps.hymnsViews.text' => 'Napauta virren tähteä säilyttääksesi sen; viimeksi laulamasi odottavat täällä.',
@@ -10546,6 +11139,10 @@ extension on TranslationsFi {
 			'books.seeBook' => 'Katso kirja',
 			'books.addReading' => 'Lisää lukemisiini',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('fi'))(n, one: '${n} kirja', other: '${n} kirjaa', ), 
+			'emailNews.title' => 'Uutiset sähköpostilla',
+			'emailNews.signUp' => 'Haluan saada uutisenne sähköpostilla',
+			'emailNews.text' => 'Tapahtumat, opetukset, sovelluksen uutuudet. Voit lopettaa milloin haluat.',
+			'emailNews.noAddress' => 'Tililläsi ei ole sähköpostiosoitetta.',
 			_ => null,
 		};
 	}

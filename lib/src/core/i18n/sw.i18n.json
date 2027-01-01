@@ -3202,24 +3202,282 @@
     "title": "Mahubiri yangu",
     "add": "Hubiri jipya",
     "search": "Tafuta hubiri…",
-    "empty": "Andaa hapa ujumbe wako unaofuata: mpango wako, mistari, maandishi yako. Kisha uhubiri ukitumia simu yako.",
+    "empty": "Andaa hapa ujumbe wako unaofuata, hatua kwa hatua: kuanzia kuchagua andiko hadi mimbarani.",
     "none": "Hakuna hubiri linalolingana.",
     "untitled": "Bila kichwa",
     "starts": {
-      "title": "Anza na",
-      "message": "Ujumbe wa hoja tatu",
-      "study": "Somo la Biblia",
-      "blank": "Ukurasa mtupu"
+      "title": "Unaandaa ujumbe gani?",
+      "advised": "Inashauriwa",
+      "blank": "Ukurasa mtupu",
+      "blankText": "Unaandika kwa uhuru, bila hatua."
     },
-    "outline": {
-      "intro": "Utangulizi",
-      "first": "Hoja ya kwanza",
-      "second": "Hoja ya pili",
-      "third": "Hoja ya tatu",
-      "conclusion": "Hitimisho na mwito",
-      "says": "Andiko linasema nini",
-      "means": "Lina maana gani",
-      "changes": "Linabadilisha nini kwetu"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Wa ufafanuzi",
+          "text": "Unafafanua kifungu cha mistari minne au zaidi. Hoja zako na maelezo yake yote yanatoka humo."
+        },
+        "textual": {
+          "name": "Wa andiko",
+          "text": "Unaanza na andiko fupi, mistari mitatu tu au pungufu. Maneno yake yanakupa hoja, na Biblia iliyobaki inaziangazia."
+        },
+        "topical": {
+          "name": "Wa mada",
+          "text": "Unaanza na mada ya Biblia. Kila hoja inasimama juu ya mstari, mara nyingi kutoka mahali pengine."
+        }
+      },
+      "prepare": "Andaa",
+      "plan": "Mpango wangu",
+      "planEmpty": "Mpango wako utajiandika hapa, hatua baada ya hatua.",
+      "credit": "Kulingana na mbinu ya James Braga, “How to Prepare Bible Messages”.",
+      "help": "Jinsi ya kufanya",
+      "example": "Mfano",
+      "advice": "Ushauri",
+      "steps": {
+        "text": {
+          "title": "Chagua andiko",
+          "why": "Muulize Mungu anataka kuwaambia nini watakaokusikiliza.",
+          "tips": [
+            "Omba kabla ya kuchagua: ujumbe unaoubeba ni wake, si wako.",
+            "Wafikirie watakaokuwepo: furaha zao, mapambano yao, maswali yao, tukio linalowakusanya.",
+            "Chukua kifungu kizima, kinachofikisha wazo lake hadi mwisho.",
+            "Ni bora wazo moja lililosemwa vizuri kuliko mengi yaliyoguswa juu juu."
+          ],
+          "example": [
+            "Ibada ya mwisho wa mwaka, familia zilizomwona Mungu akitenda.",
+            "Andiko: Luka 17:11-19, wale wenye ukoma kumi."
+          ]
+        },
+        "study": {
+          "title": "Jifunze andiko",
+          "why": "Tafuta andiko linasema nini kabla ya kutafuta jinsi ya kulihubiri.",
+          "tips": [
+            "Soma kifungu mara kadhaa, pamoja na yanayotangulia na yanayofuata.",
+            "Kiulize maswali sita: nani, nini, lini, wapi, kwa nini, vipi.",
+            "Zingatia maneno yanayobeba maana na yale yanayojirudia.",
+            "Acha Biblia ifafanue Biblia: tafuta mistari inayozungumzia jambo hilo hilo.",
+            "Andika kila kitu. Baadaye utachagua kinachoutumikia ujumbe wako."
+          ],
+          "example": [
+            "Nani: wenye ukoma kumi, mmoja wao Msamaria, na Yesu.",
+            "Nini: wanapaza sauti, wanatii, wanaponywa; mmoja tu anarudi.",
+            "Muktadha: mwenye ukoma aliishi mbali na familia yake na ibada."
+          ]
+        },
+        "truth": {
+          "title": "Pata kweli kuu",
+          "why": "Ujumbe unabeba kweli moja kuu tu. Mengine yote yanatoka humo.",
+          "tips": [
+            "Mada: kifungu kinazungumzia nini? Kijalizo: kinasema nini kuihusu?",
+            "Unganisha hayo mawili katika sentensi moja: hilo ndilo wazo la andiko.",
+            "Toa humo dai lako kuu: kweli ambayo andiko hili linamwambia kila mtu, nyakati zote.",
+            "Liandike kwa wakati uliopo, katika sentensi rahisi inayothibitisha, bila kuamuru wala kuuliza.",
+            "Usiweke mahali wala jina, isipokuwa ya Mungu, na usitangaze hoja zako bado."
+          ],
+          "example": [
+            "Mada: safari ya mtu aliyeponywa. Kijalizo: inatoka kwenye kilio hadi kuabudu.",
+            "Wazo la andiko: wenye ukoma kumi wanamlilia Yesu na kuponywa, mmoja tu anarudi kumwabudu.",
+            "Dai kuu: neema tuliyopokea hutuongoza kumwabudu anayeitoa."
+          ]
+        },
+        "outline": {
+          "title": "Jenga mpango",
+          "why": "Liulize dai lako kuu swali: hoja zako ndizo majibu yake.",
+          "tips": [
+            "Chagua neno kuu lililo wazi, linalofaa hoja zako zote. Kamwe si “mambo”.",
+            "Liweke katika sentensi inayotoka kwenye dai kuu kwenda kwenye hoja ya kwanza.",
+            "Angalau hoja mbili, zisizidi saba; tatu hadi tano karibu kila mara zinatosha.",
+            "Kila hoja inabeba wazo moja tu, tofauti na mengine, na kuusogeza ujumbe mbele.",
+            "Zipe muundo mmoja: zitakumbukwa vizuri zaidi.",
+            "Toa hoja ndogo kutoka kwenye hoja yake, tatu au nne tu."
+          ],
+          "example": [
+            "Swali: neema inatuongozaje kwenye kuabudu?",
+            "Neno kuu: hatua. Mpito: simulizi hii inatufanya tufuate hatua tatu.",
+            "I. Kumlilia Yesu katika shida yetu. II. Kutii neno lake kabla ya kuona. III. Kurudi kumpa utukufu."
+          ]
+        },
+        "develop": {
+          "title": "Endeleza",
+          "why": "Ipe kila hoja kile kinachoiwezesha kueleweka, kuaminiwa na kuishiwa.",
+          "tips": [
+            "Kwanza fafanua: muktadha, maneno, desturi, mistari mingine.",
+            "Thibitisha kwa Biblia, kwa hoja za akili, kwa ushuhuda wa kuaminika.",
+            "Nukuu kidogo, kwa ufupi na usahihi, ukisema ni maneno ya nani.",
+            "Toa mfano ili kuangaza: picha iliyo wazi, ya kweli, fupi, kwa kawaida mmoja kwa kila hoja.",
+            "Tumia katika maisha ya leo, kwa usahihi, ukisema “sisi” kuliko “ninyi”.",
+            "Ondoa kilicho kizuri lakini hakilitumikii dai kuu."
+          ],
+          "example": [
+            "Ufafanuzi: wakiwa mbali na wote, wenye ukoma walibaki na sauti yao tu.",
+            "Mfano: mtoto anayelia usiku anajua anamwita nani.",
+            "Matumizi: ni shida gani bado tunamficha Yesu?"
+          ]
+        },
+        "close": {
+          "title": "Hitimisha, tanguliza, weka kichwa",
+          "why": "Ujumbe wako umejengwa: sasa unajua jinsi ya kuumaliza, kuufungua na kuupa jina.",
+          "tips": [
+            "Hitimisho kwanza. Ni kilele: hakuna jipya, sentensi chache zinazojumlisha, zinazogusa na kuita watu waitikie.",
+            "Chagua kwa makini maneno yako ya mwisho, na unyamaze ukimaliza.",
+            "Kisha utangulizi. Mfupi, unaamsha shauku na kuongoza kwenye dai kuu.",
+            "Andika sentensi fupi, wazo moja kwa kila mstari.",
+            "Kichwa mwishoni: kifupi, chaaminifu kwa andiko, karibu na maisha, kinachostahili Neno."
+          ],
+          "example": [
+            "Hitimisho: kumi walilia, kumi waliponywa, mmoja tu alirudi. Je, sisi tutarudi?",
+            "Utangulizi: mtoto hujifunza mapema kusema “tafadhali”, huchelewa kusema “asante”.",
+            "Kichwa: Wako wapi wale wengine tisa?"
+          ]
+        },
+        "pray": {
+          "title": "Omba na ujiandae",
+          "why": "Mpango wako uko tayari. Imebaki kumwandaa anayeubeba.",
+          "tips": [
+            "Acha ujumbe huu useme nawe kwanza, na uutii.",
+            "Waombee watakaousikia, kwa majina yao ukiwajua.",
+            "Soma tena mpango wako hadi uweze kuinua macho.",
+            "Ongea kwa urahisi, kwa maneno yako."
+          ]
+        }
+      },
+      "kind": "Aina ya ujumbe",
+      "audience": "Kwa nani, katika tukio gani?",
+      "audienceHint": "Watakaokuwepo, wanayopitia",
+      "text": "Andiko",
+      "chooseText": "Chagua kifungu",
+      "topic": "Mada ya Biblia",
+      "topicHint": "Mf.: msamaha wa Mungu",
+      "details": "Wapi, lini, muda gani?",
+      "study": {
+        "who": "Nani?",
+        "whoHint": "Nani anaongea, na nani, kuhusu nani?",
+        "what": "Nini?",
+        "whatHint": "Nini kinatokea, nini kinasemwa?",
+        "when": "Lini?",
+        "whenHint": "Baada ya nini, kabla ya nini?",
+        "where": "Wapi?",
+        "whereHint": "Mahali gani, na hilo linabadilisha nini?",
+        "why": "Kwa nini?",
+        "whyHint": "Kwa sababu gani, kwa lengo gani?",
+        "how": "Vipi?",
+        "howHint": "Kwa namna gani, kwa njia gani?",
+        "words": "Maneno",
+        "wordsHint": "Yenye uzito, yanayojirudia",
+        "context": "Muktadha",
+        "contextHint": "Kabla, baada, historia, desturi",
+        "bible": "Biblia inasema nini",
+        "bibleHint": "Vifungu vikuu, kila kimoja kinaleta nini",
+        "contrast": "Linganisha",
+        "contrastHint": "Mada hii inafanana na nini, inapingana na nini?"
+      },
+      "related": "Mistari inayohusiana",
+      "subject": "Mada",
+      "subjectHint": "Kifungu hiki kinazungumzia nini?",
+      "complement": "Kijalizo",
+      "complementHint": "Kinasema nini kuhusu mada hiyo?",
+      "idea": "Wazo la andiko",
+      "ideaHint": "Mada na kijalizo katika sentensi moja",
+      "proposition": "Dai kuu",
+      "propositionHint": "Kweli ambayo andiko hili linamwambia kila mtu, hata leo",
+      "propositionWords(plural, param=n)": {
+        "one": "Neno {n} kati ya {max}",
+        "other": "Maneno {n} kati ya {max}"
+      },
+      "question": "Sentensi ya kuuliza",
+      "questionHint": "Kwa nini? Vipi? Zipi?",
+      "keyword": "Neno kuu",
+      "keywordHint": "Kile ambacho hoja zako zote ni",
+      "keywords": [
+        "sababu",
+        "hatua",
+        "kweli",
+        "mafunzo",
+        "ahadi",
+        "masharti",
+        "njia",
+        "uthibitisho",
+        "ishara",
+        "vyanzo",
+        "matunda",
+        "hatari",
+        "vizuizi",
+        "wajibu",
+        "mifano",
+        "mahitaji",
+        "mapendeleo",
+        "majibu"
+      ],
+      "vagueWords": [
+        "mambo",
+        "jambo",
+        "vitu",
+        "hoja"
+      ],
+      "unity": "Kipimo cha umoja: je, hoja zako zote kweli ni “{word}”?",
+      "transition": "Sentensi ya mpito",
+      "transitionHint": "Inaongoza kwenye hoja ya kwanza, ikiwa na neno kuu",
+      "pointHint": "Wazo moja tu, katika sentensi fupi",
+      "subpoint": "Hoja ndogo",
+      "support": "Mstari wa kuunga mkono",
+      "addPoint": "Ongeza hoja",
+      "up": "Pandisha",
+      "down": "Shusha",
+      "toPoint": "Mpito kwenda {n}",
+      "toConclusion": "Mpito kwenda hitimisho",
+      "toHint": "Sentensi inayorudia neno kuu",
+      "noPoints": "Kwanza andika hoja zako kwenye hatua ya “Jenga mpango”.",
+      "introduction": "Utangulizi",
+      "conclusion": "Hitimisho",
+      "blocks": {
+        "text": "Sentensi",
+        "textHint": "Sentensi fupi, wazo moja",
+        "explanation": "Ufafanuzi",
+        "explanationHint": "Andiko linamaanisha nini",
+        "argument": "Uthibitisho",
+        "argumentHint": "Kinachoonyesha kwamba ni kweli",
+        "quote": "Nukuu",
+        "quoteHint": "Maneno ya mtu mwingine, na jina lake",
+        "illustration": "Mfano",
+        "illustrationHint": "Picha, tukio, hadithi fupi",
+        "application": "Matumizi",
+        "applicationHint": "Kinabadilisha nini maishani mwetu",
+        "recap": "Muhtasari",
+        "recapHint": "Hoja zako, zikirudiwa kwa maneno machache",
+        "motivation": "Kutia moyo",
+        "motivationHint": "Kinachomfanya mtu atake kumwitikia Mungu"
+      },
+      "ready": {
+        "prayed": "Nimeombea ujumbe huu na watakaousikia.",
+        "lived": "Ujumbe huu umesema nami, na ninautendea kazi.",
+        "people": "Najua nitaongea na nani na wanayopitia.",
+        "spirit": "Namtegemea Roho Mtakatifu, si nguvu zangu."
+      },
+      "prayer": "Ombi langu",
+      "prayerHint": "Bwana…",
+      "review": "Kagua ujumbe wangu",
+      "reviewOk": "Hakuna cha kurekebisha. Lihubiri Neno!",
+      "advices": {
+        "textLong": "Ujumbe wa andiko unaanza na andiko fupi, mistari mitatu tu au pungufu. Kwa kifungu hiki, ni bora uchague wa ufafanuzi.",
+        "textShort": "Ujumbe wa ufafanuzi unahitaji kifungu cha angalau mistari minne.",
+        "propositionLong": "Dai lako kuu ni refu: lifupishe lisizidi maneno {max}.",
+        "propositionQuestion": "Dai lako kuu linauliza swali: ni bora lithibitishe kweli.",
+        "propositionSeveral": "Bakiza sentensi moja katika dai kuu, yaani wazo moja.",
+        "keywordVague": "Neno hili kuu si wazi: chagua linalosema hoja zako ni nini.",
+        "keywordMissing": "Sentensi yako ya mpito haina neno kuu.",
+        "pointsFew": "Zinahitajika angalau hoja mbili kulishikilia dai kuu.",
+        "pointsMany": "Zaidi ya hoja saba hazikumbukwi: ziunganishe.",
+        "subpointsMany": "Zaidi ya hoja ndogo nne: {points}",
+        "supportMissing": "Bila mstari wa kuunga mkono: {points}",
+        "pointEmpty": "Bado haijaendelezwa: {points}",
+        "noExplanation": "Bila ufafanuzi: {points}",
+        "noIllustration": "Bila mfano: {points}",
+        "noApplication": "Bila matumizi: {points}",
+        "unbalanced": "Ndefu zaidi sana kuliko nyingine: {points}",
+        "introductionLong": "Utangulizi wako ni mrefu: fika kwenye mada haraka zaidi.",
+        "conclusionLong": "Hitimisho lako ni refu: sentensi chache zinatosha.",
+        "titleLong": "Kichwa chako ni kirefu: maneno yasiyozidi kumi hukumbukwa vizuri."
+      }
     },
     "titleHint": "Kichwa cha ujumbe",
     "placeHint": "Wapi? (si lazima)",
@@ -4782,5 +5040,11 @@
       "one": "Kitabu {n}",
       "other": "Vitabu {n}"
     }
+  },
+  "emailNews": {
+    "title": "Habari kwa barua pepe",
+    "signUp": "Nataka kupokea habari zenu kwa barua pepe",
+    "text": "Matukio, mafundisho, mambo mapya ya programu. Unaweza kuacha wakati wowote.",
+    "noAddress": "Akaunti yako haina anwani ya barua pepe."
   }
 }

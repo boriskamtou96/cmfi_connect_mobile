@@ -104,6 +104,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$hi donation = _Translations$donation$hi._(_root);
 	@override late final _Translations$tour$hi tour = _Translations$tour$hi._(_root);
 	@override late final _Translations$books$hi books = _Translations$books$hi._(_root);
+	@override late final _Translations$emailNews$hi emailNews = _Translations$emailNews$hi._(_root);
 }
 
 // Path: app
@@ -2158,11 +2159,11 @@ class _Translations$sermons$hi extends Translations$sermons$fr {
 	@override String get title => 'मेरे उपदेश';
 	@override String get add => 'नया उपदेश';
 	@override String get search => 'उपदेश खोजो…';
-	@override String get empty => 'अपना अगला संदेश यहाँ तैयार करो: रूपरेखा, वचन और नोट्स। फिर इसे अपने फ़ोन से सुनाओ।';
+	@override String get empty => 'अपना अगला संदेश यहाँ कदम-दर-कदम तैयार करो: वचन चुनने से लेकर मंच तक।';
 	@override String get none => 'कोई उपदेश नहीं मिला।';
 	@override String get untitled => 'बिना शीर्षक';
 	@override late final _Translations$sermons$starts$hi starts = _Translations$sermons$starts$hi._(_root);
-	@override late final _Translations$sermons$outline$hi outline = _Translations$sermons$outline$hi._(_root);
+	@override late final _Translations$sermons$method$hi method = _Translations$sermons$method$hi._(_root);
 	@override String get titleHint => 'संदेश का शीर्षक';
 	@override String get placeHint => 'कहाँ? (वैकल्पिक)';
 	@override String get pointHint => 'इस भाग का शीर्षक';
@@ -2855,6 +2856,19 @@ class _Translations$books$hi extends Translations$books$fr {
 		one: '${n} पुस्तक',
 		other: '${n} पुस्तकें',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$hi extends Translations$emailNews$fr {
+	_Translations$emailNews$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'ईमेल से समाचार';
+	@override String get signUp => 'मैं ईमेल से आपके समाचार पाना चाहता/चाहती हूँ';
+	@override String get text => 'कार्यक्रम, शिक्षाएँ, ऐप में नया क्या है। जब चाहो बंद कर दो।';
+	@override String get noAddress => 'तुम्हारे खाते में कोई ईमेल पता नहीं है।';
 }
 
 // Path: welcome.seek
@@ -4656,27 +4670,102 @@ class _Translations$sermons$starts$hi extends Translations$sermons$starts$fr {
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'इससे शुरू करो';
-	@override String get message => 'तीन बिंदुओं का संदेश';
-	@override String get study => 'बाइबल अध्ययन';
+	@override String get title => 'तुम कौन-सा संदेश तैयार कर रहे हो?';
+	@override String get advised => 'सुझाया गया';
 	@override String get blank => 'खाली पन्ना';
+	@override String get blankText => 'खुलकर लिखो, बिना किसी चरण के।';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$hi extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$hi extends Translations$sermons$method$fr {
+	_Translations$sermons$method$hi._(TranslationsHi root) : this._root = root, super.internal(root);
 
 	final TranslationsHi _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'परिचय';
-	@override String get first => 'पहला बिंदु';
-	@override String get second => 'दूसरा बिंदु';
-	@override String get third => 'तीसरा बिंदु';
-	@override String get conclusion => 'निष्कर्ष और बुलाहट';
-	@override String get says => 'वचन क्या कहता है';
-	@override String get means => 'इसका क्या अर्थ है';
-	@override String get changes => 'यह हमारे लिए क्या बदलता है';
+	@override late final _Translations$sermons$method$kinds$hi kinds = _Translations$sermons$method$kinds$hi._(_root);
+	@override String get prepare => 'तैयारी';
+	@override String get plan => 'मेरी रूपरेखा';
+	@override String get planEmpty => 'तुम्हारी रूपरेखा यहाँ कदम-दर-कदम लिखी जाएगी।';
+	@override String get credit => 'James Braga की पद्धति पर आधारित, “How to Prepare Bible Messages”।';
+	@override String get help => 'कैसे करें';
+	@override String get example => 'उदाहरण';
+	@override String get advice => 'सुझाव';
+	@override late final _Translations$sermons$method$steps$hi steps = _Translations$sermons$method$steps$hi._(_root);
+	@override String get kind => 'संदेश का प्रकार';
+	@override String get audience => 'किसके लिए, किस अवसर पर?';
+	@override String get audienceHint => 'कौन होंगे, वे किससे गुज़र रहे हैं';
+	@override String get text => 'पाठ';
+	@override String get chooseText => 'अंश चुनो';
+	@override String get topic => 'बाइबल का विषय';
+	@override String get topicHint => 'जैसे: परमेश्वर की क्षमा';
+	@override String get details => 'कहाँ, कब, कितनी देर?';
+	@override late final _Translations$sermons$method$study$hi study = _Translations$sermons$method$study$hi._(_root);
+	@override String get related => 'जुड़े हुए वचन';
+	@override String get subject => 'विषय';
+	@override String get subjectHint => 'यह अंश किस बारे में है?';
+	@override String get complement => 'पूरक';
+	@override String get complementHint => 'वह इस विषय के बारे में क्या कहता है?';
+	@override String get idea => 'पाठ का विचार';
+	@override String get ideaHint => 'विषय और पूरक एक वाक्य में';
+	@override String get proposition => 'मुख्य बात';
+	@override String get propositionHint => 'वह सत्य जो यह पाठ आज भी सबसे कहता है';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n,
+		one: '${max} में से ${n} शब्द',
+		other: '${max} में से ${n} शब्द',
+	);
+	@override String get question => 'प्रश्नवाचक वाक्य';
+	@override String get questionHint => 'क्यों? कैसे? कौन-से?';
+	@override String get keyword => 'मुख्य शब्द';
+	@override String get keywordHint => 'तुम्हारे सारे बिंदु क्या हैं';
+	@override List<String> get keywords => [
+		'कारण',
+		'कदम',
+		'सत्य',
+		'सबक',
+		'प्रतिज्ञाएँ',
+		'शर्तें',
+		'साधन',
+		'प्रमाण',
+		'चिह्न',
+		'वजहें',
+		'फल',
+		'खतरे',
+		'रुकावटें',
+		'कर्तव्य',
+		'उदाहरण',
+		'ज़रूरतें',
+		'विशेषाधिकार',
+		'उत्तर',
+	];
+	@override List<String> get vagueWords => [
+		'बातें',
+		'चीज़ें',
+		'चीज़',
+		'बिंदु',
+	];
+	@override String unity({required Object word}) => 'एकता की जाँच: “${word}” — क्या तुम्हारे सारे बिंदु सच में यही हैं?';
+	@override String get transition => 'संक्रमण वाक्य';
+	@override String get transitionHint => 'पहले बिंदु तक ले जाता है, मुख्य शब्द के साथ';
+	@override String get pointHint => 'एक ही विचार, एक छोटे वाक्य में';
+	@override String get subpoint => 'उप-बिंदु';
+	@override String get support => 'सहायक वचन';
+	@override String get addPoint => 'बिंदु जोड़ो';
+	@override String get up => 'ऊपर';
+	@override String get down => 'नीचे';
+	@override String toPoint({required Object n}) => '${n} की ओर संक्रमण';
+	@override String get toConclusion => 'निष्कर्ष की ओर संक्रमण';
+	@override String get toHint => 'मुख्य शब्द दोहराने वाला वाक्य';
+	@override String get noPoints => 'पहले “रूपरेखा बनाओ” चरण में अपने बिंदु लिखो।';
+	@override String get introduction => 'परिचय';
+	@override String get conclusion => 'निष्कर्ष';
+	@override late final _Translations$sermons$method$blocks$hi blocks = _Translations$sermons$method$blocks$hi._(_root);
+	@override late final _Translations$sermons$method$ready$hi ready = _Translations$sermons$method$ready$hi._(_root);
+	@override String get prayer => 'मेरी प्रार्थना';
+	@override String get prayerHint => 'हे प्रभु…';
+	@override String get review => 'मेरा संदेश फिर पढ़ो';
+	@override String get reviewOk => 'कुछ सुधारने को नहीं। वचन का प्रचार करो!';
+	@override late final _Translations$sermons$method$advices$hi advices = _Translations$sermons$method$advices$hi._(_root);
 }
 
 // Path: finances.envelopes
@@ -6121,6 +6210,129 @@ class _Translations$meditation$fire$fields$hi extends Translations$meditation$fi
 	@override String get ask => 'मैं माँगता हूँ…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$hi extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$hi expository = _Translations$sermons$method$kinds$expository$hi._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$hi textual = _Translations$sermons$method$kinds$textual$hi._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$hi topical = _Translations$sermons$method$kinds$topical$hi._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$hi extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$hi text = _Translations$sermons$method$steps$text$hi._(_root);
+	@override late final _Translations$sermons$method$steps$study$hi study = _Translations$sermons$method$steps$study$hi._(_root);
+	@override late final _Translations$sermons$method$steps$truth$hi truth = _Translations$sermons$method$steps$truth$hi._(_root);
+	@override late final _Translations$sermons$method$steps$outline$hi outline = _Translations$sermons$method$steps$outline$hi._(_root);
+	@override late final _Translations$sermons$method$steps$develop$hi develop = _Translations$sermons$method$steps$develop$hi._(_root);
+	@override late final _Translations$sermons$method$steps$close$hi close = _Translations$sermons$method$steps$close$hi._(_root);
+	@override late final _Translations$sermons$method$steps$pray$hi pray = _Translations$sermons$method$steps$pray$hi._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$hi extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'कौन?';
+	@override String get whoHint => 'कौन बोलता है, किससे, किसके बारे में?';
+	@override String get what => 'क्या?';
+	@override String get whatHint => 'क्या होता है, क्या कहा जाता है?';
+	@override String get when => 'कब?';
+	@override String get whenHint => 'किसके बाद, किससे पहले?';
+	@override String get where => 'कहाँ?';
+	@override String get whereHint => 'किस जगह, और इससे क्या फ़र्क पड़ता है?';
+	@override String get why => 'क्यों?';
+	@override String get whyHint => 'किस कारण, किस उद्देश्य से?';
+	@override String get how => 'कैसे?';
+	@override String get howHint => 'किस तरीके से, किस साधन से?';
+	@override String get words => 'शब्द';
+	@override String get wordsHint => 'जो मायने रखते हैं, जो दोहराए जाते हैं';
+	@override String get context => 'संदर्भ';
+	@override String get contextHint => 'पहले, बाद, इतिहास, रीति-रिवाज';
+	@override String get bible => 'बाइबल इस पर क्या कहती है';
+	@override String get bibleHint => 'मुख्य अंश, और हर एक क्या जोड़ता है';
+	@override String get contrast => 'तुलना करो';
+	@override String get contrastHint => 'यह विषय किससे मिलता है, किसके विपरीत है?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$hi extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'वाक्य';
+	@override String get textHint => 'एक छोटा वाक्य, एक विचार';
+	@override String get explanation => 'व्याख्या';
+	@override String get explanationHint => 'पाठ क्या कहना चाहता है';
+	@override String get argument => 'तर्क';
+	@override String get argumentHint => 'जो दिखाए कि यह सच है';
+	@override String get quote => 'उद्धरण';
+	@override String get quoteHint => 'किसी और के शब्द, उनके नाम के साथ';
+	@override String get illustration => 'दृष्टांत';
+	@override String get illustrationHint => 'एक चित्र, तथ्य या छोटी कहानी';
+	@override String get application => 'लागूकरण';
+	@override String get applicationHint => 'इससे हमारे जीवन में क्या बदलता है';
+	@override String get recap => 'सार-दोहराव';
+	@override String get recapHint => 'तुम्हारे बिंदु, थोड़े शब्दों में फिर से';
+	@override String get motivation => 'प्रेरणा';
+	@override String get motivationHint => 'जो परमेश्वर को जवाब देने की चाह जगाए';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$hi extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'मैंने इस संदेश और सुनने वालों के लिए प्रार्थना की है।';
+	@override String get lived => 'इस संदेश ने मुझसे बात की है, मैं इसे अमल में ला रहा हूँ।';
+	@override String get people => 'मैं जानता हूँ कि किससे बोलूँगा और वे किससे गुज़र रहे हैं।';
+	@override String get spirit => 'मेरा भरोसा पवित्र आत्मा पर है, अपनी ताकत पर नहीं।';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$hi extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'पाठ-आधारित संदेश छोटे पाठ से शुरू होता है, ज़्यादा से ज़्यादा तीन पद। इस अंश के लिए व्याख्यात्मक चुनो।';
+	@override String get textShort => 'व्याख्यात्मक संदेश को कम से कम चार पदों का अंश चाहिए।';
+	@override String propositionLong({required Object max}) => 'तुम्हारी मुख्य बात लंबी है: उसे ज़्यादा से ज़्यादा ${max} शब्दों तक लाओ।';
+	@override String get propositionQuestion => 'तुम्हारी मुख्य बात सवाल पूछती है: इसके बजाय एक सत्य कहो।';
+	@override String get propositionSeveral => 'मुख्य बात में एक ही वाक्य रखो, यानी एक ही विचार।';
+	@override String get keywordVague => 'यह मुख्य शब्द धुंधला है: ऐसा चुनो जो बताए कि तुम्हारे बिंदु क्या हैं।';
+	@override String get keywordMissing => 'तुम्हारे संक्रमण वाक्य में मुख्य शब्द नहीं है।';
+	@override String get pointsFew => 'मुख्य बात को थामने के लिए कम से कम दो बिंदु चाहिए।';
+	@override String get pointsMany => 'सात से ज़्यादा बिंदु याद नहीं रहते: उन्हें मिला दो।';
+	@override String subpointsMany({required Object points}) => 'चार से ज़्यादा उप-बिंदु: ${points}';
+	@override String supportMissing({required Object points}) => 'सहायक वचन के बिना: ${points}';
+	@override String pointEmpty({required Object points}) => 'अभी विस्तार नहीं हुआ: ${points}';
+	@override String noExplanation({required Object points}) => 'व्याख्या के बिना: ${points}';
+	@override String noIllustration({required Object points}) => 'दृष्टांत के बिना: ${points}';
+	@override String noApplication({required Object points}) => 'लागूकरण के बिना: ${points}';
+	@override String unbalanced({required Object points}) => 'बाकियों से बहुत लंबे: ${points}';
+	@override String get introductionLong => 'तुम्हारा परिचय लंबा है: विषय पर जल्दी आओ।';
+	@override String get conclusionLong => 'तुम्हारा निष्कर्ष लंबा है: कुछ वाक्य काफ़ी हैं।';
+	@override String get titleLong => 'तुम्हारा शीर्षक लंबा है: ज़्यादा से ज़्यादा दस शब्द बेहतर याद रहते हैं।';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$hi extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$hi._(TranslationsHi root) : this._root = root, super.internal(root);
@@ -6865,6 +7077,194 @@ class _Translations$tour$steps$notificationsInbox$hi extends Translations$tour$s
 	// Translations
 	@override String get title => 'घोषणाएँ';
 	@override String get text => 'तुम्हारे अगुवों की खबरें यहाँ आती हैं, उनकी तस्वीरों और PDF के साथ।';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$hi extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'व्याख्यात्मक संदेश';
+	@override String get text => 'चार या उससे ज़्यादा पदों का अंश समझाओ। तुम्हारे बिंदु और उनकी बातें सब उसी से आती हैं।';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$hi extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'पाठ-आधारित संदेश';
+	@override String get text => 'एक छोटे पाठ से शुरू करो, ज़्यादा से ज़्यादा तीन पद। उसके शब्द बिंदु देते हैं, बाकी बाइबल उन पर रोशनी डालती है।';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$hi extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'विषय-आधारित संदेश';
+	@override String get text => 'बाइबल के किसी विषय से शुरू करो। हर बिंदु एक वचन पर टिका हो, अक्सर कहीं और से।';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$hi extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'वचन चुनो';
+	@override String get why => 'परमेश्वर से पूछो कि वह सुनने वालों से क्या कहना चाहता है।';
+	@override List<String> get tips => [
+		'चुनने से पहले प्रार्थना करो: तुम उसका संदेश ले जा रहे हो, अपना नहीं।',
+		'जो वहाँ होंगे उन्हें याद करो: उनकी खुशियाँ, संघर्ष, सवाल और वह अवसर जो उन्हें इकट्ठा करता है।',
+		'पूरा अंश लो, जो अपने विचार को अंत तक पहुँचाता हो।',
+		'कई बातें छूने से बेहतर है एक विचार अच्छी तरह कहना।',
+	];
+	@override List<String> get example => [
+		'साल के अंत की आराधना, वे परिवार जिन्होंने परमेश्वर को काम करते देखा।',
+		'पाठ: लूका 17:11-19, दस कोढ़ी।',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$hi extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'वचन का अध्ययन करो';
+	@override String get why => 'प्रचार का तरीका खोजने से पहले देखो कि वचन क्या कहता है।';
+	@override List<String> get tips => [
+		'अंश को कई बार पढ़ो, उसके पहले और बाद की बातों के साथ।',
+		'उससे छह सवाल पूछो: कौन, क्या, कब, कहाँ, क्यों, कैसे।',
+		'अर्थ रखने वाले और बार-बार आने वाले शब्द नोट करो।',
+		'बाइबल को बाइबल समझाने दो: उसी बात पर बोलने वाले वचन खोजो।',
+		'सब कुछ लिखो। फिर चुनना कि तुम्हारे संदेश के काम का क्या है।',
+	];
+	@override List<String> get example => [
+		'कौन: दस कोढ़ी, जिनमें एक सामरी, और यीशु।',
+		'क्या: वे पुकारते हैं, आज्ञा मानते हैं, शुद्ध होते हैं; केवल एक लौटता है।',
+		'संदर्भ: कोढ़ी अपने परिवार और आराधना से दूर रहता था।',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$hi extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'मुख्य सत्य खोजो';
+	@override String get why => 'एक संदेश एक ही बड़ा सत्य लेकर चलता है। बाकी सब उसी से निकलता है।';
+	@override List<String> get tips => [
+		'विषय: अंश किस बारे में है? पूरक: वह उसके बारे में क्या कहता है?',
+		'दोनों को एक वाक्य में जोड़ो: यही पाठ का विचार है।',
+		'उससे अपनी मुख्य बात निकालो: वह सत्य जो यह पाठ हर समय, हर किसी से कहता है।',
+		'उसे वर्तमान काल में एक सरल कथन के रूप में लिखो, न आदेश, न सवाल।',
+		'उसमें न जगह लाओ न नाम, सिवाय परमेश्वर के, और अभी अपने बिंदु मत बताओ।',
+	];
+	@override List<String> get example => [
+		'विषय: चंगे हुए मनुष्य का रास्ता। पूरक: वह पुकार से आराधना तक जाता है।',
+		'पाठ का विचार: दस कोढ़ी यीशु को पुकारते हैं और शुद्ध होते हैं, पर केवल एक उसकी आराधना करने लौटता है।',
+		'मुख्य बात: पाया हुआ अनुग्रह हमें देने वाले की आराधना की ओर ले जाता है।',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$hi extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'रूपरेखा बनाओ';
+	@override String get why => 'अपनी मुख्य बात से एक सवाल पूछो: तुम्हारे बिंदु उसके जवाब हैं।';
+	@override List<String> get tips => [
+		'एक सटीक मुख्य शब्द चुनो जो हर बिंदु पर बैठे। “बातें” कभी नहीं।',
+		'उसे उस वाक्य में रखो जो मुख्य बात से पहले बिंदु तक ले जाता है।',
+		'कम से कम दो बिंदु, ज़्यादा से ज़्यादा सात; तीन से पाँच लगभग हमेशा काफ़ी हैं।',
+		'हर बिंदु में एक ही विचार हो, दूसरों से अलग, और संदेश को आगे बढ़ाए।',
+		'उन्हें एक जैसा रूप दो: वे आसानी से याद रहेंगे।',
+		'उप-बिंदु अपने बिंदु से निकालो, ज़्यादा से ज़्यादा तीन या चार।',
+	];
+	@override List<String> get example => [
+		'सवाल: अनुग्रह हमें आराधना तक कैसे ले जाता है?',
+		'मुख्य शब्द: कदम। संक्रमण: यह वृत्तांत हमें तीन कदम चलने को कहता है।',
+		'I. अपनी दुर्दशा में यीशु को पुकारना। II. देखने से पहले उसके वचन को मानना। III. लौटकर उसकी महिमा करना।',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$hi extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'विस्तार दो';
+	@override String get why => 'हर बिंदु को वह दो जिससे वह समझा, माना और जिया जाए।';
+	@override List<String> get tips => [
+		'पहले समझाओ: संदर्भ, शब्द, रीति-रिवाज, दूसरे वचन।',
+		'बाइबल, तर्क और भरोसेमंद गवाही से साबित करो।',
+		'कम उद्धरण दो, छोटे और सही, और बताओ किसके हैं।',
+		'रोशनी डालने के लिए दृष्टांत दो: साफ़, सच्चा, छोटा चित्र, आम तौर पर हर बिंदु पर एक।',
+		'आज के जीवन पर ठीक-ठीक लागू करो, “तुम” के बजाय “हम” कहो।',
+		'जो अच्छा है पर मुख्य बात के काम का नहीं, उसे हटा दो।',
+	];
+	@override List<String> get example => [
+		'व्याख्या: सबसे दूर, कोढ़ियों के पास बस उनकी आवाज़ बची थी।',
+		'दृष्टांत: रात में रोता बच्चा जानता है कि वह किसे पुकार रहा है।',
+		'लागूकरण: हम अब भी यीशु से कौन-सी दुर्दशा छिपाते हैं?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$hi extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'निष्कर्ष, परिचय, शीर्षक';
+	@override String get why => 'तुम्हारा संदेश बन गया: अब तुम जानते हो कि उसे कैसे खत्म करो, शुरू करो और नाम दो।';
+	@override List<String> get tips => [
+		'पहले निष्कर्ष। यही शिखर है: कुछ नया नहीं, कुछ वाक्य जो सार दें, दिल छुएँ और जवाब के लिए बुलाएँ।',
+		'अपने आख़िरी शब्द ध्यान से चुनो, और बात पूरी होते ही रुक जाओ।',
+		'फिर परिचय। छोटा, जो रुचि जगाए और मुख्य बात तक ले जाए।',
+		'छोटे वाक्य लिखो, हर पंक्ति में एक विचार।',
+		'शीर्षक सबसे आख़िर में: छोटा, वचन के प्रति सच्चा, जीवन के करीब, परमेश्वर के वचन के योग्य।',
+	];
+	@override List<String> get example => [
+		'निष्कर्ष: दस ने पुकारा, दस शुद्ध हुए, केवल एक लौटा। क्या हम लौटेंगे?',
+		'परिचय: बच्चा “कृपया” कहना जल्दी सीखता है, “धन्यवाद” कहना धीरे।',
+		'शीर्षक: बाकी नौ कहाँ हैं?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$hi extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$hi._(TranslationsHi root) : this._root = root, super.internal(root);
+
+	final TranslationsHi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'प्रार्थना करो और तैयार हो';
+	@override String get why => 'तुम्हारी रूपरेखा तैयार है। अब उसे ले जाने वाले को तैयार होना है।';
+	@override List<String> get tips => [
+		'पहले इस संदेश को खुद से बोलने दो, और उसे मानो।',
+		'सुनने वालों के लिए प्रार्थना करो, जानते हो तो नाम लेकर।',
+		'अपनी रूपरेखा तब तक पढ़ो जब तक नज़र उठाकर बोल न सको।',
+		'सादगी से बोलो, अपने शब्दों में।',
+	];
 }
 
 /// The flat map containing all translations for locale <hi>.
@@ -9360,21 +9760,216 @@ extension on TranslationsHi {
 			'sermons.title' => 'मेरे उपदेश',
 			'sermons.add' => 'नया उपदेश',
 			'sermons.search' => 'उपदेश खोजो…',
-			'sermons.empty' => 'अपना अगला संदेश यहाँ तैयार करो: रूपरेखा, वचन और नोट्स। फिर इसे अपने फ़ोन से सुनाओ।',
+			'sermons.empty' => 'अपना अगला संदेश यहाँ कदम-दर-कदम तैयार करो: वचन चुनने से लेकर मंच तक।',
 			'sermons.none' => 'कोई उपदेश नहीं मिला।',
 			'sermons.untitled' => 'बिना शीर्षक',
-			'sermons.starts.title' => 'इससे शुरू करो',
-			'sermons.starts.message' => 'तीन बिंदुओं का संदेश',
-			'sermons.starts.study' => 'बाइबल अध्ययन',
+			'sermons.starts.title' => 'तुम कौन-सा संदेश तैयार कर रहे हो?',
+			'sermons.starts.advised' => 'सुझाया गया',
 			'sermons.starts.blank' => 'खाली पन्ना',
-			'sermons.outline.intro' => 'परिचय',
-			'sermons.outline.first' => 'पहला बिंदु',
-			'sermons.outline.second' => 'दूसरा बिंदु',
-			'sermons.outline.third' => 'तीसरा बिंदु',
-			'sermons.outline.conclusion' => 'निष्कर्ष और बुलाहट',
-			'sermons.outline.says' => 'वचन क्या कहता है',
-			'sermons.outline.means' => 'इसका क्या अर्थ है',
-			'sermons.outline.changes' => 'यह हमारे लिए क्या बदलता है',
+			'sermons.starts.blankText' => 'खुलकर लिखो, बिना किसी चरण के।',
+			'sermons.method.kinds.expository.name' => 'व्याख्यात्मक संदेश',
+			'sermons.method.kinds.expository.text' => 'चार या उससे ज़्यादा पदों का अंश समझाओ। तुम्हारे बिंदु और उनकी बातें सब उसी से आती हैं।',
+			'sermons.method.kinds.textual.name' => 'पाठ-आधारित संदेश',
+			'sermons.method.kinds.textual.text' => 'एक छोटे पाठ से शुरू करो, ज़्यादा से ज़्यादा तीन पद। उसके शब्द बिंदु देते हैं, बाकी बाइबल उन पर रोशनी डालती है।',
+			'sermons.method.kinds.topical.name' => 'विषय-आधारित संदेश',
+			'sermons.method.kinds.topical.text' => 'बाइबल के किसी विषय से शुरू करो। हर बिंदु एक वचन पर टिका हो, अक्सर कहीं और से।',
+			'sermons.method.prepare' => 'तैयारी',
+			'sermons.method.plan' => 'मेरी रूपरेखा',
+			'sermons.method.planEmpty' => 'तुम्हारी रूपरेखा यहाँ कदम-दर-कदम लिखी जाएगी।',
+			'sermons.method.credit' => 'James Braga की पद्धति पर आधारित, “How to Prepare Bible Messages”।',
+			'sermons.method.help' => 'कैसे करें',
+			'sermons.method.example' => 'उदाहरण',
+			'sermons.method.advice' => 'सुझाव',
+			'sermons.method.steps.text.title' => 'वचन चुनो',
+			'sermons.method.steps.text.why' => 'परमेश्वर से पूछो कि वह सुनने वालों से क्या कहना चाहता है।',
+			'sermons.method.steps.text.tips.0' => 'चुनने से पहले प्रार्थना करो: तुम उसका संदेश ले जा रहे हो, अपना नहीं।',
+			'sermons.method.steps.text.tips.1' => 'जो वहाँ होंगे उन्हें याद करो: उनकी खुशियाँ, संघर्ष, सवाल और वह अवसर जो उन्हें इकट्ठा करता है।',
+			'sermons.method.steps.text.tips.2' => 'पूरा अंश लो, जो अपने विचार को अंत तक पहुँचाता हो।',
+			'sermons.method.steps.text.tips.3' => 'कई बातें छूने से बेहतर है एक विचार अच्छी तरह कहना।',
+			'sermons.method.steps.text.example.0' => 'साल के अंत की आराधना, वे परिवार जिन्होंने परमेश्वर को काम करते देखा।',
+			'sermons.method.steps.text.example.1' => 'पाठ: लूका 17:11-19, दस कोढ़ी।',
+			'sermons.method.steps.study.title' => 'वचन का अध्ययन करो',
+			'sermons.method.steps.study.why' => 'प्रचार का तरीका खोजने से पहले देखो कि वचन क्या कहता है।',
+			'sermons.method.steps.study.tips.0' => 'अंश को कई बार पढ़ो, उसके पहले और बाद की बातों के साथ।',
+			'sermons.method.steps.study.tips.1' => 'उससे छह सवाल पूछो: कौन, क्या, कब, कहाँ, क्यों, कैसे।',
+			'sermons.method.steps.study.tips.2' => 'अर्थ रखने वाले और बार-बार आने वाले शब्द नोट करो।',
+			'sermons.method.steps.study.tips.3' => 'बाइबल को बाइबल समझाने दो: उसी बात पर बोलने वाले वचन खोजो।',
+			'sermons.method.steps.study.tips.4' => 'सब कुछ लिखो। फिर चुनना कि तुम्हारे संदेश के काम का क्या है।',
+			'sermons.method.steps.study.example.0' => 'कौन: दस कोढ़ी, जिनमें एक सामरी, और यीशु।',
+			'sermons.method.steps.study.example.1' => 'क्या: वे पुकारते हैं, आज्ञा मानते हैं, शुद्ध होते हैं; केवल एक लौटता है।',
+			'sermons.method.steps.study.example.2' => 'संदर्भ: कोढ़ी अपने परिवार और आराधना से दूर रहता था।',
+			'sermons.method.steps.truth.title' => 'मुख्य सत्य खोजो',
+			'sermons.method.steps.truth.why' => 'एक संदेश एक ही बड़ा सत्य लेकर चलता है। बाकी सब उसी से निकलता है।',
+			'sermons.method.steps.truth.tips.0' => 'विषय: अंश किस बारे में है? पूरक: वह उसके बारे में क्या कहता है?',
+			'sermons.method.steps.truth.tips.1' => 'दोनों को एक वाक्य में जोड़ो: यही पाठ का विचार है।',
+			'sermons.method.steps.truth.tips.2' => 'उससे अपनी मुख्य बात निकालो: वह सत्य जो यह पाठ हर समय, हर किसी से कहता है।',
+			'sermons.method.steps.truth.tips.3' => 'उसे वर्तमान काल में एक सरल कथन के रूप में लिखो, न आदेश, न सवाल।',
+			'sermons.method.steps.truth.tips.4' => 'उसमें न जगह लाओ न नाम, सिवाय परमेश्वर के, और अभी अपने बिंदु मत बताओ।',
+			'sermons.method.steps.truth.example.0' => 'विषय: चंगे हुए मनुष्य का रास्ता। पूरक: वह पुकार से आराधना तक जाता है।',
+			'sermons.method.steps.truth.example.1' => 'पाठ का विचार: दस कोढ़ी यीशु को पुकारते हैं और शुद्ध होते हैं, पर केवल एक उसकी आराधना करने लौटता है।',
+			'sermons.method.steps.truth.example.2' => 'मुख्य बात: पाया हुआ अनुग्रह हमें देने वाले की आराधना की ओर ले जाता है।',
+			'sermons.method.steps.outline.title' => 'रूपरेखा बनाओ',
+			'sermons.method.steps.outline.why' => 'अपनी मुख्य बात से एक सवाल पूछो: तुम्हारे बिंदु उसके जवाब हैं।',
+			'sermons.method.steps.outline.tips.0' => 'एक सटीक मुख्य शब्द चुनो जो हर बिंदु पर बैठे। “बातें” कभी नहीं।',
+			'sermons.method.steps.outline.tips.1' => 'उसे उस वाक्य में रखो जो मुख्य बात से पहले बिंदु तक ले जाता है।',
+			'sermons.method.steps.outline.tips.2' => 'कम से कम दो बिंदु, ज़्यादा से ज़्यादा सात; तीन से पाँच लगभग हमेशा काफ़ी हैं।',
+			'sermons.method.steps.outline.tips.3' => 'हर बिंदु में एक ही विचार हो, दूसरों से अलग, और संदेश को आगे बढ़ाए।',
+			'sermons.method.steps.outline.tips.4' => 'उन्हें एक जैसा रूप दो: वे आसानी से याद रहेंगे।',
+			'sermons.method.steps.outline.tips.5' => 'उप-बिंदु अपने बिंदु से निकालो, ज़्यादा से ज़्यादा तीन या चार।',
+			'sermons.method.steps.outline.example.0' => 'सवाल: अनुग्रह हमें आराधना तक कैसे ले जाता है?',
+			'sermons.method.steps.outline.example.1' => 'मुख्य शब्द: कदम। संक्रमण: यह वृत्तांत हमें तीन कदम चलने को कहता है।',
+			'sermons.method.steps.outline.example.2' => 'I. अपनी दुर्दशा में यीशु को पुकारना। II. देखने से पहले उसके वचन को मानना। III. लौटकर उसकी महिमा करना।',
+			'sermons.method.steps.develop.title' => 'विस्तार दो',
+			'sermons.method.steps.develop.why' => 'हर बिंदु को वह दो जिससे वह समझा, माना और जिया जाए।',
+			'sermons.method.steps.develop.tips.0' => 'पहले समझाओ: संदर्भ, शब्द, रीति-रिवाज, दूसरे वचन।',
+			'sermons.method.steps.develop.tips.1' => 'बाइबल, तर्क और भरोसेमंद गवाही से साबित करो।',
+			'sermons.method.steps.develop.tips.2' => 'कम उद्धरण दो, छोटे और सही, और बताओ किसके हैं।',
+			'sermons.method.steps.develop.tips.3' => 'रोशनी डालने के लिए दृष्टांत दो: साफ़, सच्चा, छोटा चित्र, आम तौर पर हर बिंदु पर एक।',
+			'sermons.method.steps.develop.tips.4' => 'आज के जीवन पर ठीक-ठीक लागू करो, “तुम” के बजाय “हम” कहो।',
+			'sermons.method.steps.develop.tips.5' => 'जो अच्छा है पर मुख्य बात के काम का नहीं, उसे हटा दो।',
+			'sermons.method.steps.develop.example.0' => 'व्याख्या: सबसे दूर, कोढ़ियों के पास बस उनकी आवाज़ बची थी।',
+			'sermons.method.steps.develop.example.1' => 'दृष्टांत: रात में रोता बच्चा जानता है कि वह किसे पुकार रहा है।',
+			'sermons.method.steps.develop.example.2' => 'लागूकरण: हम अब भी यीशु से कौन-सी दुर्दशा छिपाते हैं?',
+			'sermons.method.steps.close.title' => 'निष्कर्ष, परिचय, शीर्षक',
+			'sermons.method.steps.close.why' => 'तुम्हारा संदेश बन गया: अब तुम जानते हो कि उसे कैसे खत्म करो, शुरू करो और नाम दो।',
+			'sermons.method.steps.close.tips.0' => 'पहले निष्कर्ष। यही शिखर है: कुछ नया नहीं, कुछ वाक्य जो सार दें, दिल छुएँ और जवाब के लिए बुलाएँ।',
+			'sermons.method.steps.close.tips.1' => 'अपने आख़िरी शब्द ध्यान से चुनो, और बात पूरी होते ही रुक जाओ।',
+			'sermons.method.steps.close.tips.2' => 'फिर परिचय। छोटा, जो रुचि जगाए और मुख्य बात तक ले जाए।',
+			'sermons.method.steps.close.tips.3' => 'छोटे वाक्य लिखो, हर पंक्ति में एक विचार।',
+			'sermons.method.steps.close.tips.4' => 'शीर्षक सबसे आख़िर में: छोटा, वचन के प्रति सच्चा, जीवन के करीब, परमेश्वर के वचन के योग्य।',
+			'sermons.method.steps.close.example.0' => 'निष्कर्ष: दस ने पुकारा, दस शुद्ध हुए, केवल एक लौटा। क्या हम लौटेंगे?',
+			'sermons.method.steps.close.example.1' => 'परिचय: बच्चा “कृपया” कहना जल्दी सीखता है, “धन्यवाद” कहना धीरे।',
+			'sermons.method.steps.close.example.2' => 'शीर्षक: बाकी नौ कहाँ हैं?',
+			'sermons.method.steps.pray.title' => 'प्रार्थना करो और तैयार हो',
+			'sermons.method.steps.pray.why' => 'तुम्हारी रूपरेखा तैयार है। अब उसे ले जाने वाले को तैयार होना है।',
+			'sermons.method.steps.pray.tips.0' => 'पहले इस संदेश को खुद से बोलने दो, और उसे मानो।',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'सुनने वालों के लिए प्रार्थना करो, जानते हो तो नाम लेकर।',
+			'sermons.method.steps.pray.tips.2' => 'अपनी रूपरेखा तब तक पढ़ो जब तक नज़र उठाकर बोल न सको।',
+			'sermons.method.steps.pray.tips.3' => 'सादगी से बोलो, अपने शब्दों में।',
+			'sermons.method.kind' => 'संदेश का प्रकार',
+			'sermons.method.audience' => 'किसके लिए, किस अवसर पर?',
+			'sermons.method.audienceHint' => 'कौन होंगे, वे किससे गुज़र रहे हैं',
+			'sermons.method.text' => 'पाठ',
+			'sermons.method.chooseText' => 'अंश चुनो',
+			'sermons.method.topic' => 'बाइबल का विषय',
+			'sermons.method.topicHint' => 'जैसे: परमेश्वर की क्षमा',
+			'sermons.method.details' => 'कहाँ, कब, कितनी देर?',
+			'sermons.method.study.who' => 'कौन?',
+			'sermons.method.study.whoHint' => 'कौन बोलता है, किससे, किसके बारे में?',
+			'sermons.method.study.what' => 'क्या?',
+			'sermons.method.study.whatHint' => 'क्या होता है, क्या कहा जाता है?',
+			'sermons.method.study.when' => 'कब?',
+			'sermons.method.study.whenHint' => 'किसके बाद, किससे पहले?',
+			'sermons.method.study.where' => 'कहाँ?',
+			'sermons.method.study.whereHint' => 'किस जगह, और इससे क्या फ़र्क पड़ता है?',
+			'sermons.method.study.why' => 'क्यों?',
+			'sermons.method.study.whyHint' => 'किस कारण, किस उद्देश्य से?',
+			'sermons.method.study.how' => 'कैसे?',
+			'sermons.method.study.howHint' => 'किस तरीके से, किस साधन से?',
+			'sermons.method.study.words' => 'शब्द',
+			'sermons.method.study.wordsHint' => 'जो मायने रखते हैं, जो दोहराए जाते हैं',
+			'sermons.method.study.context' => 'संदर्भ',
+			'sermons.method.study.contextHint' => 'पहले, बाद, इतिहास, रीति-रिवाज',
+			'sermons.method.study.bible' => 'बाइबल इस पर क्या कहती है',
+			'sermons.method.study.bibleHint' => 'मुख्य अंश, और हर एक क्या जोड़ता है',
+			'sermons.method.study.contrast' => 'तुलना करो',
+			'sermons.method.study.contrastHint' => 'यह विषय किससे मिलता है, किसके विपरीत है?',
+			'sermons.method.related' => 'जुड़े हुए वचन',
+			'sermons.method.subject' => 'विषय',
+			'sermons.method.subjectHint' => 'यह अंश किस बारे में है?',
+			'sermons.method.complement' => 'पूरक',
+			'sermons.method.complementHint' => 'वह इस विषय के बारे में क्या कहता है?',
+			'sermons.method.idea' => 'पाठ का विचार',
+			'sermons.method.ideaHint' => 'विषय और पूरक एक वाक्य में',
+			'sermons.method.proposition' => 'मुख्य बात',
+			'sermons.method.propositionHint' => 'वह सत्य जो यह पाठ आज भी सबसे कहता है',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${max} में से ${n} शब्द', other: '${max} में से ${n} शब्द', ), 
+			'sermons.method.question' => 'प्रश्नवाचक वाक्य',
+			'sermons.method.questionHint' => 'क्यों? कैसे? कौन-से?',
+			'sermons.method.keyword' => 'मुख्य शब्द',
+			'sermons.method.keywordHint' => 'तुम्हारे सारे बिंदु क्या हैं',
+			'sermons.method.keywords.0' => 'कारण',
+			'sermons.method.keywords.1' => 'कदम',
+			'sermons.method.keywords.2' => 'सत्य',
+			'sermons.method.keywords.3' => 'सबक',
+			'sermons.method.keywords.4' => 'प्रतिज्ञाएँ',
+			'sermons.method.keywords.5' => 'शर्तें',
+			'sermons.method.keywords.6' => 'साधन',
+			'sermons.method.keywords.7' => 'प्रमाण',
+			'sermons.method.keywords.8' => 'चिह्न',
+			'sermons.method.keywords.9' => 'वजहें',
+			'sermons.method.keywords.10' => 'फल',
+			'sermons.method.keywords.11' => 'खतरे',
+			'sermons.method.keywords.12' => 'रुकावटें',
+			'sermons.method.keywords.13' => 'कर्तव्य',
+			'sermons.method.keywords.14' => 'उदाहरण',
+			'sermons.method.keywords.15' => 'ज़रूरतें',
+			'sermons.method.keywords.16' => 'विशेषाधिकार',
+			'sermons.method.keywords.17' => 'उत्तर',
+			'sermons.method.vagueWords.0' => 'बातें',
+			'sermons.method.vagueWords.1' => 'चीज़ें',
+			'sermons.method.vagueWords.2' => 'चीज़',
+			'sermons.method.vagueWords.3' => 'बिंदु',
+			'sermons.method.unity' => ({required Object word}) => 'एकता की जाँच: “${word}” — क्या तुम्हारे सारे बिंदु सच में यही हैं?',
+			'sermons.method.transition' => 'संक्रमण वाक्य',
+			'sermons.method.transitionHint' => 'पहले बिंदु तक ले जाता है, मुख्य शब्द के साथ',
+			'sermons.method.pointHint' => 'एक ही विचार, एक छोटे वाक्य में',
+			'sermons.method.subpoint' => 'उप-बिंदु',
+			'sermons.method.support' => 'सहायक वचन',
+			'sermons.method.addPoint' => 'बिंदु जोड़ो',
+			'sermons.method.up' => 'ऊपर',
+			'sermons.method.down' => 'नीचे',
+			'sermons.method.toPoint' => ({required Object n}) => '${n} की ओर संक्रमण',
+			'sermons.method.toConclusion' => 'निष्कर्ष की ओर संक्रमण',
+			'sermons.method.toHint' => 'मुख्य शब्द दोहराने वाला वाक्य',
+			'sermons.method.noPoints' => 'पहले “रूपरेखा बनाओ” चरण में अपने बिंदु लिखो।',
+			'sermons.method.introduction' => 'परिचय',
+			'sermons.method.conclusion' => 'निष्कर्ष',
+			'sermons.method.blocks.text' => 'वाक्य',
+			'sermons.method.blocks.textHint' => 'एक छोटा वाक्य, एक विचार',
+			'sermons.method.blocks.explanation' => 'व्याख्या',
+			'sermons.method.blocks.explanationHint' => 'पाठ क्या कहना चाहता है',
+			'sermons.method.blocks.argument' => 'तर्क',
+			'sermons.method.blocks.argumentHint' => 'जो दिखाए कि यह सच है',
+			'sermons.method.blocks.quote' => 'उद्धरण',
+			'sermons.method.blocks.quoteHint' => 'किसी और के शब्द, उनके नाम के साथ',
+			'sermons.method.blocks.illustration' => 'दृष्टांत',
+			'sermons.method.blocks.illustrationHint' => 'एक चित्र, तथ्य या छोटी कहानी',
+			'sermons.method.blocks.application' => 'लागूकरण',
+			'sermons.method.blocks.applicationHint' => 'इससे हमारे जीवन में क्या बदलता है',
+			'sermons.method.blocks.recap' => 'सार-दोहराव',
+			'sermons.method.blocks.recapHint' => 'तुम्हारे बिंदु, थोड़े शब्दों में फिर से',
+			'sermons.method.blocks.motivation' => 'प्रेरणा',
+			'sermons.method.blocks.motivationHint' => 'जो परमेश्वर को जवाब देने की चाह जगाए',
+			'sermons.method.ready.prayed' => 'मैंने इस संदेश और सुनने वालों के लिए प्रार्थना की है।',
+			'sermons.method.ready.lived' => 'इस संदेश ने मुझसे बात की है, मैं इसे अमल में ला रहा हूँ।',
+			'sermons.method.ready.people' => 'मैं जानता हूँ कि किससे बोलूँगा और वे किससे गुज़र रहे हैं।',
+			'sermons.method.ready.spirit' => 'मेरा भरोसा पवित्र आत्मा पर है, अपनी ताकत पर नहीं।',
+			'sermons.method.prayer' => 'मेरी प्रार्थना',
+			'sermons.method.prayerHint' => 'हे प्रभु…',
+			'sermons.method.review' => 'मेरा संदेश फिर पढ़ो',
+			'sermons.method.reviewOk' => 'कुछ सुधारने को नहीं। वचन का प्रचार करो!',
+			'sermons.method.advices.textLong' => 'पाठ-आधारित संदेश छोटे पाठ से शुरू होता है, ज़्यादा से ज़्यादा तीन पद। इस अंश के लिए व्याख्यात्मक चुनो।',
+			'sermons.method.advices.textShort' => 'व्याख्यात्मक संदेश को कम से कम चार पदों का अंश चाहिए।',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'तुम्हारी मुख्य बात लंबी है: उसे ज़्यादा से ज़्यादा ${max} शब्दों तक लाओ।',
+			'sermons.method.advices.propositionQuestion' => 'तुम्हारी मुख्य बात सवाल पूछती है: इसके बजाय एक सत्य कहो।',
+			'sermons.method.advices.propositionSeveral' => 'मुख्य बात में एक ही वाक्य रखो, यानी एक ही विचार।',
+			'sermons.method.advices.keywordVague' => 'यह मुख्य शब्द धुंधला है: ऐसा चुनो जो बताए कि तुम्हारे बिंदु क्या हैं।',
+			'sermons.method.advices.keywordMissing' => 'तुम्हारे संक्रमण वाक्य में मुख्य शब्द नहीं है।',
+			'sermons.method.advices.pointsFew' => 'मुख्य बात को थामने के लिए कम से कम दो बिंदु चाहिए।',
+			'sermons.method.advices.pointsMany' => 'सात से ज़्यादा बिंदु याद नहीं रहते: उन्हें मिला दो।',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'चार से ज़्यादा उप-बिंदु: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'सहायक वचन के बिना: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'अभी विस्तार नहीं हुआ: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'व्याख्या के बिना: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'दृष्टांत के बिना: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'लागूकरण के बिना: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'बाकियों से बहुत लंबे: ${points}',
+			'sermons.method.advices.introductionLong' => 'तुम्हारा परिचय लंबा है: विषय पर जल्दी आओ।',
+			'sermons.method.advices.conclusionLong' => 'तुम्हारा निष्कर्ष लंबा है: कुछ वाक्य काफ़ी हैं।',
+			'sermons.method.advices.titleLong' => 'तुम्हारा शीर्षक लंबा है: ज़्यादा से ज़्यादा दस शब्द बेहतर याद रहते हैं।',
 			'sermons.titleHint' => 'संदेश का शीर्षक',
 			'sermons.placeHint' => 'कहाँ? (वैकल्पिक)',
 			'sermons.pointHint' => 'इस भाग का शीर्षक',
@@ -9443,8 +10038,6 @@ extension on TranslationsHi {
 			'finances.envelopes.utilities' => 'बिल',
 			'finances.envelopes.leisure' => 'घूमना-फिरना',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'आय',
 			'finances.titheAhead' => 'दशमांश: पहले से दिया',
 			'finances.left' => ({required Object amount}) => '${amount} बाकी',
@@ -9764,6 +10357,8 @@ extension on TranslationsHi {
 			'finances.categoryWords.clothing.1' => 'वस्त्र',
 			'finances.categoryWords.clothing.2' => 'जूते',
 			'finances.categoryWords.leisure.0' => 'घूमना',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.leisure.1' => 'मनोरंजन',
 			'finances.categoryWords.leisure.2' => 'रेस्टोरेंट',
 			'finances.categoryWords.leisure.3' => 'सिनेमा',
@@ -9957,8 +10552,6 @@ extension on TranslationsHi {
 			'journey.steps.firstEncouragement.text' => 'किसी चेले को प्रोत्साहन का संदेश भेजो।',
 			'journey.daily.word' => 'बाइबल का एक अध्याय पढ़ो',
 			'journey.daily.meditation' => 'वचन पर मनन करो',
-			_ => null,
-		} ?? switch (path) {
 			'journey.daily.allDone' => 'चारों क़दम पूरे हुए। परमेश्वर के साथ तुम्हारा दिन शुभ हो!',
 			'journey.daily.done' => 'पूरा',
 			'journey.daily.steps' => ({required Object n}) => '4 में से ${n} क़दम',
@@ -10278,6 +10871,8 @@ extension on TranslationsHi {
 			'games.battles.fight' => 'लड़ो',
 			'games.battles.again' => 'फिर से लड़ो',
 			'games.battles.next' => 'अगली लड़ाई',
+			_ => null,
+		} ?? switch (path) {
 			'games.battles.map' => 'नक्शा देखो',
 			'games.battles.soon' => 'जल्द ही',
 			'games.battles.count' => ({required Object total, required Object n}) => '${total} में से ${n}',
@@ -10471,8 +11066,6 @@ extension on TranslationsHi {
 			'tour.steps.teachingsCategories.title' => 'विषय',
 			'tour.steps.teachingsCategories.text' => 'एक विषय से दूसरे पर जाओ; “डाउनलोड किए गए” तुम्हारे संदेशों को बिना नेटवर्क के सुनने के लिए रखता है।',
 			'tour.steps.ministryNations.title' => 'राष्ट्र',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.ministryNations.text' => 'उन राष्ट्रों का ग्लोब घुमाओ जहाँ यह कार्य मौजूद है, और हर एक के लिए प्रार्थना करो।',
 			'tour.steps.ministryLives.title' => 'हमारे संस्थापक और अगुवा',
 			'tour.steps.ministryLives.text' => 'उनका जीवन, उनकी मुख्य तिथियाँ और परमेश्वर ने उनके द्वारा क्या किया।',
@@ -10522,6 +11115,10 @@ extension on TranslationsHi {
 			'books.seeBook' => 'पुस्तक देखें',
 			'books.addReading' => 'मेरी पढ़ाई में जोड़ो',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('hi'))(n, one: '${n} पुस्तक', other: '${n} पुस्तकें', ), 
+			'emailNews.title' => 'ईमेल से समाचार',
+			'emailNews.signUp' => 'मैं ईमेल से आपके समाचार पाना चाहता/चाहती हूँ',
+			'emailNews.text' => 'कार्यक्रम, शिक्षाएँ, ऐप में नया क्या है। जब चाहो बंद कर दो।',
+			'emailNews.noAddress' => 'तुम्हारे खाते में कोई ईमेल पता नहीं है।',
 			_ => null,
 		};
 	}

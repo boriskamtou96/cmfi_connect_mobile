@@ -3202,24 +3202,282 @@
     "title": "Saarnani",
     "add": "Uusi saarna",
     "search": "Etsi saarnaa…",
-    "empty": "Valmistele seuraava sanomasi täällä: jäsentely, jakeet ja muistiinpanot. Saarnaa se sitten puhelimestasi.",
+    "empty": "Valmistele seuraava sanomasi täällä askel askeleelta: tekstin valinnasta saarnatuoliin.",
     "none": "Mikään saarna ei vastaa hakua.",
     "untitled": "Nimetön",
     "starts": {
-      "title": "Aloita",
-      "message": "Kolmen kohdan sanoma",
-      "study": "Raamatuntutkistelu",
-      "blank": "Tyhjä sivu"
+      "title": "Mitä sanomaa valmistelet?",
+      "advised": "Suositeltu",
+      "blank": "Tyhjä sivu",
+      "blankText": "Kirjoitat vapaasti, ilman vaiheita."
     },
-    "outline": {
-      "intro": "Johdanto",
-      "first": "Ensimmäinen kohta",
-      "second": "Toinen kohta",
-      "third": "Kolmas kohta",
-      "conclusion": "Päätös ja kutsu",
-      "says": "Mitä teksti sanoo",
-      "means": "Mitä se tarkoittaa",
-      "changes": "Mitä se muuttaa meissä"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Selittävä saarna",
+          "text": "Selität vähintään neljän jakeen tekstikohtaa. Kaikki kohtasi ja niiden yksityiskohdat nousevat siitä."
+        },
+        "textual": {
+          "name": "Tekstisaarna",
+          "text": "Lähdet lyhyestä tekstistä, enintään kolme jaetta. Sen sanat antavat kohtasi, muu Raamattu valaisee niitä."
+        },
+        "topical": {
+          "name": "Aihesaarna",
+          "text": "Lähdet raamatullisesta aiheesta. Jokainen kohta nojaa jakeeseen, usein muualta."
+        }
+      },
+      "prepare": "Valmistele",
+      "plan": "Jäsentelyni",
+      "planEmpty": "Jäsentelysi kirjoittuu tähän vaihe vaiheelta.",
+      "credit": "James Bragan menetelmän mukaan, ”How to Prepare Bible Messages”.",
+      "help": "Näin teet",
+      "example": "Esimerkki",
+      "advice": "Vinkit",
+      "steps": {
+        "text": {
+          "title": "Valitse teksti",
+          "why": "Kysy Jumalalta, mitä hän haluaa sanoa kuulijoillesi.",
+          "tips": [
+            "Rukoile ennen kuin valitset: viet hänen sanomaansa, et omaasi.",
+            "Ajattele paikalla olevia: heidän ilojaan, taistelujaan, kysymyksiään ja tilaisuutta, joka heidät kokoaa.",
+            "Ota kokonainen tekstikohta, joka vie ajatuksensa loppuun.",
+            "Parempi yksi ajatus hyvin sanottuna kuin monta vain sivuttuna."
+          ],
+          "example": [
+            "Vuoden viimeinen jumalanpalvelus, perheitä, jotka ovat nähneet Jumalan toimivan.",
+            "Teksti: Luuk. 17:11–19, kymmenen spitaalista."
+          ]
+        },
+        "study": {
+          "title": "Tutki tekstiä",
+          "why": "Etsi, mitä teksti sanoo, ennen kuin mietit, miten saarnaat sen.",
+          "tips": [
+            "Lue tekstikohta monta kertaa, sekä se, mitä on ennen ja jälkeen.",
+            "Esitä sille kuusi kysymystä: kuka, mitä, milloin, missä, miksi, miten.",
+            "Poimi merkitystä kantavat ja toistuvat sanat.",
+            "Anna Raamatun selittää Raamattua: etsi jakeita, jotka puhuvat samasta asiasta.",
+            "Kirjoita kaikki muistiin. Myöhemmin valitset, mikä palvelee sanomaasi."
+          ],
+          "example": [
+            "Kuka: kymmenen spitaalista, joukossa samarialainen, ja Jeesus.",
+            "Mitä: he huutavat, tottelevat ja paranevat; vain yksi palaa.",
+            "Asiayhteys: spitaalinen eli kaukana perheestään ja jumalanpalveluksesta."
+          ]
+        },
+        "truth": {
+          "title": "Löydä keskeinen totuus",
+          "why": "Sanoma kantaa yhtä suurta totuutta. Kaikki muu nousee siitä.",
+          "tips": [
+            "Aihe: mistä tekstikohta puhuu? Täydennys: mitä se sanoo siitä?",
+            "Yhdistä nämä yhdeksi lauseeksi: se on tekstin ajatus.",
+            "Johda siitä teesisi: totuus, jonka teksti sanoo kaikille kaikkina aikoina.",
+            "Kirjoita se preesensissä yhtenä yksinkertaisena väitelauseena, ilman käskyä tai kysymystä.",
+            "Älä mainitse paikkoja tai nimiä, paitsi Jumalan, äläkä vielä paljasta kohtiasi."
+          ],
+          "example": [
+            "Aihe: parantuneen miehen tie. Täydennys: se kulkee huudosta palvontaan.",
+            "Tekstin ajatus: kymmenen spitaalista huutaa Jeesusta ja paranee, vain yksi palaa palvomaan häntä.",
+            "Teesi: saatu armo johtaa meidät palvomaan sen antajaa."
+          ]
+        },
+        "outline": {
+          "title": "Rakenna jäsentely",
+          "why": "Esitä teesillesi kysymys: kohtasi ovat sen vastaukset.",
+          "tips": [
+            "Valitse tarkka avainsana, joka sopii kaikkiin kohtiisi. Ei koskaan ”asiat”.",
+            "Sijoita se lauseeseen, joka vie teesistä ensimmäiseen kohtaan.",
+            "Vähintään kaksi kohtaa, enintään seitsemän; kolmesta viiteen riittää lähes aina.",
+            "Jokainen kohta kantaa yhtä ajatusta, muista poikkeavaa, ja vie sanomaa eteenpäin.",
+            "Anna niille sama muoto: ne jäävät paremmin mieleen.",
+            "Johda alakohdat omasta kohdastaan, enintään kolme tai neljä."
+          ],
+          "example": [
+            "Kysymys: miten armo johtaa meidät palvontaan?",
+            "Avainsana: askeleet. Siirtymä: tämä kertomus vie meidät kolmen askeleen läpi.",
+            "I. Huutaa hätämme Jeesukselle. II. Totella hänen sanaansa ennen kuin näemme. III. Palata antamaan hänelle kunnia."
+          ]
+        },
+        "develop": {
+          "title": "Kehitä",
+          "why": "Anna jokaiselle kohdalle se, mitä sen ymmärtäminen, uskominen ja eläminen vaatii.",
+          "tips": [
+            "Selitä ensin: asiayhteys, sanat, tavat, muut jakeet.",
+            "Osoita se todeksi Raamatulla, perusteluilla, luotettavalla todistuksella.",
+            "Lainaa vähän, lyhyesti ja tarkasti, ja kerro, ketä.",
+            "Havainnollista valaistaksesi: selkeä, tosi, lyhyt kuva, yleensä yksi kohtaa kohti.",
+            "Sovella tämän päivän elämään täsmällisesti ja sano mieluummin ”me” kuin ”te”.",
+            "Poista se, mikä on hyvää mutta ei palvele teesiä."
+          ],
+          "example": [
+            "Selitys: kaukana kaikista spitaalisilla oli jäljellä vain äänensä.",
+            "Havainnollistus: yöllä huutava lapsi tietää, ketä kutsuu.",
+            "Sovellus: mitä hätää salaamme yhä Jeesukselta?"
+          ]
+        },
+        "close": {
+          "title": "Päätös, johdanto, otsikko",
+          "why": "Sanomasi on rakennettu: nyt tiedät, miten päätät, avaat ja nimeät sen.",
+          "tips": [
+            "Ensin päätös. Se on huippu: ei mitään uutta, muutama lause, jotka kokoavat, koskettavat ja kutsuvat vastaamaan.",
+            "Valitse viimeiset sanasi huolella ja lopeta, kun olet valmis.",
+            "Sitten johdanto. Lyhyt, herättää kiinnostuksen ja vie teesiin.",
+            "Kirjoita lyhyitä lauseita, yksi ajatus rivillä.",
+            "Otsikko viimeiseksi: lyhyt, tekstille uskollinen, elämänläheinen, Sanan arvoinen."
+          ],
+          "example": [
+            "Päätös: kymmenen huusi, kymmenen parani, yksi palasi. Palaammeko me?",
+            "Johdanto: lapsi oppii nopeasti sanomaan ”ole kiltti”, hitaammin ”kiitos”.",
+            "Otsikko: Missä ne muut yhdeksän ovat?"
+          ]
+        },
+        "pray": {
+          "title": "Rukoile ja valmistaudu",
+          "why": "Jäsentelysi on valmis. Vielä pitää valmistaa sen viejä.",
+          "tips": [
+            "Anna sanoman puhua ensin sinulle ja tottele sitä.",
+            "Rukoile kuulijoiden puolesta, nimeltä, jos tunnet heidät.",
+            "Lue jäsentelysi, kunnes voit nostaa katseesi siitä.",
+            "Puhu yksinkertaisesti, omin sanoin."
+          ]
+        }
+      },
+      "kind": "Saarnan tyyppi",
+      "audience": "Kenelle, missä tilaisuudessa?",
+      "audienceHint": "Keitä paikalla on ja mitä he elävät läpi",
+      "text": "Teksti",
+      "chooseText": "Valitse tekstikohta",
+      "topic": "Raamatullinen aihe",
+      "topicHint": "Esim. Jumalan anteeksianto",
+      "details": "Missä, milloin, kuinka kauan?",
+      "study": {
+        "who": "Kuka?",
+        "whoHint": "Kuka puhuu, kenelle, kenestä?",
+        "what": "Mitä?",
+        "whatHint": "Mitä tapahtuu, mitä sanotaan?",
+        "when": "Milloin?",
+        "whenHint": "Minkä jälkeen, ennen mitä?",
+        "where": "Missä?",
+        "whereHint": "Missä paikassa, ja mitä se muuttaa?",
+        "why": "Miksi?",
+        "whyHint": "Mistä syystä, mitä varten?",
+        "how": "Miten?",
+        "howHint": "Millä tavalla, millä keinolla?",
+        "words": "Sanat",
+        "wordsHint": "Painavat ja toistuvat",
+        "context": "Asiayhteys",
+        "contextHint": "Ennen, jälkeen, historia, tavat",
+        "bible": "Mitä Raamattu sanoo siitä",
+        "bibleHint": "Tärkeät kohdat ja mitä kukin tuo",
+        "contrast": "Vertaa",
+        "contrastHint": "Mitä aihe muistuttaa, mikä on sen vastakohta?"
+      },
+      "related": "Liittyvät jakeet",
+      "subject": "Aihe",
+      "subjectHint": "Mistä tämä tekstikohta puhuu?",
+      "complement": "Täydennys",
+      "complementHint": "Mitä se sanoo aiheesta?",
+      "idea": "Tekstin ajatus",
+      "ideaHint": "Aihe ja täydennys yhtenä lauseena",
+      "proposition": "Teesi",
+      "propositionHint": "Totuus, jonka teksti sanoo kaikille vielä tänäänkin",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} sana / {max}",
+        "other": "{n} sanaa / {max}"
+      },
+      "question": "Kysymyslause",
+      "questionHint": "Miksi? Miten? Mitkä?",
+      "keyword": "Avainsana",
+      "keywordHint": "Se, mitä kaikki kohtasi ovat",
+      "keywords": [
+        "syyt",
+        "askeleet",
+        "totuudet",
+        "opetukset",
+        "lupaukset",
+        "ehdot",
+        "keinot",
+        "todisteet",
+        "merkit",
+        "aiheuttajat",
+        "hedelmät",
+        "vaarat",
+        "esteet",
+        "velvollisuudet",
+        "esimerkit",
+        "tarpeet",
+        "etuoikeudet",
+        "vastaukset"
+      ],
+      "vagueWords": [
+        "asiat",
+        "asia",
+        "jutut",
+        "kohdat"
+      ],
+      "unity": "Yhtenäisyystesti: ovatko kaikki kohtasi todella ”{word}”?",
+      "transition": "Siirtymälause",
+      "transitionHint": "Se vie ensimmäiseen kohtaan, avainsanan kanssa",
+      "pointHint": "Yksi ajatus lyhyenä lauseena",
+      "subpoint": "Alakohta",
+      "support": "Tukijae",
+      "addPoint": "Lisää kohta",
+      "up": "Siirrä ylös",
+      "down": "Siirrä alas",
+      "toPoint": "Siirtymä kohtaan {n}",
+      "toConclusion": "Siirtymä päätökseen",
+      "toHint": "Lause, joka toistaa avainsanan",
+      "noPoints": "Kirjoita ensin kohtasi vaiheessa ”Rakenna jäsentely”.",
+      "introduction": "Johdanto",
+      "conclusion": "Päätös",
+      "blocks": {
+        "text": "Lause",
+        "textHint": "Lyhyt lause, yksi ajatus",
+        "explanation": "Selitys",
+        "explanationHint": "Mitä teksti tarkoittaa",
+        "argument": "Perustelu",
+        "argumentHint": "Mikä osoittaa sen todeksi",
+        "quote": "Lainaus",
+        "quoteHint": "Toisen sanat ja hänen nimensä",
+        "illustration": "Havainnollistus",
+        "illustrationHint": "Kuva, tosiasia, lyhyt kertomus",
+        "application": "Sovellus",
+        "applicationHint": "Mitä se muuttaa elämässämme",
+        "recap": "Kertaus",
+        "recapHint": "Kohtasi uudestaan muutamalla sanalla",
+        "motivation": "Kannustus",
+        "motivationHint": "Mikä saa haluamaan vastata Jumalalle"
+      },
+      "ready": {
+        "prayed": "Olen rukoillut tämän sanoman ja sen kuulijoiden puolesta.",
+        "lived": "Sanoma on puhunut minulle, ja elän sitä todeksi.",
+        "people": "Tiedän, kenelle puhun ja mitä he elävät läpi.",
+        "spirit": "Luotan Pyhään Henkeen, en omiin voimiini."
+      },
+      "prayer": "Rukoukseni",
+      "prayerHint": "Herra…",
+      "review": "Tarkista sanomani",
+      "reviewOk": "Ei huomautettavaa. Saarnaa sanaa!",
+      "advices": {
+        "textLong": "Tekstisaarna lähtee lyhyestä tekstistä, enintään kolme jaetta. Valitse tälle kohdalle mieluummin selittävä saarna.",
+        "textShort": "Selittävä saarna vaatii vähintään neljän jakeen tekstikohdan.",
+        "propositionLong": "Teesisi on pitkä: lyhennä se enintään {max} sanaan.",
+        "propositionQuestion": "Teesisi on kysymys: väitä mieluummin jokin totuus.",
+        "propositionSeveral": "Pidä teesi yhtenä lauseena, siis yhtenä ajatuksena.",
+        "keywordVague": "Avainsana on epämääräinen: valitse sellainen, joka kertoo, mitä kohtasi ovat.",
+        "keywordMissing": "Siirtymälauseessasi ei ole avainsanaa.",
+        "pointsFew": "Teesin tueksi tarvitaan vähintään kaksi kohtaa.",
+        "pointsMany": "Yli seitsemää kohtaa ei muisteta: yhdistele niitä.",
+        "subpointsMany": "Yli neljä alakohtaa: {points}",
+        "supportMissing": "Ilman tukijaetta: {points}",
+        "pointEmpty": "Ei vielä kehitetty: {points}",
+        "noExplanation": "Ilman selitystä: {points}",
+        "noIllustration": "Ilman havainnollistusta: {points}",
+        "noApplication": "Ilman sovellusta: {points}",
+        "unbalanced": "Paljon muita pidempi: {points}",
+        "introductionLong": "Johdantosi on pitkä: mene nopeammin asiaan.",
+        "conclusionLong": "Päätöksesi on pitkä: muutama lause riittää.",
+        "titleLong": "Otsikkosi on pitkä: enintään kymmenen sanaa jää paremmin mieleen."
+      }
     },
     "titleHint": "Sanoman otsikko",
     "placeHint": "Missä? (valinnainen)",
@@ -4782,5 +5040,11 @@
       "one": "{n} kirja",
       "other": "{n} kirjaa"
     }
+  },
+  "emailNews": {
+    "title": "Uutiset sähköpostilla",
+    "signUp": "Haluan saada uutisenne sähköpostilla",
+    "text": "Tapahtumat, opetukset, sovelluksen uutuudet. Voit lopettaa milloin haluat.",
+    "noAddress": "Tililläsi ei ole sähköpostiosoitetta."
   }
 }

@@ -860,6 +860,12 @@ abstract final class PhosphorIconsRegular {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const arrowDown = IconData(
+    0xe03e,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
   static const arrowRight = IconData(
     0xe06c,
     fontFamily: 'PhosphorRegular',
@@ -880,6 +886,12 @@ abstract final class PhosphorIconsRegular {
   );
   static const arrowUUpRight = IconData(
     0xe08c,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
+  static const arrowUp = IconData(
+    0xe08e,
     fontFamily: 'PhosphorRegular',
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
@@ -1112,6 +1124,12 @@ abstract final class PhosphorIconsRegular {
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
   );
+  static const compass = IconData(
+    0xe1c8,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
   static const copy = IconData(
     0xe1ca,
     fontFamily: 'PhosphorRegular',
@@ -1324,6 +1342,12 @@ abstract final class PhosphorIconsRegular {
   );
   static const keyboard = IconData(
     0xe2d8,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
+  static const lightbulb = IconData(
+    0xe2dc,
     fontFamily: 'PhosphorRegular',
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,
@@ -1546,6 +1570,12 @@ abstract final class PhosphorIconsRegular {
   );
   static const repeat = IconData(
     0xe3f6,
+    fontFamily: 'PhosphorRegular',
+    fontPackage: 'phosphor_flutter',
+    matchTextDirection: true,
+  );
+  static const scales = IconData(
+    0xe750,
     fontFamily: 'PhosphorRegular',
     fontPackage: 'phosphor_flutter',
     matchTextDirection: true,

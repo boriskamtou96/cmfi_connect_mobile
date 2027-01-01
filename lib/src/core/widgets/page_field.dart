@@ -84,6 +84,8 @@ class PageField extends HookWidget {
       style: style,
       decoration: InputDecoration(
         hintText: hint,
+        // a long hint does not keep its lines once something is written
+        maintainHintSize: false,
         // lighter than what is written: not taken for a text already there
         hintStyle: (style ?? const TextStyle()).copyWith(
           color: Theme.of(context).colorScheme.onSurfaceVariant,

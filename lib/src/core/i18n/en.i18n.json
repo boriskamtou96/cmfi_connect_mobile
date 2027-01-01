@@ -3202,24 +3202,282 @@
     "title": "My sermons",
     "add": "New sermon",
     "search": "Search for a sermon…",
-    "empty": "Prepare your next message here: your outline, the verses, your notes. Then preach it from your phone.",
+    "empty": "Prepare your next message here, step by step: from choosing the text to the pulpit.",
     "none": "No sermon matches.",
     "untitled": "Untitled",
     "starts": {
-      "title": "Start with",
-      "message": "A three-point message",
-      "study": "A Bible study",
-      "blank": "A blank page"
+      "title": "What message are you preparing?",
+      "advised": "Recommended",
+      "blank": "A blank page",
+      "blankText": "You write freely, with no steps."
     },
-    "outline": {
-      "intro": "Introduction",
-      "first": "First point",
-      "second": "Second point",
-      "third": "Third point",
-      "conclusion": "Conclusion and call",
-      "says": "What the text says",
-      "means": "What it means",
-      "changes": "What it changes for us"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Expository",
+          "text": "You explain a passage of four verses or more. Your points and their details all come from it."
+        },
+        "textual": {
+          "name": "Textual",
+          "text": "You start from a short text, three verses at most. Its words give your points, the rest of the Bible sheds light on them."
+        },
+        "topical": {
+          "name": "Topical",
+          "text": "You start from a Bible topic. Each point rests on a verse, often taken from elsewhere."
+        }
+      },
+      "prepare": "Prepare",
+      "plan": "My outline",
+      "planEmpty": "Your outline will be written here, step by step.",
+      "credit": "Based on James Braga's method, “How to Prepare Bible Messages”.",
+      "help": "How to do it",
+      "example": "Example",
+      "advice": "Advice",
+      "steps": {
+        "text": {
+          "title": "Choose the text",
+          "why": "Ask God what he wants to say to those who will hear you.",
+          "tips": [
+            "Pray before you choose: you carry his message, not yours.",
+            "Think of those who will be there: their joys, their struggles, their questions, the occasion that brings them together.",
+            "Take a whole passage, one that carries its thought to the end.",
+            "Better one thought well said than several barely touched."
+          ],
+          "example": [
+            "A year-end service, families who have seen God at work.",
+            "Text: Luke 17:11-19, the ten lepers."
+          ]
+        },
+        "study": {
+          "title": "Study the text",
+          "why": "Find out what the text says before you look for how to preach it.",
+          "tips": [
+            "Read the passage several times, with what comes before and after.",
+            "Ask it the six questions: who, what, when, where, why, how.",
+            "Note the words that carry the meaning and those that come back.",
+            "Let the Bible explain the Bible: look for verses that speak of the same thing.",
+            "Write everything down. Later you will choose what serves your message."
+          ],
+          "example": [
+            "Who: ten lepers, one of them a Samaritan, and Jesus.",
+            "What: they cry out, they obey, they are healed; only one comes back.",
+            "Context: a leper lived far from his family and from worship."
+          ]
+        },
+        "truth": {
+          "title": "Find the central truth",
+          "why": "A message carries one great truth. Everything else comes from it.",
+          "tips": [
+            "Subject: what is the passage about? Complement: what does it say about it?",
+            "Join the two in one sentence: that is the idea of the text.",
+            "Draw your proposition from it: the truth this text speaks to everyone, at all times.",
+            "Write it in the present tense, as one simple sentence that states, without giving orders or asking questions.",
+            "Put in no places or names, except God's, and don't announce your points yet."
+          ],
+          "example": [
+            "Subject: the healed man's journey. Complement: it goes from a cry to worship.",
+            "Idea of the text: ten lepers cry out to Jesus and are healed, only one comes back to worship him.",
+            "Proposition: grace received leads us to worship the one who gives it."
+          ]
+        },
+        "outline": {
+          "title": "Build the outline",
+          "why": "Ask your proposition a question: your points are its answers.",
+          "tips": [
+            "Choose a precise key word that fits all your points. Never “things”.",
+            "Put it in the sentence that leads from the proposition to the first point.",
+            "Two points at least, seven at most; three to five are almost always enough.",
+            "Each point carries one idea, different from the others, and moves the message forward.",
+            "Give them the same form: they will be remembered better.",
+            "Draw the subpoints from their point, three or four at most."
+          ],
+          "example": [
+            "Question: how does grace lead us to worship?",
+            "Key word: steps. Transition: this story leads us through three steps.",
+            "I. Cry out to Jesus in our misery. II. Obey his word before we see. III. Come back to give him glory."
+          ]
+        },
+        "develop": {
+          "title": "Develop",
+          "why": "Give each point what it needs to be understood, believed and lived.",
+          "tips": [
+            "Explain first: the context, the words, the customs, the other verses.",
+            "Prove it from the Bible, by reasoning, by a reliable testimony.",
+            "Quote little, briefly and exactly, and say whom you quote.",
+            "Illustrate to shed light: a clear, true, short picture, usually one per point.",
+            "Apply it to life today, precisely, saying “we” rather than “you”.",
+            "Take out what is good but doesn't serve the proposition."
+          ],
+          "example": [
+            "Explanation: far from everyone, the lepers had only their voice left.",
+            "Illustration: a child who cries in the night knows whom he is calling.",
+            "Application: what misery are we still hiding from Jesus?"
+          ]
+        },
+        "close": {
+          "title": "Conclude, introduce, title",
+          "why": "Your message is built: now you know how to end it, open it and name it.",
+          "tips": [
+            "The conclusion first. It is the summit: nothing new, a few sentences that sum up, touch and call for a response.",
+            "Choose your last words with care, and stop when you are done.",
+            "Then the introduction. Short, it stirs interest and leads to the proposition.",
+            "Write brief sentences, one idea per line.",
+            "The title last: short, faithful to the text, close to life, worthy of the Word."
+          ],
+          "example": [
+            "Conclusion: ten cried out, ten were healed, only one came back. Will we come back?",
+            "Introduction: a child soon learns to say “please”, and more slowly to say “thank you”.",
+            "Title: Where are the other nine?"
+          ]
+        },
+        "pray": {
+          "title": "Pray and get ready",
+          "why": "Your outline is ready. Now prepare the one who carries it.",
+          "tips": [
+            "Let this message speak to you first, and obey it.",
+            "Pray for those who will hear it, by name if you know them.",
+            "Read your outline again until you can lift your eyes from it.",
+            "Speak simply, in your own words."
+          ]
+        }
+      },
+      "kind": "Type of message",
+      "audience": "To whom, on what occasion?",
+      "audienceHint": "Who will be there, what they are going through",
+      "text": "The text",
+      "chooseText": "Choose the passage",
+      "topic": "The Bible topic",
+      "topicHint": "E.g. God's forgiveness",
+      "details": "Where, when, how long?",
+      "study": {
+        "who": "Who?",
+        "whoHint": "Who is speaking, to whom, about whom?",
+        "what": "What?",
+        "whatHint": "What happens, what is said?",
+        "when": "When?",
+        "whenHint": "After what, before what?",
+        "where": "Where?",
+        "whereHint": "In what place, and what difference does it make?",
+        "why": "Why?",
+        "whyHint": "For what reason, to what end?",
+        "how": "How?",
+        "howHint": "In what way, by what means?",
+        "words": "The words",
+        "wordsHint": "Those that matter, those that come back",
+        "context": "The context",
+        "contextHint": "Before, after, the history, the customs",
+        "bible": "What the Bible says about it",
+        "bibleHint": "The key passages, what each one adds",
+        "contrast": "Compare",
+        "contrastHint": "What is this topic like, what is it opposed to?"
+      },
+      "related": "Related verses",
+      "subject": "Subject",
+      "subjectHint": "What is this passage about?",
+      "complement": "Complement",
+      "complementHint": "What does it say about this subject?",
+      "idea": "Idea of the text",
+      "ideaHint": "Subject and complement in one sentence",
+      "proposition": "Proposition",
+      "propositionHint": "The truth this text speaks to everyone, still today",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} word out of {max}",
+        "other": "{n} words out of {max}"
+      },
+      "question": "Interrogative sentence",
+      "questionHint": "Why? How? Which ones?",
+      "keyword": "Key word",
+      "keywordHint": "What all your points are",
+      "keywords": [
+        "reasons",
+        "steps",
+        "truths",
+        "lessons",
+        "promises",
+        "conditions",
+        "means",
+        "proofs",
+        "signs",
+        "causes",
+        "fruits",
+        "dangers",
+        "obstacles",
+        "duties",
+        "examples",
+        "needs",
+        "privileges",
+        "answers"
+      ],
+      "vagueWords": [
+        "things",
+        "thing",
+        "stuff",
+        "points"
+      ],
+      "unity": "Unity test: are all your points really “{word}”?",
+      "transition": "Transitional sentence",
+      "transitionHint": "It leads to the first point, with the key word",
+      "pointHint": "One idea, in a short sentence",
+      "subpoint": "Subpoint",
+      "support": "Supporting verse",
+      "addPoint": "Add a point",
+      "up": "Move up",
+      "down": "Move down",
+      "toPoint": "Transition to {n}",
+      "toConclusion": "Transition to the conclusion",
+      "toHint": "A sentence that picks up the key word",
+      "noPoints": "First write your points in the “Build the outline” step.",
+      "introduction": "Introduction",
+      "conclusion": "Conclusion",
+      "blocks": {
+        "text": "Sentence",
+        "textHint": "A short sentence, one idea",
+        "explanation": "Explanation",
+        "explanationHint": "What the text means",
+        "argument": "Argument",
+        "argumentHint": "What shows that it is true",
+        "quote": "Quotation",
+        "quoteHint": "Someone else's words, with their name",
+        "illustration": "Illustration",
+        "illustrationHint": "A picture, a fact, a short story",
+        "application": "Application",
+        "applicationHint": "What it changes in our life",
+        "recap": "Recap",
+        "recapHint": "Your points, said again in a few words",
+        "motivation": "Motivation",
+        "motivationHint": "What makes us want to respond to God"
+      },
+      "ready": {
+        "prayed": "I have prayed for this message and for those who will hear it.",
+        "lived": "This message has spoken to me, I am putting it into practice.",
+        "people": "I know whom I will speak to and what they are going through.",
+        "spirit": "I rely on the Holy Spirit, not on my own strength."
+      },
+      "prayer": "My prayer",
+      "prayerHint": "Lord…",
+      "review": "Review my message",
+      "reviewOk": "Nothing to flag. Preach the Word!",
+      "advices": {
+        "textLong": "A textual message starts from a short text, three verses at most. For this passage, choose expository instead.",
+        "textShort": "An expository message needs a passage of at least four verses.",
+        "propositionLong": "Your proposition is long: bring it down to {max} words at most.",
+        "propositionQuestion": "Your proposition asks a question: state a truth instead.",
+        "propositionSeveral": "Keep your proposition to one sentence, so one idea.",
+        "keywordVague": "This key word is vague: take one that says what your points are.",
+        "keywordMissing": "Your transitional sentence doesn't contain the key word.",
+        "pointsFew": "You need at least two points to support the proposition.",
+        "pointsMany": "Beyond seven points, people can't remember them: group them.",
+        "subpointsMany": "More than four subpoints: {points}",
+        "supportMissing": "No supporting verse: {points}",
+        "pointEmpty": "Not developed yet: {points}",
+        "noExplanation": "No explanation: {points}",
+        "noIllustration": "No illustration: {points}",
+        "noApplication": "No application: {points}",
+        "unbalanced": "Much longer than the others: {points}",
+        "introductionLong": "Your introduction is long: get to the subject faster.",
+        "conclusionLong": "Your conclusion is long: a few sentences are enough.",
+        "titleLong": "Your title is long: ten words at most are easier to remember."
+      }
     },
     "titleHint": "Title of the message",
     "placeHint": "Where? (optional)",
@@ -4782,5 +5040,11 @@
       "one": "{n} book",
       "other": "{n} books"
     }
+  },
+  "emailNews": {
+    "title": "News by email",
+    "signUp": "I want to receive your news by email",
+    "text": "Events, teachings, what's new in the app. You can stop whenever you like.",
+    "noAddress": "Your account has no email address."
   }
 }

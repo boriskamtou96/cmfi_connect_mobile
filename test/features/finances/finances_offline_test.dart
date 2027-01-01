@@ -123,30 +123,33 @@ void main() {
 
   testWidgets('an envelope made without network, then spent from, is sent '
       'with its id from the server', (tester) async {
+    // an amount is planned from the month it was decided in on
+    final now = DateTime.now();
+    final thisMonth = DateTime(now.year, now.month);
     final store = LocalStore.memory();
     final server = committed();
     final app = await launch(tester, server: server, store: store);
-    await readMonth(app, december);
+    await readMonth(app, thisMonth);
     server.offline = true;
     final notifier = app.container.read(
-      financeMonthControllerProvider(december).notifier,
+      financeMonthControllerProvider(thisMonth).notifier,
     );
 
     await notifier.addEnvelope(
       const FinanceEnvelope(name: 'Maison', shareAmount: 50000),
     );
-    final made = (await readMonth(app, december)).envelopes.single;
+    final made = (await readMonth(app, thisMonth)).envelopes.single;
     expect(made.id, isNegative, reason: 'an id of the phone');
     expect(made.planned, 50000);
     await notifier.add(
       FinanceEntry(
         kind: EntryKind.expense,
         amount: 20000,
-        day: DateTime(2026, 12, 4),
+        day: thisMonth,
         envelopeId: made.id,
       ),
     );
-    expect((await readMonth(app, december)).envelopes.single.spent, 20000);
+    expect((await readMonth(app, thisMonth)).envelopes.single.spent, 20000);
 
     server.offline = false;
     await app.container.read(financeLedgerProvider.notifier).send();
@@ -155,7 +158,7 @@ void main() {
     final envelope = server.envelopeList.single;
     expect(envelope.name, 'Maison');
     expect(server.entries.single.envelopeId, envelope.id);
-    final month = await readMonth(app, december);
+    final month = await readMonth(app, thisMonth);
     expect(month.envelopes.single.id, envelope.id);
     expect(month.envelopes.single.spent, 20000);
   });

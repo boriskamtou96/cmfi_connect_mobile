@@ -3326,24 +3326,283 @@
     "title": "Moje kázání",
     "add": "Nové kázání",
     "search": "Hledat kázání…",
-    "empty": "Připrav si tu své další poselství: osnovu, verše, poznámky. Pak je kaž přímo z telefonu.",
+    "empty": "Tady si krok za krokem připrav své další kázání: od výběru textu až po kazatelnu.",
     "none": "Žádné kázání neodpovídá.",
     "untitled": "Bez názvu",
     "starts": {
-      "title": "Začít s",
-      "message": "Poselství ve třech bodech",
-      "study": "Biblické studium",
-      "blank": "Prázdná stránka"
+      "title": "Jaké kázání připravuješ?",
+      "advised": "Doporučeno",
+      "blank": "Prázdná stránka",
+      "blankText": "Píšeš volně, bez kroků."
     },
-    "outline": {
-      "intro": "Úvod",
-      "first": "První bod",
-      "second": "Druhý bod",
-      "third": "Třetí bod",
-      "conclusion": "Závěr a výzva",
-      "says": "Co text říká",
-      "means": "Co to znamená",
-      "changes": "Co to pro nás mění"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Výkladové",
+          "text": "Vysvětluješ oddíl o čtyřech a více verších. Body i podrobnosti vycházejí jen z něj."
+        },
+        "textual": {
+          "name": "Textové",
+          "text": "Vycházíš z krátkého textu, nejvýš tří veršů. Jeho slova dávají body, zbytek Bible je osvětluje."
+        },
+        "topical": {
+          "name": "Tematické",
+          "text": "Vycházíš z biblického tématu. Každý bod se opírá o verš, často odjinud."
+        }
+      },
+      "prepare": "Příprava",
+      "plan": "Moje osnova",
+      "planEmpty": "Tady bude krok za krokem vznikat tvoje osnova.",
+      "credit": "Podle metody Jamese Bragy, „How to Prepare Bible Messages“.",
+      "help": "Jak na to",
+      "example": "Příklad",
+      "advice": "Rady",
+      "steps": {
+        "text": {
+          "title": "Vyber text",
+          "why": "Zeptej se Boha, co chce říct těm, kdo tě budou poslouchat.",
+          "tips": [
+            "Než vybereš, modli se: neseš jeho poselství, ne svoje.",
+            "Mysli na ty, kdo přijdou: na jejich radosti, zápasy, otázky a na příležitost, která je spojuje.",
+            "Vezmi celý oddíl, který svou myšlenku dovede do konce.",
+            "Lepší jedna myšlenka dobře řečená než několik jen nakousnutých."
+          ],
+          "example": [
+            "Bohoslužba na konci roku, rodiny, které viděly Boha jednat.",
+            "Text: L 17,11–19, deset malomocných."
+          ]
+        },
+        "study": {
+          "title": "Prostuduj text",
+          "why": "Hledej, co text říká, dřív než budeš hledat, jak ho kázat.",
+          "tips": [
+            "Přečti si oddíl několikrát i s tím, co je před ním a po něm.",
+            "Polož mu šest otázek: kdo, co, kdy, kde, proč, jak.",
+            "Všímej si slov, která nesou smysl, a těch, která se opakují.",
+            "Nech Bibli vykládat Bibli: hledej verše, které mluví o tomtéž.",
+            "Zapisuj všechno. Potom vybereš, co slouží tvému kázání."
+          ],
+          "example": [
+            "Kdo: deset malomocných, mezi nimi Samařan, a Ježíš.",
+            "Co: volají, poslechnou, jsou uzdraveni; vrátí se jen jeden.",
+            "Souvislost: malomocný žil daleko od rodiny i bohoslužby."
+          ]
+        },
+        "truth": {
+          "title": "Najdi ústřední pravdu",
+          "why": "Kázání nese jednu velkou pravdu. Všechno ostatní vyrůstá z ní.",
+          "tips": [
+            "Předmět: o čem oddíl mluví? Doplnění: co o tom říká?",
+            "Spoj obojí do jedné věty: to je myšlenka textu.",
+            "Vyvoď z ní tezi: pravdu, kterou tento text říká všem a v každé době.",
+            "Napiš ji v přítomném čase, jednoduchou oznamovací větou, bez příkazu a bez otázky.",
+            "Neuváděj místa ani jména kromě Božích a zatím neohlašuj body."
+          ],
+          "example": [
+            "Předmět: cesta uzdraveného. Doplnění: vede od volání k uctívání.",
+            "Myšlenka textu: deset malomocných volá k Ježíši a jsou uzdraveni, jen jeden se vrací, aby ho uctíval.",
+            "Teze: přijatá milost nás vede k uctívání toho, kdo ji dává."
+          ]
+        },
+        "outline": {
+          "title": "Postav osnovu",
+          "why": "Polož své tezi otázku: tvé body jsou odpověďmi na ni.",
+          "tips": [
+            "Zvol přesné klíčové slovo, které se hodí ke všem bodům. Nikdy „věci“.",
+            "Vlož ho do věty, která vede od teze k prvnímu bodu.",
+            "Nejméně dva body, nejvýš sedm; tři až pět stačí téměř vždy.",
+            "Každý bod nese jednu myšlenku, jinou než ostatní, a posouvá kázání dál.",
+            "Dej jim stejný tvar: lépe se zapamatují.",
+            "Podbody vyvozuj z jejich bodu, nejvýš tři nebo čtyři."
+          ],
+          "example": [
+            "Otázka: jak nás milost vede k uctívání?",
+            "Klíčové slovo: kroky. Přechod: tento příběh nás vede třemi kroky.",
+            "I. Volat k Ježíši ve své bídě. II. Poslechnout jeho slovo dřív, než něco uvidíme. III. Vrátit se a vzdát mu slávu."
+          ]
+        },
+        "develop": {
+          "title": "Rozviň body",
+          "why": "Dej každému bodu to, co pomůže mu porozumět, uvěřit a žít ho.",
+          "tips": [
+            "Nejdřív vysvětli: souvislost, slova, zvyky, další verše.",
+            "Dokazuj Biblí, úvahou, spolehlivým svědectvím.",
+            "Cituj málo, krátce a přesně, a řekni koho.",
+            "Ilustruj, abys osvětlil: jasný, pravdivý, krátký obraz, obvykle jeden na bod.",
+            "Vztáhni to na dnešní život, konkrétně, a říkej raději „my“ než „vy“.",
+            "Vyškrtni, co je dobré, ale neslouží tezi."
+          ],
+          "example": [
+            "Vysvětlení: daleko od všech zbyl malomocným už jen hlas.",
+            "Ilustrace: dítě, které v noci volá, ví, koho volá.",
+            "Aplikace: jakou bídu před Ježíšem pořád schováváme?"
+          ]
+        },
+        "close": {
+          "title": "Závěr, úvod, název",
+          "why": "Kázání stojí: teď víš, jak ho ukončit, otevřít a pojmenovat.",
+          "tips": [
+            "Nejdřív závěr. Je to vrchol: nic nového, pár vět, které shrnou, zasáhnou a vyzvou k odpovědi.",
+            "Pečlivě zvol poslední slova a skonči, když je konec.",
+            "Pak úvod. Krátký, vzbudí zájem a dovede k tezi.",
+            "Piš krátké věty, jednu myšlenku na řádek.",
+            "Název nakonec: krátký, věrný textu, blízký životu, hodný Slova."
+          ],
+          "example": [
+            "Závěr: deset volalo, deset bylo uzdraveno, jeden se vrátil. Vrátíme se i my?",
+            "Úvod: dítě se rychle naučí říkat „prosím“, ale mnohem pomaleji „děkuji“.",
+            "Název: „Kde je těch devět?“"
+          ]
+        },
+        "pray": {
+          "title": "Modli se a připrav se",
+          "why": "Osnova je hotová. Zbývá připravit toho, kdo ji ponese.",
+          "tips": [
+            "Nech to kázání mluvit nejdřív k sobě a poslechni ho.",
+            "Modli se za ty, kdo ho uslyší, jmenovitě, pokud je znáš.",
+            "Čti osnovu, dokud od ní nedokážeš zvednout oči.",
+            "Mluv prostě, svými slovy."
+          ]
+        }
+      },
+      "kind": "Typ kázání",
+      "audience": "Komu a při jaké příležitosti?",
+      "audienceHint": "Kdo přijde a co prožívá",
+      "text": "Text",
+      "chooseText": "Vybrat text",
+      "topic": "Biblické téma",
+      "topicHint": "Např. Boží odpuštění",
+      "details": "Kde, kdy, jak dlouho?",
+      "study": {
+        "who": "Kdo?",
+        "whoHint": "Kdo mluví, ke komu, o kom?",
+        "what": "Co?",
+        "whatHint": "Co se děje, co se říká?",
+        "when": "Kdy?",
+        "whenHint": "Po čem a před čím?",
+        "where": "Kde?",
+        "whereHint": "Na jakém místě a co to mění?",
+        "why": "Proč?",
+        "whyHint": "Z jakého důvodu, s jakým cílem?",
+        "how": "Jak?",
+        "howHint": "Jakým způsobem, jakým prostředkem?",
+        "words": "Slova",
+        "wordsHint": "Důležitá a opakovaná",
+        "context": "Souvislosti",
+        "contextHint": "Před, po, dějiny, zvyky",
+        "bible": "Co o tom říká Bible",
+        "bibleHint": "Hlavní oddíly a co každý přináší",
+        "contrast": "Porovnání",
+        "contrastHint": "Čemu se to téma podobá a proti čemu stojí?"
+      },
+      "related": "Související verše",
+      "subject": "Předmět",
+      "subjectHint": "O čem tento oddíl mluví?",
+      "complement": "Doplnění",
+      "complementHint": "Co o tom říká?",
+      "idea": "Myšlenka textu",
+      "ideaHint": "Předmět a doplnění v jedné větě",
+      "proposition": "Teze",
+      "propositionHint": "Pravda, kterou ten text říká všem i dnes",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} slovo z {max}",
+        "few": "{n} slova z {max}",
+        "other": "{n} slov z {max}"
+      },
+      "question": "Tázací věta",
+      "questionHint": "Proč? Jak? Které?",
+      "keyword": "Klíčové slovo",
+      "keywordHint": "Čím jsou všechny tvé body",
+      "keywords": [
+        "důvody",
+        "kroky",
+        "pravdy",
+        "lekce",
+        "zaslíbení",
+        "podmínky",
+        "prostředky",
+        "důkazy",
+        "znamení",
+        "příčiny",
+        "plody",
+        "nebezpečí",
+        "překážky",
+        "povinnosti",
+        "příklady",
+        "potřeby",
+        "výsady",
+        "odpovědi"
+      ],
+      "vagueWords": [
+        "věci",
+        "věc",
+        "záležitosti",
+        "body"
+      ],
+      "unity": "Zkouška jednoty: „{word}“ – jsou tím opravdu všechny tvé body?",
+      "transition": "Přechodová věta",
+      "transitionHint": "Vede k prvnímu bodu, s klíčovým slovem",
+      "pointHint": "Jedna myšlenka v krátké větě",
+      "subpoint": "Podbod",
+      "support": "Podpůrný verš",
+      "addPoint": "Přidat bod",
+      "up": "Nahoru",
+      "down": "Dolů",
+      "toPoint": "Přechod k bodu {n}",
+      "toConclusion": "Přechod k závěru",
+      "toHint": "Věta s klíčovým slovem",
+      "noPoints": "Nejdřív napiš body v kroku „Postav osnovu“.",
+      "introduction": "Úvod",
+      "conclusion": "Závěr",
+      "blocks": {
+        "text": "Věta",
+        "textHint": "Krátká věta, jedna myšlenka",
+        "explanation": "Vysvětlení",
+        "explanationHint": "Co chce text říct",
+        "argument": "Argument",
+        "argumentHint": "Co ukazuje, že je to pravda",
+        "quote": "Citát",
+        "quoteHint": "Slova někoho jiného, s jeho jménem",
+        "illustration": "Ilustrace",
+        "illustrationHint": "Obraz, fakt, krátký příběh",
+        "application": "Aplikace",
+        "applicationHint": "Co to mění v našem životě",
+        "recap": "Rekapitulace",
+        "recapHint": "Tvé body znovu, v několika slovech",
+        "motivation": "Motivace",
+        "motivationHint": "Co probouzí chuť odpovědět Bohu"
+      },
+      "ready": {
+        "prayed": "Modlím se za toto kázání a za ty, kdo ho uslyší.",
+        "lived": "To kázání mluví ke mně a žiju podle něj.",
+        "people": "Vím, ke komu budu mluvit a co prožívá.",
+        "spirit": "Spoléhám na Ducha svatého, ne na své síly."
+      },
+      "prayer": "Moje modlitba",
+      "prayerHint": "Pane…",
+      "review": "Projít své kázání",
+      "reviewOk": "Žádné připomínky. Kaž Slovo!",
+      "advices": {
+        "textLong": "Textové kázání vychází z krátkého textu, nejvýš tří veršů. Pro tento oddíl raději zvol výkladové.",
+        "textShort": "Výkladové kázání potřebuje oddíl aspoň o čtyřech verších.",
+        "propositionLong": "Teze je dlouhá: zkrať ji, limit slov je {max}.",
+        "propositionQuestion": "Tvá teze klade otázku: raději vyslov pravdu.",
+        "propositionSeveral": "Nech v tezi jedinou větu, tedy jedinou myšlenku.",
+        "keywordVague": "Klíčové slovo je neurčité: vezmi takové, které řekne, čím jsou tvé body.",
+        "keywordMissing": "V přechodové větě chybí klíčové slovo.",
+        "pointsFew": "Aby teze stála, potřebuje aspoň dva body.",
+        "pointsMany": "Víc než sedm bodů si nikdo nezapamatuje: spoj je.",
+        "subpointsMany": "Více než čtyři podbody: {points}",
+        "supportMissing": "Bez podpůrného verše: {points}",
+        "pointEmpty": "Ještě nerozvinuto: {points}",
+        "noExplanation": "Bez vysvětlení: {points}",
+        "noIllustration": "Bez ilustrace: {points}",
+        "noApplication": "Bez aplikace: {points}",
+        "unbalanced": "Mnohem delší než ostatní: {points}",
+        "introductionLong": "Úvod je dlouhý: přejdi rychleji k věci.",
+        "conclusionLong": "Závěr je dlouhý: stačí pár vět.",
+        "titleLong": "Název je dlouhý: nejvýš deset slov se pamatuje lépe."
+      }
     },
     "titleHint": "Název poselství",
     "placeHint": "Kde? (nepovinné)",
@@ -4955,5 +5214,11 @@
       "few": "{n} knihy",
       "other": "{n} knih"
     }
+  },
+  "emailNews": {
+    "title": "Novinky e-mailem",
+    "signUp": "Chci dostávat vaše novinky e-mailem",
+    "text": "Události, vyučování, novinky v aplikaci. Můžeš kdykoli přestat.",
+    "noAddress": "Tvůj účet nemá e-mailovou adresu."
   }
 }

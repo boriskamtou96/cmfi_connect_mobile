@@ -61,9 +61,11 @@ class SegmentedTabs extends StatelessWidget {
                           child: InkWell(
                             borderRadius: BorderRadius.circular(AppRadius.md),
                             onTap: () => onChanged(i),
-                            child: SizedBox(
-                              height: 48,
+                            // two lines of large text make it taller
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(minHeight: 48),
                               child: Center(
+                                heightFactor: 1,
                                 child: AnimatedDefaultTextStyle(
                                   duration: duration,
                                   curve: AppMotion.standard,
@@ -78,7 +80,10 @@ class SegmentedTabs extends StatelessWidget {
                                           : scheme.onSurfaceVariant,
                                     ),
                                   ),
-                                  child: Text(labels[i]),
+                                  child: Text(
+                                    labels[i],
+                                    textAlign: TextAlign.center,
+                                  ),
                                 ),
                               ),
                             ),

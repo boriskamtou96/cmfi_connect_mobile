@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/strings.g.dart';
 import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/adaptive_dialogs.dart';
 import '../../../../core/widgets/page_field.dart';
 import '../../../../core/widgets/passage_card.dart';
 import '../../domain/sermon.dart';
+import 'part_menu.dart';
 
 /// A block of the sermon in the editor, with « Retirer » and the handle that
 /// moves it.
@@ -36,15 +36,10 @@ class SermonBlockField extends StatelessWidget {
     final isPoint = block.kind == SermonBlockKind.point;
 
     Future<void> remove() async {
-      // what was written is not lost to a slip of the finger
-      if (block.isEmpty ||
-          await showConfirmDialog(
-            context,
-            title: '${all.bible.remove} ?',
-            text: block.passage?.reference ?? _short(block.text),
-            confirmLabel: all.bible.remove,
-            destructive: true,
-          )) {
+      if (await confirmRemoval(
+        context,
+        block.passage?.reference ?? block.text,
+      )) {
         onRemove();
       }
     }
@@ -104,12 +99,5 @@ class SermonBlockField extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  static String _short(String text) {
-    final runes = text.trim().runes;
-    return runes.length <= 80
-        ? text.trim()
-        : '${String.fromCharCodes(runes.take(80))}…';
   }
 }

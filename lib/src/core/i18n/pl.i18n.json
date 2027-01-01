@@ -3450,24 +3450,284 @@
     "title": "Moje kazania",
     "add": "Nowe kazanie",
     "search": "Szukaj kazania…",
-    "empty": "Przygotuj tu swoje następne przesłanie: plan, wersety, notatki. Potem głoś je prosto z telefonu.",
+    "empty": "Przygotuj tu swoje następne kazanie krok po kroku: od wyboru tekstu aż po kazalnicę.",
     "none": "Żadne kazanie nie pasuje.",
     "untitled": "Bez tytułu",
     "starts": {
-      "title": "Zacznij od",
-      "message": "Przesłanie w trzech punktach",
-      "study": "Studium biblijne",
-      "blank": "Pusta strona"
+      "title": "Jakie kazanie przygotowujesz?",
+      "advised": "Polecane",
+      "blank": "Pusta strona",
+      "blankText": "Piszesz swobodnie, bez kroków."
     },
-    "outline": {
-      "intro": "Wstęp",
-      "first": "Pierwszy punkt",
-      "second": "Drugi punkt",
-      "third": "Trzeci punkt",
-      "conclusion": "Zakończenie i wezwanie",
-      "says": "Co mówi tekst",
-      "means": "Co to znaczy",
-      "changes": "Co to zmienia dla nas"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Ekspozycyjne",
+          "text": "Wyjaśniasz fragment z czterech lub więcej wersetów. Punkty i szczegóły biorą się w całości z niego."
+        },
+        "textual": {
+          "name": "Tekstualne",
+          "text": "Wychodzisz od krótkiego tekstu, najwyżej trzech wersetów. Jego słowa dają punkty, a reszta Biblii je oświetla."
+        },
+        "topical": {
+          "name": "Tematyczne",
+          "text": "Wychodzisz od tematu biblijnego. Każdy punkt opiera się na wersecie, często z innego miejsca."
+        }
+      },
+      "prepare": "Przygotowanie",
+      "plan": "Mój plan",
+      "planEmpty": "Tu krok po kroku powstanie twój plan.",
+      "credit": "Według metody Jamesa Bragi, „How to Prepare Bible Messages”.",
+      "help": "Jak to zrobić",
+      "example": "Przykład",
+      "advice": "Wskazówki",
+      "steps": {
+        "text": {
+          "title": "Wybierz tekst",
+          "why": "Zapytaj Boga, co chce powiedzieć tym, którzy będą cię słuchać.",
+          "tips": [
+            "Módl się przed wyborem: niesiesz Jego przesłanie, nie swoje.",
+            "Pomyśl o tych, którzy przyjdą: o ich radościach, zmaganiach, pytaniach i o okazji, która ich zbiera.",
+            "Weź cały fragment, który doprowadza swoją myśl do końca.",
+            "Lepiej jedna myśl dobrze powiedziana niż kilka ledwie muśniętych."
+          ],
+          "example": [
+            "Nabożeństwo na koniec roku, rodziny, które widziały Boże działanie.",
+            "Tekst: Łk 17,11–19, dziesięciu trędowatych."
+          ]
+        },
+        "study": {
+          "title": "Zbadaj tekst",
+          "why": "Zobacz, co mówi tekst, zanim zaczniesz szukać, jak go głosić.",
+          "tips": [
+            "Przeczytaj fragment kilka razy, razem z tym, co przed nim i po nim.",
+            "Zadaj mu sześć pytań: kto, co, kiedy, gdzie, dlaczego, jak.",
+            "Zaznacz słowa, które niosą sens, i te, które się powtarzają.",
+            "Pozwól, by Biblia wyjaśniała Biblię: szukaj wersetów o tym samym.",
+            "Notuj wszystko. Potem wybierzesz to, co służy twojemu kazaniu."
+          ],
+          "example": [
+            "Kto: dziesięciu trędowatych, wśród nich Samarytanin, i Jezus.",
+            "Co: wołają, są posłuszni, zostają uzdrowieni; wraca tylko jeden.",
+            "Kontekst: trędowaty żył z dala od rodziny i nabożeństwa."
+          ]
+        },
+        "truth": {
+          "title": "Znajdź główną prawdę",
+          "why": "Kazanie niesie jedną wielką prawdę. Cała reszta z niej wyrasta.",
+          "tips": [
+            "Temat: o czym mówi fragment? Dopełnienie: co o tym mówi?",
+            "Połącz je w jedno zdanie: to myśl tekstu.",
+            "Wyprowadź z niej tezę: prawdę, którą ten tekst mówi wszystkim i w każdym czasie.",
+            "Zapisz ją w czasie teraźniejszym, prostym zdaniem twierdzącym, bez rozkazu i bez pytania.",
+            "Nie wpisuj miejsc ani imion, poza Bożymi, i nie zapowiadaj jeszcze punktów."
+          ],
+          "example": [
+            "Temat: droga uzdrowionego. Dopełnienie: prowadzi od wołania do uwielbienia.",
+            "Myśl tekstu: dziesięciu trędowatych woła do Jezusa i zostaje uzdrowionych, tylko jeden wraca, by Go uwielbić.",
+            "Teza: otrzymana łaska prowadzi nas do uwielbienia Tego, który ją daje."
+          ]
+        },
+        "outline": {
+          "title": "Zbuduj plan",
+          "why": "Zadaj tezie pytanie: twoje punkty są odpowiedziami.",
+          "tips": [
+            "Wybierz precyzyjne słowo kluczowe, pasujące do wszystkich punktów. Nigdy „rzeczy”.",
+            "Umieść je w zdaniu, które prowadzi od tezy do pierwszego punktu.",
+            "Co najmniej dwa punkty, najwyżej siedem; prawie zawsze wystarczy od trzech do pięciu.",
+            "Każdy punkt niesie jedną myśl, inną niż pozostałe, i popycha kazanie naprzód.",
+            "Nadaj im tę samą formę: łatwiej je zapamiętać.",
+            "Podpunkty wyprowadzaj z ich punktu, najwyżej trzy lub cztery."
+          ],
+          "example": [
+            "Pytanie: jak łaska prowadzi nas do uwielbienia?",
+            "Słowo kluczowe: kroki. Przejście: ta historia prowadzi nas przez trzy kroki.",
+            "I. Wołać do Jezusa w swojej nędzy. II. Być posłusznym Jego słowu, zanim coś zobaczymy. III. Wrócić i oddać Mu chwałę."
+          ]
+        },
+        "develop": {
+          "title": "Rozwiń punkty",
+          "why": "Daj każdemu punktowi to, dzięki czemu będzie zrozumiany, przyjęty wiarą i przeżyty.",
+          "tips": [
+            "Najpierw wyjaśnij: kontekst, słowa, zwyczaje, inne wersety.",
+            "Dowiedź Biblią, rozumowaniem, pewnym świadectwem.",
+            "Cytuj rzadko, krótko i dokładnie, podając autora.",
+            "Ilustruj, by rozjaśnić: obraz jasny, prawdziwy, krótki, zwykle jeden na punkt.",
+            "Zastosuj do dzisiejszego życia, konkretnie, mówiąc „my” zamiast „wy”.",
+            "Usuń to, co dobre, ale nie służy tezie."
+          ],
+          "example": [
+            "Wyjaśnienie: z dala od wszystkich trędowatym został już tylko głos.",
+            "Ilustracja: dziecko, które krzyczy w nocy, wie, kogo woła.",
+            "Zastosowanie: jaką nędzę wciąż ukrywamy przed Jezusem?"
+          ]
+        },
+        "close": {
+          "title": "Zakończenie, wstęp, tytuł",
+          "why": "Kazanie stoi: teraz wiesz, jak je zakończyć, otworzyć i nazwać.",
+          "tips": [
+            "Najpierw zakończenie. To szczyt: nic nowego, kilka zdań, które streszczają, poruszają i wzywają do odpowiedzi.",
+            "Starannie dobierz ostatnie słowa i skończ, gdy to już koniec.",
+            "Potem wstęp. Krótki, budzi zainteresowanie i prowadzi do tezy.",
+            "Pisz krótkie zdania, jedna myśl w wierszu.",
+            "Tytuł na końcu: krótki, wierny tekstowi, bliski życia, godny Słowa."
+          ],
+          "example": [
+            "Zakończenie: dziesięciu wołało, dziesięciu zostało uzdrowionych, jeden wrócił. Czy my wrócimy?",
+            "Wstęp: dziecko szybko uczy się mówić „proszę”, a dużo wolniej „dziękuję”.",
+            "Tytuł: „Gdzie jest dziewięciu?”"
+          ]
+        },
+        "pray": {
+          "title": "Módl się i przygotuj się",
+          "why": "Plan jest gotowy. Teraz trzeba przygotować tego, kto go poniesie.",
+          "tips": [
+            "Niech to kazanie najpierw przemówi do ciebie, i bądź mu posłuszny.",
+            "Módl się za tych, którzy je usłyszą, po imieniu, jeśli ich znasz.",
+            "Czytaj plan, aż będziesz umiał oderwać od niego wzrok.",
+            "Mów prosto, swoimi słowami."
+          ]
+        }
+      },
+      "kind": "Rodzaj kazania",
+      "audience": "Do kogo i przy jakiej okazji?",
+      "audienceHint": "Kto przyjdzie i czym żyje",
+      "text": "Tekst",
+      "chooseText": "Wybierz fragment",
+      "topic": "Temat biblijny",
+      "topicHint": "Np. Boże przebaczenie",
+      "details": "Gdzie, kiedy, jak długo?",
+      "study": {
+        "who": "Kto?",
+        "whoHint": "Kto mówi, do kogo, o kim?",
+        "what": "Co?",
+        "whatHint": "Co się dzieje, co się mówi?",
+        "when": "Kiedy?",
+        "whenHint": "Po czym i przed czym?",
+        "where": "Gdzie?",
+        "whereHint": "W jakim miejscu i co to zmienia?",
+        "why": "Dlaczego?",
+        "whyHint": "Z jakiego powodu, w jakim celu?",
+        "how": "Jak?",
+        "howHint": "W jaki sposób, jakim środkiem?",
+        "words": "Słowa",
+        "wordsHint": "Te ważne i te powtarzane",
+        "context": "Kontekst",
+        "contextHint": "Przed, po, historia, zwyczaje",
+        "bible": "Co mówi o tym Biblia",
+        "bibleHint": "Główne fragmenty i co wnosi każdy",
+        "contrast": "Porównanie",
+        "contrastHint": "Do czego ten temat jest podobny, czemu się przeciwstawia?"
+      },
+      "related": "Powiązane wersety",
+      "subject": "Temat",
+      "subjectHint": "O czym mówi ten fragment?",
+      "complement": "Dopełnienie",
+      "complementHint": "Co o tym mówi?",
+      "idea": "Myśl tekstu",
+      "ideaHint": "Temat i dopełnienie w jednym zdaniu",
+      "proposition": "Teza",
+      "propositionHint": "Prawda, którą ten tekst mówi wszystkim także dziś",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} słowo z {max}",
+        "few": "{n} słowa z {max}",
+        "many": "{n} słów z {max}",
+        "other": "{n} słowa z {max}"
+      },
+      "question": "Zdanie pytające",
+      "questionHint": "Dlaczego? Jak? Które?",
+      "keyword": "Słowo kluczowe",
+      "keywordHint": "Czym są wszystkie twoje punkty",
+      "keywords": [
+        "powody",
+        "kroki",
+        "prawdy",
+        "lekcje",
+        "obietnice",
+        "warunki",
+        "sposoby",
+        "dowody",
+        "znaki",
+        "przyczyny",
+        "owoce",
+        "zagrożenia",
+        "przeszkody",
+        "obowiązki",
+        "przykłady",
+        "potrzeby",
+        "przywileje",
+        "odpowiedzi"
+      ],
+      "vagueWords": [
+        "rzeczy",
+        "rzecz",
+        "sprawy",
+        "punkty"
+      ],
+      "unity": "Test jedności: „{word}” – czy tym są wszystkie twoje punkty?",
+      "transition": "Zdanie przejściowe",
+      "transitionHint": "Prowadzi do pierwszego punktu, ze słowem kluczowym",
+      "pointHint": "Jedna myśl w krótkim zdaniu",
+      "subpoint": "Podpunkt",
+      "support": "Werset na poparcie",
+      "addPoint": "Dodaj punkt",
+      "up": "W górę",
+      "down": "W dół",
+      "toPoint": "Przejście do punktu {n}",
+      "toConclusion": "Przejście do zakończenia",
+      "toHint": "Zdanie ze słowem kluczowym",
+      "noPoints": "Najpierw zapisz punkty w kroku „Zbuduj plan”.",
+      "introduction": "Wstęp",
+      "conclusion": "Zakończenie",
+      "blocks": {
+        "text": "Zdanie",
+        "textHint": "Krótkie zdanie, jedna myśl",
+        "explanation": "Wyjaśnienie",
+        "explanationHint": "Co chce powiedzieć tekst",
+        "argument": "Argument",
+        "argumentHint": "Co pokazuje, że to prawda",
+        "quote": "Cytat",
+        "quoteHint": "Cudze słowa, z nazwiskiem autora",
+        "illustration": "Ilustracja",
+        "illustrationHint": "Obraz, fakt, krótka historia",
+        "application": "Zastosowanie",
+        "applicationHint": "Co to zmienia w naszym życiu",
+        "recap": "Rekapitulacja",
+        "recapHint": "Twoje punkty jeszcze raz, w kilku słowach",
+        "motivation": "Motywacja",
+        "motivationHint": "Co budzi chęć, by odpowiedzieć Bogu"
+      },
+      "ready": {
+        "prayed": "Modlę się o to kazanie i o tych, którzy je usłyszą.",
+        "lived": "To kazanie przemawia do mnie i wprowadzam je w życie.",
+        "people": "Wiem, do kogo będę mówić i czym ci ludzie żyją.",
+        "spirit": "Liczę na Ducha Świętego, nie na własne siły."
+      },
+      "prayer": "Moja modlitwa",
+      "prayerHint": "Panie…",
+      "review": "Przeczytaj swoje kazanie",
+      "reviewOk": "Nie ma uwag. Głoś Słowo!",
+      "advices": {
+        "textLong": "Kazanie tekstualne wychodzi od krótkiego tekstu, najwyżej trzech wersetów. Dla tego fragmentu lepiej wybierz ekspozycyjne.",
+        "textShort": "Kazanie ekspozycyjne wymaga fragmentu z co najmniej czterech wersetów.",
+        "propositionLong": "Teza jest długa: skróć ją, limit słów to {max}.",
+        "propositionQuestion": "Twoja teza zadaje pytanie: lepiej stwierdź prawdę.",
+        "propositionSeveral": "Zostaw w tezie jedno zdanie, czyli jedną myśl.",
+        "keywordVague": "To słowo kluczowe jest nieostre: weź takie, które nazywa twoje punkty.",
+        "keywordMissing": "W zdaniu przejściowym brakuje słowa kluczowego.",
+        "pointsFew": "Potrzeba co najmniej dwóch punktów, by podeprzeć tezę.",
+        "pointsMany": "Więcej niż siedmiu punktów nikt nie zapamięta: połącz je.",
+        "subpointsMany": "Więcej niż cztery podpunkty: {points}",
+        "supportMissing": "Bez wersetu na poparcie: {points}",
+        "pointEmpty": "Jeszcze nierozwinięte: {points}",
+        "noExplanation": "Bez wyjaśnienia: {points}",
+        "noIllustration": "Bez ilustracji: {points}",
+        "noApplication": "Bez zastosowania: {points}",
+        "unbalanced": "Dużo dłuższe od pozostałych: {points}",
+        "introductionLong": "Wstęp jest długi: szybciej przejdź do tematu.",
+        "conclusionLong": "Zakończenie jest długie: wystarczy kilka zdań.",
+        "titleLong": "Tytuł jest długi: najwyżej dziesięć słów łatwiej zapamiętać."
+      }
     },
     "titleHint": "Tytuł przesłania",
     "placeHint": "Gdzie? (opcjonalnie)",
@@ -5129,5 +5389,11 @@
       "many": "{n} książek",
       "other": "{n} książki"
     }
+  },
+  "emailNews": {
+    "title": "Wiadomości e-mailem",
+    "signUp": "Chcę otrzymywać wasze wiadomości e-mailem",
+    "text": "Wydarzenia, nauczania, nowości w aplikacji. Możesz przestać, kiedy chcesz.",
+    "noAddress": "Twoje konto nie ma adresu e-mail."
   }
 }

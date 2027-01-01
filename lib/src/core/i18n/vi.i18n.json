@@ -3078,24 +3078,281 @@
     "title": "Bài giảng của tôi",
     "add": "Bài giảng mới",
     "search": "Tìm bài giảng…",
-    "empty": "Chuẩn bị sứ điệp tiếp theo tại đây: dàn ý, câu Kinh Thánh, ghi chú. Rồi giảng ngay từ điện thoại.",
+    "empty": "Chuẩn bị sứ điệp tiếp theo tại đây, từng bước một: từ chọn bản văn đến tòa giảng.",
     "none": "Không có bài giảng phù hợp.",
     "untitled": "Không có tiêu đề",
     "starts": {
-      "title": "Bắt đầu với",
-      "message": "Sứ điệp ba điểm",
-      "study": "Học Kinh Thánh",
-      "blank": "Trang trắng"
+      "title": "Bạn đang soạn sứ điệp nào?",
+      "advised": "Nên dùng",
+      "blank": "Trang trắng",
+      "blankText": "Bạn viết tự do, không theo bước."
     },
-    "outline": {
-      "intro": "Mở đầu",
-      "first": "Điểm thứ nhất",
-      "second": "Điểm thứ hai",
-      "third": "Điểm thứ ba",
-      "conclusion": "Kết luận và kêu gọi",
-      "says": "Bản văn nói gì",
-      "means": "Điều đó có nghĩa gì",
-      "changes": "Điều đó thay đổi gì cho chúng ta"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Giảng giải kinh",
+          "text": "Giải nghĩa một đoạn từ bốn câu trở lên. Mọi điểm và chi tiết đều lấy từ đoạn ấy."
+        },
+        "textual": {
+          "name": "Giảng theo câu gốc",
+          "text": "Khởi từ một bản văn ngắn, tối đa ba câu. Lời trong đó cho bạn các điểm, phần còn lại của Kinh Thánh soi sáng."
+        },
+        "topical": {
+          "name": "Giảng theo đề tài",
+          "text": "Khởi từ một đề tài trong Kinh Thánh. Mỗi điểm dựa trên một câu, thường lấy ở chỗ khác."
+        }
+      },
+      "prepare": "Soạn",
+      "plan": "Dàn ý của tôi",
+      "planEmpty": "Dàn ý của bạn sẽ được viết ở đây, từng bước.",
+      "credit": "Theo phương pháp của James Braga, “How to Prepare Bible Messages”.",
+      "help": "Cách làm",
+      "example": "Ví dụ",
+      "advice": "Lời khuyên",
+      "steps": {
+        "text": {
+          "title": "Chọn bản văn",
+          "why": "Hãy hỏi Chúa Ngài muốn phán gì với những người sẽ nghe bạn.",
+          "tips": [
+            "Cầu nguyện trước khi chọn: bạn mang sứ điệp của Ngài, không phải của mình.",
+            "Nghĩ đến người sẽ có mặt: niềm vui, trận chiến, câu hỏi của họ, và dịp nhóm họp.",
+            "Lấy một đoạn trọn vẹn, đi đến hết ý của nó.",
+            "Một ý được nói rõ vẫn hơn nhiều ý chỉ lướt qua."
+          ],
+          "example": [
+            "Buổi nhóm cuối năm, những gia đình đã thấy Chúa hành động.",
+            "Bản văn: Lu-ca 17:11-19, mười người phung."
+          ]
+        },
+        "study": {
+          "title": "Nghiên cứu bản văn",
+          "why": "Hãy tìm xem bản văn nói gì trước khi tìm cách giảng.",
+          "tips": [
+            "Đọc đoạn nhiều lần, cả phần trước và sau.",
+            "Đặt sáu câu hỏi: ai, điều gì, khi nào, ở đâu, tại sao, thế nào.",
+            "Ghi lại những từ mang ý nghĩa và những từ lặp lại.",
+            "Để Kinh Thánh giải nghĩa Kinh Thánh: tìm những câu nói về cùng một việc.",
+            "Ghi hết. Sau đó chọn điều giúp ích cho sứ điệp."
+          ],
+          "example": [
+            "Ai: mười người phung, trong đó có một người Sa-ma-ri, và Chúa Giê-xu.",
+            "Điều gì: họ kêu xin, vâng lời, được sạch; chỉ một người trở lại.",
+            "Bối cảnh: người phung phải sống xa gia đình và sự thờ phượng."
+          ]
+        },
+        "truth": {
+          "title": "Tìm lẽ thật trung tâm",
+          "why": "Một sứ điệp chỉ mang một lẽ thật lớn. Mọi điều khác đều từ đó mà ra.",
+          "tips": [
+            "Chủ đề: đoạn này nói về gì? Bổ ngữ: nó nói gì về chủ đề đó?",
+            "Gộp hai phần thành một câu: đó là ý của bản văn.",
+            "Từ đó rút ra mệnh đề: lẽ thật bản văn này nói với mọi người, mọi thời.",
+            "Viết ở thì hiện tại, một câu khẳng định đơn giản, không ra lệnh, không hỏi.",
+            "Không nêu nơi chốn hay tên người, trừ danh Chúa, và chưa công bố các điểm."
+          ],
+          "example": [
+            "Chủ đề: con đường của người được lành. Bổ ngữ: đi từ tiếng kêu đến sự thờ phượng.",
+            "Ý bản văn: mười người phung kêu xin Chúa Giê-xu và được sạch, chỉ một người trở lại thờ lạy Ngài.",
+            "Mệnh đề: ân điển đã nhận dẫn chúng ta đến chỗ thờ phượng Đấng ban ơn."
+          ]
+        },
+        "outline": {
+          "title": "Dựng dàn ý",
+          "why": "Đặt một câu hỏi cho mệnh đề: các điểm của bạn là câu trả lời.",
+          "tips": [
+            "Chọn một từ khóa chính xác, hợp với mọi điểm. Đừng bao giờ dùng “những điều”.",
+            "Đặt nó trong câu dẫn từ mệnh đề sang điểm thứ nhất.",
+            "Ít nhất hai điểm, nhiều nhất bảy; ba đến năm gần như luôn đủ.",
+            "Mỗi điểm mang một ý, khác các điểm kia, và đưa sứ điệp tiến lên.",
+            "Cho chúng cùng một dạng câu: sẽ dễ nhớ hơn.",
+            "Rút điểm phụ từ chính điểm đó, tối đa ba hoặc bốn."
+          ],
+          "example": [
+            "Câu hỏi: ân điển dẫn chúng ta đến thờ phượng thế nào?",
+            "Từ khóa: bước. Chuyển ý: câu chuyện này dẫn chúng ta đi ba bước.",
+            "I. Kêu lên Chúa Giê-xu trong cảnh khốn khổ. II. Vâng lời Ngài trước khi thấy. III. Trở lại tôn vinh Ngài."
+          ]
+        },
+        "develop": {
+          "title": "Khai triển",
+          "why": "Cho mỗi điểm đủ để được hiểu, được tin và được sống.",
+          "tips": [
+            "Trước hết giải thích: bối cảnh, từ ngữ, phong tục, các câu khác.",
+            "Chứng minh bằng Kinh Thánh, lý lẽ và lời chứng đáng tin.",
+            "Trích ít, ngắn, chính xác, và nói rõ của ai.",
+            "Minh họa để soi sáng: một hình ảnh rõ, thật, ngắn, thường mỗi điểm một cái.",
+            "Áp dụng cụ thể vào đời sống hôm nay, nói “chúng ta” hơn là “các bạn”.",
+            "Bỏ điều hay nhưng không phục vụ mệnh đề."
+          ],
+          "example": [
+            "Giải thích: cách xa mọi người, những người phung chỉ còn tiếng nói của mình.",
+            "Minh họa: đứa trẻ kêu trong đêm biết mình đang gọi ai.",
+            "Áp dụng: chúng ta còn giấu Chúa Giê-xu nỗi khốn khổ nào?"
+          ]
+        },
+        "close": {
+          "title": "Kết luận, mở đầu, đặt tiêu đề",
+          "why": "Sứ điệp đã dựng xong: giờ bạn biết cách kết, mở và đặt tên cho nó.",
+          "tips": [
+            "Kết luận trước. Đó là đỉnh cao: không thêm gì mới, vài câu tóm lại, chạm lòng và kêu gọi đáp ứng.",
+            "Chọn kỹ những lời cuối, và dừng khi đã xong.",
+            "Sau đó đến mở đầu. Ngắn, gợi sự chú ý và dẫn đến mệnh đề.",
+            "Viết câu ngắn, mỗi dòng một ý.",
+            "Tiêu đề sau cùng: ngắn, trung thành với bản văn, gần đời sống, xứng với Lời Chúa."
+          ],
+          "example": [
+            "Kết luận: mười người kêu, mười người được sạch, chỉ một người trở lại. Chúng ta có trở lại không?",
+            "Mở đầu: đứa trẻ sớm biết nói “cho con”, nhưng lâu mới biết nói “cảm ơn”.",
+            "Tiêu đề: Chín người kia đâu?"
+          ]
+        },
+        "pray": {
+          "title": "Cầu nguyện và chuẩn bị",
+          "why": "Dàn ý đã sẵn. Giờ đến lượt chuẩn bị người mang nó.",
+          "tips": [
+            "Để sứ điệp này phán với bạn trước, và hãy vâng theo.",
+            "Cầu nguyện cho người sẽ nghe, nêu tên nếu bạn biết.",
+            "Đọc lại dàn ý đến khi có thể ngước mắt lên.",
+            "Nói đơn sơ, bằng lời của bạn."
+          ]
+        }
+      },
+      "kind": "Loại sứ điệp",
+      "audience": "Cho ai, vào dịp nào?",
+      "audienceHint": "Người sẽ dự, điều họ đang trải qua",
+      "text": "Bản văn",
+      "chooseText": "Chọn đoạn Kinh Thánh",
+      "topic": "Đề tài Kinh Thánh",
+      "topicHint": "VD: sự tha thứ của Chúa",
+      "details": "Ở đâu, khi nào, bao lâu?",
+      "study": {
+        "who": "Ai?",
+        "whoHint": "Ai nói, nói với ai, về ai?",
+        "what": "Điều gì?",
+        "whatHint": "Chuyện gì xảy ra, người ta nói gì?",
+        "when": "Khi nào?",
+        "whenHint": "Sau điều gì, trước điều gì?",
+        "where": "Ở đâu?",
+        "whereHint": "Ở nơi nào, và điều đó thay đổi gì?",
+        "why": "Tại sao?",
+        "whyHint": "Vì lý do gì, nhằm mục đích gì?",
+        "how": "Thế nào?",
+        "howHint": "Theo cách nào, bằng phương tiện gì?",
+        "words": "Từ ngữ",
+        "wordsHint": "Từ quan trọng, từ lặp lại",
+        "context": "Bối cảnh",
+        "contextHint": "Trước, sau, lịch sử, phong tục",
+        "bible": "Kinh Thánh nói gì về điều này",
+        "bibleHint": "Các đoạn chính, và mỗi đoạn góp thêm gì",
+        "contrast": "So sánh",
+        "contrastHint": "Đề tài này giống điều gì, trái với điều gì?"
+      },
+      "related": "Câu liên quan",
+      "subject": "Chủ đề",
+      "subjectHint": "Đoạn này nói về gì?",
+      "complement": "Bổ ngữ",
+      "complementHint": "Nó nói gì về chủ đề đó?",
+      "idea": "Ý bản văn",
+      "ideaHint": "Chủ đề và bổ ngữ trong một câu",
+      "proposition": "Mệnh đề",
+      "propositionHint": "Lẽ thật bản văn nói với mọi người, cả hôm nay",
+      "propositionWords(plural, param=n)": {
+        "other": "{n}/{max} từ"
+      },
+      "question": "Câu nghi vấn",
+      "questionHint": "Tại sao? Thế nào? Những gì?",
+      "keyword": "Từ khóa",
+      "keywordHint": "Tất cả các điểm của bạn là gì",
+      "keywords": [
+        "lý do",
+        "bước",
+        "lẽ thật",
+        "bài học",
+        "lời hứa",
+        "điều kiện",
+        "phương cách",
+        "bằng chứng",
+        "dấu hiệu",
+        "nguyên nhân",
+        "kết quả",
+        "mối nguy",
+        "trở ngại",
+        "bổn phận",
+        "tấm gương",
+        "nhu cầu",
+        "đặc ân",
+        "lời đáp"
+      ],
+      "vagueWords": [
+        "điều",
+        "những điều",
+        "việc",
+        "điểm"
+      ],
+      "unity": "Kiểm tra tính thống nhất: “{word}”, có đúng là mọi điểm của bạn đều vậy không?",
+      "transition": "Câu chuyển ý",
+      "transitionHint": "Dẫn đến điểm thứ nhất, có từ khóa",
+      "pointHint": "Một ý duy nhất, trong một câu ngắn",
+      "subpoint": "Điểm phụ",
+      "support": "Câu hỗ trợ",
+      "addPoint": "Thêm điểm",
+      "up": "Lên",
+      "down": "Xuống",
+      "toPoint": "Chuyển sang {n}",
+      "toConclusion": "Chuyển sang kết luận",
+      "toHint": "Một câu nhắc lại từ khóa",
+      "noPoints": "Trước tiên hãy viết các điểm ở bước “Dựng dàn ý”.",
+      "introduction": "Mở đầu",
+      "conclusion": "Kết luận",
+      "blocks": {
+        "text": "Câu",
+        "textHint": "Một câu ngắn, một ý",
+        "explanation": "Giải thích",
+        "explanationHint": "Bản văn muốn nói gì",
+        "argument": "Lập luận",
+        "argumentHint": "Điều cho thấy đó là thật",
+        "quote": "Trích dẫn",
+        "quoteHint": "Lời của người khác, kèm tên",
+        "illustration": "Minh họa",
+        "illustrationHint": "Một hình ảnh, sự việc, chuyện ngắn",
+        "application": "Áp dụng",
+        "applicationHint": "Điều này thay đổi gì trong đời ta",
+        "recap": "Tóm lại",
+        "recapHint": "Nhắc lại các điểm bằng vài lời",
+        "motivation": "Động lực",
+        "motivationHint": "Điều khiến người ta muốn đáp lời Chúa"
+      },
+      "ready": {
+        "prayed": "Tôi đã cầu nguyện cho sứ điệp này và người nghe.",
+        "lived": "Sứ điệp này đã phán với tôi, tôi đang làm theo.",
+        "people": "Tôi biết mình sẽ nói với ai và họ đang trải qua gì.",
+        "spirit": "Tôi cậy Đức Thánh Linh, không cậy sức mình."
+      },
+      "prayer": "Lời cầu nguyện của tôi",
+      "prayerHint": "Lạy Chúa…",
+      "review": "Đọc lại sứ điệp",
+      "reviewOk": "Không có gì cần sửa. Hãy giảng Lời Chúa!",
+      "advices": {
+        "textLong": "Giảng theo câu gốc khởi từ bản văn ngắn, tối đa ba câu. Đoạn này nên chọn giảng giải kinh.",
+        "textShort": "Giảng giải kinh cần một đoạn ít nhất bốn câu.",
+        "propositionLong": "Mệnh đề của bạn dài: rút còn tối đa {max} từ.",
+        "propositionQuestion": "Mệnh đề đang đặt câu hỏi: hãy khẳng định một lẽ thật.",
+        "propositionSeveral": "Chỉ giữ một câu trong mệnh đề, tức là một ý.",
+        "keywordVague": "Từ khóa này mơ hồ: chọn từ nói rõ các điểm là gì.",
+        "keywordMissing": "Câu chuyển ý chưa có từ khóa.",
+        "pointsFew": "Cần ít nhất hai điểm để nâng đỡ mệnh đề.",
+        "pointsMany": "Quá bảy điểm thì khó nhớ: hãy gộp lại.",
+        "subpointsMany": "Hơn bốn điểm phụ: {points}",
+        "supportMissing": "Chưa có câu hỗ trợ: {points}",
+        "pointEmpty": "Chưa khai triển: {points}",
+        "noExplanation": "Chưa có giải thích: {points}",
+        "noIllustration": "Chưa có minh họa: {points}",
+        "noApplication": "Chưa có áp dụng: {points}",
+        "unbalanced": "Dài hơn hẳn các điểm khác: {points}",
+        "introductionLong": "Phần mở đầu dài: vào đề nhanh hơn.",
+        "conclusionLong": "Kết luận dài: vài câu là đủ.",
+        "titleLong": "Tiêu đề dài: tối đa mười từ sẽ dễ nhớ hơn."
+      }
     },
     "titleHint": "Tiêu đề sứ điệp",
     "placeHint": "Ở đâu? (không bắt buộc)",
@@ -4610,5 +4867,11 @@
     "count(plural, param=n)": {
       "other": "{n} cuốn sách"
     }
+  },
+  "emailNews": {
+    "title": "Tin tức qua email",
+    "signUp": "Tôi muốn nhận tin tức của các bạn qua email",
+    "text": "Sự kiện, bài giảng, điều mới trong ứng dụng. Bạn có thể dừng bất cứ lúc nào.",
+    "noAddress": "Tài khoản của bạn không có địa chỉ email."
   }
 }

@@ -10,23 +10,16 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/utils/countries.dart' show foldForSearch;
 import '../../../core/utils/date_extensions.dart';
 import '../../../core/utils/date_format.dart';
-import '../../../core/widgets/adaptive_menus.dart';
 import '../../../core/widgets/menu_tile.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/sub_page.dart';
 import '../../../routing/app_router.dart';
 import '../application/sermons.dart';
 import '../domain/sermon.dart';
+import 'sermon_names.dart';
+import 'widgets/sermon_details.dart';
+import 'widgets/sermon_kind_sheet.dart';
 import 'widgets/sermon_limit.dart';
-
-/// How a new sermon starts.
-enum _Start { message, study, blank }
-
-/// « 3 janv. 2027 · Biyem-Assi »: when and where it is to be given.
-String sermonDetails(BuildContext context, Sermon sermon) => [
-  if (sermon.day case final day?) context.formatDate(day, 'd MMM y'),
-  if (sermon.place.trim().isNotEmpty) sermon.place.trim(),
-].join(' · ');
 
 /// « Vous » › Mes prédications: the messages the member prepares, the next
 /// ones to give first, a search, « Nouvelle prédication » (Premium from the
@@ -48,9 +41,10 @@ class SermonsScreen extends HookConsumerWidget {
       [
         sermon.title,
         sermon.place,
-        for (final block in sermon.written) ...[
-          block.spoken,
-          ?block.passage?.reference,
+        ?sermon.plan?.subject,
+        for (final line in sermon.outline) ...[
+          line.spoken,
+          ?line.block?.passage?.reference,
         ],
       ].join(' '),
     ).contains(search);
@@ -62,52 +56,16 @@ class SermonsScreen extends HookConsumerWidget {
       if (locked) {
         return showSermonLimit(context);
       }
-      final choice = await showActionSheet<_Start>(
-        context,
-        title: t.starts.title,
-        actions: [
-          AdaptiveAction(
-            value: _Start.message,
-            label: t.starts.message,
-            icon: AppIcons.speaker,
-          ),
-          AdaptiveAction(
-            value: _Start.study,
-            label: t.starts.study,
-            icon: AppIcons.sermonPassage,
-          ),
-          AdaptiveAction(
-            value: _Start.blank,
-            label: t.starts.blank,
-            icon: AppIcons.sermonText,
-          ),
-        ],
-      );
+      final choice = await showSermonKinds(context, blank: true);
       if (choice == null || !context.mounted) {
         return;
       }
-      final outline = t.outline;
       final sermon = ref
           .read(sermonsProvider.notifier)
-          .create(
-            points: switch (choice) {
-              _Start.message => [
-                outline.intro,
-                outline.first,
-                outline.second,
-                outline.third,
-                outline.conclusion,
-              ],
-              _Start.study => [
-                outline.says,
-                outline.means,
-                outline.changes,
-                context.t.nav.prayer,
-              ],
-              _Start.blank => const [],
-            },
-          );
-      ref.read(analyticsProvider).log('sermon_created', {'kind': choice.name});
+          .create(kind: choice.kind);
+      ref.read(analyticsProvider).log('sermon_created', {
+        'kind': choice.kind?.name ?? 'blank',
+      });
       await context.router.push(SermonEditorRoute(id: sermon.id));
     }
 
@@ -190,14 +148,18 @@ class _SermonTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = context.t.sermons;
+    final all = context.t;
+    final t = all.sermons;
     final minutes = sermon.estimatedMinutes;
     final title = sermon.title.trim();
     return MenuTile(
       icon: AppIcons.sermonsTile,
       title: title.isEmpty ? t.untitled : title,
       subtitle: [
-        sermonDetails(context, sermon),
+        [
+          if (sermon.plan case final plan?) all.sermonKind(plan.kind).label,
+          sermonDetails(context, sermon),
+        ].where((detail) => detail.isNotEmpty).join(' · '),
         if (minutes > 0) t.estimate(time: minutes.toDurationLabel()),
         // the last time says where: not twice the same message there
         if (sermon.preached.lastOrNull case final last?)

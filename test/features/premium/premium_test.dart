@@ -3,6 +3,9 @@ import 'package:cmfi_connect/src/core/i18n/strings.g.dart';
 import 'package:cmfi_connect/src/core/services/premium_store.dart';
 import 'package:cmfi_connect/src/core/session/session.dart';
 import 'package:cmfi_connect/src/core/theme/app_icons.dart';
+import 'package:cmfi_connect/src/core/utils/date_extensions.dart';
+import 'package:cmfi_connect/src/features/reports/application/reports_providers.dart';
+import 'package:cmfi_connect/src/features/reports/domain/daily_report.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -35,7 +38,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openSummary(WidgetTester tester) async {
+  // today is filled in: on the 1st, the month has no other day to count, and
+  // the summary shows no goals yet
+  Future<void> openSummary(WidgetTester tester, TestApp app) async {
+    app.reportsApi.days[today()] = DailyReport(date: today(), submitted: true);
+    app.container.invalidate(reportHistoryProvider);
     await tester.tap(find.text('Compte rendu').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Bilan'));
@@ -50,7 +57,7 @@ void main() {
       token: 't',
       initialPreferences: {'report_goals': '{"1":{"quantity":2}}'},
     );
-    await openSummary(tester);
+    await openSummary(tester, app);
 
     await reach(tester, find.text('Débloquer avec Premium'));
     expect(find.text('Débloquer avec Premium'), findsOneWidget);
@@ -218,7 +225,7 @@ void main() {
 
     // the widget, the year and the progress of the goals are open
     expect(app.homeWidgets.last!.premium, isTrue);
-    await openSummary(tester);
+    await openSummary(tester, app);
     await reach(tester, find.text('Évolution de tes objectifs'));
     expect(find.text('Débloquer avec Premium'), findsNothing);
     await tester.drag(find.byType(Scrollable).last, const Offset(0, 3000));
@@ -247,7 +254,7 @@ void main() {
 
     // the widget and the year are open
     expect(app.homeWidgets.last!.premium, isTrue);
-    await openSummary(tester);
+    await openSummary(tester, app);
     await tester.tap(find.text('Année'));
     await tester.pumpAndSettle();
     expect(find.text('CMFI Connect Premium'), findsNothing);

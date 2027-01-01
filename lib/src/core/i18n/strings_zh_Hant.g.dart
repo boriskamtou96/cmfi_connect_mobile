@@ -105,6 +105,7 @@ class TranslationsZhHant extends TranslationsZh with BaseTranslations<AppLocale,
 	@override late final _Translations$donation$zh_Hant donation = _Translations$donation$zh_Hant._(_root);
 	@override late final _Translations$tour$zh_Hant tour = _Translations$tour$zh_Hant._(_root);
 	@override late final _Translations$books$zh_Hant books = _Translations$books$zh_Hant._(_root);
+	@override late final _Translations$emailNews$zh_Hant emailNews = _Translations$emailNews$zh_Hant._(_root);
 }
 
 // Path: app
@@ -2071,11 +2072,11 @@ class _Translations$sermons$zh_Hant extends Translations$sermons$zh {
 	@override String get title => '我的講道';
 	@override String get add => '新的講道';
 	@override String get search => '搜尋講道…';
-	@override String get empty => '在這裡預備你的下一篇信息：大綱、經文和筆記，然後用手機宣講。';
+	@override String get empty => '在這裡一步一步預備你的下一篇信息：從選經文直到站上講台。';
 	@override String get none => '沒有符合的講道。';
 	@override String get untitled => '無標題';
 	@override late final _Translations$sermons$starts$zh_Hant starts = _Translations$sermons$starts$zh_Hant._(_root);
-	@override late final _Translations$sermons$outline$zh_Hant outline = _Translations$sermons$outline$zh_Hant._(_root);
+	@override late final _Translations$sermons$method$zh_Hant method = _Translations$sermons$method$zh_Hant._(_root);
 	@override String get titleHint => '信息標題';
 	@override String get placeHint => '在哪裡？（選填）';
 	@override String get pointHint => '這一部分的標題';
@@ -2744,6 +2745,19 @@ class _Translations$books$zh_Hant extends Translations$books$zh {
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
 		other: '${n} 本書',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$zh_Hant extends Translations$emailNews$zh {
+	_Translations$emailNews$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '電子郵件消息';
+	@override String get signUp => '我想透過電子郵件接收你們的消息';
+	@override String get text => '活動、教導、應用程式的新功能。你可以隨時停止。';
+	@override String get noAddress => '你的帳戶沒有電子郵件地址。';
 }
 
 // Path: welcome.seek
@@ -4519,27 +4533,100 @@ class _Translations$sermons$starts$zh_Hant extends Translations$sermons$starts$z
 	final TranslationsZhHant _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '從這裡開始';
-	@override String get message => '三點式信息';
-	@override String get study => '查經';
+	@override String get title => '你在預備哪一種信息？';
+	@override String get advised => '推薦';
 	@override String get blank => '空白頁';
+	@override String get blankText => '自由書寫，不分步驟。';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$zh_Hant extends Translations$sermons$outline$zh {
-	_Translations$sermons$outline$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$zh_Hant extends Translations$sermons$method$zh {
+	_Translations$sermons$method$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
 
 	final TranslationsZhHant _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => '引言';
-	@override String get first => '第一點';
-	@override String get second => '第二點';
-	@override String get third => '第三點';
-	@override String get conclusion => '結論與呼召';
-	@override String get says => '經文說了什麼';
-	@override String get means => '這是什麼意思';
-	@override String get changes => '這如何改變我們';
+	@override late final _Translations$sermons$method$kinds$zh_Hant kinds = _Translations$sermons$method$kinds$zh_Hant._(_root);
+	@override String get prepare => '預備';
+	@override String get plan => '我的大綱';
+	@override String get planEmpty => '你的大綱會在這裡一步步寫成。';
+	@override String get credit => '依據 James Braga 的方法，《How to Prepare Bible Messages》。';
+	@override String get help => '怎麼做';
+	@override String get example => '範例';
+	@override String get advice => '建議';
+	@override late final _Translations$sermons$method$steps$zh_Hant steps = _Translations$sermons$method$steps$zh_Hant._(_root);
+	@override String get kind => '信息類型';
+	@override String get audience => '對誰講，什麼場合？';
+	@override String get audienceHint => '到場的人，他們正經歷什麼';
+	@override String get text => '經文';
+	@override String get chooseText => '選擇經文';
+	@override String get topic => '聖經主題';
+	@override String get topicHint => '例如：神的赦免';
+	@override String get details => '何地、何時、講多久？';
+	@override late final _Translations$sermons$method$study$zh_Hant study = _Translations$sermons$method$study$zh_Hant._(_root);
+	@override String get related => '相關經節';
+	@override String get subject => '主題';
+	@override String get subjectHint => '這段經文講什麼？';
+	@override String get complement => '述語';
+	@override String get complementHint => '它對這主題說了什麼？';
+	@override String get idea => '經文大意';
+	@override String get ideaHint => '用一句話合起主題和述語';
+	@override String get proposition => '命題';
+	@override String get propositionHint => '這段經文今天仍對眾人說的真理';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n,
+		other: '${n} / ${max} 詞',
+	);
+	@override String get question => '疑問句';
+	@override String get questionHint => '為何？怎樣？哪些？';
+	@override String get keyword => '關鍵詞';
+	@override String get keywordHint => '你所有要點是什麼';
+	@override List<String> get keywords => [
+		'原因',
+		'步驟',
+		'真理',
+		'功課',
+		'應許',
+		'條件',
+		'途徑',
+		'證據',
+		'記號',
+		'起因',
+		'果子',
+		'危險',
+		'攔阻',
+		'本分',
+		'榜樣',
+		'需要',
+		'特權',
+		'回應',
+	];
+	@override List<String> get vagueWords => [
+		'東西',
+		'事情',
+		'要點',
+	];
+	@override String unity({required Object word}) => '統一性檢驗：「${word}」——你所有要點都是它嗎？';
+	@override String get transition => '過渡句';
+	@override String get transitionHint => '用關鍵詞引向第一點';
+	@override String get pointHint => '一個意思，一句短話';
+	@override String get subpoint => '分點';
+	@override String get support => '支持經文';
+	@override String get addPoint => '新增要點';
+	@override String get up => '上移';
+	@override String get down => '下移';
+	@override String toPoint({required Object n}) => '過渡到 ${n}';
+	@override String get toConclusion => '過渡到結論';
+	@override String get toHint => '一句重提關鍵詞的話';
+	@override String get noPoints => '請先在「搭建大綱」步驟寫下要點。';
+	@override String get introduction => '引言';
+	@override String get conclusion => '結論';
+	@override late final _Translations$sermons$method$blocks$zh_Hant blocks = _Translations$sermons$method$blocks$zh_Hant._(_root);
+	@override late final _Translations$sermons$method$ready$zh_Hant ready = _Translations$sermons$method$ready$zh_Hant._(_root);
+	@override String get prayer => '我的禱告';
+	@override String get prayerHint => '主啊……';
+	@override String get review => '重讀我的信息';
+	@override String get reviewOk => '沒有要改的。傳講神的道吧！';
+	@override late final _Translations$sermons$method$advices$zh_Hant advices = _Translations$sermons$method$advices$zh_Hant._(_root);
 }
 
 // Path: finances.envelopes
@@ -5965,6 +6052,129 @@ class _Translations$meditation$fire$fields$zh_Hant extends Translations$meditati
 	@override String get ask => '我祈求……';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$zh_Hant extends Translations$sermons$method$kinds$zh {
+	_Translations$sermons$method$kinds$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$zh_Hant expository = _Translations$sermons$method$kinds$expository$zh_Hant._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$zh_Hant textual = _Translations$sermons$method$kinds$textual$zh_Hant._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$zh_Hant topical = _Translations$sermons$method$kinds$topical$zh_Hant._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$zh_Hant extends Translations$sermons$method$steps$zh {
+	_Translations$sermons$method$steps$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$zh_Hant text = _Translations$sermons$method$steps$text$zh_Hant._(_root);
+	@override late final _Translations$sermons$method$steps$study$zh_Hant study = _Translations$sermons$method$steps$study$zh_Hant._(_root);
+	@override late final _Translations$sermons$method$steps$truth$zh_Hant truth = _Translations$sermons$method$steps$truth$zh_Hant._(_root);
+	@override late final _Translations$sermons$method$steps$outline$zh_Hant outline = _Translations$sermons$method$steps$outline$zh_Hant._(_root);
+	@override late final _Translations$sermons$method$steps$develop$zh_Hant develop = _Translations$sermons$method$steps$develop$zh_Hant._(_root);
+	@override late final _Translations$sermons$method$steps$close$zh_Hant close = _Translations$sermons$method$steps$close$zh_Hant._(_root);
+	@override late final _Translations$sermons$method$steps$pray$zh_Hant pray = _Translations$sermons$method$steps$pray$zh_Hant._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$zh_Hant extends Translations$sermons$method$study$zh {
+	_Translations$sermons$method$study$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => '誰？';
+	@override String get whoHint => '誰在說話，對誰，說到誰？';
+	@override String get what => '什麼？';
+	@override String get whatHint => '發生了什麼，說了什麼？';
+	@override String get when => '何時？';
+	@override String get whenHint => '在什麼之後、什麼之前？';
+	@override String get where => '何地？';
+	@override String get whereHint => '在什麼地方，這有什麼影響？';
+	@override String get why => '為何？';
+	@override String get whyHint => '什麼原因，什麼目的？';
+	@override String get how => '怎樣？';
+	@override String get howHint => '用什麼方式，藉什麼途徑？';
+	@override String get words => '字詞';
+	@override String get wordsHint => '重要的詞、反覆出現的詞';
+	@override String get context => '背景';
+	@override String get contextHint => '前文、後文、歷史、習俗';
+	@override String get bible => '聖經怎麼說';
+	@override String get bibleHint => '重要經段，各自帶來什麼';
+	@override String get contrast => '比較';
+	@override String get contrastHint => '這主題與什麼相似，與什麼相對？';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$zh_Hant extends Translations$sermons$method$blocks$zh {
+	_Translations$sermons$method$blocks$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => '語句';
+	@override String get textHint => '一句短話，一個意思';
+	@override String get explanation => '解釋';
+	@override String get explanationHint => '經文的意思是什麼';
+	@override String get argument => '論證';
+	@override String get argumentHint => '說明它為何屬實';
+	@override String get quote => '引文';
+	@override String get quoteHint => '別人的話，並註明姓名';
+	@override String get illustration => '例證';
+	@override String get illustrationHint => '一個畫面、事實或小故事';
+	@override String get application => '應用';
+	@override String get applicationHint => '這對我們生活有何改變';
+	@override String get recap => '總結重述';
+	@override String get recapHint => '用幾句話再說一遍要點';
+	@override String get motivation => '激勵';
+	@override String get motivationHint => '讓人願意回應神';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$zh_Hant extends Translations$sermons$method$ready$zh {
+	_Translations$sermons$method$ready$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => '我已為這篇信息和聽眾禱告。';
+	@override String get lived => '這信息對我說話了，我正在實行。';
+	@override String get people => '我知道要對誰講，也知道他們的處境。';
+	@override String get spirit => '我倚靠聖靈，不靠自己的力量。';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$zh_Hant extends Translations$sermons$method$advices$zh {
+	_Translations$sermons$method$advices$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => '經文式講道從簡短經文出發，最多三節。這段經文更適合釋經式。';
+	@override String get textShort => '釋經式講道至少需要四節經文。';
+	@override String propositionLong({required Object max}) => '命題太長了：縮到 ${max} 個詞以內。';
+	@override String get propositionQuestion => '命題是個問句：改為肯定一個真理。';
+	@override String get propositionSeveral => '命題只留一句話，也就是一個意思。';
+	@override String get keywordVague => '這個關鍵詞太籠統：換一個能說明要點是什麼的詞。';
+	@override String get keywordMissing => '過渡句裡沒有關鍵詞。';
+	@override String get pointsFew => '至少要有兩個要點來支撐命題。';
+	@override String get pointsMany => '超過七點就記不住了：合併一下。';
+	@override String subpointsMany({required Object points}) => '分點超過四個：${points}';
+	@override String supportMissing({required Object points}) => '缺支持經文：${points}';
+	@override String pointEmpty({required Object points}) => '尚未展開：${points}';
+	@override String noExplanation({required Object points}) => '缺解釋：${points}';
+	@override String noIllustration({required Object points}) => '缺例證：${points}';
+	@override String noApplication({required Object points}) => '缺應用：${points}';
+	@override String unbalanced({required Object points}) => '比其他長很多：${points}';
+	@override String get introductionLong => '引言太長：快點進入主題。';
+	@override String get conclusionLong => '結論太長：幾句話就夠了。';
+	@override String get titleLong => '標題太長：十個字以內更容易記住。';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$zh_Hant extends Translations$finances$wisdom$themes$zh {
 	_Translations$finances$wisdom$themes$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
@@ -6708,6 +6918,194 @@ class _Translations$tour$steps$notificationsInbox$zh_Hant extends Translations$t
 	// Translations
 	@override String get title => '公告';
 	@override String get text => '你的領袖傳來的消息會出現在這裡，並附上圖片和 PDF。';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$zh_Hant extends Translations$sermons$method$kinds$expository$zh {
+	_Translations$sermons$method$kinds$expository$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '釋經式講道';
+	@override String get text => '解釋四節或更多的一段經文。要點和細節都從這段經文而來。';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$zh_Hant extends Translations$sermons$method$kinds$textual$zh {
+	_Translations$sermons$method$kinds$textual$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '經文式講道';
+	@override String get text => '從簡短的經文出發，最多三節。經文的詞語給出要點，聖經其他地方加以闡明。';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$zh_Hant extends Translations$sermons$method$kinds$topical$zh {
+	_Translations$sermons$method$kinds$topical$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '主題式講道';
+	@override String get text => '從一個聖經主題出發。每個要點都有經文支持，常常取自別處。';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$zh_Hant extends Translations$sermons$method$steps$text$zh {
+	_Translations$sermons$method$steps$text$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '選定經文';
+	@override String get why => '問問神，祂想對聽你講道的人說什麼。';
+	@override List<String> get tips => [
+		'選經之前先禱告：你傳的是祂的信息，不是你的。',
+		'想想會到場的人：他們的喜樂、爭戰、疑問，以及聚會的場合。',
+		'選一段完整的經文，讓它把意思說到底。',
+		'講透一個意思，勝過蜻蜓點水講好幾個。',
+	];
+	@override List<String> get example => [
+		'年終崇拜，許多家庭經歷了神的作為。',
+		'經文：路加福音 17:11-19，十個長大痲瘋的人。',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$zh_Hant extends Translations$sermons$method$steps$study$zh {
+	_Translations$sermons$method$steps$study$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '研讀經文';
+	@override String get why => '先找經文說了什麼，再想怎麼講。';
+	@override List<String> get tips => [
+		'把這段經文連同上下文讀幾遍。',
+		'向經文問六個問題：誰、什麼、何時、何地、為何、怎樣。',
+		'記下承載意思的詞和反覆出現的詞。',
+		'讓聖經解釋聖經：找找談同一件事的經節。',
+		'全部記下來，之後再挑對信息有用的。',
+	];
+	@override List<String> get example => [
+		'誰：十個長大痲瘋的人，其中一個是撒馬利亞人，還有耶穌。',
+		'什麼：他們呼求、順服、得潔淨；只有一個回來。',
+		'背景：長大痲瘋的人要遠離家人和敬拜。',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$zh_Hant extends Translations$sermons$method$steps$truth$zh {
+	_Translations$sermons$method$steps$truth$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '找出中心真理';
+	@override String get why => '一篇信息只承載一個大真理，其餘都由它而出。';
+	@override List<String> get tips => [
+		'主題：這段經文講什麼？述語：它對這主題說了什麼？',
+		'把兩者合成一句話：這就是經文大意。',
+		'由此得出命題：這段經文對歷代眾人所說的真理。',
+		'用現在式寫成一句簡單的肯定句，不下命令，也不提問。',
+		'不要寫地名、人名（神的名字除外），也先別透露要點。',
+	];
+	@override List<String> get example => [
+		'主題：得潔淨之人的路。述語：從呼求走向敬拜。',
+		'經文大意：十個長大痲瘋的人向耶穌呼求並得了潔淨，只有一個回來敬拜祂。',
+		'命題：領受的恩典帶領我們敬拜賜恩者。',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$zh_Hant extends Translations$sermons$method$steps$outline$zh {
+	_Translations$sermons$method$steps$outline$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '搭建大綱';
+	@override String get why => '向命題提一個問題：你的要點就是答案。';
+	@override List<String> get tips => [
+		'選一個準確、適用於所有要點的關鍵詞。絕不要用「事情」。',
+		'把它放進從命題引向第一點的句子裡。',
+		'至少兩點，最多七點；三到五點幾乎總是夠了。',
+		'每一點只講一個意思，彼此不同，並推進信息。',
+		'讓各點句式一致，更容易記住。',
+		'分點從所屬要點引出，最多三四個。',
+	];
+	@override List<String> get example => [
+		'問題：恩典怎樣帶領我們走向敬拜？',
+		'關鍵詞：步驟。過渡：這段記載帶我們走三個步驟。',
+		'I. 在苦難中向耶穌呼求。II. 未見之先就順服祂的話。III. 回來歸榮耀給祂。',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$zh_Hant extends Translations$sermons$method$steps$develop$zh {
+	_Translations$sermons$method$steps$develop$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '展開';
+	@override String get why => '讓每一點能被明白、相信並活出來。';
+	@override List<String> get tips => [
+		'先解釋：背景、字詞、習俗、其他經節。',
+		'用聖經、推理和可靠的見證來證明。',
+		'引用要少、短、準確，並說明出處。',
+		'用例證照亮真理：清楚、真實、簡短的畫面，一般每點一個。',
+		'具體應用到今天的生活，多說「我們」，少說「你們」。',
+		'好卻不能服事命題的內容，刪掉。',
+	];
+	@override List<String> get example => [
+		'解釋：遠離眾人，長大痲瘋的人只剩下聲音。',
+		'例證：夜裡哭喊的孩子知道自己在叫誰。',
+		'應用：我們還有什麼苦情瞞著耶穌？',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$zh_Hant extends Translations$sermons$method$steps$close$zh {
+	_Translations$sermons$method$steps$close$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '結論、引言與標題';
+	@override String get why => '信息已經成形：現在你知道怎樣結束、開頭和命名了。';
+	@override List<String> get tips => [
+		'先寫結論。這是高峰：不加新內容，幾句話總結、觸動人心、呼召回應。',
+		'用心挑選最後的話，說完就停。',
+		'再寫引言。要簡短，引起興趣，帶向命題。',
+		'寫短句，一行一個意思。',
+		'標題最後定：簡短、忠於經文、貼近生活、配得神的話。',
+	];
+	@override List<String> get example => [
+		'結論：十個呼求，十個得潔淨，只有一個回來。我們會回來嗎？',
+		'引言：孩子很快學會說「請」，學會說「謝謝」卻慢得多。',
+		'標題：那九個在哪裡呢？',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$zh_Hant extends Translations$sermons$method$steps$pray$zh {
+	_Translations$sermons$method$steps$pray$zh_Hant._(TranslationsZhHant root) : this._root = root, super.internal(root);
+
+	final TranslationsZhHant _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '禱告與預備自己';
+	@override String get why => '大綱已備好，接下來要預備傳講它的人。';
+	@override List<String> get tips => [
+		'讓這信息先對你說話，並順服它。',
+		'為聽眾禱告，認識的就提名代禱。',
+		'反覆讀大綱，直到能抬起眼睛看會眾。',
+		'用你自己的話，樸實地講。',
+	];
 }
 
 /// The flat map containing all translations for locale <zh-Hant>.
@@ -9203,21 +9601,215 @@ extension on TranslationsZhHant {
 			'sermons.title' => '我的講道',
 			'sermons.add' => '新的講道',
 			'sermons.search' => '搜尋講道…',
-			'sermons.empty' => '在這裡預備你的下一篇信息：大綱、經文和筆記，然後用手機宣講。',
+			'sermons.empty' => '在這裡一步一步預備你的下一篇信息：從選經文直到站上講台。',
 			'sermons.none' => '沒有符合的講道。',
 			'sermons.untitled' => '無標題',
-			'sermons.starts.title' => '從這裡開始',
-			'sermons.starts.message' => '三點式信息',
-			'sermons.starts.study' => '查經',
+			'sermons.starts.title' => '你在預備哪一種信息？',
+			'sermons.starts.advised' => '推薦',
 			'sermons.starts.blank' => '空白頁',
-			'sermons.outline.intro' => '引言',
-			'sermons.outline.first' => '第一點',
-			'sermons.outline.second' => '第二點',
-			'sermons.outline.third' => '第三點',
-			'sermons.outline.conclusion' => '結論與呼召',
-			'sermons.outline.says' => '經文說了什麼',
-			'sermons.outline.means' => '這是什麼意思',
-			'sermons.outline.changes' => '這如何改變我們',
+			'sermons.starts.blankText' => '自由書寫，不分步驟。',
+			'sermons.method.kinds.expository.name' => '釋經式講道',
+			'sermons.method.kinds.expository.text' => '解釋四節或更多的一段經文。要點和細節都從這段經文而來。',
+			'sermons.method.kinds.textual.name' => '經文式講道',
+			'sermons.method.kinds.textual.text' => '從簡短的經文出發，最多三節。經文的詞語給出要點，聖經其他地方加以闡明。',
+			'sermons.method.kinds.topical.name' => '主題式講道',
+			'sermons.method.kinds.topical.text' => '從一個聖經主題出發。每個要點都有經文支持，常常取自別處。',
+			'sermons.method.prepare' => '預備',
+			'sermons.method.plan' => '我的大綱',
+			'sermons.method.planEmpty' => '你的大綱會在這裡一步步寫成。',
+			'sermons.method.credit' => '依據 James Braga 的方法，《How to Prepare Bible Messages》。',
+			'sermons.method.help' => '怎麼做',
+			'sermons.method.example' => '範例',
+			'sermons.method.advice' => '建議',
+			'sermons.method.steps.text.title' => '選定經文',
+			'sermons.method.steps.text.why' => '問問神，祂想對聽你講道的人說什麼。',
+			'sermons.method.steps.text.tips.0' => '選經之前先禱告：你傳的是祂的信息，不是你的。',
+			'sermons.method.steps.text.tips.1' => '想想會到場的人：他們的喜樂、爭戰、疑問，以及聚會的場合。',
+			'sermons.method.steps.text.tips.2' => '選一段完整的經文，讓它把意思說到底。',
+			'sermons.method.steps.text.tips.3' => '講透一個意思，勝過蜻蜓點水講好幾個。',
+			'sermons.method.steps.text.example.0' => '年終崇拜，許多家庭經歷了神的作為。',
+			'sermons.method.steps.text.example.1' => '經文：路加福音 17:11-19，十個長大痲瘋的人。',
+			'sermons.method.steps.study.title' => '研讀經文',
+			'sermons.method.steps.study.why' => '先找經文說了什麼，再想怎麼講。',
+			'sermons.method.steps.study.tips.0' => '把這段經文連同上下文讀幾遍。',
+			'sermons.method.steps.study.tips.1' => '向經文問六個問題：誰、什麼、何時、何地、為何、怎樣。',
+			'sermons.method.steps.study.tips.2' => '記下承載意思的詞和反覆出現的詞。',
+			'sermons.method.steps.study.tips.3' => '讓聖經解釋聖經：找找談同一件事的經節。',
+			'sermons.method.steps.study.tips.4' => '全部記下來，之後再挑對信息有用的。',
+			'sermons.method.steps.study.example.0' => '誰：十個長大痲瘋的人，其中一個是撒馬利亞人，還有耶穌。',
+			'sermons.method.steps.study.example.1' => '什麼：他們呼求、順服、得潔淨；只有一個回來。',
+			'sermons.method.steps.study.example.2' => '背景：長大痲瘋的人要遠離家人和敬拜。',
+			'sermons.method.steps.truth.title' => '找出中心真理',
+			'sermons.method.steps.truth.why' => '一篇信息只承載一個大真理，其餘都由它而出。',
+			'sermons.method.steps.truth.tips.0' => '主題：這段經文講什麼？述語：它對這主題說了什麼？',
+			'sermons.method.steps.truth.tips.1' => '把兩者合成一句話：這就是經文大意。',
+			'sermons.method.steps.truth.tips.2' => '由此得出命題：這段經文對歷代眾人所說的真理。',
+			'sermons.method.steps.truth.tips.3' => '用現在式寫成一句簡單的肯定句，不下命令，也不提問。',
+			'sermons.method.steps.truth.tips.4' => '不要寫地名、人名（神的名字除外），也先別透露要點。',
+			'sermons.method.steps.truth.example.0' => '主題：得潔淨之人的路。述語：從呼求走向敬拜。',
+			'sermons.method.steps.truth.example.1' => '經文大意：十個長大痲瘋的人向耶穌呼求並得了潔淨，只有一個回來敬拜祂。',
+			'sermons.method.steps.truth.example.2' => '命題：領受的恩典帶領我們敬拜賜恩者。',
+			'sermons.method.steps.outline.title' => '搭建大綱',
+			'sermons.method.steps.outline.why' => '向命題提一個問題：你的要點就是答案。',
+			'sermons.method.steps.outline.tips.0' => '選一個準確、適用於所有要點的關鍵詞。絕不要用「事情」。',
+			'sermons.method.steps.outline.tips.1' => '把它放進從命題引向第一點的句子裡。',
+			'sermons.method.steps.outline.tips.2' => '至少兩點，最多七點；三到五點幾乎總是夠了。',
+			'sermons.method.steps.outline.tips.3' => '每一點只講一個意思，彼此不同，並推進信息。',
+			'sermons.method.steps.outline.tips.4' => '讓各點句式一致，更容易記住。',
+			'sermons.method.steps.outline.tips.5' => '分點從所屬要點引出，最多三四個。',
+			'sermons.method.steps.outline.example.0' => '問題：恩典怎樣帶領我們走向敬拜？',
+			'sermons.method.steps.outline.example.1' => '關鍵詞：步驟。過渡：這段記載帶我們走三個步驟。',
+			'sermons.method.steps.outline.example.2' => 'I. 在苦難中向耶穌呼求。II. 未見之先就順服祂的話。III. 回來歸榮耀給祂。',
+			'sermons.method.steps.develop.title' => '展開',
+			'sermons.method.steps.develop.why' => '讓每一點能被明白、相信並活出來。',
+			'sermons.method.steps.develop.tips.0' => '先解釋：背景、字詞、習俗、其他經節。',
+			'sermons.method.steps.develop.tips.1' => '用聖經、推理和可靠的見證來證明。',
+			'sermons.method.steps.develop.tips.2' => '引用要少、短、準確，並說明出處。',
+			'sermons.method.steps.develop.tips.3' => '用例證照亮真理：清楚、真實、簡短的畫面，一般每點一個。',
+			'sermons.method.steps.develop.tips.4' => '具體應用到今天的生活，多說「我們」，少說「你們」。',
+			'sermons.method.steps.develop.tips.5' => '好卻不能服事命題的內容，刪掉。',
+			'sermons.method.steps.develop.example.0' => '解釋：遠離眾人，長大痲瘋的人只剩下聲音。',
+			'sermons.method.steps.develop.example.1' => '例證：夜裡哭喊的孩子知道自己在叫誰。',
+			'sermons.method.steps.develop.example.2' => '應用：我們還有什麼苦情瞞著耶穌？',
+			'sermons.method.steps.close.title' => '結論、引言與標題',
+			'sermons.method.steps.close.why' => '信息已經成形：現在你知道怎樣結束、開頭和命名了。',
+			'sermons.method.steps.close.tips.0' => '先寫結論。這是高峰：不加新內容，幾句話總結、觸動人心、呼召回應。',
+			'sermons.method.steps.close.tips.1' => '用心挑選最後的話，說完就停。',
+			'sermons.method.steps.close.tips.2' => '再寫引言。要簡短，引起興趣，帶向命題。',
+			'sermons.method.steps.close.tips.3' => '寫短句，一行一個意思。',
+			'sermons.method.steps.close.tips.4' => '標題最後定：簡短、忠於經文、貼近生活、配得神的話。',
+			'sermons.method.steps.close.example.0' => '結論：十個呼求，十個得潔淨，只有一個回來。我們會回來嗎？',
+			'sermons.method.steps.close.example.1' => '引言：孩子很快學會說「請」，學會說「謝謝」卻慢得多。',
+			'sermons.method.steps.close.example.2' => '標題：那九個在哪裡呢？',
+			'sermons.method.steps.pray.title' => '禱告與預備自己',
+			'sermons.method.steps.pray.why' => '大綱已備好，接下來要預備傳講它的人。',
+			'sermons.method.steps.pray.tips.0' => '讓這信息先對你說話，並順服它。',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => '為聽眾禱告，認識的就提名代禱。',
+			'sermons.method.steps.pray.tips.2' => '反覆讀大綱，直到能抬起眼睛看會眾。',
+			'sermons.method.steps.pray.tips.3' => '用你自己的話，樸實地講。',
+			'sermons.method.kind' => '信息類型',
+			'sermons.method.audience' => '對誰講，什麼場合？',
+			'sermons.method.audienceHint' => '到場的人，他們正經歷什麼',
+			'sermons.method.text' => '經文',
+			'sermons.method.chooseText' => '選擇經文',
+			'sermons.method.topic' => '聖經主題',
+			'sermons.method.topicHint' => '例如：神的赦免',
+			'sermons.method.details' => '何地、何時、講多久？',
+			'sermons.method.study.who' => '誰？',
+			'sermons.method.study.whoHint' => '誰在說話，對誰，說到誰？',
+			'sermons.method.study.what' => '什麼？',
+			'sermons.method.study.whatHint' => '發生了什麼，說了什麼？',
+			'sermons.method.study.when' => '何時？',
+			'sermons.method.study.whenHint' => '在什麼之後、什麼之前？',
+			'sermons.method.study.where' => '何地？',
+			'sermons.method.study.whereHint' => '在什麼地方，這有什麼影響？',
+			'sermons.method.study.why' => '為何？',
+			'sermons.method.study.whyHint' => '什麼原因，什麼目的？',
+			'sermons.method.study.how' => '怎樣？',
+			'sermons.method.study.howHint' => '用什麼方式，藉什麼途徑？',
+			'sermons.method.study.words' => '字詞',
+			'sermons.method.study.wordsHint' => '重要的詞、反覆出現的詞',
+			'sermons.method.study.context' => '背景',
+			'sermons.method.study.contextHint' => '前文、後文、歷史、習俗',
+			'sermons.method.study.bible' => '聖經怎麼說',
+			'sermons.method.study.bibleHint' => '重要經段，各自帶來什麼',
+			'sermons.method.study.contrast' => '比較',
+			'sermons.method.study.contrastHint' => '這主題與什麼相似，與什麼相對？',
+			'sermons.method.related' => '相關經節',
+			'sermons.method.subject' => '主題',
+			'sermons.method.subjectHint' => '這段經文講什麼？',
+			'sermons.method.complement' => '述語',
+			'sermons.method.complementHint' => '它對這主題說了什麼？',
+			'sermons.method.idea' => '經文大意',
+			'sermons.method.ideaHint' => '用一句話合起主題和述語',
+			'sermons.method.proposition' => '命題',
+			'sermons.method.propositionHint' => '這段經文今天仍對眾人說的真理',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} / ${max} 詞', ), 
+			'sermons.method.question' => '疑問句',
+			'sermons.method.questionHint' => '為何？怎樣？哪些？',
+			'sermons.method.keyword' => '關鍵詞',
+			'sermons.method.keywordHint' => '你所有要點是什麼',
+			'sermons.method.keywords.0' => '原因',
+			'sermons.method.keywords.1' => '步驟',
+			'sermons.method.keywords.2' => '真理',
+			'sermons.method.keywords.3' => '功課',
+			'sermons.method.keywords.4' => '應許',
+			'sermons.method.keywords.5' => '條件',
+			'sermons.method.keywords.6' => '途徑',
+			'sermons.method.keywords.7' => '證據',
+			'sermons.method.keywords.8' => '記號',
+			'sermons.method.keywords.9' => '起因',
+			'sermons.method.keywords.10' => '果子',
+			'sermons.method.keywords.11' => '危險',
+			'sermons.method.keywords.12' => '攔阻',
+			'sermons.method.keywords.13' => '本分',
+			'sermons.method.keywords.14' => '榜樣',
+			'sermons.method.keywords.15' => '需要',
+			'sermons.method.keywords.16' => '特權',
+			'sermons.method.keywords.17' => '回應',
+			'sermons.method.vagueWords.0' => '東西',
+			'sermons.method.vagueWords.1' => '事情',
+			'sermons.method.vagueWords.2' => '要點',
+			'sermons.method.unity' => ({required Object word}) => '統一性檢驗：「${word}」——你所有要點都是它嗎？',
+			'sermons.method.transition' => '過渡句',
+			'sermons.method.transitionHint' => '用關鍵詞引向第一點',
+			'sermons.method.pointHint' => '一個意思，一句短話',
+			'sermons.method.subpoint' => '分點',
+			'sermons.method.support' => '支持經文',
+			'sermons.method.addPoint' => '新增要點',
+			'sermons.method.up' => '上移',
+			'sermons.method.down' => '下移',
+			'sermons.method.toPoint' => ({required Object n}) => '過渡到 ${n}',
+			'sermons.method.toConclusion' => '過渡到結論',
+			'sermons.method.toHint' => '一句重提關鍵詞的話',
+			'sermons.method.noPoints' => '請先在「搭建大綱」步驟寫下要點。',
+			'sermons.method.introduction' => '引言',
+			'sermons.method.conclusion' => '結論',
+			'sermons.method.blocks.text' => '語句',
+			'sermons.method.blocks.textHint' => '一句短話，一個意思',
+			'sermons.method.blocks.explanation' => '解釋',
+			'sermons.method.blocks.explanationHint' => '經文的意思是什麼',
+			'sermons.method.blocks.argument' => '論證',
+			'sermons.method.blocks.argumentHint' => '說明它為何屬實',
+			'sermons.method.blocks.quote' => '引文',
+			'sermons.method.blocks.quoteHint' => '別人的話，並註明姓名',
+			'sermons.method.blocks.illustration' => '例證',
+			'sermons.method.blocks.illustrationHint' => '一個畫面、事實或小故事',
+			'sermons.method.blocks.application' => '應用',
+			'sermons.method.blocks.applicationHint' => '這對我們生活有何改變',
+			'sermons.method.blocks.recap' => '總結重述',
+			'sermons.method.blocks.recapHint' => '用幾句話再說一遍要點',
+			'sermons.method.blocks.motivation' => '激勵',
+			'sermons.method.blocks.motivationHint' => '讓人願意回應神',
+			'sermons.method.ready.prayed' => '我已為這篇信息和聽眾禱告。',
+			'sermons.method.ready.lived' => '這信息對我說話了，我正在實行。',
+			'sermons.method.ready.people' => '我知道要對誰講，也知道他們的處境。',
+			'sermons.method.ready.spirit' => '我倚靠聖靈，不靠自己的力量。',
+			'sermons.method.prayer' => '我的禱告',
+			'sermons.method.prayerHint' => '主啊……',
+			'sermons.method.review' => '重讀我的信息',
+			'sermons.method.reviewOk' => '沒有要改的。傳講神的道吧！',
+			'sermons.method.advices.textLong' => '經文式講道從簡短經文出發，最多三節。這段經文更適合釋經式。',
+			'sermons.method.advices.textShort' => '釋經式講道至少需要四節經文。',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => '命題太長了：縮到 ${max} 個詞以內。',
+			'sermons.method.advices.propositionQuestion' => '命題是個問句：改為肯定一個真理。',
+			'sermons.method.advices.propositionSeveral' => '命題只留一句話，也就是一個意思。',
+			'sermons.method.advices.keywordVague' => '這個關鍵詞太籠統：換一個能說明要點是什麼的詞。',
+			'sermons.method.advices.keywordMissing' => '過渡句裡沒有關鍵詞。',
+			'sermons.method.advices.pointsFew' => '至少要有兩個要點來支撐命題。',
+			'sermons.method.advices.pointsMany' => '超過七點就記不住了：合併一下。',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => '分點超過四個：${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => '缺支持經文：${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => '尚未展開：${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => '缺解釋：${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => '缺例證：${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => '缺應用：${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => '比其他長很多：${points}',
+			'sermons.method.advices.introductionLong' => '引言太長：快點進入主題。',
+			'sermons.method.advices.conclusionLong' => '結論太長：幾句話就夠了。',
+			'sermons.method.advices.titleLong' => '標題太長：十個字以內更容易記住。',
 			'sermons.titleHint' => '信息標題',
 			'sermons.placeHint' => '在哪裡？（選填）',
 			'sermons.pointHint' => '這一部分的標題',
@@ -9286,8 +9878,6 @@ extension on TranslationsZhHant {
 			'finances.envelopes.utilities' => '帳單',
 			'finances.envelopes.leisure' => '外出',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => '收入',
 			'finances.titheAhead' => '十一奉獻：已提前',
 			'finances.left' => ({required Object amount}) => '還剩 ${amount}',
@@ -9608,6 +10198,8 @@ extension on TranslationsZhHant {
 			'finances.categoryWords.education.7' => '課程',
 			'finances.categoryWords.family.0' => '家庭',
 			'finances.categoryWords.family.1' => '家人',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.2' => '父母',
 			'finances.categoryWords.family.3' => '親戚',
 			'finances.categoryWords.family.4' => '孝親',
@@ -9800,8 +10392,6 @@ extension on TranslationsZhHant {
 			'journey.steps.lyricsShared.title' => '分享一首詩歌',
 			'journey.steps.lyricsShared.text' => '分享一首詩歌的歌詞。',
 			'journey.steps.firstSoul.title' => '撒種的人',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => '開始跟進你的第一個靈魂。',
 			'journey.steps.tenSouls.title' => '跟進十個靈魂',
 			'journey.steps.tenSouls.text' => '在靈魂跟進中跟進 10 個人。',
@@ -10122,6 +10712,8 @@ extension on TranslationsZhHant {
 			'games.battles.stories.redSea' => '法老帶著所有的戰車追來，前面又有大海攔路。摩西伸出手，耶和華就在水中開出一條路。',
 			'games.battles.stories.amalek' => '亞瑪力人在曠野來攻擊。約書亞在平原爭戰；山頂上，亞倫和戶珥扶著摩西的手。',
 			'games.battles.stories.jericho' => '城門緊閉，城牆高大。百姓繞城走了七天，然後大聲呼喊。',
+			_ => null,
+		} ?? switch (path) {
 			'games.battles.stories.gibeon' => '五個王上來攻打基遍。約書亞連夜行軍，日頭停住，直到得勝。',
 			'games.battles.stories.kishon' => '西西拉有九百輛鐵車。底波拉召來巴拉，基順河把鐵車都沖走了。',
 			'games.battles.stories.gideon' => '他們原有三萬二千人；耶和華只留下三百人，手拿號角、瓦瓶和火把。',
@@ -10314,8 +10906,6 @@ extension on TranslationsZhHant {
 			'tour.steps.hymnsBook.text' => '滑動封面或點它的名稱，即可更換詩歌本。一切都能離線使用。',
 			'tour.steps.hymnsNumber.title' => '前往編號',
 			'tour.steps.hymnsNumber.text' => '輸入聚會中報的編號，詩歌就會打開。',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.hymnsSearch.title' => '搜尋',
 			'tour.steps.hymnsSearch.text' => '用標題或幾個歌詞字詞找到一首詩歌。',
 			'tour.steps.hymnsViews.title' => '我的最愛和最近',
@@ -10376,6 +10966,10 @@ extension on TranslationsZhHant {
 			'books.seeBook' => '查看書籍',
 			'books.addReading' => '加入我的閱讀',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('zh'))(n, other: '${n} 本書', ), 
+			'emailNews.title' => '電子郵件消息',
+			'emailNews.signUp' => '我想透過電子郵件接收你們的消息',
+			'emailNews.text' => '活動、教導、應用程式的新功能。你可以隨時停止。',
+			'emailNews.noAddress' => '你的帳戶沒有電子郵件地址。',
 			_ => null,
 		};
 	}

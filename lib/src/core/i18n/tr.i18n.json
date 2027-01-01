@@ -3202,24 +3202,282 @@
     "title": "Vaazlarım",
     "add": "Yeni vaaz",
     "search": "Vaaz ara…",
-    "empty": "Bir sonraki mesajını burada hazırla: planın, ayetler, notların. Sonra telefonundan vaaz et.",
+    "empty": "Bir sonraki vaazını burada adım adım hazırla: metni seçmekten kürsüye kadar.",
     "none": "Eşleşen vaaz yok.",
     "untitled": "Başlıksız",
     "starts": {
-      "title": "Şununla başla",
-      "message": "Üç noktalı bir mesaj",
-      "study": "Kutsal Kitap çalışması",
-      "blank": "Boş sayfa"
+      "title": "Nasıl bir vaaz hazırlıyorsun?",
+      "advised": "Önerilen",
+      "blank": "Boş sayfa",
+      "blankText": "Adımlar olmadan, serbestçe yazarsın."
     },
-    "outline": {
-      "intro": "Giriş",
-      "first": "Birinci nokta",
-      "second": "İkinci nokta",
-      "third": "Üçüncü nokta",
-      "conclusion": "Sonuç ve çağrı",
-      "says": "Metin ne diyor",
-      "means": "Ne anlama geliyor",
-      "changes": "Bizim için neyi değiştiriyor"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Açıklayıcı",
+          "text": "Dört veya daha fazla ayetlik bir bölümü açıklarsın. Noktaların ve ayrıntıları hep ondan gelir."
+        },
+        "textual": {
+          "name": "Metinsel",
+          "text": "En fazla üç ayetlik kısa bir metinden yola çıkarsın. Sözcükleri noktalarını verir, Kutsal Kitap'ın geri kalanı onları aydınlatır."
+        },
+        "topical": {
+          "name": "Konulu",
+          "text": "Kutsal Kitap'tan bir konuyla başlarsın. Her nokta bir ayete dayanır, çoğu kez başka bir yerden."
+        }
+      },
+      "prepare": "Hazırlık",
+      "plan": "Planım",
+      "planEmpty": "Planın adım adım burada oluşacak.",
+      "credit": "James Braga'nın yöntemine göre, “How to Prepare Bible Messages”.",
+      "help": "Nasıl yapılır",
+      "example": "Örnek",
+      "advice": "Öneriler",
+      "steps": {
+        "text": {
+          "title": "Metni seç",
+          "why": "Seni dinleyeceklere ne söylemek istediğini Tanrı'ya sor.",
+          "tips": [
+            "Seçmeden önce dua et: taşıdığın mesaj O'nun, senin değil.",
+            "Orada olacakları düşün: sevinçlerini, mücadelelerini, sorularını, onları bir araya getiren vesileyi.",
+            "Düşüncesini sonuna kadar götüren bütün bir bölüm al.",
+            "İyi söylenmiş tek bir düşünce, şöyle bir değinilen birkaç düşünceden iyidir."
+          ],
+          "example": [
+            "Yıl sonu ibadeti, Tanrı'nın işlerini görmüş aileler.",
+            "Metin: Luka 17:11-19, on cüzamlı."
+          ]
+        },
+        "study": {
+          "title": "Metni incele",
+          "why": "Nasıl vaaz edeceğini aramadan önce metnin ne dediğini ara.",
+          "tips": [
+            "Bölümü, öncesi ve sonrasıyla birkaç kez oku.",
+            "Ona altı soru sor: kim, ne, ne zaman, nerede, neden, nasıl.",
+            "Anlamı taşıyan ve tekrarlanan sözcükleri not et.",
+            "Kutsal Kitap'ı Kutsal Kitap açıklasın: aynı şeyden söz eden ayetleri ara.",
+            "Her şeyi yaz. Sonra mesajına hizmet edeni seçersin."
+          ],
+          "example": [
+            "Kim: biri Samiriyeli on cüzamlı ve İsa.",
+            "Ne: sesleniyorlar, söz dinliyorlar, iyileşiyorlar; yalnız biri geri dönüyor.",
+            "Bağlam: cüzamlı, ailesinden ve ibadetten uzakta yaşardı."
+          ]
+        },
+        "truth": {
+          "title": "Ana gerçeği bul",
+          "why": "Bir mesaj tek bir büyük gerçek taşır. Geri kalan her şey ondan çıkar.",
+          "tips": [
+            "Konu: bölüm neden söz ediyor? Tümleç: bunun hakkında ne diyor?",
+            "İkisini tek cümlede birleştir: bu, metnin fikridir.",
+            "Ondan ana önermeni çıkar: bu metnin herkese, her zaman söylediği gerçek.",
+            "Onu geniş zamanla, emir vermeyen ve soru sormayan yalın bir bildirme cümlesiyle yaz.",
+            "Tanrı'nınkiler dışında yer ve ad koyma, noktalarını da henüz duyurma."
+          ],
+          "example": [
+            "Konu: iyileşen adamın yolu. Tümleç: feryattan tapınmaya uzanır.",
+            "Metnin fikri: on cüzamlı İsa'ya seslenip iyileşir, yalnız biri O'na tapınmak için geri döner.",
+            "Önerme: alınan lütuf bizi onu verene tapınmaya götürür."
+          ]
+        },
+        "outline": {
+          "title": "Planı kur",
+          "why": "Önermene bir soru sor: noktaların onun yanıtlarıdır.",
+          "tips": [
+            "Bütün noktalarına uyan kesin bir anahtar sözcük seç. Asla “şeyler” deme.",
+            "Onu, önermeden ilk noktaya götüren cümleye yerleştir.",
+            "En az iki, en çok yedi nokta; üç ile beş neredeyse her zaman yeter.",
+            "Her nokta, diğerlerinden farklı tek bir düşünce taşır ve mesajı ilerletir.",
+            "Onlara aynı biçimi ver: daha kolay akılda kalır.",
+            "Alt noktaları kendi noktasından çıkar, en çok üç dört tane."
+          ],
+          "example": [
+            "Soru: lütuf bizi tapınmaya nasıl götürür?",
+            "Anahtar sözcük: adımlar. Geçiş: bu anlatı bizi üç adımdan geçirir.",
+            "I. Sefaletimizle İsa'ya seslenmek. II. Görmeden önce sözüne uymak. III. Geri dönüp O'nu yüceltmek."
+          ]
+        },
+        "develop": {
+          "title": "Geliştir",
+          "why": "Her noktaya anlaşılması, inanılması ve yaşanması için gerekeni ver.",
+          "tips": [
+            "Önce açıkla: bağlam, sözcükler, gelenekler, diğer ayetler.",
+            "Kutsal Kitap'la, akıl yürütmeyle, güvenilir bir tanıklıkla kanıtla.",
+            "Az, kısa ve doğru alıntı yap, kimden olduğunu söyle.",
+            "Aydınlatmak için örnekle: açık, gerçek, kısa bir tablo, genellikle her noktaya bir tane.",
+            "Bugünün hayatına somut biçimde uygula, “siz” yerine “biz” de.",
+            "İyi olup önermeye hizmet etmeyeni çıkar."
+          ],
+          "example": [
+            "Açıklama: herkesten uzakta cüzamlıların sesinden başka bir şeyi kalmamıştı.",
+            "Örnek olay: gecede bağıran çocuk kimi çağırdığını bilir.",
+            "Uygulama: hangi sefaletimizi hâlâ İsa'dan saklıyoruz?"
+          ]
+        },
+        "close": {
+          "title": "Sonuç, giriş, başlık",
+          "why": "Mesajın kuruldu: artık onu nasıl bitireceğini, açacağını ve adlandıracağını biliyorsun.",
+          "tips": [
+            "Önce sonuç. Zirve burasıdır: yeni bir şey yok, özetleyen, dokunan ve karşılık vermeye çağıran birkaç cümle.",
+            "Son sözlerini özenle seç ve bitince dur.",
+            "Sonra giriş. Kısa olsun, ilgi uyandırsın ve önermeye götürsün.",
+            "Kısa cümleler yaz, her satırda bir düşünce.",
+            "Başlık en son: kısa, metne sadık, hayata yakın, Söz'e yaraşır."
+          ],
+          "example": [
+            "Sonuç: on kişi seslendi, on kişi iyileşti, biri döndü. Biz dönecek miyiz?",
+            "Giriş: çocuk “lütfen” demeyi çabuk, “teşekkür ederim” demeyi daha geç öğrenir.",
+            "Başlık: “Öteki dokuzu nerede?”"
+          ]
+        },
+        "pray": {
+          "title": "Dua et ve hazırlan",
+          "why": "Planın hazır. Şimdi onu taşıyanı hazırlamak kaldı.",
+          "tips": [
+            "Bu mesaj önce sana konuşsun, sen de ona uy.",
+            "Onu dinleyecekler için, tanıyorsan adlarıyla dua et.",
+            "Gözlerini kaldırabilecek hale gelene kadar planını oku.",
+            "Sade konuş, kendi sözlerinle."
+          ]
+        }
+      },
+      "kind": "Vaaz türü",
+      "audience": "Kime, hangi vesileyle?",
+      "audienceHint": "Kimler gelecek, neler yaşıyorlar",
+      "text": "Metin",
+      "chooseText": "Bölümü seç",
+      "topic": "Kutsal Kitap konusu",
+      "topicHint": "Örn. Tanrı'nın bağışlaması",
+      "details": "Nerede, ne zaman, ne kadar süre?",
+      "study": {
+        "who": "Kim?",
+        "whoHint": "Kim konuşuyor, kime, kimden söz ediyor?",
+        "what": "Ne?",
+        "whatHint": "Ne oluyor, ne söyleniyor?",
+        "when": "Ne zaman?",
+        "whenHint": "Neyden sonra, neyden önce?",
+        "where": "Nerede?",
+        "whereHint": "Hangi yerde ve bu neyi değiştiriyor?",
+        "why": "Neden?",
+        "whyHint": "Hangi sebeple, hangi amaçla?",
+        "how": "Nasıl?",
+        "howHint": "Ne şekilde, hangi yolla?",
+        "words": "Sözcükler",
+        "wordsHint": "Önemli olanlar ve tekrarlananlar",
+        "context": "Bağlam",
+        "contextHint": "Öncesi, sonrası, tarih, gelenekler",
+        "bible": "Kutsal Kitap ne diyor",
+        "bibleHint": "Başlıca bölümler ve her birinin kattığı",
+        "contrast": "Karşılaştır",
+        "contrastHint": "Bu konu neye benziyor, neye karşı duruyor?"
+      },
+      "related": "İlgili ayetler",
+      "subject": "Konu",
+      "subjectHint": "Bu bölüm neden söz ediyor?",
+      "complement": "Tümleç",
+      "complementHint": "Bu konuda ne diyor?",
+      "idea": "Metnin fikri",
+      "ideaHint": "Konu ve tümleç tek cümlede",
+      "proposition": "Önerme",
+      "propositionHint": "Bu metnin bugün de herkese söylediği gerçek",
+      "propositionWords(plural, param=n)": {
+        "one": "{n}/{max} sözcük",
+        "other": "{n}/{max} sözcük"
+      },
+      "question": "Soru cümlesi",
+      "questionHint": "Neden? Nasıl? Hangileri?",
+      "keyword": "Anahtar sözcük",
+      "keywordHint": "Bütün noktalarının ne olduğu",
+      "keywords": [
+        "nedenler",
+        "adımlar",
+        "gerçekler",
+        "dersler",
+        "vaatler",
+        "koşullar",
+        "yollar",
+        "kanıtlar",
+        "belirtiler",
+        "sebepler",
+        "meyveler",
+        "tehlikeler",
+        "engeller",
+        "görevler",
+        "örnekler",
+        "ihtiyaçlar",
+        "ayrıcalıklar",
+        "yanıtlar"
+      ],
+      "vagueWords": [
+        "şeyler",
+        "şey",
+        "zımbırtılar",
+        "noktalar"
+      ],
+      "unity": "Birlik testi: “{word}”, bütün noktaların gerçekten bu mu?",
+      "transition": "Geçiş cümlesi",
+      "transitionHint": "Anahtar sözcükle ilk noktaya götürür",
+      "pointHint": "Kısa bir cümlede tek düşünce",
+      "subpoint": "Alt nokta",
+      "support": "Destek ayeti",
+      "addPoint": "Nokta ekle",
+      "up": "Yukarı",
+      "down": "Aşağı",
+      "toPoint": "{n}. noktaya geçiş",
+      "toConclusion": "Sonuca geçiş",
+      "toHint": "Anahtar sözcüğü anan bir cümle",
+      "noPoints": "Önce “Planı kur” adımında noktalarını yaz.",
+      "introduction": "Giriş",
+      "conclusion": "Sonuç",
+      "blocks": {
+        "text": "Cümle",
+        "textHint": "Kısa bir cümle, tek düşünce",
+        "explanation": "Açıklama",
+        "explanationHint": "Metnin söylemek istediği",
+        "argument": "Kanıt",
+        "argumentHint": "Bunun doğru olduğunu gösteren",
+        "quote": "Alıntı",
+        "quoteHint": "Başkasının sözleri, adıyla",
+        "illustration": "Örnek olay",
+        "illustrationHint": "Bir tablo, bir olgu, kısa bir hikâye",
+        "application": "Uygulama",
+        "applicationHint": "Bunun hayatımızda değiştirdiği",
+        "recap": "Özet",
+        "recapHint": "Noktaların, birkaç sözcükle yeniden",
+        "motivation": "Teşvik",
+        "motivationHint": "Tanrı'ya karşılık verme isteği uyandıran"
+      },
+      "ready": {
+        "prayed": "Bu mesaj ve onu dinleyecekler için dua ediyorum.",
+        "lived": "Bu mesaj bana da konuşuyor, onu uyguluyorum.",
+        "people": "Kime konuşacağımı ve neler yaşadıklarını biliyorum.",
+        "spirit": "Kendi gücüme değil, Kutsal Ruh'a güveniyorum."
+      },
+      "prayer": "Duam",
+      "prayerHint": "Rab…",
+      "review": "Mesajımı gözden geçir",
+      "reviewOk": "Uyarı yok. Tanrı sözünü vaaz et!",
+      "advices": {
+        "textLong": "Metinsel vaaz en fazla üç ayetlik kısa bir metinden yola çıkar. Bu bölüm için açıklayıcı türü seç.",
+        "textShort": "Açıklayıcı vaaz en az dört ayetlik bir bölüm ister.",
+        "propositionLong": "Önermen uzun: onu en fazla {max} sözcüğe indir.",
+        "propositionQuestion": "Önermen soru soruyor: bunun yerine bir gerçeği dile getir.",
+        "propositionSeveral": "Önermende tek cümle, yani tek düşünce bırak.",
+        "keywordVague": "Bu anahtar sözcük belirsiz: noktalarının ne olduğunu söyleyen birini seç.",
+        "keywordMissing": "Geçiş cümlende anahtar sözcük yok.",
+        "pointsFew": "Önermeyi desteklemek için en az iki nokta gerekir.",
+        "pointsMany": "Yediden fazla nokta akılda kalmaz: onları birleştir.",
+        "subpointsMany": "Dörtten fazla alt nokta: {points}",
+        "supportMissing": "Destek ayeti yok: {points}",
+        "pointEmpty": "Henüz geliştirilmedi: {points}",
+        "noExplanation": "Açıklama yok: {points}",
+        "noIllustration": "Örnek olay yok: {points}",
+        "noApplication": "Uygulama yok: {points}",
+        "unbalanced": "Diğerlerinden çok daha uzun: {points}",
+        "introductionLong": "Girişin uzun: konuya daha çabuk gel.",
+        "conclusionLong": "Sonucun uzun: birkaç cümle yeter.",
+        "titleLong": "Başlığın uzun: en fazla on sözcük daha iyi akılda kalır."
+      }
     },
     "titleHint": "Mesajın başlığı",
     "placeHint": "Nerede? (isteğe bağlı)",
@@ -4783,5 +5041,11 @@
       "one": "{n} kitap",
       "other": "{n} kitap"
     }
+  },
+  "emailNews": {
+    "title": "E-postayla haberler",
+    "signUp": "Haberlerinizi e-postayla almak istiyorum",
+    "text": "Etkinlikler, öğretiler, uygulamadaki yenilikler. İstediğin zaman bırakabilirsin.",
+    "noAddress": "Hesabında e-posta adresi yok."
   }
 }

@@ -3202,24 +3202,281 @@
     "title": "Les meves prèdiques",
     "add": "Nova prèdica",
     "search": "Cerca una prèdica…",
-    "empty": "Prepara aquí el teu proper missatge: l'esquema, els versets, les notes. Després, predica'l des del telèfon.",
+    "empty": "Prepara aquí el teu proper missatge, pas a pas: des de triar el text fins al púlpit.",
     "none": "Cap prèdica coincideix.",
     "untitled": "Sense títol",
     "starts": {
-      "title": "Comença amb",
-      "message": "Un missatge en tres punts",
-      "study": "Un estudi bíblic",
-      "blank": "Una pàgina en blanc"
+      "title": "Quin missatge prepares?",
+      "advised": "Recomanat",
+      "blank": "Una pàgina en blanc",
+      "blankText": "Escrius lliurement, sense passos."
     },
-    "outline": {
-      "intro": "Introducció",
-      "first": "Primer punt",
-      "second": "Segon punt",
-      "third": "Tercer punt",
-      "conclusion": "Conclusió i crida",
-      "says": "Què diu el text",
-      "means": "Què vol dir",
-      "changes": "Què canvia per a nosaltres"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Expositiu",
+          "text": "Expliques un passatge de quatre versets o més. Els teus punts i els seus detalls surten tots d'ell."
+        },
+        "textual": {
+          "name": "Textual",
+          "text": "Parteixes d'un text curt, de tres versets com a màxim. Les seves paraules et donen els punts i la resta de la Bíblia els il·lumina."
+        },
+        "topical": {
+          "name": "Temàtic (tòpic)",
+          "text": "Parteixes d'un tema de la Bíblia. Cada punt es recolza en un verset, sovint agafat d'un altre lloc."
+        }
+      },
+      "prepare": "Prepara",
+      "plan": "El meu esquema",
+      "planEmpty": "El teu esquema s'anirà escrivint aquí, pas a pas.",
+      "credit": "Segons el mètode de James Braga, «How to Prepare Bible Messages».",
+      "help": "Com fer-ho",
+      "example": "Exemple",
+      "advice": "Consells",
+      "steps": {
+        "text": {
+          "title": "Triar el text",
+          "why": "Demana a Déu què vol dir als qui t'escoltaran.",
+          "tips": [
+            "Prega abans de triar: el missatge que portes és seu, no teu.",
+            "Pensa en els qui hi seran: les seves alegries, les seves lluites, les seves preguntes, l'ocasió que els reuneix.",
+            "Agafa un passatge sencer, que porti la idea fins al final.",
+            "Val més un sol pensament ben dit que uns quants tocats per sobre."
+          ],
+          "example": [
+            "Un culte de final d'any, famílies que han vist Déu obrar.",
+            "Text: Lluc 17,11-19, els deu leprosos."
+          ]
+        },
+        "study": {
+          "title": "Estudiar el text",
+          "why": "Busca què diu el text abans de buscar com predicar-lo.",
+          "tips": [
+            "Llegeix el passatge diverses vegades, amb el que ve abans i després.",
+            "Fes-li les sis preguntes: qui, què, quan, on, per què, com.",
+            "Assenyala les paraules que porten el sentit i les que es repeteixen.",
+            "Deixa que la Bíblia expliqui la Bíblia: busca els versets que parlen del mateix.",
+            "Apunta-ho tot. Després triaràs el que serveix al teu missatge."
+          ],
+          "example": [
+            "Qui: deu leprosos, entre ells un samarità, i Jesús.",
+            "Què: criden, obeeixen, queden guarits; només un torna.",
+            "Context: un leprós vivia lluny de la família i del culte."
+          ]
+        },
+        "truth": {
+          "title": "Trobar la veritat central",
+          "why": "Un missatge porta una sola gran veritat. Tota la resta en surt.",
+          "tips": [
+            "Tema: de què parla el passatge? Complement: què en diu?",
+            "Uneix tots dos en una frase: és la idea del text.",
+            "Treu-ne la teva proposició: la veritat que aquest text diu a tothom, en tot temps.",
+            "Escriu-la en present, en una frase senzilla que afirmi, sense donar ordres ni preguntar.",
+            "No hi posis llocs ni noms, tret dels de Déu, i encara no anunciïs els teus punts."
+          ],
+          "example": [
+            "Tema: el camí de l'home guarit. Complement: va del crit a l'adoració.",
+            "Idea del text: deu leprosos criden a Jesús i queden guarits, un de sol torna a adorar-lo.",
+            "Proposició: la gràcia rebuda ens porta a adorar qui la dona."
+          ]
+        },
+        "outline": {
+          "title": "Construir l'esquema",
+          "why": "Fes una pregunta a la teva proposició: els teus punts en són les respostes.",
+          "tips": [
+            "Tria una paraula clau precisa, que valgui per a tots els punts. Mai «coses».",
+            "Posa-la a la frase que porta de la proposició al primer punt.",
+            "Dos punts com a mínim, set com a màxim; de tres a cinc gairebé sempre n'hi ha prou.",
+            "Cada punt porta una sola idea, diferent de les altres, i fa avançar el missatge.",
+            "Dona'ls la mateixa forma: es recordaran millor.",
+            "Treu els subpunts del seu punt, tres o quatre com a màxim."
+          ],
+          "example": [
+            "Pregunta: com ens porta la gràcia a l'adoració?",
+            "Paraula clau: passos. Transició: aquest relat ens fa seguir tres passos.",
+            "I. Cridar a Jesús la nostra misèria. II. Obeir la seva paraula abans de veure. III. Tornar a donar-li glòria."
+          ]
+        },
+        "develop": {
+          "title": "Desenvolupar",
+          "why": "Dona a cada punt el que cal perquè s'entengui, es cregui i es visqui.",
+          "tips": [
+            "Primer explica: el context, les paraules, els costums, altres versets.",
+            "Demostra-ho amb la Bíblia, amb el raonament, amb un testimoni segur.",
+            "Cita poc, curt i exacte, dient de qui.",
+            "Il·lustra per aclarir: una imatge clara, certa i curta, en general una per punt.",
+            "Aplica a la vida d'avui, amb precisió, dient «nosaltres» més que «vosaltres».",
+            "Treu el que és bo però no serveix a la proposició."
+          ],
+          "example": [
+            "Explicació: lluny de tothom, als leprosos només els quedava la veu.",
+            "Il·lustració: l'infant que crida de nit sap a qui crida.",
+            "Aplicació: quina misèria amaguem encara a Jesús?"
+          ]
+        },
+        "close": {
+          "title": "Concloure, introduir, titular",
+          "why": "El teu missatge està construït: ara saps com acabar-lo, obrir-lo i posar-li nom.",
+          "tips": [
+            "Primer la conclusió. És el cim: res de nou, unes frases que resumeixin, toquin i cridin a respondre.",
+            "Tria amb cura les últimes paraules, i atura't quan hagis acabat.",
+            "Després la introducció. Curta, desperta l'interès i porta a la proposició.",
+            "Escriu frases breus, una idea per línia.",
+            "El títol al final: curt, fidel al text, proper a la vida, digne de la Paraula."
+          ],
+          "example": [
+            "Conclusió: deu van cridar, deu van quedar guarits, un de sol va tornar. Hi tornarem nosaltres?",
+            "Introducció: un infant aprèn aviat a dir «si us plau», més a poc a poc a dir «gràcies».",
+            "Títol: On són els altres nou?"
+          ]
+        },
+        "pray": {
+          "title": "Pregar i preparar-se",
+          "why": "El teu esquema és a punt. Falta preparar qui el porta.",
+          "tips": [
+            "Deixa que aquest missatge et parli primer a tu, i obeeix-lo.",
+            "Prega pels qui l'escoltaran, pel seu nom si els coneixes.",
+            "Rellegeix l'esquema fins que puguis aixecar la vista.",
+            "Parla amb senzillesa, amb les teves paraules."
+          ]
+        }
+      },
+      "kind": "Tipus de missatge",
+      "audience": "A qui, en quina ocasió?",
+      "audienceHint": "Qui hi serà, què està vivint",
+      "text": "El text",
+      "chooseText": "Tria el passatge",
+      "topic": "El tema bíblic",
+      "topicHint": "Ex.: el perdó de Déu",
+      "details": "On, quan, quant de temps?",
+      "study": {
+        "who": "Qui?",
+        "whoHint": "Qui parla, a qui, de qui?",
+        "what": "Què?",
+        "whatHint": "Què passa, què es diu?",
+        "when": "Quan?",
+        "whenHint": "Després de què, abans de què?",
+        "where": "On?",
+        "whereHint": "En quin lloc, i què canvia això?",
+        "why": "Per què?",
+        "whyHint": "Per quina raó, amb quin objectiu?",
+        "how": "Com?",
+        "howHint": "De quina manera, per quin mitjà?",
+        "words": "Les paraules",
+        "wordsHint": "Les que compten, les que es repeteixen",
+        "context": "El context",
+        "contextHint": "Abans, després, la història, els costums",
+        "bible": "Què en diu la Bíblia",
+        "bibleHint": "Els grans passatges, què aporta cadascun",
+        "contrast": "Comparar",
+        "contrastHint": "A què s'assembla aquest tema, a què s'oposa?"
+      },
+      "related": "Versets relacionats",
+      "subject": "Tema",
+      "subjectHint": "De què parla aquest passatge?",
+      "complement": "Complement",
+      "complementHint": "Què diu d'aquest tema?",
+      "idea": "Idea del text",
+      "ideaHint": "El tema i el complement en una frase",
+      "proposition": "Proposició",
+      "propositionHint": "La veritat que aquest text diu a tothom, avui encara",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} paraula de {max}",
+        "other": "{n} paraules de {max}"
+      },
+      "question": "Frase interrogativa",
+      "questionHint": "Per què? Com? Quins?",
+      "keyword": "Paraula clau",
+      "keywordHint": "El que són tots els teus punts",
+      "keywords": [
+        "raons",
+        "passos",
+        "veritats",
+        "lliçons",
+        "promeses",
+        "condicions",
+        "mitjans",
+        "proves",
+        "senyals",
+        "causes",
+        "fruits",
+        "perills",
+        "obstacles",
+        "deures",
+        "exemples",
+        "necessitats",
+        "privilegis",
+        "respostes"
+      ],
+      "vagueWords": [
+        "coses",
+        "cosa",
+        "punts"
+      ],
+      "unity": "Prova d'unitat: de debò tots els teus punts són «{word}»?",
+      "transition": "Frase de transició",
+      "transitionHint": "Porta al primer punt, amb la paraula clau",
+      "pointHint": "Una sola idea, en una frase curta",
+      "subpoint": "Subpunt",
+      "support": "Verset de suport",
+      "addPoint": "Afegeix un punt",
+      "up": "Puja",
+      "down": "Baixa",
+      "toPoint": "Transició cap al {n}",
+      "toConclusion": "Transició cap a la conclusió",
+      "toHint": "Una frase que reprengui la paraula clau",
+      "noPoints": "Primer escriu els teus punts al pas «Construir l'esquema».",
+      "introduction": "Introducció",
+      "conclusion": "Conclusió",
+      "blocks": {
+        "text": "Frase",
+        "textHint": "Una frase curta, una idea",
+        "explanation": "Explicació",
+        "explanationHint": "El que vol dir el text",
+        "argument": "Argument",
+        "argumentHint": "El que mostra que és veritat",
+        "quote": "Citació",
+        "quoteHint": "Les paraules d'un altre, amb el seu nom",
+        "illustration": "Il·lustració",
+        "illustrationHint": "Una imatge, un fet, una història curta",
+        "application": "Aplicació",
+        "applicationHint": "El que canvia a la nostra vida",
+        "recap": "Recapitulació",
+        "recapHint": "Els teus punts, repetits en poques paraules",
+        "motivation": "Motivació",
+        "motivationHint": "El que fa venir ganes de respondre a Déu"
+      },
+      "ready": {
+        "prayed": "He pregat per aquest missatge i pels qui l'escoltaran.",
+        "lived": "Aquest missatge m'ha parlat, i el poso en pràctica.",
+        "people": "Sé a qui parlaré i què està vivint.",
+        "spirit": "Compto amb l'Esperit Sant, no amb les meves forces."
+      },
+      "prayer": "La meva pregària",
+      "prayerHint": "Senyor…",
+      "review": "Repassa el meu missatge",
+      "reviewOk": "Res a assenyalar. Predica la Paraula!",
+      "advices": {
+        "textLong": "Un missatge textual parteix d'un text curt, de tres versets com a màxim. Per a aquest passatge, tria millor l'expositiu.",
+        "textShort": "Un missatge expositiu demana un passatge de quatre versets com a mínim.",
+        "propositionLong": "La teva proposició és llarga: deixa-la en {max} paraules com a màxim.",
+        "propositionQuestion": "La teva proposició fa una pregunta: millor afirma una veritat.",
+        "propositionSeveral": "Deixa una sola frase a la proposició, és a dir, una sola idea.",
+        "keywordVague": "Aquesta paraula clau és vaga: agafa'n una que digui què són els teus punts.",
+        "keywordMissing": "La teva frase de transició no conté la paraula clau.",
+        "pointsFew": "Calen almenys dos punts per sostenir la proposició.",
+        "pointsMany": "Més de set punts ja no es recorden: agrupa'ls.",
+        "subpointsMany": "Més de quatre subpunts: {points}",
+        "supportMissing": "Sense verset de suport: {points}",
+        "pointEmpty": "Encara sense desenvolupar: {points}",
+        "noExplanation": "Sense explicació: {points}",
+        "noIllustration": "Sense il·lustració: {points}",
+        "noApplication": "Sense aplicació: {points}",
+        "unbalanced": "Molt més llarg que els altres: {points}",
+        "introductionLong": "La teva introducció és llarga: ves abans al tema.",
+        "conclusionLong": "La teva conclusió és llarga: unes poques frases basten.",
+        "titleLong": "El teu títol és llarg: amb deu paraules com a màxim es recorda millor."
+      }
     },
     "titleHint": "Títol del missatge",
     "placeHint": "On? (opcional)",
@@ -4782,5 +5039,11 @@
       "one": "{n} llibre",
       "other": "{n} llibres"
     }
+  },
+  "emailNews": {
+    "title": "Notícies per correu",
+    "signUp": "Vull rebre les vostres notícies per correu",
+    "text": "Esdeveniments, ensenyaments, novetats de l'app. Ho deixes quan vulguis.",
+    "noAddress": "El teu compte no té adreça de correu."
   }
 }

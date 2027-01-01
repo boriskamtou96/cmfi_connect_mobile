@@ -115,6 +115,7 @@ import '../features/search/presentation/search_screen.dart';
 import '../features/seek_first/presentation/seek_first_screen.dart';
 import '../features/sermons/presentation/preach_screen.dart';
 import '../features/sermons/presentation/sermon_editor_screen.dart';
+import '../features/sermons/presentation/sermon_step_screen.dart';
 import '../features/sermons/presentation/sermons_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/shell/presentation/app_shell_screen.dart';
@@ -415,6 +416,11 @@ class AppRouter extends RootStackRouter {
     AutoRoute(
       path: '/sermons/edit',
       page: SermonEditorRoute.page,
+      guards: [authGuard],
+    ),
+    AutoRoute(
+      path: '/sermons/step',
+      page: SermonStepRoute.page,
       guards: [authGuard],
     ),
     AutoRoute(

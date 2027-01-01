@@ -104,6 +104,7 @@ class TranslationsKo extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$ko donation = _Translations$donation$ko._(_root);
 	@override late final _Translations$tour$ko tour = _Translations$tour$ko._(_root);
 	@override late final _Translations$books$ko books = _Translations$books$ko._(_root);
+	@override late final _Translations$emailNews$ko emailNews = _Translations$emailNews$ko._(_root);
 }
 
 // Path: app
@@ -2070,11 +2071,11 @@ class _Translations$sermons$ko extends Translations$sermons$fr {
 	@override String get title => '내 설교';
 	@override String get add => '새 설교';
 	@override String get search => '설교 검색…';
-	@override String get empty => '다음 메시지를 여기에서 준비해 봐. 개요, 구절, 메모를 담고 휴대폰을 보며 전하면 돼.';
+	@override String get empty => '다음 메시지를 여기에서 한 단계씩 준비해 봐. 본문 선택부터 강단까지.';
 	@override String get none => '일치하는 설교가 없어.';
 	@override String get untitled => '제목 없음';
 	@override late final _Translations$sermons$starts$ko starts = _Translations$sermons$starts$ko._(_root);
-	@override late final _Translations$sermons$outline$ko outline = _Translations$sermons$outline$ko._(_root);
+	@override late final _Translations$sermons$method$ko method = _Translations$sermons$method$ko._(_root);
 	@override String get titleHint => '메시지 제목';
 	@override String get placeHint => '어디서? (선택)';
 	@override String get pointHint => '이 부분의 제목';
@@ -2743,6 +2744,19 @@ class _Translations$books$ko extends Translations$books$fr {
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
 		other: '책 ${n}권',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$ko extends Translations$emailNews$fr {
+	_Translations$emailNews$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '이메일 소식';
+	@override String get signUp => '이메일로 소식을 받고 싶어요';
+	@override String get text => '행사, 말씀 가르침, 앱의 새로운 기능. 언제든지 그만 받을 수 있어요.';
+	@override String get noAddress => '계정에 이메일 주소가 없어요.';
 }
 
 // Path: welcome.seek
@@ -4518,27 +4532,100 @@ class _Translations$sermons$starts$ko extends Translations$sermons$starts$fr {
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => '시작하기';
-	@override String get message => '세 가지 요점의 메시지';
-	@override String get study => '성경 공부';
+	@override String get title => '어떤 메시지를 준비해?';
+	@override String get advised => '추천';
 	@override String get blank => '빈 페이지';
+	@override String get blankText => '단계 없이 자유롭게 써.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$ko extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$ko extends Translations$sermons$method$fr {
+	_Translations$sermons$method$ko._(TranslationsKo root) : this._root = root, super.internal(root);
 
 	final TranslationsKo _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => '서론';
-	@override String get first => '첫째 요점';
-	@override String get second => '둘째 요점';
-	@override String get third => '셋째 요점';
-	@override String get conclusion => '결론과 초청';
-	@override String get says => '본문이 말하는 것';
-	@override String get means => '그 의미';
-	@override String get changes => '우리에게 달라지는 것';
+	@override late final _Translations$sermons$method$kinds$ko kinds = _Translations$sermons$method$kinds$ko._(_root);
+	@override String get prepare => '준비';
+	@override String get plan => '내 개요';
+	@override String get planEmpty => '개요가 여기에 한 단계씩 적혀.';
+	@override String get credit => 'James Braga의 방법에 따름, “How to Prepare Bible Messages”.';
+	@override String get help => '방법';
+	@override String get example => '예시';
+	@override String get advice => '조언';
+	@override late final _Translations$sermons$method$steps$ko steps = _Translations$sermons$method$steps$ko._(_root);
+	@override String get kind => '메시지 유형';
+	@override String get audience => '누구에게, 어떤 자리에서?';
+	@override String get audienceHint => '올 사람들과 그들이 겪는 일';
+	@override String get text => '본문';
+	@override String get chooseText => '본문 고르기';
+	@override String get topic => '성경 주제';
+	@override String get topicHint => '예: 하나님의 용서';
+	@override String get details => '어디서, 언제, 얼마 동안?';
+	@override late final _Translations$sermons$method$study$ko study = _Translations$sermons$method$study$ko._(_root);
+	@override String get related => '관련 구절';
+	@override String get subject => '주어';
+	@override String get subjectHint => '이 본문은 무엇에 대해 말해?';
+	@override String get complement => '보어';
+	@override String get complementHint => '그 주제를 두고 뭐라고 해?';
+	@override String get idea => '본문의 생각';
+	@override String get ideaHint => '주어와 보어를 한 문장으로';
+	@override String get proposition => '명제';
+	@override String get propositionHint => '이 본문이 오늘도 모두에게 하는 진리';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n,
+		other: '${n}/${max}단어',
+	);
+	@override String get question => '의문문';
+	@override String get questionHint => '왜? 어떻게? 어떤 것들?';
+	@override String get keyword => '핵심어';
+	@override String get keywordHint => '네 요점들이 모두 무엇인지';
+	@override List<String> get keywords => [
+		'이유',
+		'단계',
+		'진리',
+		'교훈',
+		'약속',
+		'조건',
+		'방법',
+		'증거',
+		'표적',
+		'원인',
+		'열매',
+		'위험',
+		'장애물',
+		'의무',
+		'본보기',
+		'필요',
+		'특권',
+		'응답',
+	];
+	@override List<String> get vagueWords => [
+		'것',
+		'것들',
+		'요점',
+	];
+	@override String unity({required Object word}) => '통일성 점검: “${word}” — 정말 네 모든 요점이 그거야?';
+	@override String get transition => '전환 문장';
+	@override String get transitionHint => '핵심어를 넣어 첫째 요점으로 이끌어';
+	@override String get pointHint => '한 가지 생각을 짧은 한 문장으로';
+	@override String get subpoint => '소요점';
+	@override String get support => '뒷받침 구절';
+	@override String get addPoint => '요점 추가';
+	@override String get up => '위로';
+	@override String get down => '아래로';
+	@override String toPoint({required Object n}) => '${n}(으)로 전환';
+	@override String get toConclusion => '결론으로 전환';
+	@override String get toHint => '핵심어를 다시 쓰는 문장';
+	@override String get noPoints => '먼저 “개요 세우기” 단계에서 요점을 써.';
+	@override String get introduction => '서론';
+	@override String get conclusion => '결론';
+	@override late final _Translations$sermons$method$blocks$ko blocks = _Translations$sermons$method$blocks$ko._(_root);
+	@override late final _Translations$sermons$method$ready$ko ready = _Translations$sermons$method$ready$ko._(_root);
+	@override String get prayer => '내 기도';
+	@override String get prayerHint => '주님…';
+	@override String get review => '내 메시지 다시 읽기';
+	@override String get reviewOk => '고칠 게 없어. 말씀을 전파해!';
+	@override late final _Translations$sermons$method$advices$ko advices = _Translations$sermons$method$advices$ko._(_root);
 }
 
 // Path: finances.envelopes
@@ -5967,6 +6054,129 @@ class _Translations$meditation$fire$fields$ko extends Translations$meditation$fi
 	@override String get ask => '구합니다…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$ko extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$ko expository = _Translations$sermons$method$kinds$expository$ko._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$ko textual = _Translations$sermons$method$kinds$textual$ko._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$ko topical = _Translations$sermons$method$kinds$topical$ko._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$ko extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$ko text = _Translations$sermons$method$steps$text$ko._(_root);
+	@override late final _Translations$sermons$method$steps$study$ko study = _Translations$sermons$method$steps$study$ko._(_root);
+	@override late final _Translations$sermons$method$steps$truth$ko truth = _Translations$sermons$method$steps$truth$ko._(_root);
+	@override late final _Translations$sermons$method$steps$outline$ko outline = _Translations$sermons$method$steps$outline$ko._(_root);
+	@override late final _Translations$sermons$method$steps$develop$ko develop = _Translations$sermons$method$steps$develop$ko._(_root);
+	@override late final _Translations$sermons$method$steps$close$ko close = _Translations$sermons$method$steps$close$ko._(_root);
+	@override late final _Translations$sermons$method$steps$pray$ko pray = _Translations$sermons$method$steps$pray$ko._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$ko extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => '누가?';
+	@override String get whoHint => '누가, 누구에게, 누구에 대해 말해?';
+	@override String get what => '무엇을?';
+	@override String get whatHint => '무슨 일이 일어나고, 무슨 말을 해?';
+	@override String get when => '언제?';
+	@override String get whenHint => '무엇 다음에, 무엇 전에?';
+	@override String get where => '어디서?';
+	@override String get whereHint => '어떤 곳이며, 그게 무엇을 바꿔?';
+	@override String get why => '왜?';
+	@override String get whyHint => '어떤 이유로, 어떤 목적으로?';
+	@override String get how => '어떻게?';
+	@override String get howHint => '어떤 방식으로, 무엇을 통해?';
+	@override String get words => '단어';
+	@override String get wordsHint => '중요한 말, 반복되는 말';
+	@override String get context => '배경';
+	@override String get contextHint => '앞뒤, 역사, 풍습';
+	@override String get bible => '성경이 말하는 것';
+	@override String get bibleHint => '주요 본문과 각 본문이 더해 주는 것';
+	@override String get contrast => '비교하기';
+	@override String get contrastHint => '이 주제는 무엇과 닮았고, 무엇과 반대야?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$ko extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => '문장';
+	@override String get textHint => '짧은 문장, 한 가지 생각';
+	@override String get explanation => '설명';
+	@override String get explanationHint => '본문이 뜻하는 것';
+	@override String get argument => '논증';
+	@override String get argumentHint => '그것이 참임을 보여 주는 것';
+	@override String get quote => '인용';
+	@override String get quoteHint => '다른 사람의 말, 이름과 함께';
+	@override String get illustration => '예화';
+	@override String get illustrationHint => '장면, 사실, 짧은 이야기';
+	@override String get application => '적용';
+	@override String get applicationHint => '우리 삶에서 무엇이 달라지는지';
+	@override String get recap => '요점 정리';
+	@override String get recapHint => '요점을 몇 마디로 다시';
+	@override String get motivation => '동기 부여';
+	@override String get motivationHint => '하나님께 응답하고 싶게 하는 것';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$ko extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => '이 메시지와 들을 사람들을 위해 기도했어.';
+	@override String get lived => '이 메시지가 나에게 말했고, 실천하고 있어.';
+	@override String get people => '누구에게 말할지, 그들이 무엇을 겪는지 알아.';
+	@override String get spirit => '내 힘이 아니라 성령님을 의지해.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$ko extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => '본문 설교는 세 절 이하의 짧은 본문에서 시작해. 이 본문이라면 강해 설교를 골라.';
+	@override String get textShort => '강해 설교는 최소 네 절의 본문이 필요해.';
+	@override String propositionLong({required Object max}) => '명제가 길어. ${max}단어 이내로 줄여 봐.';
+	@override String get propositionQuestion => '명제가 질문이야. 대신 진리를 단언해.';
+	@override String get propositionSeveral => '명제는 한 문장, 곧 한 가지 생각만 남겨.';
+	@override String get keywordVague => '핵심어가 막연해. 요점이 무엇인지 말해 주는 단어를 골라.';
+	@override String get keywordMissing => '전환 문장에 핵심어가 없어.';
+	@override String get pointsFew => '명제를 받치려면 요점이 최소 둘은 있어야 해.';
+	@override String get pointsMany => '일곱 개가 넘으면 기억하기 어려워. 묶어 봐.';
+	@override String subpointsMany({required Object points}) => '소요점 네 개 초과: ${points}';
+	@override String supportMissing({required Object points}) => '뒷받침 구절 없음: ${points}';
+	@override String pointEmpty({required Object points}) => '아직 전개 안 함: ${points}';
+	@override String noExplanation({required Object points}) => '설명 없음: ${points}';
+	@override String noIllustration({required Object points}) => '예화 없음: ${points}';
+	@override String noApplication({required Object points}) => '적용 없음: ${points}';
+	@override String unbalanced({required Object points}) => '다른 것보다 훨씬 김: ${points}';
+	@override String get introductionLong => '서론이 길어. 주제로 더 빨리 들어가.';
+	@override String get conclusionLong => '결론이 길어. 몇 문장이면 충분해.';
+	@override String get titleLong => '제목이 길어. 열 단어 이내가 더 잘 기억돼.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$ko extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$ko._(TranslationsKo root) : this._root = root, super.internal(root);
@@ -6710,6 +6920,194 @@ class _Translations$tour$steps$notificationsInbox$ko extends Translations$tour$s
 	// Translations
 	@override String get title => '공지';
 	@override String get text => '리더들의 소식이 사진과 PDF와 함께 여기에 도착해요.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$ko extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '강해 설교';
+	@override String get text => '네 절 이상의 본문을 풀어 설명해. 요점과 세부 내용이 모두 그 본문에서 나와.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$ko extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '본문 설교';
+	@override String get text => '세 절 이하의 짧은 본문에서 시작해. 본문의 말이 요점이 되고, 성경의 다른 곳이 밝혀 줘.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$ko extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => '주제 설교';
+	@override String get text => '성경의 한 주제에서 시작해. 각 요점은 구절이 받쳐 주는데, 흔히 다른 곳에서 가져와.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$ko extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '본문 고르기';
+	@override String get why => '들을 사람들에게 하나님이 무슨 말씀을 하고 싶어 하시는지 여쭤 봐.';
+	@override List<String> get tips => [
+		'고르기 전에 기도해. 네가 전하는 건 네 말이 아니라 그분의 메시지야.',
+		'올 사람들을 생각해 봐. 기쁨, 싸움, 질문, 그리고 모이는 자리까지.',
+		'생각이 끝까지 이어지는 온전한 본문을 골라.',
+		'여러 생각을 스치는 것보다 한 가지를 잘 말하는 게 나아.',
+	];
+	@override List<String> get example => [
+		'연말 예배, 하나님이 일하시는 것을 본 가정들.',
+		'본문: 누가복음 17:11-19, 나병 환자 열 명.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$ko extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '본문 연구하기';
+	@override String get why => '어떻게 설교할지보다 본문이 무엇을 말하는지 먼저 찾아.';
+	@override List<String> get tips => [
+		'앞뒤 내용까지 함께 여러 번 읽어.',
+		'여섯 가지를 물어봐. 누가, 무엇을, 언제, 어디서, 왜, 어떻게.',
+		'뜻을 담은 단어와 반복되는 단어를 적어 둬.',
+		'성경이 성경을 풀게 해. 같은 일을 말하는 구절을 찾아봐.',
+		'다 적어 둬. 메시지에 도움 되는 건 나중에 고르면 돼.',
+	];
+	@override List<String> get example => [
+		'누가: 사마리아인 한 명을 포함한 나병 환자 열 명과 예수님.',
+		'무엇을: 부르짖고, 순종하고, 깨끗해지고, 한 명만 돌아와.',
+		'배경: 나병 환자는 가족과 예배에서 떨어져 살았어.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$ko extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '중심 진리 찾기';
+	@override String get why => '메시지 하나에는 큰 진리가 하나야. 나머지는 다 거기서 나와.';
+	@override List<String> get tips => [
+		'주어: 본문은 무엇에 대해 말해? 보어: 그것을 두고 뭐라고 해?',
+		'둘을 한 문장으로 묶어 봐. 이게 본문의 생각이야.',
+		'거기서 명제를 끌어내. 이 본문이 언제나 모두에게 하는 진리야.',
+		'현재형의 단순한 평서문으로 써. 명령도 질문도 아니게.',
+		'하나님의 이름 말고는 장소나 이름을 넣지 말고, 요점도 아직 밝히지 마.',
+	];
+	@override List<String> get example => [
+		'주어: 고침받은 사람의 길. 보어: 부르짖음에서 경배로 나아가.',
+		'본문의 생각: 나병 환자 열 명이 예수님께 부르짖어 깨끗해졌는데, 한 명만 돌아와 경배했어.',
+		'명제: 받은 은혜는 우리를 주시는 분께 경배하도록 이끌어.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$ko extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '개요 세우기';
+	@override String get why => '명제에 질문을 던져 봐. 요점이 그 답이야.';
+	@override List<String> get tips => [
+		'모든 요점에 맞는 정확한 핵심어를 골라. “것들”은 절대 안 돼.',
+		'명제에서 첫째 요점으로 이어지는 문장에 넣어.',
+		'요점은 최소 둘, 최대 일곱. 대개 셋에서 다섯이면 충분해.',
+		'각 요점은 서로 다른 한 가지 생각을 담고 메시지를 앞으로 나아가게 해.',
+		'같은 형태로 맞추면 더 잘 기억돼.',
+		'소요점은 해당 요점에서 끌어내고, 많아야 서너 개.',
+	];
+	@override List<String> get example => [
+		'질문: 은혜는 어떻게 우리를 경배로 이끌까?',
+		'핵심어: 단계. 전환: 이 이야기는 우리를 세 단계로 이끌어.',
+		'I. 비참함 속에서 예수님께 부르짖기. II. 보기 전에 말씀에 순종하기. III. 돌아와 영광 돌리기.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$ko extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '전개하기';
+	@override String get why => '각 요점이 이해되고, 믿어지고, 살아지게 해.';
+	@override List<String> get tips => [
+		'먼저 설명해. 배경, 단어, 풍습, 다른 구절.',
+		'성경과 이치와 믿을 만한 간증으로 입증해.',
+		'인용은 적게, 짧고 정확하게, 누구의 말인지 밝혀.',
+		'밝혀 주는 예화를 써. 분명하고 참되고 짧은 장면, 보통 요점마다 하나.',
+		'오늘의 삶에 구체적으로 적용하고, “너희”보다 “우리”라고 해.',
+		'좋아도 명제에 도움이 안 되면 빼.',
+	];
+	@override List<String> get example => [
+		'설명: 모두에게서 떨어진 그들에게 남은 건 목소리뿐이었어.',
+		'예화: 밤에 우는 아이는 누구를 부르는지 알아.',
+		'적용: 우리는 아직 어떤 비참함을 예수님께 숨기고 있을까?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$ko extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '결론, 서론, 제목';
+	@override String get why => '메시지가 세워졌어. 이제 어떻게 끝내고 열고 이름 붙일지 알겠지.';
+	@override List<String> get tips => [
+		'먼저 결론. 정점이야. 새 내용 없이, 요약하고 마음을 두드리고 응답하게 하는 몇 문장.',
+		'마지막 말은 신중히 고르고, 끝났으면 멈춰.',
+		'그다음 서론. 짧게, 관심을 일으켜 명제로 이끌어.',
+		'짧은 문장으로, 한 줄에 한 생각.',
+		'제목은 마지막에. 짧고, 본문에 충실하고, 삶에 가깝고, 말씀에 걸맞게.',
+	];
+	@override List<String> get example => [
+		'결론: 열 명이 부르짖고 열 명이 깨끗해졌지만 한 명만 돌아왔어. 우리는 돌아갈까?',
+		'서론: 아이는 “주세요”는 빨리 배우지만 “고맙습니다”는 더디게 배워.',
+		'제목: 아홉은 어디 있느냐?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$ko extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$ko._(TranslationsKo root) : this._root = root, super.internal(root);
+
+	final TranslationsKo _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => '기도하며 준비하기';
+	@override String get why => '개요는 다 됐어. 이제 전할 사람이 준비될 차례야.';
+	@override List<String> get tips => [
+		'이 메시지가 먼저 너에게 말하게 하고 순종해.',
+		'들을 사람들을 위해 기도해. 아는 사람은 이름을 불러 가며.',
+		'눈을 들 수 있을 때까지 개요를 다시 읽어.',
+		'네 말로 쉽게 말해.',
+	];
 }
 
 /// The flat map containing all translations for locale <ko>.
@@ -9205,21 +9603,215 @@ extension on TranslationsKo {
 			'sermons.title' => '내 설교',
 			'sermons.add' => '새 설교',
 			'sermons.search' => '설교 검색…',
-			'sermons.empty' => '다음 메시지를 여기에서 준비해 봐. 개요, 구절, 메모를 담고 휴대폰을 보며 전하면 돼.',
+			'sermons.empty' => '다음 메시지를 여기에서 한 단계씩 준비해 봐. 본문 선택부터 강단까지.',
 			'sermons.none' => '일치하는 설교가 없어.',
 			'sermons.untitled' => '제목 없음',
-			'sermons.starts.title' => '시작하기',
-			'sermons.starts.message' => '세 가지 요점의 메시지',
-			'sermons.starts.study' => '성경 공부',
+			'sermons.starts.title' => '어떤 메시지를 준비해?',
+			'sermons.starts.advised' => '추천',
 			'sermons.starts.blank' => '빈 페이지',
-			'sermons.outline.intro' => '서론',
-			'sermons.outline.first' => '첫째 요점',
-			'sermons.outline.second' => '둘째 요점',
-			'sermons.outline.third' => '셋째 요점',
-			'sermons.outline.conclusion' => '결론과 초청',
-			'sermons.outline.says' => '본문이 말하는 것',
-			'sermons.outline.means' => '그 의미',
-			'sermons.outline.changes' => '우리에게 달라지는 것',
+			'sermons.starts.blankText' => '단계 없이 자유롭게 써.',
+			'sermons.method.kinds.expository.name' => '강해 설교',
+			'sermons.method.kinds.expository.text' => '네 절 이상의 본문을 풀어 설명해. 요점과 세부 내용이 모두 그 본문에서 나와.',
+			'sermons.method.kinds.textual.name' => '본문 설교',
+			'sermons.method.kinds.textual.text' => '세 절 이하의 짧은 본문에서 시작해. 본문의 말이 요점이 되고, 성경의 다른 곳이 밝혀 줘.',
+			'sermons.method.kinds.topical.name' => '주제 설교',
+			'sermons.method.kinds.topical.text' => '성경의 한 주제에서 시작해. 각 요점은 구절이 받쳐 주는데, 흔히 다른 곳에서 가져와.',
+			'sermons.method.prepare' => '준비',
+			'sermons.method.plan' => '내 개요',
+			'sermons.method.planEmpty' => '개요가 여기에 한 단계씩 적혀.',
+			'sermons.method.credit' => 'James Braga의 방법에 따름, “How to Prepare Bible Messages”.',
+			'sermons.method.help' => '방법',
+			'sermons.method.example' => '예시',
+			'sermons.method.advice' => '조언',
+			'sermons.method.steps.text.title' => '본문 고르기',
+			'sermons.method.steps.text.why' => '들을 사람들에게 하나님이 무슨 말씀을 하고 싶어 하시는지 여쭤 봐.',
+			'sermons.method.steps.text.tips.0' => '고르기 전에 기도해. 네가 전하는 건 네 말이 아니라 그분의 메시지야.',
+			'sermons.method.steps.text.tips.1' => '올 사람들을 생각해 봐. 기쁨, 싸움, 질문, 그리고 모이는 자리까지.',
+			'sermons.method.steps.text.tips.2' => '생각이 끝까지 이어지는 온전한 본문을 골라.',
+			'sermons.method.steps.text.tips.3' => '여러 생각을 스치는 것보다 한 가지를 잘 말하는 게 나아.',
+			'sermons.method.steps.text.example.0' => '연말 예배, 하나님이 일하시는 것을 본 가정들.',
+			'sermons.method.steps.text.example.1' => '본문: 누가복음 17:11-19, 나병 환자 열 명.',
+			'sermons.method.steps.study.title' => '본문 연구하기',
+			'sermons.method.steps.study.why' => '어떻게 설교할지보다 본문이 무엇을 말하는지 먼저 찾아.',
+			'sermons.method.steps.study.tips.0' => '앞뒤 내용까지 함께 여러 번 읽어.',
+			'sermons.method.steps.study.tips.1' => '여섯 가지를 물어봐. 누가, 무엇을, 언제, 어디서, 왜, 어떻게.',
+			'sermons.method.steps.study.tips.2' => '뜻을 담은 단어와 반복되는 단어를 적어 둬.',
+			'sermons.method.steps.study.tips.3' => '성경이 성경을 풀게 해. 같은 일을 말하는 구절을 찾아봐.',
+			'sermons.method.steps.study.tips.4' => '다 적어 둬. 메시지에 도움 되는 건 나중에 고르면 돼.',
+			'sermons.method.steps.study.example.0' => '누가: 사마리아인 한 명을 포함한 나병 환자 열 명과 예수님.',
+			'sermons.method.steps.study.example.1' => '무엇을: 부르짖고, 순종하고, 깨끗해지고, 한 명만 돌아와.',
+			'sermons.method.steps.study.example.2' => '배경: 나병 환자는 가족과 예배에서 떨어져 살았어.',
+			'sermons.method.steps.truth.title' => '중심 진리 찾기',
+			'sermons.method.steps.truth.why' => '메시지 하나에는 큰 진리가 하나야. 나머지는 다 거기서 나와.',
+			'sermons.method.steps.truth.tips.0' => '주어: 본문은 무엇에 대해 말해? 보어: 그것을 두고 뭐라고 해?',
+			'sermons.method.steps.truth.tips.1' => '둘을 한 문장으로 묶어 봐. 이게 본문의 생각이야.',
+			'sermons.method.steps.truth.tips.2' => '거기서 명제를 끌어내. 이 본문이 언제나 모두에게 하는 진리야.',
+			'sermons.method.steps.truth.tips.3' => '현재형의 단순한 평서문으로 써. 명령도 질문도 아니게.',
+			'sermons.method.steps.truth.tips.4' => '하나님의 이름 말고는 장소나 이름을 넣지 말고, 요점도 아직 밝히지 마.',
+			'sermons.method.steps.truth.example.0' => '주어: 고침받은 사람의 길. 보어: 부르짖음에서 경배로 나아가.',
+			'sermons.method.steps.truth.example.1' => '본문의 생각: 나병 환자 열 명이 예수님께 부르짖어 깨끗해졌는데, 한 명만 돌아와 경배했어.',
+			'sermons.method.steps.truth.example.2' => '명제: 받은 은혜는 우리를 주시는 분께 경배하도록 이끌어.',
+			'sermons.method.steps.outline.title' => '개요 세우기',
+			'sermons.method.steps.outline.why' => '명제에 질문을 던져 봐. 요점이 그 답이야.',
+			'sermons.method.steps.outline.tips.0' => '모든 요점에 맞는 정확한 핵심어를 골라. “것들”은 절대 안 돼.',
+			'sermons.method.steps.outline.tips.1' => '명제에서 첫째 요점으로 이어지는 문장에 넣어.',
+			'sermons.method.steps.outline.tips.2' => '요점은 최소 둘, 최대 일곱. 대개 셋에서 다섯이면 충분해.',
+			'sermons.method.steps.outline.tips.3' => '각 요점은 서로 다른 한 가지 생각을 담고 메시지를 앞으로 나아가게 해.',
+			'sermons.method.steps.outline.tips.4' => '같은 형태로 맞추면 더 잘 기억돼.',
+			'sermons.method.steps.outline.tips.5' => '소요점은 해당 요점에서 끌어내고, 많아야 서너 개.',
+			'sermons.method.steps.outline.example.0' => '질문: 은혜는 어떻게 우리를 경배로 이끌까?',
+			'sermons.method.steps.outline.example.1' => '핵심어: 단계. 전환: 이 이야기는 우리를 세 단계로 이끌어.',
+			'sermons.method.steps.outline.example.2' => 'I. 비참함 속에서 예수님께 부르짖기. II. 보기 전에 말씀에 순종하기. III. 돌아와 영광 돌리기.',
+			'sermons.method.steps.develop.title' => '전개하기',
+			'sermons.method.steps.develop.why' => '각 요점이 이해되고, 믿어지고, 살아지게 해.',
+			'sermons.method.steps.develop.tips.0' => '먼저 설명해. 배경, 단어, 풍습, 다른 구절.',
+			'sermons.method.steps.develop.tips.1' => '성경과 이치와 믿을 만한 간증으로 입증해.',
+			'sermons.method.steps.develop.tips.2' => '인용은 적게, 짧고 정확하게, 누구의 말인지 밝혀.',
+			'sermons.method.steps.develop.tips.3' => '밝혀 주는 예화를 써. 분명하고 참되고 짧은 장면, 보통 요점마다 하나.',
+			'sermons.method.steps.develop.tips.4' => '오늘의 삶에 구체적으로 적용하고, “너희”보다 “우리”라고 해.',
+			'sermons.method.steps.develop.tips.5' => '좋아도 명제에 도움이 안 되면 빼.',
+			'sermons.method.steps.develop.example.0' => '설명: 모두에게서 떨어진 그들에게 남은 건 목소리뿐이었어.',
+			'sermons.method.steps.develop.example.1' => '예화: 밤에 우는 아이는 누구를 부르는지 알아.',
+			'sermons.method.steps.develop.example.2' => '적용: 우리는 아직 어떤 비참함을 예수님께 숨기고 있을까?',
+			'sermons.method.steps.close.title' => '결론, 서론, 제목',
+			'sermons.method.steps.close.why' => '메시지가 세워졌어. 이제 어떻게 끝내고 열고 이름 붙일지 알겠지.',
+			'sermons.method.steps.close.tips.0' => '먼저 결론. 정점이야. 새 내용 없이, 요약하고 마음을 두드리고 응답하게 하는 몇 문장.',
+			'sermons.method.steps.close.tips.1' => '마지막 말은 신중히 고르고, 끝났으면 멈춰.',
+			'sermons.method.steps.close.tips.2' => '그다음 서론. 짧게, 관심을 일으켜 명제로 이끌어.',
+			'sermons.method.steps.close.tips.3' => '짧은 문장으로, 한 줄에 한 생각.',
+			'sermons.method.steps.close.tips.4' => '제목은 마지막에. 짧고, 본문에 충실하고, 삶에 가깝고, 말씀에 걸맞게.',
+			'sermons.method.steps.close.example.0' => '결론: 열 명이 부르짖고 열 명이 깨끗해졌지만 한 명만 돌아왔어. 우리는 돌아갈까?',
+			'sermons.method.steps.close.example.1' => '서론: 아이는 “주세요”는 빨리 배우지만 “고맙습니다”는 더디게 배워.',
+			'sermons.method.steps.close.example.2' => '제목: 아홉은 어디 있느냐?',
+			'sermons.method.steps.pray.title' => '기도하며 준비하기',
+			'sermons.method.steps.pray.why' => '개요는 다 됐어. 이제 전할 사람이 준비될 차례야.',
+			'sermons.method.steps.pray.tips.0' => '이 메시지가 먼저 너에게 말하게 하고 순종해.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => '들을 사람들을 위해 기도해. 아는 사람은 이름을 불러 가며.',
+			'sermons.method.steps.pray.tips.2' => '눈을 들 수 있을 때까지 개요를 다시 읽어.',
+			'sermons.method.steps.pray.tips.3' => '네 말로 쉽게 말해.',
+			'sermons.method.kind' => '메시지 유형',
+			'sermons.method.audience' => '누구에게, 어떤 자리에서?',
+			'sermons.method.audienceHint' => '올 사람들과 그들이 겪는 일',
+			'sermons.method.text' => '본문',
+			'sermons.method.chooseText' => '본문 고르기',
+			'sermons.method.topic' => '성경 주제',
+			'sermons.method.topicHint' => '예: 하나님의 용서',
+			'sermons.method.details' => '어디서, 언제, 얼마 동안?',
+			'sermons.method.study.who' => '누가?',
+			'sermons.method.study.whoHint' => '누가, 누구에게, 누구에 대해 말해?',
+			'sermons.method.study.what' => '무엇을?',
+			'sermons.method.study.whatHint' => '무슨 일이 일어나고, 무슨 말을 해?',
+			'sermons.method.study.when' => '언제?',
+			'sermons.method.study.whenHint' => '무엇 다음에, 무엇 전에?',
+			'sermons.method.study.where' => '어디서?',
+			'sermons.method.study.whereHint' => '어떤 곳이며, 그게 무엇을 바꿔?',
+			'sermons.method.study.why' => '왜?',
+			'sermons.method.study.whyHint' => '어떤 이유로, 어떤 목적으로?',
+			'sermons.method.study.how' => '어떻게?',
+			'sermons.method.study.howHint' => '어떤 방식으로, 무엇을 통해?',
+			'sermons.method.study.words' => '단어',
+			'sermons.method.study.wordsHint' => '중요한 말, 반복되는 말',
+			'sermons.method.study.context' => '배경',
+			'sermons.method.study.contextHint' => '앞뒤, 역사, 풍습',
+			'sermons.method.study.bible' => '성경이 말하는 것',
+			'sermons.method.study.bibleHint' => '주요 본문과 각 본문이 더해 주는 것',
+			'sermons.method.study.contrast' => '비교하기',
+			'sermons.method.study.contrastHint' => '이 주제는 무엇과 닮았고, 무엇과 반대야?',
+			'sermons.method.related' => '관련 구절',
+			'sermons.method.subject' => '주어',
+			'sermons.method.subjectHint' => '이 본문은 무엇에 대해 말해?',
+			'sermons.method.complement' => '보어',
+			'sermons.method.complementHint' => '그 주제를 두고 뭐라고 해?',
+			'sermons.method.idea' => '본문의 생각',
+			'sermons.method.ideaHint' => '주어와 보어를 한 문장으로',
+			'sermons.method.proposition' => '명제',
+			'sermons.method.propositionHint' => '이 본문이 오늘도 모두에게 하는 진리',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '${n}/${max}단어', ), 
+			'sermons.method.question' => '의문문',
+			'sermons.method.questionHint' => '왜? 어떻게? 어떤 것들?',
+			'sermons.method.keyword' => '핵심어',
+			'sermons.method.keywordHint' => '네 요점들이 모두 무엇인지',
+			'sermons.method.keywords.0' => '이유',
+			'sermons.method.keywords.1' => '단계',
+			'sermons.method.keywords.2' => '진리',
+			'sermons.method.keywords.3' => '교훈',
+			'sermons.method.keywords.4' => '약속',
+			'sermons.method.keywords.5' => '조건',
+			'sermons.method.keywords.6' => '방법',
+			'sermons.method.keywords.7' => '증거',
+			'sermons.method.keywords.8' => '표적',
+			'sermons.method.keywords.9' => '원인',
+			'sermons.method.keywords.10' => '열매',
+			'sermons.method.keywords.11' => '위험',
+			'sermons.method.keywords.12' => '장애물',
+			'sermons.method.keywords.13' => '의무',
+			'sermons.method.keywords.14' => '본보기',
+			'sermons.method.keywords.15' => '필요',
+			'sermons.method.keywords.16' => '특권',
+			'sermons.method.keywords.17' => '응답',
+			'sermons.method.vagueWords.0' => '것',
+			'sermons.method.vagueWords.1' => '것들',
+			'sermons.method.vagueWords.2' => '요점',
+			'sermons.method.unity' => ({required Object word}) => '통일성 점검: “${word}” — 정말 네 모든 요점이 그거야?',
+			'sermons.method.transition' => '전환 문장',
+			'sermons.method.transitionHint' => '핵심어를 넣어 첫째 요점으로 이끌어',
+			'sermons.method.pointHint' => '한 가지 생각을 짧은 한 문장으로',
+			'sermons.method.subpoint' => '소요점',
+			'sermons.method.support' => '뒷받침 구절',
+			'sermons.method.addPoint' => '요점 추가',
+			'sermons.method.up' => '위로',
+			'sermons.method.down' => '아래로',
+			'sermons.method.toPoint' => ({required Object n}) => '${n}(으)로 전환',
+			'sermons.method.toConclusion' => '결론으로 전환',
+			'sermons.method.toHint' => '핵심어를 다시 쓰는 문장',
+			'sermons.method.noPoints' => '먼저 “개요 세우기” 단계에서 요점을 써.',
+			'sermons.method.introduction' => '서론',
+			'sermons.method.conclusion' => '결론',
+			'sermons.method.blocks.text' => '문장',
+			'sermons.method.blocks.textHint' => '짧은 문장, 한 가지 생각',
+			'sermons.method.blocks.explanation' => '설명',
+			'sermons.method.blocks.explanationHint' => '본문이 뜻하는 것',
+			'sermons.method.blocks.argument' => '논증',
+			'sermons.method.blocks.argumentHint' => '그것이 참임을 보여 주는 것',
+			'sermons.method.blocks.quote' => '인용',
+			'sermons.method.blocks.quoteHint' => '다른 사람의 말, 이름과 함께',
+			'sermons.method.blocks.illustration' => '예화',
+			'sermons.method.blocks.illustrationHint' => '장면, 사실, 짧은 이야기',
+			'sermons.method.blocks.application' => '적용',
+			'sermons.method.blocks.applicationHint' => '우리 삶에서 무엇이 달라지는지',
+			'sermons.method.blocks.recap' => '요점 정리',
+			'sermons.method.blocks.recapHint' => '요점을 몇 마디로 다시',
+			'sermons.method.blocks.motivation' => '동기 부여',
+			'sermons.method.blocks.motivationHint' => '하나님께 응답하고 싶게 하는 것',
+			'sermons.method.ready.prayed' => '이 메시지와 들을 사람들을 위해 기도했어.',
+			'sermons.method.ready.lived' => '이 메시지가 나에게 말했고, 실천하고 있어.',
+			'sermons.method.ready.people' => '누구에게 말할지, 그들이 무엇을 겪는지 알아.',
+			'sermons.method.ready.spirit' => '내 힘이 아니라 성령님을 의지해.',
+			'sermons.method.prayer' => '내 기도',
+			'sermons.method.prayerHint' => '주님…',
+			'sermons.method.review' => '내 메시지 다시 읽기',
+			'sermons.method.reviewOk' => '고칠 게 없어. 말씀을 전파해!',
+			'sermons.method.advices.textLong' => '본문 설교는 세 절 이하의 짧은 본문에서 시작해. 이 본문이라면 강해 설교를 골라.',
+			'sermons.method.advices.textShort' => '강해 설교는 최소 네 절의 본문이 필요해.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => '명제가 길어. ${max}단어 이내로 줄여 봐.',
+			'sermons.method.advices.propositionQuestion' => '명제가 질문이야. 대신 진리를 단언해.',
+			'sermons.method.advices.propositionSeveral' => '명제는 한 문장, 곧 한 가지 생각만 남겨.',
+			'sermons.method.advices.keywordVague' => '핵심어가 막연해. 요점이 무엇인지 말해 주는 단어를 골라.',
+			'sermons.method.advices.keywordMissing' => '전환 문장에 핵심어가 없어.',
+			'sermons.method.advices.pointsFew' => '명제를 받치려면 요점이 최소 둘은 있어야 해.',
+			'sermons.method.advices.pointsMany' => '일곱 개가 넘으면 기억하기 어려워. 묶어 봐.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => '소요점 네 개 초과: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => '뒷받침 구절 없음: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => '아직 전개 안 함: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => '설명 없음: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => '예화 없음: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => '적용 없음: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => '다른 것보다 훨씬 김: ${points}',
+			'sermons.method.advices.introductionLong' => '서론이 길어. 주제로 더 빨리 들어가.',
+			'sermons.method.advices.conclusionLong' => '결론이 길어. 몇 문장이면 충분해.',
+			'sermons.method.advices.titleLong' => '제목이 길어. 열 단어 이내가 더 잘 기억돼.',
 			'sermons.titleHint' => '메시지 제목',
 			'sermons.placeHint' => '어디서? (선택)',
 			'sermons.pointHint' => '이 부분의 제목',
@@ -9288,8 +9880,6 @@ extension on TranslationsKo {
 			'finances.envelopes.utilities' => '공과금',
 			'finances.envelopes.leisure' => '외출',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => '수입',
 			'finances.titheAhead' => '십일조: 미리 드림',
 			'finances.left' => ({required Object amount}) => '${amount} 남음',
@@ -9610,6 +10200,8 @@ extension on TranslationsKo {
 			'finances.categoryWords.education.5' => '책',
 			'finances.categoryWords.education.6' => '학원',
 			'finances.categoryWords.education.7' => '공부',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.0' => '가족',
 			'finances.categoryWords.family.1' => '부모',
 			'finances.categoryWords.family.2' => '부모님',
@@ -9802,8 +10394,6 @@ extension on TranslationsKo {
 			'journey.steps.fourRetreats.text' => '같은 날 수양회 4개를 모두 하세요.',
 			'journey.steps.planDone.title' => '계획 완주',
 			'journey.steps.planDone.text' => '성경 읽기 계획을 마치세요.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.lyricsShared.title' => '나눈 찬양',
 			'journey.steps.lyricsShared.text' => '찬송가 가사를 공유하세요.',
 			'journey.steps.firstSoul.title' => '씨 뿌리는 사람',
@@ -10124,6 +10714,8 @@ extension on TranslationsKo {
 			'games.battles.places.goliath' => '엘라 골짜기',
 			'games.battles.places.jehoshaphat' => '드고아 들',
 			'games.battles.places.nehemiah' => '예루살렘',
+			_ => null,
+		} ?? switch (path) {
 			'games.battles.stories.redSea' => '바로가 모든 병거를 이끌고 쫓아왔고, 앞은 바다로 막혀 있었어요. 모세가 손을 내밀자 여호와께서 물 가운데로 길을 내셨어요.',
 			'games.battles.stories.amalek' => '광야에서 아말렉이 공격해 왔어요. 여호수아는 들에서 싸우고, 산꼭대기에서는 아론과 훌이 모세의 손을 붙들어 주었어요.',
 			'games.battles.stories.jericho' => '성문은 굳게 닫혔고 성벽은 높았어요. 백성은 이레 동안 성을 돈 뒤 크게 외쳤어요.',
@@ -10316,8 +10908,6 @@ extension on TranslationsKo {
 			'tour.steps.prayerTogether.title' => '함께 기도해요',
 			'tour.steps.prayerTogether.text' => '끈질긴 기도 주제를 만들고 형제자매를 초대해 함께 품어 보세요.',
 			'tour.steps.hymnsBook.title' => '찬송가집',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.hymnsBook.text' => '표지를 밀거나 이름을 눌러 찬송가집을 바꾸세요. 모두 오프라인에서 작동해요.',
 			'tour.steps.hymnsNumber.title' => '번호로 이동',
 			'tour.steps.hymnsNumber.text' => '예배에서 알려 준 번호를 입력하면 찬송가가 열려요.',
@@ -10381,6 +10971,10 @@ extension on TranslationsKo {
 			'books.seeBook' => '책 보기',
 			'books.addReading' => '내 독서에 추가',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ko'))(n, other: '책 ${n}권', ), 
+			'emailNews.title' => '이메일 소식',
+			'emailNews.signUp' => '이메일로 소식을 받고 싶어요',
+			'emailNews.text' => '행사, 말씀 가르침, 앱의 새로운 기능. 언제든지 그만 받을 수 있어요.',
+			'emailNews.noAddress' => '계정에 이메일 주소가 없어요.',
 			_ => null,
 		};
 	}

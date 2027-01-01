@@ -104,6 +104,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$vi donation = _Translations$donation$vi._(_root);
 	@override late final _Translations$tour$vi tour = _Translations$tour$vi._(_root);
 	@override late final _Translations$books$vi books = _Translations$books$vi._(_root);
+	@override late final _Translations$emailNews$vi emailNews = _Translations$emailNews$vi._(_root);
 }
 
 // Path: app
@@ -2070,11 +2071,11 @@ class _Translations$sermons$vi extends Translations$sermons$fr {
 	@override String get title => 'Bài giảng của tôi';
 	@override String get add => 'Bài giảng mới';
 	@override String get search => 'Tìm bài giảng…';
-	@override String get empty => 'Chuẩn bị sứ điệp tiếp theo tại đây: dàn ý, câu Kinh Thánh, ghi chú. Rồi giảng ngay từ điện thoại.';
+	@override String get empty => 'Chuẩn bị sứ điệp tiếp theo tại đây, từng bước một: từ chọn bản văn đến tòa giảng.';
 	@override String get none => 'Không có bài giảng phù hợp.';
 	@override String get untitled => 'Không có tiêu đề';
 	@override late final _Translations$sermons$starts$vi starts = _Translations$sermons$starts$vi._(_root);
-	@override late final _Translations$sermons$outline$vi outline = _Translations$sermons$outline$vi._(_root);
+	@override late final _Translations$sermons$method$vi method = _Translations$sermons$method$vi._(_root);
 	@override String get titleHint => 'Tiêu đề sứ điệp';
 	@override String get placeHint => 'Ở đâu? (không bắt buộc)';
 	@override String get pointHint => 'Tiêu đề phần này';
@@ -2743,6 +2744,19 @@ class _Translations$books$vi extends Translations$books$fr {
 	@override String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
 		other: '${n} cuốn sách',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$vi extends Translations$emailNews$fr {
+	_Translations$emailNews$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tin tức qua email';
+	@override String get signUp => 'Tôi muốn nhận tin tức của các bạn qua email';
+	@override String get text => 'Sự kiện, bài giảng, điều mới trong ứng dụng. Bạn có thể dừng bất cứ lúc nào.';
+	@override String get noAddress => 'Tài khoản của bạn không có địa chỉ email.';
 }
 
 // Path: welcome.seek
@@ -4518,27 +4532,101 @@ class _Translations$sermons$starts$vi extends Translations$sermons$starts$fr {
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Bắt đầu với';
-	@override String get message => 'Sứ điệp ba điểm';
-	@override String get study => 'Học Kinh Thánh';
+	@override String get title => 'Bạn đang soạn sứ điệp nào?';
+	@override String get advised => 'Nên dùng';
 	@override String get blank => 'Trang trắng';
+	@override String get blankText => 'Bạn viết tự do, không theo bước.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$vi extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$vi extends Translations$sermons$method$fr {
+	_Translations$sermons$method$vi._(TranslationsVi root) : this._root = root, super.internal(root);
 
 	final TranslationsVi _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Mở đầu';
-	@override String get first => 'Điểm thứ nhất';
-	@override String get second => 'Điểm thứ hai';
-	@override String get third => 'Điểm thứ ba';
-	@override String get conclusion => 'Kết luận và kêu gọi';
-	@override String get says => 'Bản văn nói gì';
-	@override String get means => 'Điều đó có nghĩa gì';
-	@override String get changes => 'Điều đó thay đổi gì cho chúng ta';
+	@override late final _Translations$sermons$method$kinds$vi kinds = _Translations$sermons$method$kinds$vi._(_root);
+	@override String get prepare => 'Soạn';
+	@override String get plan => 'Dàn ý của tôi';
+	@override String get planEmpty => 'Dàn ý của bạn sẽ được viết ở đây, từng bước.';
+	@override String get credit => 'Theo phương pháp của James Braga, “How to Prepare Bible Messages”.';
+	@override String get help => 'Cách làm';
+	@override String get example => 'Ví dụ';
+	@override String get advice => 'Lời khuyên';
+	@override late final _Translations$sermons$method$steps$vi steps = _Translations$sermons$method$steps$vi._(_root);
+	@override String get kind => 'Loại sứ điệp';
+	@override String get audience => 'Cho ai, vào dịp nào?';
+	@override String get audienceHint => 'Người sẽ dự, điều họ đang trải qua';
+	@override String get text => 'Bản văn';
+	@override String get chooseText => 'Chọn đoạn Kinh Thánh';
+	@override String get topic => 'Đề tài Kinh Thánh';
+	@override String get topicHint => 'VD: sự tha thứ của Chúa';
+	@override String get details => 'Ở đâu, khi nào, bao lâu?';
+	@override late final _Translations$sermons$method$study$vi study = _Translations$sermons$method$study$vi._(_root);
+	@override String get related => 'Câu liên quan';
+	@override String get subject => 'Chủ đề';
+	@override String get subjectHint => 'Đoạn này nói về gì?';
+	@override String get complement => 'Bổ ngữ';
+	@override String get complementHint => 'Nó nói gì về chủ đề đó?';
+	@override String get idea => 'Ý bản văn';
+	@override String get ideaHint => 'Chủ đề và bổ ngữ trong một câu';
+	@override String get proposition => 'Mệnh đề';
+	@override String get propositionHint => 'Lẽ thật bản văn nói với mọi người, cả hôm nay';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n,
+		other: '${n}/${max} từ',
+	);
+	@override String get question => 'Câu nghi vấn';
+	@override String get questionHint => 'Tại sao? Thế nào? Những gì?';
+	@override String get keyword => 'Từ khóa';
+	@override String get keywordHint => 'Tất cả các điểm của bạn là gì';
+	@override List<String> get keywords => [
+		'lý do',
+		'bước',
+		'lẽ thật',
+		'bài học',
+		'lời hứa',
+		'điều kiện',
+		'phương cách',
+		'bằng chứng',
+		'dấu hiệu',
+		'nguyên nhân',
+		'kết quả',
+		'mối nguy',
+		'trở ngại',
+		'bổn phận',
+		'tấm gương',
+		'nhu cầu',
+		'đặc ân',
+		'lời đáp',
+	];
+	@override List<String> get vagueWords => [
+		'điều',
+		'những điều',
+		'việc',
+		'điểm',
+	];
+	@override String unity({required Object word}) => 'Kiểm tra tính thống nhất: “${word}”, có đúng là mọi điểm của bạn đều vậy không?';
+	@override String get transition => 'Câu chuyển ý';
+	@override String get transitionHint => 'Dẫn đến điểm thứ nhất, có từ khóa';
+	@override String get pointHint => 'Một ý duy nhất, trong một câu ngắn';
+	@override String get subpoint => 'Điểm phụ';
+	@override String get support => 'Câu hỗ trợ';
+	@override String get addPoint => 'Thêm điểm';
+	@override String get up => 'Lên';
+	@override String get down => 'Xuống';
+	@override String toPoint({required Object n}) => 'Chuyển sang ${n}';
+	@override String get toConclusion => 'Chuyển sang kết luận';
+	@override String get toHint => 'Một câu nhắc lại từ khóa';
+	@override String get noPoints => 'Trước tiên hãy viết các điểm ở bước “Dựng dàn ý”.';
+	@override String get introduction => 'Mở đầu';
+	@override String get conclusion => 'Kết luận';
+	@override late final _Translations$sermons$method$blocks$vi blocks = _Translations$sermons$method$blocks$vi._(_root);
+	@override late final _Translations$sermons$method$ready$vi ready = _Translations$sermons$method$ready$vi._(_root);
+	@override String get prayer => 'Lời cầu nguyện của tôi';
+	@override String get prayerHint => 'Lạy Chúa…';
+	@override String get review => 'Đọc lại sứ điệp';
+	@override String get reviewOk => 'Không có gì cần sửa. Hãy giảng Lời Chúa!';
+	@override late final _Translations$sermons$method$advices$vi advices = _Translations$sermons$method$advices$vi._(_root);
 }
 
 // Path: finances.envelopes
@@ -5964,6 +6052,129 @@ class _Translations$meditation$fire$fields$vi extends Translations$meditation$fi
 	@override String get ask => 'Con cầu xin…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$vi extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$vi expository = _Translations$sermons$method$kinds$expository$vi._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$vi textual = _Translations$sermons$method$kinds$textual$vi._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$vi topical = _Translations$sermons$method$kinds$topical$vi._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$vi extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$vi text = _Translations$sermons$method$steps$text$vi._(_root);
+	@override late final _Translations$sermons$method$steps$study$vi study = _Translations$sermons$method$steps$study$vi._(_root);
+	@override late final _Translations$sermons$method$steps$truth$vi truth = _Translations$sermons$method$steps$truth$vi._(_root);
+	@override late final _Translations$sermons$method$steps$outline$vi outline = _Translations$sermons$method$steps$outline$vi._(_root);
+	@override late final _Translations$sermons$method$steps$develop$vi develop = _Translations$sermons$method$steps$develop$vi._(_root);
+	@override late final _Translations$sermons$method$steps$close$vi close = _Translations$sermons$method$steps$close$vi._(_root);
+	@override late final _Translations$sermons$method$steps$pray$vi pray = _Translations$sermons$method$steps$pray$vi._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$vi extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Ai?';
+	@override String get whoHint => 'Ai nói, nói với ai, về ai?';
+	@override String get what => 'Điều gì?';
+	@override String get whatHint => 'Chuyện gì xảy ra, người ta nói gì?';
+	@override String get when => 'Khi nào?';
+	@override String get whenHint => 'Sau điều gì, trước điều gì?';
+	@override String get where => 'Ở đâu?';
+	@override String get whereHint => 'Ở nơi nào, và điều đó thay đổi gì?';
+	@override String get why => 'Tại sao?';
+	@override String get whyHint => 'Vì lý do gì, nhằm mục đích gì?';
+	@override String get how => 'Thế nào?';
+	@override String get howHint => 'Theo cách nào, bằng phương tiện gì?';
+	@override String get words => 'Từ ngữ';
+	@override String get wordsHint => 'Từ quan trọng, từ lặp lại';
+	@override String get context => 'Bối cảnh';
+	@override String get contextHint => 'Trước, sau, lịch sử, phong tục';
+	@override String get bible => 'Kinh Thánh nói gì về điều này';
+	@override String get bibleHint => 'Các đoạn chính, và mỗi đoạn góp thêm gì';
+	@override String get contrast => 'So sánh';
+	@override String get contrastHint => 'Đề tài này giống điều gì, trái với điều gì?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$vi extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Câu';
+	@override String get textHint => 'Một câu ngắn, một ý';
+	@override String get explanation => 'Giải thích';
+	@override String get explanationHint => 'Bản văn muốn nói gì';
+	@override String get argument => 'Lập luận';
+	@override String get argumentHint => 'Điều cho thấy đó là thật';
+	@override String get quote => 'Trích dẫn';
+	@override String get quoteHint => 'Lời của người khác, kèm tên';
+	@override String get illustration => 'Minh họa';
+	@override String get illustrationHint => 'Một hình ảnh, sự việc, chuyện ngắn';
+	@override String get application => 'Áp dụng';
+	@override String get applicationHint => 'Điều này thay đổi gì trong đời ta';
+	@override String get recap => 'Tóm lại';
+	@override String get recapHint => 'Nhắc lại các điểm bằng vài lời';
+	@override String get motivation => 'Động lực';
+	@override String get motivationHint => 'Điều khiến người ta muốn đáp lời Chúa';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$vi extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Tôi đã cầu nguyện cho sứ điệp này và người nghe.';
+	@override String get lived => 'Sứ điệp này đã phán với tôi, tôi đang làm theo.';
+	@override String get people => 'Tôi biết mình sẽ nói với ai và họ đang trải qua gì.';
+	@override String get spirit => 'Tôi cậy Đức Thánh Linh, không cậy sức mình.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$vi extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'Giảng theo câu gốc khởi từ bản văn ngắn, tối đa ba câu. Đoạn này nên chọn giảng giải kinh.';
+	@override String get textShort => 'Giảng giải kinh cần một đoạn ít nhất bốn câu.';
+	@override String propositionLong({required Object max}) => 'Mệnh đề của bạn dài: rút còn tối đa ${max} từ.';
+	@override String get propositionQuestion => 'Mệnh đề đang đặt câu hỏi: hãy khẳng định một lẽ thật.';
+	@override String get propositionSeveral => 'Chỉ giữ một câu trong mệnh đề, tức là một ý.';
+	@override String get keywordVague => 'Từ khóa này mơ hồ: chọn từ nói rõ các điểm là gì.';
+	@override String get keywordMissing => 'Câu chuyển ý chưa có từ khóa.';
+	@override String get pointsFew => 'Cần ít nhất hai điểm để nâng đỡ mệnh đề.';
+	@override String get pointsMany => 'Quá bảy điểm thì khó nhớ: hãy gộp lại.';
+	@override String subpointsMany({required Object points}) => 'Hơn bốn điểm phụ: ${points}';
+	@override String supportMissing({required Object points}) => 'Chưa có câu hỗ trợ: ${points}';
+	@override String pointEmpty({required Object points}) => 'Chưa khai triển: ${points}';
+	@override String noExplanation({required Object points}) => 'Chưa có giải thích: ${points}';
+	@override String noIllustration({required Object points}) => 'Chưa có minh họa: ${points}';
+	@override String noApplication({required Object points}) => 'Chưa có áp dụng: ${points}';
+	@override String unbalanced({required Object points}) => 'Dài hơn hẳn các điểm khác: ${points}';
+	@override String get introductionLong => 'Phần mở đầu dài: vào đề nhanh hơn.';
+	@override String get conclusionLong => 'Kết luận dài: vài câu là đủ.';
+	@override String get titleLong => 'Tiêu đề dài: tối đa mười từ sẽ dễ nhớ hơn.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$vi extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$vi._(TranslationsVi root) : this._root = root, super.internal(root);
@@ -6707,6 +6918,194 @@ class _Translations$tour$steps$notificationsInbox$vi extends Translations$tour$s
 	// Translations
 	@override String get title => 'Thông báo';
 	@override String get text => 'Tin tức từ các lãnh đạo của bạn đến ở đây, kèm hình ảnh và tệp PDF.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$vi extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Giảng giải kinh';
+	@override String get text => 'Giải nghĩa một đoạn từ bốn câu trở lên. Mọi điểm và chi tiết đều lấy từ đoạn ấy.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$vi extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Giảng theo câu gốc';
+	@override String get text => 'Khởi từ một bản văn ngắn, tối đa ba câu. Lời trong đó cho bạn các điểm, phần còn lại của Kinh Thánh soi sáng.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$vi extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Giảng theo đề tài';
+	@override String get text => 'Khởi từ một đề tài trong Kinh Thánh. Mỗi điểm dựa trên một câu, thường lấy ở chỗ khác.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$vi extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Chọn bản văn';
+	@override String get why => 'Hãy hỏi Chúa Ngài muốn phán gì với những người sẽ nghe bạn.';
+	@override List<String> get tips => [
+		'Cầu nguyện trước khi chọn: bạn mang sứ điệp của Ngài, không phải của mình.',
+		'Nghĩ đến người sẽ có mặt: niềm vui, trận chiến, câu hỏi của họ, và dịp nhóm họp.',
+		'Lấy một đoạn trọn vẹn, đi đến hết ý của nó.',
+		'Một ý được nói rõ vẫn hơn nhiều ý chỉ lướt qua.',
+	];
+	@override List<String> get example => [
+		'Buổi nhóm cuối năm, những gia đình đã thấy Chúa hành động.',
+		'Bản văn: Lu-ca 17:11-19, mười người phung.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$vi extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Nghiên cứu bản văn';
+	@override String get why => 'Hãy tìm xem bản văn nói gì trước khi tìm cách giảng.';
+	@override List<String> get tips => [
+		'Đọc đoạn nhiều lần, cả phần trước và sau.',
+		'Đặt sáu câu hỏi: ai, điều gì, khi nào, ở đâu, tại sao, thế nào.',
+		'Ghi lại những từ mang ý nghĩa và những từ lặp lại.',
+		'Để Kinh Thánh giải nghĩa Kinh Thánh: tìm những câu nói về cùng một việc.',
+		'Ghi hết. Sau đó chọn điều giúp ích cho sứ điệp.',
+	];
+	@override List<String> get example => [
+		'Ai: mười người phung, trong đó có một người Sa-ma-ri, và Chúa Giê-xu.',
+		'Điều gì: họ kêu xin, vâng lời, được sạch; chỉ một người trở lại.',
+		'Bối cảnh: người phung phải sống xa gia đình và sự thờ phượng.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$vi extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Tìm lẽ thật trung tâm';
+	@override String get why => 'Một sứ điệp chỉ mang một lẽ thật lớn. Mọi điều khác đều từ đó mà ra.';
+	@override List<String> get tips => [
+		'Chủ đề: đoạn này nói về gì? Bổ ngữ: nó nói gì về chủ đề đó?',
+		'Gộp hai phần thành một câu: đó là ý của bản văn.',
+		'Từ đó rút ra mệnh đề: lẽ thật bản văn này nói với mọi người, mọi thời.',
+		'Viết ở thì hiện tại, một câu khẳng định đơn giản, không ra lệnh, không hỏi.',
+		'Không nêu nơi chốn hay tên người, trừ danh Chúa, và chưa công bố các điểm.',
+	];
+	@override List<String> get example => [
+		'Chủ đề: con đường của người được lành. Bổ ngữ: đi từ tiếng kêu đến sự thờ phượng.',
+		'Ý bản văn: mười người phung kêu xin Chúa Giê-xu và được sạch, chỉ một người trở lại thờ lạy Ngài.',
+		'Mệnh đề: ân điển đã nhận dẫn chúng ta đến chỗ thờ phượng Đấng ban ơn.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$vi extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Dựng dàn ý';
+	@override String get why => 'Đặt một câu hỏi cho mệnh đề: các điểm của bạn là câu trả lời.';
+	@override List<String> get tips => [
+		'Chọn một từ khóa chính xác, hợp với mọi điểm. Đừng bao giờ dùng “những điều”.',
+		'Đặt nó trong câu dẫn từ mệnh đề sang điểm thứ nhất.',
+		'Ít nhất hai điểm, nhiều nhất bảy; ba đến năm gần như luôn đủ.',
+		'Mỗi điểm mang một ý, khác các điểm kia, và đưa sứ điệp tiến lên.',
+		'Cho chúng cùng một dạng câu: sẽ dễ nhớ hơn.',
+		'Rút điểm phụ từ chính điểm đó, tối đa ba hoặc bốn.',
+	];
+	@override List<String> get example => [
+		'Câu hỏi: ân điển dẫn chúng ta đến thờ phượng thế nào?',
+		'Từ khóa: bước. Chuyển ý: câu chuyện này dẫn chúng ta đi ba bước.',
+		'I. Kêu lên Chúa Giê-xu trong cảnh khốn khổ. II. Vâng lời Ngài trước khi thấy. III. Trở lại tôn vinh Ngài.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$vi extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Khai triển';
+	@override String get why => 'Cho mỗi điểm đủ để được hiểu, được tin và được sống.';
+	@override List<String> get tips => [
+		'Trước hết giải thích: bối cảnh, từ ngữ, phong tục, các câu khác.',
+		'Chứng minh bằng Kinh Thánh, lý lẽ và lời chứng đáng tin.',
+		'Trích ít, ngắn, chính xác, và nói rõ của ai.',
+		'Minh họa để soi sáng: một hình ảnh rõ, thật, ngắn, thường mỗi điểm một cái.',
+		'Áp dụng cụ thể vào đời sống hôm nay, nói “chúng ta” hơn là “các bạn”.',
+		'Bỏ điều hay nhưng không phục vụ mệnh đề.',
+	];
+	@override List<String> get example => [
+		'Giải thích: cách xa mọi người, những người phung chỉ còn tiếng nói của mình.',
+		'Minh họa: đứa trẻ kêu trong đêm biết mình đang gọi ai.',
+		'Áp dụng: chúng ta còn giấu Chúa Giê-xu nỗi khốn khổ nào?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$vi extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Kết luận, mở đầu, đặt tiêu đề';
+	@override String get why => 'Sứ điệp đã dựng xong: giờ bạn biết cách kết, mở và đặt tên cho nó.';
+	@override List<String> get tips => [
+		'Kết luận trước. Đó là đỉnh cao: không thêm gì mới, vài câu tóm lại, chạm lòng và kêu gọi đáp ứng.',
+		'Chọn kỹ những lời cuối, và dừng khi đã xong.',
+		'Sau đó đến mở đầu. Ngắn, gợi sự chú ý và dẫn đến mệnh đề.',
+		'Viết câu ngắn, mỗi dòng một ý.',
+		'Tiêu đề sau cùng: ngắn, trung thành với bản văn, gần đời sống, xứng với Lời Chúa.',
+	];
+	@override List<String> get example => [
+		'Kết luận: mười người kêu, mười người được sạch, chỉ một người trở lại. Chúng ta có trở lại không?',
+		'Mở đầu: đứa trẻ sớm biết nói “cho con”, nhưng lâu mới biết nói “cảm ơn”.',
+		'Tiêu đề: Chín người kia đâu?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$vi extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$vi._(TranslationsVi root) : this._root = root, super.internal(root);
+
+	final TranslationsVi _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Cầu nguyện và chuẩn bị';
+	@override String get why => 'Dàn ý đã sẵn. Giờ đến lượt chuẩn bị người mang nó.';
+	@override List<String> get tips => [
+		'Để sứ điệp này phán với bạn trước, và hãy vâng theo.',
+		'Cầu nguyện cho người sẽ nghe, nêu tên nếu bạn biết.',
+		'Đọc lại dàn ý đến khi có thể ngước mắt lên.',
+		'Nói đơn sơ, bằng lời của bạn.',
+	];
 }
 
 /// The flat map containing all translations for locale <vi>.
@@ -9202,21 +9601,216 @@ extension on TranslationsVi {
 			'sermons.title' => 'Bài giảng của tôi',
 			'sermons.add' => 'Bài giảng mới',
 			'sermons.search' => 'Tìm bài giảng…',
-			'sermons.empty' => 'Chuẩn bị sứ điệp tiếp theo tại đây: dàn ý, câu Kinh Thánh, ghi chú. Rồi giảng ngay từ điện thoại.',
+			'sermons.empty' => 'Chuẩn bị sứ điệp tiếp theo tại đây, từng bước một: từ chọn bản văn đến tòa giảng.',
 			'sermons.none' => 'Không có bài giảng phù hợp.',
 			'sermons.untitled' => 'Không có tiêu đề',
-			'sermons.starts.title' => 'Bắt đầu với',
-			'sermons.starts.message' => 'Sứ điệp ba điểm',
-			'sermons.starts.study' => 'Học Kinh Thánh',
+			'sermons.starts.title' => 'Bạn đang soạn sứ điệp nào?',
+			'sermons.starts.advised' => 'Nên dùng',
 			'sermons.starts.blank' => 'Trang trắng',
-			'sermons.outline.intro' => 'Mở đầu',
-			'sermons.outline.first' => 'Điểm thứ nhất',
-			'sermons.outline.second' => 'Điểm thứ hai',
-			'sermons.outline.third' => 'Điểm thứ ba',
-			'sermons.outline.conclusion' => 'Kết luận và kêu gọi',
-			'sermons.outline.says' => 'Bản văn nói gì',
-			'sermons.outline.means' => 'Điều đó có nghĩa gì',
-			'sermons.outline.changes' => 'Điều đó thay đổi gì cho chúng ta',
+			'sermons.starts.blankText' => 'Bạn viết tự do, không theo bước.',
+			'sermons.method.kinds.expository.name' => 'Giảng giải kinh',
+			'sermons.method.kinds.expository.text' => 'Giải nghĩa một đoạn từ bốn câu trở lên. Mọi điểm và chi tiết đều lấy từ đoạn ấy.',
+			'sermons.method.kinds.textual.name' => 'Giảng theo câu gốc',
+			'sermons.method.kinds.textual.text' => 'Khởi từ một bản văn ngắn, tối đa ba câu. Lời trong đó cho bạn các điểm, phần còn lại của Kinh Thánh soi sáng.',
+			'sermons.method.kinds.topical.name' => 'Giảng theo đề tài',
+			'sermons.method.kinds.topical.text' => 'Khởi từ một đề tài trong Kinh Thánh. Mỗi điểm dựa trên một câu, thường lấy ở chỗ khác.',
+			'sermons.method.prepare' => 'Soạn',
+			'sermons.method.plan' => 'Dàn ý của tôi',
+			'sermons.method.planEmpty' => 'Dàn ý của bạn sẽ được viết ở đây, từng bước.',
+			'sermons.method.credit' => 'Theo phương pháp của James Braga, “How to Prepare Bible Messages”.',
+			'sermons.method.help' => 'Cách làm',
+			'sermons.method.example' => 'Ví dụ',
+			'sermons.method.advice' => 'Lời khuyên',
+			'sermons.method.steps.text.title' => 'Chọn bản văn',
+			'sermons.method.steps.text.why' => 'Hãy hỏi Chúa Ngài muốn phán gì với những người sẽ nghe bạn.',
+			'sermons.method.steps.text.tips.0' => 'Cầu nguyện trước khi chọn: bạn mang sứ điệp của Ngài, không phải của mình.',
+			'sermons.method.steps.text.tips.1' => 'Nghĩ đến người sẽ có mặt: niềm vui, trận chiến, câu hỏi của họ, và dịp nhóm họp.',
+			'sermons.method.steps.text.tips.2' => 'Lấy một đoạn trọn vẹn, đi đến hết ý của nó.',
+			'sermons.method.steps.text.tips.3' => 'Một ý được nói rõ vẫn hơn nhiều ý chỉ lướt qua.',
+			'sermons.method.steps.text.example.0' => 'Buổi nhóm cuối năm, những gia đình đã thấy Chúa hành động.',
+			'sermons.method.steps.text.example.1' => 'Bản văn: Lu-ca 17:11-19, mười người phung.',
+			'sermons.method.steps.study.title' => 'Nghiên cứu bản văn',
+			'sermons.method.steps.study.why' => 'Hãy tìm xem bản văn nói gì trước khi tìm cách giảng.',
+			'sermons.method.steps.study.tips.0' => 'Đọc đoạn nhiều lần, cả phần trước và sau.',
+			'sermons.method.steps.study.tips.1' => 'Đặt sáu câu hỏi: ai, điều gì, khi nào, ở đâu, tại sao, thế nào.',
+			'sermons.method.steps.study.tips.2' => 'Ghi lại những từ mang ý nghĩa và những từ lặp lại.',
+			'sermons.method.steps.study.tips.3' => 'Để Kinh Thánh giải nghĩa Kinh Thánh: tìm những câu nói về cùng một việc.',
+			'sermons.method.steps.study.tips.4' => 'Ghi hết. Sau đó chọn điều giúp ích cho sứ điệp.',
+			'sermons.method.steps.study.example.0' => 'Ai: mười người phung, trong đó có một người Sa-ma-ri, và Chúa Giê-xu.',
+			'sermons.method.steps.study.example.1' => 'Điều gì: họ kêu xin, vâng lời, được sạch; chỉ một người trở lại.',
+			'sermons.method.steps.study.example.2' => 'Bối cảnh: người phung phải sống xa gia đình và sự thờ phượng.',
+			'sermons.method.steps.truth.title' => 'Tìm lẽ thật trung tâm',
+			'sermons.method.steps.truth.why' => 'Một sứ điệp chỉ mang một lẽ thật lớn. Mọi điều khác đều từ đó mà ra.',
+			'sermons.method.steps.truth.tips.0' => 'Chủ đề: đoạn này nói về gì? Bổ ngữ: nó nói gì về chủ đề đó?',
+			'sermons.method.steps.truth.tips.1' => 'Gộp hai phần thành một câu: đó là ý của bản văn.',
+			'sermons.method.steps.truth.tips.2' => 'Từ đó rút ra mệnh đề: lẽ thật bản văn này nói với mọi người, mọi thời.',
+			'sermons.method.steps.truth.tips.3' => 'Viết ở thì hiện tại, một câu khẳng định đơn giản, không ra lệnh, không hỏi.',
+			'sermons.method.steps.truth.tips.4' => 'Không nêu nơi chốn hay tên người, trừ danh Chúa, và chưa công bố các điểm.',
+			'sermons.method.steps.truth.example.0' => 'Chủ đề: con đường của người được lành. Bổ ngữ: đi từ tiếng kêu đến sự thờ phượng.',
+			'sermons.method.steps.truth.example.1' => 'Ý bản văn: mười người phung kêu xin Chúa Giê-xu và được sạch, chỉ một người trở lại thờ lạy Ngài.',
+			'sermons.method.steps.truth.example.2' => 'Mệnh đề: ân điển đã nhận dẫn chúng ta đến chỗ thờ phượng Đấng ban ơn.',
+			'sermons.method.steps.outline.title' => 'Dựng dàn ý',
+			'sermons.method.steps.outline.why' => 'Đặt một câu hỏi cho mệnh đề: các điểm của bạn là câu trả lời.',
+			'sermons.method.steps.outline.tips.0' => 'Chọn một từ khóa chính xác, hợp với mọi điểm. Đừng bao giờ dùng “những điều”.',
+			'sermons.method.steps.outline.tips.1' => 'Đặt nó trong câu dẫn từ mệnh đề sang điểm thứ nhất.',
+			'sermons.method.steps.outline.tips.2' => 'Ít nhất hai điểm, nhiều nhất bảy; ba đến năm gần như luôn đủ.',
+			'sermons.method.steps.outline.tips.3' => 'Mỗi điểm mang một ý, khác các điểm kia, và đưa sứ điệp tiến lên.',
+			'sermons.method.steps.outline.tips.4' => 'Cho chúng cùng một dạng câu: sẽ dễ nhớ hơn.',
+			'sermons.method.steps.outline.tips.5' => 'Rút điểm phụ từ chính điểm đó, tối đa ba hoặc bốn.',
+			'sermons.method.steps.outline.example.0' => 'Câu hỏi: ân điển dẫn chúng ta đến thờ phượng thế nào?',
+			'sermons.method.steps.outline.example.1' => 'Từ khóa: bước. Chuyển ý: câu chuyện này dẫn chúng ta đi ba bước.',
+			'sermons.method.steps.outline.example.2' => 'I. Kêu lên Chúa Giê-xu trong cảnh khốn khổ. II. Vâng lời Ngài trước khi thấy. III. Trở lại tôn vinh Ngài.',
+			'sermons.method.steps.develop.title' => 'Khai triển',
+			'sermons.method.steps.develop.why' => 'Cho mỗi điểm đủ để được hiểu, được tin và được sống.',
+			'sermons.method.steps.develop.tips.0' => 'Trước hết giải thích: bối cảnh, từ ngữ, phong tục, các câu khác.',
+			'sermons.method.steps.develop.tips.1' => 'Chứng minh bằng Kinh Thánh, lý lẽ và lời chứng đáng tin.',
+			'sermons.method.steps.develop.tips.2' => 'Trích ít, ngắn, chính xác, và nói rõ của ai.',
+			'sermons.method.steps.develop.tips.3' => 'Minh họa để soi sáng: một hình ảnh rõ, thật, ngắn, thường mỗi điểm một cái.',
+			'sermons.method.steps.develop.tips.4' => 'Áp dụng cụ thể vào đời sống hôm nay, nói “chúng ta” hơn là “các bạn”.',
+			'sermons.method.steps.develop.tips.5' => 'Bỏ điều hay nhưng không phục vụ mệnh đề.',
+			'sermons.method.steps.develop.example.0' => 'Giải thích: cách xa mọi người, những người phung chỉ còn tiếng nói của mình.',
+			'sermons.method.steps.develop.example.1' => 'Minh họa: đứa trẻ kêu trong đêm biết mình đang gọi ai.',
+			'sermons.method.steps.develop.example.2' => 'Áp dụng: chúng ta còn giấu Chúa Giê-xu nỗi khốn khổ nào?',
+			'sermons.method.steps.close.title' => 'Kết luận, mở đầu, đặt tiêu đề',
+			'sermons.method.steps.close.why' => 'Sứ điệp đã dựng xong: giờ bạn biết cách kết, mở và đặt tên cho nó.',
+			'sermons.method.steps.close.tips.0' => 'Kết luận trước. Đó là đỉnh cao: không thêm gì mới, vài câu tóm lại, chạm lòng và kêu gọi đáp ứng.',
+			'sermons.method.steps.close.tips.1' => 'Chọn kỹ những lời cuối, và dừng khi đã xong.',
+			'sermons.method.steps.close.tips.2' => 'Sau đó đến mở đầu. Ngắn, gợi sự chú ý và dẫn đến mệnh đề.',
+			'sermons.method.steps.close.tips.3' => 'Viết câu ngắn, mỗi dòng một ý.',
+			'sermons.method.steps.close.tips.4' => 'Tiêu đề sau cùng: ngắn, trung thành với bản văn, gần đời sống, xứng với Lời Chúa.',
+			'sermons.method.steps.close.example.0' => 'Kết luận: mười người kêu, mười người được sạch, chỉ một người trở lại. Chúng ta có trở lại không?',
+			'sermons.method.steps.close.example.1' => 'Mở đầu: đứa trẻ sớm biết nói “cho con”, nhưng lâu mới biết nói “cảm ơn”.',
+			'sermons.method.steps.close.example.2' => 'Tiêu đề: Chín người kia đâu?',
+			'sermons.method.steps.pray.title' => 'Cầu nguyện và chuẩn bị',
+			'sermons.method.steps.pray.why' => 'Dàn ý đã sẵn. Giờ đến lượt chuẩn bị người mang nó.',
+			'sermons.method.steps.pray.tips.0' => 'Để sứ điệp này phán với bạn trước, và hãy vâng theo.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Cầu nguyện cho người sẽ nghe, nêu tên nếu bạn biết.',
+			'sermons.method.steps.pray.tips.2' => 'Đọc lại dàn ý đến khi có thể ngước mắt lên.',
+			'sermons.method.steps.pray.tips.3' => 'Nói đơn sơ, bằng lời của bạn.',
+			'sermons.method.kind' => 'Loại sứ điệp',
+			'sermons.method.audience' => 'Cho ai, vào dịp nào?',
+			'sermons.method.audienceHint' => 'Người sẽ dự, điều họ đang trải qua',
+			'sermons.method.text' => 'Bản văn',
+			'sermons.method.chooseText' => 'Chọn đoạn Kinh Thánh',
+			'sermons.method.topic' => 'Đề tài Kinh Thánh',
+			'sermons.method.topicHint' => 'VD: sự tha thứ của Chúa',
+			'sermons.method.details' => 'Ở đâu, khi nào, bao lâu?',
+			'sermons.method.study.who' => 'Ai?',
+			'sermons.method.study.whoHint' => 'Ai nói, nói với ai, về ai?',
+			'sermons.method.study.what' => 'Điều gì?',
+			'sermons.method.study.whatHint' => 'Chuyện gì xảy ra, người ta nói gì?',
+			'sermons.method.study.when' => 'Khi nào?',
+			'sermons.method.study.whenHint' => 'Sau điều gì, trước điều gì?',
+			'sermons.method.study.where' => 'Ở đâu?',
+			'sermons.method.study.whereHint' => 'Ở nơi nào, và điều đó thay đổi gì?',
+			'sermons.method.study.why' => 'Tại sao?',
+			'sermons.method.study.whyHint' => 'Vì lý do gì, nhằm mục đích gì?',
+			'sermons.method.study.how' => 'Thế nào?',
+			'sermons.method.study.howHint' => 'Theo cách nào, bằng phương tiện gì?',
+			'sermons.method.study.words' => 'Từ ngữ',
+			'sermons.method.study.wordsHint' => 'Từ quan trọng, từ lặp lại',
+			'sermons.method.study.context' => 'Bối cảnh',
+			'sermons.method.study.contextHint' => 'Trước, sau, lịch sử, phong tục',
+			'sermons.method.study.bible' => 'Kinh Thánh nói gì về điều này',
+			'sermons.method.study.bibleHint' => 'Các đoạn chính, và mỗi đoạn góp thêm gì',
+			'sermons.method.study.contrast' => 'So sánh',
+			'sermons.method.study.contrastHint' => 'Đề tài này giống điều gì, trái với điều gì?',
+			'sermons.method.related' => 'Câu liên quan',
+			'sermons.method.subject' => 'Chủ đề',
+			'sermons.method.subjectHint' => 'Đoạn này nói về gì?',
+			'sermons.method.complement' => 'Bổ ngữ',
+			'sermons.method.complementHint' => 'Nó nói gì về chủ đề đó?',
+			'sermons.method.idea' => 'Ý bản văn',
+			'sermons.method.ideaHint' => 'Chủ đề và bổ ngữ trong một câu',
+			'sermons.method.proposition' => 'Mệnh đề',
+			'sermons.method.propositionHint' => 'Lẽ thật bản văn nói với mọi người, cả hôm nay',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n}/${max} từ', ), 
+			'sermons.method.question' => 'Câu nghi vấn',
+			'sermons.method.questionHint' => 'Tại sao? Thế nào? Những gì?',
+			'sermons.method.keyword' => 'Từ khóa',
+			'sermons.method.keywordHint' => 'Tất cả các điểm của bạn là gì',
+			'sermons.method.keywords.0' => 'lý do',
+			'sermons.method.keywords.1' => 'bước',
+			'sermons.method.keywords.2' => 'lẽ thật',
+			'sermons.method.keywords.3' => 'bài học',
+			'sermons.method.keywords.4' => 'lời hứa',
+			'sermons.method.keywords.5' => 'điều kiện',
+			'sermons.method.keywords.6' => 'phương cách',
+			'sermons.method.keywords.7' => 'bằng chứng',
+			'sermons.method.keywords.8' => 'dấu hiệu',
+			'sermons.method.keywords.9' => 'nguyên nhân',
+			'sermons.method.keywords.10' => 'kết quả',
+			'sermons.method.keywords.11' => 'mối nguy',
+			'sermons.method.keywords.12' => 'trở ngại',
+			'sermons.method.keywords.13' => 'bổn phận',
+			'sermons.method.keywords.14' => 'tấm gương',
+			'sermons.method.keywords.15' => 'nhu cầu',
+			'sermons.method.keywords.16' => 'đặc ân',
+			'sermons.method.keywords.17' => 'lời đáp',
+			'sermons.method.vagueWords.0' => 'điều',
+			'sermons.method.vagueWords.1' => 'những điều',
+			'sermons.method.vagueWords.2' => 'việc',
+			'sermons.method.vagueWords.3' => 'điểm',
+			'sermons.method.unity' => ({required Object word}) => 'Kiểm tra tính thống nhất: “${word}”, có đúng là mọi điểm của bạn đều vậy không?',
+			'sermons.method.transition' => 'Câu chuyển ý',
+			'sermons.method.transitionHint' => 'Dẫn đến điểm thứ nhất, có từ khóa',
+			'sermons.method.pointHint' => 'Một ý duy nhất, trong một câu ngắn',
+			'sermons.method.subpoint' => 'Điểm phụ',
+			'sermons.method.support' => 'Câu hỗ trợ',
+			'sermons.method.addPoint' => 'Thêm điểm',
+			'sermons.method.up' => 'Lên',
+			'sermons.method.down' => 'Xuống',
+			'sermons.method.toPoint' => ({required Object n}) => 'Chuyển sang ${n}',
+			'sermons.method.toConclusion' => 'Chuyển sang kết luận',
+			'sermons.method.toHint' => 'Một câu nhắc lại từ khóa',
+			'sermons.method.noPoints' => 'Trước tiên hãy viết các điểm ở bước “Dựng dàn ý”.',
+			'sermons.method.introduction' => 'Mở đầu',
+			'sermons.method.conclusion' => 'Kết luận',
+			'sermons.method.blocks.text' => 'Câu',
+			'sermons.method.blocks.textHint' => 'Một câu ngắn, một ý',
+			'sermons.method.blocks.explanation' => 'Giải thích',
+			'sermons.method.blocks.explanationHint' => 'Bản văn muốn nói gì',
+			'sermons.method.blocks.argument' => 'Lập luận',
+			'sermons.method.blocks.argumentHint' => 'Điều cho thấy đó là thật',
+			'sermons.method.blocks.quote' => 'Trích dẫn',
+			'sermons.method.blocks.quoteHint' => 'Lời của người khác, kèm tên',
+			'sermons.method.blocks.illustration' => 'Minh họa',
+			'sermons.method.blocks.illustrationHint' => 'Một hình ảnh, sự việc, chuyện ngắn',
+			'sermons.method.blocks.application' => 'Áp dụng',
+			'sermons.method.blocks.applicationHint' => 'Điều này thay đổi gì trong đời ta',
+			'sermons.method.blocks.recap' => 'Tóm lại',
+			'sermons.method.blocks.recapHint' => 'Nhắc lại các điểm bằng vài lời',
+			'sermons.method.blocks.motivation' => 'Động lực',
+			'sermons.method.blocks.motivationHint' => 'Điều khiến người ta muốn đáp lời Chúa',
+			'sermons.method.ready.prayed' => 'Tôi đã cầu nguyện cho sứ điệp này và người nghe.',
+			'sermons.method.ready.lived' => 'Sứ điệp này đã phán với tôi, tôi đang làm theo.',
+			'sermons.method.ready.people' => 'Tôi biết mình sẽ nói với ai và họ đang trải qua gì.',
+			'sermons.method.ready.spirit' => 'Tôi cậy Đức Thánh Linh, không cậy sức mình.',
+			'sermons.method.prayer' => 'Lời cầu nguyện của tôi',
+			'sermons.method.prayerHint' => 'Lạy Chúa…',
+			'sermons.method.review' => 'Đọc lại sứ điệp',
+			'sermons.method.reviewOk' => 'Không có gì cần sửa. Hãy giảng Lời Chúa!',
+			'sermons.method.advices.textLong' => 'Giảng theo câu gốc khởi từ bản văn ngắn, tối đa ba câu. Đoạn này nên chọn giảng giải kinh.',
+			'sermons.method.advices.textShort' => 'Giảng giải kinh cần một đoạn ít nhất bốn câu.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Mệnh đề của bạn dài: rút còn tối đa ${max} từ.',
+			'sermons.method.advices.propositionQuestion' => 'Mệnh đề đang đặt câu hỏi: hãy khẳng định một lẽ thật.',
+			'sermons.method.advices.propositionSeveral' => 'Chỉ giữ một câu trong mệnh đề, tức là một ý.',
+			'sermons.method.advices.keywordVague' => 'Từ khóa này mơ hồ: chọn từ nói rõ các điểm là gì.',
+			'sermons.method.advices.keywordMissing' => 'Câu chuyển ý chưa có từ khóa.',
+			'sermons.method.advices.pointsFew' => 'Cần ít nhất hai điểm để nâng đỡ mệnh đề.',
+			'sermons.method.advices.pointsMany' => 'Quá bảy điểm thì khó nhớ: hãy gộp lại.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Hơn bốn điểm phụ: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Chưa có câu hỗ trợ: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Chưa khai triển: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Chưa có giải thích: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Chưa có minh họa: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Chưa có áp dụng: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Dài hơn hẳn các điểm khác: ${points}',
+			'sermons.method.advices.introductionLong' => 'Phần mở đầu dài: vào đề nhanh hơn.',
+			'sermons.method.advices.conclusionLong' => 'Kết luận dài: vài câu là đủ.',
+			'sermons.method.advices.titleLong' => 'Tiêu đề dài: tối đa mười từ sẽ dễ nhớ hơn.',
 			'sermons.titleHint' => 'Tiêu đề sứ điệp',
 			'sermons.placeHint' => 'Ở đâu? (không bắt buộc)',
 			'sermons.pointHint' => 'Tiêu đề phần này',
@@ -9285,8 +9879,6 @@ extension on TranslationsVi {
 			'finances.envelopes.utilities' => 'Hóa đơn',
 			'finances.envelopes.leisure' => 'Đi chơi',
 			'finances.percent' => ({required Object n}) => '${n}%',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Thu nhập',
 			'finances.titheAhead' => 'Phần mười: đã dâng trước',
 			'finances.left' => ({required Object amount}) => 'Còn ${amount}',
@@ -9606,6 +10198,8 @@ extension on TranslationsVi {
 			'finances.categoryWords.education.6' => 'sách',
 			'finances.categoryWords.education.7' => 'khóa học',
 			'finances.categoryWords.family.0' => 'gia đình',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.1' => 'bố mẹ',
 			'finances.categoryWords.family.2' => 'cha mẹ',
 			'finances.categoryWords.family.3' => 'họ hàng',
@@ -9799,8 +10393,6 @@ extension on TranslationsVi {
 			'journey.steps.lyricsShared.title' => 'Một bài hát được chia sẻ',
 			'journey.steps.lyricsShared.text' => 'Chia sẻ lời của một bài thánh ca.',
 			'journey.steps.firstSoul.title' => 'Người gieo giống',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.firstSoul.text' => 'Theo dõi linh hồn đầu tiên của bạn.',
 			'journey.steps.tenSouls.title' => 'Mười linh hồn được theo dõi',
 			'journey.steps.tenSouls.text' => 'Theo dõi 10 người trong mục theo dõi linh hồn.',
@@ -10120,6 +10712,8 @@ extension on TranslationsVi {
 			'games.battles.places.nehemiah' => 'Giê-ru-sa-lem',
 			'games.battles.stories.redSea' => 'Pha-ra-ôn kéo đến với mọi chiến xa, còn biển chắn trước mặt. Môi-se giơ tay ra: Đức Giê-hô-va mở một con đường giữa dòng nước.',
 			'games.battles.stories.amalek' => 'A-ma-léc tấn công trong đồng vắng. Giô-suê chiến đấu dưới đồng bằng; trên đồi, A-rôn và Hu-rơ đỡ tay Môi-se.',
+			_ => null,
+		} ?? switch (path) {
 			'games.battles.stories.jericho' => 'Thành đóng kín, tường thành cao. Suốt bảy ngày, dân chúng đi vòng quanh, rồi cất tiếng reo lớn.',
 			'games.battles.stories.gibeon' => 'Năm vua kéo lên đánh Ga-ba-ôn. Giô-suê hành quân suốt đêm, và mặt trời dừng lại cho đến khi thắng trận.',
 			'games.battles.stories.kishon' => 'Si-sê-ra có chín trăm chiến xa bằng sắt. Đê-bô-ra gọi Ba-rác, và khe Ki-sôn cuốn trôi các chiến xa.',
@@ -10313,8 +10907,6 @@ extension on TranslationsVi {
 			'tour.steps.hymnsBook.text' => 'Vuốt bìa sách hoặc chạm vào tên sách để đổi sách thánh ca. Mọi thứ đều dùng được khi ngoại tuyến.',
 			'tour.steps.hymnsNumber.title' => 'Đến một số',
 			'tour.steps.hymnsNumber.text' => 'Gõ số được thông báo trong buổi nhóm họp, và bài thánh ca sẽ mở ra.',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.hymnsSearch.title' => 'Tìm kiếm',
 			'tour.steps.hymnsSearch.text' => 'Tìm một bài thánh ca theo tựa đề hoặc vài từ trong lời bài hát.',
 			'tour.steps.hymnsViews.title' => 'Yêu thích và gần đây',
@@ -10375,6 +10967,10 @@ extension on TranslationsVi {
 			'books.seeBook' => 'Xem sách',
 			'books.addReading' => 'Thêm vào sách tôi đọc',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('vi'))(n, other: '${n} cuốn sách', ), 
+			'emailNews.title' => 'Tin tức qua email',
+			'emailNews.signUp' => 'Tôi muốn nhận tin tức của các bạn qua email',
+			'emailNews.text' => 'Sự kiện, bài giảng, điều mới trong ứng dụng. Bạn có thể dừng bất cứ lúc nào.',
+			'emailNews.noAddress' => 'Tài khoản của bạn không có địa chỉ email.',
 			_ => null,
 		};
 	}

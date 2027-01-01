@@ -3201,24 +3201,282 @@
     "title": "Meine Predigten",
     "add": "Neue Predigt",
     "search": "Predigt suchen…",
-    "empty": "Bereite hier deine nächste Botschaft vor: deine Gliederung, die Verse, deine Notizen. Dann predige sie von deinem Handy aus.",
+    "empty": "Bereite hier deine nächste Botschaft vor, Schritt für Schritt: von der Textwahl bis zur Kanzel.",
     "none": "Keine passende Predigt.",
     "untitled": "Ohne Titel",
     "starts": {
-      "title": "Beginnen mit",
-      "message": "Eine Botschaft in drei Punkten",
-      "study": "Ein Bibelstudium",
-      "blank": "Eine leere Seite"
+      "title": "Welche Botschaft bereitest du vor?",
+      "advised": "Empfohlen",
+      "blank": "Eine leere Seite",
+      "blankText": "Du schreibst frei, ohne Schritte."
     },
-    "outline": {
-      "intro": "Einleitung",
-      "first": "Erster Punkt",
-      "second": "Zweiter Punkt",
-      "third": "Dritter Punkt",
-      "conclusion": "Schluss und Aufruf",
-      "says": "Was der Text sagt",
-      "means": "Was er bedeutet",
-      "changes": "Was er für uns ändert"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Auslegungspredigt",
+          "text": "Du erklärst einen Abschnitt von vier Versen oder mehr. Deine Punkte und ihre Einzelheiten kommen alle aus ihm."
+        },
+        "textual": {
+          "name": "Textpredigt",
+          "text": "Du gehst von einem kurzen Text aus, höchstens drei Verse. Seine Worte geben dir die Punkte, die übrige Bibel erhellt sie."
+        },
+        "topical": {
+          "name": "Themenpredigt",
+          "text": "Du gehst von einem biblischen Thema aus. Jeder Punkt stützt sich auf einen Vers, oft von anderswo."
+        }
+      },
+      "prepare": "Vorbereiten",
+      "plan": "Meine Gliederung",
+      "planEmpty": "Hier entsteht deine Gliederung, Schritt für Schritt.",
+      "credit": "Nach der Methode von James Braga, „How to Prepare Bible Messages“.",
+      "help": "So geht's",
+      "example": "Beispiel",
+      "advice": "Tipps",
+      "steps": {
+        "text": {
+          "title": "Den Text wählen",
+          "why": "Frag Gott, was er denen sagen will, die dir zuhören werden.",
+          "tips": [
+            "Bete, bevor du wählst: Du trägst seine Botschaft weiter, nicht deine.",
+            "Denk an die, die da sein werden: ihre Freuden, ihre Kämpfe, ihre Fragen, den Anlass, der sie zusammenführt.",
+            "Nimm einen ganzen Abschnitt, der seinen Gedanken zu Ende führt.",
+            "Lieber ein Gedanke, gut gesagt, als mehrere nur gestreift."
+          ],
+          "example": [
+            "Ein Gottesdienst zum Jahresende, Familien, die Gottes Wirken erlebt haben.",
+            "Text: Lukas 17,11-19, die zehn Aussätzigen."
+          ]
+        },
+        "study": {
+          "title": "Den Text studieren",
+          "why": "Such, was der Text sagt, bevor du suchst, wie du ihn predigst.",
+          "tips": [
+            "Lies den Abschnitt mehrmals, mit dem, was davor und danach kommt.",
+            "Stell ihm die sechs Fragen: wer, was, wann, wo, warum, wie.",
+            "Markiere die Wörter, die den Sinn tragen, und die, die sich wiederholen.",
+            "Lass die Bibel die Bibel erklären: Such Verse, die vom Gleichen sprechen.",
+            "Schreib alles auf. Später wählst du aus, was deiner Botschaft dient."
+          ],
+          "example": [
+            "Wer: zehn Aussätzige, darunter ein Samariter, und Jesus.",
+            "Was: Sie rufen, sie gehorchen, sie werden geheilt; nur einer kommt zurück.",
+            "Zusammenhang: Ein Aussätziger lebte fern von seiner Familie und vom Gottesdienst."
+          ]
+        },
+        "truth": {
+          "title": "Die zentrale Wahrheit finden",
+          "why": "Eine Botschaft trägt eine einzige große Wahrheit. Alles andere kommt aus ihr.",
+          "tips": [
+            "Thema: Wovon spricht der Abschnitt? Ergänzung: Was sagt er darüber?",
+            "Verbinde beides in einem Satz: Das ist die Textidee.",
+            "Gewinne daraus deinen Leitsatz: die Wahrheit, die dieser Text allen sagt, zu jeder Zeit.",
+            "Schreib ihn im Präsens, als einen einfachen Satz, der etwas feststellt, ohne zu befehlen oder zu fragen.",
+            "Nenne weder Orte noch Namen außer denen Gottes, und kündige deine Punkte noch nicht an."
+          ],
+          "example": [
+            "Thema: der Weg des Geheilten. Ergänzung: Er führt vom Schrei zur Anbetung.",
+            "Textidee: Zehn Aussätzige rufen zu Jesus und werden geheilt, nur einer kommt zurück, um ihn anzubeten.",
+            "Leitsatz: Die empfangene Gnade führt uns dazu, den anzubeten, der sie schenkt."
+          ]
+        },
+        "outline": {
+          "title": "Die Gliederung bauen",
+          "why": "Stell deinem Leitsatz eine Frage: Deine Punkte sind die Antworten.",
+          "tips": [
+            "Wähle ein genaues Schlüsselwort, das zu allen deinen Punkten passt. Nie „Dinge“.",
+            "Setz es in den Satz, der vom Leitsatz zum ersten Punkt führt.",
+            "Mindestens zwei Punkte, höchstens sieben; drei bis fünf reichen fast immer.",
+            "Jeder Punkt trägt einen einzigen Gedanken, anders als die anderen, und bringt die Botschaft voran.",
+            "Gib ihnen die gleiche Form: So bleiben sie besser hängen.",
+            "Leite die Unterpunkte aus ihrem Punkt ab, höchstens drei oder vier."
+          ],
+          "example": [
+            "Frage: Wie führt uns die Gnade zur Anbetung?",
+            "Schlüsselwort: Schritte. Überleitung: Diese Geschichte führt uns drei Schritte weit.",
+            "I. Jesus unser Elend zurufen. II. Seinem Wort gehorchen, bevor wir sehen. III. Zurückkommen und ihm die Ehre geben."
+          ]
+        },
+        "develop": {
+          "title": "Entfalten",
+          "why": "Gib jedem Punkt, was man braucht, um ihn zu verstehen, zu glauben und zu leben.",
+          "tips": [
+            "Erkläre zuerst: den Zusammenhang, die Wörter, die Bräuche, die anderen Verse.",
+            "Belege es mit der Bibel, mit Argumenten, mit einem verlässlichen Zeugnis.",
+            "Zitiere wenig, kurz und genau, und sag, von wem.",
+            "Veranschauliche, um Licht zu geben: ein klares, wahres, kurzes Bild, meist eines pro Punkt.",
+            "Wende es auf das Leben heute an, ganz konkret, und sag eher „wir“ als „ihr“.",
+            "Streich, was gut ist, aber dem Leitsatz nicht dient."
+          ],
+          "example": [
+            "Erklärung: Fern von allen blieb den Aussätzigen nur noch ihre Stimme.",
+            "Veranschaulichung: Ein Kind, das in der Nacht schreit, weiß, wen es ruft.",
+            "Anwendung: Welches Elend verbergen wir noch vor Jesus?"
+          ]
+        },
+        "close": {
+          "title": "Schluss, Einleitung, Titel",
+          "why": "Deine Botschaft steht: Jetzt weißt du, wie du sie beendest, eröffnest und nennst.",
+          "tips": [
+            "Zuerst der Schluss. Er ist der Höhepunkt: nichts Neues, ein paar Sätze, die zusammenfassen, berühren und zur Antwort rufen.",
+            "Wähle deine letzten Worte mit Sorgfalt und hör auf, wenn es zu Ende ist.",
+            "Dann die Einleitung. Kurz, sie weckt Interesse und führt zum Leitsatz.",
+            "Schreib kurze Sätze, ein Gedanke pro Zeile.",
+            "Den Titel zuletzt: kurz, texttreu, lebensnah, des Wortes würdig."
+          ],
+          "example": [
+            "Schluss: Zehn haben gerufen, zehn wurden geheilt, einer ist zurückgekommen. Kommen wir zurück?",
+            "Einleitung: Ein Kind lernt schnell, „bitte“ zu sagen, aber langsamer, „danke“ zu sagen.",
+            "Titel: Wo sind die anderen neun?"
+          ]
+        },
+        "pray": {
+          "title": "Beten und sich vorbereiten",
+          "why": "Deine Gliederung ist fertig. Jetzt wird der vorbereitet, der sie trägt.",
+          "tips": [
+            "Lass diese Botschaft zuerst zu dir sprechen und gehorche ihr.",
+            "Bete für die, die sie hören werden, mit Namen, wenn du sie kennst.",
+            "Lies deine Gliederung, bis du den Blick davon heben kannst.",
+            "Sprich einfach, mit deinen Worten."
+          ]
+        }
+      },
+      "kind": "Art der Predigt",
+      "audience": "Zu wem, bei welchem Anlass?",
+      "audienceHint": "Wer da sein wird und was sie erleben",
+      "text": "Der Text",
+      "chooseText": "Abschnitt wählen",
+      "topic": "Das biblische Thema",
+      "topicHint": "z. B. Gottes Vergebung",
+      "details": "Wo, wann, wie lange?",
+      "study": {
+        "who": "Wer?",
+        "whoHint": "Wer spricht, zu wem, über wen?",
+        "what": "Was?",
+        "whatHint": "Was geschieht, was wird gesagt?",
+        "when": "Wann?",
+        "whenHint": "Wonach, wovor?",
+        "where": "Wo?",
+        "whereHint": "An welchem Ort, und was ändert das?",
+        "why": "Warum?",
+        "whyHint": "Aus welchem Grund, mit welchem Ziel?",
+        "how": "Wie?",
+        "howHint": "Auf welche Weise, mit welchem Mittel?",
+        "words": "Die Wörter",
+        "wordsHint": "Die wichtigen, die wiederkehrenden",
+        "context": "Der Zusammenhang",
+        "contextHint": "Davor, danach, die Geschichte, die Bräuche",
+        "bible": "Was die Bibel dazu sagt",
+        "bibleHint": "Die großen Stellen und was jede beiträgt",
+        "contrast": "Vergleichen",
+        "contrastHint": "Womit ist dieses Thema verwandt, was ist sein Gegenteil?"
+      },
+      "related": "Verwandte Verse",
+      "subject": "Thema",
+      "subjectHint": "Wovon spricht dieser Abschnitt?",
+      "complement": "Ergänzung",
+      "complementHint": "Was sagt er über dieses Thema?",
+      "idea": "Textidee",
+      "ideaHint": "Thema und Ergänzung in einem Satz",
+      "proposition": "Leitsatz",
+      "propositionHint": "Die Wahrheit, die dieser Text allen sagt, auch heute",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} Wort von {max}",
+        "other": "{n} Wörter von {max}"
+      },
+      "question": "Fragesatz",
+      "questionHint": "Warum? Wie? Welche?",
+      "keyword": "Schlüsselwort",
+      "keywordHint": "Was alle deine Punkte sind",
+      "keywords": [
+        "Gründe",
+        "Schritte",
+        "Wahrheiten",
+        "Lektionen",
+        "Verheißungen",
+        "Bedingungen",
+        "Mittel",
+        "Beweise",
+        "Zeichen",
+        "Ursachen",
+        "Früchte",
+        "Gefahren",
+        "Hindernisse",
+        "Pflichten",
+        "Beispiele",
+        "Bedürfnisse",
+        "Vorrechte",
+        "Antworten"
+      ],
+      "vagueWords": [
+        "Dinge",
+        "Ding",
+        "Sachen",
+        "Punkte"
+      ],
+      "unity": "Einheitstest: Sind wirklich alle deine Punkte „{word}“?",
+      "transition": "Überleitungssatz",
+      "transitionHint": "Er führt zum ersten Punkt, mit dem Schlüsselwort",
+      "pointHint": "Ein einziger Gedanke in einem kurzen Satz",
+      "subpoint": "Unterpunkt",
+      "support": "Belegvers",
+      "addPoint": "Punkt hinzufügen",
+      "up": "Nach oben",
+      "down": "Nach unten",
+      "toPoint": "Überleitung zu {n}",
+      "toConclusion": "Überleitung zum Schluss",
+      "toHint": "Ein Satz, der das Schlüsselwort aufgreift",
+      "noPoints": "Schreib zuerst deine Punkte im Schritt „Die Gliederung bauen“.",
+      "introduction": "Einleitung",
+      "conclusion": "Schluss",
+      "blocks": {
+        "text": "Satz",
+        "textHint": "Ein kurzer Satz, ein Gedanke",
+        "explanation": "Erklärung",
+        "explanationHint": "Was der Text sagen will",
+        "argument": "Argument",
+        "argumentHint": "Was zeigt, dass es wahr ist",
+        "quote": "Zitat",
+        "quoteHint": "Die Worte eines anderen, mit Namen",
+        "illustration": "Veranschaulichung",
+        "illustrationHint": "Ein Bild, eine Tatsache, eine kurze Geschichte",
+        "application": "Anwendung",
+        "applicationHint": "Was sich in unserem Leben ändert",
+        "recap": "Zusammenfassung",
+        "recapHint": "Deine Punkte, in wenigen Worten wiederholt",
+        "motivation": "Motivation",
+        "motivationHint": "Was Lust macht, Gott zu antworten"
+      },
+      "ready": {
+        "prayed": "Ich habe für diese Botschaft und für die Zuhörer gebetet.",
+        "lived": "Diese Botschaft hat zu mir gesprochen, ich setze sie um.",
+        "people": "Ich weiß, zu wem ich spreche und was sie erleben.",
+        "spirit": "Ich verlasse mich auf den Heiligen Geist, nicht auf meine Kraft."
+      },
+      "prayer": "Mein Gebet",
+      "prayerHint": "Herr…",
+      "review": "Meine Botschaft prüfen",
+      "reviewOk": "Nichts zu bemängeln. Predige das Wort!",
+      "advices": {
+        "textLong": "Eine Textpredigt geht von einem kurzen Text aus, höchstens drei Verse. Wähle für diesen Abschnitt lieber die Auslegungspredigt.",
+        "textShort": "Eine Auslegungspredigt braucht einen Abschnitt von mindestens vier Versen.",
+        "propositionLong": "Dein Leitsatz ist lang: Kürze ihn auf höchstens {max} Wörter.",
+        "propositionQuestion": "Dein Leitsatz stellt eine Frage: Stell lieber eine Wahrheit fest.",
+        "propositionSeveral": "Behalte nur einen Satz als Leitsatz, also nur einen Gedanken.",
+        "keywordVague": "Dieses Schlüsselwort ist vage: Nimm eines, das sagt, was deine Punkte sind.",
+        "keywordMissing": "Dein Überleitungssatz enthält das Schlüsselwort nicht.",
+        "pointsFew": "Es braucht mindestens zwei Punkte, um den Leitsatz zu tragen.",
+        "pointsMany": "Mehr als sieben Punkte behält niemand: Fasse sie zusammen.",
+        "subpointsMany": "Mehr als vier Unterpunkte: {points}",
+        "supportMissing": "Ohne Belegvers: {points}",
+        "pointEmpty": "Noch nicht entfaltet: {points}",
+        "noExplanation": "Ohne Erklärung: {points}",
+        "noIllustration": "Ohne Veranschaulichung: {points}",
+        "noApplication": "Ohne Anwendung: {points}",
+        "unbalanced": "Viel länger als die anderen: {points}",
+        "introductionLong": "Deine Einleitung ist lang: Komm schneller zur Sache.",
+        "conclusionLong": "Dein Schluss ist lang: Ein paar Sätze genügen.",
+        "titleLong": "Dein Titel ist lang: Höchstens zehn Wörter bleiben besser hängen."
+      }
     },
     "titleHint": "Titel der Botschaft",
     "placeHint": "Wo? (optional)",
@@ -4773,5 +5031,11 @@
       "one": "{n} Buch",
       "other": "{n} Bücher"
     }
+  },
+  "emailNews": {
+    "title": "Neuigkeiten per E-Mail",
+    "signUp": "Ich möchte eure Neuigkeiten per E-Mail erhalten",
+    "text": "Veranstaltungen, Lehren, Neues in der App. Du kannst jederzeit aufhören.",
+    "noAddress": "Dein Konto hat keine E-Mail-Adresse."
   }
 }

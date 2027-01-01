@@ -3202,24 +3202,282 @@
     "title": "My preke",
     "add": "Nuwe preek",
     "search": "Soek 'n preek…",
-    "empty": "Berei hier jou volgende boodskap voor: jou raamwerk, die verse, jou notas. Preek dit dan vanaf jou foon.",
+    "empty": "Berei hier jou volgende boodskap voor, stap vir stap: van die tekskeuse tot by die preekstoel.",
     "none": "Geen preek pas nie.",
     "untitled": "Sonder titel",
     "starts": {
-      "title": "Begin met",
-      "message": "'n Boodskap in drie punte",
-      "study": "'n Bybelstudie",
-      "blank": "'n Leë bladsy"
+      "title": "Watter boodskap berei jy voor?",
+      "advised": "Aanbeveel",
+      "blank": "'n Leë bladsy",
+      "blankText": "Jy skryf vrylik, sonder stappe."
     },
-    "outline": {
-      "intro": "Inleiding",
-      "first": "Eerste punt",
-      "second": "Tweede punt",
-      "third": "Derde punt",
-      "conclusion": "Slot en oproep",
-      "says": "Wat die teks sê",
-      "means": "Wat dit beteken",
-      "changes": "Wat dit vir ons verander"
+    "method": {
+      "kinds": {
+        "expository": {
+          "name": "Verklarende preek",
+          "text": "Jy verduidelik 'n gedeelte van vier verse of meer. Jou punte en hul besonderhede kom almal daaruit."
+        },
+        "textual": {
+          "name": "Tekspreek",
+          "text": "Jy begin by 'n kort teks, hoogstens drie verse. Die woorde daarvan gee jou punte, die res van die Bybel werp lig daarop."
+        },
+        "topical": {
+          "name": "Temapreek",
+          "text": "Jy begin by 'n Bybelse onderwerp. Elke punt steun op 'n vers, dikwels van elders."
+        }
+      },
+      "prepare": "Berei voor",
+      "plan": "My raamwerk",
+      "planEmpty": "Jou raamwerk sal hier geskryf word, stap vir stap.",
+      "credit": "Volgens James Braga se metode, “How to Prepare Bible Messages”.",
+      "help": "Hoe om dit te doen",
+      "example": "Voorbeeld",
+      "advice": "Wenke",
+      "steps": {
+        "text": {
+          "title": "Kies die teks",
+          "why": "Vra God wat Hy wil sê vir dié wat na jou gaan luister.",
+          "tips": [
+            "Bid voordat jy kies: jy dra sy boodskap, nie joune nie.",
+            "Dink aan dié wat daar gaan wees: hul vreugdes, hul stryd, hul vrae, die geleentheid wat hulle bymekaarbring.",
+            "Neem 'n hele gedeelte wat sy gedagte klaarmaak.",
+            "Liewer een gedagte goed gesê as 'n paar net aangeraak."
+          ],
+          "example": [
+            "'n Jaareinddiens, gesinne wat God aan die werk gesien het.",
+            "Teks: Lukas 17:11-19, die tien melaatses."
+          ]
+        },
+        "study": {
+          "title": "Bestudeer die teks",
+          "why": "Soek wat die teks sê voordat jy soek hoe om dit te preek.",
+          "tips": [
+            "Lees die gedeelte 'n paar keer, met wat voor en na kom.",
+            "Vra die ses vrae: wie, wat, wanneer, waar, waarom, hoe.",
+            "Merk die woorde wat die betekenis dra en dié wat terugkom.",
+            "Laat die Bybel die Bybel verklaar: soek verse wat oor dieselfde ding praat.",
+            "Skryf alles neer. Later kies jy wat jou boodskap dien."
+          ],
+          "example": [
+            "Wie: tien melaatses, onder wie 'n Samaritaan, en Jesus.",
+            "Wat: hulle roep, hulle gehoorsaam, hulle word genees; net een kom terug.",
+            "Konteks: 'n melaatse het ver van sy gesin en van die erediens gewoon."
+          ]
+        },
+        "truth": {
+          "title": "Vind die sentrale waarheid",
+          "why": "'n Boodskap dra een groot waarheid. Al die res kom daaruit.",
+          "tips": [
+            "Onderwerp: waaroor gaan die gedeelte? Aanvulling: wat sê dit daaroor?",
+            "Voeg die twee in een sin saam: dit is die teks se idee.",
+            "Haal jou stelling daaruit: die waarheid wat hierdie teks vir almal sê, in alle tye.",
+            "Skryf dit in die teenwoordige tyd, as een eenvoudige sin wat iets stel, sonder om te beveel of te vra.",
+            "Noem geen plekke of name nie, behalwe God s'n, en kondig nog nie jou punte aan nie."
+          ],
+          "example": [
+            "Onderwerp: die pad van die man wat genees is. Aanvulling: dit loop van roep tot aanbidding.",
+            "Die teks se idee: tien melaatses roep na Jesus en word genees, net een kom terug om Hom te aanbid.",
+            "Stelling: die genade wat ons ontvang, lei ons om die Gewer te aanbid."
+          ]
+        },
+        "outline": {
+          "title": "Bou die raamwerk",
+          "why": "Vra jou stelling 'n vraag: jou punte is die antwoorde.",
+          "tips": [
+            "Kies 'n presiese sleutelwoord wat by al jou punte pas. Nooit “dinge” nie.",
+            "Sit dit in die sin wat van die stelling na die eerste punt lei.",
+            "Minstens twee punte, hoogstens sewe; drie tot vyf is amper altyd genoeg.",
+            "Elke punt dra een gedagte, anders as die ander, en laat die boodskap vorder.",
+            "Gee hulle dieselfde vorm: dan onthou mense hulle beter.",
+            "Haal die subpunte uit hul punt, hoogstens drie of vier."
+          ],
+          "example": [
+            "Vraag: hoe lei die genade ons tot aanbidding?",
+            "Sleutelwoord: stappe. Oorgang: hierdie verhaal neem ons deur drie stappe.",
+            "I. Roep ons ellende uit na Jesus. II. Gehoorsaam sy woord voordat ons sien. III. Kom terug om Hom die eer te gee."
+          ]
+        },
+        "develop": {
+          "title": "Werk uit",
+          "why": "Gee elke punt wat nodig is om verstaan, geglo en geleef te word.",
+          "tips": [
+            "Verduidelik eers: die konteks, die woorde, die gebruike, die ander verse.",
+            "Bewys dit uit die Bybel, deur redenering, deur 'n betroubare getuienis.",
+            "Haal min aan, kort en presies, en sê wie dit gesê het.",
+            "Illustreer om lig te gee: 'n duidelike, ware, kort beeld, gewoonlik een per punt.",
+            "Pas dit toe op vandag se lewe, baie presies, en sê eerder “ons” as “julle”.",
+            "Haal uit wat goed is maar nie die stelling dien nie."
+          ],
+          "example": [
+            "Verduideliking: ver van almal het die melaatses net hul stem oorgehad.",
+            "Illustrasie: 'n kind wat in die nag roep, weet vir wie hy roep.",
+            "Toepassing: watter ellende steek ons nog vir Jesus weg?"
+          ]
+        },
+        "close": {
+          "title": "Slot, inleiding, titel",
+          "why": "Jou boodskap is gebou: nou weet jy hoe om dit af te sluit, te open en te noem.",
+          "tips": [
+            "Eers die slot. Dit is die hoogtepunt: niks nuuts nie, 'n paar sinne wat saamvat, raak en tot 'n antwoord roep.",
+            "Kies jou laaste woorde met sorg, en hou op wanneer jy klaar is.",
+            "Dan die inleiding. Kort, dit wek belangstelling en lei na die stelling.",
+            "Skryf kort sinne, een gedagte per reël.",
+            "Die titel laaste: kort, getrou aan die teks, naby die lewe, die Woord waardig."
+          ],
+          "example": [
+            "Slot: tien het geroep, tien is genees, een het teruggekom. Sal ons terugkom?",
+            "Inleiding: 'n kind leer gou om “asseblief” te sê, en stadiger om “dankie” te sê.",
+            "Titel: Waar is die ander nege?"
+          ]
+        },
+        "pray": {
+          "title": "Bid en maak gereed",
+          "why": "Jou raamwerk is klaar. Nou moet die een wat dit dra, voorberei word.",
+          "tips": [
+            "Laat hierdie boodskap eers met jou praat, en gehoorsaam dit.",
+            "Bid vir dié wat dit gaan hoor, by die naam as jy hulle ken.",
+            "Lees jou raamwerk tot jy daarvan kan opkyk.",
+            "Praat eenvoudig, in jou eie woorde."
+          ]
+        }
+      },
+      "kind": "Soort preek",
+      "audience": "Vir wie, by watter geleentheid?",
+      "audienceHint": "Wie daar gaan wees, wat hulle beleef",
+      "text": "Die teks",
+      "chooseText": "Kies die gedeelte",
+      "topic": "Die Bybelse onderwerp",
+      "topicHint": "Bv. God se vergifnis",
+      "details": "Waar, wanneer, hoe lank?",
+      "study": {
+        "who": "Wie?",
+        "whoHint": "Wie praat, met wie, oor wie?",
+        "what": "Wat?",
+        "whatHint": "Wat gebeur, wat word gesê?",
+        "when": "Wanneer?",
+        "whenHint": "Na wat, voor wat?",
+        "where": "Waar?",
+        "whereHint": "Op watter plek, en watter verskil maak dit?",
+        "why": "Waarom?",
+        "whyHint": "Om watter rede, met watter doel?",
+        "how": "Hoe?",
+        "howHint": "Op watter manier, deur watter middel?",
+        "words": "Die woorde",
+        "wordsHint": "Dié wat saak maak, dié wat terugkom",
+        "context": "Die konteks",
+        "contextHint": "Voor, na, die geskiedenis, die gebruike",
+        "bible": "Wat die Bybel daaroor sê",
+        "bibleHint": "Die groot gedeeltes, wat elkeen bydra",
+        "contrast": "Vergelyk",
+        "contrastHint": "Waarna lyk hierdie onderwerp, waarteenoor staan dit?"
+      },
+      "related": "Verwante verse",
+      "subject": "Onderwerp",
+      "subjectHint": "Waaroor gaan hierdie gedeelte?",
+      "complement": "Aanvulling",
+      "complementHint": "Wat sê dit oor hierdie onderwerp?",
+      "idea": "Die teks se idee",
+      "ideaHint": "Onderwerp en aanvulling in een sin",
+      "proposition": "Stelling",
+      "propositionHint": "Die waarheid wat hierdie teks vir almal sê, ook vandag",
+      "propositionWords(plural, param=n)": {
+        "one": "{n} woord uit {max}",
+        "other": "{n} woorde uit {max}"
+      },
+      "question": "Vraagsin",
+      "questionHint": "Waarom? Hoe? Watter?",
+      "keyword": "Sleutelwoord",
+      "keywordHint": "Wat al jou punte is",
+      "keywords": [
+        "redes",
+        "stappe",
+        "waarhede",
+        "lesse",
+        "beloftes",
+        "voorwaardes",
+        "middele",
+        "bewyse",
+        "tekens",
+        "oorsake",
+        "vrugte",
+        "gevare",
+        "struikelblokke",
+        "pligte",
+        "voorbeelde",
+        "behoeftes",
+        "voorregte",
+        "antwoorde"
+      ],
+      "vagueWords": [
+        "dinge",
+        "ding",
+        "goed",
+        "punte"
+      ],
+      "unity": "Eenheidstoets: is al jou punte werklik “{word}”?",
+      "transition": "Oorgangsin",
+      "transitionHint": "Dit lei na die eerste punt, met die sleutelwoord",
+      "pointHint": "Een gedagte, in 'n kort sin",
+      "subpoint": "Subpunt",
+      "support": "Steunvers",
+      "addPoint": "Voeg 'n punt by",
+      "up": "Skuif op",
+      "down": "Skuif af",
+      "toPoint": "Oorgang na {n}",
+      "toConclusion": "Oorgang na die slot",
+      "toHint": "'n Sin wat die sleutelwoord weer opneem",
+      "noPoints": "Skryf eers jou punte by die stap “Bou die raamwerk”.",
+      "introduction": "Inleiding",
+      "conclusion": "Slot",
+      "blocks": {
+        "text": "Sin",
+        "textHint": "'n Kort sin, een gedagte",
+        "explanation": "Verduideliking",
+        "explanationHint": "Wat die teks wil sê",
+        "argument": "Argument",
+        "argumentHint": "Wat wys dat dit waar is",
+        "quote": "Aanhaling",
+        "quoteHint": "Iemand anders se woorde, met sy naam",
+        "illustration": "Illustrasie",
+        "illustrationHint": "'n Beeld, 'n feit, 'n kort verhaal",
+        "application": "Toepassing",
+        "applicationHint": "Wat dit in ons lewe verander",
+        "recap": "Samevatting",
+        "recapHint": "Jou punte, weer in 'n paar woorde",
+        "motivation": "Motivering",
+        "motivationHint": "Wat mense lus maak om God te antwoord"
+      },
+      "ready": {
+        "prayed": "Ek het gebid vir hierdie boodskap en vir dié wat dit gaan hoor.",
+        "lived": "Hierdie boodskap het met my gepraat, ek leef dit uit.",
+        "people": "Ek weet met wie ek gaan praat en wat hulle beleef.",
+        "spirit": "Ek reken op die Heilige Gees, nie op my eie krag nie."
+      },
+      "prayer": "My gebed",
+      "prayerHint": "Here…",
+      "review": "Gaan my boodskap na",
+      "reviewOk": "Niks om te meld nie. Verkondig die Woord!",
+      "advices": {
+        "textLong": "'n Tekspreek begin by 'n kort teks, hoogstens drie verse. Kies vir hierdie gedeelte eerder die verklarende preek.",
+        "textShort": "'n Verklarende preek vra 'n gedeelte van minstens vier verse.",
+        "propositionLong": "Jou stelling is lank: bring dit terug tot hoogstens {max} woorde.",
+        "propositionQuestion": "Jou stelling vra 'n vraag: stel eerder 'n waarheid.",
+        "propositionSeveral": "Hou jou stelling by een sin, dus een gedagte.",
+        "keywordVague": "Hierdie sleutelwoord is vaag: kies een wat sê wat jou punte is.",
+        "keywordMissing": "Jou oorgangsin bevat nie die sleutelwoord nie.",
+        "pointsFew": "Daar is minstens twee punte nodig om die stelling te dra.",
+        "pointsMany": "Meer as sewe punte onthou mense nie: groepeer hulle.",
+        "subpointsMany": "Meer as vier subpunte: {points}",
+        "supportMissing": "Sonder steunvers: {points}",
+        "pointEmpty": "Nog nie uitgewerk nie: {points}",
+        "noExplanation": "Sonder verduideliking: {points}",
+        "noIllustration": "Sonder illustrasie: {points}",
+        "noApplication": "Sonder toepassing: {points}",
+        "unbalanced": "Baie langer as die ander: {points}",
+        "introductionLong": "Jou inleiding is lank: kom gouer by die onderwerp.",
+        "conclusionLong": "Jou slot is lank: 'n paar sinne is genoeg.",
+        "titleLong": "Jou titel is lank: hoogstens tien woorde onthou mens beter."
+      }
     },
     "titleHint": "Titel van die boodskap",
     "placeHint": "Waar? (opsioneel)",
@@ -4782,5 +5040,11 @@
       "one": "{n} boek",
       "other": "{n} boeke"
     }
+  },
+  "emailNews": {
+    "title": "Nuus per e-pos",
+    "signUp": "Ek wil julle nuus per e-pos ontvang",
+    "text": "Geleenthede, leringe, nuwe dinge in die app. Jy kan enige tyd ophou.",
+    "noAddress": "Jou rekening het geen e-posadres nie."
   }
 }

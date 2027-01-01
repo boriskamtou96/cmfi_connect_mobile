@@ -190,6 +190,9 @@ void main() {
       expect(find.text('Objectifs de la journée'), findsOneWidget);
       expect(find.text('0\u00a0%'), findsOneWidget);
 
+      // on the 1st, the month has no other day to count
+      seedDay(app, 0);
+      app.container.invalidate(reportHistoryProvider);
       await tester.tap(find.text('Bilan'));
       await tester.pumpAndSettle();
 

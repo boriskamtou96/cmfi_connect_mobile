@@ -104,6 +104,7 @@ class TranslationsSv extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _Translations$donation$sv donation = _Translations$donation$sv._(_root);
 	@override late final _Translations$tour$sv tour = _Translations$tour$sv._(_root);
 	@override late final _Translations$books$sv books = _Translations$books$sv._(_root);
+	@override late final _Translations$emailNews$sv emailNews = _Translations$emailNews$sv._(_root);
 }
 
 // Path: app
@@ -2162,11 +2163,11 @@ class _Translations$sermons$sv extends Translations$sermons$fr {
 	@override String get title => 'Mina predikningar';
 	@override String get add => 'Ny predikan';
 	@override String get search => 'Sök en predikan…';
-	@override String get empty => 'Förbered ditt nästa budskap här: din disposition, verserna, dina anteckningar. Predika det sedan från telefonen.';
+	@override String get empty => 'Förbered ditt nästa budskap här, steg för steg: från valet av text till talarstolen.';
 	@override String get none => 'Ingen predikan matchar.';
 	@override String get untitled => 'Utan titel';
 	@override late final _Translations$sermons$starts$sv starts = _Translations$sermons$starts$sv._(_root);
-	@override late final _Translations$sermons$outline$sv outline = _Translations$sermons$outline$sv._(_root);
+	@override late final _Translations$sermons$method$sv method = _Translations$sermons$method$sv._(_root);
 	@override String get titleHint => 'Budskapets titel';
 	@override String get placeHint => 'Var? (valfritt)';
 	@override String get pointHint => 'Titel på den här delen';
@@ -2859,6 +2860,19 @@ class _Translations$books$sv extends Translations$books$fr {
 		one: '${n} bok',
 		other: '${n} böcker',
 	);
+}
+
+// Path: emailNews
+class _Translations$emailNews$sv extends Translations$emailNews$fr {
+	_Translations$emailNews$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Nyheter via e-post';
+	@override String get signUp => 'Jag vill få era nyheter via e-post';
+	@override String get text => 'Evenemang, undervisning, nytt i appen. Du kan sluta när du vill.';
+	@override String get noAddress => 'Ditt konto har ingen e-postadress.';
 }
 
 // Path: welcome.seek
@@ -4660,27 +4674,102 @@ class _Translations$sermons$starts$sv extends Translations$sermons$starts$fr {
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
-	@override String get title => 'Börja med';
-	@override String get message => 'Ett budskap i tre punkter';
-	@override String get study => 'Ett bibelstudium';
+	@override String get title => 'Vilket budskap förbereder du?';
+	@override String get advised => 'Rekommenderas';
 	@override String get blank => 'En tom sida';
+	@override String get blankText => 'Du skriver fritt, utan steg.';
 }
 
-// Path: sermons.outline
-class _Translations$sermons$outline$sv extends Translations$sermons$outline$fr {
-	_Translations$sermons$outline$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+// Path: sermons.method
+class _Translations$sermons$method$sv extends Translations$sermons$method$fr {
+	_Translations$sermons$method$sv._(TranslationsSv root) : this._root = root, super.internal(root);
 
 	final TranslationsSv _root; // ignore: unused_field
 
 	// Translations
-	@override String get intro => 'Inledning';
-	@override String get first => 'Första punkten';
-	@override String get second => 'Andra punkten';
-	@override String get third => 'Tredje punkten';
-	@override String get conclusion => 'Avslutning och kallelse';
-	@override String get says => 'Vad texten säger';
-	@override String get means => 'Vad det betyder';
-	@override String get changes => 'Vad det förändrar för oss';
+	@override late final _Translations$sermons$method$kinds$sv kinds = _Translations$sermons$method$kinds$sv._(_root);
+	@override String get prepare => 'Förbered';
+	@override String get plan => 'Min disposition';
+	@override String get planEmpty => 'Din disposition skrivs här, steg för steg.';
+	@override String get credit => 'Efter James Bragas metod, ”How to Prepare Bible Messages”.';
+	@override String get help => 'Så gör du';
+	@override String get example => 'Exempel';
+	@override String get advice => 'Tips';
+	@override late final _Translations$sermons$method$steps$sv steps = _Translations$sermons$method$steps$sv._(_root);
+	@override String get kind => 'Typ av predikan';
+	@override String get audience => 'Till vem, vid vilket tillfälle?';
+	@override String get audienceHint => 'Vilka som kommer, vad de går igenom';
+	@override String get text => 'Texten';
+	@override String get chooseText => 'Välj avsnittet';
+	@override String get topic => 'Det bibliska ämnet';
+	@override String get topicHint => 'T.ex. Guds förlåtelse';
+	@override String get details => 'Var, när, hur länge?';
+	@override late final _Translations$sermons$method$study$sv study = _Translations$sermons$method$study$sv._(_root);
+	@override String get related => 'Relaterade verser';
+	@override String get subject => 'Ämne';
+	@override String get subjectHint => 'Vad handlar avsnittet om?';
+	@override String get complement => 'Komplement';
+	@override String get complementHint => 'Vad säger det om ämnet?';
+	@override String get idea => 'Textens tanke';
+	@override String get ideaHint => 'Ämnet och komplementet i en mening';
+	@override String get proposition => 'Tes';
+	@override String get propositionHint => 'Sanningen som texten säger till alla, också i dag';
+	@override String propositionWords({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n,
+		one: '${n} ord av ${max}',
+		other: '${n} ord av ${max}',
+	);
+	@override String get question => 'Frågemening';
+	@override String get questionHint => 'Varför? Hur? Vilka?';
+	@override String get keyword => 'Nyckelord';
+	@override String get keywordHint => 'Det som alla dina punkter är';
+	@override List<String> get keywords => [
+		'skäl',
+		'steg',
+		'sanningar',
+		'lärdomar',
+		'löften',
+		'villkor',
+		'medel',
+		'bevis',
+		'tecken',
+		'orsaker',
+		'frukter',
+		'faror',
+		'hinder',
+		'plikter',
+		'exempel',
+		'behov',
+		'förmåner',
+		'svar',
+	];
+	@override List<String> get vagueWords => [
+		'saker',
+		'sak',
+		'grejer',
+		'punkter',
+	];
+	@override String unity({required Object word}) => 'Enhetstest: är alla dina punkter verkligen ”${word}”?';
+	@override String get transition => 'Övergångsmening';
+	@override String get transitionHint => 'Den leder till första punkten, med nyckelordet';
+	@override String get pointHint => 'En enda tanke, i en kort mening';
+	@override String get subpoint => 'Underpunkt';
+	@override String get support => 'Stödvers';
+	@override String get addPoint => 'Lägg till en punkt';
+	@override String get up => 'Flytta upp';
+	@override String get down => 'Flytta ner';
+	@override String toPoint({required Object n}) => 'Övergång till ${n}';
+	@override String get toConclusion => 'Övergång till avslutningen';
+	@override String get toHint => 'En mening som tar upp nyckelordet';
+	@override String get noPoints => 'Skriv först dina punkter i steget ”Bygg dispositionen”.';
+	@override String get introduction => 'Inledning';
+	@override String get conclusion => 'Avslutning';
+	@override late final _Translations$sermons$method$blocks$sv blocks = _Translations$sermons$method$blocks$sv._(_root);
+	@override late final _Translations$sermons$method$ready$sv ready = _Translations$sermons$method$ready$sv._(_root);
+	@override String get prayer => 'Min bön';
+	@override String get prayerHint => 'Herre…';
+	@override String get review => 'Gå igenom mitt budskap';
+	@override String get reviewOk => 'Inget att anmärka. Predika ordet!';
+	@override late final _Translations$sermons$method$advices$sv advices = _Translations$sermons$method$advices$sv._(_root);
 }
 
 // Path: finances.envelopes
@@ -6135,6 +6224,129 @@ class _Translations$meditation$fire$fields$sv extends Translations$meditation$fi
 	@override String get ask => 'Jag ber om…';
 }
 
+// Path: sermons.method.kinds
+class _Translations$sermons$method$kinds$sv extends Translations$sermons$method$kinds$fr {
+	_Translations$sermons$method$kinds$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$kinds$expository$sv expository = _Translations$sermons$method$kinds$expository$sv._(_root);
+	@override late final _Translations$sermons$method$kinds$textual$sv textual = _Translations$sermons$method$kinds$textual$sv._(_root);
+	@override late final _Translations$sermons$method$kinds$topical$sv topical = _Translations$sermons$method$kinds$topical$sv._(_root);
+}
+
+// Path: sermons.method.steps
+class _Translations$sermons$method$steps$sv extends Translations$sermons$method$steps$fr {
+	_Translations$sermons$method$steps$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override late final _Translations$sermons$method$steps$text$sv text = _Translations$sermons$method$steps$text$sv._(_root);
+	@override late final _Translations$sermons$method$steps$study$sv study = _Translations$sermons$method$steps$study$sv._(_root);
+	@override late final _Translations$sermons$method$steps$truth$sv truth = _Translations$sermons$method$steps$truth$sv._(_root);
+	@override late final _Translations$sermons$method$steps$outline$sv outline = _Translations$sermons$method$steps$outline$sv._(_root);
+	@override late final _Translations$sermons$method$steps$develop$sv develop = _Translations$sermons$method$steps$develop$sv._(_root);
+	@override late final _Translations$sermons$method$steps$close$sv close = _Translations$sermons$method$steps$close$sv._(_root);
+	@override late final _Translations$sermons$method$steps$pray$sv pray = _Translations$sermons$method$steps$pray$sv._(_root);
+}
+
+// Path: sermons.method.study
+class _Translations$sermons$method$study$sv extends Translations$sermons$method$study$fr {
+	_Translations$sermons$method$study$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get who => 'Vem?';
+	@override String get whoHint => 'Vem talar, till vem, om vem?';
+	@override String get what => 'Vad?';
+	@override String get whatHint => 'Vad händer, vad sägs?';
+	@override String get when => 'När?';
+	@override String get whenHint => 'Efter vad, före vad?';
+	@override String get where => 'Var?';
+	@override String get whereHint => 'På vilken plats, och vad gör det för skillnad?';
+	@override String get why => 'Varför?';
+	@override String get whyHint => 'Av vilken orsak, i vilket syfte?';
+	@override String get how => 'Hur?';
+	@override String get howHint => 'På vilket sätt, med vilka medel?';
+	@override String get words => 'Orden';
+	@override String get wordsHint => 'De som väger, de som återkommer';
+	@override String get context => 'Sammanhanget';
+	@override String get contextHint => 'Före, efter, historien, sederna';
+	@override String get bible => 'Vad Bibeln säger om det';
+	@override String get bibleHint => 'De stora bibelställena, vad vart och ett bidrar med';
+	@override String get contrast => 'Jämför';
+	@override String get contrastHint => 'Vad liknar ämnet, vad står det emot?';
+}
+
+// Path: sermons.method.blocks
+class _Translations$sermons$method$blocks$sv extends Translations$sermons$method$blocks$fr {
+	_Translations$sermons$method$blocks$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get text => 'Mening';
+	@override String get textHint => 'En kort mening, en tanke';
+	@override String get explanation => 'Förklaring';
+	@override String get explanationHint => 'Vad texten menar';
+	@override String get argument => 'Argument';
+	@override String get argumentHint => 'Det som visar att det är sant';
+	@override String get quote => 'Citat';
+	@override String get quoteHint => 'Någon annans ord, med namn';
+	@override String get illustration => 'Illustration';
+	@override String get illustrationHint => 'En bild, ett faktum, en kort berättelse';
+	@override String get application => 'Tillämpning';
+	@override String get applicationHint => 'Vad det förändrar i våra liv';
+	@override String get recap => 'Sammanfattning';
+	@override String get recapHint => 'Dina punkter, sagda igen med få ord';
+	@override String get motivation => 'Motivation';
+	@override String get motivationHint => 'Det som väcker lust att svara Gud';
+}
+
+// Path: sermons.method.ready
+class _Translations$sermons$method$ready$sv extends Translations$sermons$method$ready$fr {
+	_Translations$sermons$method$ready$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get prayed => 'Jag har bett för budskapet och för dem som ska höra det.';
+	@override String get lived => 'Budskapet har talat till mig, jag omsätter det i praktiken.';
+	@override String get people => 'Jag vet vilka jag ska tala till och vad de går igenom.';
+	@override String get spirit => 'Jag litar på den helige Ande, inte på min egen kraft.';
+}
+
+// Path: sermons.method.advices
+class _Translations$sermons$method$advices$sv extends Translations$sermons$method$advices$fr {
+	_Translations$sermons$method$advices$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get textLong => 'En textpredikan utgår från en kort text, högst tre verser. Välj hellre en utläggande predikan för det här avsnittet.';
+	@override String get textShort => 'En utläggande predikan kräver ett avsnitt på minst fyra verser.';
+	@override String propositionLong({required Object max}) => 'Din tes är lång: korta den till högst ${max} ord.';
+	@override String get propositionQuestion => 'Din tes ställer en fråga: slå hellre fast en sanning.';
+	@override String get propositionSeveral => 'Håll tesen till en enda mening, alltså en enda tanke.';
+	@override String get keywordVague => 'Nyckelordet är vagt: välj ett som säger vad dina punkter är.';
+	@override String get keywordMissing => 'Din övergångsmening innehåller inte nyckelordet.';
+	@override String get pointsFew => 'Det behövs minst två punkter för att bära tesen.';
+	@override String get pointsMany => 'Fler än sju punkter går inte att minnas: slå ihop dem.';
+	@override String subpointsMany({required Object points}) => 'Fler än fyra underpunkter: ${points}';
+	@override String supportMissing({required Object points}) => 'Utan stödvers: ${points}';
+	@override String pointEmpty({required Object points}) => 'Inte utvecklad än: ${points}';
+	@override String noExplanation({required Object points}) => 'Utan förklaring: ${points}';
+	@override String noIllustration({required Object points}) => 'Utan illustration: ${points}';
+	@override String noApplication({required Object points}) => 'Utan tillämpning: ${points}';
+	@override String unbalanced({required Object points}) => 'Mycket längre än de andra: ${points}';
+	@override String get introductionLong => 'Din inledning är lång: kom snabbare till saken.';
+	@override String get conclusionLong => 'Din avslutning är lång: några meningar räcker.';
+	@override String get titleLong => 'Din titel är lång: högst tio ord är lättare att minnas.';
+}
+
 // Path: finances.wisdom.themes
 class _Translations$finances$wisdom$themes$sv extends Translations$finances$wisdom$themes$fr {
 	_Translations$finances$wisdom$themes$sv._(TranslationsSv root) : this._root = root, super.internal(root);
@@ -6879,6 +7091,194 @@ class _Translations$tour$steps$notificationsInbox$sv extends Translations$tour$s
 	// Translations
 	@override String get title => 'Meddelanden';
 	@override String get text => 'Nyheter från dina ledare kommer hit, med deras bilder och PDF-filer.';
+}
+
+// Path: sermons.method.kinds.expository
+class _Translations$sermons$method$kinds$expository$sv extends Translations$sermons$method$kinds$expository$fr {
+	_Translations$sermons$method$kinds$expository$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Utläggande';
+	@override String get text => 'Du förklarar ett avsnitt på fyra verser eller mer. Dina punkter och deras detaljer kommer alla från det.';
+}
+
+// Path: sermons.method.kinds.textual
+class _Translations$sermons$method$kinds$textual$sv extends Translations$sermons$method$kinds$textual$fr {
+	_Translations$sermons$method$kinds$textual$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Textpredikan';
+	@override String get text => 'Du utgår från en kort text, högst tre verser. Orden ger dina punkter, resten av Bibeln belyser dem.';
+}
+
+// Path: sermons.method.kinds.topical
+class _Translations$sermons$method$kinds$topical$sv extends Translations$sermons$method$kinds$topical$fr {
+	_Translations$sermons$method$kinds$topical$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get name => 'Ämnespredikan';
+	@override String get text => 'Du utgår från ett bibliskt ämne. Varje punkt vilar på en vers, ofta från ett annat ställe.';
+}
+
+// Path: sermons.method.steps.text
+class _Translations$sermons$method$steps$text$sv extends Translations$sermons$method$steps$text$fr {
+	_Translations$sermons$method$steps$text$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Välj texten';
+	@override String get why => 'Fråga Gud vad han vill säga till dem som ska lyssna på dig.';
+	@override List<String> get tips => [
+		'Be innan du väljer: det är hans budskap du bär, inte ditt.',
+		'Tänk på dem som kommer att vara där: deras glädje, deras kamp, deras frågor, tillfället som samlar dem.',
+		'Ta ett helt avsnitt, som för sin tanke ända till slut.',
+		'Hellre en tanke väl sagd än flera som bara snuddas vid.',
+	];
+	@override List<String> get example => [
+		'En gudstjänst vid årets slut, familjer som har sett Gud verka.',
+		'Text: Luk 17:11–19, de tio spetälska.',
+	];
+}
+
+// Path: sermons.method.steps.study
+class _Translations$sermons$method$steps$study$sv extends Translations$sermons$method$steps$study$fr {
+	_Translations$sermons$method$steps$study$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Studera texten';
+	@override String get why => 'Sök vad texten säger innan du söker hur du ska predika den.';
+	@override List<String> get tips => [
+		'Läs avsnittet flera gånger, med det som kommer före och efter.',
+		'Ställ de sex frågorna: vem, vad, när, var, varför, hur.',
+		'Markera orden som bär meningen och de som återkommer.',
+		'Låt Bibeln förklara Bibeln: sök verser som talar om samma sak.',
+		'Skriv ner allt. Sedan väljer du det som tjänar ditt budskap.',
+	];
+	@override List<String> get example => [
+		'Vem: tio spetälska, bland dem en samarier, och Jesus.',
+		'Vad: de ropar, de lyder, de blir botade; bara en kommer tillbaka.',
+		'Sammanhang: en spetälsk levde långt från sin familj och från gudstjänsten.',
+	];
+}
+
+// Path: sermons.method.steps.truth
+class _Translations$sermons$method$steps$truth$sv extends Translations$sermons$method$steps$truth$fr {
+	_Translations$sermons$method$steps$truth$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Hitta den centrala sanningen';
+	@override String get why => 'Ett budskap bär en enda stor sanning. Allt annat kommer från den.';
+	@override List<String> get tips => [
+		'Ämne: vad handlar avsnittet om? Komplement: vad säger det om det?',
+		'Förena de två i en mening: det är textens tanke.',
+		'Dra ut din tes ur den: den sanning som texten säger till alla, i alla tider.',
+		'Skriv den i presens, som en enkel mening som slår fast något, utan att befalla eller fråga.',
+		'Ta inte med platser eller namn, utom Guds, och avslöja inte dina punkter än.',
+	];
+	@override List<String> get example => [
+		'Ämne: den botade mannens väg. Komplement: den går från rop till tillbedjan.',
+		'Textens tanke: tio spetälska ropar till Jesus och blir botade, bara en kommer tillbaka för att tillbe honom.',
+		'Tes: den nåd vi får leder oss att tillbe honom som ger den.',
+	];
+}
+
+// Path: sermons.method.steps.outline
+class _Translations$sermons$method$steps$outline$sv extends Translations$sermons$method$steps$outline$fr {
+	_Translations$sermons$method$steps$outline$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Bygg dispositionen';
+	@override String get why => 'Ställ en fråga till din tes: dina punkter är svaren.';
+	@override List<String> get tips => [
+		'Välj ett precist nyckelord som passar alla dina punkter. Aldrig ”saker”.',
+		'Sätt det i meningen som leder från tesen till första punkten.',
+		'Minst två punkter, högst sju; tre till fem räcker nästan alltid.',
+		'Varje punkt bär en enda tanke, olik de andra, och för budskapet framåt.',
+		'Ge dem samma form: då blir de lättare att minnas.',
+		'Hämta underpunkterna ur sin punkt, högst tre eller fyra.',
+	];
+	@override List<String> get example => [
+		'Fråga: hur leder nåden oss till tillbedjan?',
+		'Nyckelord: steg. Övergång: den här berättelsen tar oss genom tre steg.',
+		'I. Ropa ut vår nöd till Jesus. II. Lyda hans ord innan vi ser. III. Vända tillbaka och ge honom äran.',
+	];
+}
+
+// Path: sermons.method.steps.develop
+class _Translations$sermons$method$steps$develop$sv extends Translations$sermons$method$steps$develop$fr {
+	_Translations$sermons$method$steps$develop$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Utveckla';
+	@override String get why => 'Ge varje punkt det som behövs för att förstås, tros och levas.';
+	@override List<String> get tips => [
+		'Förklara först: sammanhanget, orden, sederna, de andra verserna.',
+		'Visa det med Bibeln, med resonemang, med ett pålitligt vittnesbörd.',
+		'Citera sparsamt, kort och exakt, och säg vem du citerar.',
+		'Illustrera för att kasta ljus: en klar, sann, kort bild, oftast en per punkt.',
+		'Tillämpa på livet i dag, konkret, och säg hellre ”vi” än ”ni”.',
+		'Ta bort det som är bra men inte tjänar tesen.',
+	];
+	@override List<String> get example => [
+		'Förklaring: långt borta från alla hade de spetälska bara sin röst kvar.',
+		'Illustration: barnet som ropar i natten vet vem det ropar på.',
+		'Tillämpning: vilken nöd gömmer vi fortfarande för Jesus?',
+	];
+}
+
+// Path: sermons.method.steps.close
+class _Translations$sermons$method$steps$close$sv extends Translations$sermons$method$steps$close$fr {
+	_Translations$sermons$method$steps$close$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Avsluta, inled, ge titel';
+	@override String get why => 'Ditt budskap är byggt: nu vet du hur du ska avsluta, öppna och döpa det.';
+	@override List<String> get tips => [
+		'Avslutningen först. Den är höjdpunkten: inget nytt, några meningar som sammanfattar, berör och kallar till svar.',
+		'Välj dina sista ord med omsorg, och sluta när det är färdigt.',
+		'Sedan inledningen. Kort, väcker intresse och leder till tesen.',
+		'Skriv korta meningar, en tanke per rad.',
+		'Titeln sist: kort, trogen texten, nära livet, värdig Ordet.',
+	];
+	@override List<String> get example => [
+		'Avslutning: tio ropade, tio blev botade, en kom tillbaka. Kommer vi tillbaka?',
+		'Inledning: ett barn lär sig snabbt att säga ”snälla”, men långsammare att säga ”tack”.',
+		'Titel: Var är de andra nio?',
+	];
+}
+
+// Path: sermons.method.steps.pray
+class _Translations$sermons$method$steps$pray$sv extends Translations$sermons$method$steps$pray$fr {
+	_Translations$sermons$method$steps$pray$sv._(TranslationsSv root) : this._root = root, super.internal(root);
+
+	final TranslationsSv _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'Be och förbered dig';
+	@override String get why => 'Din disposition är klar. Nu återstår att förbereda den som bär den.';
+	@override List<String> get tips => [
+		'Låt budskapet först tala till dig, och lyd det.',
+		'Be för dem som ska höra det, vid namn om du känner dem.',
+		'Läs dispositionen tills du kan lyfta blicken.',
+		'Tala enkelt, med dina egna ord.',
+	];
 }
 
 /// The flat map containing all translations for locale <sv>.
@@ -9374,21 +9774,216 @@ extension on TranslationsSv {
 			'sermons.title' => 'Mina predikningar',
 			'sermons.add' => 'Ny predikan',
 			'sermons.search' => 'Sök en predikan…',
-			'sermons.empty' => 'Förbered ditt nästa budskap här: din disposition, verserna, dina anteckningar. Predika det sedan från telefonen.',
+			'sermons.empty' => 'Förbered ditt nästa budskap här, steg för steg: från valet av text till talarstolen.',
 			'sermons.none' => 'Ingen predikan matchar.',
 			'sermons.untitled' => 'Utan titel',
-			'sermons.starts.title' => 'Börja med',
-			'sermons.starts.message' => 'Ett budskap i tre punkter',
-			'sermons.starts.study' => 'Ett bibelstudium',
+			'sermons.starts.title' => 'Vilket budskap förbereder du?',
+			'sermons.starts.advised' => 'Rekommenderas',
 			'sermons.starts.blank' => 'En tom sida',
-			'sermons.outline.intro' => 'Inledning',
-			'sermons.outline.first' => 'Första punkten',
-			'sermons.outline.second' => 'Andra punkten',
-			'sermons.outline.third' => 'Tredje punkten',
-			'sermons.outline.conclusion' => 'Avslutning och kallelse',
-			'sermons.outline.says' => 'Vad texten säger',
-			'sermons.outline.means' => 'Vad det betyder',
-			'sermons.outline.changes' => 'Vad det förändrar för oss',
+			'sermons.starts.blankText' => 'Du skriver fritt, utan steg.',
+			'sermons.method.kinds.expository.name' => 'Utläggande',
+			'sermons.method.kinds.expository.text' => 'Du förklarar ett avsnitt på fyra verser eller mer. Dina punkter och deras detaljer kommer alla från det.',
+			'sermons.method.kinds.textual.name' => 'Textpredikan',
+			'sermons.method.kinds.textual.text' => 'Du utgår från en kort text, högst tre verser. Orden ger dina punkter, resten av Bibeln belyser dem.',
+			'sermons.method.kinds.topical.name' => 'Ämnespredikan',
+			'sermons.method.kinds.topical.text' => 'Du utgår från ett bibliskt ämne. Varje punkt vilar på en vers, ofta från ett annat ställe.',
+			'sermons.method.prepare' => 'Förbered',
+			'sermons.method.plan' => 'Min disposition',
+			'sermons.method.planEmpty' => 'Din disposition skrivs här, steg för steg.',
+			'sermons.method.credit' => 'Efter James Bragas metod, ”How to Prepare Bible Messages”.',
+			'sermons.method.help' => 'Så gör du',
+			'sermons.method.example' => 'Exempel',
+			'sermons.method.advice' => 'Tips',
+			'sermons.method.steps.text.title' => 'Välj texten',
+			'sermons.method.steps.text.why' => 'Fråga Gud vad han vill säga till dem som ska lyssna på dig.',
+			'sermons.method.steps.text.tips.0' => 'Be innan du väljer: det är hans budskap du bär, inte ditt.',
+			'sermons.method.steps.text.tips.1' => 'Tänk på dem som kommer att vara där: deras glädje, deras kamp, deras frågor, tillfället som samlar dem.',
+			'sermons.method.steps.text.tips.2' => 'Ta ett helt avsnitt, som för sin tanke ända till slut.',
+			'sermons.method.steps.text.tips.3' => 'Hellre en tanke väl sagd än flera som bara snuddas vid.',
+			'sermons.method.steps.text.example.0' => 'En gudstjänst vid årets slut, familjer som har sett Gud verka.',
+			'sermons.method.steps.text.example.1' => 'Text: Luk 17:11–19, de tio spetälska.',
+			'sermons.method.steps.study.title' => 'Studera texten',
+			'sermons.method.steps.study.why' => 'Sök vad texten säger innan du söker hur du ska predika den.',
+			'sermons.method.steps.study.tips.0' => 'Läs avsnittet flera gånger, med det som kommer före och efter.',
+			'sermons.method.steps.study.tips.1' => 'Ställ de sex frågorna: vem, vad, när, var, varför, hur.',
+			'sermons.method.steps.study.tips.2' => 'Markera orden som bär meningen och de som återkommer.',
+			'sermons.method.steps.study.tips.3' => 'Låt Bibeln förklara Bibeln: sök verser som talar om samma sak.',
+			'sermons.method.steps.study.tips.4' => 'Skriv ner allt. Sedan väljer du det som tjänar ditt budskap.',
+			'sermons.method.steps.study.example.0' => 'Vem: tio spetälska, bland dem en samarier, och Jesus.',
+			'sermons.method.steps.study.example.1' => 'Vad: de ropar, de lyder, de blir botade; bara en kommer tillbaka.',
+			'sermons.method.steps.study.example.2' => 'Sammanhang: en spetälsk levde långt från sin familj och från gudstjänsten.',
+			'sermons.method.steps.truth.title' => 'Hitta den centrala sanningen',
+			'sermons.method.steps.truth.why' => 'Ett budskap bär en enda stor sanning. Allt annat kommer från den.',
+			'sermons.method.steps.truth.tips.0' => 'Ämne: vad handlar avsnittet om? Komplement: vad säger det om det?',
+			'sermons.method.steps.truth.tips.1' => 'Förena de två i en mening: det är textens tanke.',
+			'sermons.method.steps.truth.tips.2' => 'Dra ut din tes ur den: den sanning som texten säger till alla, i alla tider.',
+			'sermons.method.steps.truth.tips.3' => 'Skriv den i presens, som en enkel mening som slår fast något, utan att befalla eller fråga.',
+			'sermons.method.steps.truth.tips.4' => 'Ta inte med platser eller namn, utom Guds, och avslöja inte dina punkter än.',
+			'sermons.method.steps.truth.example.0' => 'Ämne: den botade mannens väg. Komplement: den går från rop till tillbedjan.',
+			'sermons.method.steps.truth.example.1' => 'Textens tanke: tio spetälska ropar till Jesus och blir botade, bara en kommer tillbaka för att tillbe honom.',
+			'sermons.method.steps.truth.example.2' => 'Tes: den nåd vi får leder oss att tillbe honom som ger den.',
+			'sermons.method.steps.outline.title' => 'Bygg dispositionen',
+			'sermons.method.steps.outline.why' => 'Ställ en fråga till din tes: dina punkter är svaren.',
+			'sermons.method.steps.outline.tips.0' => 'Välj ett precist nyckelord som passar alla dina punkter. Aldrig ”saker”.',
+			'sermons.method.steps.outline.tips.1' => 'Sätt det i meningen som leder från tesen till första punkten.',
+			'sermons.method.steps.outline.tips.2' => 'Minst två punkter, högst sju; tre till fem räcker nästan alltid.',
+			'sermons.method.steps.outline.tips.3' => 'Varje punkt bär en enda tanke, olik de andra, och för budskapet framåt.',
+			'sermons.method.steps.outline.tips.4' => 'Ge dem samma form: då blir de lättare att minnas.',
+			'sermons.method.steps.outline.tips.5' => 'Hämta underpunkterna ur sin punkt, högst tre eller fyra.',
+			'sermons.method.steps.outline.example.0' => 'Fråga: hur leder nåden oss till tillbedjan?',
+			'sermons.method.steps.outline.example.1' => 'Nyckelord: steg. Övergång: den här berättelsen tar oss genom tre steg.',
+			'sermons.method.steps.outline.example.2' => 'I. Ropa ut vår nöd till Jesus. II. Lyda hans ord innan vi ser. III. Vända tillbaka och ge honom äran.',
+			'sermons.method.steps.develop.title' => 'Utveckla',
+			'sermons.method.steps.develop.why' => 'Ge varje punkt det som behövs för att förstås, tros och levas.',
+			'sermons.method.steps.develop.tips.0' => 'Förklara först: sammanhanget, orden, sederna, de andra verserna.',
+			'sermons.method.steps.develop.tips.1' => 'Visa det med Bibeln, med resonemang, med ett pålitligt vittnesbörd.',
+			'sermons.method.steps.develop.tips.2' => 'Citera sparsamt, kort och exakt, och säg vem du citerar.',
+			'sermons.method.steps.develop.tips.3' => 'Illustrera för att kasta ljus: en klar, sann, kort bild, oftast en per punkt.',
+			'sermons.method.steps.develop.tips.4' => 'Tillämpa på livet i dag, konkret, och säg hellre ”vi” än ”ni”.',
+			'sermons.method.steps.develop.tips.5' => 'Ta bort det som är bra men inte tjänar tesen.',
+			'sermons.method.steps.develop.example.0' => 'Förklaring: långt borta från alla hade de spetälska bara sin röst kvar.',
+			'sermons.method.steps.develop.example.1' => 'Illustration: barnet som ropar i natten vet vem det ropar på.',
+			'sermons.method.steps.develop.example.2' => 'Tillämpning: vilken nöd gömmer vi fortfarande för Jesus?',
+			'sermons.method.steps.close.title' => 'Avsluta, inled, ge titel',
+			'sermons.method.steps.close.why' => 'Ditt budskap är byggt: nu vet du hur du ska avsluta, öppna och döpa det.',
+			'sermons.method.steps.close.tips.0' => 'Avslutningen först. Den är höjdpunkten: inget nytt, några meningar som sammanfattar, berör och kallar till svar.',
+			'sermons.method.steps.close.tips.1' => 'Välj dina sista ord med omsorg, och sluta när det är färdigt.',
+			'sermons.method.steps.close.tips.2' => 'Sedan inledningen. Kort, väcker intresse och leder till tesen.',
+			'sermons.method.steps.close.tips.3' => 'Skriv korta meningar, en tanke per rad.',
+			'sermons.method.steps.close.tips.4' => 'Titeln sist: kort, trogen texten, nära livet, värdig Ordet.',
+			'sermons.method.steps.close.example.0' => 'Avslutning: tio ropade, tio blev botade, en kom tillbaka. Kommer vi tillbaka?',
+			'sermons.method.steps.close.example.1' => 'Inledning: ett barn lär sig snabbt att säga ”snälla”, men långsammare att säga ”tack”.',
+			'sermons.method.steps.close.example.2' => 'Titel: Var är de andra nio?',
+			'sermons.method.steps.pray.title' => 'Be och förbered dig',
+			'sermons.method.steps.pray.why' => 'Din disposition är klar. Nu återstår att förbereda den som bär den.',
+			'sermons.method.steps.pray.tips.0' => 'Låt budskapet först tala till dig, och lyd det.',
+			_ => null,
+		} ?? switch (path) {
+			'sermons.method.steps.pray.tips.1' => 'Be för dem som ska höra det, vid namn om du känner dem.',
+			'sermons.method.steps.pray.tips.2' => 'Läs dispositionen tills du kan lyfta blicken.',
+			'sermons.method.steps.pray.tips.3' => 'Tala enkelt, med dina egna ord.',
+			'sermons.method.kind' => 'Typ av predikan',
+			'sermons.method.audience' => 'Till vem, vid vilket tillfälle?',
+			'sermons.method.audienceHint' => 'Vilka som kommer, vad de går igenom',
+			'sermons.method.text' => 'Texten',
+			'sermons.method.chooseText' => 'Välj avsnittet',
+			'sermons.method.topic' => 'Det bibliska ämnet',
+			'sermons.method.topicHint' => 'T.ex. Guds förlåtelse',
+			'sermons.method.details' => 'Var, när, hur länge?',
+			'sermons.method.study.who' => 'Vem?',
+			'sermons.method.study.whoHint' => 'Vem talar, till vem, om vem?',
+			'sermons.method.study.what' => 'Vad?',
+			'sermons.method.study.whatHint' => 'Vad händer, vad sägs?',
+			'sermons.method.study.when' => 'När?',
+			'sermons.method.study.whenHint' => 'Efter vad, före vad?',
+			'sermons.method.study.where' => 'Var?',
+			'sermons.method.study.whereHint' => 'På vilken plats, och vad gör det för skillnad?',
+			'sermons.method.study.why' => 'Varför?',
+			'sermons.method.study.whyHint' => 'Av vilken orsak, i vilket syfte?',
+			'sermons.method.study.how' => 'Hur?',
+			'sermons.method.study.howHint' => 'På vilket sätt, med vilka medel?',
+			'sermons.method.study.words' => 'Orden',
+			'sermons.method.study.wordsHint' => 'De som väger, de som återkommer',
+			'sermons.method.study.context' => 'Sammanhanget',
+			'sermons.method.study.contextHint' => 'Före, efter, historien, sederna',
+			'sermons.method.study.bible' => 'Vad Bibeln säger om det',
+			'sermons.method.study.bibleHint' => 'De stora bibelställena, vad vart och ett bidrar med',
+			'sermons.method.study.contrast' => 'Jämför',
+			'sermons.method.study.contrastHint' => 'Vad liknar ämnet, vad står det emot?',
+			'sermons.method.related' => 'Relaterade verser',
+			'sermons.method.subject' => 'Ämne',
+			'sermons.method.subjectHint' => 'Vad handlar avsnittet om?',
+			'sermons.method.complement' => 'Komplement',
+			'sermons.method.complementHint' => 'Vad säger det om ämnet?',
+			'sermons.method.idea' => 'Textens tanke',
+			'sermons.method.ideaHint' => 'Ämnet och komplementet i en mening',
+			'sermons.method.proposition' => 'Tes',
+			'sermons.method.propositionHint' => 'Sanningen som texten säger till alla, också i dag',
+			'sermons.method.propositionWords' => ({required num n, required Object max}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} ord av ${max}', other: '${n} ord av ${max}', ), 
+			'sermons.method.question' => 'Frågemening',
+			'sermons.method.questionHint' => 'Varför? Hur? Vilka?',
+			'sermons.method.keyword' => 'Nyckelord',
+			'sermons.method.keywordHint' => 'Det som alla dina punkter är',
+			'sermons.method.keywords.0' => 'skäl',
+			'sermons.method.keywords.1' => 'steg',
+			'sermons.method.keywords.2' => 'sanningar',
+			'sermons.method.keywords.3' => 'lärdomar',
+			'sermons.method.keywords.4' => 'löften',
+			'sermons.method.keywords.5' => 'villkor',
+			'sermons.method.keywords.6' => 'medel',
+			'sermons.method.keywords.7' => 'bevis',
+			'sermons.method.keywords.8' => 'tecken',
+			'sermons.method.keywords.9' => 'orsaker',
+			'sermons.method.keywords.10' => 'frukter',
+			'sermons.method.keywords.11' => 'faror',
+			'sermons.method.keywords.12' => 'hinder',
+			'sermons.method.keywords.13' => 'plikter',
+			'sermons.method.keywords.14' => 'exempel',
+			'sermons.method.keywords.15' => 'behov',
+			'sermons.method.keywords.16' => 'förmåner',
+			'sermons.method.keywords.17' => 'svar',
+			'sermons.method.vagueWords.0' => 'saker',
+			'sermons.method.vagueWords.1' => 'sak',
+			'sermons.method.vagueWords.2' => 'grejer',
+			'sermons.method.vagueWords.3' => 'punkter',
+			'sermons.method.unity' => ({required Object word}) => 'Enhetstest: är alla dina punkter verkligen ”${word}”?',
+			'sermons.method.transition' => 'Övergångsmening',
+			'sermons.method.transitionHint' => 'Den leder till första punkten, med nyckelordet',
+			'sermons.method.pointHint' => 'En enda tanke, i en kort mening',
+			'sermons.method.subpoint' => 'Underpunkt',
+			'sermons.method.support' => 'Stödvers',
+			'sermons.method.addPoint' => 'Lägg till en punkt',
+			'sermons.method.up' => 'Flytta upp',
+			'sermons.method.down' => 'Flytta ner',
+			'sermons.method.toPoint' => ({required Object n}) => 'Övergång till ${n}',
+			'sermons.method.toConclusion' => 'Övergång till avslutningen',
+			'sermons.method.toHint' => 'En mening som tar upp nyckelordet',
+			'sermons.method.noPoints' => 'Skriv först dina punkter i steget ”Bygg dispositionen”.',
+			'sermons.method.introduction' => 'Inledning',
+			'sermons.method.conclusion' => 'Avslutning',
+			'sermons.method.blocks.text' => 'Mening',
+			'sermons.method.blocks.textHint' => 'En kort mening, en tanke',
+			'sermons.method.blocks.explanation' => 'Förklaring',
+			'sermons.method.blocks.explanationHint' => 'Vad texten menar',
+			'sermons.method.blocks.argument' => 'Argument',
+			'sermons.method.blocks.argumentHint' => 'Det som visar att det är sant',
+			'sermons.method.blocks.quote' => 'Citat',
+			'sermons.method.blocks.quoteHint' => 'Någon annans ord, med namn',
+			'sermons.method.blocks.illustration' => 'Illustration',
+			'sermons.method.blocks.illustrationHint' => 'En bild, ett faktum, en kort berättelse',
+			'sermons.method.blocks.application' => 'Tillämpning',
+			'sermons.method.blocks.applicationHint' => 'Vad det förändrar i våra liv',
+			'sermons.method.blocks.recap' => 'Sammanfattning',
+			'sermons.method.blocks.recapHint' => 'Dina punkter, sagda igen med få ord',
+			'sermons.method.blocks.motivation' => 'Motivation',
+			'sermons.method.blocks.motivationHint' => 'Det som väcker lust att svara Gud',
+			'sermons.method.ready.prayed' => 'Jag har bett för budskapet och för dem som ska höra det.',
+			'sermons.method.ready.lived' => 'Budskapet har talat till mig, jag omsätter det i praktiken.',
+			'sermons.method.ready.people' => 'Jag vet vilka jag ska tala till och vad de går igenom.',
+			'sermons.method.ready.spirit' => 'Jag litar på den helige Ande, inte på min egen kraft.',
+			'sermons.method.prayer' => 'Min bön',
+			'sermons.method.prayerHint' => 'Herre…',
+			'sermons.method.review' => 'Gå igenom mitt budskap',
+			'sermons.method.reviewOk' => 'Inget att anmärka. Predika ordet!',
+			'sermons.method.advices.textLong' => 'En textpredikan utgår från en kort text, högst tre verser. Välj hellre en utläggande predikan för det här avsnittet.',
+			'sermons.method.advices.textShort' => 'En utläggande predikan kräver ett avsnitt på minst fyra verser.',
+			'sermons.method.advices.propositionLong' => ({required Object max}) => 'Din tes är lång: korta den till högst ${max} ord.',
+			'sermons.method.advices.propositionQuestion' => 'Din tes ställer en fråga: slå hellre fast en sanning.',
+			'sermons.method.advices.propositionSeveral' => 'Håll tesen till en enda mening, alltså en enda tanke.',
+			'sermons.method.advices.keywordVague' => 'Nyckelordet är vagt: välj ett som säger vad dina punkter är.',
+			'sermons.method.advices.keywordMissing' => 'Din övergångsmening innehåller inte nyckelordet.',
+			'sermons.method.advices.pointsFew' => 'Det behövs minst två punkter för att bära tesen.',
+			'sermons.method.advices.pointsMany' => 'Fler än sju punkter går inte att minnas: slå ihop dem.',
+			'sermons.method.advices.subpointsMany' => ({required Object points}) => 'Fler än fyra underpunkter: ${points}',
+			'sermons.method.advices.supportMissing' => ({required Object points}) => 'Utan stödvers: ${points}',
+			'sermons.method.advices.pointEmpty' => ({required Object points}) => 'Inte utvecklad än: ${points}',
+			'sermons.method.advices.noExplanation' => ({required Object points}) => 'Utan förklaring: ${points}',
+			'sermons.method.advices.noIllustration' => ({required Object points}) => 'Utan illustration: ${points}',
+			'sermons.method.advices.noApplication' => ({required Object points}) => 'Utan tillämpning: ${points}',
+			'sermons.method.advices.unbalanced' => ({required Object points}) => 'Mycket längre än de andra: ${points}',
+			'sermons.method.advices.introductionLong' => 'Din inledning är lång: kom snabbare till saken.',
+			'sermons.method.advices.conclusionLong' => 'Din avslutning är lång: några meningar räcker.',
+			'sermons.method.advices.titleLong' => 'Din titel är lång: högst tio ord är lättare att minnas.',
 			'sermons.titleHint' => 'Budskapets titel',
 			'sermons.placeHint' => 'Var? (valfritt)',
 			'sermons.pointHint' => 'Titel på den här delen',
@@ -9457,8 +10052,6 @@ extension on TranslationsSv {
 			'finances.envelopes.utilities' => 'Räkningar',
 			'finances.envelopes.leisure' => 'Nöjen',
 			'finances.percent' => ({required Object n}) => '${n} %',
-			_ => null,
-		} ?? switch (path) {
 			'finances.income' => 'Inkomster',
 			'finances.titheAhead' => 'Tionde: i förväg',
 			'finances.left' => ({required Object amount}) => '${amount} kvar',
@@ -9778,6 +10371,8 @@ extension on TranslationsSv {
 			'finances.categoryWords.education.5' => 'kurs',
 			'finances.categoryWords.education.6' => 'studier',
 			'finances.categoryWords.family.0' => 'familj',
+			_ => null,
+		} ?? switch (path) {
 			'finances.categoryWords.family.1' => 'föräldrar',
 			'finances.categoryWords.family.2' => 'släkt',
 			'finances.categoryWords.family.3' => 'stöd',
@@ -9971,8 +10566,6 @@ extension on TranslationsSv {
 			'journey.steps.lyricsShared.text' => 'Dela texten till en psalm.',
 			'journey.steps.firstSoul.title' => 'Sådd',
 			'journey.steps.firstSoul.text' => 'Följ din första själ.',
-			_ => null,
-		} ?? switch (path) {
 			'journey.steps.tenSouls.title' => 'Tio själar följda',
 			'journey.steps.tenSouls.text' => 'Följ 10 personer i själavården.',
 			'journey.steps.soulBaptized.title' => 'En själ döpt',
@@ -10292,6 +10885,8 @@ extension on TranslationsSv {
 			'games.battles.stories.redSea' => 'Farao kommer med alla sina vagnar, och havet spärrar vägen. Mose räcker ut handen, och HERREN öppnar en väg genom vattnet.',
 			'games.battles.stories.amalek' => 'Amalek anfaller i öknen. Josua strider på slätten, och uppe på höjden stöder Aron och Hur Moses händer.',
 			'games.battles.stories.jericho' => 'Staden är stängd och murarna är höga. I sju dagar går folket runt den, och sedan ropar de högt.',
+			_ => null,
+		} ?? switch (path) {
 			'games.battles.stories.gibeon' => 'Fem kungar drar upp mot Gibeon. Josua marscherar hela natten, och solen står stilla tills segern är vunnen.',
 			'games.battles.stories.kishon' => 'Sisera har niohundra stridsvagnar av järn. Debora kallar på Barak, och bäcken Kison sveper bort vagnarna.',
 			'games.battles.stories.gideon' => 'De var trettiotvå tusen, men HERREN behåller bara trehundra, med horn, krukor och facklor.',
@@ -10485,8 +11080,6 @@ extension on TranslationsSv {
 			'tour.steps.hymnsNumber.title' => 'Gå till nummer',
 			'tour.steps.hymnsNumber.text' => 'Skriv numret som utropades på gudstjänsten, så öppnas psalmen.',
 			'tour.steps.hymnsSearch.title' => 'Sök',
-			_ => null,
-		} ?? switch (path) {
 			'tour.steps.hymnsSearch.text' => 'Hitta en psalm med dess titel eller några ord ur texten.',
 			'tour.steps.hymnsViews.title' => 'Favoriter och senaste',
 			'tour.steps.hymnsViews.text' => 'Tryck på stjärnan vid en psalm för att spara den; de senaste du sjöng väntar här.',
@@ -10546,6 +11139,10 @@ extension on TranslationsSv {
 			'books.seeBook' => 'Se boken',
 			'books.addReading' => 'Lägg till i min läsning',
 			'books.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('sv'))(n, one: '${n} bok', other: '${n} böcker', ), 
+			'emailNews.title' => 'Nyheter via e-post',
+			'emailNews.signUp' => 'Jag vill få era nyheter via e-post',
+			'emailNews.text' => 'Evenemang, undervisning, nytt i appen. Du kan sluta när du vill.',
+			'emailNews.noAddress' => 'Ditt konto har ingen e-postadress.',
 			_ => null,
 		};
 	}
